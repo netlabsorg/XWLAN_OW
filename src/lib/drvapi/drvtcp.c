@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.16 2004-10-31 00:52:17 cla Exp $
+* $Id: drvtcp.c,v 1.17 2004-11-21 14:07:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -63,6 +63,9 @@
 
 #define INCL_WTK
 #include <wtk.h>
+
+// time to giv up when startin/stopping the DHCP client daemon
+#define WAIT_DHCPCD_STARTSTOP     50
 
 // ----------------------------------------------------------------------
 
@@ -274,7 +277,7 @@ do
    _releaseDhcpLease( ulInterface);
 
    // take some time to make sure that DHCPCD is down
-   DosSleep( 100);
+   DosSleep( WAIT_DHCPCD_STARTSTOP);
 
    // a previous "dhcpmon /t" may not have worked if issued
    // during a dhcpstrt command. Then the client will hang
@@ -291,11 +294,14 @@ do
      WtkTerminateProcessStatus( hp);
 
      // also here give up some time
-     DosSleep( 100);
+     DosSleep( WAIT_DHCPCD_STARTSTOP);
      }
 
    // start client daemon
    _executeCommand( "detach dhcpcd");
+
+   // take some time to make sure that DHCPCD is up again
+   DosSleep( WAIT_DHCPCD_STARTSTOP);
 
    // request DHCP lease
    _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
