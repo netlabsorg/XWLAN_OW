@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.dlg,v 1.10 2004-11-03 23:51:52 cla Exp $
+* $Id: common.dlg,v 1.11 2004-11-03 23:55:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -148,7 +148,7 @@ BEGIN
     AUTOCHECKBOX        IDT_IDCHB_ENABLESCRIPTS,  IDCHB_ENABLESCRIPTS,     10,  54, 155,  10
         LTEXT           IDT_IDTXT_SCRIPTPATH,     IDTXT_SCRIPTPATH,        15,  44, 150,   8
         ENTRYFIELD      "",                       IDENT_SCRIPTPATH,        17,  32, 146,   8, ES_MARGIN
-        PUSHBUTTON      IDT_IDPBS_BROWSE,         IDPBS_BROWSE,            16,  18, 49,   12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
+//      PUSHBUTTON      IDT_IDPBS_BROWSE,         IDPBS_BROWSE,            16,  18, 49,   12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
     AUTOCHECKBOX        IDT_IDCHB_ASYNCSCRIPTS,   IDCHB_ASYNCSCRIPTS,      15,   6, 150,  10
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,  12, BS_NOTEBOOKBUTTON | WS_GROUP
