@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.24 2004-11-04 21:56:20 cla Exp $
+.. $Id: xwlaneng.inc,v 1.25 2004-11-04 21:57:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -160,6 +160,9 @@ These are the status images being displayed in the
 = configuring the IP interface
 .
  (this may take longer when using DHCP)
+-
+.bi wlan-script.bmp
+= executing the (dis)connection script
 -
 .bi wlan-100.bmp
 = connected, 81 to 100% signal

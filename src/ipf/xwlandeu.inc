@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.22 2004-11-04 21:56:20 cla Exp $
+.. $Id: xwlandeu.inc,v 1.23 2004-11-04 21:57:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -163,6 +163,9 @@ Dies sind die Statussymbole, die im
 = Konfiguration der IP-Schnittstelle
 .
  (das kann bei Verwendung von DHCP lÑnger dauern)
+-
+.bi wlan-script.bmp
+= AusfÅhren des Scripts bei Erstellen/Abbauen der Verbindung
 -
 .bi wlan-100.bmp
 = Verbunden, 81 bis 100% SignalstÑrke
