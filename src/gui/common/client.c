@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.17 2004-10-19 14:00:39 cla Exp $
+* $Id: client.c,v 1.18 2004-10-19 14:08:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -1252,10 +1252,15 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    // read name of new profile from menu
    QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, pcd->pd.szProfileName);
 
+   // let the status bitmap be updated
+   pcd->fIpInterfaceDisabled = FALSE;
+
    // load the selected profile and write it to the card
    if (!ClientActivateCurrentProfile( pcd))
+      {
       // reset profile name
       strcpy( pcd->pd.szProfileName, szOldProfileName);
+      }
 
    return TRUE;
    }
