@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.16 2004-08-28 19:05:12 cla Exp $
+.. $Id: xwlaneng.inc,v 1.17 2004-08-28 19:09:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -685,6 +685,7 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- connection profiles can now be [.IDPNL_PROFILE copied]
 - [=TITLE] now appends the default extension ***.wlp* to the names of the files,
   to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension 
   has been specified. In order to store to a file without a filename extension, specify 
