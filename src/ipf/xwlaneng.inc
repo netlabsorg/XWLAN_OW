@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.41 2004-12-03 20:33:55 cla Exp $
+.. $Id: xwlaneng.inc,v 1.42 2004-12-30 20:33:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1062,6 +1062,10 @@ _*New:*_
 - for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
   within a connection profile [.IDPNL_CONFIGMORETCPIP more TCP/IP options]
   can be set to configure the default gateway and Domain Name service
+- the [.IDPNL_STATUS status bitmap] is now
+  - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
+    according to the screen resolution (96dpi or 120 dpi)
+  - (vertically centered also within the XCenter widget
 
 _*Online Help:*_
 .ul compact

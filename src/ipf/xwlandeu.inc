@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.38 2004-12-03 20:33:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.39 2004-12-30 20:33:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1095,6 +1095,10 @@ _*Neu:*_
 - fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuelle TCP/IP-Konfiguration]
   in einem Verbindungsprofil kînnen jetzt [.IDPNL_CONFIGMORETCPIP weitere TCP/IP-Optionen]
   zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
+- die [.IDPNL_STATUS Status-Bitmap] 
+  - wird nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
+    also mit 16x16 oder 20x20 Pixels angezeigt
+  - wird nun auch im XCenter Widget (vertikal) zentriert angezeigt
 
 _*Online-Hilfe:*_
 .ul compact
