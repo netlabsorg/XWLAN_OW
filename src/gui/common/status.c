@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.8 2005-01-24 19:03:32 cla Exp $
+* $Id: status.c,v 1.9 2005-01-24 22:47:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -489,6 +489,9 @@ do
       if (rc != NO_ERROR)
          break;
 
+      // swap bytes
+      swab( (PSZ) &usSignature, (PSZ) &usSignature, sizeof( usSignature));
+
       switch (usSignature)
          {
          case (USHORT) 'MZ':
@@ -562,7 +565,6 @@ BOOL IsStatusBitmapInFolder( PSZ pszFolderName)
 
          PSZ           *ppszBitmapName;
          ULONG          i;
-         PSZ            pszNamePart;
          CHAR           szTestName[ _MAX_PATH];
 
 
@@ -577,19 +579,12 @@ do
         ((i < STATUS_NAMECOUNT) && (!fResult));
         i++, ppszBitmapName++)
       {
-      // start with pathname
-      strcpy( szTestName, pszFolderName);
-      if (*(pszFolderName + strlen( pszFolderName) - 1) != '\\')
-         strcat( szTestName, "\\");
 
-      // check if name part given
-      pszNamePart = strchr( *ppszBitmapName, '_');
-      if (!pszNamePart)
+      // append 
+      rc = StatusGetBitmapFilename( *ppszBitmapName, pszFolderName,
+                                    szTestName, sizeof( szTestName));
+      if (rc != NO_ERROR)
          break;
-
-      // now append filename from symbolic ID name
-      strcat( szTestName, pszNamePart + 1);
-      strcat( szTestName, FILEEXT_BMP);
 
       // now check if file exists
       fResult = WtkFileExists( szTestName);
@@ -599,5 +594,65 @@ do
    } while (FALSE);
 
 return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET StatusGetBitmapFilename( PSZ pszBitmapName, PSZ pszDirectory, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         PSZ            pszNamePart;
+         CHAR           szName[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if ((!pszBitmapName)  ||
+       (!*pszBitmapName) ||
+       (!pszBuffer)      ||
+       (!ulBuflen))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // init
+   memset( szName, 0, sizeof( szName));
+
+   // start with pathname
+   if (pszDirectory)
+      {
+      if (!*pszDirectory)
+         {
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+         }
+
+      strcpy( szName, pszDirectory);
+      if (*(pszDirectory + strlen( pszDirectory) - 1) != '\\')
+      strcat( szName, "\\");
+      }
+
+   // check if name part given
+   pszNamePart = strchr( pszBitmapName, '_');
+   if (!pszNamePart)
+      break;
+
+   // now append filename from symbolic ID name
+   strcat( szName, pszNamePart + 1);
+   strcat( szName, FILEEXT_BMP);
+
+   // check buffer
+   if (strlen( szName) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szName);
+   } while (FALSE);
+
+return rc;
 }
 

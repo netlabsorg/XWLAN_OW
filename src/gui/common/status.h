@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.12 2005-01-24 19:03:32 cla Exp $
+* $Id: status.h,v 1.13 2005-01-24 22:47:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -128,6 +128,7 @@ VOID ReleaseStatusResources( VOID);
 APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
 BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20);
 BOOL IsStatusBitmapInFolder(  PSZ pszFolderName);
+APIRET StatusGetBitmapFilename( PSZ pszBitmapName, PSZ pszDirectory, PSZ pszBuffer, ULONG ulBuflen);
 
 #endif // STATUS_H
 
