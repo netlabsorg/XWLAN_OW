@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.22 2004-10-25 18:03:42 cla Exp $
+* $Id: client.c,v 1.23 2004-10-25 19:59:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,8 +37,6 @@
 // headers of this dir
 #include <common.h>
 
-#include <client.h>
-#include <properties.h>
 
 // --------------------------------------------------------------------------
 
@@ -405,6 +403,7 @@ VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNl
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
+         PSZ            pszTmpDir = getenv( "TMP");
 
          DRIVERREVDATA  drd;
 
@@ -478,6 +477,10 @@ do
          }
 
       } // if ((pszNlsStem) && (pszNlsStem))
+
+   // determine script path
+   if (pszTmpDir)
+      strcpy( pcd->szScriptPath, pszTmpDir);
 
    // retrieve current settings
    ReadProperties( &pcd->pd);
@@ -856,6 +859,9 @@ do
    // configure TCP/IP interface when signal is ok
    pcd->fIpConfigPending = TRUE;
 
+   // execute start script when possible
+   pcd->fStartScriptPending = TRUE;
+
    } while (FALSE);
 
 // audio error notification
@@ -975,6 +981,26 @@ if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
    }
 
 return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _isConnected( ULONG ulSignal)
+{
+         BOOL           fConnected = FALSE;
+
+switch (ulSignal)
+   {
+   case WLAN_SIGNAL_CONN20:
+   case WLAN_SIGNAL_CONN40:
+   case WLAN_SIGNAL_CONN60:
+   case WLAN_SIGNAL_CONN80:
+   case WLAN_SIGNAL_CONN100:
+      fConnected = TRUE;
+      break;
+   }
+
+return fConnected;
 }
 
 // --------------------------------------------------------------------------
@@ -1100,7 +1126,6 @@ do
 
    // ------------------------------------------------
 
-
    // now check for special signal values
    if ((pcd->fProfileScanActive) && (CLIENT_SEARCHING( pcd)))
       pcd->ulSignal = WLAN_SIGNAL_SCANNING;
@@ -1127,6 +1152,19 @@ do
 
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
+
+   // call script when connected
+   if (pcd->fStartScriptPending)
+      {
+               BOOL           fConnectedBefore = _isConnected( ulOldSignal);
+               BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
+
+      if ((!fConnectedBefore) && (fConnectedNow))
+         {
+         pcd->fStartScriptPending = FALSE;
+         ExecuteScript( pcd->szScriptPath, SCRIPT_ACTION_CONNECT, "ACTION=CONNECT\0\0");
+         }
+      }
 
    }  while (FALSE);
 
