@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.1 2004-06-21 20:39:40 warped Exp $
+* $Id: xwlan.c,v 1.2 2004-07-02 15:58:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -134,8 +134,9 @@ switch (msg)
                   case XN_QUERYSIZE:
                      {
                        PSIZEL pszl = (PSIZEL)mp2;
-                     pszl->cx = 20;      // desired width
-                     pszl->cy = 16;      // desired minimum height
+                       SIZEL  szlWidget = {WIDGET_DIMENSIONS};
+
+                     memcpy( pszl, &szlWidget, sizeof( SIZEL));
                      return (MRESULT) TRUE;
                      }
                    break;
