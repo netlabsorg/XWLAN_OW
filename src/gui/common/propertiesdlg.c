@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.27 2005-02-20 15:53:10 cla Exp $
+* $Id: propertiesdlg.c,v 1.28 2005-02-20 17:13:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -298,11 +298,11 @@ switch( SHORT1FROMMP( mp1))
       dd.cbSize     = sizeof( dd);
       dd.fl         = WTK_DDS_CENTER;
       dd.pszTitle   = "Load Bitmap Set from directory";
-      strcpy( dd.szFullDir, "C:\\OS2\\APPS");
+      strcpy( dd.szFullDir, psdd->pd.szLastBitmapDir);
 
       // launch dialog
       fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
-      if ((fResult) && (dd.lReturn = DID_OK))
+      if ((fResult) && (dd.lReturn == DID_OK))
          ClientPerformManipulationAction( psdd->pcd, dd.szFullDir);
       }
       break;
