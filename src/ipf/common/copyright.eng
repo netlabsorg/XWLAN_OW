@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: copyright.eng,v 1.1 2004-06-21 20:39:46 warped Exp $
+.. $Id: copyright.eng,v 1.2 2004-06-21 21:08:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -42,28 +42,13 @@ was written by [=AUTHOR], [=YEAR]
 .
 All rights reserved.
 
-You are welcome to send your comments/suggestions
-.ul compact
-- as email to [mailto:wlan-user@netlabs.org]. Before that a registration is required.
-  You will receive answers and other postings to this list via email.
-- as a news posting, using a news reader program, posting to the newsgroup
-  *gmane.org.netlabs.wlan.general* on the news server *news.gmane.org*.
-  For your first post you will be sent an email, your reply will register you for your first
-  and more postings. You will receive answers and other postings to this list via the news group.
-- using a web browser visiting the page
-.
-  [http://news.gmane.org/index.php?prefix=gmane.org.netlabs.wlan.general]
-.
-.
- Herefore a registration is required. You will receive answers and other postings to
- this list via this website.
-  
-For nore information on how to use the mailinglist and how to register, please read also
-.
-[http://wiki.netlabs.org/wiki/wiki.phtml?title=Mailinglists]
-.
-.
-where *wlan-user* is the name of the mailing list.
+You are welcome to send your comments/suggestions as well as support requests to the project team.
+
+It can be contacted via email, a news group or via a web page. For more information on how to 
+use these facilities, please visit the project homepage
+as
+.sl compact
+- [http://wlan.netlabs.org]
 
 .. ----------------------------------------
 .3 freeware license
