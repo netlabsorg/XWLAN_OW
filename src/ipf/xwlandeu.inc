@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.35 2004-11-29 22:39:58 cla Exp $
+.. $Id: xwlandeu.inc,v 1.36 2004-11-29 23:34:36 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1074,6 +1074,15 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .. ----------------------------------------
 .an IDPNL_REVISION_111
 .
+_*Neu:*_
+.ul
+- Konflikte zwischen TCP/IP-Adressbereichen werden jetzt auch dann erkannt,
+  wenn irgend eine andere Schnittstelle auf eine TCP/IP-Addresse desselben Bereiches
+  der Schnittstelle der Wireless LAN-Einheit konfiguriert wird
+.
+  (zuvor wurden Konflikte nur zu dem Zeitpunkt erkannt, wenn die TCP/IP-Schnittstelle
+  der Wireless LAN-Einheit neu konfiguriert wurde)
+
 _*Behobene Fehler:*_
 .ul
 - Die DHCP-Konfiguration funktionierte nicht, wenn zuvor auf einer anderen TCP/IP-Schnittstelle

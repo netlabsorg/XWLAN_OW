@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.38 2004-11-29 22:39:59 cla Exp $
+.. $Id: xwlaneng.inc,v 1.39 2004-11-29 23:34:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1041,6 +1041,16 @@ The current version of [=TITLE] has the following limitations:
 .. ----------------------------------------
 .an IDPNL_REVISION_111
 .
+
+_*New:*_
+.ul
+- IP address range conflicts are now also dectected, 
+  when any other interfaces is configured to a TCP/IP address
+  of the same range of the interface of the Wireless LAN device
+.
+  (before range was checked only at that point of time when 
+  TCP/IP interface of the Wireless LAN device got configured)
+
 _*Fixed:*_
 .ul
 - The configuration via DHCP did not work if another TCP/IP interface was previously
@@ -1059,7 +1069,7 @@ _*New:*_
   [.IDPNL_HOTSPOT_NEWPROFILE new profile] from a connection to a hotspot
 - added feature to un- or reconfigure the TCP/IP interface
 - added feature to call a script on disconnect and connect events
-- added IP address range conflict detection for cases, where the TCP/IP
+- added TCP/IP address range conflict detection for cases, where the TCP/IP
   interface of the Wireless LAN device is to be configured for the same
   address range like one of the other TCP/IP interfaces in the system
 - added new property settings:
