@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.25 2004-11-05 20:16:00 cla Exp $
+.. $Id: xwlandeu.inc,v 1.26 2004-11-05 20:57:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -740,19 +740,6 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 .
 Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .ul
-- wenn der [=TITLE] bereits als XCenter Widget benutzt wird, ist es mîglicherweise
-  nicht ausreichend, alle Instanzen des XCenters zu schliessen, um die Plugin-DLL
-  des [=TITLE]s fÅr eine aktualisierung freizugeben. In solchen FÑllen ist es notwendig,
-  die Workplace Shell neu zu starten, ohne ein XCenter mitzustarten. Nur dann lÑsst sich
-  die [=TITLE] XCenter Widget DLL aktualisieren oder lîschen.
-.
-.
-  Der Grund fÅr dieses Verhalten scheint darin zu liegen, dass die [=TITLE] XCenter Widget DLL
-  selbst die DLLs des TCP/IP-Stacks linkt (dasselbe Problem hat auch die XCenter Widget DLL
-  des IP-Monitors). Offensichtlich liegt das Problem in der Art, wie das Betriebssystem
-  DLLs lÑdt oder freigibt, und gegenwÑrtig ist keine Methode bekannt, wie das Problem umgangen
-  werden kann.
-..
 - der [=TITLE] kann gegenwÑrtig nicht automatisch die
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Schnittstelle] ermitteln, die vom angesprochenen
   Wireless LAN-Einheitentreiber verwendet wird. Daher muss diese Information gegenwÑrtig noch
@@ -840,6 +827,8 @@ _*Online-Hilfe:*_
 .
   [.IDPNL_EXEOPTIONS]: Information zum Verschieben des alleinstehenden Programms
   mit Mausknopf Eins hinzugefÅgt
+- [.IDPNL_LIMITATIONS]: Information bezgl. Problem mit öberschreibung der
+  XCenter Widget DLL enfernt
 
 .. ----------------------------------------
 .3 Version 1.03

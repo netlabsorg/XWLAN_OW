@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.28 2004-11-05 20:16:01 cla Exp $
+.. $Id: xwlaneng.inc,v 1.29 2004-11-05 20:57:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -712,18 +712,6 @@ version of [=TITLE] as follows:
 .
 The current version of [=TITLE] has the following limitations:
 .ul
-- when having used the [=TITLE] already as a XCenter Widget, it may not be sufficient
-  to shutdown all XCenter instances in order to release the plugin DLL of the [=TITLE]
-  for an update.
-  In such cases it is required to restart the Workplace Shell and not to start any XCenter
-  in order to be able to update or delete the [=TITLE] XCenter Widget DLL.
-.
-.
-  The reason for this behaviour seems to be the fact that the [=TITLE] XCenter Widget DLL
-  links to the DLLs of the TCP/IP stack (the same problem occurrs with the XCenter Widget DLL 
-  of the IP Monitor). Obviously this is a problem of the operating system in the way that
-  it loads and frees up DLLs and currently there is no workaround known,
-..
 - the [=TITLE] currently cannot automatically determine the
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred 
   Wireless LAN device driver. Therefore this information at this time must be configured
@@ -806,6 +794,8 @@ _*Online Help:*_
 - [.IDPNL_MOUSEACTIONS] and
 .
   [.IDPNL_EXEOPTIONS]: added information on moving the standalone program with mouse button one
+- [.IDPNL_LIMITATIONS]: removed information concerning problems when replacing
+  the XCenter Widget DLL
 
 .. ----------------------------------------
 .3 Version 1.03
