@@ -1,0 +1,59 @@
+/****************************** Module Header *******************************
+*
+* Module Name: statusbmpcnr.rc
+*
+* Wireless LAN Monitor GUI library status bitmap container dialog  resource file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: statusbmpcnr.rc,v 1.1 2005-01-23 15:30:28 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+*****************************************************************************/
+
+#include <statusbmpcnr.h>
+#include <statusbmpcnr.rch>
+rcinclude statusbmpcnr.dlg
+
+
+STRINGTABLE
+BEGIN
+  // strings for status bitmap descriptions
+  IDSTR_STATUSBITMAP_CONNNONE     IDT_IDSTR_STATUSBITMAP_CONNNONE
+  IDSTR_STATUSBITMAP_CONN20       IDT_IDSTR_STATUSBITMAP_CONN20
+  IDSTR_STATUSBITMAP_CONN40       IDT_IDSTR_STATUSBITMAP_CONN40
+  IDSTR_STATUSBITMAP_CONN60       IDT_IDSTR_STATUSBITMAP_CONN60
+  IDSTR_STATUSBITMAP_CONN80       IDT_IDSTR_STATUSBITMAP_CONN80
+  IDSTR_STATUSBITMAP_CONN100      IDT_IDSTR_STATUSBITMAP_CONN100
+  IDSTR_STATUSBITMAP_NOCARD       IDT_IDSTR_STATUSBITMAP_NOCARD
+  IDSTR_STATUSBITMAP_NODRIVER     IDT_IDSTR_STATUSBITMAP_NODRIVER
+  IDSTR_STATUSBITMAP_DISABLED     IDT_IDSTR_STATUSBITMAP_DISABLED
+  IDSTR_STATUSBITMAP_SEARCHING    IDT_IDSTR_STATUSBITMAP_SEARCHING
+  IDSTR_STATUSBITMAP_SCANNING     IDT_IDSTR_STATUSBITMAP_SCANNING
+  IDSTR_STATUSBITMAP_CONFIGURING  IDT_IDSTR_STATUSBITMAP_CONFIGURING
+  IDSTR_STATUSBITMAP_NODATAACCESS IDT_IDSTR_STATUSBITMAP_NODATAACCESS
+  IDSTR_STATUSBITMAP_IPDISABLED   IDT_IDSTR_STATUSBITMAP_IPDISABLED
+  IDSTR_STATUSBITMAP_SCRIPT       IDT_IDSTR_STATUSBITMAP_SCRIPT
+
+  // strings for container titles
+  IDSTR_TITLE_16PIXEL             IDT_IDSTR_TITLE_16PIXEL
+  IDSTR_TITLE_20PIXEL             IDT_IDSTR_TITLE_20PIXEL
+  IDSTR_TITLE_DESCRIPTION         IDT_IDSTR_TITLE_DESCRIPTION
+  IDSTR_TITLE_RESOURCE            IDT_IDSTR_TITLE_RESOURCE
+
+  // strings for default values
+  IDSTR_DEFAULTSOURCE             IDT_IDSTR_DEFAULTSOURCE
+
+END
+
+

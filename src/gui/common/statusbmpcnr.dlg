@@ -1,0 +1,39 @@
+/****************************** Module Header *******************************
+*
+* Module Name: statusbmpcnr.dlg
+*
+* Wireless LAN Monitor GUI library status bitmap container dialog resource include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: statusbmpcnr.dlg,v 1.1 2005-01-23 15:30:28 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+*****************************************************************************/
+
+DLGTEMPLATE IDDLG_STATUSBMP LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+  DIALOG  IDT_IDDLG_STATUSBMP, IDDLG_STATUSBMP, 0, 0, 250, 135,
+          WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR | FCF_CLOSEBUTTON
+  PRESPARAMS PP_FONTNAMESIZE __APPFONT__
+  BEGIN
+    LTEXT               IDT_IDTXT_CURRENTSET,    IDTXT_CURRENTSET,       10, 120, 110, 8
+    LTEXT               IDT_IDTXT_NEWSET,        IDTXT_NEWSET,          130, 120, 110, 8
+    CONTAINER                                    IDCNR_CURRENTSET,       10,  20, 110, 97, CCS_SINGLESEL | WS_GROUP
+    CONTAINER                                    IDCNR_NEWSET,          130,  20, 110, 97, CCS_SINGLESEL | WS_GROUP
+    PUSHBUTTON          IDT_IDPBS_APPLY,         IDPBS_APPLY,            10,   3,  40, 12
+    PUSHBUTTON          IDT_IDPBS_CANCEL,        IDPBS_CANCEL,           56,   3,  40, 12
+    PUSHBUTTON          IDT_IDPBS_HELP,          IDPBS_HELP,            102,   3,  40, 12
+  END
+END
+

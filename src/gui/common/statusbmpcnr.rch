@@ -1,0 +1,65 @@
+/****************************** Module Header *******************************
+*
+* Module Name: statusbmpcnr.rch
+*
+* Wireless LAN Monitor GUI library status bitmap container resource identifier include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: statusbmpcnr.rch,v 1.1 2005-01-23 15:30:29 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef STATUSBMPCNR_RCH
+#define STATUSBMPCNR_RCH
+
+// ---------------- dialog resource ids for buttons used by this dialog
+//                  more pushbuttons see common.rch
+
+#define IDPBS_APPLY                    0x1100
+
+// ---------------- dialog resource ids for this dialog
+
+/* profile selection dialog resource IDs */
+#define IDDLG_STATUSBMP                     0x4000
+#define IDTXT_CURRENTSET                    0x4001
+#define IDTXT_NEWSET                        0x4002
+#define IDCNR_CURRENTSET                    0x4003
+#define IDCNR_NEWSET                        0x4004
+
+#define IDSTR_STATUSBITMAP_CONNNONE         0x6000
+#define IDSTR_STATUSBITMAP_CONN20           0x6001
+#define IDSTR_STATUSBITMAP_CONN40           0x6002
+#define IDSTR_STATUSBITMAP_CONN60           0x6003
+#define IDSTR_STATUSBITMAP_CONN80           0x6004
+#define IDSTR_STATUSBITMAP_CONN100          0x6005
+#define IDSTR_STATUSBITMAP_NOCARD           0x6006
+#define IDSTR_STATUSBITMAP_NODRIVER         0x6007
+#define IDSTR_STATUSBITMAP_DISABLED         0x6008
+#define IDSTR_STATUSBITMAP_SEARCHING        0x6009
+#define IDSTR_STATUSBITMAP_SCANNING         0x600A
+#define IDSTR_STATUSBITMAP_CONFIGURING      0x600B
+#define IDSTR_STATUSBITMAP_NODATAACCESS     0x600C
+#define IDSTR_STATUSBITMAP_IPDISABLED       0x600D
+#define IDSTR_STATUSBITMAP_SCRIPT           0x600E
+
+#define IDSTR_TITLE_16PIXEL                 0x6100
+#define IDSTR_TITLE_20PIXEL                 0x6101
+#define IDSTR_TITLE_DESCRIPTION             0x6102
+#define IDSTR_TITLE_RESOURCE                0x6103
+
+#define IDSTR_DEFAULTSOURCE                 0x6200
+
+#endif // STATUSBMPCNR_RCH
+

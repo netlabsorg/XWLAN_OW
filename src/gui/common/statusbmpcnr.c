@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.1 2005-01-16 15:56:25 cla Exp $
+* $Id: statusbmpcnr.c,v 1.2 2005-01-23 15:30:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,33 +31,490 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define INCL_WTK
+#include <wtk.h>
+
 #include <common.h>
 
 #define __MODULE__ __APPNAME__ " Status Bitmap Container"             // macros
 #include "macros.h"
 
+typedef struct _STATBMPDLG {
+   HMODULE        hmodResource;
+   HPOINTER       hptrSysIcon;
+   PSTATUSBITMAPFILELIST psbflCurrent;
+   PSZ            pszNewResource;
+} STATBMPDLG, *PSTATBMPDLG;
+
+typedef struct _BMPRECORDCORE
+   {
+         RECORDCORE     rec;
+         HBITMAP        hbmp16;
+         HBITMAP        hbmp20;
+         PSZ            pszDescription;
+         PSZ            pszFile;
+   } BMPRECORDCORE, *PBMPRECORDCORE;
+
+// define number of columns
+#define CNR_COLUMNS_COUNT 4
+
+static   PSZ            apszBitmapName[] = STATUS_BITMAP_NAMELIST;
+#define STATUS_NAMECOUNT   (sizeof( apszBitmapName) / sizeof( PSZ))
+
+static   CHAR           aszDescription[ STATUS_NAMECOUNT][ 256];
+static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
+static   CHAR           srResourceBuiltIn[ 256];
+
+
+// undefined symbol, search pmref for it
+#define CMA_DATAWIDTH 0x200
+#define QUERYCNRCOLWIDTH(i,pcfi)                 \
+ ((LONG) WinSendMsg( WinWindowFromID( hwnd, i),  \
+                     CM_QUERYDETAILFIELDINFO,    \
+                     MPFROMP( pcfi),             \
+                     MPFROMLONG( CMA_DATAWIDTH)) * 1.4);
+
 // --------------------------------------------------------------------------
 
-APIRET LaunchStatusBitmapsDialog( HWND hwnd, PSTATUSBITMAPSET psbs, PSTATUSBITMAPSET *ppsbsNew)
+BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, 
+                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl)
+{
+         BOOL      fResult = FALSE;
+         HWND      hwndCnr = WinWindowFromID( hwnd, ulCnrId);
+         HPS       hps     = NULLHANDLE;
+
+         ULONG     i;
+
+         PSZ       *ppszBitmapFile;
+
+         PRECORDCORE prec;
+         PBMPRECORDCORE pbrec;
+
+         PSTATUSBITMAPINFO psbi;
+
+         RECORDINSERT   recinsert;
+         PFIELDINFO     pfi, pfiFirst, pfiLast;
+         PFIELDINFO     pfi16pixel, pfi20pixel;
+         FIELDINFOINSERT fii;
+         CNRINFO        cnri;
+
+do
+   {
+   // check parms
+   if ((!psbfl) ||
+       (!hwndCnr))
+      break;
+
+   // get presentation space
+   hps = WinGetPS( hwnd);
+   if (!hps)
+      break;
+
+   // load description strings
+   for (i = 0; i < STATUS_NAMECOUNT; i++)
+      {
+      LOADSTRING( hmodResource, IDSTR_STATUSBITMAP_CONNNONE + i, aszDescription[ i]);
+      }
+
+   // load titles
+   for (i = 0; i < CNR_COLUMNS_COUNT; i++)
+      {
+      LOADSTRING( hmodResource, IDSTR_TITLE_16PIXEL + i, aszDetailsTitle[ i]);
+      }
+
+   // load default values
+   LOADSTRING( hmodResource, IDSTR_DEFAULTSOURCE, srResourceBuiltIn);
+
+   // get memory for container records
+   prec = (PRECORDCORE)WinSendMsg( hwndCnr,
+                                   CM_ALLOCRECORD,
+                                   MPFROMLONG( RECORD_EXTRAMEMORY( BMPRECORDCORE)),
+                                   MPFROMLONG( STATUS_NAMECOUNT));
+   if (!prec)
+      break;
+
+   // setup record data
+   for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl;
+        i < STATUS_NAMECOUNT;
+        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, psbi++)
+      {
+      // everything readonly
+      pbrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
+
+      // provide the data
+      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, *ppszBitmapFile, 
+                            &pbrec->hbmp16, &pbrec->hbmp20);
+
+      pbrec->pszDescription = aszDescription[ i];
+      pbrec->pszFile        = *ppszBitmapFile;
+
+      if (!pbrec->pszFile)
+         pbrec->pszFile = srResourceBuiltIn;
+      
+      }
+
+   // pass records to container
+   recinsert.cb                 = sizeof( RECORDINSERT);
+   recinsert.pRecordOrder       = (PVOID) CMA_END;
+   recinsert.pRecordParent      = NULL;
+   recinsert.fInvalidateRecord  = TRUE;
+   recinsert.zOrder             = CMA_TOP;
+   recinsert.cRecordsInsert     = STATUS_NAMECOUNT;
+   if (!WinSendMsg( hwndCnr,
+                    CM_INSERTRECORD,
+                    MPFROMP( prec),
+                    MPFROMP( &recinsert)))
+      break;
+
+   // confiure details view
+   // get memory
+   if ((pfi = WinSendMsg( hwndCnr,
+                          CM_ALLOCDETAILFIELDINFO,
+                          MPFROMLONG (CNR_COLUMNS_COUNT),
+                          0L)) == NULL)
+      break;
+
+   pfiFirst = pfi;  // keep pointer to first structure
+
+   // 16 pixel bitmap
+   pfi->flData     = CFA_BITMAPORICON | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 0];
+   pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, hbmp16);
+   pfi->cxWidth    = 0;
+
+   pfi16pixel      = pfi;
+
+   // 20 pixel icon
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_BITMAPORICON | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 1];
+   pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, hbmp20);
+   pfi->cxWidth    = 0;
+
+   pfi20pixel      = pfi;
+   pfiLast         = pfi;
+
+   // description
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 2];
+   pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, pszDescription);
+   pfi->cxWidth    = 0;
+
+   // resource file
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 3];
+   pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, pszFile);
+   pfi->cxWidth    = 0;
+
+   // send info to container
+   memset (&fii, 0, sizeof (FIELDINFOINSERT));
+   fii.cb                   = sizeof (FIELDINFOINSERT);
+   fii.pFieldInfoOrder      = (PFIELDINFO) CMA_END;
+   fii.cFieldInfoInsert     = (SHORT) CNR_COLUMNS_COUNT;
+   fii.fInvalidateFieldInfo = TRUE;
+
+   if (WinSendMsg( hwndCnr,
+                   CM_INSERTDETAILFIELDINFO,
+                   MPFROMP (pfiFirst),
+                   MPFROMP (&fii)) != (MRESULT) CNR_COLUMNS_COUNT)
+      break;
+
+   // get container info attributes
+   if ((ULONG) WinSendMsg( hwndCnr,
+                           CM_QUERYCNRINFO,
+                           MPFROMP (&cnri),
+                           MPFROMLONG (sizeof( CNRINFO))) != sizeof (CNRINFO))
+      break;
+
+   // set new container info attributes
+   cnri.flWindowAttr      = CA_DRAWICON | CA_DETAILSVIEWTITLES | CA_OWNERDRAW | CV_DETAIL;
+   cnri.slBitmapOrIcon.cx = 20;  // maximum size is 20 pels
+   cnri.slBitmapOrIcon.cy = 20;
+   cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +  
+                             PmhGetStringDrawLen( hps, aszDetailsTitle[ 1])) + 45;
+   cnri.pFieldInfoLast    = pfiLast;
+   if (!WinSendMsg( hwndCnr,
+                    CM_SETCNRINFO,
+                    MPFROMP (&cnri),
+                    MPFROMLONG (CMA_FLWINDOWATTR   |
+                                CMA_SLBITMAPORICON |
+                                CMA_XVERTSPLITBAR  |
+                                CMA_PFIELDINFOLAST)))
+      break;
+
+   } while (FALSE);
+
+// cleanup
+if (hps) WinReleasePS( hps);
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2)
+{
+         MRESULT         mr = FALSE;
+         BOOL           fResult;
+         POWNERITEM     poi = PVOIDFROMMP( mp2);
+         PCNRDRAWITEMINFO pcdii;
+         PBMPRECORDCORE pbrec;
+
+         HBITMAP        hbitmap;
+         PSZ            pszText;
+
+         BITMAPINFOHEADER2 bih2;
+         POINTL         ptlTarget;
+
+         ULONG          ulColumnWidth;
+
+do
+   {
+   // check pointer to owner item
+   if (!poi)
+      break;
+   
+   // check container ids
+   if ((LONGFROMMP( mp1) != IDCNR_CURRENTSET) &&
+       (LONGFROMMP( mp1) != IDCNR_NEWSET))
+      break;
+   
+   // only draw within details area
+   // (so the control still draws the titles)
+   if ((WINDOWID( poi->hwnd) != CID_LEFTDVWND) &&
+       (WINDOWID( poi->hwnd) != CID_RIGHTDVWND))
+      break;
+   
+   // access corresponding RECORDCORE data
+   pcdii = (PCNRDRAWITEMINFO)poi->hItem;
+   pbrec = (PBMPRECORDCORE) pcdii->pRecord;
+   
+   if (pcdii->pFieldInfo->flData & CFA_BITMAPORICON)
+      {
+      // get bitmap and its dimensions
+      hbitmap = *(PHBITMAP)((PBYTE)pbrec + pcdii->pFieldInfo->offStruct);
+      memset( &bih2, 0, sizeof( bih2));
+      bih2.cbFix =  sizeof( bih2);
+      GpiQueryBitmapInfoHeader( hbitmap, &bih2);
+   
+      // make sure to always use the correct width of the column, as
+      // poi->rclItem is variable (!!!) for columns left to a splitbar !
+      ulColumnWidth = QUERYCNRCOLWIDTH( LONGFROMMP( mp1), pcdii->pFieldInfo);
+      poi->rclItem.xRight = poi->rclItem.xLeft + ulColumnWidth;
+
+      // determine centered target rectangle
+      ptlTarget.x  = poi->rclItem.xLeft;
+      ptlTarget.y  = poi->rclItem.yBottom;
+      ptlTarget.x += (poi->rclItem.xRight - poi->rclItem.xLeft   - bih2.cx) / 2;
+      ptlTarget.y += (poi->rclItem.yTop   - poi->rclItem.yBottom - bih2.cy) / 2;
+
+      // draw bitmap
+      WinFillRect( poi->hps, &poi->rclItem, CLR_WHITE);
+      fResult = WinDrawBitmap( poi->hps, hbitmap, NULL, &ptlTarget, 0, 0, DBM_NORMAL);
+
+      }
+   else if (pcdii->pFieldInfo->flData & CFA_STRING)
+      {
+      pszText = *(PSZ*)((PBYTE)pbrec + pcdii->pFieldInfo->offStruct);
+      if (pszText)
+         {
+         poi->rclItem.xLeft  += 6;
+         poi->rclItem.xRight -= 6;
+         WinDrawText( poi->hps, strlen( pszText), pszText, &poi->rclItem, 0, 0, 
+                      DT_LEFT | DT_VCENTER | DT_TEXTATTRS);
+         }
+      }
+
+   // we are finished, so don't let the control draw the item
+   mr = (MRESULT) TRUE;
+
+   } while (FALSE);
+
+return mr;
+}
+
+// --------------------------------------------------------------------------
+
+static MRESULT EXPENTRY _bitmapStatusDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         BOOL           fResult;
+         APIRET         rc;
+         CHAR           szTmp[ 64];
+
+         PSTATBMPDLG psbd = WinQueryWindowPtr( hwnd, QWL_USER);
+
+switch (msg)
+   {
+
+   case WM_INITDLG:
+      {
+               ULONG          ulDefaultButton;
+               LONG           lScreenX = WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
+
+      // save window data ptr
+      psbd = (PSTATBMPDLG) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, psbd);
+      if (!psbd)
+         {
+         WinPostMsg( hwnd, WM_QUIT, 0, 0);
+         break;
+         }
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) psbd->hptrSysIcon, 0L);
+
+      // make dialog larger if screen resolution larger than 640x480
+      if (lScreenX > 640)
+         {
+                  SWP            swp;
+                  HWND           hwndCtrl;
+
+#define ENLARGE_WIDTH  168
+#define ENLARGE_HEIGHT 118
+
+         // make frame window larger
+         WinQueryWindowPos( hwnd, &swp);
+         swp.cx += ENLARGE_WIDTH;
+         swp.cy += ENLARGE_HEIGHT;
+         WinSetMultWindowPos( hwnd, &swp, 1);
+
+         // reposition text fields
+         hwndCtrl = WinWindowFromID( hwnd, IDTXT_CURRENTSET);
+         WinQueryWindowPos( hwndCtrl, &swp);
+         swp.y += ENLARGE_HEIGHT;
+         WinSetMultWindowPos( hwndCtrl, &swp, 1);
+
+         hwndCtrl = WinWindowFromID( hwnd, IDTXT_NEWSET);
+         WinQueryWindowPos( hwndCtrl, &swp);
+         swp.x += (ENLARGE_WIDTH / 2);
+         swp.y += ENLARGE_HEIGHT;
+         WinSetMultWindowPos( hwndCtrl, &swp, 1);
+
+         // enlarge containers
+         hwndCtrl = WinWindowFromID( hwnd, IDCNR_CURRENTSET);
+         WinQueryWindowPos( hwndCtrl, &swp);
+         swp.cx += (ENLARGE_WIDTH / 2);
+         swp.cy += ENLARGE_HEIGHT;
+         WinSetMultWindowPos( hwndCtrl, &swp, 1);
+
+         hwndCtrl = WinWindowFromID( hwnd, IDCNR_NEWSET);
+         WinQueryWindowPos( hwndCtrl, &swp);
+         swp.x  += (ENLARGE_WIDTH / 2);
+         swp.cx += (ENLARGE_WIDTH / 2);
+         swp.cy += ENLARGE_HEIGHT;
+         WinSetMultWindowPos( hwndCtrl, &swp, 1);
+         }
+
+
+      // fill container controls
+      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET, psbd->psbflCurrent);
+
+      // set focus to default pushbutton
+      SETFOCUS( hwnd, IDPBS_APPLY);
+
+      // center dialog
+      WtkCenterWindow( hwnd, HWND_DESKTOP, WTK_CENTERWINDOW_BOTH);
+
+      return (MRESULT) TRUE;
+      }
+      break; // case WM_INITDLG:
+
+   // -------------------------------
+
+   case WM_COMMAND:
+      if (!psbd)
+         break;
+
+      switch (LONGFROMMP( mp1))
+         {
+
+         case IDPBS_OK:
+
+            // save here
+
+
+            WinDismissDlg( hwnd, DID_OK);
+            break;
+
+         // - - - - - - - - - - - - - - - - 
+
+         case IDPBS_UNDO:
+
+            // restore here
+
+            break;
+
+         // - - - - - - - - - - - - - - - - 
+
+         case DID_CANCEL:
+         case IDPBS_CANCEL:
+            WinDismissDlg( hwnd, DID_CANCEL);
+            break;
+
+         // - - - - - - - - - - - - - - - - 
+
+         case IDPBS_HELP:
+            WinPostMsg( hwnd, WM_HELP, 0, 0);
+            break;
+         }
+
+      return (MRESULT)0;
+
+      break; // case WM_COMMAND:
+
+   // -------------------------------
+
+   case WM_DRAWITEM:
+      return StatusDrawBitmapItem( hwnd, mp1, mp2);
+      break; // case WM_DRAWITEM:
+
+   // -------------------------------
+
+   case WM_HELP:
+///   WtkDisplayHelpPanel( hwnd, IDPNL_CONFIGMORETCPIP);
+      return (MRESULT) 0;
+      break;
+
+   } //switch (msg)
+
+return WinDefDlgProc( hwnd, msg, mp1, mp2);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
+                                  PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource)
 {
          APIRET         rc = NO_ERROR;
+         STATBMPDLG     sbd;
 
 
 do
    {
    // check parms
-   if (!psbs)
+   if (!psbflCurrent)
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-   WinMessageBox( HWND_DESKTOP, HWND_DESKTOP, psbs->sbi[0].szFile, "source is:", 0, MB_MOVEABLE | MB_OK);
+   //setup data
+   memset( &sbd, 0, sizeof( sbd));
+   sbd.hmodResource = hmodResource;
+   sbd.hptrSysIcon  = hptrSysIcon;
+   sbd.psbflCurrent = psbflCurrent;
+   sbd.pszNewResource = pszNewResource;
 
+   WinDlgBox( HWND_DESKTOP, hwnd, _bitmapStatusDlgProc, hmodResource, IDDLG_STATUSBMP, &sbd);
 
    } while (FALSE);
 
 // cleanup
 return rc;
 }
-
+    

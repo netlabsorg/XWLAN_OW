@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.80 2005-01-20 21:07:51 cla Exp $
+* $Id: client.c,v 1.81 2005-01-23 15:30:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -2703,11 +2703,6 @@ MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop
          USHORT         usOperation = DOR_NEVERDROP;
          CHAR           szSourceName[ _MAX_PATH];
 
-         PSTATUSBITMAPSET psbs = NULL;
-         PSTATUSBITMAPINFO psbi;
-         ULONG          ulBitmapCount = WLAN__MAX_SIGNAL;
-         ULONG          ulDataSize;
-
 do
    {
 
@@ -2769,37 +2764,21 @@ do
    // perform drop action
    if (fDrop)
       {
+      // lauch dialog
+//    LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, szSourceName);
 
-      // determine size of data and get memory
-      ulDataSize = STATUSBITMAPINFO_SIZE( ulBitmapCount);
-      psbs = malloc( ulDataSize);
-      if (!psbs)
-         break;
-
-      // setup data
-      memset( psbs, 0, ulDataSize);
-      DrgQueryStrName( pdt->hstrSourceName, sizeof( psbs->szSetName), psbs->szSetName);
-      psbs->ulBaseId = 0;
-      psbs->ulBitmapCount = ulBitmapCount;
-      for (i = 0, psbi = psbs->sbi; i < ulBitmapCount; i++, psbi++)
-         {
-         strcpy( psbi->szFile, szSourceName);
-         }
-
-      // laucnh dialog
-      LaunchStatusBitmapsDialog( pcd->hwnd, psbs, NULL);
+      // for now only with current bitmaps
+      LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, NULL);
       }
 
    } while (FALSE);
 
 
 // cleanup
-if (psbs) free( psbs);
 DrgFreeDraginfo( pdi);
 if (fDrop)
    return (MRESULT) 0;
 else
    return (MRESULT) (MPFROM2SHORT( usOperation, DO_COPY));
 }
-
 

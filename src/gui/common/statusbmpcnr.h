@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.h,v 1.1 2005-01-16 15:56:25 cla Exp $
+* $Id: statusbmpcnr.h,v 1.2 2005-01-23 15:30:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,7 +24,8 @@
 #ifndef STATUSBMPCNR_H
 #define STATUSBMPCNR_H
 
-APIRET LaunchStatusBitmapsDialog( HWND hwnd, PSTATUSBITMAPSET psbs, PSTATUSBITMAPSET *ppsbsNew);
+APIRET LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
+                                  PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource);
 
 #endif // STATUSBMPCNR_H
 

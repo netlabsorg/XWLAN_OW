@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.25 2005-01-02 15:38:43 cla Exp $
+* $Id: commoneng.rch,v 1.26 2005-01-23 15:30:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,6 +55,7 @@
 #define IDT_IDPBS_MOREINFO                  "~Details..."
 #define IDT_IDPBS_BROWSE                    "~Browse"
 #define IDT_IDPBS_CONFIGMORETCPIP           "~More TCP/IP Options..."
+#define IDT_IDPBS_APPLY                     "~Apply"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
@@ -172,6 +173,12 @@
 #define IDT_IDDLG_NEWPROFILE                "Create new profile from connection"
 #define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
+// ---------------- dialog resource strings for status bitmap dialog
+
+#define IDT_IDDLG_STATUSBMP                 "Status images"
+#define IDT_IDTXT_CURRENTSET                "Current images:"
+#define IDT_IDTXT_NEWSET                    "New images:"
+
 // ---------------- menu strings
 
 #define IDT_IDMEN_PROPERTIES                "Propertie~s"
@@ -256,6 +263,31 @@
 #define IDT_IDSTR_STATUS_IPDISABLED         "IP interface is disabled"
 #define IDT_IDSTR_STATUS_SCRIPT             "Script is being excuted..."
 
+// ---------------- status bitmap descriptions
+
+#define IDT_IDSTR_STATUSBITMAP_CONNNONE     "Out of Range"
+#define IDT_IDSTR_STATUSBITMAP_CONN20       "20% signal strength"
+#define IDT_IDSTR_STATUSBITMAP_CONN40       "40% signal strength"
+#define IDT_IDSTR_STATUSBITMAP_CONN60       "60% signal strength"
+#define IDT_IDSTR_STATUSBITMAP_CONN80       "80% signal strength"
+#define IDT_IDSTR_STATUSBITMAP_CONN100      "100% signal strength"
+#define IDT_IDSTR_STATUSBITMAP_NOCARD       "No WLAN card"
+#define IDT_IDSTR_STATUSBITMAP_NODRIVER     "No WLAN driver"
+#define IDT_IDSTR_STATUSBITMAP_DISABLED     "Radio disabled"
+#define IDT_IDSTR_STATUSBITMAP_SEARCHING    "Searching connection for current profile"
+#define IDT_IDSTR_STATUSBITMAP_SCANNING     "Searching connection over profiles"
+#define IDT_IDSTR_STATUSBITMAP_CONFIGURING  "Configuring TCP/IP interface"
+#define IDT_IDSTR_STATUSBITMAP_NODATAACCESS "Wireless LAN Monitor already active"
+#define IDT_IDSTR_STATUSBITMAP_IPDISABLED   "TCP/IP interface deactivated"
+#define IDT_IDSTR_STATUSBITMAP_SCRIPT       "Executing script"
+
+// ---------------- status bitmap container titles and predefined values
+
+#define IDT_IDSTR_TITLE_16PIXEL             "16 pixel"
+#define IDT_IDSTR_TITLE_20PIXEL             "20 pixel"
+#define IDT_IDSTR_TITLE_DESCRIPTION         "Description"
+#define IDT_IDSTR_TITLE_RESOURCE            "Source"
+#define IDT_IDSTR_DEFAULTSOURCE             "-internal-"
 
 #endif // COMMONENG_RCH
 

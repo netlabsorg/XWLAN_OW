@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.5 2004-12-31 16:08:26 cla Exp $
+* $Id: common.rc,v 1.6 2005-01-23 15:30:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,14 +65,14 @@ BEGIN
 
   IDSTR_DISPLAY_DEFAULT_16       IDT_IDSTR_DISPLAY_DEFAULT_16
   IDSTR_DISPLAY_DEFAULT_20       IDT_IDSTR_DISPLAY_DEFAULT_20
-  IDSTR_DISPLAY_FORCE_16         IDT_IDSTR_DISPLAY_FORCE_16  
-  IDSTR_DISPLAY_FORCE_20         IDT_IDSTR_DISPLAY_FORCE_20  
+  IDSTR_DISPLAY_FORCE_16         IDT_IDSTR_DISPLAY_FORCE_16
+  IDSTR_DISPLAY_FORCE_20         IDT_IDSTR_DISPLAY_FORCE_20
 
 END
 
 rcinclude common.dlg
 rcinclude common.men
 
-#include <status.rch>
 rcinclude status.rc
+rcinclude statusbmpcnr.rc
 
