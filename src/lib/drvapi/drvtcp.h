@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.5 2004-10-25 20:56:56 cla Exp $
+* $Id: drvtcp.h,v 1.6 2004-12-01 20:52:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,6 +39,7 @@ typedef struct _TCPCFGDATA {
   ULONG          ulGatewayAddress;
   BOOL           fCfgNameserver;
   ULONG          ulNameserverAddress;
+  CHAR           szDomainName[ 64];
 } TCPCFGDATA, *PTCPCFGDATA;
 
 #pragma pack()
