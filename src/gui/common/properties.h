@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.1 2004-10-25 18:02:36 cla Exp $
+* $Id: properties.h,v 1.2 2004-10-31 20:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,10 +44,15 @@ typedef struct _PROPERTIESDATA {
          CHAR           szProfilePath[ _MAX_PATH];
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
+typedef struct _PROPERTIESACCESSDATA {
+         PROPERTIESDATA pd;
+         CHAR           szProfilePath[ _MAX_PATH];
+} PROPERTIESACCESSDATA, *PPROPERTIESACCESSDATA;
+
 
 // prototypes
-BOOL ReadProperties( PPROPERTIESDATA ppd);
-BOOL WriteProperties( PPROPERTIESDATA ppd);
+BOOL ReadProperties( PPROPERTIESACCESSDATA ppad);
+BOOL WriteProperties( PPROPERTIESACCESSDATA ppad);
 
 #endif // PROPERTIES_H
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.1 2004-10-25 18:02:36 cla Exp $
+* $Id: properties.c,v 1.2 2004-10-31 20:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -62,9 +62,10 @@ typedef struct _PROPERTIESDATA_1002 {
 
 // --------------------------------------------------------------------------
 
-BOOL ReadProperties( PPROPERTIESDATA ppd)
+BOOL ReadProperties( PPROPERTIESACCESSDATA ppad)
 {
          BOOL           fResult = FALSE;
+         PPROPERTIESDATA ppd;
          PROPERTIESDATA pdTmp;
          ULONG          ulVersion;
          ULONG          ulSize;
@@ -72,8 +73,9 @@ BOOL ReadProperties( PPROPERTIESDATA ppd)
 do
    {
    // check parm
-   if (!ppd)
+   if (!ppad)
       break;
+   ppd = &ppad->pd;
 
    // initialize target data
    memset( ppd, 0, sizeof( PROPERTIESDATA));
@@ -89,7 +91,7 @@ do
    else
    if ((ulVersion == 0x1002) && (ulSize == sizeof( PROPERTIESDATA_1002)))
       {
-      // 1002 is missing only the field szProfilePath
+      // adapt to
       fResult = READINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA_1002));
       READINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
       }
@@ -107,7 +109,7 @@ do
       ppd->ulActionMB1DBL             = DEFAULT_MB1DBLCLICK;
 
       // read separate setting if available
-      READINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
+      READINITSTRING( INI_KEYNAME_PROFILEPATH,  ppad->szProfilePath);
       }
 
    // set version info
@@ -116,8 +118,8 @@ do
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
 
-
    fResult = TRUE;
+
    } while (FALSE);
 
 return fResult;
@@ -125,20 +127,23 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL WriteProperties( PPROPERTIESDATA ppd)
+BOOL WriteProperties( PPROPERTIESACCESSDATA ppad)
 {
          BOOL           fResult = FALSE;
+         PPROPERTIESDATA ppd;
 
 do
    {
    // check parm
-   if (!ppd)
+   if (!ppad)
       break;
+   ppd = &ppad->pd;
 
    WRITEINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA));
-   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
+   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,  ppad->szProfilePath);
 
    fResult = TRUE;
+
    } while (FALSE);
 
 return fResult;

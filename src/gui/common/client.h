@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.19 2004-10-31 16:50:37 cla Exp $
+* $Id: client.h,v 1.20 2004-10-31 20:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -102,7 +102,7 @@ typedef struct _CLIENTDATA {
          BOOL           fStartScriptPending;
          BOOL           fCallStopScriptOnDisconnect;
 
-         PROPERTIESDATA pd;
+         PROPERTIESACCESSDATA pad;
          CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szConfiguredProfileName[ PROFILE_NAME_MAXLEN + 1];
 
