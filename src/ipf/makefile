@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.4 2004-11-24 21:29:12 cla Exp $
+# $Id: makefile,v 1.5 2004-12-30 20:32:49 cla Exp $
 #
 # ===========================================================================
 #
@@ -41,7 +41,8 @@ INCLUDEDFILES=\
 title.inc \
 common\*.$(NLS) \
 ..\nls\common\common$(NLS).rch \
-..\ship\xcenter\xwlan\script\samples\xwlan*.cmd
+..\ship\xcenter\xwlan\script\samples\xwlan*.cmd \
+..\gui\common\bmp\*
 
 # --- definitions for this makefile
 
