@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.6 2004-08-15 19:27:56 cla Exp $
+* $Id: wlclient.c,v 1.7 2004-12-30 19:43:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -78,7 +78,9 @@ switch (msg)
                BOOL           fResult;
                ULONG          i;
                PULONG         pulResId;
-               POINTL         ptlSize = {WIDGET_DIMENSIONS};
+               POINTL         ptlSize;
+               ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+
 
       // save window data ptr
       pcd = (PCLIENTDATA) mp1;
@@ -91,11 +93,14 @@ switch (msg)
       fResult = READINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
       pcd->wd.swp.fl = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
 
+       // determine widget size from size of system icon + 2 pels for a border
+       ptlSize.x = ptlSize.y = ulBitmapSize + 2;
+
       // determine scale factor
       if (pcd->wd.ulWindowScale)
          {
-         ptlSize.x += (pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE;
-         ptlSize.y += (pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE;
+         ptlSize.x += (pcd->wd.ulWindowScale - 1) * ulBitmapSize;
+         ptlSize.y += (pcd->wd.ulWindowScale - 1) * ulBitmapSize;
          }
 
       if (fResult)
@@ -113,6 +118,12 @@ switch (msg)
                           pcd->wd.swp.fl);
          }
       WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
+
+      // size and position client window
+      WinSetWindowPos( hwnd, HWNDFRAME,
+                       1, 1, 
+                       ulBitmapSize, ulBitmapSize,
+                       SWP_MOVE | SWP_SIZE);
 
       // enable executable attributes
       PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
@@ -177,6 +188,7 @@ switch (msg)
          case IDMEN_LARGESIZE:
             {
                      POINTL         ptlSize = {WIDGET_DIMENSIONS};
+                     ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
 
             if (pcd->wd.ulWindowScale > 1)
                pcd->wd.ulWindowScale = 1;
@@ -186,8 +198,8 @@ switch (msg)
             // resize window
             WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
             pcd->wd.swp.hwnd = HWNDFRAME;
-            pcd->wd.swp.cx   = ptlSize.x + ((pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE);
-            pcd->wd.swp.cy   = ptlSize.y + ((pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE);
+            pcd->wd.swp.cx   = ptlSize.x + ((pcd->wd.ulWindowScale - 1) * ulBitmapSize);
+            pcd->wd.swp.cy   = ptlSize.y + ((pcd->wd.ulWindowScale - 1) * ulBitmapSize);
             WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
 
             // WinInvalidateRect( hwnd, NULL, TRUE);
