@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.13 2004-10-27 13:54:16 cla Exp $
+* $Id: drvtcp.c,v 1.14 2004-10-28 16:50:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -171,13 +171,19 @@ do
       break;
       }
 
-   // set interface address
+   // execute command
+   // enclose in bracketsso that we can use output redirection
+   strcpy( szCommand, "(");
    va_start (arg_ptr, pszCommand);
-   vsprintf( szCommand, pszCommand, arg_ptr);
+   vsprintf( &szCommand[ strlen( szCommand)], pszCommand, arg_ptr);
    va_end (arg_ptr);
-   system( szCommand);
+   strcat( szCommand, " >NUL 2>&1)");
 
-   DPRINTF_IPCONFIG(( "-- executed command: %s\n", szCommand));
+   if (system( szCommand) == EOS2ERR)
+      rc = _doserrno;
+
+   DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand));
+
 
    } while (FALSE);
 
