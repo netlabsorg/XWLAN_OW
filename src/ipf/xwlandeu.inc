@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.52 2005-01-29 20:14:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.53 2005-01-30 22:34:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1140,17 +1140,19 @@ werden hier die Standardsymbole angezeigt):
 .
 Der Statussymbol-Dialog beinhaltet zwei Container, die auf der linken Seite die aktuell
 verwendeten Statussymbole anzeigen, und auf der rechten Seite die Statussymbole aus 
-dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde. 
+dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde. Alle Symbole der 
+rechten Seite, die noch nicht verwendet werden, sind automatisch ausgew„hlt.
 
 Die folgenden Aktionen k”nnen ausgefhrt werden:
 .ul
-- im rechten Container k”nnen die Symbole ausgew„hlt werden, die bernommen
-  werden. Bei Start des Dialogs sind alle Symbole bereits ausgew„hlt, die noch 
-  nicht verwendet werden.
-- alle Statussymbole k”nnen auf die eingebauten Standardsymbole zurckgesetzt
-  werden, indem die Schaltfl„che *[=IDT_IDPBS_DEFAULT]* gedrckt wird
-- alle Statussymbole, die im rechten Container ausgew„hlt sind, k”nnen
-  bernommen werden, indem die Schaltfl„che *[=IDT_IDPBS_APPLY]* gedrckt wird     
+- die Statussymbole der linken Seite werden aktiv, wenn der Dialog beendet wird
+- alle Statussymbole, die im rechten Container ausgew„hlt sind, k”nnen auf die
+  linke Seite bernommen werden, indem die Schaltfl„che *[=IDT_IDPBS_APPLY]* 
+  gedrckt wird     
+- die Symbole der linken Seite k”nnen auf die eingebauten Standardsymbole 
+  zurckgesetzt werden, indem die Schaltfl„che *[=IDT_IDPBS_DEFAULT]* gedrckt wird
+- beide Container k”nnen auf den aktuellen Status des Programms
+  zurckgesetzt werden, indem die Schaltfl„che *[=IDT_IDPBS_UNDO]* gedrckt wird
 
 .. ----------------------------------------
 .3 Zus„tzliche Optionen fr den alleinstehenden [=BASETITLE]

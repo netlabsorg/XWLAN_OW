@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.55 2005-01-29 20:14:31 cla Exp $
+.. $Id: xwlaneng.inc,v 1.56 2005-01-30 22:34:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1104,17 +1104,18 @@ symbols are displayed here):
 The Status Image Dialog contains two containers, displaying
 the set of status images currently used on the left side, and 
 the status images available in the folder being dropped on the [=TITLE] window
-on the right side.
+on the right side. All symbols on the right side that are not yet active,
+are automatically selected.
 
 The following actions can be performed:
 .ul
-- in the right container the symbols can be selected which are to be
-  applied. When the dialog comes up, all symbols are already selected
-  that are not yet active
-- all status images can be reset to the default built-in images 
+- the status images of the left side get active when the dialog is closed
+- all status images selected in the right container can be applied to the 
+  left side by pressing the *[=IDT_IDPBS_APPLY]* pushbutton
+- the status images of the left side can be reset to the default built-in images 
   by pressing the *[=IDT_IDPBS_DEFAULT]* pushbutton
-- all status images selected in the right container can be applied
-  by pressing the *[=IDT_IDPBS_APPLY]* pushbutton
+- both containers can be reset to the current status of the program
+  by pressing the *[=IDT_IDPBS_UNDO]* pushbutton
 
 .. ----------------------------------------
 .3 Additional options for the standalone [=BASETITLE]
