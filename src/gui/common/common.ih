@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.ih,v 1.2 2004-07-02 16:31:12 cla Exp $
+* $Id: common.ih,v 1.3 2004-07-18 18:25:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,7 +24,10 @@
 #ifndef COMMON_IH
 #define COMMON_IH
 
-#define INI_APPNAME                "WifiState"
+#ifndef INI_APPNAME
+// define INI application used for properties
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
+#endif
 
 #ifndef __APPNAME__
 #define __APPNAME__ "WLAN common"
