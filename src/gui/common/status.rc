@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.rc,v 1.4 2005-01-09 18:43:14 cla Exp $
+* $Id: status.rc,v 1.5 2005-01-09 18:47:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,21 +24,21 @@
 #include <status.h>
 #include <status.rch>
 
-BITMAP IDBMP_CONN20         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-20.bmp"
-BITMAP IDBMP_CONN40         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-40.bmp"
-BITMAP IDBMP_CONN60         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-60.bmp"
-BITMAP IDBMP_CONN80         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-80.bmp"
-BITMAP IDBMP_CONN100        "..\\..\\..\\src\\gui\\common\\bmp\\wlan-100.bmp"
-BITMAP IDBMP_CONNNONE       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nonet.bmp"
-BITMAP IDBMP_NOCARD         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nocard.bmp"
-BITMAP IDBMP_NODRIVER       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodriver.bmp"
-BITMAP IDBMP_DISABLED       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-disabled.bmp"
-BITMAP IDBMP_SEARCHING      "..\\..\\..\\src\\gui\\common\\bmp\\wlan-searching.bmp"
-BITMAP IDBMP_SCANNING       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-scanning.bmp"
-BITMAP IDBMP_CONFIGURING    "..\\..\\..\\src\\gui\\common\\bmp\\wlan-configuring.bmp"
-BITMAP IDBMP_NODATAACCESS   "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodataaccess.bmp"
-BITMAP IDBMP_IPDISABLED     "..\\..\\..\\src\\gui\\common\\bmp\\wlan-ipdisabled.bmp"
-BITMAP IDBMP_SCRIPT         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-script.bmp"
+BITMAP 0x8000 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nonet.bmp"
+BITMAP 0x8001 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-20.bmp"
+BITMAP 0x8002 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-40.bmp"
+BITMAP 0x8003 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-60.bmp"
+BITMAP 0x8004 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-80.bmp"
+BITMAP 0x8005 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-100.bmp"
+BITMAP 0x8006 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nocard.bmp"
+BITMAP 0x8007 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodriver.bmp"
+BITMAP 0x8008 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-disabled.bmp"
+BITMAP 0x8009 "..\\..\\..\\src\\gui\\common\\bmp\\wlan-searching.bmp"
+BITMAP 0x800A "..\\..\\..\\src\\gui\\common\\bmp\\wlan-scanning.bmp"
+BITMAP 0x800B "..\\..\\..\\src\\gui\\common\\bmp\\wlan-configuring.bmp"
+BITMAP 0x800C "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodataaccess.bmp"
+BITMAP 0x800D "..\\..\\..\\src\\gui\\common\\bmp\\wlan-ipdisabled.bmp"
+BITMAP 0x800E "..\\..\\..\\src\\gui\\common\\bmp\\wlan-script.bmp"
 
 STRINGTABLE
 BEGIN
