@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.27 2004-10-26 22:09:50 cla Exp $
+* $Id: client.c,v 1.28 2004-10-26 22:23:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -104,22 +104,41 @@ do
    if (!pcd)
       break;
 
-   // load the profile
-   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-   if (rc != NO_ERROR)
-      break;
-
    // format some data
    switch (ulAction)
       {
-      case SCRIPT_ACTION_CONNECT:    pszAction = "CONNECT";    break;
-      case SCRIPT_ACTION_DISCONNECT: pszAction = "DISCONNECT"; break;
+      case SCRIPT_ACTION_CONNECT:
+         pszAction = "CONNECT";
+
+         // (re)set status flags
+         pcd->fStartScriptPending = FALSE;
+         pcd->fCallStopScriptOnDisconnect = TRUE;
+         break;
+
+      case SCRIPT_ACTION_DISCONNECT:
+         pszAction = "DISCONNECT";
+
+         // call disconnect script only if connect script has been run
+         if (!pcd->fCallStopScriptOnDisconnect)
+            {
+            rc = ERROR_INVALID_FUNCTION;
+            break;
+            }
+
+         // reset flag
+         pcd->fCallStopScriptOnDisconnect = FALSE;
+         break;
 
       default:
          rc = ERROR_INVALID_PARAMETER;
          break;
       }
    if (rc!= NO_ERROR)
+      break;
+
+   // load the profile
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+   if (rc != NO_ERROR)
       break;
 
    switch (pdTmp.tcd.ulCfgType)
@@ -1238,10 +1257,7 @@ do
                BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
 
       if ((!fConnectedBefore) && (fConnectedNow))
-         {
-         pcd->fStartScriptPending = FALSE;
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
-         }
       }
 
    }  while (FALSE);
@@ -1540,10 +1556,7 @@ switch (ulTimerId)
 
          // run start script here if not DHCP (else it is called later)
          if ((pcd->fStartScriptPending) && (pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP))
-            {
-            pcd->fStartScriptPending = FALSE;
             _executeScript( pcd, SCRIPT_ACTION_CONNECT);
-            }
          }
 
       if (fUpdateRequired)
