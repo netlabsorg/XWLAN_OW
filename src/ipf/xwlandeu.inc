@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.4 2004-06-21 22:13:08 cla Exp $
+.. $Id: xwlandeu.inc,v 1.5 2004-06-25 18:58:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -166,6 +166,9 @@ Dies sind die Statussymbole, die im
 -
 .bi wlan-20.bmp
 = Verbunden, 1 bis 20% Signalst„rke
+-
+.bi wlan-nodataaccess.bmp
+= Zugriff werweigert, da der [=TITLE] bereits aktiv ist
 
 .. ----------------------------------------
 .3 Mausaktionen

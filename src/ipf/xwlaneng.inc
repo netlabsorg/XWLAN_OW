@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.5 2004-06-21 21:32:37 cla Exp $
+.. $Id: xwlaneng.inc,v 1.6 2004-06-25 18:58:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -163,6 +163,9 @@ These are the status images being displayed in the
 -
 .bi wlan-20.bmp
 = connected, 1 to 20% signal
+-
+.bi wlan-nodataaccess.bmp
+= Access denied, because [=TITLE] is already active
 
 .. ----------------------------------------
 .3 Mouse Actions
