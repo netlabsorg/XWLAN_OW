@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.46 2004-10-31 01:34:50 cla Exp $
+* $Id: client.c,v 1.47 2004-10-31 16:50:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,17 +39,17 @@
 // headers of this dir
 #include <common.h>
 
+#define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+
 // --------------------------------------------------------------------------
 
-#ifdef DEBUG
+#ifdef DEBUG_1
 #define DPRINTF_ACTIVATION(p) printf p
 #define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_ACTIVATION(p)
 #define DPRINTF_IPCONFIG(p)
 #endif
-
-// --------------------------------------------------------------------------
 
 #if 0
 #define DPRINTF_STATUSCHECK(p) printf p
@@ -134,6 +134,15 @@ do
    if (!pcd)
       break;
 
+   // no script may be running
+   // exit with error, this will delay execution until later
+   if (pcd->tidScript)
+      {
+      DPRINTF(( "_executeScript: script already running,  tid is %u\n", (pcd->tidScript)));
+      rc = ERROR_ACCESS_DENIED;
+      break;
+      }
+
    // format some data
    switch (ulAction)
       {
@@ -198,8 +207,15 @@ do
             szIpAddress,
             szIpNetmask);
 
+   // enter a value for TID to block everything else
+   // (creating the thread may take a while)
+   pcd->tidScript = -1;
+   REDRAW;
+
+   DPRINTF(( "_executeScript: starting thread for %s\n", pszAction));
+
    // launch the script
-   rc = ExecuteScript( pcd->szScriptPath, ulAction, szVar);
+   rc = ExecuteScript( pcd->szScriptPath, &pcd->tidScript, ulAction, szVar);
    } while (FALSE);
 
 return rc;
@@ -995,11 +1011,22 @@ do
       break;
       }
 
-   // bail out of no driver found
+   // bail out, if no driver found
    if (!pcd->fDriverInstalled)
       {
       pcd->ulStatus = WLAN_STATUS_NOTINSTALLED;
       pcd->ulSignal = WLAN_SIGNAL_NODRIVER;
+      break;
+      }
+
+   // bail out, if script is active
+   if (pcd->tidScript)
+      {
+      ulOldSignal = pcd->ulSignal;
+      pcd->ulStatus = WLAN_STATUS_SCRIPT;
+      pcd->ulSignal = WLAN_SIGNAL_SCRIPT;
+      if (ulOldSignal != pcd->ulSignal)
+         REDRAW;
       break;
       }
 
@@ -1525,7 +1552,7 @@ do
       WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE, pcd->pd.ulScanIntervalSeconds * 1000);
 
       pcd->fProfileScanActive = TRUE;
-      WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+      REDRAW;
       }
 
    } while (FALSE);
@@ -1545,7 +1572,7 @@ do
 
    WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE);
    pcd->fProfileScanActive = FALSE;
-   WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+   REDRAW;
 
    } while (FALSE);
 
@@ -1942,7 +1969,7 @@ switch (ulTimerId)
       if (fUpdateRequired)
          {
          // update main widget
-         WinInvalidateRect( hwnd, NULL, TRUE);
+         REDRAW;
          }
 
       // if we have a conflict, launch popup
