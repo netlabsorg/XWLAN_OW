@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.2 2004-10-19 13:59:13 cla Exp $
+* $Id: drvtcp.h,v 1.3 2004-10-19 19:06:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -63,6 +63,8 @@ PSZ WLanGetAscIpLabel( ULONG ulIpAddress);
 ULONG WLanGetNumIpLabel( PSZ pszIpLabel);
 BOOL WLanIsIpLabelValid( PSZ pszIpLabel);
 APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen);
+
+APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface);
 
 #endif // DRVTCP_H
 

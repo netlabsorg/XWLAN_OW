@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.4 2004-10-19 14:29:12 cla Exp $
+* $Id: drvtcp.c,v 1.5 2004-10-19 19:06:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,7 +21,8 @@
 *
 ****************************************************************************/
 
-#define USE_DYNAMICLINKAGE 0
+#define COMPILE_PRINTCOMMANDS     0
+#define COMPILE_USEDYNAMICLINKAGE 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -56,7 +57,7 @@
 
 // ----------------------------------------------------------------------
 
-#if 0
+#if COMPILE_PRINTCOMMANDS
 #define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_IPCONFIG(p)
@@ -122,7 +123,7 @@ static   PFNIOCTL       pfnIOCTL      = NULL;
 static   PFNINET_ADDR   pfnINET_ADDR  = NULL;
 static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
 
-#if USE_DYNAMICLINKAGE
+#if COMPILE_USEDYNAMICLINKAGE
 #define socket    pfnSOCKET
 #define soclose   pfnSOCLOSE
 #define sock_init pfnSOCK_INIT
@@ -131,11 +132,12 @@ static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
 #define inet_ntoa pfnINET_NTOA
 #endif
 
+
 // --------------------------------------------------------------------------
 
 static BOOL _isApiInterfaceInitialized( VOID)
 {
-#if USE_DYNAMICLINKAGE
+#if COMPILE_USEDYNAMICLINKAGE
 
          BOOL           fIsInitialized = FALSE;
 
@@ -176,11 +178,36 @@ do
    system( szCommand);
 
    DPRINTF_IPCONFIG(( "-- executed command: %s\n", szCommand));
+   DosSleep( 100L);
 
 
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _unconfigureIpInterface( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // tear interface down
+   _executeCommand( "ifconfig lan%u down", ulInterface);
+
+   // delete inferface
+   _executeCommand( "ifconfig lan%u delete", ulInterface);
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
 }
 
 // --------------------------------------------------------------------------
@@ -218,133 +245,13 @@ do
       }
 
    // tear interface down
-   _executeCommand( "ifconfig lan%u down", ulInterface);
+   _unconfigureIpInterface( ulInterface);
 
    // set interface address
    _executeCommand( "ifconfig lan%u %s netmask %s",
                     ulInterface, szIpAddress, szNetmask);
 
    // interface configured
-   fResult = TRUE;
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-static BOOL _unconfigureIpInterface( ULONG ulInterface)
-{
-
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-
-do
-   {
-   // tear interface down
-   _executeCommand( "ifconfig lan%u down", ulInterface);
-
-   // delete inferface
-   _executeCommand( "ifconfig lan%u delete", ulInterface);
-
-   // interface configured
-   fResult = TRUE;
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-static APIRET _killProcess( PSZ pszExename)
-{
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-
-         HPROCSTAT      hp = NULLHANDLE;
-         ULONG          ulTotalPidCount;
-         PPID           ppidList = NULL;
-         PPID           ppid;
-         PROCESSINFO    pi;
-         PSZ            pszFilename;
-
-do
-   {
-   // check parms
-   if ((!pszExename) ||
-       (!*pszExename))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // first of all kill DHCP client daemon process
-   rc = WtkInitializeProcessStatus( &hp, 0);
-   if (rc != NO_ERROR)
-      break;
-
-   // retrieve number of all processes
-   rc = WtkEnumProcessChilds( hp, WTK_PROCESS_ENUMALL, NULL, &ulTotalPidCount);
-   if (rc != NO_ERROR)
-      break;
-
-   // get memory for complete list
-   ppidList  = malloc( sizeof( PID) * ulTotalPidCount);
-   if (!ppidList)
-      break;
-   memset( ppidList, 0, sizeof( PID) * ulTotalPidCount);
-
-   // get all process ids
-   WtkEnumProcessChilds( hp, WTK_PROCESS_ENUMALL, ppidList, &ulTotalPidCount);
-
-   for (i = 0,  ppid = ppidList; i < ulTotalPidCount; i++, ppid++)
-      {
-      // get name of process
-      rc = WtkQueryProcessDetails( hp, *ppid, &pi, NULL);
-      if (rc != NO_ERROR)
-         continue;
-
-      pszFilename = WtkFilespec( pi.szFullname, WTK_FILESPEC_NAME);
-      if (!pszFilename)
-         continue;
-
-      if (!stricmp( pszExename, pszFilename))
-         {
-         rc = WtkKillProcess( hp, *ppid, TRUE);
-         DosSleep( 100L);
-         }
-      }
-
-
-   } while (FALSE);
-
-// cleanup
-if (hp) WtkTerminateProcessStatus( hp);
-if (ppidList) free( ppidList);
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-static BOOL _requestDhcpLease( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-
-do
-   {
-   // kill process
-   rc = _killProcess( "DHCPCD.EXE");
-
-   // tear interface down - will be launched by DHCP client 
-   _executeCommand( "ifconfig lan%u down", ulInterface);
-
-   // request DHCP lease
-   _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
-
    fResult = TRUE;
 
    } while (FALSE);
@@ -361,17 +268,11 @@ static BOOL _releaseDhcpLease( ULONG ulInterface)
 
 do
    {
-   // we cannot truly give up DHCP lease, as we don't know if the last
-   // DHCP lease was fetched for "our" interface
-   // so we kill the client daemon and remove the interface
-   // disadvantage: the DHCP server does not know that we intended
-   //               to give up the lease
+   // give up current lease
+   _executeCommand( "dhcpmon /l");
 
-// // kill process
-// rc = _killProcess( "DHCPCD.EXE");
-
-   // disable interface
-   _unconfigureIpInterface( ulInterface);
+   // terminate DHCP client
+   _executeCommand( "dhcpmon /t");
 
    fResult = TRUE;
 
@@ -380,6 +281,89 @@ do
 return fResult;
 }
 
+// --------------------------------------------------------------------------
+
+static BOOL _requestDhcpLease( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // release lease
+   _releaseDhcpLease( ulInterface);
+
+   // request DHCP lease
+   _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static ULONG _getInterfaceItem( ULONG ulInterface, ULONG ulRequestCode)
+{
+         ULONG          ulItem;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         struct sockaddr_in sa_in;
+         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
+
+do
+   {
+   // checkparms
+   if (ulInterface > 9)
+      break;
+
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // get socket
+   DPRINTF_APITRY(( "-- try sock_init\n"));
+   sock_init();
+   DPRINTF_APITRY(( "-- done sock_init\n"));
+
+   DPRINTF_APITRY(( "-- try socket\n"));
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   DPRINTF_APITRY(( "-- done socket\n"));
+   if (usSocket == -1)
+      break;
+
+   // get interface address
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+
+   DPRINTF_APITRY(( "-- try ioctl\n"));
+   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
+   DPRINTF_APITRY(( "-- done ioctl\n"));
+
+   if (rc != 0)
+      break;
+
+   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+   ulItem = psa_in->sin_addr.s_addr;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   {
+   DPRINTF_APITRY(( "-- try soclose\n"));
+   soclose( usSocket);
+   DPRINTF_APITRY(( "-- done soclose\n"));
+   }
+return ulItem;
+}
 // --------------------------------------------------------------------------
 
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface)
@@ -736,7 +720,10 @@ do
    {
    // checkparms
    if (ulInterface > 9)
+      {
+      rc = ERROR_INVALID_PARAMETER;
       break;
+      }
 
    // check if API is linked already
    if (!_isApiInterfaceInitialized())
@@ -787,6 +774,55 @@ if (usSocket)
    soclose( usSocket);
    DPRINTF_APITRY(( "-- done soclose\n"));
    }
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         ULONG          ulNetAddress;
+         ULONG          ulCheckNetAddress;
+do
+   {
+   // check parms
+   if ((ulInterface > 9) ||
+       (!pulConflictingInterface))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   *pulConflictingInterface = -1;
+
+   // determine net part of address of interface to check
+   ulNetAddress = _getInterfaceItem( ulInterface, SIOCGIFADDR) &
+                  _getInterfaceItem( ulInterface, SIOCGIFNETMASK);
+
+   // now compare with all other interfaces
+   for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
+      {
+      // don't check the specified interface
+      if (ulInterface == i)
+         continue;
+
+      // interface must be available
+      if (!WLanIsIpInterfaceAvailable( i))
+         continue;
+
+      // determine net address part for interface to check
+      ulCheckNetAddress = _getInterfaceItem( i, SIOCGIFADDR) &
+                          _getInterfaceItem( i, SIOCGIFNETMASK);
+      if (ulNetAddress == ulCheckNetAddress)
+         {
+         rc = ERROR_SHARING_VIOLATION;
+         *pulConflictingInterface = i;
+         }
+      }
+
+   } while (FALSE);
+
 return rc;
 }
 
