@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.2 2004-06-25 17:49:50 cla Exp $
+* $Id: instwgt.cmd,v 1.3 2004-11-24 21:38:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -164,6 +164,16 @@ FileExist: PROCEDURE
 
  RETURN(STREAM(Filename, 'C', 'QUERY EXISTS') > '');
 
+/* ------------------------------------------------------------------------- */
+MakePath: PROCEDURE EXPOSE (GlobalVars)
+ PARSE ARG PathName;
+
+ PARSE SOURCE . . CallName
+ FileName = SUBSTR( CallName, LASTPOS( '\', CallName) + 1);
+ 'XCOPY' CallName PathName'\' Redirection;
+ rcx = SysFileDelete( PathName'\'FileName);
+ RETURN( rc);
+
 /* ========================================================================= */
 GetHlpFile: PROCEDURE
  PARSE ARG Path, Stem, Language;
@@ -242,7 +252,7 @@ PARSE ARG SourceDir, TargetDir;
 
           /* path not found, directory does not exist */
           WHEN (rc = ERROR.PATH_NOT_FOUND) THEN
-             rcx = SysMkDir( FinalTargetDir);
+             rcx = MakePath( FinalTargetDir);
 
           /* access problems - abort */
           WHEN (rc = ERROR.ACCESS_DENIED) THEN LEAVE;
