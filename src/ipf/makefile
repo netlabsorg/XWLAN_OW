@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.6 2005-01-02 00:03:08 cla Exp $
+# $Id: makefile,v 1.7 2005-01-21 19:12:22 cla Exp $
 #
 # ===========================================================================
 #
@@ -71,7 +71,7 @@ PANEL=Wireless
 !endif
 
 # --- extend include path for bitmaps etc
-INCLUDE=common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\script\samples;$(INCLUDE)
+INCLUDE=common;..\nls\common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\script\samples;$(INCLUDE)
 
 # --- generic pseudotargets
 
