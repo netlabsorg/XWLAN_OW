@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.4 2004-07-18 18:27:33 cla Exp $
+* $Id: commoneng.rch,v 1.5 2004-07-20 19:10:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -73,6 +73,9 @@
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Selection of TCP/IP interface"
 #define IDT_IDTXT_IPINTERFACE               "TCP/IP interface to use"
+#define IDT_IDTXT_IPWARNING                 "Warning: when using IP configuration, no other " \
+                                            "TCP/IP interface than used by the selected "    \
+                                            "Wireless LAN device must be specified!"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Errorhandling"
 #define IDT_IDGRP_NOTIFYSETUP               "Error Notification"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.4 2004-07-18 18:27:33 cla Exp $
+* $Id: commondeu.rch,v 1.5 2004-07-20 19:10:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -73,6 +73,9 @@
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Auswahl der TCP/IP-Schnittstelle"
 #define IDT_IDTXT_IPINTERFACE               "Zu verwendende TCP/IP-Schnittstelle"
+#define IDT_IDTXT_IPWARNING                 "Warnung: Wenn die TCP/IP-Konfiguration verwendet wird, " \
+                                            "darf keine andere TCP/IP-Schnittstelle ausgew„hlt werden als diese, " \
+                                            "die von der Wireless LAN-Einheit verwendet wird!"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Fehlerbehandlung"
 #define IDT_IDGRP_NOTIFYSETUP               "Fehlerbenachrichtigung"

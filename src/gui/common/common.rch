@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.4 2004-07-18 18:27:32 cla Exp $
+* $Id: common.rch,v 1.5 2004-07-20 19:10:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -86,6 +86,7 @@
 #define IDGRP_TCPIPSELECT              0x3401
 #define IDTXT_IPINTERFACE              0x3402
 #define IDCBX_IPINTERFACE              0x3403
+#define IDTXT_IPWARNING                0x3404
 
 #define IDDLG_PROPERTIES_PAGEERROR     0x3500
 #define IDGRP_NOTIFYSETUP              0x3501
