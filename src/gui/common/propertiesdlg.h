@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.h,v 1.1 2004-06-21 20:39:24 warped Exp $
+* $Id: propertiesdlg.h,v 1.2 2004-10-27 11:07:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,10 @@ typedef struct _PROPERTIESDLGDATA {
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
          BOOL           fTcpCfgChanged;
+
+         BOOL           fDriverChanged;
+         CHAR           szNewDriverName[ 20];
+
          PDRIVERLIST    pdl;
          PROPERTIESDATA pd;
 } PROPERTIESDLGDATA, *PPROPERTIESDLGDATA;

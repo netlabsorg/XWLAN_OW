@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.33 2004-10-27 10:21:23 cla Exp $
+* $Id: client.c,v 1.34 2004-10-27 11:07:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -346,34 +346,6 @@ return;
 
 // --------------------------------------------------------------------------
 
-HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
-{
-         HEV            hev = NULLHANDLE;
-         APIRET         rc = NO_ERROR;
-         CHAR           szSemName[ _MAX_PATH];
-
-do
-   {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName))
-      break;
-
-   // assemble sem name and try to create it
-   sprintf( szSemName, pszSemNameMask, pszDriverName);
-   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
-   if (rc != NO_ERROR)
-      hev = NULLHANDLE;
-
-// printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
-
-   } while (FALSE);
-
-return hev;
-}
-
-// --------------------------------------------------------------------------
-
 static HEV _getExclusiveProfilesAccess( VOID)
 {
          HEV            hev = NULLHANDLE;
@@ -395,7 +367,6 @@ do
 return hev;
 }
 
-// --------------------------------------------------------------------------
 
 static VOID _releaseExclusiveAccess( HEV hev)
 {
@@ -405,11 +376,6 @@ if (hev)
    rc = DosCloseEventSem( hev);
 
 // printf( "_releaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
-}
-
-VOID ClientReleaseExclusiveDriverAccess( HEV hev)
-{
-_releaseExclusiveAccess( hev);
 }
 
 // --------------------------------------------------------------------------
@@ -510,6 +476,88 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
+{
+         HEV            hev = NULLHANDLE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szSemName[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // assemble sem name and try to create it
+   sprintf( szSemName, pszSemNameMask, pszDriverName);
+   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
+   if (rc != NO_ERROR)
+      hev = NULLHANDLE;
+
+// printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+
+   } while (FALSE);
+
+return hev;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientReleaseExclusiveDriverAccess( HEV hev)
+{
+_releaseExclusiveAccess( hev);
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _accessDriver( PSZ pszDriverName, PHFILE phfileDriver, PHEV phevDriverAccess)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName)||
+       (!phfileDriver)  ||
+       (!phevDriverAccess))
+      break;
+   *phfileDriver = NULLHANDLE;
+   *phevDriverAccess = NULLHANDLE;
+
+   // try to get exclusive driver access to keep that driver open
+   *phevDriverAccess = ClientGetExclusiveDriverAccess( pszDriverName);
+   if (*phevDriverAccess)
+      {
+      // open new driver
+      *phfileDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+      if (*phfileDriver == WLAN_NODRIVER)
+         {
+         // make sure to release access here
+         ClientReleaseExclusiveDriverAccess( *phevDriverAccess);
+         *phevDriverAccess = NULLHANDLE;
+
+         rc = ERROR_FILE_NOT_FOUND;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _releaseDriver( HFILE hfileDriver, HEV hevDriverAccess)
+{
+WLanCloseDriver( hfileDriver);
+ClientReleaseExclusiveDriverAccess( hevDriverAccess);
 }
 
 // --------------------------------------------------------------------------
@@ -756,10 +804,13 @@ return;
 
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
 {
+         APIRET         rc = NO_ERROR;
          ULONG          ulResult;
          PROPERTIESDLGDATA pdd;
          PPROPERTIESDLGDATA ppdd = &pdd;
 
+         HFILE          hfileDriver = NULLHANDLE;
+         HEV            hevDriverAccess = NULLHANDLE;
 do
    {
    // check parms
@@ -778,6 +829,24 @@ do
 
    // copy back result
    memcpy( &pcd->pd, &pdd.pd, sizeof( PROPERTIESDATA));
+
+   // has driver changed ?
+   if ((pdd.fDriverChanged) && (pdd.szNewDriverName[ 0]))
+      {
+      rc = _accessDriver( pdd.szNewDriverName, &hfileDriver, &hevDriverAccess);
+      if (rc == NO_ERROR)
+         {
+         // give up old driver
+         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
+
+         // switch status to new driver here
+         pcd->hfileDriver = hfileDriver;
+         pcd->hevDriverAccess = hevDriverAccess; 
+         strcpy( pcd->pd.szDriverName, pdd.szNewDriverName);
+         }
+      }
+
+   // write back current properties
    WriteProperties( &pcd->pd);
 
    // if TCP/IP related config changed, we need a reconfiguration

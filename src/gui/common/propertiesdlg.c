@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.4 2004-10-27 10:20:14 cla Exp $
+* $Id: propertiesdlg.c,v 1.5 2004-10-27 11:07:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -217,6 +217,7 @@ switch( SHORT1FROMMP( mp1))
                   DRIVERREVDATA  drd;
                   CHAR           szText[ _MAX_PATH];
                   HFILE          hfileDriver;
+                  HEV            hevDriverAccess;
 
          // get current selected drivername
          ulItem = QUERYSELECTION( hwnd, IDCBX_DRVSELECT, LIT_FIRST);
@@ -260,6 +261,10 @@ switch( SHORT1FROMMP( mp1))
             }
          sprintf( &szText[ strlen( szText)], "(0x%04x)", drd.ulCapabilities);
          SETTEXTVALUE( hwnd, IDSTA_DEVCAP, szText);
+
+         // store name of new driver for to be accessed on close of the notebook
+         psdd->fDriverChanged = strcmp( pszDriverName, psdd->pd.szDriverName);
+         strcpy( psdd->szNewDriverName, (psdd->fDriverChanged) ? pszDriverName : "");
          }
       break; // case IDCBX_DRVSELECT:
 
