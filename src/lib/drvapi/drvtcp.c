@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.8 2004-10-19 21:51:41 cla Exp $
+* $Id: drvtcp.c,v 1.9 2004-10-25 20:56:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -750,6 +750,77 @@ do
 
    DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, SIOCGIFADDR , (PSZ)&ifreq, sizeof( ifreq));
+   DPRINTF_APITRY(( "-- done ioctl\n"));
+
+   if (rc != 0)
+      break;
+
+   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+   pszAddr = WLanGetAscIpLabel( psa_in->sin_addr.s_addr);
+
+   // check buffer, hand over result
+   if (strlen( pszAddr) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+   strcpy( pszBuffer, pszAddr);
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   {
+   DPRINTF_APITRY(( "-- try soclose\n"));
+   soclose( usSocket);
+   DPRINTF_APITRY(( "-- done soclose\n"));
+   }
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         PSZ            pszAddr;
+
+do
+   {
+   // checkparms
+   if (ulInterface > 9)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // get socket
+   DPRINTF_APITRY(( "-- try sock_init\n"));
+   sock_init();
+   DPRINTF_APITRY(( "-- done sock_init\n"));
+
+   DPRINTF_APITRY(( "-- try socket\n"));
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   DPRINTF_APITRY(( "-- done socket\n"));
+   if (usSocket == -1)
+      break;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+
+   DPRINTF_APITRY(( "-- try ioctl\n"));
+   rc = ioctl( usSocket, SIOCGIFNETMASK, (PSZ)&ifreq, sizeof( ifreq));
    DPRINTF_APITRY(( "-- done ioctl\n"));
 
    if (rc != 0)
