@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.7 2004-10-22 21:08:36 cla Exp $
+* $Id: xwlan.c,v 1.8 2004-10-31 00:52:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -113,7 +113,7 @@ WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_ACTIVATE, (MPARAM)fEnable, 0);
 // --------------------------------------------------------------------------
 
 static VOID _updateTooltipText( HWND hwnd, PXCENTERWIDGET pWidget, PCLIENTDATA pcd)
-{ 
+{
 if (_isMouseOverWindow( hwnd))
    {
    ClientDetermineTooltipText( pcd, szTTip, sizeof( szTTip));
@@ -348,6 +348,9 @@ else
 
    // return no. of classes in this DLL (one here):
    ulClassCount = 1;
+
+   // initialize dynamically linked IP interface for our driver lib
+   WLanIpApiInitialize();
    }
 
    FUNCEXIT;
@@ -360,6 +363,8 @@ VOID EXPENTRY WgtUnInitModule(VOID)
 {
 
    FUNCEXIT;
+
+WLanIpApiTerminate();
 }
 
 // --------------------------------------------------------------------------

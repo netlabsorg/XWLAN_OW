@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2004-10-29 20:56:24 cla Exp $
+# $Id: makefile,v 1.3 2004-10-31 00:52:57 cla Exp $
 #
 # ===========================================================================
 #
@@ -54,7 +54,6 @@ PMPRINTF=1
 LXLITE=1
 
 EXTLIBS=wpstk
-EXTLIBS=wpstk so32dll tcp32dll
 
 # include main definitions
 BASEDIR=..\..\..
