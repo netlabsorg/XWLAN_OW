@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.12 2004-08-13 18:57:15 cla Exp $
+.. $Id: xwlaneng.inc,v 1.13 2004-08-13 20:49:26 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -37,10 +37,6 @@ The [=TITLE] is available both as a XCenter Widget as well as a standalone progr
 If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
 or better) is installed, the usage of the XCenter Widget is recommended because of
 the better integration into the user interface.
-
-Currently connection profiles read and stored with the [=TITLE] 
-[.IDPNL_WIFISTATE with few exceptions are downwards compatible]
-to those of the older application *WifiState*, being part of some Wireless LAN driver packages.
 
 [=TOPICS]
 .su 1
@@ -612,24 +608,21 @@ context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widg
 .. ----------------------------------------
 .an IDPNL_WIFISTATE
 .
-With the current version of the [=TITLE], connection profiles are read and stored
-the same way as the older application *WifiState* did, but with the following exceptions:
-.ul
-- the following settings are stored by the [=TITLE], but are not used by *WifiState*
-.ul compact
-  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
-  - the attribute *[=IDT_IDCHB_INCLUDEINSCAN]* within the
-    [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION connection properties]
-.el
+With the current version of the [=TITLE], connection profiles are not anylonger read and stored
+the way as the older application *WifiState* did.
 
-.at fc=red
-[=NOTE]
-.ul compact
-- make sure that you do not use *WifiState* and the [=TITLE] at the same time, as 
-  *WifiState* does not request exclusive access to the connection profile data, like the
-  XCenter Widget version and the standalone program version of the [=TITLE] do in order
-  to prevent concurrent data access.
-.at
+On the other hand connection profiles exported by the version 1.02 of the [=TITLE] can be imported
+by the current version. As a result the connection profiles of *WifiState* can be moved to the current
+version of [=TITLE] as follows:
+.ol
+- export all required connection profiles by the [=TITLE] V1.02, either by the *XCenter* widget 
+  version or the standalone executable, where you store each connection profile into
+  a different file named ***.wlp*.
+.
+  Make sure that neither any instance of *WifiState* nor any other
+  instance of the [=TITLE] is active at that time.
+- launch the current version of the [=TITLE] and import from all previously exported 
+  connection profiles.
 
 .. ----------------------------------------
 .2 Limitations
@@ -671,6 +664,11 @@ The current version of [=TITLE] has the following limitations:
 _*New:*_
 .ul
 - the [=TITLE] now can handle more than four connection profiles.
+.at fc=red
+  Connection profiles read and stored with the [=TITLE] therefore are not anylonger
+  [.IDPNL_WIFISTATE downwards compatible] to those of the older application *WifiState*,
+  being part of some Wireless LAN driver packages.
+.at
 - the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
   not have the same IP address as after the last successful DHCP configuration.
 - the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
