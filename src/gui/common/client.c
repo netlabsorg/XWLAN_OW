@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.93 2005-02-20 18:28:51 cla Exp $
+* $Id: client.c,v 1.94 2005-02-20 18:31:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -1720,6 +1720,7 @@ do
    memset( &pdd, 0, sizeof( pdd));
    pdd.hmodResource      = pcd->hmodResource;
    memcpy( &pdd.pd, &pcd->pd, sizeof( PROPERTIESDATA));
+   memcpy( &pdd.sbflOrg, &pcd->pd.sbfl, sizeof( STATUSBITMAPFILELIST));
    pdd.pszHelpLibrary    = pcd->szHelpLibrary;
    pdd.pszInfLibrary     = pcd->szInfLibrary;
    pdd.pdl               = pcd->pdl;
@@ -1753,6 +1754,10 @@ do
    // if bitmap size setting has changed, reload bitmaps
    if (ulBitmapStyleTmp != pcd->pd.ulBitmapStyle)
       _changeDisplaySize( hwnd, pcd, pcd->pd.ulBitmapStyle);
+
+   // if bitmaps have changed, update !
+   if (pdd.fBitmapsChanged)
+      _changeDisplayBitmaps( hwnd, pcd, &pdd.pd.sbfl);
 
    } while (FALSE);
 

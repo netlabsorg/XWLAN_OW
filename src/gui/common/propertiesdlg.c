@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.28 2005-02-20 17:13:54 cla Exp $
+* $Id: propertiesdlg.c,v 1.29 2005-02-20 18:31:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -303,7 +303,13 @@ switch( SHORT1FROMMP( mp1))
       // launch dialog
       fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
       if ((fResult) && (dd.lReturn == DID_OK))
-         ClientPerformManipulationAction( psdd->pcd, dd.szFullDir);
+         {
+         if (ClientDetermineNewBitmapSet( psdd->pcd, dd.szFullDir, &psdd->pd.sbfl, &psdd->pd.sbfl)) 
+            {
+            psdd->fBitmapsChanged = TRUE;
+            StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
+            }
+         }
       }
       break;
        
@@ -545,6 +551,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:
+      memcpy( &psdd->pd.sbfl, &psdd->sbflOrg, sizeof( STATUSBITMAPFILELIST));
       StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
       break;
 

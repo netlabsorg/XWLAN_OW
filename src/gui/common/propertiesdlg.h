@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.h,v 1.4 2005-02-20 15:53:11 cla Exp $
+* $Id: propertiesdlg.h,v 1.5 2005-02-20 18:31:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,7 @@ typedef struct _PROPERTIESDLGDATA {
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
          BOOL           fTcpCfgChanged;
+         BOOL           fBitmapsChanged;
 
          BOOL           fDriverChanged;
          CHAR           szNewDriverName[ 20];
@@ -42,6 +43,9 @@ typedef struct _PROPERTIESDLGDATA {
          PDRIVERLIST    pdl;
          PROPERTIESDATA pd;
          PCLIENTDATA    pcd;
+
+         STATUSBITMAPFILELIST sbflOrg;
+
 } PROPERTIESDLGDATA, *PPROPERTIESDLGDATA;
 
 ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd);
