@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.5 2004-10-25 19:09:43 cla Exp $
+# $Id: makefile,v 1.6 2005-01-16 15:56:25 cla Exp $
 #
 # ===========================================================================
 #
@@ -30,6 +30,7 @@ $(BINDIR)\pmhelper.obj \
 $(BINDIR)\profile.obj \
 $(BINDIR)\legacyprf.obj \
 $(BINDIR)\status.obj \
+$(BINDIR)\statusbmpcnr.obj \
 $(BINDIR)\profiledlg.obj \
 $(BINDIR)\properties.obj \
 $(BINDIR)\propertiesdlg.obj \
