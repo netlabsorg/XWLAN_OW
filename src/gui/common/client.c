@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.24 2004-10-25 21:21:29 cla Exp $
+* $Id: client.c,v 1.25 2004-10-26 21:27:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -672,10 +672,9 @@ do
    if (pcd->pd.szProfileName[ 0])
       {
       // if activation fails, reset name of current profile
-      if (!ClientActivateCurrentProfile( pcd))
+      if (!ClientActivateProfile( pcd, NULL))
          pcd->pd.szProfileName[ 0] = 0;
       }
-
 
    // en/disable radio
    if (pcd->fRadioControlable)
@@ -895,7 +894,7 @@ if (hps)
 
 // --------------------------------------------------------------------------
 
-BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd)
+BOOL ClientActivateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -907,11 +906,19 @@ do
    if (!pcd)
       break;
 
+   // if no new profile given, just reload the current ont
+   if (!pszNewProfileName)
+      pszNewProfileName = pcd->pd.szProfileName;
+
    // load the profile
-   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-   DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pcd->pd.szProfileName,  rc));
+   rc = LoadProfile( pszNewProfileName, &pdTmp);
+   DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pszNewProfileName,  rc));
    if (rc != NO_ERROR)
       break;
+
+   // stop pending scripts
+   pcd->fStartScriptPending = FALSE;
+   pcd->fIpConfigPending = FALSE;
 
    // write data to card
    rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
@@ -926,13 +933,18 @@ do
    pcd->usEncType     = pdTmp.ed.usEncType;
    pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
 
-   // store data
-   fResult = WriteProperties( &pcd->pd);
 
    // configure TCP/IP interface when signal is ok
    pcd->fIpConfigPending = TRUE;
 
-   // execute start script when possible
+   // execute stop script
+   _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
+
+   // save new profile name
+   strcpy( pcd->pd.szProfileName, pszNewProfileName);
+   fResult = WriteProperties( &pcd->pd);
+
+   // execute start script when connection has been established
    pcd->fStartScriptPending = TRUE;
 
    } while (FALSE);
@@ -940,7 +952,7 @@ do
 // audio error notification
 if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
    {
-   DPRINTF(( "ClientActivateCurrentProfile: error loading profile, rc=%u\n", rc));
+   DPRINTF(( "ClientActivateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
    WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
 
@@ -958,7 +970,7 @@ BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
          BOOL           fOneInAutoScan = FALSE;
 
          PROFILEDATA    pdTmp;
-         CHAR           szOldProfileName[ PROFILE_NAME_MAXLEN + 1];
+         CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 do
    {
@@ -966,17 +978,15 @@ do
    if (!pcd)
       break;
 
-   // save name of old profile
-   strcpy( szOldProfileName,  pcd->pd.szProfileName);
-
    // check which other profile is inlcuded in scan
+   strcpy( szNewProfileName, pcd->pd.szProfileName);
    while (!fNewIdFound)
       {
       // select next profile
-      _getNextProfile( pcd->pd.szProfileName, sizeof( pcd->pd.szProfileName));
+      _getNextProfile( szNewProfileName, sizeof( szNewProfileName));
 
       // check if profile is available
-      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+      rc = LoadProfile( szNewProfileName, &pdTmp);
       if (rc != NO_ERROR)
          continue;
 
@@ -984,7 +994,7 @@ do
          fOneInAutoScan  = TRUE;
 
       // bail out, if we reached the current ID again
-      if (!strcmp( pcd->pd.szProfileName, szOldProfileName))
+      if (!strcmp( pcd->pd.szProfileName, szNewProfileName))
          {
          if (fAutomaticSelection)
             {
@@ -1003,7 +1013,7 @@ do
       if (fAutomaticSelection)
          {
          // check for retries - if all done, exit scan
-         if (!strcmp( pcd->pd.szProfileName, pcd->szFirstProfileName))
+         if (!strcmp( szNewProfileName, pcd->szFirstProfileName))
             {
             if (pcd->ulScanRetriesLeft)
                {
@@ -1025,8 +1035,8 @@ do
       fNewIdFound = TRUE;
 
       // use this profile as old one, if none was given
-      if (!szOldProfileName[ 0])
-         strcpy( szOldProfileName,  pcd->pd.szProfileName);
+      if (!pcd->pd.szProfileName[ 0])
+         strcpy( pcd->pd.szProfileName, szNewProfileName);
       }
 
    // bail out, if no other profile is included for scan
@@ -1038,13 +1048,9 @@ do
       }
 
    // update profile
-   fResult = ClientActivateCurrentProfile( pcd);
+   fResult = ClientActivateProfile( pcd, szNewProfileName);
 
    } while (FALSE);
-
-// on error store back old id
-if ((!fResult) && (pcd))
-   strcpy( pcd->pd.szProfileName, szOldProfileName);
 
 // audio error notification
 if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
@@ -1310,27 +1316,20 @@ return TRUE;
 BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
 {
 
-         CHAR           szOldProfileName[ PROFILE_NAME_MAXLEN + 1];
+         CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 // check range for menu items realted to profiles
 if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
     (ulCommandId <  IDMEN_RANGE_PROFILE_END))
    {
-   // save name of old profile
-   strcpy( szOldProfileName,  pcd->pd.szProfileName);
-
    // read name of new profile from menu
-   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, pcd->pd.szProfileName);
+   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
    // let the status bitmap be updated
    pcd->fIpInterfaceDisabled = FALSE;
 
    // load the selected profile and write it to the card
-   if (!ClientActivateCurrentProfile( pcd))
-      {
-      // reset profile name
-      strcpy( pcd->pd.szProfileName, szOldProfileName);
-      }
+   ClientActivateProfile( pcd, szNewProfileName);
 
    return TRUE;
    }
@@ -1395,7 +1394,7 @@ switch (ulCommandId)
 
          // now reload current profile
          strcpy( pcd->pd.szProfileName, sdd.szProfileName);
-         ClientActivateCurrentProfile( pcd);
+         ClientActivateProfile( pcd, NULL);
          }
 
       // cleanup

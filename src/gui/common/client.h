@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.11 2004-10-25 21:21:30 cla Exp $
+* $Id: client.h,v 1.12 2004-10-26 21:27:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -150,7 +150,7 @@ VOID  ClientStopProfilesScan( PCLIENTDATA pcd);
 
 VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd);
 
-BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd);
+BOOL ClientActivateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName);
 BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection);
 
 BOOL ClientCheckWLanStatus( PCLIENTDATA pcd);
