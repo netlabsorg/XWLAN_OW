@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.4 2004-06-21 21:29:53 cla Exp $
+.. $Id: xwlaneng.inc,v 1.5 2004-06-21 21:32:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -39,7 +39,7 @@ or better) is installed, the usage of the XCenter Widget is recommended because 
 the better integration into the user interface.
 
 Currently connection profiles read and stored with the [=TITLE] 
-[.IDPNL_WIFISTATE with few exceptions are downwards conpatible]
+[.IDPNL_WIFISTATE with few exceptions are downwards compatible]
 to those of the older application *WifiState*, being part of some Wireless LAN driver packages.
 
 [=TOPICS]
