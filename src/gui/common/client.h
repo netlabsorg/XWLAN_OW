@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.29 2004-12-31 14:11:51 cla Exp $
+* $Id: client.h,v 1.30 2004-12-31 14:17:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,8 +135,8 @@ typedef struct _CLIENTDATA {
 
 
 typedef struct _WIDGETDIMENSIONS {
+         ULONG          ulFrameSize;
          ULONG          ulWidgetSize;
-         ULONG          ulClientSize;
          ULONG          ulBitmapSize;
          ULONG          ulBorderWidth;
          ULONG          ulBitmapMargin;

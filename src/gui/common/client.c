@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.72 2004-12-31 14:11:49 cla Exp $
+* $Id: client.c,v 1.73 2004-12-31 14:17:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -1556,8 +1556,8 @@ do
    pwd->ulBitmapMargin = WIDGET_BITMAPMARGIN;
    pwd->ulBorderWidth  = 1;
    pwd->ulBitmapSize   = ulBitmapSize;
-   pwd->ulClientSize   = pwd->ulBitmapSize + (2 * pwd->ulBitmapMargin);
-   pwd->ulWidgetSize   = pwd->ulClientSize + (2 * pwd->ulBorderWidth);
+   pwd->ulWidgetSize   = pwd->ulBitmapSize + (2 * pwd->ulBitmapMargin);
+   pwd->ulFrameSize    = pwd->ulWidgetSize + (2 * pwd->ulBorderWidth);
 
    } while (FALSE);
 
@@ -1579,20 +1579,20 @@ do
 
    // determine extra width due to scaling
    ulAdditionalWidth  = (pcd->wd.ulWindowScale - 1) * wd.ulBitmapSize;
+   wd.ulFrameSize    += ulAdditionalWidth;
    wd.ulWidgetSize   += ulAdditionalWidth;
-   wd.ulClientSize   += ulAdditionalWidth;
 
    // determine widget size
    pcd->wd.swp.hwnd = HWNDFRAME;
-   pcd->wd.swp.cx   = wd.ulWidgetSize;
-   pcd->wd.swp.cy   = wd.ulWidgetSize;
+   pcd->wd.swp.cx   = wd.ulFrameSize;
+   pcd->wd.swp.cy   = wd.ulFrameSize;
    pcd->wd.swp.fl   = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
    WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
 
    // size and position client window
    WinSetWindowPos( hwnd, HWNDFRAME, 
                     wd.ulBorderWidth, wd.ulBorderWidth, 
-                    wd.ulClientSize, wd.ulClientSize, 
+                    wd.ulWidgetSize, wd.ulWidgetSize, 
                     SWP_MOVE | SWP_SIZE);
 
    } while (FALSE);
