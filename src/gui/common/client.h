@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.32 2005-01-16 15:09:30 cla Exp $
+* $Id: client.h,v 1.33 2005-01-16 16:00:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -165,7 +165,7 @@ APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBufle
 APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
-MRESULT ClientProcessManipulationRequest( MPARAM mp, BOOL fDrop);
+MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop);
 
 #endif // CLIENT_H
 
