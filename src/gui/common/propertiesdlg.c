@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.20 2005-01-24 22:48:23 cla Exp $
+* $Id: propertiesdlg.c,v 1.21 2005-01-26 21:47:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -62,7 +62,7 @@ switch( msg )
       break;
 
    case WM_DRAWITEM:
-      return StatusDrawBitmapItem( hwnd, mp1, mp2);
+      return StatusDrawBitmapItem( hwnd, mp1, mp2, FALSE);
       break;
    }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.10 2005-01-25 22:58:00 cla Exp $
+* $Id: status.c,v 1.11 2005-01-26 21:47:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -266,9 +266,22 @@ do
         ((i < STATUS_BITMAPCOUNT) && (i <= STATUS_NAMECOUNT));
         i++, ppszBitmapResourceFile++)
       {
-      // load the bitmaps
-      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
-                            *ppszBitmapResourceFile, &hbmp16, &hbmp20, FALSE);
+      // load the bitmaps, either stored ones ... 
+      if (!LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
+                                 *ppszBitmapResourceFile, &hbmp16, &hbmp20, FALSE))
+         {
+         // or default ones
+         LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
+                               NULL, &hbmp16, &hbmp20, FALSE);
+                               
+         // delete filename of profile
+         if (*ppszBitmapResourceFile)
+            {
+            free( *ppszBitmapResourceFile);
+            *ppszBitmapResourceFile = NULL;
+            }
+         }
+
 
       // select preferred size
       phbmPreferred = (ulBitmapSize == 16) ? &hbmp16 : &hbmp20;
@@ -374,7 +387,7 @@ do
       break;
 
    // is file specified, check for type
-   if (pszSourceName)
+   if ((pszSourceName) && (*pszSourceName))
       {
       rc = WtkReadFilePart( pszSourceName, 0, &usSignature, sizeof( &usSignature));
       if (rc != NO_ERROR)
@@ -438,11 +451,14 @@ do
       if (phbmp20) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp20, 20, 20, fForceSize);
       }
 
+   // done
+   fResult = TRUE;
+
    } while (FALSE);
 
 // cleanup
 WinReleasePS( hps);
-return rc;
+return fResult;
 }
 
 // --------------------------------------------------------------------------

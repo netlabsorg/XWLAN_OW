@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.6 2005-01-25 23:03:18 cla Exp $
+* $Id: statusbmpcnr.c,v 1.7 2005-01-26 21:47:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -159,9 +159,25 @@ do
             pbrec->pszFile = pbrec->szNewFile;
          }
 
-      // load the bitmaps, force bitmap siz, if loading from bitmap file
-      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, pbrec->pszFile,
-                            &pbrec->hbmp16, &pbrec->hbmp20, TRUE);
+      // load the bitmaps, either stored ones ... 
+      if (!LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, pbrec->pszFile,
+                                 &pbrec->hbmp16, &pbrec->hbmp20, TRUE))
+         if (!pszNewResource)
+            {
+            // or default ones for "current" set
+            LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, NULL,
+                                  &pbrec->hbmp16, &pbrec->hbmp20, TRUE);
+
+            // show that we loaded the internal bitmap
+            pbrec->pszFile = 0;
+
+            if (*ppszBitmapFile)
+               {
+               free( *ppszBitmapFile);
+               *ppszBitmapFile = NULL;
+               }
+
+            }
 
       // for the "current images container" adjust the filename
       if ((!pszNewResource) && (!pbrec->pszFile))
@@ -173,12 +189,13 @@ do
          // ... show no filename
          pbrec->pszFile = "";
 
-         // ... wipe out the entry in the status bitmap file list
          if (pszNewResource)
             {
+            // ... wipe out the entry in the status bitmap file list
             if (*ppszBitmapFile)
                free( *ppszBitmapFile);
             *ppszBitmapFile = NULL;
+
             }
          }
       else
@@ -192,7 +209,12 @@ do
             *ppszBitmapFile = (pbrec->pszFile) ? strdup( pbrec->pszFile) : NULL;
             }
          }
-      }
+
+      // in "new" container set selected on by default
+      pbrec->rec.flRecordAttr |= CRA_SELECTED;
+
+      } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl; ...
+
 
    // pass records to container
    recinsert.cb                 = sizeof( RECORDINSERT);
@@ -304,9 +326,15 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2)
+// todo# check for system colors instead of CLR_*
+
+// check style from RECORDCORE
+#define RECORDATTR_SELECTED (pbrec->rec.flRecordAttr & CRA_SELECTED)
+#define RECORDATTR_CURSORED (pbrec->rec.flRecordAttr & CRA_CURSORED)
+
+MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2, BOOL fDrawSelection)
 {
-         MRESULT         mr = FALSE;
+         MRESULT        mr = FALSE;
          BOOL           fResult;
          POWNERITEM     poi = PVOIDFROMMP( mp2);
          PCNRDRAWITEMINFO pcdii;
@@ -319,6 +347,10 @@ MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2)
          POINTL         ptlTarget;
 
          ULONG          ulColumnWidth;
+         BOOL           fSelected = FALSE;
+         LONG           lSavedPs = 0;
+
+         POINTL         ptl;
 
 do
    {
@@ -332,9 +364,53 @@ do
        (WINDOWID( poi->hwnd) != CID_RIGHTDVWND))
       break;
 
+   // save attributes
+   lSavedPs = GpiSavePS( poi->hps);
+
    // access corresponding RECORDCORE data
    pcdii = (PCNRDRAWITEMINFO)poi->hItem;
    pbrec = (PBMPRECORDCORE) pcdii->pRecord;
+
+printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
+
+   // check attributes for entries belonging to a non-empty record
+   if ((fDrawSelection) && 
+       ((pbrec->hbmp16) || (pbrec->hbmp20)))
+      {
+      // RECORDCORE
+      if (RECORDATTR_SELECTED)
+         {
+         fSelected = TRUE;
+         GpiSetColor( poi->hps, CLR_WHITE);
+         }
+
+      // draw selection and cursor according to attributes
+      WinFillRect( poi->hps, &poi->rclItem, (fSelected) ? CLR_DARKGRAY : CLR_WHITE);
+
+#if 1 | DEBUG_DRAWCURSOR
+      if ((RECORDATTR_CURSORED) && (RECORDATTR_SELECTED))
+         {
+         GpiSetLineType( poi->hps, LINETYPE_ALTERNATE);
+
+         ptl.x = poi->rclItem.xLeft;
+         ptl.y = poi->rclItem.yTop - 2;
+         GpiMove( poi->hps, &ptl);
+
+         ptl.x = poi->rclItem.xRight;
+         ptl.y = poi->rclItem.yTop - 2;
+         GpiLine( poi->hps, &ptl);
+
+         ptl.x = poi->rclItem.xLeft;
+         ptl.y = poi->rclItem.yBottom + 1;
+         GpiMove( poi->hps, &ptl);
+
+         ptl.x = poi->rclItem.xRight;
+         ptl.y = poi->rclItem.yBottom + 1;
+         GpiLine( poi->hps, &ptl);
+         }
+#endif
+
+      }
 
    if (pcdii->pFieldInfo->flData & CFA_BITMAPORICON)
       {
@@ -356,7 +432,6 @@ do
       ptlTarget.y += (poi->rclItem.yTop   - poi->rclItem.yBottom - bih2.cy) / 2;
 
       // draw bitmap
-      WinFillRect( poi->hps, &poi->rclItem, CLR_WHITE);
       fResult = WinDrawBitmap( poi->hps, hbitmap, NULL, &ptlTarget, 0, 0, DBM_NORMAL);
 
       }
@@ -367,8 +442,11 @@ do
          {
          poi->rclItem.xLeft  += 6;
          poi->rclItem.xRight -= 6;
+
+
          WinDrawText( poi->hps, strlen( pszText), pszText, &poi->rclItem, 0, 0,
                       DT_LEFT | DT_VCENTER | DT_TEXTATTRS);
+
          }
       }
 
@@ -377,6 +455,9 @@ do
 
    } while (FALSE);
 
+
+// cleanup
+if (lSavedPs) GpiRestorePS( poi->hps, lSavedPs);
 return mr;
 }
 
@@ -557,7 +638,7 @@ switch (msg)
    // -------------------------------
 
    case WM_DRAWITEM:
-      return StatusDrawBitmapItem( hwnd, mp1, mp2);
+      return StatusDrawBitmapItem( hwnd, mp1, mp2, (LONGFROMMP( mp1) == IDCNR_NEWSET));
       break; // case WM_DRAWITEM:
 
    // -------------------------------
@@ -608,4 +689,4 @@ do
 // cleanup
 return ulResult;
 }
-
+ 

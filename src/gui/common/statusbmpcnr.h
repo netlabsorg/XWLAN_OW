@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.h,v 1.5 2005-01-25 23:03:19 cla Exp $
+* $Id: statusbmpcnr.h,v 1.6 2005-01-26 21:47:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,7 +33,9 @@ BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
                                       PSTATUSBITMAPFILELIST psbfl,
                                       PSZ pszNewResource);
 
-MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2);
+MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2,
+                              BOOL fDrawSelection);
+
 
 #endif // STATUSBMPCNR_H
 
