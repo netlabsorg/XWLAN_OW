@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.4 2005-01-09 18:43:14 cla Exp $
+* $Id: status.h,v 1.5 2005-01-16 14:58:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -64,7 +64,7 @@
                                  NAME_STATUSBITMAP_IPDISABLED,   \
                                  NAME_STATUSBITMAP_SCRIPT}
 
-typedef struct _BITMAPFILELIST {
+typedef struct _STATUSBITMAPFILELIST {
   PSZ            pszBmpFileNotConnected;
   PSZ            pszBmpFileConnected20;
   PSZ            pszBmpFileConnected40;
@@ -80,10 +80,10 @@ typedef struct _BITMAPFILELIST {
   PSZ            pszBmpFileNoDataAccess;
   PSZ            pszBmpFileIpDisabled;
   PSZ            pszBmpFileScript;
-} BITMAPFILELIST, *PBITMAPFILELIST;
+} STATUSBITMAPFILELIST, *PSTATUSBITMAPFILELIST;
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
-BOOL LoadSignalBitmaps( HMODULE hmodResource, PBITMAPFILELIST pbfl,
+BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
                         ULONG ulBitmapSize, BOOL fForceReload);
 
 PSZ GetStatusString( ULONG ulStatus);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.11 2005-01-09 18:43:13 cla Exp $
+* $Id: properties.h,v 1.12 2005-01-16 14:58:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,7 +46,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fWaitForScripts;
          ULONG          ulBitmapStyle;
 
-         BITMAPFILELIST bfl;
+         STATUSBITMAPFILELIST sbfl;
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
 

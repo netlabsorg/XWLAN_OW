@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.4 2005-01-09 18:43:14 cla Exp $
+* $Id: status.c,v 1.5 2005-01-16 14:58:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -185,9 +185,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL LoadSignalBitmaps( HMODULE hmodResource, PBITMAPFILELIST pbfl, ULONG ulBitmapSize, BOOL fForceReload)
+BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl, ULONG ulBitmapSize, BOOL fForceReload)
 {
-
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
@@ -238,7 +237,7 @@ do
       // determine name of external file
       hmodBitmapResource    = NULLHANDLE;
       hmod                  = hmodResource; // use default module as default
-      pszBitmapResourceFile = (pbfl) ? (PSZ)pbfl + i : NULL;
+      pszBitmapResourceFile = (psbfl) ? (PSZ)psbfl + i : NULL;
 
       // check if resource file
       if ((pszBitmapResourceFile) && (*pszBitmapResourceFile))
