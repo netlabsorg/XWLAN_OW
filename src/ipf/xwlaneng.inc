@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.7 2004-06-25 20:29:47 cla Exp $
+.. $Id: xwlaneng.inc,v 1.8 2004-06-27 21:51:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -97,6 +97,15 @@ the better integration into the user interface.
 
 When updating a previous version of the [=TITLE] XCenter Widget,
 [.IDPNL_LIMITATIONS problems may occurr].
+
+.at fc=red
+[=NOTE]
+.ul compact
+- It is highly recommended to no set any values for the TCP/IP interface 
+  of the Wireless LAN devices within the *TCP/IP configuration program*, but
+  herefore only use the
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP properties notebook of a connection profile]. 
+.at
 
 .. ----------------------------------------
 .3 National Language Support
@@ -511,6 +520,12 @@ determines the TCP/IP configuration properties:
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN
   device automatically using DHCP.
   For that a DHCP server has to be reachable via the Wireless LAN.
+.
+  If the TCP/IP interface has already the same adress like after the 
+  last successful DHCP configuration, the configuration step is skipped.
+  The DHCP configuration can be forced by executing *ifconfig #lanx# down*
+  on the command line for the respective TCP/IP interface before selecting the
+  connection profile set to DHCP configuration.
 - [=IDT_IDRBT_CONFIGMANUALLY]
 = select this option to determine the TCP/IP address and network mask
   for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN device manually
@@ -655,6 +670,11 @@ The current version of [=TITLE] has the following limitations:
 .. ----------------------------------------
 .an IDPNL_REVISION_103
 .
+_*New:*_
+.ul
+- the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
+  not have the same IP address as after the last successful DHCP configuration.
+
 _*Fixed:*_
 .ul
 - the [.IDPNL_INSTALL_WIDGET installation scripts] 
@@ -662,6 +682,8 @@ _*Fixed:*_
 - online help
 .ul compact
   - [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
+  - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
+  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
 
 .. ----------------------------------------
 .3 Version 1.02

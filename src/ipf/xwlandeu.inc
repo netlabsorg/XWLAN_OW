@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.6 2004-06-25 20:29:47 cla Exp $
+.. $Id: xwlandeu.inc,v 1.7 2004-06-27 21:51:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -40,7 +40,7 @@ Integration des Monitors in die BenutzeroberflÑche die Verwendung des XCenter Wi
 empfohlen.
 
 GegenwÑrtig sind die von [=TITLE] gelesenen und gespeicherten Verbindungsprofile
-[.IDPNL_WIFISTATE mit wenigen EinschrÑnkunen abwÑrtskompatibel] zu denen der
+[.IDPNL_WIFISTATE mit wenigen EinschrÑnkungen abwÑrtskompatibel] zu denen der
 Ñlteren Anwendung *WifiState*, das Teil von einigen Einheitentreiberpaketen
 fÅr Wireless LAN ist.
 
@@ -99,6 +99,16 @@ BenutzeroberflÑche die Verwendung des XCenter Widgets empfohlen.
 
 Bei einer Aktualisierung einer vorangegangenen Version des
 [=TITLE] XCenter Widgets kînnen [.IDPNL_LIMITATIONS Probleme auftreten].
+
+.at fc=red
+[=NOTE]
+.ul compact
+- Es wird dringend emfpohlen, fÅr die TCP/IP-Schnittstelle, die von der
+  Wireless LAN-Einheit verwendet wird, keine Einstellungen innerhalb des
+  *TCP/IP-Konfigurationsprogramms* vorzunehmen, sondern hierfÅr ausschliesslich das 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Eigenschaften-Notizbuch eines Verbindunsprofils]
+  zu verwenden.
+.at
 
 .. ----------------------------------------
 .3 Nationale SprachunterstÅtzung (NLS)
@@ -528,6 +538,13 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
   Ihrer Wireless LAN-Einheit automatisch mittels DHCP konfiguriert.
   HierfÅr mu· ein DHCP-Server Åber das Wireless LAN erreichbar sein.
+.
+  Wenn die TCP/IP-Schnittstelle bereits dieselbe Adresse hat wie nach der
+  letzten erfolgreichen DHCP-Konfiguration, wird die Konfiguration Åbersprungen.
+  Die DHCP-Konfiguration kann erzwungen werden, indem vor der Auswahl des
+  Verbindungsprofiles, welches auf DHCP-Konfiguration gesetzt ist, auf der
+  Kommandozeile der Befehl *ifconfig #lanx# down* fÅr die entsprechende
+  TCP/IP-Schnittstelle ausgefÅhrt wird.
 - [=IDT_IDRBT_CONFIGMANUALLY]
 = wÑhlen Sie diese Option, um die Werte zur Konfiguration der
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle] Ihrer
@@ -680,6 +697,11 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .. ----------------------------------------
 .an IDPNL_REVISION_103
 .
+_*Neu:*_
+.ul
+- der [=TITLE] fÅhrt DHCP-Konfigurationen nur dann aus, wenn die TCP/IP-Schnittstelle
+  nicht bereits dieselbe IP-Adresse wie nach der letzen erfolgreichen DHCP-Konfiguration hat.
+
 _*Behobene Fehler:*_
 .ul
 - die [.IDPNL_INSTALL_WIDGET Installationskripte] 
@@ -687,6 +709,8 @@ _*Behobene Fehler:*_
 - Online-Hilfe
 .ul compact
   - [.IDPNL_STATUS]: Statussymbol hinzugefÅgt fÅr den Fall, dass [=TITLE] bereits aktiv ist
+  - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
+  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.02
