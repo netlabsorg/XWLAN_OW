@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: pmhelper.h,v 1.1 2004-06-21 20:39:22 warped Exp $
+* $Id: pmhelper.h,v 1.2 2005-01-23 15:22:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,8 @@ BOOL PmhKeepFrameOnScreen( HWND hwndFrame);
 BOOL PmhWriteStringToWindow( HWND hwnd, ULONG ulFgColor, ULONG ulBgColor, PSZ pszString);
 BOOL PmhSizeWindowToString( HWND hwnd, PSZ pszString);
 BOOL PmhGetSwitchEntry( HWND hwnd, PSWENTRY pswEntry);
+
+ULONG PmhGetStringDrawLen( HPS hps, PSZ pszString);
 
 #endif // PMHELPER_H
 

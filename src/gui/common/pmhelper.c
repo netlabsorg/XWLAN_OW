@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: pmhelper.c,v 1.1 2004-06-21 20:39:22 warped Exp $
+* $Id: pmhelper.c,v 1.2 2005-01-23 15:22:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,4 +285,36 @@ if (hps) WinReleasePS( hps);
 if (fResult) WinInvalidateRect( hwnd, NULL, FALSE);
 return fResult;
 }
+
+// --------------------------------------------------------------------------
+
+ULONG PmhGetStringDrawLen( HPS hps, PSZ pszString)
+{
+         ULONG          ulStrLen;
+         PPOINTL        paptl = NULL;
+         PPOINTL        pptlLast;
+
+do
+   {
+   // get memory
+   paptl = malloc( sizeof( POINTL) * (strlen( pszString) + 1));
+   if (!paptl)
+      break;
+
+   // test draw the string to get max width
+   if (!GpiQueryCharStringPos( hps, 0L, strlen( pszString), pszString, NULL, paptl))
+      break;
+   pptlLast  = paptl + strlen( pszString);
+
+
+   ulStrLen = pptlLast->x;
+
+   } while (FALSE);
+
+
+// cleanup
+if (paptl) free( paptl);
+return ulStrLen;
+}
+
 
