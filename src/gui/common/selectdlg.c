@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.7 2004-08-28 19:05:11 cla Exp $
+* $Id: selectdlg.c,v 1.8 2004-11-04 18:18:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -181,11 +181,23 @@ switch(msg)
                   {
    
                            ULONG          ulItemCount = QUERYITEMCOUNT( hwnd, IDLBX_SELECTPROFILE);
-      
-                  // dis/enable buttons
+                           CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+                           ULONG          ulItem;
+                           BOOL           fCurrentProfileSelected = FALSE;
+
+                  // disable buttons if list is empty
                   ENABLEWINDOW( hwnd, IDPBS_EDITPROFILE, ulItemCount);
                   ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, ulItemCount);
                   ENABLEWINDOW( hwnd, IDPBS_EXPORTPROFILE, ulItemCount);
+                  if (!ulItemCount)
+                     break;
+
+                  // disable delete button for current profile
+                  ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+                  QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
+                  fCurrentProfileSelected = (!strcmp( szProfileName, psdd->szProfileName));
+                  ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, !fCurrentProfileSelected);
+
                   }
                   break;
 
