@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.29 2005-01-24 19:04:28 cla Exp $
+* $Id: commondeu.rch,v 1.30 2005-01-25 22:51:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,7 @@
 #define IDT_IDPBS_MOREINFO                  "~Details..."
 #define IDT_IDPBS_BROWSE                    "~Suchen"
 #define IDT_IDPBS_CONFIGMORETCPIP           "~Weitere TCP/IP-Optionen..."
-#define IDT_IDPBS_APPLY                     "~Anwenden"
+#define IDT_IDPBS_APPLY                     "An~wenden"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
