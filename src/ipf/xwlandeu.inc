@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.30 2004-11-21 18:27:07 cla Exp $
+.. $Id: xwlandeu.inc,v 1.31 2004-11-24 21:02:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -329,7 +329,8 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] bei Verbindungsaufbau
-  und Verbindungsabbau ein Skript ausfÅhrt
+  und Verbindungsabbau ein [.IDPNL_SCRIPT_CMD CMD] oder
+  [.IDPNL_SCRIPT_REXX REXX] Skript ausfÅhrt
 - [=IDT_IDTXT_SCRIPTPATH]
 = gibt den Pfad fÅr Scriptdateien an. Die Existenz des
   angegebenen Verzeichnisses wird nicht ÅberprÅft.

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.33 2004-11-21 18:27:08 cla Exp $
+.. $Id: xwlaneng.inc,v 1.34 2004-11-24 21:02:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -323,7 +323,9 @@ This page of the [=TITLE] properties notebook
 determines the scripting properties for the widget:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
-= select this option to let [=TITLE] execute a script
+= select this option to let [=TITLE] execute a
+  a [.IDPNL_SCRIPT_CMD CMD] or
+  [.IDPNL_SCRIPT_REXX REXX] style script
   on connect and disconnect events
 - [=IDT_IDTXT_SCRIPTPATH]
 = specify the path of the script file(s). The existance
@@ -492,7 +494,7 @@ determines the connection properties:
   (e.g. a public hot-spot).
 - [=IDT_IDSTR_STATIONMODE_ADHOC]
 = this mode lets your Wireless LAN device connect other Wireless LAN #client# devices
-  conecting other PCs to the Wireless LAN.
+  connecting other PCs to the Wireless LAN.
   This mode is being used when no communication point is available for
   serving a Wireless LAN with a complete set of service functions and and a temporary
   connection is required between portable systems.
@@ -721,7 +723,7 @@ In other words, to stay on the safe side, deselect the
 [.IDPNL_PROPERTIES_PAGESCRIPT] properties page only if
 .ul compact
 - the processing takes longer than one second  *and*
-- the actions executed by the script for a disconect and connect
+- the actions executed by the script for a disconnect and connect
   event do not rely on each other.
 .el
 
