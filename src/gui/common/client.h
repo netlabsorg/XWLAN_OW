@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.28 2004-11-04 20:22:40 cla Exp $
+* $Id: client.h,v 1.29 2004-12-31 14:11:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -133,8 +133,20 @@ typedef struct _CLIENTDATA {
 
 } CLIENTDATA, *PCLIENTDATA;
 
+
+typedef struct _WIDGETDIMENSIONS {
+         ULONG          ulWidgetSize;
+         ULONG          ulClientSize;
+         ULONG          ulBitmapSize;
+         ULONG          ulBorderWidth;
+         ULONG          ulBitmapMargin;
+}  WIDGETDIMENSIONS, *PWIDGETDIMENSIONS;
+
+
 // prototypes
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
+APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd);
+VOID ClientSizeStandaloneWidget( HWND hwnd, PCLIENTDATA pcd);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);
 
 VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions);

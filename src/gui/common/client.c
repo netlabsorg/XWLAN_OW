@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.71 2004-12-30 22:05:23 cla Exp $
+* $Id: client.c,v 1.72 2004-12-31 14:11:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -1531,6 +1531,74 @@ _checkWLanStatus( pcd);
 return;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd)
+{
+
+         APIRET         rc = NO_ERROR;
+         ULONG          ulBitmapSize = 0; // read properties here
+
+do
+   {
+   if ((!pcd) || (!pwd))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   memset( pwd, 0, sizeof( WIDGETDIMENSIONS));
+
+   // determine default bitmap size from system, if not given
+   if (!ulBitmapSize)
+      ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+
+   // now determine values
+   pwd->ulBitmapMargin = WIDGET_BITMAPMARGIN;
+   pwd->ulBorderWidth  = 1;
+   pwd->ulBitmapSize   = ulBitmapSize;
+   pwd->ulClientSize   = pwd->ulBitmapSize + (2 * pwd->ulBitmapMargin);
+   pwd->ulWidgetSize   = pwd->ulClientSize + (2 * pwd->ulBorderWidth);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientSizeStandaloneWidget( HWND hwnd, PCLIENTDATA pcd)
+{
+
+         WIDGETDIMENSIONS wd;
+         ULONG          ulAdditionalWidth;
+
+do
+   {
+   // determine current widget size
+   ClientDetermineWidgetDimensions( pcd, &wd);
+
+   // determine extra width due to scaling
+   ulAdditionalWidth  = (pcd->wd.ulWindowScale - 1) * wd.ulBitmapSize;
+   wd.ulWidgetSize   += ulAdditionalWidth;
+   wd.ulClientSize   += ulAdditionalWidth;
+
+   // determine widget size
+   pcd->wd.swp.hwnd = HWNDFRAME;
+   pcd->wd.swp.cx   = wd.ulWidgetSize;
+   pcd->wd.swp.cy   = wd.ulWidgetSize;
+   pcd->wd.swp.fl   = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
+   WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
+
+   // size and position client window
+   WinSetWindowPos( hwnd, HWNDFRAME, 
+                    wd.ulBorderWidth, wd.ulBorderWidth, 
+                    wd.ulClientSize, wd.ulClientSize, 
+                    SWP_MOVE | SWP_SIZE);
+
+   } while (FALSE);
+
+return;
+}
 
 // --------------------------------------------------------------------------
 
