@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.46 2005-01-02 15:38:42 cla Exp $
+.. $Id: xwlaneng.inc,v 1.47 2005-01-20 21:57:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1083,11 +1083,16 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.. ----------------------------------------
-.3 Unreleased version
-.. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.. .. ----------------------------------------
+.. .3 Unreleased version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
 
+.. ----------------------------------------
+.3 Version 1.12
+.. ----------------------------------------
+.an IDPNL_REVISION_112
+.
 _*New:*_
 .ul
 - for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
@@ -1095,7 +1100,8 @@ _*New:*_
   can be set to configure the default gateway and Domain Name service
 - the [.IDPNL_STATUS status bitmap] is now
   - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
-    according to the screen resolution (96dpi or 120 dpi)
+    according to the screen resolution (96dpi or 120 dpi), this can also be 
+    [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
   - (vertically centered also within the XCenter widget
 - on first start of the standalone executable a welcome dialog is launched, and
   the program window blinks until it is clicked with the mouse. This eases spotting 
@@ -1104,13 +1110,13 @@ _*New:*_
 _*Online Help:*_
 .ul compact
 - [.IDPNL_CONFIGMORETCPIP]: new configuration dialog
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: new properties page
 
 .. ----------------------------------------
 .3 Version 1.11
 .. ----------------------------------------
 .an IDPNL_REVISION_111
 .
-
 _*New:*_
 .ul
 - IP address range conflicts are now also dectected, 

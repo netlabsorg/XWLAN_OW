@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.43 2005-01-02 15:38:40 cla Exp $
+.. $Id: xwlandeu.inc,v 1.44 2005-01-20 21:57:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1119,11 +1119,16 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.. ----------------------------------------
-.3 Unverîffentlichte Version
-.. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.. .. ----------------------------------------
+.. .3 Unverîffentlichte Version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
 
+.. ----------------------------------------
+.3 Version 1.12
+.. ----------------------------------------
+.an IDPNL_REVISION_112
+.
 _*Neu:*_
 .ul
 - fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuelle TCP/IP-Konfiguration]
@@ -1131,7 +1136,8 @@ _*Neu:*_
   zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
 - die [.IDPNL_STATUS Status-Bitmap] 
   - wird nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
-    also mit 16x16 oder 20x20 Pixels angezeigt
+    also mit 16x16 oder 20x20 Pixels angezeigt, kann aber auch
+    [.IDPNL_PROPERTIES_PAGEDISPLAY fest eingestellt werden]
   - wird nun auch im XCenter Widget (vertikal) zentriert angezeigt
 - beim ersten Start des alleinstehenden Programm von [=TITLE] wird nun ein Willkommens-Dialog 
   angezeigt, und das Programmfenster blinkt, bis es mit der Maus angeklickt wird. 
@@ -1140,6 +1146,7 @@ _*Neu:*_
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_CONFIGMORETCPIP]: neuer Konfigurations-Dialog
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: neue Eigenschaften-Seite
 
 .. ----------------------------------------
 .3 Version 1.11
