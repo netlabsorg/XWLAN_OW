@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.2 2004-06-21 20:51:24 cla Exp $
+.. $Id: xwlaneng.inc,v 1.3 2004-06-21 21:21:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -632,7 +632,15 @@ The current version of [=TITLE] has the following limitations:
   links to the DLLs of the TCP/IP stack (the same problem occurrs with the XCenter Widget DLL 
   of the IP Monitor). Obviously this is a problem of the operating system in the way that
   it loads and frees up DLLs and currently there is no workaround known,
-
+..
+- the [=TITLE] currently cannot automatically determine the
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred 
+  Wireless LAN device driver. Therefore this information at this time must be configured
+  by the user.
+.
+.
+  In forthcoming versions the [=TITLE] is to detect the correct interface on its own, herfore
+  an extension to the device driver is yet required.
 
 .. ################
 .include history.eng

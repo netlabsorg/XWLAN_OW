@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.1 2004-06-21 20:39:44 warped Exp $
+.. $Id: xwlandeu.inc,v 1.2 2004-06-21 21:21:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -656,6 +656,15 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
   des IP-Monitors). Offensichtlich liegt das Problem in der Art, wie das Betriebssystem
   DLLs lÑdt oder freigibt, und gegenwÑrtig ist keine Methode bekannt, wie das Problem umgangen 
   werden kann.
+..
+- der [=TITLE] kann gegenwÑrtig nicht automatisch die
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Schnittstelle] ermitteln, die vom angesprochenen 
+  Wireless LAN-Einheitentreiber verwendet wird. Daher muss diese Information gegenwÑrtig noch
+  vom Benutzer konfiguriert werden.
+.
+.
+  In zukÅnfigen Versionen soll der [=TITLE] die richtige Schnittstelle selbst ermitteln, hierzu
+  ist aber noch eine Erweiterung des Einheitentreibers notwendig.
 
 .. ################
 .include history.deu
