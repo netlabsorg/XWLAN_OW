@@ -5,11 +5,11 @@
 *
 * Module Name: readme.cmd
 *
-* Wireless LAN Status GUI library bubble help module
+* Wireless LAN Status readme launch script
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: readme.cmd,v 1.2 2005-01-20 21:57:23 cla Exp $
+* $Id: readme.cmd,v 1.3 2005-03-26 16:41:17 cla Exp $
 *
 * ===========================================================================
 *
