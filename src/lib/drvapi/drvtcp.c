@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.6 2004-10-19 19:45:21 cla Exp $
+* $Id: drvtcp.c,v 1.7 2004-10-19 21:21:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -188,7 +188,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static BOOL _unconfigureIpInterface( ULONG ulInterface)
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface)
 {
 
          BOOL           fResult = FALSE;
@@ -198,6 +198,9 @@ do
    {
    // delete interface
    _executeCommand( "ifconfig lan%u delete", ulInterface);
+
+   // remove arp entries
+   _executeCommand( "arp -f");
 
    // interface configured
    fResult = TRUE;
@@ -209,7 +212,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _configureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
+BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
 {
 
          BOOL           fResult = FALSE;
@@ -242,7 +245,7 @@ do
       }
 
    // tear interface down
-   _unconfigureIpInterface( ulInterface);
+   WLanUnconfigureStaticIpInterface( ulInterface);
 
    // set interface address
    _executeCommand( "ifconfig lan%u %s netmask %s",
@@ -270,6 +273,9 @@ do
 
    // terminate DHCP client
    _executeCommand( "dhcpmon /t");
+
+   // remove arp entries
+   _executeCommand( "arp -f");
 
    fResult = TRUE;
 
@@ -553,7 +559,7 @@ do
    // check if static configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       {
-      fInterfaceConfigured = _configureIpInterface( ulInterface, ptcd);
+      fInterfaceConfigured = WLanConfigureStaticIpInterface( ulInterface, ptcd);
       break;
       }
 
@@ -614,7 +620,7 @@ do
    if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       {
 
-      if (_unconfigureIpInterface( ulInterface))
+      if (WLanUnconfigureStaticIpInterface( ulInterface))
          fInterfaceConfigured = TRUE;
       break;
       }

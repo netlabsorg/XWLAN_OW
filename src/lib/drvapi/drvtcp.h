@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.3 2004-10-19 19:06:47 cla Exp $
+* $Id: drvtcp.h,v 1.4 2004-10-19 21:21:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,6 +51,9 @@ typedef struct _TCPCFGDATA {
 /* prototypes */
 APIRET WLanIpApiInitialize( VOID);
 APIRET WLanIpApiTerminate( VOID);
+
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface);
+BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd);
 
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
