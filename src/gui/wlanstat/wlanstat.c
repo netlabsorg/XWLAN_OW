@@ -6,17 +6,17 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.c,v 1.1 2004-06-21 20:39:35 warped Exp $
+* $Id: wlanstat.c,v 1.2 2005-01-02 16:01:37 cla Exp $
 *
 * ===========================================================================
 *
-* This file is part of the WLan Project and is free software.  You can 
+* This file is part of the WLan Project and is free software.  You can
 * redistribute it and/or modify it under the terms of the GNU General
 * Public License as published by the Free Software Foundation, in version 2
 * as it comes in the "COPYING" file of the WLan Project CVS tree.
 * This program is distributed in the hope that it will be useful, but WITHOUT
 * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License 
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
 * for more details.
 *
 ****************************************************************************/
@@ -33,6 +33,7 @@
 // headers of this dir
 #include "module.h"
 #include "wlframe.h"
+#include "wlclient.h"
 
 // GUI lib
 #include <common.h>
@@ -46,11 +47,16 @@
 INT main( INT argc, CHAR *argv[])
 {
          APIRET         rc = NO_ERROR;
+         ULONG          i;
+
          HAB            hab;
          HMQ            hmq;
+
          CHAR           szMessage[ 100];
          PSZ            pszDriverName;
          HEV            hevExeActiveSem = NULLHANDLE;
+
+static   PSZ            pszParmReset = "/RESET";
 
 do
    {
@@ -76,8 +82,15 @@ do
       break;
       }
 
+   // check parameters
+   for (i = 1; i < argc; i++)
+      {
+      if (strstr( pszParmReset, argv[ i]) == pszParmReset)
+         DELETEINITDATA( INI_KEYNAME_INITDATA, 0);
+      }
+
    // initialize dynamically linked IP interface for our driver lib
-   rc = WLanIpApiInitialize( );
+   rc = WLanIpApiInitialize();
 
 #ifdef CRASHTEST
 WLanIsIpInterfaceAvailable( 0);

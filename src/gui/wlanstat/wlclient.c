@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.13 2005-01-02 15:44:26 cla Exp $
+* $Id: wlclient.c,v 1.14 2005-01-02 16:01:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,9 +45,6 @@
 
 // user defined window message
 #define WM_USER_LAUNCHWELCOME  (WM_USER + 0x1000)
-
-// #definitions for standalone executable specific INI settings
-#define INI_KEYNAME_INITDATA       "InitData"
 
 // timer details and macos for blinking widget
 #define TIMERID_BLINK                  100
@@ -403,4 +400,4 @@ switch (msg)
 
 return WinDefWindowProc( hwnd, msg, mp1, mp2);
 }
- 
+
