@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.25 2004-10-26 21:27:20 cla Exp $
+* $Id: client.c,v 1.26 2004-10-26 21:45:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -934,8 +934,6 @@ do
    pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
 
 
-   // configure TCP/IP interface when signal is ok
-   pcd->fIpConfigPending = TRUE;
 
    // execute stop script
    _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
@@ -943,6 +941,9 @@ do
    // save new profile name
    strcpy( pcd->pd.szProfileName, pszNewProfileName);
    fResult = WriteProperties( &pcd->pd);
+
+   // configure TCP/IP interface when signal is ok
+   pcd->fIpConfigPending = TRUE;
 
    // execute start script when connection has been established
    pcd->fStartScriptPending = TRUE;
@@ -1325,6 +1326,10 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    // read name of new profile from menu
    QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
+   // do not reload the same profile here
+   if (!strcmp( szNewProfileName, pcd->pd.szProfileName))
+      return TRUE;
+
    // let the status bitmap be updated
    pcd->fIpInterfaceDisabled = FALSE;
 
@@ -1534,6 +1539,13 @@ switch (ulTimerId)
 
          // don't configure again
          pcd->fIpConfigPending = FALSE;
+
+         // run start script here if not DHCP (else it is called later)
+         if ((pcd->fStartScriptPending) && (pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP))
+            {
+            pcd->fStartScriptPending = FALSE;
+            _executeScript( pcd, SCRIPT_ACTION_CONNECT);
+            }
          }
 
       if (fUpdateRequired)
