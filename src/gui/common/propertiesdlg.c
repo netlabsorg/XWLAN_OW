@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.2 2004-10-02 19:31:45 cla Exp $
+* $Id: propertiesdlg.c,v 1.3 2004-10-27 09:51:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -73,12 +73,14 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-static BOOL _setupDriverListbox( HWND hwnd, ULONG ulListboxId, PDRIVERLIST pdl)
+static BOOL _setupDriverListbox( HWND hwnd, ULONG ulListboxId, PDRIVERLIST pdl, PSZ pszCurrentDriver)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
          PDRIVERCONFIG  pdc;
          ULONG          ulItem;
+
+         ULONG          ulSelectItem = LIT_NONE;
 
 
 // check parms
@@ -91,10 +93,15 @@ for (i = 0, pdc = pdl->adc; i < pdl->ulDriverCount; i++, pdc++)
    // insert item
    ulItem = INSERTITEM( hwnd, ulListboxId, pdc->szDriverTitle);
    SETITEMHANDLE( hwnd, ulListboxId, ulItem, pdc->szDriverName);
+   if (!strcmp( pszCurrentDriver, pdc->szDriverName))
+      ulSelectItem = ulItem;
    }
 
-// select top item
-SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+// select current driver or top item
+SETSELECTION( hwnd, ulListboxId,
+              (ulSelectItem != LIT_NONE) ? 
+                 ulSelectItem : 
+                 QUERYTOPITEM( hwnd, ulListboxId));
 return TRUE;
 }
 
@@ -142,7 +149,7 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDEVSELECT:
       // add driver to listbox
-      if (!_setupDriverListbox( hwnd, IDCBX_DRVSELECT, psdd->pdl))
+      if (!_setupDriverListbox( hwnd, IDCBX_DRVSELECT, psdd->pdl, psdd->pd.szDriverName))
          {
          ENABLEWINDOW( hwnd, IDTXT_DRVSELECT, FALSE);
          ENABLEWINDOW( hwnd, IDCBX_DRVSELECT, FALSE);
