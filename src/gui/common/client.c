@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.8 2004-07-08 20:46:12 cla Exp $
+* $Id: client.c,v 1.9 2004-07-08 20:58:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,7 @@
 #define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
 #define INI_KEYNAME_PROFILEPATH            "ProfilePath"
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
-#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_Profile%u_lan%u"
+#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_Profile%u"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -184,7 +184,7 @@ do
       break;
 
    // get last label
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID, pcd->pd.ulIpInterface);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID);
    if (!READINITSTRING( szIniKey, szLastIpLabel))
       break;
 
@@ -235,7 +235,7 @@ do
       break;
 
    // store it
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID, pcd->pd.ulIpInterface);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID);
    WRITEINITSTRING( szIniKey, szCurrentIpLabel);
 
    } while (FALSE);
