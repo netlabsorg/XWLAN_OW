@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.85 2005-01-25 23:03:16 cla Exp $
+* $Id: client.c,v 1.86 2005-01-26 21:15:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -1864,7 +1864,6 @@ VOID ClientPaint( HWND hwnd, PCLIENTDATA pcd)
          ULONG          ulBgColor = CLR_PALEGRAY;
 
          RECTL          rclWin;
-         POINTL         ptlPos = {WIDGET_BITMAPMARGIN, WIDGET_BITMAPMARGIN};
          RECTL          rectlPos;
          ULONG          ulSignal;
 
@@ -1886,6 +1885,10 @@ if (hps)
       if (!hBmp)
          ulBgColor = CLR_RED;  // visual error code for "no bitmap"
       }
+
+   // take care for valid scale factor
+   if (!pcd->wd.ulWindowScale)
+      pcd->wd.ulWindowScale = 1;
 
    // center bitmap in widget
    // - determine size of client area and bitmap
@@ -1917,8 +1920,8 @@ if (hps)
    WinFillRect( hps, &rclWin, ulBgColor);
 
    // draw bitmap (with stretch factor, if required)
-   rectlPos.xLeft   = ptlPos.x;
-   rectlPos.yBottom = ptlPos.y;
+   rectlPos.xLeft   = ((swp.cx - bih2.cx) / 2);
+   rectlPos.yBottom = ((swp.cy - bih2.cy) / 2);
    rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * bih2.cx);
    rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * bih2.cy);
    WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
@@ -1926,6 +1929,7 @@ if (hps)
    WinEndPaint(hps);
    }
 
+return;
 }
 
 // --------------------------------------------------------------------------
