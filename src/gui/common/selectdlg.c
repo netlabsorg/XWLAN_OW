@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.5 2004-08-28 13:09:50 cla Exp $
+* $Id: selectdlg.c,v 1.6 2004-08-28 13:11:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -371,6 +371,13 @@ switch(msg)
                // store path
                strcpy( psdd->szProfilePath, fd.szFullFile);
                strcpy( strrchr( psdd->szProfilePath, '\\'), "");
+
+               // append extension, if not given
+               if (!strchr( &fd.szFullFile[ strlen( psdd->szProfilePath)], '.'))
+                  {
+                  if (strlen( fd.szFullFile) + strlen( WLAN_PROFILE_FILEEXT) + 1 < sizeof( fd.szFullFile))
+                     strcat( fd.szFullFile, WLAN_PROFILE_FILEEXT);
+                  }
 
                // does file already exist ?
                if (WtkFileExists( fd.szFullFile))
