@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.50 2004-10-31 22:35:00 cla Exp $
+* $Id: client.c,v 1.51 2004-10-31 23:26:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -750,6 +750,9 @@ do
    DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
    if ((rc != NO_ERROR) && (rc != 65282))
       break;
+
+   // give up some time
+   DosSleep( 50);
 
    // write encryption data to card, if supported
    if (pcd->fEncryptionSupported)
