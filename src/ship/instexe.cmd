@@ -3,11 +3,13 @@
  *
  *      Syntax: INSTEXE
  *
- *      This program installs the Wireless LAN Monitor as a standalone GUI executable.
+ *      This program installs the Wireless LAN Monitor as a standalone
+ *      GUI executable.
  *
- *      If either XWorkplace or the OEM-Version EWorkplace (contained in eComStation V1.1.
- *      or better) is installed, it is recommended to install the XCenter version
- *      of the Wireless LAN Monitor instead! For this start the script: INSTWGT.CMD
+ *      If either XWorkplace or the OEM-Version EWorkplace (contained in
+ *      eComStation V1.1. or better) is installed, it is recommended to
+ *      install the XCenter version of the Wireless LAN Monitor instead!
+ *      For this start the script: INSTWGT.CMD
  *
  */
 /* The first comment is used as online help text */
@@ -19,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.1 2004-06-21 20:39:50 warped Exp $
+* $Id: instexe.cmd,v 1.2 2004-06-21 21:25:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -209,7 +211,7 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
           rc = 2; /* ERROR_FILE_NOT_FOUND */
        END;
     END;
-   
+
     /* check program file */
     IF (\FileExist( ExeName)) THEN
     DO
