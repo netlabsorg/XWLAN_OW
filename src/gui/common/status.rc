@@ -1,0 +1,55 @@
+/****************************** Module Header *******************************
+*
+* Module Name: status.rc
+*
+* Wireless LAN Monitor GUI library status resource file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: status.rc,v 1.1 2004-06-21 20:39:26 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#include <status.rch>
+
+BITMAP IDBMP_CONN20         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-20.bmp"
+BITMAP IDBMP_CONN40         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-40.bmp"
+BITMAP IDBMP_CONN60         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-60.bmp"
+BITMAP IDBMP_CONN80         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-80.bmp"
+BITMAP IDBMP_CONN100        "..\\..\\..\\src\\gui\\common\\bmp\\wlan-100.bmp"
+BITMAP IDBMP_CONNNONE       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nonet.bmp"
+BITMAP IDBMP_NOCARD         "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nocard.bmp"
+BITMAP IDBMP_NODRIVER       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodriver.bmp"
+BITMAP IDBMP_DISABLED       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-disabled.bmp"
+BITMAP IDBMP_SEARCHING      "..\\..\\..\\src\\gui\\common\\bmp\\wlan-searching.bmp"
+BITMAP IDBMP_SCANNING       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-scanning.bmp"
+BITMAP IDBMP_CONFIGURING    "..\\..\\..\\src\\gui\\common\\bmp\\wlan-configuring.bmp"
+BITMAP IDBMP_NODATAACCESS   "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodataaccess.bmp"
+
+STRINGTABLE
+BEGIN
+  IDSTR_STATUS_NOCARDDETECTED    IDT_IDSTR_STATUS_NOCARDDETECTED
+  IDSTR_STATUS_DISABLED          IDT_IDSTR_STATUS_DISABLED
+  IDSTR_STATUS_SEARCHING         IDT_IDSTR_STATUS_SEARCHING
+
+  IDSTR_STATUS_CONNECTEDIBBS     IDT_IDSTR_STATUS_CONNECTEDIBBS
+  IDSTR_STATUS_CONNECTEDESS      IDT_IDSTR_STATUS_CONNECTEDESS
+  IDSTR_STATUS_OUTOFRANGE        IDT_IDSTR_STATUS_OUTOFRANGE
+  IDSTR_STATUS_CONNECTEDWDS      IDT_IDSTR_STATUS_CONNECTEDWDS
+  IDSTR_STATUS_INTERNALERROR     IDT_IDSTR_STATUS_INTERNALERROR
+  IDSTR_STATUS_NOTINSTALLED      IDT_IDSTR_STATUS_NOTINSTALLED
+  IDSTR_STATUS_CONFIGURING       IDT_IDSTR_STATUS_CONFIGURING
+  IDSTR_STATUS_NODATAACCESS      IDT_IDSTR_STATUS_NODATAACCESS
+END
+

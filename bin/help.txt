@@ -1,0 +1,28 @@
+; $Id: help.txt,v 1.1 2004-06-21 20:39:15 warped Exp $ 
+
+Compilation of the WLan project - main makefile
+===============================================
+
+Current modules:
+  src\lib\drvapi    - driver API base library
+  src\gui\common    - base GUI library
+  src\gui\xwlan     - Wireless LAN Monitor XCenter Widget
+  src\gui\xwlanstat - Wireless LAN Monitor standalone executable
+  src\ipf           - Wireless LAN Monitor helpfiles
+
+Selecting debug/release mode:
+  Environment variable or symbol definition of
+    DEBUG  - builds debug version
+    NDEBUG - builds release version
+  Environment var DEBUG can be overridden by defining symbol NDEBUG
+
+available pseudotargets in main makefile:
+  nmake all     - build all modules
+  nmake doc     - build all helpfiles
+  nmake gui     - build all GUI modules
+  nmake rel     - build release (like: nmake all NDEBUG=1)
+  nmake run     - run GUI standalone executables
+  nmake level   - display BLDLEVEL of all release modules
+  nmake install - builds gui modules and helpfiles, installing them into
+                  directory pointed to by environment variable XWP_PLUGINPATH
+                  (must be set before executing nmake)

@@ -1,0 +1,68 @@
+/****************************** Module Header *******************************
+*
+* Module Name: common.rc
+*
+* Wireless LAN Monitor GUI library main resource file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: common.rc,v 1.1 2004-06-21 20:39:20 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef OS2_INCLUDED
+    #include <os2.h>
+#endif
+
+#include <project.h>
+#include <common.ih>
+#include <common.rch>
+// #include <commoneng.rch>
+#include <widgets.h>
+
+#ifndef OS2_INCLUDED
+    #include <os2.h>
+#endif
+
+ICON IDICO_XWLAN               "..\\..\\..\\src\\gui\\common\\ico\\xwlan.ico"
+
+STRINGTABLE
+BEGIN
+  IDSTR_NEWPROFILE               IDT_IDSTR_NEWPROFILE
+  IDSTR_UNNAMEDPROFILE           IDT_IDSTR_UNNAMEDPROFILE
+  IDSTR_PROMPTDELETE             IDT_IDSTR_PROMPTDELETE
+  IDSTR_PROMPTOVERWRITE          IDT_IDSTR_PROMPTOVERWRITE
+  IDSTR_PROMPTERROREXPORT        IDT_IDSTR_PROMPTERROREXPORT
+  IDSTR_PROMPTERRORIMPORT        IDT_IDSTR_PROMPTERRORIMPORT
+
+  IDSTR_HELPTITLE                IDT_IDSTR_HELPTITLE
+  IDSTR_PAGEOFPAGES              IDT_IDSTR_PAGEOFPAGES
+
+  IDSTR_STATIONMODE_BSS          IDT_IDSTR_STATIONMODE_BSS
+  IDSTR_STATIONMODE_ADHOC        IDT_IDSTR_STATIONMODE_ADHOC
+  IDSTR_WEPMODE_DISABLED         IDT_IDSTR_WEPMODE_DISABLED
+  IDSTR_WEPMODE_WEP64            IDT_IDSTR_WEPMODE_WEP64
+  IDSTR_WEPMODE_WEP128           IDT_IDSTR_WEPMODE_WEP128
+
+  IDSTR_MB1DBL_NEXTPRFSCAN       IDT_IDSTR_MB1DBL_NEXTPRFSCAN
+  IDSTR_MB1DBL_NEXTPRF           IDT_IDSTR_MB1DBL_NEXTPRF
+  IDSTR_MB1DBL_ENABLERADIO       IDT_IDSTR_MB1DBL_ENABLERADIO
+END
+
+rcinclude common.dlg
+rcinclude common.men
+
+#include <status.rch>
+rcinclude status.rc
+

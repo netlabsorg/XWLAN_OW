@@ -1,0 +1,54 @@
+/****************************** Module Header *******************************
+*
+* Module Name: status.rch
+*
+* Wireless LAN Monitor GUI library status resource identifier file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: status.rch,v 1.1 2004-06-21 20:39:27 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef STATUS_RCH
+#define STATUS_RCH
+
+#define IDBMP_CONNNONE                 0x8000
+#define IDBMP_CONN20                   0x8001
+#define IDBMP_CONN40                   0x8002
+#define IDBMP_CONN60                   0x8003
+#define IDBMP_CONN80                   0x8004
+#define IDBMP_CONN100                  0x8005
+#define IDBMP_NOCARD                   0x8006
+#define IDBMP_NODRIVER                 0x8007
+#define IDBMP_DISABLED                 0x8008
+#define IDBMP_SEARCHING                0x8009
+#define IDBMP_SCANNING                 0x800A
+#define IDBMP_CONFIGURING              0x800B
+#define IDBMP_NODATAACCESS             0x800C
+
+#define IDSTR_STATUS_NOCARDDETECTED    0x5000
+#define IDSTR_STATUS_DISABLED          0x5001
+#define IDSTR_STATUS_SEARCHING         0x5002
+#define IDSTR_STATUS_CONNECTEDIBBS     0x5003
+#define IDSTR_STATUS_CONNECTEDESS      0x5004
+#define IDSTR_STATUS_OUTOFRANGE        0x5005
+#define IDSTR_STATUS_CONNECTEDWDS      0x5006
+#define IDSTR_STATUS_INTERNALERROR     0x5007
+#define IDSTR_STATUS_NOTINSTALLED      0x5008
+#define IDSTR_STATUS_CONFIGURING       0x5009
+#define IDSTR_STATUS_NODATAACCESS      0x500A
+
+#endif // STATUS_RCH
+

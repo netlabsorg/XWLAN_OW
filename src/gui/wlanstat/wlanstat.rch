@@ -1,0 +1,19 @@
+/****************************** Module Header *******************************
+*
+* Module Name: wlanstat.rch
+*
+* Wireless LAN Monitor utility resource identifier header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: wlanstat.rch,v 1.1 2004-06-21 20:39:36 warped Exp $
+*
+****************************************************************************/
+
+#ifndef WLANSTAT_RCH
+#define WLANSTAT_RCH
+
+#define IDRES_FRAME               4000
+
+#endif // WLANSTAT_RCH
+

@@ -1,0 +1,27 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: vars.eng
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: vars.eng,v 1.1 2004-06-21 20:39:47 warped Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. vars V1.00 17.09.2003
+
+.SET TOPICS=Select one of the following topics:
+.SET NOTE=*Note:*

@@ -1,0 +1,66 @@
+/****************************** Module Header *******************************
+*
+* Module Name: drvtcp.h
+*
+* Wireless LAN driver API library TCP/IP module header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: drvtcp.h,v 1.1 2004-06-21 20:39:48 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef DRVTCP_H
+#define DRVTCP_H
+
+#pragma pack( 1)
+
+/* data structures */
+typedef struct _TCPCFGDATA {
+
+  /* configuration of address */
+  ULONG          ulCfgType;
+  ULONG          ulIpAddress;
+  ULONG          ulNetmask;
+
+  /* optional configuration */
+  BOOL           fCfgGateway;
+  ULONG          ulGatewayAddress;
+  BOOL           fCfgNameserver;
+  ULONG          ulNameserverAddress;
+} TCPCFGDATA, *PTCPCFGDATA;
+
+#pragma pack()
+
+/* definitions for TCPCFGDATA.ulCfgType */
+#define WLAN_TCPCFG_NONE     0
+#define WLAN_TCPCFG_DHCP     1
+#define WLAN_TCPCFG_MANUALLY 2
+
+/* prototypes */
+APIRET WLanIpApiInitialize( VOID);
+APIRET WLanIpApiTerminate( VOID);
+
+BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
+BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
+BOOL WLanIsIpInterfaceUp( ULONG ulInterface);
+APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
+
+PSZ WLanGetAscIpLabel( ULONG ulIpAddress);
+ULONG WLanGetNumIpLabel( PSZ pszIpLabel);
+BOOL WLanIsIpLabelValid( PSZ pszIpLabel);
+APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen);
+
+#endif // DRVTCP_H
+

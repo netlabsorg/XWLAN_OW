@@ -1,0 +1,54 @@
+# ***************************** Module Header *******************************
+#
+# Module Name: project.in
+#
+# project specific file to be included by the file rules.in to
+#  - create additional directories below the
+#     - compile directory $(CMPDIR)
+#     - binary directory  $(BINDIR) (either debug or release)
+#  - extending the PATH to the bin subdirectory for helper programs
+#
+# Copyright (c) WLan Project 2003
+#
+# $Id: project.in,v 1.1 2004-06-21 20:39:16 warped Exp $
+#
+# ===========================================================================
+#
+# This file is part of the WLan Project and is free software.  You can
+# redistribute it and/or modify it under the terms of the GNU Library General
+# Public License as published by the Free Software Foundation, in version 2
+# as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+# This library is distributed in the hope that it will be useful, but WITHOUT
+# ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+# FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+# License for more details.
+#
+# ***************************************************************************
+
+# --- start/end message definitions
+
+STARTMSG=***** $(DESCRIPTION) starts $(TO_ERR)
+ENDMSG=***** $(DESCRIPTION) ends $(TO_ERR)
+
+# --- extend path for executables to make helper programs available
+
+PATH=$(BASEDIR)\bin;$(PATH)
+
+# --- extend suffix list
+
+.SUFFIXES: .rch
+
+# --- extend include path
+INCLUDE=$(BASEDIR)\src\gui\common;$(BASEDIR)\src\lib\drvapi;$(BASEDIR)\src\lib\exeapi;$(BASEDIR)\src\lib\xcwapi;$(BASEDIR)\config;$(BASEDIR)\compile;$(INCLUDE)
+
+# --- check for required programs
+!if [@required]
+!error in project.in: error
+!endif
+
+# --- define files provided by separate makefiles
+
+IPFHDR=$(CMPDIR)\xwlanipf.rch
+DRVLIB=$(BINDIR)\drvapi.lib
+COMMONLIB=$(BINDIR)\common.lib
+

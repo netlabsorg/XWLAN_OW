@@ -1,0 +1,104 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: copyright.deu
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: copyright.deu,v 1.1 2004-06-21 20:39:46 warped Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. copyright V10.00 20.06.2004
+
+.. ----------------------------------------
+.2 Copyright & Co.
+.. ----------------------------------------
+.an IDPNL_LEGAL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 Copyright
+.. ----------------------------------------
+.an IDPNL_LEGAL_COPYRIGHT
+.
+[=TITLE]
+.
+ist von [=AUTHOR], [=YEAR]
+.
+Alle Rechte vorbehalten.
+
+Senden Sie Ihre Kommentare/VorschlÑge.
+.ul compact
+- als E-Mail an [mailto:wlan-user@netlabs.org]. HierfÅr ist zuvor eine Registrierung erforderlich.
+  Sie erhalten dann Antworten und andere Postings in diese Liste per E-Mail.
+- als News-Posting mit einem News-Reader-Programm in die Newsgruppe *gmane.org.netlabs.wlan.general*
+  auf dem Newsserver *news.gmane.org*. Hierzu wird einmal ein Mail an Sie versendet
+  und eine Antwort hierdrauf schaltet Sie zum Posten frei.
+  Sie erhalten Antworten und andere Postings in diese Liste Åber die News-Gruppe.
+- Åber einen Web-Browser und die Webseite 
+.
+  [http://news.gmane.org/index.php?prefix=gmane.org.netlabs.wlan.general]
+.
+.
+ HierfÅr ist eine Registrierung erforderlich. Sie erhalten Antworten und andere Postings 
+ in diese Liste dadurch, dass Sie diese Webseite abgfragen.
+  
+FÅr weitere Informationen Åber die Mailinliste, und wie Sie sich fÅr die Mailingliste 
+registrieren kînnen, lesen Sie bitte auch
+.
+[http://wiki.netlabs.org/wiki/wiki.phtml?title=Mailinglists]
+.
+.
+wobei der Name der Mailingliste *wlan-user* lautet.
+
+.. ----------------------------------------
+.3 freeware-Lizenz
+.. ----------------------------------------
+.an IDPNL_LEGAL_LICENSE
+.
+Dieses Softwarepaket ist freeware.
+
+Sie dÅrfen dieses Paket beliebig benutzen und weitergeben, solange
+.ul compact
+- das Programm oder seine Komponenten nicht als Teil eines anderen Programmes
+  verkauft werden
+- bis auf die Kosten fÅr öbertragungsmedien keine GebÅhren fÅr
+  das Programm erhoben werden
+- das komplette Paket in der originalen und unverÑnderten ZIP-
+  Datei weitergebenen wird
+
+.. ----------------------------------------
+.3 GewÑhrleistungsausschluss
+.. ----------------------------------------
+.an IDPNL_LEGAL_DISCLAIMER
+.
+.at hilite
+Weil dieses Programm frei (freeware) ist, wird weder eine
+ausdrÅckliche noch eine implizite Garantie gegeben.
+
+Ich lehne jede Verantwortung ab fÅr irgend einen zufÑlligen oder
+zwingend erfolgten Schaden, der direkt oder indirekt durch diese
+Software entsteht.
+
+Die gesamte Software wird zur VerfÅgung gestellt, wie sie ist (supplied AS IS).
+Sie dÅrfen das Programmpaket nur auf eigenes Risiko benutzen.
+
+Dieses Programm darf nicht in Staaten verwendet werden, die den Auschlu· der
+oben aufgefÅhrten Garantien verbieten.
+.at
+

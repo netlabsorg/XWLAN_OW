@@ -1,0 +1,176 @@
+/****************************** Module Header *******************************
+*
+* Module Name: commondeu.rch
+*
+* Wireless LAN Monitor National Language Support Header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: commondeu.rch,v 1.1 2004-06-21 20:39:49 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+*****************************************************************************/
+
+#ifndef COMMONDEU_RCH
+#define COMMONDEU_RCH
+
+// define how to make dialogs larger
+
+#define EXTRAWIDTH_SELECTPRF 15
+
+// ---------------- dialog resource strings for buttons used by all dialogs
+
+#define IDT_IDPBS_OK                        "~Ok"
+#define IDT_IDPBS_CANCEL                    "~Abbruch"
+#define IDT_IDPBS_UNDO                      "~Wiederherstellen"
+#define IDT_IDPBS_HELP                      "~Hilfe"
+#define IDT_IDPBS_DEFAULT                   "~Standard"
+#define IDT_IDPBS_CLOSE                     "~Schlie·en"
+#define IDT_IDPBS_EDITPROFILE               "~éndern..."
+#define IDT_IDPBS_DELETEPROFILE             "~Lîschen..."
+#define IDT_IDPBS_IMPORTPROFILE             "~Importieren..."
+#define IDT_IDPBS_EXPORTPROFILE             "~Exportieren..."
+#define IDT_IDPBS_GENERATE                  "~Generieren..."
+#define IDT_IDPBS_MOREINFO                  "~Details..."
+
+// ---------------- dialog resource strings for selecton dialog
+
+#define IDT_IDDLG_SELECTPRF                 "Profil zum HinzufÅgen/éndern/Lîschen auswÑhlen"
+#define IDT_IDGRP_SELECTPRF                 "Profil-Auswahl"
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDT_IDDLG_PROPERTIES                  __PROGNAME__ " - Eigenschaften"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "GerÑt"
+#define IDT_IDGRP_DEVSELECT                 "GerÑteauswahl"
+#define IDT_IDTXT_DRVSELECT                 "Wireless LAN-Einheitentreiber"
+#define IDT_IDTXT_DEVVERSION                "Treiberversion"
+#define IDT_IDTXT_DEVCAP                    "Treiberfunktionen"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCAN       "Verbindungssuche"
+#define IDT_IDGRP_CONNECTIONSCAN            "Einstellungen fÅr Verbindungssuche"
+#define IDT_IDCHB_SCANONSTARTUP             "Verbindungssuche bei Start"
+#define IDT_IDCHB_SCANONREINSERT            "Verbindungssuche bei Wiedereinstecken der Karte"
+#define IDT_IDTXT_SCANINTERVAL              "Intervall zwischen Umschalten der Profile in Sek."
+#define IDT_IDTXT_SCANRETRIES               "Anzahl der Wiederholungen"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mausaktionen"
+#define IDT_IDGRP_MASELECT                  "Einstellungen fÅr Mausaktionen"
+#define IDT_IDTXT_MB1DBLCLICK               "Aktion fÅr Doppelklick Mausknopf 1"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
+#define IDT_IDGRP_TCPIPSELECT               "Auswahl der TCP/IP-Schnittstelle"
+#define IDT_IDTXT_IPINTERFACE               "Zu verwendende TCP/IP-Schnittstelle"
+
+#define IDT_IDDLG_PROPERTIES_PAGEERROR      "Fehlerbehandlung"
+#define IDT_IDGRP_NOTIFYSETUP               "Fehlerbenachrichtigung"
+#define IDT_IDCHB_BEEPPROFILEERR            "Audiowarnung bei Aktivierungsfehler"
+#define IDT_IDCHB_BEEPCONFIGERR             "Audiowarnung bei TCP/IP-Konfigurationsfehler"
+
+#define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
+#define IDT_IDGRP_PRODINFO                  "Produktinformation"
+#define IDT_IDTXT_WPSTKVER                  "erstellt mit Workplace Shell Toolkit"
+
+#define IDT_IDTXT_PROGNAME                  __PROGNAME__
+#define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
+#define IDT_IDTXT_VERSION                   __VERSION__
+#define IDT_IDTXT_AUTHORS                   "von " __AUTHORS__
+#define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
+
+
+// ---------------- dialog resource strings for profile notebook
+
+#define IDT_IDDLG_PROFILE                   "Eigenschaften fÅr Profil '%s'"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION    "Verbindung"
+#define IDT_IDGRP_PROFILECONNECTION         "Verbindungseinstellungen"
+#define IDT_IDTXT_NAMECAPTION               "Name des Profils"
+#define IDT_IDTXT_MODECAPTION               "Verbindung aufnehmen zu"
+#define IDT_IDCBX_MODE                      "STA_MODE"
+#define IDT_IDTXT_SSIDCAPTION               "Netzwerkname / System Service ID (SSID)"
+#define IDT_IDCHB_CREATEIBSSCAP             "Netzwerk erstellen, wenn  nicht gefunden"
+#define IDT_IDCHB_INCLUDEINSCAN             "In Verbindungssuche aufnehmen"
+
+#define IDT_IDDLG_PROFILE_PAGESECURITY      "Sicherheit"
+#define IDT_IDGRP_PROFILESECURITY           "Sicherheitseinstellungen"
+#define IDT_IDTXT_WEPCAPTION                "VerschlÅsselung"
+#define IDT_IDTXT_TXKEYCAPTION              "SchlÅssel zum Senden"
+
+#define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
+#define IDT_IDGRP_PROFILETCPIP              "TCP/IP-Einstellungen"
+#define IDT_IDRBT_CONFIGNONE                "Nicht konfigurieren"
+#define IDT_IDRBT_CONFIGDHCP                "Automatisch mit DHCP konfigurieren"
+#define IDT_IDRBT_CONFIGMANUALLY            "Manuell konfigurieren"
+#define IDT_IDTXT_TCPIPADDRESS              "TCP/IP-Adresse"
+#define IDT_IDTXT_NETMASK                   "Netzwerkmaske (leer fÅr Standardmaske)"
+
+#define IDT_IDDLG_KEYGEN                    "WEP-SchlÅssel generieren"
+#define IDT_IDTXT_KEYGENTYPE                "Zu verwendender SchlÅsselgenerator:"
+#define IDT_IDENT_PASSPHRASE                "SchlÅsselsatz eingeben"
+
+// ---------------- menu strings
+
+#define IDT_IDMEN_PROPERTIES                "~Eigenschaften"
+#define IDT_IDMEN_ENABLERADIO               "Funk ~aktivieren"
+#define IDT_IDMEN_SCANCONNECTION            "Verbindungen ~suchen"
+#define IDT_IDMEN_EDITPROFILE               "Profil ~erstellen/Ñndern..."
+#define IDT_IDMEN_SELECTPROFILE             "~Profil auswÑhlen"
+
+#define IDT_IDMEN_HELP                      "~Hilfe"
+
+#define IDT_IDMEN_WINDOWCFG                 "~Fenster"
+#define IDT_IDMEN_STAYONTOP                 "~Immer im Vordergrund"
+#define IDT_IDMEN_HIDETLENTRY               "~Fensterlisteneintrag ausblenden"
+
+#define IDT_IDMEN_EXIT                      "~Beenden"
+
+// ---------------- other strings
+
+#define IDT_IDSTR_NEWPROFILE                "<Neues Profil>"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Unbenanntes Profil"
+#define IDT_IDSTR_PROMPTDELETE              "Soll das Profil '%s' gelîscht werden ?"
+#define IDT_IDSTR_PROMPTOVERWRITE           "Die Datei '%s' existiert bereits. Soll sie Åberschrieben werden?"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Fehler bei Export des Profils '%s' in die Datei '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERRORIMPORT         "Fehler bei Import des Profils aus der Datei '%s' (rc=%u/0x%04x)"
+
+#define IDT_IDSTR_HELPTITLE                 "Hilfe"
+#define IDT_IDSTR_PAGEOFPAGES               "Seite %u von %u"
+
+#define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
+#define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
+#define IDT_IDSTR_WEPMODE_DISABLED          "Keine VerschlÅsselung"
+#define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
+#define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "NÑchstes Profil wÑhlen oder Verbindung suchen"
+#define IDT_IDSTR_MB1DBL_NEXTPRF            "NÑchstes Profil wÑhlen"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Funk aktivieren/deaktivieren"
+
+// ---------------- status strings
+
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "Keine WLAN-Karte gefunden!"
+#define IDT_IDSTR_STATUS_DISABLED           "Deaktiviert"
+#define IDT_IDSTR_STATUS_SEARCHING          "Suche..."
+#define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Verbindung zu IBSS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Verbindung zu ESS"
+#define IDT_IDSTR_STATUS_OUTOFRANGE         "Ausser Reichweite!"
+#define IDT_IDSTR_STATUS_CONNECTEDWDS       "Verbindung zu WDS"
+#define IDT_IDSTR_STATUS_INTERNALERROR      "Interner Fehler!"
+#define IDT_IDSTR_STATUS_NOTINSTALLED       "Kein WLan-Treiber installiert!"
+#define IDT_IDSTR_STATUS_CONFIGURING        "IP-Schnittstelle wird konfiguriert"
+#define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor bereits aktiv!"
+
+
+#endif // COMMONDEU_RCH
+

@@ -1,0 +1,707 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: xwlandeu.inc
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: xwlandeu.inc,v 1.1 2004-06-21 20:39:44 warped Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.an IDPNL_MAIN
+.res 1
+.
+Dies ist die Onlinehilfe fÅr den [=TITLE], welches die folgenden Funktionen
+unterstÅtzt:
+.ul compact
+- öberwachung des Status Ihrer Wireless LAN-Verbindung
+- mehrere Verbindungsprofile, die jeweils exportiert und importiert werden kînnen
+- optionale Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit
+- automatische Verbindungssuche beim Start
+- automatische Generierung von WEP-SchlÅsseln
+
+Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
+verfÅgbar. Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder hîher
+enthaltene OEM-Version namens *EWorkplace* installiert ist, wird wegen der besseren
+Integration des Monitors in die BenutzeroberflÑche die Verwendung des XCenter Widgets
+empfohlen.
+
+GegenwÑrtig sind die von [=TITLE] gelesenen und gespeicherten Verbindungsprofile
+[.IDPNL_WIFISTATE mit wenigen EinschrÑnkunen abwÑrtskompatibel] zu denen der Anwendung *WifiState*.
+
+[=TOPICS]
+.su 1
+
+.. ################
+.include copyright.deu
+.. ################
+
+.. ----------------------------------------
+.2 Voraussetzungen
+.. ----------------------------------------
+.an IDPNL_PREREQUISITES
+.
+Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
+.ul
+- *OS/2 Warp 4* oder besser
+- installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
+  enthaltene OEM-Version)
+
+.. ----------------------------------------
+.2 Installation
+.. ----------------------------------------
+.an IDPNL_INSTALL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 [=BASETITLE] installieren
+.. ----------------------------------------
+.an IDPNL_INSTALL_WIDGET
+.
+Das Paket wird mit den folgenden Dateien ausgeliefert:
+.pl compact break=none tsize=15 bold
+- instwgt.cmd
+= Installationsprogramm fÅr das XCenter Widget
+- instexe.cmd
+= Installationsprogramm fÅr das alleinstehende Programm
+- readme.cmd
+= Startscript fÅr Online-Hilfedateien
+- file__id.diz
+= Beschreibungsdatei fÅr das Paket in englischer Sprache
+- xcenter\**
+= Unterverzeichnis nit Programm- und Hilfedateien
+
+Entpacken Sie das Paket in ein leeres Verzeichnis und fÅhren
+Sie entweder *instwgt.cmd* oder *instexe.cmd* aus, um den [=TITLE] 
+als XCenter Widget oder als alleinstehendes Programm zu installieren.
+
+Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder
+hîher enthaltene OEM-Version namens *EWorkplace* installiert ist,
+wird wegen der besseren Integration des Monitors in die
+BenutzeroberflÑche die Verwendung des XCenter Widgets empfohlen.
+
+Bei einer Aktualisierung einer vorangegangenen Version des 
+[=TITLE] XCenter Widgets kînnen [.IDPNL_LIMITATIONS Probleme auftreten].
+
+.. ----------------------------------------
+.3 Nationale SprachunterstÅtzung (NLS)
+.. ----------------------------------------
+.an IDPNL_INSTALL_NLS
+.
+Dieses Paket enthÑlt Nationale SprachunterstÅtzung (NLS)
+fÅr die englische und deutsche Sprache.
+
+Die Sprache wird entsprechend der Sprache Ihres Betriebssystems
+gewÑhlt. Wenn die Sprache Ihres Betriebssystems nicht von
+[=TITLE] unterstÅtzt wird, wird die englische Sprache als
+Standardsprache verwendet.
+
+.. ----------------------------------------
+.2 Benutzung
+.. ----------------------------------------
+.an IDPNL_USAGE
+.
+[=TOPICS]
+.su V30 u 1
+
+.. ----------------------------------------
+.3 Monitor Statusanzeige
+.. ----------------------------------------
+.an IDPNL_STATUS
+.
+Dies sind die Statussymbole, die im
+[=TITLE] angezeigt werden:
+.pl compact break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= Keine WLAN-Karte eingesteckt
+-
+.bi wlan-nodriver.bmp
+= kein WLAN-Einheitentreiber installiert
+-
+.bi wlan-nonet.bmp
+= verbunden, aber ausser Reichweite
+-
+.bi wlan-searching.bmp
+= Verbindungssuche mit dem aktiven Verbindungsprofil
+-
+.bi wlan-scanning.bmp
+= Verbindungssuche mit dem aktiven Verbindungsprofil, wobei nach
+  einer vom Benutzer bestimmten Zeitdauer zum nÑchsten Verbindungsprofil
+  umgeschaltet wird (welches in die Verbindungssuche mit aufgenommen wurde)
+-
+.bi wlan-configuring.bmp
+= Konfiguration der IP-Schnittstelle
+.
+ (das kann bei Verwendung von DHCP lÑnger dauern)
+-
+.bi wlan-100.bmp
+= Verbunden, 81 bis 100% SignalstÑrke
+-
+.bi wlan-80.bmp
+= Verbunden, 61 bis 80% SignalstÑrke
+-
+.bi wlan-60.bmp
+= Verbunden, 41 bis 60% SignalstÑrke
+-
+.bi wlan-40.bmp
+= Verbunden, 21 bis 40% SignalstÑrke
+-
+.bi wlan-20.bmp
+= Verbunden, 1 bis 20% SignalstÑrke
+
+.. ----------------------------------------
+.3 Mausaktionen
+.. ----------------------------------------
+.an IDPNL_MOUSEACTIONS
+.
+Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
+.ul
+- ein Klick mit Mausknopf Zwei auf das Widget startet das
+  KontextmenÅ
+- ein Doppelklick mit Mausknopf Eins auf das Widget
+  fÅhrt die Aktion aus, die auf der [.IDPNL_PROPERTIES_PAGEMOUSE]
+  Seite des [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs]
+  definiert ist.
+- wenn der Mauszeiger Åber das Widget bewegt wird, erscheint eine
+  Anzeige mit dem gegenwÑrtigen Status des Widgets bzw. der
+  ausgewÑhlten Wireless LAN-Einheit. Die Wireless LAN-Einheit
+  kan auf der [.IDPNL_PROPERTIES_DEVICE] Seite des
+  [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] ausgewÑhlt werden.
+
+.. ----------------------------------------
+.3 Monitor-Eigenschaften
+.. ----------------------------------------
+.an IDPNL_PROPERTIES
+.res 100
+.
+Das Eigenschaften-Notizbuch des [=TITLE]s
+enthÑlt die folgenden Seiten:
+.su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGESCAN
+.res 101
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die folgenden Verbindungseigenschaften fÅr alle Profile fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_SCANONSTARTUP]
+= wÑhlen Sie diese Option, wenn Sie den [=TITLE] veranlassen mîchten,
+  beim Start alle Profile zu durchsuchen, um eine Verbindung zu erhalten
+- [=IDT_IDCHB_SCANONREINSERT]
+= wÑhlen Sie diese Option, wenn Sie den [=TITLE] veranlassen mîchten,
+  alle Profile zu durchsuchen, um eine Verbindung zu erhalten,
+  sobald eine Wireless LAN-Einheit mit dem System verbunden wird.
+  Diese Einstellung macht nur Sinn fÅr entfernbare Wireless LAN-Einheiten
+  wie z.B. PCMCIA-Karten oder USB-Einheiten.
+- [=IDT_IDTXT_SCANINTERVAL]
+= diese Einstellung legt die Anzahl von Sekunden fest, die bei der
+  Verbindungssuche abgewartet werden soll, bevor das nÑchste
+  Verbindungsprofile ausgewÑhlt wird
+- [=IDT_IDTXT_SCANRETRIES]
+= diese Einstellung legt die Anzahl von Wiederholungen beim Suchen von
+  Verbindungen fest. Bei jeder Wiederholung testet der [=TITLE] jedes
+  Profil, welches das Attribut *[=IDT_IDCHB_INCLUDEINSCAN]* gesetzt hat.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- um die Funktion zur Verbindungssuche verwenden zu kînnen, mu· mindestens
+  fÅr ein Verbindungsprofil das Attribut *[=IDT_IDCHB_INCLUDEINSCAN]* gesetzt sein.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDEVSELECT]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDEVSELECT
+.res 102
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die zu verwendende Wireless LAN Einheit fest
+und zeigt ausserdem Treiberversion und FÑhigkeiten
+des Treibers an:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_DRVSELECT]
+= wÑhlt zwischen den installierten Einheitentreibern aus,
+  die die vorhandenen Wireless LAN Einheiten steuern.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEMOUSE
+.res 103
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Mausaktionen fÅr das Widget fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_MB1DBLCLICK]
+= wÑhlt die Aktion aus, die bei einem Doppelklick auf das Widget
+  mit Mausknopf Eins ausgefÅhrt wird:
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
+= dies lÑsst das Widget entweder
+.ul compact
+  - zum nÑchsten Verbindungsprofil wechseln, wenn eine Verbindung aktiv ist  oder
+  - die Verbindungssuche aktivieren, wenn fÅr das aktuelle Profil eine Verbindung
+    noch nicht hergestellt werden konnte
+.el
+- [=IDT_IDSTR_MB1DBL_NEXTPRF]
+= wechselt zum nÑchsten Verbindungsprofil
+- [=IDT_IDSTR_MB1DBL_ENABLERADIO]
+= aktiviert oder deaktiviert den Funk
+.el
+.. -----------------
+
+.at fc=red
+[=NOTE]
+.ul compact
+- Wenn der Funk deaktiviert ist, kann per Mausklick weder das Verbindungsprofil gewechselt
+  noch die Verbindungssuche gestartet werden. Stattdessen wird ein Warnton
+  generiert.
+.at fc
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP
+.res 104
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
+
+Der [=TITLE] kann diese TCP/IP-Schnittstelle konfigurieren, wenn
+die Verbindung fÅr ein Verbindungsprofil hergestellt wurde. HierfÅr
+muss in dem entsprechenden Verbindungsprofil auf der Seite
+fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
+des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
+
+.at fc=red
+[=NOTE]
+.ul compact
+.. - Die TCP/IP-Schnittstelle kann nur dann manuell ausgewÑhlt werden,
+..   wenn eine veraltete Version des Einheitentreibers verwendet wird,
+..   die nicht in der Lage ist, dem [=TITLE] mitzuteilen, welche
+..   TCP/IP-Schnittstelle mit der Wireless LAN-Einheit verbunden ist.
+..   Ansonsten wird die richtige Schnittstelle automatisch ausgewÑhlt
+..   und kann nicht verÑndert werden.
+- Seien Sie vorsichtig, wenn Sie die TCP/IP-Schnittstelle manuell
+  auswÑhlen. Wenn Sie die falsche Schnittstelle auswÑhlen, kann deren
+  Konfiguration durch den [=TITLE] zur Unterbrechung von Verbindungen
+  Åber andere TCP/IP-Schnittstellen als die der Wireless LAN-Einheit fÅhren.
+- Aus SicherheitsgrÅnden wird als Standardwert die TCP/IP-Schnittstelle mit der
+  hîchsten Nummer, die verfÅgbar ist, konfiguriert, damit nicht eine existierende
+  Schnittstelle falsch konfiguriert wird.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEERROR
+.res 105
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_BEEPPROFILEERR]
+= wÑhlen Sie diese Option, wenn der [=TITLE] einen Warton generieren
+  soll, sobald ein ausgewÑhltes Verbindungsprofil nicht aktiviert
+  werden kann.
+- [=IDT_IDCHB_BEEPCONFIGERR]
+= wÑhlen Sie diese Option, wenn der [=TITLE] einen Warton generieren
+  soll, sobald fÅr das gegenwÑrtige Verbindungsprofil die TCP/IP-Konfiguration
+  eingestellt ist und diese Konfiguration fehlgeschlagen ist
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEINFO
+.res 109
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+zeigt Informationen zum Programm an.
+
+.. ----------------------------------------
+.3 ein Verbindungsprofil editieren
+.. ----------------------------------------
+.an IDPNL_PROFILE
+.res 200
+.
+Dieser Dialog ermîglicht es, ein neues Verbindungsprofil
+zu erstellen oder zu importieren, oder ein existierendes
+Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
+
+In dieser Version des [=TITLE]s kînnen maximal vier
+Verbindungsprofile verwendet werden. Diese Profile werden in vier
+ProfilplÑtzen gespeichert, wobei ein leerer Platz mit
+*[=IDT_IDSTR_NEWPROFILE]* angezeigt wird. FÅr belegte PlÑtze wird der Name
+des Profils angezeigt.
+
+Um ein neues Profil in einem leeren Speicherplatz anzulegen oder ein
+ein existierendes Profil zu Ñndern, wÑhlen Sie den entsprechenden
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
+klicken Sie doppelt auf den Speicherplatz.
+
+Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
+
+Um ein existierendes Profil zu exportieren, wÑhlen Sie den entsprechenden
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EXPORTPROFILE]*.
+
+Um ein Profil zu importieren, wÑhlen Sie einen leeren
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_IMPORTPROFILE]*.
+um eine Datei auszuwÑhlen, die ein zuvor exportiertes Profil enthalten.
+Wenn kein Speicherplatz leer ist, mÅssen Sie zuvor eines der existierenden
+Profile lîschen.
+
+.. ----------------------------------------
+.3 Profil-Eigenschaften
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES
+.res 300
+.
+Das Eigenschaften-Notizbuch
+fÅr Verbindungsprofile des [=TITLE]s
+enthÑlt die folgenden Seiten:
+.su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
+.res 301
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindunsprofile des [=TITLE]s
+legt die Verbindungseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_NAMECAPTION]
+= diese Eigenschaft legt den Namen des Profils fest
+- [=IDT_IDTXT_MODECAPTION]
+= diese Eigenschaft legt den Verbindungsmodus fest, in dem die
+  Wireless LAN Einheit mit einem Partner in Verbindung treten soll:
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_STATIONMODE_BSS]
+= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen Einheiten, die
+  entweder einen Basis- oder erweiterten Funktionssatz (basic or extended service set)
+  implementieren. Dies ist in der Regel ein sogenannter Kommunikationspunkt, der einen
+  Zugang zum konventionellen, kabelgebundenen LAN bietet (z.B. îffentlicher Hotspot).
+- [=IDT_IDSTR_STATIONMODE_ADHOC]
+= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen
+  Wireless LAN #Klienten#-Einheiten, die andere PCs mit dem Wireless LAN verbinden.
+  Dieser Modus wird meistens dann benutzt, wenn kein Kommunikationspunkt verfÅgbar ist,
+  der ein Wireless LAN mit allen Service-Funktionen anbieten kann und kurzfristig
+  zwischen tragbaren Systemen eine Verbindung benîtigt wird.
+.el
+.. -----------------
+- [=IDT_IDTXT_SSIDCAPTION]
+= gibt den Namen des Wireless LAN an. Dies lÑsst die Wireless LAN-Einheit nur zu Partnern
+  mit demselben Netzwerknamen Verbindung aufnehmen.
+  Wenn Sie keinen Netzwerknamen angeben, wird die Wireless LAN-Einheit mit beliebigen Einheiten
+  Verbindung aufnehmen, die dem eingestellten Verbindungsmodus entsprechen (entweder BSS/ESS
+  oder ADHOC)
+- [=IDT_IDCHB_CREATEIBSSCAP]
+= diese Option ist hilfreich, wenn die Wireless LAN-Einheit im *Peer*- oder *ADHOC*-Modus
+  lÑuft und noch niemand ein Wireless Peer LAN etabliert hat, welches dem Verbindungsprofil
+  entspricht. Wenn diese Option aktiv ist, wird die Wireless LAN-Einheit in diesem Fall
+  ein Adhoc-Netz etablieren, wenn das Verbindungsprofil ausgewÑhlt wird.
+- [=IDT_IDCHB_INCLUDEINSCAN]
+= wÑhlen Sie diese Option, wenn das Verbindungsprofil in die
+  [.IDPNL_PROPERTIES_CONNECTIONS Verbindungssuche] aufgenommen werden soll.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGESECURITY
+.res 302
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindunsprofile des [=TITLE]s
+legt die Sicherheitseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WEPCAPTION]
+= diese Eingenschaft legt die VerschlÅsselungsstufe fest, mit
+  dem die Wireless LAN-Einheit Verbindung mit einem Partner
+  aufnehmen soll. Der Partner, entweder ein Access Point oder ein weiterer PC mit
+  Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
+  Es wird empfohlen, die [.IDPNL_SECURITY WEP-VerschlÅsselung] einzusetzen, 
+  wo immer dies mîglich ist.
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_WEPMODE_DISABLED]
+= dies schaltet die VerschlÅsselung aus. Benutzen Sie diese Einstellung nicht fÅr
+  Ihr privates Wireless LAN, denn sonst ist Ihr System nicht vor Missbrauch geschÅtzt
+  und Ihre privaten Daten sind von aussen einsehbar.
+  Keine VerschlÅsselung zu benutzen macht nur Sinn, wenn Ihr System an einem
+  [.IDPNL_SECURITY îffentlichen Wireless LAN] teilnehmen soll
+- [=IDT_IDSTR_WEPMODE_WEP64]
+= dies lÑsst die Einheit alle Daten mit einem 64-bit WEP-SchlÅssel verschlÅsseln.
+  WÑhlen Sie diese Option fÅr private Wireless LANs nur dann, wenn keine hîhere 
+  VerschlÅsselungsstufe fÅr alle teilnehmenden Stationen verfÅgbar ist, da diese
+  Stufe einfacher zu knacken ist als stÑrkere.
+  Dennoch gilt unbedingt, dass diese VerschlÅsselungsstufe immerhin einen wesentlich
+  besseren Schutz bietet, als gar keine VerschlÅsselung zu verwenden.
+  Lesen Sie auch den Abschnitt [.IDPNL_SECURITY], um weitere Details zu erfahren.
+- [=IDT_IDSTR_WEPMODE_WEP128]
+= dies lÑsst die Einheit alle Daten mit einem 128-bit WEP-SchlÅssel verschlÅsseln.
+  WÑhlen Sie diese Option fÅr jegliche private Wireless LANs, wo immer mîglich,
+  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten 
+  vorzubeugen.
+  Lesen Sie auch den Abschnitt [.IDPNL_SECURITY], um weitere Details zu erfahren.
+.el
+.. -----------------
+- [=IDT_IDTXT_TXKEYCAPTION]
+= diese Eigenschaft legt denjenigen der vier SchlÅssel fest, der fÅr das Senden
+  von Daten verwendet wird. Ihr Partner muss denselben SchlÅssel in einer seiner
+  vier SchlÅssel-SpeicherplÑtze konfiguriert haben, um Ihre Daten wieder entschlÅsseln
+  zu kînnen. Wenn Ihr Partner dieselben vier SchlÅssel konfiguriert hat wie fÅr Ihre Einheit,
+  kînnen Sie einen beliebigen der SchlÅssel zum Senden auswÑhlen.
+- ##1 to ##4
+= SchlÅssel, angegeben entweder als
+.ul compact
+  - Buchstaben und Zahlen  oder
+  - als hexadezimaler Wert (mit vorangestelltem *0x*)
+.el
+
+Um die [.IDPNL_KEYGEN WEP-SchlÅssel zur VerschlÅsselung automatisch generieren] zu kînnen,
+drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_GENERATE]*. Damit lÑsst sich eine mÅhsame
+manuelle Eingabe von langen Hexadezimalwerten vermeiden.
+
+.. ----------------------------------------
+.5 Generieren von WEP-SchlÅsseln
+.. ----------------------------------------
+.an IDPNL_KEYGEN
+.res 400
+.
+Dieser Dialog ermîglicht es, die fÅr die auf der
+[.IDPNL_PROFILEPROPERTIES_PAGESECURITY Sicherheitseigenschaften]
+benîtigten WEP-SchlÅssel zu generieren, um den Datenverkehr
+im Wireless LAN verschlÅsseln zu kînnen:
+
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_KEYGENTYPE]
+= wÑhlen Sie den zur Generierung der WEP-SchlÅssel zu verwendenden
+  Algorithmus aus.
+- [=IDT_IDENT_PASSPHRASE]
+= Geben Sie hier eine Zeichenkette von beliebiger LÑnge ein.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGETCPIP
+.res 303
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindunsprofile des [=TITLE]s
+legt die TCP/IP-Konfigurationseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDRBT_CONFIGNONE]
+= wÑhlen Sie diese Option, damit der [=TITLE] die
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
+  Ihrer Wireless LAN-Einheit nicht konfiguriert.
+- [=IDT_IDRBT_CONFIGDHCP]
+= wÑhlen Sie diese Option, damit der [=TITLE] die
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
+  Ihrer Wireless LAN-Einheit automatisch mittels DHCP konfiguriert.
+  HierfÅr mu· ein DHCP-Server Åber das Wireless LAN erreichbar sein.
+- [=IDT_IDRBT_CONFIGMANUALLY]
+= wÑhlen Sie diese Option, um die Werte zur Konfiguration der
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle] Ihrer
+  Wireless LAN-Einheit manuell vorgeben zu kînnen
+- [=IDT_IDTXT_TCPIPADDRESS]
+= legt die Adresse fÅr die [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
+  Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
+- [=IDT_IDTXT_NETMASK]
+= legt die Netzwerkmaske fÅr die [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
+  Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
+  Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
+  passende Standard-Netzwerkmaske verwendet.
+
+.. ----------------------------------------
+.3 Verwendung von VerschlÅsselung in Wireless LANs
+.. ----------------------------------------
+.an IDPNL_SECURITY
+.
+Bei der Teilnahme an einem Wireless LANs mÅssen Sie Massnahmen
+gegen Angriffe von aussen treffen, da andernfalls sehr einfach 
+auf Ihr System zugegriffen werden kann.
+
+.at fc=red
+Es ist ein weit verbreiteter Irrtum, zu glauben, dass ein System, welches
+keine wichtigen Daten hÑlt, nicht schÅtzenswÅrdig ist. Jedes System, welches
+einen Zugang zum Internet hat, kann fÅr illegale Aktionen missbraucht werden,
+wobei nur Ihre TCP/P-Adresse als sichtbare Spur zurÅckbleibt, und Sie unter Verdacht
+setzt, die illegale Aktion vorgenommen zu haben. Wenn Sie ausserdem keine Flatrate
+fÅr die Verbinbdung zum Internet haben, kann es zusÑtzliche Kosten fÅr Sie verusachen,
+wenn jemand Ihre Internetverbindung mitbenutzt.
+.at
+
+In AbhÑngigkeit davon, ob es sich um ein îffentliches Wireless LAN handelt oder nicht,
+werden die folgenden Aktionen empfohlen:
+
+_*Teilnahme in einem îffentlichen Wireless LAN*_
+.
+Auf ôffentliche Wireless LANs wird Åber sogenannte HotSpots zugegriffen, die nichts 
+anderes sind als îffentliche und damit ungesicherte Access Points. Bei einem Zugriff auf
+einen Hotspot macht es offnsichtlich keinen Sinn, DatenverschlÅsselung zu verwenden, da
+dann jeglicher SchlÅssel hierfÅr wieder ohnehin îffentlich zugÑnglich gemacht werden
+wÅrde.
+.
+In diesem Fall wird es dringend empfohlen, wenigstens eine Firewall-Software auf dem
+System laufen zu lassen, die darauf konfiguriert ist, folgende Zugriffe abzuwehren:
+.ul compact
+- auf Datei- und Druckdienste Åber das Netzwerkprotokoll *NetBIOS Åber TCP/IP*
+- auf jegliche TCP/IP-Dienste, die auf Ihrem System zur VerfÅgun gestellt werden, wie z.B.
+  Web-, Telnet or FTP Server. Alternativ dazu kînnen die entprechenden Serverprogramme
+  auch gestoppt werden, bevor die Wireless LAN-Verbindung hergestellt wird.
+
+_*Teilnahme in einem privaten Wireless LAN*_
+.
+Wenn ein privates Wireless LAN etabliert wird, gleichgÅltig ob ein Access Point verwendet
+oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Access Point handelt, wird dringend
+empfohlen, die hîchste VerschlÅsselungsstufe einzustellen, die alle am Wireless LAN
+teilnehmenden Systeme unterstÅtzen. Dies ist wichig, da
+.ul compact
+- ein WEP-gesichertes Netzwerk ein weniger interessantes Ziel darstellt im Vergleich
+  zu einem ungesicherten, besonders fÅr Angreifer, die lediglich eine schnelle und 
+  kostenlose Verbindung zum Internet suchen
+- WEP-VerschlÅsselung unglÅcklicherweise geknackt werden kann, aber die Verwendung der
+  hîchstmîglichen VerschlÅsselungsstufe immerhin den Aufwand zum Knacken der VerschlÅsselung erhîht.
+  Bei Verwendung der 128-bit VerschlÅsselungsstufe braucht es, abhÑngig von der Menge der
+  im Wireless LAN versendeten Daten, immerhin Stunden bis Tage, um die VerschlÅsselung
+  zu knacken (weniger Daten bedeuten mehr benîtigte Zeit).
+- es in einigen LÑndern/Staaten zumindest illegal ist, ein Wireless LAN auszuspionieren,
+  welches mittels VerschlÅsselung geschÅtzt ist
+
+Es ist auch sehr empfehlenswert, die WEP-SchlÅssel von Zeit zu Zeit auszutauschen, sonst
+bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Missbrauch offen.
+
+.. ----------------------------------------
+.3 ZusÑtzliche Optionen fÅr den alleinstehenden [=BASETITLE]
+.. ----------------------------------------
+.an IDPNL_EXEOPTIONS
+.
+Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
+verfÅgbar. FÅr das alleinstehende Programm sind folgende, zusÑtzliche Optionen
+Åber das KontextmenÅ *[=IDT_IDMEN_WINDOWCFG]* verfÅgbar, die bei der Verwendung
+des XCenter Widgets nicht benîtigt werden:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_STAYONTOP]
+= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s immer an oberster Stelle
+  stehen und von keinem anderen Fenster verdeckt werden soll.
+- [=IDT_IDMEN_HIDETLENTRY]
+= wÑhlen Sie diese Option, wenn der Eintrag des [=TITLE]s aus der Fensterliste
+  ausgeblendet werden soll
+
+.. ----------------------------------------
+.3 KonmpatibilitÑt mit WifiState
+.. ----------------------------------------
+.an IDPNL_WIFISTATE
+.
+Mit der aktuellen Version des [=TITLE]s werden Verbindungsprofile auf die gleiche Art
+und Weise gespeichert, wie das die Ñltere Anwendung *WifiState* macht, aber mit den
+folgenden Ausnahmen:
+.ul
+- die folgenden Einstellungen werden vom [=TITLE] gespeichert, aber von *WifiState* nicht verwendet
+.ul compact
+  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP Eigenschaften]
+  - das Attribut *[=IDT_IDCHB_INCLUDEINSCAN]* in den
+    [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION Verbindungs-Eigenschaften]
+.el
+
+.at fc=red
+[=NOTE]
+.ul compact
+- stellen Sie sicher, dass Sie *WifiState* und den [=TITLE] nicht zur selben Zeit verwenden,
+  da *WifiState* keinen exklusiven Zugriff auf die Verbindungsprofile anfordern kann, 
+  so wie das die XCenter Widget Version und die alleinstehenden Programmversion des [=TITLE]s
+  macht, um konkurrierenden Datenzugriff zu vermeiden.
+.at
+
+.. ----------------------------------------
+.2 EinschÑnkungen
+.. ----------------------------------------
+.an IDPNL_LIMITATIONS
+.
+Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
+.ul
+- wenn der [=TITLE] bereits als XCenter Widget benutzt wird, ist es mîglicherweise 
+  nicht ausreichend, alle Instanzen des XCenters zu schliessen, um die Plugin-DLL
+  des [=TITLE]s fÅr eine aktualisierung freizugeben. In solchen FÑllen ist es notwendig,
+  die Workplace Shell neu zu starten, ohne ein XCenter mitzustarten. Nur dann lÑsst sich
+  die [=TITLE] XCenter Widget DLL aktualisieren oder lîschen.
+.
+.
+  Der Grund fÅr dieses Verhalten scheint darin zu liegen, dass die [=TITLE] XCenter Widget DLL
+  selbst die DLLs des TCP/IP-Stacks linkt (dasselbe Problem hat auch die XCenter Widget DLL
+  des IP-Monitors). Offensichtlich liegt das Problem in der Art, wie das Betriebssystem
+  DLLs lÑdt oder freigibt, und gegenwÑrtig ist keine Methode bekannt, wie das Problem umgangen 
+  werden kann.
+
+.. ################
+.include history.deu
+.. ################
+
+.. ----------------------------------------
+.3 Version 1.02
+.. ----------------------------------------
+.an IDPNL_REVISION_102
+.
+Erste verîffentlichte Version
+
+.. ################
+.include trademarks.deu
+.. ################
+
+.. =============================================================================
+.2 Danksagungen
+.. =============================================================================
+.an IDPNL_CREDITS
+.
+[=TOPICS]
+.su V30
+
+.. ----------------------------------------
+.3 Generelle Danksagungen
+.. ----------------------------------------
+.an IDPNL_CREDITS_GENERAL
+.
+Danksagungen gehen an:
+.ul
+- Jonas Buys fÅr Test des [=TITLE]s
+
+.. ----------------------------------------
+.3 Danksagungen an öbersetzer
+.. ----------------------------------------
+.an IDPNL_CREDITS_TRANSLATORS
+.
+Die folgenden Personen haben [=TITLE] durch die öbersetzung der
+Quellen in die jeweiligen Sprachen unterstÅtzt:
+
+.pl tsize=15 break=none
+- *Language*
+= *Translator*
+- German
+= Christian Langanke [mailto:cla@clanganke.de]
+.. - French
+.. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+

@@ -1,0 +1,197 @@
+/****************************** Module Header *******************************
+*
+* Module Name: common.rch
+*
+* Wireless LAN Monitor GUI library resource identifier include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: common.rch,v 1.1 2004-06-21 20:39:20 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef COMMON_RCH
+#define COMMON_RCH
+
+#include <status.rch>
+
+
+#define IDICO_XWLAN                    0x1000
+#define IDPNL_HELP                     1
+
+// ---------------- dialog resource ids for buttons used by all dialogs
+
+#define IDPBS_OK                       0x1000
+#define IDPBS_CANCEL                   0x1001
+#define IDPBS_UNDO                     0x1002
+#define IDPBS_DEFAULT                  0x1003
+#define IDPBS_HELP                     0x1004
+#define IDPBS_CLOSE                    0x1005
+#define IDPBS_EDITPROFILE              0x1006
+#define IDPBS_DELETEPROFILE            0x1007
+#define IDPBS_IMPORTPROFILE            0x1008
+#define IDPBS_EXPORTPROFILE            0x1009
+#define IDPBS_GENERATE                 0x100A
+#define IDPBS_MOREINFO                 0x100B
+
+// ---------------- dialog resource ids for selecton dialog
+
+/* profile selection dialog resource IDs */
+#define IDDLG_SELECTPRF                0x2000
+#define IDGRP_SELECTPRF                0x2001
+/* make sure that these IDs stay in this order */
+#define IDRBT_PROFILE1                 0x2010
+#define IDRBT_PROFILE2                 0x2011
+#define IDRBT_PROFILE3                 0x2012
+#define IDRBT_PROFILE4                 0x2013
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDDLG_PROPERTIES               0x3000
+#define IDNBK_PROPERTIES               0x3001
+
+#define IDDLG_PROPERTIES_PAGESCAN      0x3100
+#define IDGRP_CONNECTIONSCAN           0x3101
+#define IDCHB_SCANONSTARTUP            0x3102
+#define IDCHB_SCANONREINSERT           0x3103
+#define IDTXT_SCANINTERVAL             0x3104
+#define IDSPB_SCANINTERVAL             0x3105
+#define IDTXT_SCANRETRIES              0x3106
+#define IDSPB_SCANRETRIES              0x3107
+
+
+#define IDDLG_PROPERTIES_PAGEDEVSELECT 0x3200
+#define IDGRP_DEVSELECT                0x3201
+#define IDTXT_DRVSELECT                0x3202
+#define IDCBX_DRVSELECT                0x3203
+#define IDTXT_DEVVERSION               0x3204
+#define IDSTA_DEVVERSION               0x3205
+#define IDTXT_DEVCAP                   0x3206
+#define IDSTA_DEVCAP                   0x3207
+
+#define IDDLG_PROPERTIES_PAGEMOUSE     0x3300
+#define IDGRP_MASELECT                 0x3301
+#define IDTXT_MB1DBLCLICK              0x3302
+#define IDCBX_MB1DBLCLICK              0x3303
+
+#define IDDLG_PROPERTIES_PAGETCPIP     0x3400
+#define IDGRP_TCPIPSELECT              0x3401
+#define IDTXT_IPINTERFACE              0x3402
+#define IDCBX_IPINTERFACE              0x3403
+
+#define IDDLG_PROPERTIES_PAGEERROR     0x3500
+#define IDGRP_NOTIFYSETUP              0x3501
+#define IDCHB_BEEPPROFILEERR           0x3502
+#define IDCHB_BEEPCONFIGERR            0x3503
+
+#define IDDLG_PROPERTIES_PAGEINFO      0x3F00
+#define IDGRP_PRODINFO                 0x3F01
+#define IDTXT_WPSTKVER                 0x3F02
+
+// ---------------- dialog resource strings for connection profile notebook
+
+#define IDDLG_PROFILE                  0x2100
+#define IDNBK_PROFILE                  0x2101
+
+#define IDDLG_PROFILE_PAGECONNECTION   0x2200
+#define IDGRP_PROFILECONNECTION        0x2201
+#define IDTXT_NAMECAPTION              0x2202
+#define IDENT_NAME                     0x2203
+#define IDTXT_MODECAPTION              0x2204
+#define IDCBX_MODE                     0x2205
+#define IDTXT_SSIDCAPTION              0x2206
+#define IDENT_SSID                     0x2207
+#define IDCHB_CREATEIBSS               0x2208
+
+#define IDDLG_PROFILE_PAGESECURITY     0x2300
+#define IDGRP_PROFILESECURITY          0x2301
+#define IDCHB_INCLUDEINSCAN            0x2302
+#define IDTXT_WEPCAPTION               0x2303
+#define IDCBX_WEP                      0x2304
+#define IDTXT_TXKEYCAPTION             0x2305
+#define IDSPB_TXKEY                    0x2306
+#define IDTXT_KEY1CAPTION              0x2307
+#define IDTXT_KEY2CAPTION              0x2308
+#define IDTXT_KEY3CAPTION              0x2309
+#define IDTXT_KEY4CAPTION              0x230A
+/* make sure that these IDs stay in this order */
+#define IDENT_KEY1                     0x2310
+#define IDENT_KEY2                     0x2311
+#define IDENT_KEY3                     0x2312
+#define IDENT_KEY4                     0x2313
+
+#define IDDLG_PROFILE_PAGETCPIP        0x2400
+#define IDGRP_PROFILETCPIP             0x2401
+#define IDRBT_CONFIGNONE               0x2403
+#define IDRBT_CONFIGDHCP               0x2404
+#define IDRBT_CONFIGMANUALLY           0x2405
+#define IDTXT_TCPIPADDRESS             0x2406
+#define IDENT_TCPIPADDRESS             0x2407
+#define IDTXT_NETMASK                  0x2408
+#define IDENT_NETMASK                  0x2409
+
+#define IDDLG_PROFILE_PAGETCPIP2       0x2500
+
+#define IDDLG_KEYGEN                   0x2F00
+#define IDTXT_KEYGENTYPE               0x2F01
+#define IDCBX_KEYGENTYPE               0x2F02
+#define IDTXT_PASSPHRASE               0x2F03
+#define IDENT_PASSPHRASE               0x2F04
+
+// ---------------- menu ids
+
+#define IDMEN_POPUP                    0x1001
+#define IDMEN_PROPERTIES               0x1002
+#define IDMEN_ENABLERADIO              0x1003
+#define IDMEN_SCANCONNECTION           0x1004
+#define IDMEN_EDITPROFILE              0x1005
+#define IDMEN_SELECTPROFILE            0x1006
+
+#define IDMEN_PROFILE1                 0x1010
+#define IDMEN_PROFILE2                 0x1011
+#define IDMEN_PROFILE3                 0x1012
+#define IDMEN_PROFILE4                 0x1013
+
+#define IDMEN_HELP                     0x10D0
+
+#define IDMEN_WINDOWCFG                0x10E0
+#define IDMEN_STAYONTOP                0x10E1
+#define IDMEN_HIDETLENTRY              0x10E2
+
+#define IDMEN_EXIT                     0x10F0
+
+// ---------------- other stringids
+
+#define IDSTR_NEWPROFILE               0x4000
+#define IDSTR_UNNAMEDPROFILE           0x4001
+#define IDSTR_PROMPTDELETE             0x4002
+#define IDSTR_PROMPTOVERWRITE          0x4003
+#define IDSTR_PROMPTERROREXPORT        0x4004
+#define IDSTR_PROMPTERRORIMPORT        0x4005
+
+#define IDSTR_HELPTITLE                0x4010
+#define IDSTR_PAGEOFPAGES              0x4011
+
+#define IDSTR_STATIONMODE_BSS          0x4100
+#define IDSTR_STATIONMODE_ADHOC        0x4101
+#define IDSTR_WEPMODE_DISABLED         0x4110
+#define IDSTR_WEPMODE_WEP64            0x4111
+#define IDSTR_WEPMODE_WEP128           0x4112
+
+#define IDSTR_MB1DBL_NEXTPRFSCAN       0x4200
+#define IDSTR_MB1DBL_NEXTPRF           0x4201
+#define IDSTR_MB1DBL_ENABLERADIO       0x4202
+
+#endif // COMMON_RCH
+

@@ -1,0 +1,184 @@
+/****************************** Module Header *******************************
+*
+* Module Name: drvaccess.h
+*
+* Wireless LAN driver API library driver access module header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: drvaccess.h,v 1.1 2004-06-21 20:39:48 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef DRVACCESS_H
+#define DRVACCESS_H
+
+#pragma pack( 1)
+
+/* return value of WLanOpenDriver */
+#define WLAN_NODRIVER (ULONG) -1
+
+
+/* some maxlen values */
+#define WLAN_SSID_MAXLEN    33
+#define WLAN_BSSID_MAXLEN    6
+#define WLAN_KEY_COUNT       4
+#define WLAN_KEY_MAXLEN     14
+#define WLAN_KEY_WEP64LEN    5
+#define WLAN_KEY_WEP128LEN  13
+#define WLAN_NETNAME_MAXLEN 32
+
+/* ----------------------------------------------- */
+
+/* data structures */
+typedef struct _DRIVERREVDATA {
+  USHORT         usMajorRev;
+  USHORT         usMinorRev;
+  ULONG          ulCapabilities;
+} DRIVERREVDATA, *PDRIVERREVDATA;
+
+/* values for DRIVERREVDATA.ulCapabilities */
+#define WLAN_CAP_GET_SIGNAL          0x00000001L
+#define WLAN_CAP_ENCRYPTION          0x00000002L
+#define WLAN_CAP_TALLIES             0x00000004L
+#define WLAN_CAP_INF_SIGNAL          0x00000008L
+#define WLAN_CAP_INF_CONFIG          0x00000010L
+#define WLAN_CAP_SET_CONFIG          0x00000020L
+#define WLAN_CAP_RAW_CMD             0x00000040L
+#define WLAN_CAP_RADIO_CONTROL       0x00000080L
+
+/* ----------------------------------------------- */
+
+typedef struct _SIGNALDATA {
+  USHORT         usStatus;
+  USHORT         usQuality;
+  USHORT         usSignalLevel;
+  USHORT         usNoiseLevel;
+  USHORT         usTxRate;
+} SIGNALDATA, *PSIGNALDATA;
+
+/* range values for SIGNALDATA.usQuality */
+#define WLAN_QUAL_MINLEVEL  0
+#define WLAN_QUAL_MAXLEVEL 60
+
+/* signal status values - returned from driver up to 6 */
+#define WLAN_SIGNAL_CONNNONE     0x00
+#define WLAN_SIGNAL_CONN20       0x01
+#define WLAN_SIGNAL_CONN40       0x02
+#define WLAN_SIGNAL_CONN60       0x03
+#define WLAN_SIGNAL_CONN80       0x04
+#define WLAN_SIGNAL_CONN100      0x05
+#define WLAN_SIGNAL_NOCARD       0x06
+#define WLAN_SIGNAL_NODRIVER     0x07
+#define WLAN_SIGNAL_DISABLED     0x08
+#define WLAN_SIGNAL_SEARCHING    0x09
+#define WLAN_SIGNAL_SCANNING     0x0A
+#define WLAN_SIGNAL_CONFIGURING  0x0B
+#define WLAN_SIGNAL_NODATAACCESS 0x0C
+#define WLAN__MAX_SIGNAL (WLAN_SIGNAL_NODATAACCESS + 1)
+
+/* ----------------------------------------------- */
+
+typedef struct _SSIDDATA {
+  USHORT         usStatus;
+  CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+  CHAR           achCurrentBSSID[ WLAN_BSSID_MAXLEN];
+} SSIDDATA, *PSSIDDATA;
+
+/* values for SSIDDATA.usStatus */
+/* driver returns values up to WLAN_STATUS_CONNECTEDWDS */
+#define WLAN_STATUS_NOCARDDETECTED      0x00
+#define WLAN_STATUS_DISABLED            0x01
+#define WLAN_STATUS_SEARCHING           0x02
+#define WLAN_STATUS_CONNECTEDIBBS       0x03
+#define WLAN_STATUS_CONNECTEDESS        0x04
+#define WLAN_STATUS_OUTOFRANGE          0x05
+#define WLAN_STATUS_CONNECTEDWDS        0x06
+#define WLAN_STATUS_INTERNALERROR       0x07
+#define WLAN_STATUS_NOTINSTALLED        0x08
+#define WLAN_STATUS_CONFIGURING         0x09
+#define WLAN_STATUS_NODATAACCESS        0x0A
+#define WLAN__MAX_STATUS (WLAN_STATUS_NODATAACCESS + 1)
+
+/* ----------------------------------------------- */
+
+
+typedef struct _ENCRYPTIONDATA {
+  USHORT         usEncType;
+  USHORT         usExcludeUnencrypted;
+  USHORT         usAuthType;
+  USHORT         usTransmitKey;
+  UCHAR          auchKey[ WLAN_KEY_COUNT][ WLAN_KEY_MAXLEN];
+  USHORT         auchKeyType[ WLAN_KEY_COUNT];
+} ENCRYPTIONDATA, *PENCRYPTIONDATA;
+
+/* values for ENCRYPTIONDATA.usEncType */
+#define WLAN_ENC_DISABLED          0x0000
+#define WLAN_ENC_WEP64             0x0001
+#define WLAN_ENC_WEP128            0x0002
+
+/* NLS independant abbreviations for a string array */
+#define WLAN_ENC_TYPELIST { "-", "WEP64", "WEP128"}
+
+/* ----------------------------------------------- */
+
+typedef struct _CONNECTIONDATA {
+  USHORT         usConnType;
+  USHORT         usCreateNetwork;
+  UCHAR          auchNetworkName[ WLAN_NETNAME_MAXLEN];
+  USHORT         usNameLength;
+} CONNECTIONDATA, *PCONNECTIONDATA;
+
+/* values for CONNECTIONDATA.usConnType */
+#define WLAN_STATIONMODE_BSS   0
+#define WLAN_STATIONMODE_ADHOC 1
+
+/* ----------------------------------------------- */
+
+#define WLAN_DRVNAME_MAXLEN     8
+#define WLAN_DRVTITLE_MAXLEN   64
+
+typedef struct _DRIVERCONFIG {
+  CHAR           szDriverName[ WLAN_DRVNAME_MAXLEN  + 1];
+  CHAR           szDriverTitle[ WLAN_DRVTITLE_MAXLEN + 1];
+  ULONG          ulIpInterface;
+} DRIVERCONFIG, *PDRIVERCONFIG;
+
+typedef struct _DRIVERLIST {
+  ULONG          ulDriverCount;
+  DRIVERCONFIG   adc[ 1];
+} DRIVERLIST, *PDRIVERLIST;
+
+#define WLAN_DRIVERLIST_SIZE(e) (sizeof( DRIVERLIST) + ((e - 1) * sizeof( DRIVERCONFIG)))
+
+#pragma pack()
+
+/* prototypes */
+APIRET WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
+
+HFILE WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
+APIRET WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
+APIRET WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);
+APIRET WLanPutConnectionData( HFILE hfileDriver, PCONNECTIONDATA pcd);
+APIRET WLanPutEncryptionData( HFILE hfileDriver, PENCRYPTIONDATA ped);
+APIRET WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
+APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+
+
+/* pseudo API */
+#define WLanCloseDriver DosClose
+
+#endif // DRVACCESS_H
+

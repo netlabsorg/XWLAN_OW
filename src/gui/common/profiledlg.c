@@ -1,0 +1,789 @@
+/*****************Module Header *******************************
+*
+* Module Name: profiledlg.c
+*
+* Wireless LAN Monitor GUI library profile dialog module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: profiledlg.c,v 1.1 2004-06-21 20:39:23 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define INCL_ERRORS
+#define INCL_DOS
+#define INCL_WIN
+#include <os2.h>
+
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define INCL_WTK
+#include <wtk.h>
+
+// headers of this dir
+#include <common.h>
+
+// headers of drvapi lib
+#include <drvapi.h>
+
+#define __MODULE__ __APPNAME__ " Profile Dialog"    // macros
+#include "macros.h"
+
+// station mode (keep this order !!!)
+static   ULONG          aulStationModeStrId[] = { IDSTR_STATIONMODE_BSS, IDSTR_STATIONMODE_ADHOC};
+#define STATIONMODE_COUNT (sizeof( aulStationModeStrId) / sizeof( ULONG))
+static   PSZ            apszStationMode[ STATIONMODE_COUNT];
+
+// WEP mode (keep this order !!!)
+static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128};
+#define WEPMODE_COUNT (sizeof( aulWepModeStrId) / sizeof( ULONG))
+static   PSZ            apszWepMode[ WEPMODE_COUNT];
+
+
+typedef struct _PASSPHRASE {
+   CHAR           szPassphrase[ _MAX_PATH];
+} PASSPHRASE, *PPASSPHRASE;
+
+
+// --------------------------------------------------------------------------
+
+#define CHRCPY(b,s)  _chrcpy(b, sizeof(b), s)
+static VOID _chrcpy( PCHAR pchString, ULONG ulMaxchars, PSZ pszString)
+{
+memset( pchString, 0, ulMaxchars);
+memcpy( pchString, pszString, MIN( strlen( pszString), ulMaxchars));
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _loadStrings( HMODULE hmodResource, ULONG ulStrCount, PSZ *papszStrings, PULONG paulStrIds)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+         ULONG          i;
+         PULONG         pulResId;
+         PSZ           *ppszStr;
+         CHAR           szString[ 256];
+
+do
+   {
+   // initialize memory
+   memset( papszStrings, 0, sizeof( PSZ) * ulStrCount);
+
+   // load resources
+   for (i = 0, pulResId = paulStrIds,  ppszStr = papszStrings; i < ulStrCount; i++, pulResId++, ppszStr++)
+      {
+      if (LOADSTRING( hmodResource, *pulResId, szString))
+         {
+#if COMPILE_LOGRESOURCELOAD
+         DPRINTF(( "%s: loading string 0x%04x -> %s\n", __FUNCTION__, *pulResId, szString));
+#endif
+         *ppszStr = strdup( szString);
+         }
+      else
+         {
+         DPRINTF(( "%s: ERROR: loading string 0x%04x\n", __FUNCTION__, *pulResId));
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _updateTitleFromProfileName( HWND hwndPage)
+{
+
+         BOOL           fResult = FALSE;
+         CHAR           szClassname[ 32];
+         HWND           hwndFrame;
+         ULONG          ulNameLen;
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         CHAR           szTmp[ 64];
+
+static   CHAR           szTitleMask[ 256];
+static   BOOL           fTitleMaskDetermined = FALSE;
+
+do
+   {
+   // get text from entryfield
+   WinQueryDlgItemText( hwndPage, IDENT_NAME, sizeof( szProfileName), szProfileName);
+
+   // search for frame window handle
+   fResult = TRUE;
+   hwndFrame = hwndPage;
+   while (strcmp( szClassname, "#1"))
+      {
+
+      // check next parent
+      hwndFrame = WinQueryWindow( hwndFrame, QW_PARENT);
+      if (!hwndFrame)
+         {
+         fResult = FALSE;
+         break;
+         }
+
+      // query classname
+      ulNameLen = WinQueryClassName( hwndFrame, sizeof( szClassname), szClassname);
+      if (!ulNameLen)
+         {
+         fResult = FALSE;
+         break;
+         }
+      }
+   if (!fResult)
+      break;
+
+   // get mask from notebook frame once
+   if (!fTitleMaskDetermined)
+      {
+      memset( szTitleMask, 0, sizeof( szTitleMask));
+      QUERYTEXTVALUE( hwndFrame, FID_TITLEBAR, szTitleMask);
+      fTitleMaskDetermined = TRUE;
+      }
+
+   // get text from entryfield and set title of frame window
+   QUERYTEXTVALUE( hwndPage, IDENT_NAME, szProfileName);
+   sprintf( szTmp, szTitleMask, szProfileName);
+   SETTEXTVALUE( hwndFrame, FID_TITLEBAR, szTmp);
+
+   } while (FALSE);
+
+fResult = (szProfileName[ 0] != 0);
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _setupListbox( HWND hwnd, ULONG ulIstboxId, PSZ *apszEntries, ULONG ulEntryCount)
+{
+         ULONG          i;
+         PSZ           *ppszItem;
+
+for (i = 0, ppszItem = apszEntries; i < ulEntryCount; i++, ppszItem++)
+   {
+   if (*ppszItem)
+      INSERTITEM( hwnd, ulIstboxId, *ppszItem);
+   }
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _queryAndEncodeWepKey( HWND hwnd, ULONG ulControl,
+                                   PBYTE pbBuffer, ULONG ulBuflen,
+                                   USHORT usEncType, PUSHORT pusKeyType)
+{
+         CHAR           szTmp[ 36];
+         HWND           hwndControl = WinWindowFromID( hwnd, ulControl);
+
+memset( szTmp, 0, sizeof( szTmp));
+QUERYTEXTVALUE( hwnd, ulControl, szTmp);
+return WLanEncodeWepKey( pbBuffer, ulBuflen, szTmp, usEncType, pusKeyType);
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _decodeAndSetWepKey( HWND hwnd, ULONG ulControl,
+                                 PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
+{
+         CHAR           szTmp[ WLAN_KEYSTRING_MAXLEN + 1];
+         HWND           hwndControl = WinWindowFromID( hwnd, ulControl);
+
+memset( szTmp, 0, sizeof( szTmp));
+WLanDecodeWepKey( szTmp, sizeof( szTmp), pbKey, usEncType, usKeyType);
+SETTEXTVALUE( hwnd, ulControl, szTmp);
+SETTEXTLIMIT( hwnd, ulControl, szTmp);
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _initGuiControls( HWND hwnd, PVOID pvData)
+{
+         PPROFILEDLGDATA   ppdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+// setup controls
+switch (ulWindowId)
+   {
+   case IDDLG_PROFILE_PAGECONNECTION:
+      // load strings
+      _loadStrings( ppdd->hmodResource, STATIONMODE_COUNT, apszStationMode, aulStationModeStrId);
+      _loadStrings( ppdd->hmodResource, WEPMODE_COUNT,     apszWepMode,     aulWepModeStrId);
+
+      // setup profile name entryfield
+      SETTEXTLIMITA( hwnd, IDENT_NAME, PROFILE_NAME_MAXLEN);
+
+      // setup network name entryfield
+      SETTEXTLIMITA( hwnd, IDENT_SSID, WLAN_SSID_MAXLEN);
+
+      // setup combobox for station modes
+      _setupListbox( hwnd, IDCBX_MODE, apszStationMode, STATIONMODE_COUNT);
+
+      SETFOCUS( hwnd, IDENT_NAME);
+      break;
+
+   case IDDLG_PROFILE_PAGESECURITY:
+      // setup combobox for WEP modes and execute control code
+      _setupListbox( hwnd, IDCBX_WEP, apszWepMode, WEPMODE_COUNT);
+
+      // setup combobox for transmission key
+      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETLIMITS, MPFROMLONG( WLAN_KEY_COUNT), MPFROMLONG( 1));
+      break;
+
+   case IDDLG_PROFILE_PAGETCPIP:
+      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+      break;
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
+{
+         PPROFILEDLGDATA   ppdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+switch (ulWindowId)
+   {
+
+   case IDDLG_PROFILE_PAGECONNECTION:
+
+      switch( SHORT1FROMMP( mp1))
+         {
+         case IDENT_NAME:
+            _updateTitleFromProfileName( hwnd);
+      
+            break; // case IDENT_NAME:
+         }
+
+      break; // case IDDLG_PROFILE_PAGECONNECTION:
+
+   // -------------------------
+
+   case IDDLG_PROFILE_PAGESECURITY:
+
+      switch( SHORT1FROMMP( mp1))
+         {
+         case IDPBS_GENERATE:
+            {
+                     ULONG        i;
+                     KEYGEN       kg;
+                     USHORT       usEncType;
+                     BYTE         abKeyData[ WLAN_KEY_COUNT * WLAN_KEY_WEP128LEN];
+
+            // determine current ecryption type
+            usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
+
+            // setup dialog data
+            kg.ulKeyCount     = WLAN_KEY_COUNT;
+            kg.ulKeyGenerator = ppdd->pd.cfgd.ulKeyGenerator;
+            kg.pvData         = abKeyData;
+            switch (usEncType)
+               {
+               case WLAN_ENC_WEP64:    kg.ulKeyLen = WLAN_KEY_WEP64LEN;  break;
+               case WLAN_ENC_WEP128:   kg.ulKeyLen = WLAN_KEY_WEP128LEN; break;
+               }
+
+            if (KeyGenDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, &kg) == DID_OK)
+               {
+               // store the key generator selected
+               ppdd->pd.cfgd.ulKeyGenerator = kg.ulKeyGenerator;
+
+               // set the encryption keys from the new data
+               for (i = 0; i < WLAN_KEY_COUNT; i++)
+                  {
+                  _decodeAndSetWepKey( hwnd,
+                                       IDENT_KEY1 + i,
+                                       &abKeyData[ i * kg.ulKeyLen],
+                                       usEncType,
+                                       WLAN_KEYTYPE_HEX);
+                  }
+               }
+            }
+            break;
+
+         case IDCBX_WEP:
+      
+            if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
+                (SHORT2FROMMP( mp1) == CBN_ENTER))
+               {
+                        ULONG          i;
+                        USHORT         usEncType;
+                        BOOL           fWepEnabled;
+                        ULONG          ulKeyLen;
+                        ULONG          aulWepControl[] = {IDTXT_TXKEYCAPTION,
+                                                          IDSPB_TXKEY,
+                                                          IDPBS_GENERATE,
+                                                          IDTXT_KEY1CAPTION,
+                                                          IDTXT_KEY2CAPTION,
+                                                          IDTXT_KEY3CAPTION,
+                                                          IDTXT_KEY4CAPTION,
+                                                          IDENT_KEY1,
+                                                          IDENT_KEY2,
+                                                          IDENT_KEY3,
+                                                          IDENT_KEY4};
+      
+      
+               usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
+               fWepEnabled = (usEncType != WLAN_ENC_DISABLED);
+      
+               for (i = 0; i < (sizeof( aulWepControl) / sizeof( ULONG)); i++)
+                  {
+                  ENABLEWINDOW( hwnd, aulWepControl[ i], fWepEnabled);
+                  }
+      
+               // set textlimit for entryfields
+               // allow to enter hex value with leading "0x"
+               switch (usEncType)
+                  {
+                  default:
+                  case WLAN_ENC_DISABLED: ulKeyLen = 0;                            break;
+                  case WLAN_ENC_WEP64:    ulKeyLen = (WLAN_KEY_WEP64LEN * 2) + 2;  break;
+                  case WLAN_ENC_WEP128:   ulKeyLen = (WLAN_KEY_WEP128LEN * 2) + 2; break;
+                  }
+               SETTEXTLIMITA( hwnd, IDENT_KEY1, ulKeyLen);
+               SETTEXTLIMITA( hwnd, IDENT_KEY2, ulKeyLen);
+               SETTEXTLIMITA( hwnd, IDENT_KEY3, ulKeyLen);
+               SETTEXTLIMITA( hwnd, IDENT_KEY4, ulKeyLen);
+               }
+      
+      
+            break; // case IDCBX_WEP:
+         }
+
+      break; // case IDDLG_PROFILE_PAGESECURITY:
+
+   // -------------------------
+
+   case IDDLG_PROFILE_PAGETCPIP:
+
+      switch( SHORT1FROMMP( mp1))
+         {
+         case IDRBT_CONFIGNONE:
+         case IDRBT_CONFIGDHCP:
+         case IDRBT_CONFIGMANUALLY:
+            if ((SHORT2FROMMP( mp1) == BN_CLICKED)    ||
+                (SHORT2FROMMP( mp1) == BN_DBLCLICKED))
+               {
+                        BOOL           fConfigureManually;
+         
+               fConfigureManually = (SHORT1FROMMP( mp1) == IDRBT_CONFIGMANUALLY);
+               ENABLEWINDOW( hwnd, IDTXT_TCPIPADDRESS, fConfigureManually);
+               ENABLEWINDOW( hwnd, IDENT_TCPIPADDRESS, fConfigureManually);
+               ENABLEWINDOW( hwnd, IDTXT_NETMASK,      fConfigureManually);
+               ENABLEWINDOW( hwnd, IDENT_NETMASK,      fConfigureManually);
+         
+               ppdd->pd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
+               }
+            break; // case IDRBT_CONFIG*
+
+         }
+
+      break; // case IDDLG_PROFILE_PAGETCPIP:
+
+   } switch( SHORT1FROMMP( mp1))
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _saveGuiValues( HWND hwnd, PVOID pvData)
+{
+         PPROFILEDLGDATA   ppdd = pvData;
+         ULONG          ulWindowId =  WINDOWID(hwnd);
+         PPROFILEDATA   ppd = &ppdd->pd;
+         CHAR           szTmp[ WLAN_NETNAME_MAXLEN + 1];
+
+
+switch (ulWindowId)
+   {
+   case IDDLG_PROFILE_PAGECONNECTION:
+      {
+               APIRET         rc;
+               ULONG          i;
+               BOOL           fError = FALSE;
+
+      // retrieve name data
+      ppd->nd.usProfileNo = ppdd->ulProfileNo;
+      QUERYTEXTVALUE( hwnd, IDENT_NAME, ppd->nd.szProfileName);
+
+      // retrieve connection data
+      ppd->cd.usConnType = SHORT1FROMMP( WinSendDlgItemMsg( hwnd, IDCBX_MODE, LM_QUERYSELECTION, MPFROMLONG(LIT_FIRST), 0));
+      ppd->cd.usCreateNetwork = QUERYCHECKVALUE( hwnd, IDCHB_CREATEIBSS);
+      ppd->cd.usNameLength = QUERYTEXTVALUE( hwnd, IDENT_SSID, szTmp);
+      CHRCPY( ppd->cd.auchNetworkName, szTmp);
+      ppd->cfgd.fIncludeInAutoScan = QUERYCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN);
+
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGESECURITY:
+      {
+               APIRET         rc;
+               ULONG          i;
+               BOOL           fError = FALSE;
+
+      // retrieve encryption data
+      ppd->ed.usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_TXKEY, &ppd->ed.usTransmitKey);
+      for (i = 0; i < WLAN_KEY_COUNT; i++)
+         {
+         if (!_queryAndEncodeWepKey( hwnd,
+                                     IDENT_KEY1 + i,
+                                     ppd->ed.auchKey[i],
+                                     WLAN_KEY_MAXLEN,
+                                     ppd->ed.usEncType,
+                                     &ppd->ed.auchKeyType[ i]))
+            {
+
+                     CHAR           szMessage[ 64];
+
+            sprintf( szMessage, "Format error in key %u!", i + 1);
+            SHOWERROR( hwnd, szMessage);
+            WinSetFocus( HWND_DESKTOP, SETFOCUS( hwnd, IDENT_KEY1 + i));
+            break;
+            }
+         }
+
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGETCPIP:
+      {
+      // cfg type is already retrieved by WM_CONTROL
+
+      QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
+      if (WLanIsIpLabelValid( szTmp))
+         ppdd->pd.tcd.ulIpAddress = WLanGetNumIpLabel( szTmp);
+      else
+         ppdd->pd.tcd.ulIpAddress = -1;
+
+      QUERYTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
+      if (WLanIsIpLabelValid( szTmp))
+         ppdd->pd.tcd.ulNetmask = WLanGetNumIpLabel( szTmp);
+      else
+         ppdd->pd.tcd.ulNetmask = -1;
+      }
+      break;
+
+   } // switch (ulWindowId)
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
+{
+         ULONG          ulWindowId =  WINDOWID(hwnd);
+
+switch (ulWindowId)
+   {
+   case IDDLG_PROFILE_PAGECONNECTION:
+      {
+      SETTEXTVALUE( hwnd, IDENT_SSID, "");
+      SETTEXTVALUE( hwnd, IDENT_NAME, "");
+      SETSELECTION( hwnd, IDCBX_MODE, WLAN_STATIONMODE_BSS);
+      SETCHECKVALUE( hwnd, IDCHB_CREATEIBSS, FALSE);
+      SETCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN, FALSE);
+      _updateTitleFromProfileName( hwnd);
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGESECURITY:
+      {
+      SETSELECTION( hwnd, IDCBX_WEP, WLAN_ENC_DISABLED);
+      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)1, 0);
+      SETTEXTVALUE( hwnd, IDENT_KEY1, "");
+      SETTEXTVALUE( hwnd, IDENT_KEY2, "");
+      SETTEXTVALUE( hwnd, IDENT_KEY3, "");
+      SETTEXTVALUE( hwnd, IDENT_KEY4, "");
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGETCPIP:
+      {
+      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE, TRUE);
+      SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
+      SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
+      }
+      break;
+
+   } // switch (ulWindowId)
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _restoreGuiValues( HWND hwnd, PVOID pvData)
+{
+         PPROFILEDLGDATA   ppdd = pvData;
+         ULONG          ulWindowId =  WINDOWID(hwnd);
+         CHAR           szTmp[ 128];
+
+// reload profile data
+LoadProfile( ppdd->ulProfileNo, &ppdd->pd);
+
+switch (ulWindowId)
+   {
+   case IDDLG_PROFILE_PAGECONNECTION:
+      {
+               APIRET         rc = NO_ERROR;
+               ULONG          i;
+
+
+      memcpy( szTmp, ppdd->pd.cd.auchNetworkName, sizeof ( ppdd->pd.cd.auchNetworkName));
+      ppdd->pd.cd.auchNetworkName[ ppdd->pd.cd.usNameLength] = 0;
+      SETTEXTVALUE( hwnd, IDENT_SSID, szTmp);
+      SETTEXTVALUE( hwnd, IDENT_NAME, ppdd->pd.nd.szProfileName);
+
+      SETSELECTION( hwnd, IDCBX_MODE, ppdd->pd.cd.usConnType);
+
+      SETCHECKVALUE( hwnd, IDCHB_CREATEIBSS, ppdd->pd.cd.usCreateNetwork);
+      SETCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN, ppdd->pd.cfgd.fIncludeInAutoScan);
+
+      // enable OK button, if name set
+//    ENABLEWINDOW( hwnd, DID_OK, _updateTitleFromProfileName( hwnd));
+      _updateTitleFromProfileName( hwnd);
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGESECURITY:
+      {
+               APIRET         rc = NO_ERROR;
+               ULONG          i;
+
+      // load profile data
+      LoadProfile( ppdd->ulProfileNo, &ppdd->pd);
+
+      SETSELECTION( hwnd, IDCBX_WEP, ppdd->pd.ed.usEncType);
+      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)ppdd->pd.ed.usTransmitKey, 0);
+
+      // set the encryption keys from the ini file
+      for (i = 0; i < WLAN_KEY_COUNT; i++)
+         {
+         _decodeAndSetWepKey( hwnd,
+                              IDENT_KEY1 + i,
+                              ppdd->pd.ed.auchKey[ i],
+                              ppdd->pd.ed.usEncType,
+                              ppdd->pd.ed.auchKeyType[ i]);
+         }
+
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGETCPIP:
+      {
+      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+
+      if (ppdd->pd.tcd.ulIpAddress == -1)
+         SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
+      else
+         {
+         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulIpAddress));
+         SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
+         }
+
+
+      if (ppdd->pd.tcd.ulNetmask == -1)
+         SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
+      else
+         {
+         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulNetmask));
+         SETTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
+         }
+      }
+      break;
+
+   }
+return;
+}
+
+
+// --------------------------------------------------------------------------
+
+#define USE_SECOND_TCPIP_PAGE 0
+
+ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd)
+{
+         ULONG          ulResult = MBID_ERROR;
+         ULONG          i;
+         CHAR           szTmp[ 256];
+
+         ULONG          ulMajorStyle;
+         PSZ            pszMinorTabText;
+         PSZ            pszStatusText;
+
+         NOTEBOOKINFO   ni;
+         PROFILEDATA    pdTmp;
+         PNAMEDATA      pnd;
+
+         CHAR           szHelpTitle[ 256];
+         CHAR           szPageOfPages[ 256];
+
+#if USE_SECOND_TCPIP_PAGE
+static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
+                                        IDDLG_PROFILE_PAGESECURITY,
+                                        IDDLG_PROFILE_PAGETCPIP,
+                                        IDDLG_PROFILE_PAGETCPIP2};
+static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
+                                        IDPNL_PROFILEPROPERTIES_PAGESECURITY,
+                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP,
+                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP};
+#else
+static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
+                                        IDDLG_PROFILE_PAGESECURITY,
+                                        IDDLG_PROFILE_PAGETCPIP};
+static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
+                                        IDPNL_PROFILEPROPERTIES_PAGESECURITY,
+                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP};
+#endif
+
+#define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
+
+         NOTEBOOKPAGEINFO anpi[ NOTEBOOK_PAGECOUNT];
+         PSZ            apszStatusText[ NOTEBOOK_PAGECOUNT];
+
+do
+   {
+   // check parm
+   if (!ppdd)
+      break;
+
+   // create temporary copy of profile data
+   memcpy( &pdTmp, &ppdd->pd, sizeof( PROFILEDATA));
+
+   // load some strings
+   LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+   LOADSTRING( ppdd->hmodResource, IDSTR_PAGEOFPAGES, szPageOfPages);
+
+   // prepare notebook page info
+   memset( anpi, 0, sizeof( anpi));
+   for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)
+      {
+
+      pszMinorTabText    = NULL;
+      apszStatusText[ i] = NULL;
+
+      switch (aulPageId[ i])
+         {
+
+         default:
+            ulMajorStyle       = BKA_MAJOR;
+            break;
+
+         // ------------------------------
+
+         case IDDLG_PROFILE_PAGETCPIP:
+            ulMajorStyle       = BKA_MAJOR | BKA_STATUSTEXTON;
+
+#if USE_SECOND_TCPIP_PAGE
+            pszMinorTabText    = "TCP/IP Address";
+            sprintf( szTmp, szPageOfPages, 1, 2);
+            apszStatusText[ i] = strdup( szTmp);
+#endif
+            break;
+
+         // ------------------------------
+
+         case IDDLG_PROFILE_PAGETCPIP2:
+            ulMajorStyle       = BKA_MINOR | BKA_STATUSTEXTON;
+
+#if USE_SECOND_TCPIP_PAGE
+            pszMinorTabText = "Standard Gateway";
+            sprintf( szTmp, szPageOfPages, 2, 2);
+            apszStatusText[ i] = strdup( szTmp);
+#endif
+            break;
+         }
+
+      anpi[ i].ulDlgResId        = aulPageId[ i];
+      anpi[ i].usPageStyle       = ulMajorStyle | BKA_AUTOPAGESIZE;
+      anpi[ i].usPageOrder       = BKA_LAST;
+      anpi[ i].pszTabText        = NULL;
+      anpi[ i].pszMinorTabText   = pszMinorTabText;
+      anpi[ i].pszStatusText     = apszStatusText[ i];
+      anpi[ i].ulHelpPanel       = aulHelpId[ i];
+      anpi[ i].ulFocusId         = IDPBS_UNDO;
+      anpi[ i].ulUndoButtonId    = IDPBS_UNDO;
+      anpi[ i].ulDefaultButtonId = IDPBS_DEFAULT;
+      anpi[ i].ulHelpButtonId    = IDPBS_HELP;
+      }
+
+   // prepare notebook
+   memset( &ni, 0, sizeof( ni));
+
+   ni.hwndParent        = HWND_DESKTOP;
+   ni.hwndOwner         = hwndOwner;
+   ni.ulDlgResId        = IDDLG_PROFILE;
+   ni.ulNotebookResId   = IDNBK_PROFILE;
+   ni.ulSysIconId       = IDICO_XWLAN;
+   ni.hmodResource      = ppdd->hmodResource;
+   ni.pszHelpTitle      = szHelpTitle;
+   ni.pvData            = ppdd;
+   ni.ulNbPageCount     = NOTEBOOK_PAGECOUNT;
+   ni.panpi             = anpi;
+   ni.pfnwcmdInitialize = _initGuiControls;
+   ni.pfnwcntControl    = _controlGuiValues;
+   ni.pfnwcmdSave       = _saveGuiValues;
+   ni.pfnwcmdRestore    = _restoreGuiValues;
+   ni.pfnwcmdDefault    = _defaultGuiValues;
+   ni.pszHelpLibrary    = ppdd->pszHelpLibrary;
+   ni.fUndoAllPages     = FALSE;
+   ni.fDefaultAllPages  = FALSE;
+
+   ulResult = WtkNotebookDlg( &ni);
+
+   // did profile change ?
+   if (memcmp( &ppdd->pd, &pdTmp, sizeof( PROFILEDATA)))
+      {
+      pnd = &ppdd->pd.nd;
+
+      // if no profile name specified, use default
+      if (!strlen( pnd->szProfileName))
+         strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
+
+      // store modified profile
+      SaveProfile( pnd->usProfileNo, &ppdd->pd);
+      ppdd->fChanged = TRUE;
+      }
+
+   // did TCP/IP config change ?
+   if (memcmp( &ppdd->pd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
+      ppdd->fTcpCfgChanged = TRUE;
+
+   //  cleanup
+   for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)
+      {
+      if (apszStatusText[ i])
+            free( apszStatusText[ i]);
+      }
+
+   } while (FALSE);
+
+return ulResult;
+}
+  

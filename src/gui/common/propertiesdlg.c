@@ -1,0 +1,454 @@
+/*****************Module Header *******************************
+*
+* Module Name: propertiesdlg.c
+*
+* Wireless LAN Monitor GUI library properties dialog module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: propertiesdlg.c,v 1.1 2004-06-21 20:39:24 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define INCL_ERRORS
+#define INCL_DOS
+#define INCL_WIN
+#include <os2.h>
+
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define INCL_WTK
+#include <wtk.h>
+
+// headers of this dir
+#include <common.h>
+
+// headers of drvapi lib
+#include <drvapi.h>
+
+#define __MODULE__ __APPNAME__ " Properties Dialog Notebook"    // macros
+#include "macros.h"
+
+// --------------------------------------------------------------------------
+
+static BOOL _setupInterfaceListbox( HWND hwnd, ULONG ulListboxId)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         CHAR           szItem[ 16];
+
+
+// add items to list
+for (i = 0; i < 10; i++)
+   {
+   // check if interface is available
+   if (!WLanIsIpInterfaceAvailable( i))
+      break;
+
+   // prepare string
+   sprintf( szItem, "lan%u", i);
+
+   // insert item
+   INSERTITEM( hwnd, ulListboxId, szItem);
+   }
+
+// select top item
+SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+return TRUE;
+}
+
+
+// --------------------------------------------------------------------------
+
+static BOOL _setupDriverListbox( HWND hwnd, ULONG ulListboxId, PDRIVERLIST pdl)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PDRIVERCONFIG  pdc;
+         ULONG          ulItem;
+
+
+// check parms
+if ((!pdl) || (!pdl->ulDriverCount))
+   return FALSE;
+
+// add items to list
+for (i = 0, pdc = pdl->adc; i < pdl->ulDriverCount; i++, pdc++)
+   {
+   // insert item
+   ulItem = INSERTITEM( hwnd, ulListboxId, pdc->szDriverTitle);
+   SETITEMHANDLE( hwnd, ulListboxId, ulItem, pdc->szDriverName);
+   }
+
+// select top item
+SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+return TRUE;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _setupActionListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource,
+                                 ULONG ulBaseId, ULONG ulCount)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         CHAR           szItem[ 256];
+
+
+// add items to list
+for (i = 0; i < ulCount; i++)
+   {
+   // load string
+   if (!LOADSTRING( hmodResource, ulBaseId + i, szItem))
+      continue;
+
+   // insert item
+   INSERTITEM( hwnd, ulListboxId, szItem);
+   }
+
+// select top item
+SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+return TRUE;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _initGuiControls( HWND hwnd, PVOID pvData)
+{
+         PPROPERTIESDLGDATA  psdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+
+// setup controls
+switch (ulWindowId)
+   {
+   case IDDLG_PROPERTIES_PAGESCAN:
+      DLGINITSPIN( hwnd, IDSPB_SCANINTERVAL,  RANGE_MAX_SCANINTERVAL, RANGE_MIN_SCANINTERVAL);
+      DLGINITSPIN( hwnd, IDSPB_SCANRETRIES,   RANGE_MAX_SCANRETRIES,  RANGE_MIN_SCANRETRIES);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDEVSELECT:
+      // add driver to listbox
+      if (!_setupDriverListbox( hwnd, IDCBX_DRVSELECT, psdd->pdl))
+         {
+         ENABLEWINDOW( hwnd, IDTXT_DRVSELECT, FALSE);
+         ENABLEWINDOW( hwnd, IDCBX_DRVSELECT, FALSE);
+         ENABLEWINDOW( hwnd, IDTXT_DEVVERSION, FALSE);
+         ENABLEWINDOW( hwnd, IDTXT_DEVCAP, FALSE);
+         }
+      break;
+
+   case IDDLG_PROPERTIES_PAGETCPIP:
+      _setupInterfaceListbox( hwnd, IDCBX_IPINTERFACE);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEMOUSE:
+      _setupActionListbox( hwnd, IDCBX_MB1DBLCLICK, psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN, CLIENT__MAX_MB1DBL);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEINFO:
+      {
+               CHAR           szItemText[ _MAX_PATH];
+               PSZ            p;
+
+      szItemText[ 0] = 0;
+      QUERYTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+      strcat( szItemText, " V");
+      WtkQueryVersion( &szItemText[ strlen( szItemText)], sizeof( szItemText) - strlen( szItemText));
+      p = strrchr( szItemText, '.');
+      strcpy( p, p + 1);
+      SETTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+      }
+      break;
+
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
+{
+         PPROPERTIESDLGDATA  psdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+
+switch( SHORT1FROMMP( mp1))
+   {
+
+   case IDPBS_MOREINFO:
+      ClientLoadInfFile( psdd->pszInfLibrary);
+      break;
+       
+   case IDCBX_DRVSELECT:
+
+      if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
+          (SHORT2FROMMP( mp1) == CBN_ENTER))
+         {
+                  ULONG          ulItem;
+                  PSZ            pszDriverName;
+                  DRIVERREVDATA  drd;
+                  CHAR           szText[ _MAX_PATH];
+                  HFILE          hfileDriver;
+
+         // get current selected drivername
+         ulItem = QUERYSELECTION( hwnd, IDCBX_DRVSELECT, LIT_FIRST);
+         pszDriverName = QUERYITEMHANDLE( hwnd, IDCBX_DRVSELECT, ulItem);
+         if (!pszDriverName)
+            break;
+
+         // determine driver info
+         memset( &drd, 0, sizeof( drd));
+         hfileDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+         if (hfileDriver != WLAN_NODRIVER)
+            {
+            WLanGetDriverInfo( hfileDriver, &drd);
+            WLanCloseDriver( hfileDriver);
+            }
+
+         // assemble version info
+         sprintf( szText, "%s  V%u.%02u", pszDriverName, drd.usMajorRev, drd.usMinorRev);
+         SETTEXTVALUE( hwnd, IDSTA_DEVVERSION, szText);
+
+         // assemble capabilities info
+         szText[ 0] = 0;
+         if (drd.ulCapabilities & WLAN_CAP_GET_SIGNAL)
+            strcat( szText, ", get signal");
+         if (drd.ulCapabilities & WLAN_CAP_ENCRYPTION)
+            strcat( szText, ", encryption");
+         if (drd.ulCapabilities & WLAN_CAP_TALLIES)
+            strcat( szText, ", tallies");
+         if (drd.ulCapabilities & WLAN_CAP_INF_SIGNAL)
+            strcat( szText, ", signal info");
+         if (drd.ulCapabilities & WLAN_CAP_SET_CONFIG)
+            strcat( szText, ", set config");
+         if (drd.ulCapabilities & WLAN_CAP_RAW_CMD)
+            strcat( szText, ", raw commands");
+         if (drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL)
+            strcat( szText, ", radio control");
+         if (szText[ 0])
+            {
+            strcpy( szText, &szText[ 2]);
+            strcat( szText, " ");
+            }
+         sprintf( &szText[ strlen( szText)], "(0x04x)", drd.ulCapabilities);
+         SETTEXTVALUE( hwnd, IDSTA_DEVCAP, szText);
+         }
+      break; // case IDCBX_DRVSELECT:
+
+   } // switch( SHORT1FROMMP( mp1))
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _saveGuiValues( HWND hwnd, PVOID pvData)
+{
+         PPROPERTIESDLGDATA  psdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+ulWindowId =  WINDOWID( hwnd);
+switch (ulWindowId)
+   {
+   case IDDLG_PROPERTIES_PAGESCAN:
+      psdd->pd.fScanProfilesOnStartup     = QUERYCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP);
+      psdd->pd.fScanProfilesOnReinsertion = QUERYCHECKVALUE( hwnd, IDCHB_SCANONREINSERT);
+      DLGQUERYSPINNUMVALUE(hwnd, IDSPB_SCANINTERVAL, &psdd->pd.ulScanIntervalSeconds);
+      DLGQUERYSPINNUMVALUE(hwnd, IDSPB_SCANRETRIES, &psdd->pd.ulScanRetries);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEMOUSE:
+      psdd->pd.ulActionMB1DBL = QUERYSELECTION( hwnd, IDCBX_MB1DBLCLICK, LIT_FIRST);
+      break;
+
+   case IDDLG_PROPERTIES_PAGETCPIP:
+      psdd->pd.ulIpInterface = QUERYSELECTION( hwnd, IDCBX_IPINTERFACE, LIT_FIRST);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEERROR:
+      psdd->pd.fEnableProfileErrorBeep = QUERYCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR);
+      psdd->pd.fEnableConfigErrorBeep = QUERYCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR);
+      break;
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
+{
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+switch (ulWindowId)
+   {
+   case IDDLG_PROPERTIES_PAGESCAN:
+      SETCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP,  DEFAULT_SCANONSTARTUP);
+      SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, DEFAULT_SCANONREINSERT);
+      DLGSETSPIN( hwnd, IDSPB_SCANINTERVAL, DEFAULT_SCANINTERVAL);
+      DLGSETSPIN( hwnd, IDSPB_SCANRETRIES,  DEFAULT_SCANRETRIES);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEMOUSE:
+      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, DEFAULT_MB1DBLCLICK);
+      break;
+
+   case IDDLG_PROPERTIES_PAGETCPIP:
+      {
+      ULONG i = 0;
+      while ( SETSELECTION( hwnd, IDCBX_IPINTERFACE, i)) { i++; }
+      }
+      break;
+
+   case IDDLG_PROPERTIES_PAGEERROR:
+      SETCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR, DEFAULT_BEEPCONFIGERR);
+      SETCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR,  DEFAULT_BEEPCONFIGERR);
+      break;
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _restoreGuiValues( HWND hwnd, PVOID pvData)
+{
+         PPROPERTIESDLGDATA  psdd = pvData;
+         ULONG             ulWindowId =  WINDOWID(hwnd);
+
+ulWindowId =  WINDOWID( hwnd);
+switch (ulWindowId)
+   {
+   case IDDLG_PROPERTIES_PAGESCAN:
+      SETCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP,  psdd->pd.fScanProfilesOnStartup);
+      SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, psdd->pd.fScanProfilesOnReinsertion);
+      DLGSETSPIN( hwnd, IDSPB_SCANINTERVAL, psdd->pd.ulScanIntervalSeconds);
+      DLGSETSPIN( hwnd, IDSPB_SCANRETRIES, psdd->pd.ulScanRetries);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEMOUSE:
+      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, psdd->pd.ulActionMB1DBL);
+      break;
+
+   case IDDLG_PROPERTIES_PAGETCPIP:
+      if (psdd->pd.ulIpInterface == -1)
+         {
+         ULONG i = 0;
+         while ( SETSELECTION( hwnd, IDCBX_IPINTERFACE, i)) { i++; }
+         }
+      else
+         SETSELECTION( hwnd, IDCBX_IPINTERFACE, psdd->pd.ulIpInterface);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEERROR:
+      SETCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR,  psdd->pd.fEnableProfileErrorBeep);
+      SETCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR,   psdd->pd.fEnableConfigErrorBeep);
+      break;
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
+{
+
+         ULONG          ulResult = MBID_ERROR;
+         ULONG          i;
+         NOTEBOOKINFO   ni;
+
+         ULONG          ulIpInterfaceTmp;
+         CHAR           szHelpTitle[ 64];
+static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGESCAN,
+                                        IDDLG_PROPERTIES_PAGEDEVSELECT,
+                                        IDDLG_PROPERTIES_PAGEMOUSE,
+                                        IDDLG_PROPERTIES_PAGETCPIP,
+                                        IDDLG_PROPERTIES_PAGEERROR,
+                                        IDDLG_PROPERTIES_PAGEINFO};
+static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGESCAN,
+                                        IDPNL_PROPERTIES_PAGEDEVSELECT,
+                                        IDPNL_PROPERTIES_PAGEMOUSE,
+                                        IDPNL_PROPERTIES_PAGETCPIP,
+                                        IDPNL_PROPERTIES_PAGEERROR,
+                                        IDPNL_PROPERTIES_PAGEINFO};
+#define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
+         NOTEBOOKPAGEINFO anpi[NOTEBOOK_PAGECOUNT];
+
+do
+   {
+   // check parm
+   if (!psdd)
+      break;
+
+   // backup old interface
+   ulIpInterfaceTmp = psdd->pd.ulIpInterface;
+
+   // load title of help panel
+   LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+
+   // prepare notebook page info
+   memset( anpi, 0, sizeof( anpi));
+   for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)
+      {
+      anpi[ i].ulDlgResId        = aulPageId[ i];
+      anpi[ i].usPageStyle       = BKA_MAJOR | BKA_AUTOPAGESIZE;
+      anpi[ i].usPageOrder       = BKA_LAST;
+      anpi[ i].pszTabText        = NULL;
+      anpi[ i].pszMinorTabText   = NULL;
+      anpi[ i].pszStatusText     = NULL;
+      anpi[ i].ulHelpPanel       = aulHelpId[ i];
+      anpi[ i].ulFocusId         = IDPBS_UNDO;
+      anpi[ i].ulUndoButtonId    = IDPBS_UNDO;
+      anpi[ i].ulDefaultButtonId = IDPBS_DEFAULT;
+      anpi[ i].ulHelpButtonId    = IDPBS_HELP;
+      }
+
+   // prepare notebook
+   memset( &ni, 0, sizeof( ni));
+
+   ni.hwndParent        = HWND_DESKTOP;
+   ni.hwndOwner         = hwndOwner;
+   ni.ulDlgResId        = IDDLG_PROPERTIES;
+   ni.ulNotebookResId   = IDNBK_PROPERTIES;
+   ni.ulSysIconId       = IDICO_XWLAN;
+   ni.hmodResource      = psdd->hmodResource;
+   ni.pszHelpTitle      = szHelpTitle;
+   ni.pvData            = psdd;
+   ni.ulNbPageCount     = NOTEBOOK_PAGECOUNT;
+   ni.panpi             = anpi;
+   ni.pfnwcmdInitialize = _initGuiControls;
+   ni.pfnwcntControl    = _controlGuiValues;
+   ni.pfnwcmdSave       = _saveGuiValues;
+   ni.pfnwcmdRestore    = _restoreGuiValues;
+   ni.pfnwcmdDefault    = _defaultGuiValues;
+   ni.pszHelpLibrary    = psdd->pszHelpLibrary;
+   ni.fUndoAllPages     = FALSE;
+   ni.fDefaultAllPages  = FALSE;
+
+   ulResult = WtkNotebookDlg( &ni);
+
+   // did TCP/IP config change ?
+   if (ulIpInterfaceTmp != psdd->pd.ulIpInterface)
+      psdd->fTcpCfgChanged = TRUE;
+
+   } while (FALSE);
+
+return ulResult;
+}
+

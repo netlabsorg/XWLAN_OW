@@ -1,0 +1,60 @@
+/****************************** Module Header *******************************
+*
+* Module Name: common.men
+*
+* Wireless LAN Monitor GUI library menu resource include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: common.men,v 1.1 2004-06-21 20:39:20 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define MENUSEPARATOR MENUITEM "", -1, MIS_SEPARATOR
+
+MENU IDMEN_POPUP
+BEGIN
+
+#ifdef COMPILE_EXECUTABLE
+    MENUITEM IDT_IDMEN_PROPERTIES,    IDMEN_PROPERTIES
+    MENUSEPARATOR
+#endif
+
+    MENUITEM IDT_IDMEN_ENABLERADIO,   IDMEN_ENABLERADIO
+    MENUITEM IDT_IDMEN_SCANCONNECTION,IDMEN_SCANCONNECTION
+    MENUSEPARATOR
+    SUBMENU  IDT_IDMEN_SELECTPROFILE, IDMEN_SELECTPROFILE
+    BEGIN
+      MENUITEM "",                    IDMEN_PROFILE1
+      MENUITEM "",                    IDMEN_PROFILE2
+      MENUITEM "",                    IDMEN_PROFILE3
+      MENUITEM "",                    IDMEN_PROFILE4
+    END
+    MENUITEM IDT_IDMEN_EDITPROFILE,   IDMEN_EDITPROFILE
+
+#ifdef COMPILE_EXECUTABLE
+    MENUSEPARATOR
+    MENUITEM    IDT_IDMEN_HELP,       IDMEN_HELP
+    MENUSEPARATOR
+    SUBMENU  IDT_IDMEN_WINDOWCFG,     IDMEN_WINDOWCFG
+    BEGIN
+      MENUITEM IDT_IDMEN_STAYONTOP,   IDMEN_STAYONTOP
+      MENUITEM IDT_IDMEN_HIDETLENTRY, IDMEN_HIDETLENTRY
+    END
+    MENUSEPARATOR
+    MENUITEM IDT_IDMEN_EXIT,          IDMEN_EXIT
+#endif
+
+END
+

@@ -1,0 +1,685 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: xwlaneng.inc
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: xwlaneng.inc,v 1.1 2004-06-21 20:39:44 warped Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.an IDPNL_MAIN
+.res 1
+.
+This is the online help for the [=TITLE], providing the following features:
+.ul compact
+- monitoring the status of your Wireless LAN connection
+- multipe connection profiles, which can be exported and imported
+- optionally configuring the TCP/IP interface of the Wireless LAN device
+- automatic connection scan on startup
+- automatic generation of WEP keys
+
+The [=TITLE] is available both as a XCenter Widget as well as a standalone program.
+If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
+or better) is installed, the usage of the XCenter Widget is recommended because of
+the better integration into the user interface.
+
+Currently connection profiles read and stored with the [=TITLE] 
+[.IDPNL_WIFISTATE with few exceptions are downwards conpatible]
+to those of the application *WifiState*.
+
+[=TOPICS]
+.su 1
+
+.. ################
+.include copyright.eng
+.. ################
+
+.. ----------------------------------------
+.2 Prerequisites
+.. ----------------------------------------
+.an IDPNL_PREREQUISITES
+.
+The following prerequisites apply to the current version of [=TITLE]
+.ul
+- *OS/2 Warp 4* or better
+- *XWorkplace* or *EWorkplace* (OEM version included in *eComStation*)
+
+.. ----------------------------------------
+.2 Installation
+.. ----------------------------------------
+.an IDPNL_INSTALL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 install [=BASETITLE]
+.. ----------------------------------------
+.an IDPNL_INSTALL_WIDGET
+.
+The package comes with the following files
+.pl compact break=none tsize=15 bold
+- instwgt.cmd
+= installation program for the XCenter Widget
+- instexe.cmd
+= installation program for the standalone executable
+- readme.cmd
+= script for to launch online help files
+- file__id.diz
+= package description file
+- xcenter\**
+= subdirectory with program and help files
+
+Unzip this package into an empty directory and
+execute either *instwgt.cmd* or *instexe.cmd* 
+to install the [=TITLE] either as a XCenter Widget 
+as well as a standalone program.
+
+If either *XWorkplace* or the OEM-Version *EWorkplace*,
+(contained in *eComStation V1.1* or better) is installed, 
+the usage of the XCenter Widget is recommended because of
+the better integration into the user interface.
+
+When updating a previous version of the [=TITLE] XCenter Widget,
+[.IDPNL_LIMITATIONS problems may occurr].
+
+.. ----------------------------------------
+.3 National Language Support
+.. ----------------------------------------
+.an IDPNL_INSTALL_NLS
+.
+The current package contains National Language Support for
+the english and german language.
+
+The language used is chosen according to the language of your
+operating system. If the language of the operating system
+is not supported by [=TITLE], english is used as the default language.
+
+.. ----------------------------------------
+.2 Usage
+.. ----------------------------------------
+.an IDPNL_USAGE
+.
+[=TOPICS]
+.su V30 u 1
+
+.. ----------------------------------------
+.3 Monitor Status Display
+.. ----------------------------------------
+.an IDPNL_STATUS
+.
+These are the status images being displayed in the
+[=TITLE]:
+.pl compact break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= no WLAN card inserted
+-
+.bi wlan-nodriver.bmp
+= no WLAN device driver installed
+-
+.bi wlan-nonet.bmp
+= connected, but out of range
+-
+.bi wlan-searching.bmp
+= searching connection with the current connection profile
+-
+.bi wlan-scanning.bmp
+= searching connection with the current connection profile, switching
+  to the next connection profile (included in the scan) after a user
+  determined period of time
+-
+.bi wlan-configuring.bmp
+= configuring the IP interface
+.
+ (this may take longer when using DHCP)
+-
+.bi wlan-100.bmp
+= connected, 81 to 100% signal
+-
+.bi wlan-80.bmp
+= connected, 61 to 80% signal
+-
+.bi wlan-60.bmp
+= connected, 41 to 60% signal
+-
+.bi wlan-40.bmp
+= connected, 21 to 40% signal
+-
+.bi wlan-20.bmp
+= connected, 1 to 20% signal
+
+.. ----------------------------------------
+.3 Mouse Actions
+.. ----------------------------------------
+.an IDPNL_MOUSEACTIONS
+.
+The [=TITLE] supports the following mouse actions:
+.ul
+- a click with mouse button two on the widget will
+  launch the context menu
+- a double-click with mouse button one on the widget will
+  execute the action defined on the [.IDPNL_PROPERTIES_PAGEMOUSE]
+  page of the [.IDPNL_PROPERTIES properties notebook].
+- moving the mouse pointer over the widget will show
+  a bubble help text, including the current status
+  of the widget and selected Wireless LAN device.
+  The Wireless LAN device can be selected within the
+  [.IDPNL_PROPERTIES_DEVICE] page of the [=TITLE]
+  [.IDPNL_PROPERTIES properties notebook]
+
+.. ----------------------------------------
+.3 Monitor Properties
+.. ----------------------------------------
+.an IDPNL_PROPERTIES
+.res 100
+.
+The properties notebook of the [=TITLE]
+contains the following pages:
+.su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGESCAN
+.res 101
+.
+This page of the [=TITLE] properties notebook
+determines the following connection properties for all connection
+profiles:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_SCANONSTARTUP]
+= select this option, if you want the [=TITLE] to scan connection
+  profiles for a connection on startup
+- [=IDT_IDCHB_SCANONREINSERT]
+= select this option, if you want the [=TITLE] to scan connection
+  profiles for a working connection, when you (re)connect
+  a Wireless LAN device to the system.
+  This setting does make sense only with removeable Wireless LAN devices
+  such as PCMCIA cards or USB devices.
+- [=IDT_IDTXT_SCANINTERVAL]
+= this property determines the amount of seconds that the
+  connection scan should wait for a connection to be established,
+  before the next connection profile is being selected
+- [=IDT_IDTXT_SCANRETRIES]
+= this property determines the amount of retries in scanning for connections.
+  On each retry, the [=TITLE] will test each profile having the attribute
+  *[=IDT_IDCHB_INCLUDEINSCAN]* checked.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- In order to use the scan features, within at least one connection profile
+  the attribute *[=IDT_IDCHB_INCLUDEINSCAN]* must be set.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDEVSELECT]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDEVSELECT
+.res 102
+.
+This page of the [=TITLE] properties notebook
+determines the device to be used
+and displays driver version as
+well as capabilities of the driver:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_DRVSELECT]
+= select among the installed device drivers that manage
+  the Wireless LAN devices in the system
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEMOUSE
+.res 103
+.
+This page of the [=TITLE] properties notebook
+determines the mouse actions for the widget:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_MB1DBLCLICK]
+= select the action to take, if the widget is double-clicked
+  with mouse button one:
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
+= this lets the widget either
+.ul compact
+  - switch to the next connection profile, if a connection is active  or
+  - activate the connection scan, if for the current profile a connection
+    could not yet be established
+.el
+- [=IDT_IDSTR_MB1DBL_NEXTPRF]
+= switch to the next connection profile.
+- [=IDT_IDSTR_MB1DBL_ENABLERADIO]
+= enable or disable the radio
+.el
+.. -----------------
+
+.at fc=red
+[=NOTE]
+.ul compact
+- If radio is disabled, no connection profile switch or connection scan
+  can be initiated with the mouse. An error beep is generated instead.
+.at fc
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP
+.res 104
+.
+This page of the [=TITLE] properties notebook
+determines the TCP/IP interface to be used
+with the Wireless LAN device.
+
+The [=TITLE] may configure this TCP/IP interface, if a connection
+could be established for a given connection profile. For that
+the configuration must be activated on the page for the
+[.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
+within the properties notebook for this connection profile.
+
+.at fc=red
+[=NOTE]
+.ul compact
+.. - The TCP/IP interface must be selected only, if an outdated version of
+..   the Wireless LAN device driver is used that is not capable
+..   of reporting, which TCP/IP interface is attached to the
+..   Wireless LAN device. Otherwise the correct interface is
+..   determined automatically and cannot be changed
+- Take caution when selecting the TCP/IP interface manually. If you
+  select the wrong interface, letting the [=TITLE] configure it
+  may lead to non-functional TCP/IP connections on other
+  TCP/IP interfaces than the one attached to the Wireless LAN device.
+- For security the TCP/IP interface with the highest number available in the system
+  is cnfigured as default, in order to not misconfigure an existing interface.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEERROR
+.res 105
+.
+This page of the [=TITLE] properties notebook
+determines how the user is notified of errors:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_BEEPPROFILEERR]
+= select this option to let the [=TITLE]
+  generate an error beep, if a selected connection profile
+  cannot be activated
+- [=IDT_IDCHB_BEEPCONFIGERR]
+= select this option to let the [=TITLE]
+  generate an error beep, if TCP/IP configuration is selected
+  for the current connection profile and this configuration
+  was not successful
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEINFO
+.res 109
+.
+This page of the [=TITLE] properties notebook
+displays program information.
+
+.. ----------------------------------------
+.3 Edit a connection profile
+.. ----------------------------------------
+.an IDPNL_PROFILE
+.res 200
+.
+This dialog allows you to create or import a new connection profile
+or to select an existing connection profile for editing, deletion or export.
+
+In this version of the [=TITLE], a maximum of four connection profiles
+can be used. These profiles are stored in four slots, where an empty
+slot is labeled *[=IDT_IDSTR_NEWPROFILE]*. For existing profiles, the name
+of the profile is displayed.
+
+In order to create a new profile in an unused slot or edit an existing
+profile, either select the slot and press the pushbutton *[=IDT_IDPBS_EDITPROFILE]* or
+double-click on the slot.
+
+In order to delete an existing profile, select the slot and press the
+*[=IDT_IDPBS_DELETEPROFILE]* button.
+
+For to export an existing profile, select one and press the *[=IDT_IDPBS_EXPORTPROFILE]* button.
+
+For to import a profile, select an empty profile slot and press the
+*[=IDT_IDPBS_IMPORTPROFILE]* button to select a file holding a previously exported profile.
+If no profile slot is empty, you will have to delete one of the profiles
+first.
+
+.. ----------------------------------------
+.3 Profile Properties
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES
+.res 300
+.
+The properties notebook for a connection profile
+of the [=TITLE] contains the following pages:
+.su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
+.res 301
+.
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the connection properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_NAMECAPTION]
+= this property determines the name of the profile
+- [=IDT_IDTXT_MODECAPTION]
+= this property determines the connection mode, in which the Wireless LAN device
+  should connect to a partner:
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_STATIONMODE_BSS]
+= this mode lets your Wireless LAN device connect
+  to other devices implementing a basic or extended service set. This is mostly a
+  so-called communication point, providing a gateway to a conventional LAN based on cables
+  (e.g. a public hot-spot).
+- [=IDT_IDSTR_STATIONMODE_ADHOC]
+= this mode lets your Wireless LAN device connect other Wireless LAN #client# devices
+  conecting other PCs to the Wireless LAN.
+  This mode is being used when no communication point is available for
+  serving a Wireless LAN with a complete set of service functions and and a temporary
+  connection is required between portable systems.
+.el
+.. -----------------
+- [=IDT_IDTXT_SSIDCAPTION]
+= specify the name of the Wireless LAN. This lets the Wireless LAN device establish
+  connections only to partners using the same network name.
+  If you don't specify a network name, the Wireless LAN device will connect to any system
+  matching the connection mode (either BSS/ESS or ADHOC)
+- [=IDT_IDCHB_CREATEIBSSCAP]
+= this option is useful if the device is run in *peer mode* and nonone has already
+  established a Wireless Peer LAN matching this connection profile. Selecting this
+  option then will let the Wireless LAN device of this system establish it, once
+  the connection profile is being activated.
+- [=IDT_IDCHB_INCLUDEINSCAN]
+= select this option, if you want this connection profile being included
+  in the [.IDPNL_PROPERTIES_CONNECTIONS connection scan]
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGESECURITY
+.res 302
+.
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the security properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WEPCAPTION]
+= this property determines the encryption mode, in which the
+  Wireless LAN device should connect to a partner. The partner, either 
+  an access point or another Wireless LAN device in another computer, must
+  use the same setting. It is recommended to [.IDPNL_SECURITY use WEP encryption]
+  whereever possible.
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_WEPMODE_DISABLED]
+= this disables the encryption. Don't use this setting for private Wireless LANs, because
+  otherwise your system may be misused and your private data can be reached from outside.
+  Not using encryption does make sense only when your system is to take part in a
+  [.IDPNL_SECURITY public Wireless LAN].
+.
+- [=IDT_IDSTR_WEPMODE_WEP64]
+= this lets the device encrypt all data with a 64 bit WEP key. 
+  Select this option for private Wireless LANs only if no better encryption 
+  standard is available for all stations taking part in that LAN, as this level can be
+  cracked easier than stronger ones. Nevertheless this encryption level at any time 
+  provides a much better security than not using any encryption at all.
+  For more details read the section [.IDPNL_SECURITY].
+- [=IDT_IDSTR_WEPMODE_WEP128]
+= this lets the device encrypt all data with a 128 bit WEP key. 
+  Select this option for all private Wireless LANs, wherever possible, in order
+  to prevent from attacks and misuse of your system or data.
+  For more details read the section [.IDPNL_SECURITY].
+. 
+.el
+.. -----------------
+- [=IDT_IDTXT_TXKEYCAPTION]
+= this property determines the key to be used for encryption of data transmitted by your
+  Wireless LAN device. Your partner must have the same key configured in any of its four
+  key slots in order to be able to decrypt your data. If your partner has the same
+  four keys configured like for your device, you can choose any of the keys for transmission.
+- ##1 to ##4
+= WEP keys either specified as
+.ul compact
+  - characters and numbers  or
+  - a hexadecimal value (prepending the value with a *0x* tag)
+.el
+
+In order to [.IDPNL_KEYGEN generate the WEP-Keys for encryption automatically], press the pushbutton
+*[=IDT_IDPBS_GENERATE]*. This saves you from the hassle of manually entering long hex values.
+
+.. ----------------------------------------
+.5 Generating WEP keys
+.. ----------------------------------------
+.an IDPNL_KEYGEN
+.res 400
+.
+This dialog allows to generate the WEP keys for the
+[.IDPNL_PROFILEPROPERTIES_PAGESECURITY security  properties]
+automatically that are required for encryption of the data
+send within the Wireless LAN:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_KEYGENTYPE]
+= select the algorithm to be used for generating the WEP keys
+- [=IDT_IDENT_PASSPHRASE]
+= Enter a string of any length
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGETCPIP
+.res 303
+.
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the TCP/IP configuration properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDRBT_CONFIGNONE]
+= select this option to let the [=TITLE] not configure the
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN device
+- [=IDT_IDRBT_CONFIGDHCP]
+= select this option to let the [=TITLE] configure the
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN
+  device automatically using DHCP.
+  For that a DHCP server has to be reachable via the Wireless LAN.
+- [=IDT_IDRBT_CONFIGMANUALLY]
+= select this option to determine the TCP/IP address and network mask
+  for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN device manually
+- [=IDT_IDTXT_TCPIPADDRESS]
+= specifies the address for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  of your Wireless LAN device, if configured manually
+- [=IDT_IDTXT_NETMASK]
+= specifies the network mask for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  of your Wireless LAN device, if configured manually
+  If no value is specified, the standard netmask for the specified TCP/IP address
+  is used.
+
+.. ----------------------------------------
+.3 Using encryption in Wireless LANs
+.. ----------------------------------------
+.an IDPNL_SECURITY
+.
+When taking part in Wireless LANs, you must take countermeasures against
+attacks from outside, as your system otherwise can be accessed easily.
+
+.at fc=red
+It is a widely spread mistake to think that a system not holding important data
+does not need to be protected. Any system that has connection to the internet 
+may be misused for illegal actions within the internet, leaving your 
+TCP/IP address as the only visible trace and with it you under suspect,
+having commmitted that illegal action. Moreover, if you don't have a flatrate for 
+internet access, it may cause additional costs for you if somebody uses your 
+internet connection.
+.at
+
+Depending on if the Wireless LAN is public or not, the following actions are recommended:
+
+_*Taking part in public Wireless LANs*_
+.
+Public Wireless LANs are accessed via so-called hot spots, which are nothing else
+than a public and thus unsecured access point. When accessing a hot spot, it 
+does obviously not make sense to use data encryption at all, as any encryption key would 
+have necessarily to be publicly available anyway.
+.
+In this case it is highly recommended to at least run firewall sofware on your system to 
+prevent possible attacks, being configured, if running, to prevent any access 
+.ul compact
+- to your File and Print Services via the network protocol *NetBIOS over TCP/IP*
+- to any TCP/IP services on your system like Web-, Telnet or FTP servers.
+  As an alternative, the respective server programs may be stopped before activating
+  the Wireless LAN connection.
+
+_*Taking part in private Wireless LANs*_
+.
+When establishing a private Wireless LAN, no matter wether an access point is used 
+or it is a so-called adhoc network without an access point, it is highly recommended to 
+use the best encryption standard being available
+for all stations taking part. This is important as
+.ul compact
+- a WEP secured Wireless LAN is a less interesting target for attacks compared to 
+  an unsecured one, especially for attackers that only want to have a quick and free 
+  access to the internet
+- unfortunately, WEP encryption can be hacked, but using the highest standard at least 
+  increases the efforts to crack the encryption.
+  For WEP 128 bit encryption, depending on the amount of traffic being sent within a given 
+  Wireless LAN, it takes at least hours to days to crack the encryption (less data means more 
+  time required)
+- in some countries/states it is at least illegal to spy out a Wireless LAN being secured by 
+  encryption
+
+It is also good practise to change the WEP keys from time to time, otherwise a system,
+which may have been craked unoticed, remains to stay open for misuse.
+
+.. ----------------------------------------
+.3 Additional options for the standalone [=BASETITLE]
+.. ----------------------------------------
+.an IDPNL_EXEOPTIONS
+.
+The [=TITLE] is available both as XCenter Widget as well as a standalone program.
+For the standalone program the following, additional options are available via the
+context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widget:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_STAYONTOP]
+= select this option, if the window of the [=TITLE] is to stay on top of all others,
+  so that it is not hidden by any other window
+- [=IDT_IDMEN_HIDETLENTRY]
+= select this option, if the entry of the [=TITLE] is to be hidden witin the window list
+
+.. ----------------------------------------
+.3 Compatibility with WifiState
+.. ----------------------------------------
+.an IDPNL_WIFISTATE
+.
+With the current version of the [=TITLE], connection profiles are read and stored
+the same way as the older application *WifiState* did, but with the following exceptions:
+.ul
+- the following settings are stored by the [=TITLE], but are not used by *WifiState*
+.ul compact
+  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
+  - the attribute *[=IDT_IDCHB_INCLUDEINSCAN]* within the
+    [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION connection properties]
+.el
+
+.at fc=red
+[=NOTE]
+.ul compact
+- make sure that you do not use *WifiState* and the [=TITLE] at the same time, as 
+  *WifiState* does not request exclusive access to the connection profile data, like the
+  XCenter Widget version and the standalone program version of the [=TITLE] do in order
+  to prevent concurrent data access.
+.at
+
+.. ----------------------------------------
+.2 Limitations
+.. ----------------------------------------
+.an IDPNL_LIMITATIONS
+.
+The current version of [=TITLE] has the following limitations:
+.ul
+- when having used the [=TITLE] already as a XCenter Widget, it may not be sufficient
+  to shutdown all XCenter instances in order to release the plugin DLL of the [=TITLE]
+  for an update.
+  In such cases it is required to restart the Workplace Shell and not to start any XCenter
+  in order to be able to update or delete the [=TITLE] XCenter Widget DLL.
+.
+.
+  The reason for this behaviour seems to be the fact that the [=TITLE] XCenter Widget DLL
+  links to the DLLs of the TCP/IP stack (the same problem occurrs with the XCenter Widget DLL 
+  of the IP Monitor). Obviously this is a problem of the operating system in the way that
+  it loads and frees up DLLs and currently there is no workaround known,
+
+
+.. ################
+.include history.eng
+.. ################
+
+.. ----------------------------------------
+.3 Version 1.02
+.. ----------------------------------------
+.an IDPNL_REVISION_102
+.
+First public release
+
+
+.. ################
+.include trademarks.eng
+.. ################
+
+.. =============================================================================
+.2 Credits
+.. =============================================================================
+.an IDPNL_CREDITS
+.
+[=TOPICS]
+.su V30
+
+.. ----------------------------------------
+.3 General credits
+.. ----------------------------------------
+.an IDPNL_CREDITS_GENERAL
+.
+Credits go to:
+.ul
+- Jonas Buys for proof-testing the [=TITLE]
+
+.. ----------------------------------------
+.3 Credits to translators
+.. ----------------------------------------
+.an IDPNL_CREDITS_TRANSLATORS
+.
+The following people supported [=TITLE] by translating sources
+into the respective language:
+
+.pl tsize=15 break=none
+- *Language*
+= *Translator*
+- German
+= Christian Langanke [mailto:cla@clanganke.de]
+.. - French
+.. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+

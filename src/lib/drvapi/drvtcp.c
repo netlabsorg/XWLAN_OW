@@ -1,0 +1,750 @@
+/****************************** Module Header *******************************
+*
+* Module Name: drvtcp.c
+*
+* Wireless LAN driver API library TCP/IP module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: drvtcp.c,v 1.1 2004-06-21 20:39:48 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define USE_DYNAMICLINKAGE 0
+
+#define INCL_DOS
+#define INCL_ERRORS
+#include <os2.h>
+
+// C library headers
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdarg.h>
+
+#include <types.h>
+#include <sys/socket.h>
+#include <sys/ioctl.h>
+#include <net/route.h>
+#include <net/if.h>
+#include <net/if_arp.h>
+#include <netinet/in.h>
+
+#define SOCKETTYPE_UNSPECIFIED   0
+#define SOCKETTYPE_STREAM        1
+#define SOCKETTYPE_DATAGRAM      2
+
+#define PROTOCOL_IP               0
+#define PROTOCOL_TCP              6
+#define PROTOCOL_UDP             22
+
+#include <drvapi.h>
+
+#define INCL_WTK
+#include <wtk.h>
+
+// ----------------------------------------------------------------------
+
+#if 0
+#define DPRINTF_IPCONFIG(p) printf p
+#else
+#define DPRINTF_IPCONFIG(p)
+#endif
+
+#if 0
+#define DPRINTF_APIINIT(p) printf p
+#define DPRINTF_APITRY(p) printf p
+#else
+#define DPRINTF_APIINIT(p)
+#define DPRINTF_APITRY(p)
+#endif
+
+#ifndef DEBUG
+#define ENTERCRITSEC DosEnterCritSec()
+#define EXITCRITSEC  DosExitCritSec()
+#else
+#define ENTERCRITSEC
+#define EXITCRITSEC
+#endif
+
+// ----------------------------------------------------------------------
+
+// Hint: retrieve ordinals form lib with; ilib <libname>,<listname>;
+
+   #define _MyApi  _System
+// #define _MyApi  _Far16 _Pascal
+
+// typedefs and ordinals for imported functions of sys\socket.h / so32dll.dll
+typedef int _MyApi FNSOCKET( int, int, int );
+typedef FNSOCKET *PFNSOCKET;
+#define ORDINAL_FNSOCKET 30
+
+typedef int _MyApi FNSOCLOSE( int );
+typedef FNSOCLOSE *PFNSOCLOSE;
+#define ORDINAL_FNSOCLOSE  32
+
+typedef int _MyApi FNSOCK_INIT( void );
+typedef FNSOCK_INIT *PFNSOCK_INIT;
+#define ORDINAL_FNSOCK_INIT 51
+
+typedef int _MyApi FNIOCTL( int, int, char *, int);
+typedef FNIOCTL *PFNIOCTL;
+#define ORDINAL_FNIOCTL 14
+
+// typedefs for imported functions of netinet\in.h / tcp32dll
+typedef unsigned long _MyApi FNINET_ADDR( char *);
+typedef FNINET_ADDR *PFNINET_ADDR;
+#define ORDINAL_FNINET_ADDR 8
+
+typedef char * _MyApi FNINET_NTOA( struct in_addr);
+typedef FNINET_NTOA *PFNINET_NTOA;
+#define ORDINAL_FNINET_NTOA 18
+
+// global data
+static   ULONG          ulUsedCount   = 0;
+static   HMODULE        hmodSock      = NULLHANDLE;
+static   HMODULE        hmodInet      = NULLHANDLE;
+static   PFNSOCKET      pfnSOCKET     = NULL;
+static   PFNSOCLOSE     pfnSOCLOSE    = NULL;
+static   PFNSOCK_INIT   pfnSOCK_INIT  = NULL;
+static   PFNIOCTL       pfnIOCTL      = NULL;
+static   PFNINET_ADDR   pfnINET_ADDR  = NULL;
+static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
+
+#if USE_DYNAMICLINKAGE
+#define socket    pfnSOCKET
+#define soclose   pfnSOCLOSE
+#define sock_init pfnSOCK_INIT
+#define ioctl     pfnIOCTL
+#define inet_addr pfnINET_ADDR
+#define inet_ntoa pfnINET_NTOA
+#endif
+
+// --------------------------------------------------------------------------
+
+static BOOL _isApiInterfaceInitialized( VOID)
+{
+#if USE_DYNAMICLINKAGE
+
+         BOOL           fIsInitialized = FALSE;
+
+ENTERCRITSEC;
+fIsInitialized = (ulUsedCount > 0);
+EXITCRITSEC;
+return fIsInitialized;
+
+#else
+
+return TRUE;
+
+#endif
+
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _executeCommand( PSZ pszCommand, ...)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szCommand[ _MAX_PATH];
+         va_list        arg_ptr;
+
+do
+   {
+   if ((!pszCommand) ||
+       (!*pszCommand))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // set interface address
+   va_start (arg_ptr, pszCommand);
+   vsprintf( szCommand, pszCommand, arg_ptr);
+   va_end (arg_ptr);
+   system( szCommand);
+
+   DPRINTF_IPCONFIG(( "-- executed command: %s\n", szCommand));
+
+
+   } while (FALSE);
+
+return rc;
+}
+
+
+// --------------------------------------------------------------------------
+
+static BOOL _configureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szIpAddress[ 32];
+         CHAR           szNetmask[ 32];
+         UCHAR          uchFirstByte;
+
+do
+   {
+
+   // check parms
+   if ((!ptcd) ||
+       (ptcd->ulIpAddress == -1))
+      break;
+
+   // determine string values
+   strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulIpAddress));
+   strcpy( szNetmask,  WLanGetAscIpLabel( ptcd->ulNetmask));
+
+   if (ptcd->ulNetmask == -1)
+      {
+      uchFirstByte = *((PUCHAR) &ptcd->ulIpAddress);
+      if (uchFirstByte <= 128)
+         strcpy( szNetmask, "255.0.0.0");
+      else if (uchFirstByte < 191)
+         strcpy( szNetmask, "255.255.0.0");
+      else
+         strcpy( szNetmask, "255.255.255.0");
+      }
+
+   // tear interface down
+   _executeCommand( "ifconfig lan%u down", ulInterface);
+
+   // set interface address
+   _executeCommand( "ifconfig lan%u %s up netmask %s",
+                    ulInterface, szIpAddress, szNetmask);
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _killProcess( PSZ pszExename)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         HPROCSTAT      hp = NULLHANDLE;
+         ULONG          ulTotalPidCount;
+         PPID           ppidList = NULL;
+         PPID           ppid;
+         PROCESSINFO    pi;
+         PSZ            pszFilename;
+
+do
+   {
+   // check parms
+   if ((!pszExename) ||
+       (!*pszExename))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // first of all kill DHCP client daemon process
+   rc = WtkInitializeProcessStatus( &hp, 0);
+   if (rc != NO_ERROR)
+      break;
+
+   // retrieve number of all processes
+   rc = WtkEnumProcessChilds( hp, WTK_PROCESS_ENUMALL, NULL, &ulTotalPidCount);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory for complete list
+   ppidList  = malloc( sizeof( PID) * ulTotalPidCount);
+   if (!ppidList)
+      break;
+   memset( ppidList, 0, sizeof( PID) * ulTotalPidCount);
+
+   // get all process ids
+   WtkEnumProcessChilds( hp, WTK_PROCESS_ENUMALL, ppidList, &ulTotalPidCount);
+
+   for (i = 0,  ppid = ppidList; i < ulTotalPidCount; i++, ppid++)
+      {
+      // get name of process
+      rc = WtkQueryProcessDetails( hp, *ppid, &pi, NULL);
+      if (rc != NO_ERROR)
+         continue;
+
+      pszFilename = WtkFilespec( pi.szFullname, WTK_FILESPEC_NAME);
+      if (!pszFilename)
+         continue;
+
+      if (!stricmp( pszExename, pszFilename))
+         rc = WtkKillProcess( hp, *ppid, TRUE);
+      }
+
+
+   } while (FALSE);
+
+// cleanup
+if (hp) WtkTerminateProcessStatus( hp);
+if (ppidList) free( ppidList);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _requestDhcpLease( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // kill process
+   rc = _killProcess( "DHCPCD.EXE");
+
+   // tear interface down
+   _executeCommand( "ifconfig lan%u down", ulInterface);
+
+   // request DHCP lease
+   _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // get socket
+   DPRINTF_APITRY(( "-- try sock_init\n"));
+   sock_init();
+   DPRINTF_APITRY(( "-- done sock_init\n"));
+
+   DPRINTF_APITRY(( "-- try socket\n"));
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   DPRINTF_APITRY(( "-- done socket\n"));
+
+   if (usSocket == -1)
+      break;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+
+   DPRINTF_APITRY(( "-- try ioctl\n"));
+   rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
+   DPRINTF_APITRY(( "-- done ioctl\n"));
+
+   if (rc != 0)
+      break;
+
+   // interface is available
+   fResult = TRUE;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   {
+   DPRINTF_APITRY(( "-- try soclose\n"));
+   soclose( usSocket);
+   DPRINTF_APITRY(( "-- done soclose\n"));
+   }
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szLabel[ 32];
+
+do
+   {
+   // get label
+   rc = WLanGetInterfaceIpLabel( ulInterface, szLabel, sizeof( szLabel));
+   if (rc != NO_ERROR)
+      break;
+
+   // interface is available
+   fResult = (strcmp( szLabel, "0.0.0.0") > 0);
+
+   if (!fResult)
+      {
+      DPRINTF_IPCONFIG(( "-- lan%u configuration incomplete\n", ulInterface));
+      }
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanIsIpInterfaceUp( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // get socket
+   DPRINTF_APITRY(( "-- try sock_init\n"));
+   sock_init();
+   DPRINTF_APITRY(( "-- done sock_init\n"));
+
+   DPRINTF_APITRY(( "-- try socket\n"));
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   DPRINTF_APITRY(( "-- done socket\n"));
+
+   if (usSocket == -1)
+      break;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+
+   DPRINTF_APITRY(( "-- try ioctl\n"));
+   rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
+   DPRINTF_APITRY(( "-- done ioctl\n"));
+
+   if (rc != 0)
+      break;
+
+   // interface is available
+   fResult = ((ifreq.ifr_flags & IFF_UP) == IFF_UP);
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   {
+   DPRINTF_APITRY(( "-- try soclose\n"));
+   soclose( usSocket);
+   DPRINTF_APITRY(( "-- done soclose\n"));
+   }
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fInterfaceConfigured = FALSE;
+
+do
+   {
+   // check parms
+   if (!ptcd)
+      break;
+
+   // check if interface is available
+   if (!WLanIsIpInterfaceAvailable( ulInterface))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   // check if configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_NONE)
+      break;
+
+   // ----------------------------------------------------------
+
+   // check if DHCP configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_DHCP)
+      {
+      fInterfaceConfigured = _requestDhcpLease( ulInterface);
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   // check if static configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
+      {
+      fInterfaceConfigured = _configureIpInterface( ulInterface, ptcd);
+      break;
+      }
+
+   } while (FALSE);
+
+// report config flag
+if (pfInterfaceConfigured)
+   *pfInterfaceConfigured = fInterfaceConfigured;
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+PSZ WLanGetAscIpLabel( ULONG ulIpAddress)
+{
+         PSZ            pszResult = "";
+ struct in_addr         in;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   memcpy( &in, &ulIpAddress, sizeof( ULONG));
+   DPRINTF_APITRY(( "-- try inet_ntoa\n"));
+   pszResult = inet_ntoa( in);
+   DPRINTF_APITRY(( "-- done inet_ntoa\n"));
+
+   } while (FALSE);
+
+
+return pszResult;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG WLanGetNumIpLabel( PSZ pszIpLabel)
+{
+         ULONG          ulResult = 0;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   if (pszIpLabel)
+      {
+      DPRINTF_APITRY(( "-- try inet_addr\n"));
+      ulResult = inet_addr( pszIpLabel);
+      DPRINTF_APITRY(( "-- done inet_addr\n"));
+      }
+
+   } while (FALSE);
+
+return ulResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanIsIpLabelValid( PSZ pszIpLabel)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulResult = 0;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   if (pszIpLabel)
+      {
+      DPRINTF_APITRY(( "-- try inet_addr\n"));
+      ulResult = inet_addr( pszIpLabel);
+      DPRINTF_APITRY(( "-- done inet_addr\n"));
+      if (ulResult != (ULONG) -1)
+         fResult = TRUE;
+      }
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         PSZ            pszAddr;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // get socket
+   DPRINTF_APITRY(( "-- try sock_init\n"));
+   sock_init();
+   DPRINTF_APITRY(( "-- done sock_init\n"));
+
+   DPRINTF_APITRY(( "-- try socket\n"));
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   DPRINTF_APITRY(( "-- done socket\n"));
+   if (usSocket == -1)
+      break;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+
+   DPRINTF_APITRY(( "-- try ioctl\n"));
+   rc = ioctl( usSocket, SIOCGIFADDR , (PSZ)&ifreq, sizeof( ifreq));
+   DPRINTF_APITRY(( "-- done ioctl\n"));
+
+   if (rc != 0)
+      break;
+
+   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+   pszAddr = WLanGetAscIpLabel( psa_in->sin_addr.s_addr);
+
+   // check buffer, hand over result
+   if (strlen( pszAddr) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+   strcpy( pszBuffer, pszAddr);
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   {
+   DPRINTF_APITRY(( "-- try soclose\n"));
+   soclose( usSocket);
+   DPRINTF_APITRY(( "-- done soclose\n"));
+   }
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanIpApiInitialize( VOID)
+
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szError[ 32];
+
+ENTERCRITSEC;
+
+do
+   {
+
+
+   if (ulUsedCount)
+      {
+      // already in use, just increase count
+      DPRINTF_APIINIT(( "-- increase IP API usecount to %u\n", ulUsedCount));
+      ulUsedCount++;
+      break;
+      }
+
+   // query module handles of DLLs to import from
+   rc = DosLoadModule( szError, sizeof( szError), "SO32DLL", &hmodSock);  if (rc != NO_ERROR) break;
+   rc = DosLoadModule( szError, sizeof( szError), "TCP32DLL", &hmodInet); if (rc != NO_ERROR) break;
+
+   // get func pointers
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCKET,    NULL, (PFN*)&pfnSOCKET);    if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCLOSE,   NULL, (PFN*)&pfnSOCLOSE);   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCK_INIT, NULL, (PFN*)&pfnSOCK_INIT); if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNIOCTL,     NULL, (PFN*)&pfnIOCTL);     if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNINET_ADDR, NULL, (PFN*)&pfnINET_ADDR); if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNINET_NTOA, NULL, (PFN*)&pfnINET_NTOA); if (rc != NO_ERROR) break;
+
+   // we're done
+   DPRINTF_APIINIT(( "-- IP API initialized\n"));
+   ulUsedCount++;
+
+   } while (FALSE);
+
+// cleanup
+EXITCRITSEC;
+return rc;
+
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanIpApiTerminate( VOID)
+
+{
+         APIRET         rc = NO_ERROR;
+
+ENTERCRITSEC;
+
+do
+   {
+   if (!ulUsedCount)
+      break;
+
+   if (ulUsedCount > 1)
+      {
+      // in use more than once, just decrease used count
+      DPRINTF_APIINIT(( "-- decrease IP API usecount to %u\n", ulUsedCount));
+      ulUsedCount--;
+      break;
+      }
+
+   // otherwise free the modules
+   if (hmodSock)
+      {
+      rc = DosFreeModule( hmodSock);
+      if (rc != NO_ERROR)
+         break;
+      }
+
+   if (hmodInet)
+      {
+      rc = DosFreeModule( hmodInet);
+      if (rc != NO_ERROR)
+         break;
+      }
+
+   ulUsedCount = 0;
+   DPRINTF_APIINIT(( "-- IP API terminated\n"));
+
+   } while (FALSE);
+
+// cleanup
+EXITCRITSEC;
+return rc;
+}
+

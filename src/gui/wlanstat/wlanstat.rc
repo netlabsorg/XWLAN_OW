@@ -1,0 +1,29 @@
+/****************************** Module Header *******************************
+*
+* Module Name: wlanstat.rc
+*
+* Wireless LAN Monitor utility main resource module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: wlanstat.rc,v 1.1 2004-06-21 20:39:36 warped Exp $
+*
+****************************************************************************/
+
+#define COMPILE_EXECUTABLE 1
+#include <commonnls.rch>
+rcinclude "common.rc"
+
+#include <wlanstat.rch>
+
+#ifndef OS2_INCLUDED
+    #include <os2.h>
+#endif
+
+ICON IDRES_FRAME               ico\wlanstat.ico
+
+ACCELTABLE IDRES_FRAME
+BEGIN
+   VK_F3, IDMEN_EXIT, VIRTUALKEY
+END
+

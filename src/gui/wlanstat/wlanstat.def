@@ -1,0 +1,15 @@
+;****************************** Module Header *******************************
+;
+; Module Name: wlanstat.def
+;
+; Wireless LAN Monitor utility module definition file
+;
+; Copyright (c) WLan Project 2003
+;
+; $Id: wlanstat.def,v 1.1 2004-06-21 20:39:36 warped Exp $
+;
+;****************************************************************************
+NAME WIFISTAT WINDOWAPI
+DESCRIPTION '@#NETLABS:1.02.002#@WLANSTAT - Wireless LAN Monitor utility - Copyright WLan Project 2003-2004'
+PROTMODE
+STACKSIZE  32768

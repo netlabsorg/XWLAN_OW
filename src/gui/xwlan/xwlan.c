@@ -1,0 +1,355 @@
+/****************************** Module Header *******************************
+*
+* Module Name: xwlan.c
+*
+* Wireless LAN Monitor XCenter Widget main module.
+*
+* Based on work of Markus Montkowski
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: xwlan.c,v 1.1 2004-06-21 20:39:40 warped Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+****************************************************************************/
+
+#pragma strings(readonly)
+
+#define INCL_DOS
+#define INCL_WIN
+#define INCL_GPI
+#define INCL_ERRORS
+#include <os2.h>
+
+// C library headers
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+#define INCL_WTK
+#include <wtk.h>
+
+#include "module.h"
+#include "xwlclient.h"
+#include "xwlproperties.h"
+
+#include "drvapi.h"                     // driver lib
+//nclude "xcwapi.h"                     // widget lib
+#include "common.h"                     // common lib
+
+#define __MODULE__ "WLan"               // macros
+
+#pragma hdrstop                         // Ulrich Moellers VAC++ keeps crashing otherwise ;-) (not mine)
+
+#pragma pack(1)
+
+
+#define MAXLEN_TOOLTIPTEXT 256
+
+static   CHAR           szTTip[ MAXLEN_TOOLTIPTEXT];
+static   HMODULE        g_hResDLL;
+
+// --------------------------------------------------------------------------
+
+static VOID _updateTooltipText( PXCENTERWIDGET pWidget, PCLIENTDATA pcd)
+{
+ClientDetermineTooltipText( pcd, szTTip, sizeof( szTTip));
+WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_UPDATETIPTEXT, (MPARAM)szTTip, 0);
+}
+
+// --------------------------------------------------------------------------
+
+MRESULT EXPENTRY fnwpWLanWidget( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         MRESULT        mrc = 0;
+         PXCENTERWIDGET pWidget = (PXCENTERWIDGET) WinQueryWindowPtr( hwnd, QWL_USER);
+         PWLANPRIVATE   pPrivate = (pWidget) ? (PWLANPRIVATE)pWidget->pUser : NULL;
+         PCLIENTDATA    pcd = (pPrivate) ? &pPrivate->cd : NULL;
+
+switch (msg)
+   {
+
+   case WM_CREATE:
+      {
+               APIRET         rc = NO_ERROR;
+               BOOL           fResult;
+               PWLANPRIVATE   pPrivate;
+               HPS            hps = NULLHANDLE;
+
+      // store window data pointer of the widget
+      WinSetWindowPtr(hwnd, QWL_USER, mp1);
+      pWidget = (PXCENTERWIDGET)mp1;
+      if ((!pWidget) && (!pWidget->pfnwpDefWidgetProc))
+         // stop window creation!!
+         return (MPARAM)TRUE;
+
+      // allocate memory for private data
+      pPrivate = malloc( sizeof( WLANPRIVATE));
+      memset( pPrivate, 0, sizeof( WLANPRIVATE));
+      pcd = (pPrivate) ? &pPrivate->cd : NULL;
+
+      // store ptrs in global data and vice versa :-(
+      pWidget->pUser = pPrivate;
+      pPrivate->pWidget = pWidget;
+      pPrivate->hwndWidget = hwnd;
+      pcd->hmodResource = g_hResDLL;
+
+      // check for driver and start update timer
+      ClientInitialize( hwnd, pcd, "xwlan\\xwlan%s;xwlan%s", "xwlan\\xwlan%s;xwlan%s");
+
+      // let XCenter know about the help file
+      if (strlen( pcd->szHelpLibrary))
+         {
+         pWidget->pcszHelpLibrary = pcd->szHelpLibrary;
+         pWidget->ulHelpPanelID   = 1;
+         }
+      }
+      break;
+
+   // ------------------------
+
+   case WM_CONTROL:
+
+      // get private data from that widget data
+      if (pPrivate)
+         {
+         // is this from the XCenter client?
+         switch (SHORT1FROMMP(mp1))
+            {
+
+            case ID_XCENTER_CLIENT:
+
+               switch (SHORT2FROMMP(mp1))
+                  {
+                  case XN_QUERYSIZE:
+                     {
+                       PSIZEL pszl = (PSIZEL)mp2;
+                     pszl->cx = 20;      // desired width
+                     pszl->cy = 16;      // desired minimum height
+                     return (MRESULT) TRUE;
+                     }
+                   break;
+
+                  } // switch (SHORT2FROMMP(mp1))
+
+               break; // case ID_XCENTER_CLIENT:
+
+            case ID_XCENTER_TOOLTIP:
+               {
+               switch (SHORT2FROMMP(mp1))
+                 {
+                 case TTN_NEEDTEXT:
+                    {
+                             PTOOLTIPTEXT pttt;
+
+                    ClientDetermineTooltipText( &pPrivate->cd, szTTip, sizeof( szTTip));
+
+                    pttt = (PTOOLTIPTEXT)mp2;
+                    pttt->pszText  = szTTip;
+                    pttt->ulFormat = TTFMT_PSZ;
+                    }
+                  break; // case TTN_NEEDTEXT:
+
+            case TTN_SHOW:
+                  pPrivate->fTooltipShowing = TRUE;
+                  break;
+
+            case TTN_POP:
+                  pPrivate->fTooltipShowing = FALSE;
+                  break;
+
+               } // switch (SHORT2FROMMP(mp1))
+            }
+            break; //  case ID_XCENTER_TOOLTIP:
+
+         } // switch (SHORT1FROMMP(mp1))
+
+      }
+      break;
+
+   // ------------------------
+
+   case WM_PAINT:
+      ClientPaint( hwnd, pcd);
+      break;
+
+   // ------------------------
+
+   case WM_COMMAND:
+
+      ClientExecuteCommands( hwnd, pcd, LONGFROMMP( mp1));
+      switch (LONGFROMMP( mp1))
+         {
+         case IDMEN_SCANCONNECTION:
+            if (pcd->fProfileScanActive)
+               ClientStopProfilesScan( pcd);
+            else
+               ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
+            break;
+         }
+
+      break;
+
+   // ------------------------
+
+    case WM_TIMER:
+      ClientExecuteTimer( hwnd, pcd, LONGFROMMP( mp1));
+
+      // update tooltip text
+      if (pPrivate->fTooltipShowing)
+         _updateTooltipText( pWidget, pcd);
+      return (MRESULT)TRUE;
+      break;
+
+   // ------------------------
+
+   case WM_BUTTON1DBLCLK:
+      {
+               BOOL           fExit = FALSE;
+
+      // for certain actions, check for radio and available profiles first
+      switch (pcd->pd.ulActionMB1DBL)
+         {
+         case CLIENT_MB1DBL_NEXTPRFSCAN:
+         case CLIENT_MB1DBL_NEXTPRF:
+            if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
+               {
+               WinAlarm( HWND_DESKTOP, WA_ERROR);
+               fExit = TRUE;
+               }
+            break;
+         }
+      if (fExit)
+         break;
+
+      switch (pcd->pd.ulActionMB1DBL)
+         {
+         case CLIENT_MB1DBL_NEXTPRFSCAN:
+            // emulate "scan now menu item"
+            if (CLIENT_SEARCHING(pcd))
+               WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
+            else
+               ClientActivateNextProfile( pcd, FALSE);
+            break;
+
+         case CLIENT_MB1DBL_NEXTPRF:
+            ClientActivateNextProfile( pcd, FALSE);
+            break;
+
+         case CLIENT_MB1DBL_ENABLERADIO:
+            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
+            break;
+
+         } // switch (pcd->pd.ulActionMB1DBL)
+
+      }
+      break;
+
+   // ------------------------
+
+   case WM_CONTEXTMENU:
+      {
+      if (!pPrivate->fContextMenuExtended)
+         {
+
+         WtkInsertMenu( hwnd, pWidget->hwndContextMenu, ID_CRMI_PROPERTIES,
+                        pPrivate->cd.hmodResource, IDMEN_POPUP,
+                        WTK_INSERTMENU_TOPSEPARATOR);
+
+         pPrivate->fContextMenuExtended = TRUE;
+         }
+      }
+      break;
+
+   // ------------------------
+
+   case WM_INITMENU:
+      ClientMaintainContextMenu( pcd, LONGFROMMP( mp2));
+      break;
+
+   // ------------------------
+
+   case WM_DESTROY:
+      if (pPrivate)
+         {
+         ClientDestroyResources( hwnd, pcd);
+         free( pPrivate);
+         }
+       break;
+
+  } // end switch(msg)
+
+return pWidget->pfnwpDefWidgetProc(hwnd, msg, mp1, mp2);
+}
+
+// --------------------------------------------------------------------------
+
+ULONG EXPENTRY WgtInitModule( HAB hab,               // XCenter's anchor block
+                              HMODULE hmodPlugin,    // module handle of the widget DLL
+                              HMODULE hmodXFLDR,     // XFLDR.DLL module handle
+                              PXCENTERWIDGETCLASS *ppaClasses,
+                              PSZ pszErrorMsg)       // if 0 is returned, 500 bytes of error msg
+{
+
+         ULONG          ulClassCount = 0; // return zero classes on error
+static   XCENTERWIDGETCLASS wc = { WLAN_PMCLASSNAME,
+                                   0,
+                                   WLAN_WIDGETCLASSNAME,
+                                   WLAN_DISPLAYNAME,
+                                   WGTF_UNIQUEGLOBAL |
+                                   WGTF_TOOLTIP,
+                                   ShowPropertiesDlg};
+
+// store global data
+g_hResDLL = hmodPlugin;
+
+// register our PM window class
+if (!WinRegisterClass( hab,
+                       WLAN_PMCLASSNAME,
+                       fnwpWLanWidget,
+                       CS_PARENTCLIP | CS_SIZEREDRAW | CS_SYNCPAINT,
+                       sizeof( PWLANPRIVATE))) // extra memory to reserve for QWL_USER
+  strcpy( pszErrorMsg, "WinRegisterClass failed.");
+else
+   {
+   // return widget classes
+   *ppaClasses = &wc;
+
+   // return no. of classes in this DLL (one here):
+   ulClassCount = 1;
+   }
+
+   FUNCEXIT;
+return ulClassCount;
+}
+
+// --------------------------------------------------------------------------
+
+VOID EXPENTRY WgtUnInitModule(VOID)
+{
+
+   FUNCEXIT;
+}
+
+// --------------------------------------------------------------------------
+
+VOID EXPENTRY WgtQueryVersion(PULONG pulMajor, PULONG pulMinor, PULONG pulRevision)
+{
+// report 0.9.9 as minimum required xcenter widget
+*pulMajor = 0;
+*pulMinor = 9;
+*pulRevision = 9;
+
+   FUNCEXIT;
+}
+
