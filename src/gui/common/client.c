@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.42 2004-10-29 21:06:40 cla Exp $
+* $Id: client.c,v 1.43 2004-10-30 00:28:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,7 +21,7 @@
 *
 ****************************************************************************/
 
-#define COMPILE_NOWEP_BUGFIX 1
+#define COMPILE_DRIVERFIXES 1 
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -84,6 +84,34 @@ static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
 
 // WEP mode
 static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+
+
+// --------------------------------------------------------------------------
+
+#define DRIVERID_CWL350$_00_91   0x1000
+
+static ULONG _getDriverId( PSZ pszDriverName, USHORT usMajorRev, USHORT usMinorRev)
+{
+         ULONG          ulDriverId = -1;
+         CHAR           szDriverNameRev[ 32];
+
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // build string
+   sprintf( szDriverNameRev, "%s_%02u_%02u", pszDriverName, usMajorRev, usMinorRev);
+
+   if (!strcmp( szDriverNameRev, "CWL350$_00_91")) ulDriverId = DRIVERID_CWL350$_00_91;
+
+   } while (FALSE);
+
+return ulDriverId;
+}
 
 // --------------------------------------------------------------------------
 
@@ -723,18 +751,19 @@ do
          WLanGetDriverInfo( pcd->hfileDriver, &drd );
          pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
          pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+         pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
+
+         // keep radio status
+         if (pcd->fRadioControlable)
+            WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
 
          // retrieve IP interface for new driver, if already stored
          pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName);
 
-         // make sure to reconfigure TCP/IP interface when signal is ok
+         // activate current profile (may be different to last time this driver was in access)
          pcd->szConfiguredProfileName[ 0] = 0;
-         pcd->fIpInterfaceConfigured = FALSE;
-         pcd->fIpInterfaceDisabled   = FALSE;
-         pcd->fIpConfigPending = TRUE;
-
-         // execute start script when connection has been established
-         pcd->fStartScriptPending = TRUE;
+         pcd->fIpInterfaceDisabled = FALSE;
+         ClientActivateProfile( pcd, NULL);
          }
       }
 
@@ -931,6 +960,7 @@ do
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
    pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
    pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
 
    // update for the first time
    WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
@@ -1223,7 +1253,7 @@ do
       }
    else
       {
-      pcd->usEncType     = WLAN_CAP_ENCRYPTION;
+      pcd->usEncType     = WLAN_ENC_DISABLED;
       pcd->usTransmitKey = 1;
       }
 
@@ -1410,10 +1440,51 @@ do
       break;
       }
 
+   // ------------------------------------------------
+
+   // first get signal strength
+
+   // store old value for below check
+   ulOldSignal  = pcd->ulSignal;
+
+   // determine signal strength from hardware
+   WLanGetSNRInfo( pcd->hfileDriver, &sd);
+   pcd->ulTxRate = sd.usTxRate;
+
+   // we have seven bitmaps available (0-5)
+   // so calculate the maximum level
+   pcd->ulSignalPercent = sd.usQuality * 100 / WLAN_QUAL_MAXLEVEL;
+   if (pcd->ulSignalPercent > 100)
+      pcd->ulSignalPercent = 100;
+   pcd->ulSignal = sd.usQuality / 10;
+   if (pcd->ulSignal>= (WLAN_QUAL_MAXLEVEL/10))
+      pcd->ulSignal = WLAN_SIGNAL_CONN100;
+
+   // ------------------------------------------------
+
    // get status
    WLanGetSSIDInfo( pcd->hfileDriver, &sid );
    strcpy( pcd->szSSID, sid.szSSID);
-   DPRINTF_STATUSCHECK(( "SSID: %s, BSSID %s\n", sid.szSSID, sid.achCurrentBSSID));
+
+   DPRINTF_STATUSCHECK(( "SSID: %s, BSSID %s status 0x%02x sig quality %u\n", sid.szSSID, sid.achCurrentBSSID, sid.usStatus, sd.usQuality));
+
+#if COMPILE_DRIVERFIXES
+   // correct signal and status for drivers with no WEP enctyption
+   if (pcd->ulDriverId == DRIVERID_CWL350$_00_91)
+      {
+      // CISCO350 reports "Out of range" even if an AP
+      // is not reachable (wrong SSID) or WEP secured
+      if (sid.usStatus == WLAN_STATUS_OUTOFRANGE)
+         {
+         sid.usStatus  = WLAN_STATUS_SEARCHING;
+         pcd->ulSignal = WLAN_SIGNAL_SEARCHING;
+         pcd->szSSID[ 0] = 0;
+         }
+      }
+#endif
+
+   // ------------------------------------------------
+
 
    if (pcd->ulStatus != (ULONG) sid.usStatus)
       {
@@ -1439,9 +1510,13 @@ do
    if (pcd->ulStatus == WLAN_STATUS_NOCARDDETECTED)
       pcd->fScanOnCardInserted = TRUE;
 
-   // check radio enablemend separately
+   // check radio enablement separately
    pcd->fRadioIsActive = ((pcd->ulStatus > WLAN_STATUS_DISABLED) &&
                           (pcd->ulStatus < WLAN_STATUS_INTERNALERROR));
+
+   // diable radio if property is set like that
+   if ((pcd->fRadioIsActive) && (!pcd->pd.fEnableRadio))
+      WLanEnableRadio( pcd->hfileDriver, FALSE);
 
    // check for update of IP interface, if not explicitely disabled
    if ((!pcd->fIpInterfaceConfigured) && (!pcd->fIpInterfaceDisabled))
@@ -1465,24 +1540,6 @@ do
          }
       }
 
-   // store old value for below check
-   ulOldSignal  = pcd->ulSignal;
-
-   // ------------------------------------------------
-
-   // determine signal strength from hardware
-   WLanGetSNRInfo( pcd->hfileDriver, &sd);
-   pcd->ulTxRate = sd.usTxRate;
-
-   // we have seven bitmaps available (0-5)
-   // so calculate the maximum level
-   pcd->ulSignalPercent = sd.usQuality * 100 / WLAN_QUAL_MAXLEVEL;
-   if (pcd->ulSignalPercent > 100)
-      pcd->ulSignalPercent = 100;
-   pcd->ulSignal = sd.usQuality / 10;
-   if (pcd->ulSignal>= (WLAN_QUAL_MAXLEVEL/10))
-      pcd->ulSignal = WLAN_SIGNAL_CONN100;
-
    // ------------------------------------------------
 
    // check if interface is disabled
@@ -1495,25 +1552,6 @@ do
          pcd->fIpInterfaceConfigured = FALSE;
          }
       }
-
-   // ------------------------------------------------
-
-#if COMPILE_NOWEP_BUGFIX
-
-   // correct signal and status for drivers with no WEP enctyption
-   if (!pcd->fEncryptionSupported)
-      {
-
-      // CISCO350 reports "Out of range" with signal > 0
-      if ((pcd->ulStatus == WLAN_STATUS_OUTOFRANGE) &&
-          (_isConnected( pcd->ulSignal)))
-         {
-         pcd->ulStatus = WLAN_STATUS_SEARCHING;
-         }
-
-      }
-#endif
-
 
    // ------------------------------------------------
 
@@ -1541,16 +1579,18 @@ do
       pcd->ulStatus = WLAN_STATUS_CONFIGURING;
       }
 
+   // ------------------------------------------------
 
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
 
-   // check if card was just plugged
-   if ((!CLIENT_CARDDETECTED( pcd)) && (pcd->fIpInterfaceConfigured))
+   // check if card was just pulled or radio disabled
+   // then disable IP interface (does not really make sense for DHCP!)
+   if ((pcd->fIpInterfaceConfigured) &&
+       ((!CLIENT_CARDDETECTED( pcd)) || (!CLIENT_RADIOISACTIVE( pcd))))
       {
-
                BOOL           fConnectedBefore = _isConnected( ulOldSignal);
-               BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
+               BOOL           fConnectedNow = _isConnected( pcd->ulSignal);
 
       if ((fConnectedBefore) && (!fConnectedNow))
          {
@@ -1571,9 +1611,9 @@ do
    if ((!pcd->fIpConfigPending) && (pcd->fStartScriptPending))
       {
                BOOL           fConnectedBefore = _isConnected( ulOldSignal);
-               BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
+               BOOL           fConnectedNow = _isConnected( pcd->ulSignal);
 
-      if ((!fConnectedBefore) && (fConnectedNow))
+      if ((!fConnectedBefore) && (fConnectedNow) && (CLIENT_RADIOISACTIVE( pcd)))
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
       }
 
