@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.45 2005-01-23 17:35:31 cla Exp $
+.. $Id: xwlandeu.inc,v 1.46 2005-01-23 17:43:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1121,10 +1121,19 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unverîffentlichte Version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Neu:*_
+.ul
+- neuer Container zur [.IDPNL_PROPERTIES_PAGEDISPLAY] Eigenschaften-Seite, die die
+  aktuell verwendeten Statussymbole anzeigt
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: Informationen zu neuem Container hinzugefÅgt  
 
 .. ----------------------------------------
 .3 Version 1.12

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.48 2005-01-23 17:35:32 cla Exp $
+.. $Id: xwlaneng.inc,v 1.49 2005-01-23 17:43:10 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1085,10 +1085,19 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unreleased version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- added a new container to the [.IDPNL_PROPERTIES_PAGEDISPLAY] properties page, which shows
+  the currently used status images
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: information about display of status image added
 
 .. ----------------------------------------
 .3 Version 1.12
@@ -1100,7 +1109,7 @@ _*New:*_
 - for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
   within a connection profile [.IDPNL_CONFIGMORETCPIP more TCP/IP options]
   can be set to configure the default gateway and Domain Name service
-- the [.IDPNL_STATUS status bitmap] is now
+- the [.IDPNL_STATUS status image] is now
   - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
     according to the screen resolution (96dpi or 120 dpi), this can also be 
     [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
@@ -1196,7 +1205,7 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_STATUS]: added information on new status bitmaps
+- [.IDPNL_STATUS]: added information on new status images
 - [.IDPNL_PROPERTIES_PAGERADIO]: new property page
 - [.IDPNL_PROPERTIES_PAGEERROR]: added new property for range beeps
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: new property page
