@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.52 2004-11-01 00:31:00 cla Exp $
+* $Id: client.c,v 1.53 2004-11-01 21:29:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -261,6 +261,11 @@ do
    rc = ExecuteScript( pcd->pd.szScriptPath, &pcd->tidScript, ulAction, szVar);
 
    if (rc != NO_ERROR)
+      pcd->tidScript = 0;
+
+   // don't make the widget wait for the script
+   // if scripts are to be executed asynchronously
+   if (pcd->pd.fAsyncScripts)
       pcd->tidScript = 0;
 
    } while (FALSE);

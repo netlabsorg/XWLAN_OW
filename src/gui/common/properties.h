@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.4 2004-11-01 00:31:03 cla Exp $
+* $Id: properties.h,v 1.5 2004-11-01 21:29:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,7 @@ typedef struct _PROPERTIESDATA {
          CHAR           szProfilePath[ _MAX_PATH];
          CHAR           szScriptPath[ _MAX_PATH];
          BOOL           fEnableScripts;
+         BOOL           fAsyncScripts;
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
 

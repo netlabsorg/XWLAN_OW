@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.22 2004-11-01 00:31:02 cla Exp $
+* $Id: client.h,v 1.23 2004-11-01 21:29:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,6 +67,7 @@
 #define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
 #define DEFAULT_IPINTERFACE           -1
 #define DEFAULT_ENABLESCRIPTS         TRUE
+#define DEFAULT_ASYNCSCRIPTS          FALSE
 
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget

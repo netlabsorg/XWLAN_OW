@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.11 2004-11-01 00:31:03 cla Exp $
+* $Id: propertiesdlg.c,v 1.12 2004-11-01 21:29:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -288,10 +288,14 @@ switch( SHORT1FROMMP( mp1))
 
 
    case IDCHB_ENABLESCRIPTS:
-      psdd->pd.fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
-      ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH, psdd->pd.fEnableScripts);
-      ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH, psdd->pd.fEnableScripts);
-      ENABLEWINDOW( hwnd, IDPBS_BROWSE, psdd->pd.fEnableScripts);
+      {
+         BOOL           fEnableScripts;
+      fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
+      ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH, fEnableScripts);
+      ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH, fEnableScripts);
+      ENABLEWINDOW( hwnd, IDPBS_BROWSE, fEnableScripts);
+      ENABLEWINDOW( hwnd, IDCHB_ASYNCSCRIPTS, fEnableScripts);
+      }
       break; // case IDCHB_ENABLESCRIPTS:
 
    } // switch( SHORT1FROMMP( mp1))
@@ -326,6 +330,7 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
       psdd->pd.fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
+      psdd->pd.fAsyncScripts  = QUERYCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS);
       QUERYTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       break;
 
@@ -367,6 +372,13 @@ switch (ulWindowId)
       ULONG i = 0;
       while ( SETSELECTION( hwnd, IDCBX_IPINTERFACE, i)) { i++; }
       }
+      break;
+
+   case IDDLG_PROPERTIES_PAGESCRIPT:
+      SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, DEFAULT_ENABLESCRIPTS);
+//    SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
+      SETCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS, DEFAULT_ASYNCSCRIPTS);
+      CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:
@@ -421,6 +433,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGESCRIPT:
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
       SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
+      SETCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS, psdd->pd.fAsyncScripts);
+      CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:

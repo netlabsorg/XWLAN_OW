@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.14 2004-11-01 00:03:43 cla Exp $
+* $Id: commondeu.rch,v 1.15 2004-11-01 21:29:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -85,6 +85,7 @@
 #define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Scripts"
 #define IDT_IDCHB_ENABLESCRIPTS             "Scripts aktivieren"
 #define IDT_IDTXT_SCRIPTPATH                "Pfad fÅr Scriptdateien"
+#define IDT_IDCHB_ASYNCSCRIPTS              "Scripte asynchron ausfÅhren"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mausaktionen"
 #define IDT_IDGRP_MASELECT                  "Einstellungen fÅr Mausaktionen"

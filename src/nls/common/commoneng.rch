@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.13 2004-11-01 00:03:44 cla Exp $
+* $Id: commoneng.rch,v 1.14 2004-11-01 21:29:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -85,6 +85,7 @@
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
 #define IDT_IDCHB_ENABLESCRIPTS             "activate scripts"
 #define IDT_IDTXT_SCRIPTPATH                "Path for script files"
+#define IDT_IDCHB_ASYNCSCRIPTS              "execute scripts asynchronously"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"
 #define IDT_IDGRP_MASELECT                  "Mouse Action Properties"

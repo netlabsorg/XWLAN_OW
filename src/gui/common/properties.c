@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.5 2004-11-01 00:31:03 cla Exp $
+* $Id: properties.c,v 1.6 2004-11-01 21:29:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,6 +67,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_PROFILEPATH               "ProfilePath"
 #define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
+#define INI_KEYNAME_ASYNCSCRIPTS              "AsyncScripts"
 
 // --------------------------------------------------------------------------
 
@@ -182,6 +183,11 @@ do
    if (!READINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts))
       ppd->fEnableScripts = DEFAULT_ENABLESCRIPTS;
 
+   if (!READINITVALUE( INI_KEYNAME_ASYNCSCRIPTS,  ppd->fAsyncScripts))
+      ppd->fAsyncScripts = DEFAULT_ASYNCSCRIPTS;
+
+   // ------------------------------------------------------------------------------
+
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
 
@@ -224,6 +230,7 @@ do
 #endif
 
    WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts);
+   WRITEINITVALUE( INI_KEYNAME_ASYNCSCRIPTS,  ppd->fAsyncScripts);
 
    fResult = TRUE;
 
