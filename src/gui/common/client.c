@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.20 2004-10-19 21:43:56 cla Exp $
+* $Id: client.c,v 1.21 2004-10-22 13:17:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -1140,6 +1140,7 @@ do
    ulOldSignal  = pcd->ulSignal;
 
    // ------------------------------------------------
+
    // determine signal strength from hardware
    WLanGetSNRInfo( pcd->hfileDriver, &sd);
    pcd->ulTxRate = sd.usTxRate;
@@ -1152,6 +1153,22 @@ do
    pcd->ulSignal = sd.usQuality / 10;
    if (pcd->ulSignal>= (WLAN_QUAL_MAXLEVEL/10))
       pcd->ulSignal = WLAN_SIGNAL_CONN100;
+
+   // ------------------------------------------------
+
+   // check if interface is disabled
+   if ((pcd->fIpInterfaceConfigured) && (!pcd->fIpInterfaceDisabled))
+      {
+      // check if inteface is up (and available)
+      if (!WLanIsIpInterfaceUp( pcd->pd.ulIpInterface))
+         {
+         pcd->fIpInterfaceDisabled = TRUE;
+         pcd->fIpInterfaceConfigured = FALSE;
+         }
+      }
+
+   // ------------------------------------------------
+
 
    // now check for special signal values
    if ((pcd->fProfileScanActive) && (CLIENT_SEARCHING( pcd)))
