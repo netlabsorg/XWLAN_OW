@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.3 2004-10-27 09:51:27 cla Exp $
+* $Id: propertiesdlg.c,v 1.4 2004-10-27 10:20:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -258,7 +258,7 @@ switch( SHORT1FROMMP( mp1))
             strcpy( szText, &szText[ 2]);
             strcat( szText, " ");
             }
-         sprintf( &szText[ strlen( szText)], "(0x04x)", drd.ulCapabilities);
+         sprintf( &szText[ strlen( szText)], "(0x%04x)", drd.ulCapabilities);
          SETTEXTVALUE( hwnd, IDSTA_DEVCAP, szText);
          }
       break; // case IDCBX_DRVSELECT:
