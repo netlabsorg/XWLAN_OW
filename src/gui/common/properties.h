@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.12 2005-01-16 14:58:39 cla Exp $
+* $Id: properties.h,v 1.13 2005-02-20 17:12:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,7 @@ typedef struct _PROPERTIESDATA {
          CHAR           szDriverName[ 16];
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szProfilePath[ _MAX_PATH];
+         CHAR           szLastBitmapDir[ _MAX_PATH];
          CHAR           szScriptPath[ _MAX_PATH];
          BOOL           fEnableScripts;
          BOOL           fWaitForScripts;
@@ -53,7 +54,7 @@ typedef struct _PROPERTIESDATA {
 // values for PROPERTIESDATA.ulBitmapStyle
 #define BITMAPSTYLE_WIDTH_SYSTEM      0
 #define BITMAPSTYLE_WIDTH_16          1
-#define BITMAPSTYLE_WIDTH_20          2 
+#define BITMAPSTYLE_WIDTH_20          2
 
 // defaults for properties
 #define DEFAULT_BEEPPROFILEERR        TRUE
@@ -74,7 +75,9 @@ typedef struct _PROPERTIESDATA {
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);
 BOOL WriteProperties( PPROPERTIESDATA ppd);
+
 APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen);
+APIRET PropertiesGetBitmapPath( PSZ pszBuffer, ULONG ulBuflen);
 
 #endif // PROPERTIES_H
 

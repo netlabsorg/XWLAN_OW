@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.16 2005-01-30 22:22:31 cla Exp $
+* $Id: properties.c,v 1.17 2005-02-20 17:12:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,6 +70,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
 #define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
 #define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
+#define INI_KEYNAME_LASTBITMAPDIR             "LastBitmapDir"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -223,16 +224,9 @@ do
    // always read newer vars separately
    READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
 
-#ifdef DEBUG
-{
-         PSZ            pszTmp = getenv( "TMP");
-   strcpy( ppd->szScriptPath, (pszTmp) ? pszTmp : "");
-}
-#else
    if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
        (ppd->szScriptPath[ 0] == 0))
       rc = PropertiesGetScriptPath( ppd->szScriptPath, sizeof(  ppd->szScriptPath));
-#endif
 
    if (!READINITVALUE( INI_KEYNAME_ENABLERANGEBEEP, ppd->fEnableRangeBeep))
       ppd->fEnableRangeBeep = DEFAULT_ENABLEBEEPRANGE;
@@ -264,6 +258,10 @@ do
    READINITSTRING( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.szBmpFileNoDataAccess);
    READINITSTRING( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.szBmpFileIpDisabled);
    READINITSTRING( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
+
+   if ((!READINITSTRING( INI_KEYNAME_LASTBITMAPDIR, ppd->szLastBitmapDir)) ||
+       (ppd->szLastBitmapDir[ 0] == 0))
+      rc = PropertiesGetBitmapPath( ppd->szLastBitmapDir, sizeof(  ppd->szLastBitmapDir));
 
    // ------------------------------------------------------------------------------
 
@@ -332,6 +330,8 @@ do
    WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.szBmpFileIpDisabled);
    WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
 
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_LASTBITMAPDIR,    ppd->szLastBitmapDir);
+
    fResult = TRUE;
 
    } while (FALSE);
@@ -341,10 +341,9 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen)
+APIRET _getSubPath( PSZ pszBuffer, ULONG ulBuflen, PSZ pszSubdir)
 {
          APIRET         rc = NO_ERROR;
-static   PSZ            pszSubdir = "\\xwlan\\script";
 
 do
    {
@@ -367,8 +366,24 @@ do
    // hand over result
    strcat( pszBuffer, pszSubdir);
 
+   // if directory does not exist, create it
+   if (!WtkDirExists( pszBuffer))
+      WtkCreatePath( pszBuffer);
+
    } while (FALSE);
 
 return rc;
 }
- 
+
+// --------------------------------------------------------------------------
+
+APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen)
+{ 
+return _getSubPath( pszBuffer, ulBuflen, "\\xwlan\\script");
+}
+
+APIRET PropertiesGetBitmapPath( PSZ pszBuffer, ULONG ulBuflen)
+{ 
+return _getSubPath( pszBuffer, ulBuflen, "\\xwlan\\bitmap");
+}
+
