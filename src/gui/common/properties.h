@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.5 2004-11-01 21:29:38 cla Exp $
+* $Id: properties.h,v 1.6 2004-11-01 21:34:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,6 +42,20 @@ typedef struct _PROPERTIESDATA {
          BOOL           fEnableScripts;
          BOOL           fAsyncScripts;
 } PROPERTIESDATA, *PPROPERTIESDATA;
+
+// defaults for properties
+#define DEFAULT_BEEPPROFILEERR        TRUE
+#define DEFAULT_BEEPCONFIGERR         TRUE
+#define DEFAULT_ENABLERADIO           TRUE
+#define DEFAULT_SCANONSTARTUP         FALSE
+#define DEFAULT_SCANONREINSERT        FALSE
+#define DEFAULT_SCANINTERVALSECONDS   2
+#define DEFAULT_SCANRETRIES           3600
+#define DEFAULT_ENABLERADIOONSTARTUP  RADIO_USESAVEDVALUE
+#define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_IPINTERFACE           -1
+#define DEFAULT_ENABLESCRIPTS         TRUE
+#define DEFAULT_ASYNCSCRIPTS          FALSE
 
 
 // prototypes

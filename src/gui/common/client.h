@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.23 2004-11-01 21:29:37 cla Exp $
+* $Id: client.h,v 1.24 2004-11-01 21:34:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,20 +54,6 @@
 #define RADIO_USESAVEDVALUE    0
 #define RADIO_ENABLEONSTARTUP  1
 #define RADIO_DISABLEONSTARTUP 2
-
-// defaults for properties
-#define DEFAULT_BEEPPROFILEERR        TRUE
-#define DEFAULT_BEEPCONFIGERR         TRUE
-#define DEFAULT_ENABLERADIO           TRUE
-#define DEFAULT_SCANONSTARTUP         FALSE
-#define DEFAULT_SCANONREINSERT        FALSE
-#define DEFAULT_SCANINTERVALSECONDS   2
-#define DEFAULT_SCANRETRIES           3600
-#define DEFAULT_ENABLERADIOONSTARTUP  RADIO_USESAVEDVALUE
-#define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
-#define DEFAULT_IPINTERFACE           -1
-#define DEFAULT_ENABLESCRIPTS         TRUE
-#define DEFAULT_ASYNCSCRIPTS          FALSE
 
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget
