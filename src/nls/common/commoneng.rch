@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.26 2005-01-23 15:30:30 cla Exp $
+* $Id: commoneng.rch,v 1.27 2005-01-23 17:35:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -122,6 +122,7 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Display"
 #define IDT_IDGRP_DISPLAYSETUP              "Display Properties"
+#define IDT_IDTXT_BITMAPSET                 "Current status images:"
 #define IDT_IDTXT_BITMAPSIZE                "Status Bitmap Size"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
@@ -176,8 +177,8 @@
 // ---------------- dialog resource strings for status bitmap dialog
 
 #define IDT_IDDLG_STATUSBMP                 "Status images"
-#define IDT_IDTXT_CURRENTSET                "Current images:"
-#define IDT_IDTXT_NEWSET                    "New images:"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "New status images:"
 
 // ---------------- menu strings
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.44 2005-01-20 21:57:20 cla Exp $
+.. $Id: xwlandeu.inc,v 1.45 2005-01-23 17:35:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -411,8 +411,10 @@ legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Anzeigeeigenschaften fÅr das Widget fest:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= wÑhlt aus, wie die Grîsse des [.IDPNL_STATUS Statussymbols]
+- [=IDT_IDTXT_BITMAPSET]
+= zeigt die aktuellen [.IDPNL_STATUS Statussymbole] an
+- [=IDT_IDTXT_BITMAPSIZE]
+= wÑhlt aus, wie die Grîsse der Statussymbole
 festgelegt wird
 .. -----------------
 .pl [=PARMLIST_PARMS]

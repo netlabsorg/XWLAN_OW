@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.20 2005-01-23 15:30:27 cla Exp $
+* $Id: common.rch,v 1.21 2005-01-23 17:35:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -117,6 +117,8 @@
 #define IDGRP_DISPLAYSETUP             0x3801
 #define IDTXT_BITMAPSIZE               0x3802
 #define IDCBX_BITMAPSIZE               0x3803
+#define IDTXT_BITMAPSET                0x3804
+#define IDCNR_BITMAPSET                0x3805
 
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.47 2005-01-20 21:57:21 cla Exp $
+.. $Id: xwlaneng.inc,v 1.48 2005-01-23 17:35:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -405,8 +405,10 @@ determines how the user is notified of errors:
 This page of the [=TITLE] properties notebook
 determines the display properties for the widget:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= determines the size of the [.IDPNL_STATUS status images]
+- [=IDT_IDTXT_BITMAPSET]
+= displays the currently selected [.IDPNL_STATUS status images]
+- [=IDT_IDTXT_BITMAPSIZE]
+= determines the size of the status images
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_DISPLAY_DEFAULT_16] or

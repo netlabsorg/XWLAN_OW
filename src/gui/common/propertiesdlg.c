@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.17 2005-01-02 15:38:39 cla Exp $
+* $Id: propertiesdlg.c,v 1.18 2005-01-23 17:35:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,6 +45,29 @@
 #include "macros.h"
 
 static   HWND           hwndPageTcpip = NULLHANDLE;
+
+
+// ---------------------------------------------------------------------
+
+#define WM_USER_STOREPROC (WM_USER + 0x5000)
+static MRESULT EXPENTRY _pageSubclassProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+
+static   PFNWP          pfnwpOrgWindowProc = NULL;
+
+switch( msg )
+   {
+   case WM_USER_STOREPROC:
+      pfnwpOrgWindowProc = PVOIDFROMMP( mp1);
+      break;
+
+   case WM_DRAWITEM:
+      return StatusDrawBitmapItem( hwnd, mp1, mp2);
+      break;
+   }
+
+return pfnwpOrgWindowProc( hwnd, msg, mp1, mp2);
+}
 
 // --------------------------------------------------------------------------
 
@@ -217,6 +240,10 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
+      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
+
+      // subclass window and send address of old procedure right away
+      WinSendMsg( hwnd, WM_USER_STOREPROC, MPFROMP( WinSubclassWindow( hwnd, _pageSubclassProc)), 0);
       break;
 
    case IDDLG_PROPERTIES_PAGEINFO:

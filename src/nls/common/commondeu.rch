@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.27 2005-01-23 15:30:29 cla Exp $
+* $Id: commondeu.rch,v 1.28 2005-01-23 17:35:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -123,6 +123,7 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Anzeige"
 #define IDT_IDGRP_DISPLAYSETUP              "Einstellungen fÅr Anzeige"
+#define IDT_IDTXT_BITMAPSET                 "Aktuelle Statussymbole:"
 #define IDT_IDTXT_BITMAPSIZE                "Grîsse des Statussymbols"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
@@ -178,8 +179,8 @@
 // ---------------- dialog resource strings for status bitmap dialog
 
 #define IDT_IDDLG_STATUSBMP                 "Statussymbole"
-#define IDT_IDTXT_CURRENTSET                "Aktuelle Symbole:"
-#define IDT_IDTXT_NEWSET                    "Neue Symbole:"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "Neue Statussymbole:"
 
 // ---------------- menu strings
 
