@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: keygen.c,v 1.2 2004-11-04 20:22:40 cla Exp $
+* $Id: keygen.c,v 1.3 2004-11-04 20:36:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -130,6 +130,7 @@ switch (msg)
             WinDismissDlg( hwnd, DID_OK);
             break;
 
+         case DID_CANCEL:
          case IDPBS_CANCEL:
             WinDismissDlg( hwnd, DID_CANCEL);
             break;
