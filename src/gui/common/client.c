@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.68 2004-11-21 15:11:01 cla Exp $
+* $Id: client.c,v 1.69 2004-11-29 23:23:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -2123,6 +2123,10 @@ switch (ulTimerId)
          REDRAW;
          }
 
+      // if we did not detect a conficting interface, check for one now
+      if (pcd->ulConflictingInterface == -1)
+         WLanCheckRangeConflict( pcd->pd.ulIpInterface, &pcd->ulConflictingInterface);
+
       // if we have a conflict, launch popup
       if (pcd->ulConflictingInterface != -1)
          {
@@ -2132,6 +2136,9 @@ switch (ulTimerId)
                   CHAR           szMessage[ 512];
                   ULONG          ulConflictingInterface = pcd->ulConflictingInterface;
                   ULONG          ulResult;
+
+         // stop timer for now
+         WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH);
 
          // reset value before launching dialog
          pcd->ulConflictingInterface = -1;
@@ -2153,6 +2160,9 @@ switch (ulTimerId)
                break;
             }
          }
+
+      // start timer again
+      WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
 
       }
       break; // case TIMERID_CHECKWLANSTRENGTH:
