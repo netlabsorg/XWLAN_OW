@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.33 2005-01-16 16:00:45 cla Exp $
+* $Id: client.h,v 1.34 2005-01-23 22:41:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -143,6 +143,15 @@ typedef struct _WIDGETDIMENSIONS {
 }  WIDGETDIMENSIONS, *PWIDGETDIMENSIONS;
 
 
+// window message to receive notification about a successful drop
+// posted by ClientProcessManipulationRequest, called on DM_DRAGOVER and DM_DROP
+// on message call ClientPerformManipulationAction with pcd and mp1 as parameter
+//
+// Message: WM_USER_PERFORMDOPACTION
+//     mp1: PSZ Drag Source
+//     mp2: NULL
+#define WM_USER_PERFORMDOPACTION  (WM_USER + 0x1111)
+
 // prototypes
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
 APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd);
@@ -166,6 +175,7 @@ APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
 MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop);
+BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource);
 
 #endif // CLIENT_H
 

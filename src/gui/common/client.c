@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.81 2005-01-23 15:30:25 cla Exp $
+* $Id: client.c,v 1.82 2005-01-23 22:41:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -2763,13 +2763,7 @@ do
 
    // perform drop action
    if (fDrop)
-      {
-      // lauch dialog
-//    LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, szSourceName);
-
-      // for now only with current bitmaps
-      LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, NULL);
-      }
+      WinPostMsg( pcd->hwnd, WM_USER_PERFORMDOPACTION, MPFROMP( strdup( szSourceName)), 0);
 
    } while (FALSE);
 
@@ -2780,5 +2774,25 @@ if (fDrop)
    return (MRESULT) 0;
 else
    return (MRESULT) (MPFROM2SHORT( usOperation, DO_COPY));
+}
+
+// --------------------------------------------------------------------------
+
+BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource)
+{
+         BOOL           fResult = FALSE;
+
+do
+   {
+   if ((!pcd)       ||
+       (!pszSource) ||
+       (!*pszSource))
+      break;
+
+   LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, NULL);
+
+   } while (FALSE);
+
+return fResult;
 }
 

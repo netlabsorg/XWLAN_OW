@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.13 2005-01-20 21:07:54 cla Exp $
+* $Id: xwlan.c,v 1.14 2005-01-23 22:41:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -317,6 +317,10 @@ switch (msg)
    case DM_DROP:
       return ClientProcessManipulationRequest( pcd, PVOIDFROMMP( mp1), (msg == DM_DROP));
       break; // case DM_DRAGOVER: DM_DROP:
+
+   case WM_USER_PERFORMDOPACTION:
+      ClientPerformManipulationAction( pcd, PVOIDFROMMP( mp1));
+      break; // case WM_USER_PERFORMDOPACTION:
 
 #endif
 

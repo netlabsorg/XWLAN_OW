@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.17 2005-01-20 21:07:54 cla Exp $
+* $Id: wlclient.c,v 1.18 2005-01-23 22:41:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -404,6 +404,10 @@ switch (msg)
    case DM_DROP:
       return ClientProcessManipulationRequest( pcd, PVOIDFROMMP( mp1), (msg == DM_DROP));
       break; // case DM_DRAGOVER: DM_DROP:
+
+   case WM_USER_PERFORMDOPACTION:
+      ClientPerformManipulationAction( pcd, PVOIDFROMMP( mp1));
+      break; // case WM_USER_PERFORMDOPACTION:
 
 #endif
 
