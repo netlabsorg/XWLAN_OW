@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.28 2005-01-23 17:35:33 cla Exp $
+* $Id: commondeu.rch,v 1.29 2005-01-24 19:04:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -222,6 +222,7 @@
 #define IDT_IDSTR_PROMPTOVERWRITE           "Die Datei '%s' existiert bereits. Soll sie Åberschrieben werden?"
 #define IDT_IDSTR_PROMPTERROREXPORT         "Fehler bei Export des Profils '%s' in die Datei '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTERRORIMPORT         "Fehler bei Import des Profils aus der Datei '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Das Verzeichnis '%s' enthÑlt keine Statussymbol-Datei(en)!"
 #define IDT_IDSTR_UNNAMEDPROFILE            "Unbenanntes Profil"
 
 #define IDT_IDSTR_HELPTITLE                 "Hilfe"

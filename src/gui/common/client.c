@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.82 2005-01-23 22:41:28 cla Exp $
+* $Id: client.c,v 1.83 2005-01-24 19:04:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -2789,8 +2789,24 @@ do
        (!*pszSource))
       break;
 
+   // check for bitmaps
+   if (!IsStatusBitmapInFolder( pszSource))
+      {
+               CHAR           szString[ 256];
+               CHAR           szPrompt[ 256 + _MAX_PATH];
+
+      LOADSTRING( pcd->hmodResource, IDSTR_PROMPTNOSTATUSBITMAPS, szString);
+      sprintf( szPrompt, szString, pszSource);
+      WinMessageBox( HWND_DESKTOP, pcd->hwnd, szPrompt, __PROGNAME__,
+                     IDPNL_MAIN, MB_ERROR | MB_MOVEABLE | MB_CANCEL);
+      break;
+      }
+
+   // launch dialog
    LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, NULL);
 
+   // done
+   fResult = TRUE;
    } while (FALSE);
 
 return fResult;

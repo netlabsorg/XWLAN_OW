@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.27 2005-01-23 17:35:33 cla Exp $
+* $Id: commoneng.rch,v 1.28 2005-01-24 19:04:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -220,6 +220,7 @@
 #define IDT_IDSTR_PROMPTOVERWRITE           "The file '%s' already exists. May it be overwritten ?"
 #define IDT_IDSTR_PROMPTERROREXPORT         "Error on export of the profile '%s' into te file '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTERRORIMPORT         "Error on import of the profile from the file '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Directory '%s' does not contain any status image file(s)!"
 #define IDT_IDSTR_UNNAMEDPROFILE            "Unnamed profile"
 
 #define IDT_IDSTR_HELPTITLE                 "Help"

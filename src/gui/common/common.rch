@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.21 2005-01-23 17:35:30 cla Exp $
+* $Id: common.rch,v 1.22 2005-01-24 19:04:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -50,7 +50,7 @@
 #define IDPBS_BROWSE                   0x100E
 #define IDPBS_CONFIGMORETCPIP          0x100F
 
-// ---------------- dialog resource ids for selecton dialog
+// ---------------- dialog resource ids for selection dialog
 
 /* profile selection dialog resource IDs */
 #define IDDLG_SELECTPRF                0x2000
@@ -236,6 +236,7 @@
 #define IDSTR_PROMPTOVERWRITE          0x4001
 #define IDSTR_PROMPTERROREXPORT        0x4002
 #define IDSTR_PROMPTERRORIMPORT        0x4003
+#define IDSTR_PROMPTNOSTATUSBITMAPS    0x4004
 #define IDSTR_UNNAMEDPROFILE           0x4009
 
 #define IDSTR_HELPTITLE                0x4010
