@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.6 2005-01-16 15:02:04 cla Exp $
+* $Id: status.h,v 1.7 2005-01-16 15:06:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,21 +29,21 @@
 // #definitions for resource strings
 #define WLAN_STATUS_STRING_MAXLEN 64
 
-#define NAME_STATUSBITMAPID_CONNNONE              "BitmapFile_NotConnected"
-#define NAME_STATUSBITMAPID_CONN20                "BitmapFile_Connected20"
-#define NAME_STATUSBITMAPID_CONN40                "BitmapFile_Connected40"
-#define NAME_STATUSBITMAPID_CONN60                "BitmapFile_Connected60"
-#define NAME_STATUSBITMAPID_CONN80                "BitmapFile_Connected80"
-#define NAME_STATUSBITMAPID_CONN100               "BitmapFile_Connected100"
-#define NAME_STATUSBITMAPID_NOCARD                "BitmapFile_NoCard"
-#define NAME_STATUSBITMAPID_NODRIVER              "BitmapFile_NoDriver"
-#define NAME_STATUSBITMAPID_DISABLED              "BitmapFile_Disabled"
-#define NAME_STATUSBITMAPID_SEARCHING             "BitmapFile_Searching"
-#define NAME_STATUSBITMAPID_SCANNING              "BitmapFile_Scanning"
-#define NAME_STATUSBITMAPID_CONFIGURING           "BitmapFile_Configuring"
-#define NAME_STATUSBITMAPID_NODATAACCESS          "BitmapFile_NoDataAccess"
-#define NAME_STATUSBITMAPID_IPDISABLED            "BitmapFile_IpDisabled"
-#define NAME_STATUSBITMAPID_SCRIPT                "BitmapFile_Script"
+#define NAME_STATUSBITMAPID_CONNNONE              "BitmapFileId_NotConnected"
+#define NAME_STATUSBITMAPID_CONN20                "BitmapFileId_Connected20"
+#define NAME_STATUSBITMAPID_CONN40                "BitmapFileId_Connected40"
+#define NAME_STATUSBITMAPID_CONN60                "BitmapFileId_Connected60"
+#define NAME_STATUSBITMAPID_CONN80                "BitmapFileId_Connected80"
+#define NAME_STATUSBITMAPID_CONN100               "BitmapFileId_Connected100"
+#define NAME_STATUSBITMAPID_NOCARD                "BitmapFileId_NoCard"
+#define NAME_STATUSBITMAPID_NODRIVER              "BitmapFileId_NoDriver"
+#define NAME_STATUSBITMAPID_DISABLED              "BitmapFileId_Disabled"
+#define NAME_STATUSBITMAPID_SEARCHING             "BitmapFileId_Searching"
+#define NAME_STATUSBITMAPID_SCANNING              "BitmapFileId_Scanning"
+#define NAME_STATUSBITMAPID_CONFIGURING           "BitmapFileId_Configuring"
+#define NAME_STATUSBITMAPID_NODATAACCESS          "BitmapFileId_NoDataAccess"
+#define NAME_STATUSBITMAPID_IPDISABLED            "BitmapFileId_IpDisabled"
+#define NAME_STATUSBITMAPID_SCRIPT                "BitmapFileId_Script"
 
 
 // define name list and data strcuture
