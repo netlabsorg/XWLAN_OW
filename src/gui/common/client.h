@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.4 2004-07-18 18:27:31 cla Exp $
+* $Id: client.h,v 1.5 2004-07-19 19:44:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,6 +31,8 @@
 #define CLIENT_CARDDETECTED(ptr)    (ptr->ulStatus > WLAN_STATUS_NOCARDDETECTED)
 #define CLIENT_RADIOISACTIVE(ptr)   (ptr->fRadioIsActive)
 #define CLIENT_SEARCHING(ptr)       (ptr->ulStatus == WLAN_STATUS_SEARCHING)
+#define CLIENT_SCANNING(ptr)        ((ptr->ulStatus == WLAN_STATUS_SEARCHING) && \
+                                     (ptr->fProfileScanActive))
 #define CLIENT_CARDINSERTED(ptr)    (ptr->ulStatus == WLAN_STATUS_SEARCHING)
 
 #define CLIENT_CONFIGURING(ptr)     (ptr->ulStatus == WLAN_STATUS_CONFIGURING)
