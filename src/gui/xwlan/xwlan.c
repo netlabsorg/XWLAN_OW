@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.2 2004-07-02 15:58:06 cla Exp $
+* $Id: xwlan.c,v 1.3 2004-07-19 19:47:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -244,6 +244,8 @@ switch (msg)
             break;
 
          case CLIENT_MB1DBL_NEXTPRF:
+            if ( CLIENT_SCANNING(pcd))
+               ClientStopProfilesScan( pcd);
             ClientActivateNextProfile( pcd, FALSE);
             break;
 
