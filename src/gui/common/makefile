@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.3 2004-08-15 19:27:56 cla Exp $
+# $Id: makefile,v 1.4 2004-10-25 18:03:00 cla Exp $
 #
 # ===========================================================================
 #
@@ -31,6 +31,7 @@ $(BINDIR)\profile.obj \
 $(BINDIR)\legacyprf.obj \
 $(BINDIR)\status.obj \
 $(BINDIR)\profiledlg.obj \
+$(BINDIR)\properties.obj \
 $(BINDIR)\propertiesdlg.obj \
 $(BINDIR)\selectdlg.obj \
 $(BINDIR)\keygen.obj \
