@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.7 2004-10-29 22:02:54 cla Exp $
+* $Id: script.c,v 1.8 2004-10-30 20:33:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,11 +54,8 @@
 // --------------------------------
 
 typedef struct _SCRIPTDATA {
-  CHAR          szScriptFile[ _MAX_PATH];
-  CHAR          szStdInFile[ _MAX_PATH];
-  CHAR          szStdOutFile[ _MAX_PATH];
-  CHAR          szStdErrFile[ _MAX_PATH];
-  PSZ           pszEnv;
+  CHAR          szScriptPath[ _MAX_PATH];
+  PSZ           pszEnvVars;
   USHORT        rc;
 } SCRIPTDATA, *PSCRIPTDATA;
 
@@ -70,7 +67,7 @@ typedef struct _THREADDATA {
   PFN            pfnRexxRegisterExitExe;
   PFN            pfnRexxStart;
   PFN            pfnRexxDeregisterExit;
-  PSCRIPTDATA    psd;
+  PSZ            pszEnvVars;
 } THREADDATA, *PTHREADDATA;
 
 // --------------------------------
@@ -473,7 +470,7 @@ do
       break;
 
    // add all variables passed by application
-   pszVar = ptd->psd->pszEnv;
+   pszVar = ptd->pszEnvVars;
    while (*pszVar)
       {
       // tokenize value by delimiter and add it to variable pool
@@ -591,7 +588,7 @@ return (pszNewEnv - pszStart);
 
 // --------------------------------------------------------------------------
 
-static APIRET _executeCmdScript( PSCRIPTDATA psd)
+static APIRET _executeCmdScript( PSZ pszScriptFile, PSZ pszEnvVars, PUSHORT prc)
 {
          APIRET         rc = NO_ERROR;
 
@@ -607,45 +604,52 @@ static APIRET _executeCmdScript( PSCRIPTDATA psd)
          PTIB           ptib;
 
          PSZ            pszEnvVarNameStem = REXX_ENVVARNAME_STEM;
-         PSZ            pszEnv;
+         PSZ            pszOrgEnv;
          PSZ            pszNewEnv;
+         PSZ            pszEnv = NULL;
 
 do
    {
    // check parms
-   if (!psd)
+   if ((!pszScriptFile)  ||
+       (!*pszScriptFile) ||
+       (!prc))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-   psd->rc = 0;
+   *prc = 0;
 
    // check for Command interpreter
    if (!pszExeName)
       pszExeName = "CMD.EXE";
 
-   // get current environment
-   DosGetInfoBlocks( &ptib, &ppib);
-   pszEnv = ppib->pib_pchenv;
-
-   // get memory for new env
-   ulEnvSize = _getEnvSize( pszEnv, 0) +
-               _getEnvSize( psd->pszEnv, strlen( pszEnvVarNameStem)) + 1;
-   pszNewEnvData = malloc( ulEnvSize);
-   if (pszNewEnvData)
+   if (pszEnvVars)
       {
-      memset( pszNewEnvData, 0, ulEnvSize);
-      pszNewEnv = pszNewEnvData;
+      // get current environment
+      DosGetInfoBlocks( &ptib, &ppib);
+      pszOrgEnv = ppib->pib_pchenv;
+   
+      // get memory for new env
+      ulEnvSize = _getEnvSize( pszOrgEnv, 0) +
+                  _getEnvSize( pszEnvVars, strlen( pszEnvVarNameStem)) + 1;
+      pszNewEnvData = malloc( ulEnvSize);
+      if (pszNewEnvData)
+         {
+         memset( pszNewEnvData, 0, ulEnvSize);
+         pszNewEnv = pszNewEnvData;
+   
+         pszNewEnv += _copyEnv( pszNewEnv, pszOrgEnv,  NULL,              pszEnvVars);
+         pszNewEnv += _copyEnv( pszNewEnv, pszEnvVars, pszEnvVarNameStem, NULL);
+   
+         // use modified environment
+         pszEnv = pszNewEnvData;
+         }
 
-      pszNewEnv += _copyEnv( pszNewEnv, pszEnv,      NULL,              psd->pszEnv);
-      pszNewEnv += _copyEnv( pszNewEnv, psd->pszEnv, pszEnvVarNameStem, NULL);
-
-      // use modified environment
-      pszEnv = pszNewEnvData;
-      }
+      } // if (pszEnv)
 
    // assemble parms
-   sprintf( szParms, "%s%c /c %s%c", pszExeName, 0, psd->szScriptFile, 0);
+   sprintf( szParms, "%s%c /c %s%c", pszExeName, 0, pszScriptFile, 0);
 
    rc = DosExecPgm(  0L, chNullByte,
                     EXEC_SYNC, szParms,
@@ -655,7 +659,7 @@ do
       break;
 
    // return rc from child
-   psd->rc = resc.codeResult;
+   *prc = resc.codeResult;
 
    } while (FALSE);
 
@@ -666,11 +670,11 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static APIRET _executeRexxScript( PSCRIPTDATA psd)
+static APIRET _executeRexxScript( PSZ pszScriptFile, PSZ pszEnvVars, PUSHORT prc)
 {
 
          APIRET         rc = NO_ERROR;
-         PTHREADDATA    ptd = *_threadstore();
+         PTHREADDATA    ptd = NULL;
 
          BOOL           fInitHandlerRegistered = FALSE;
          PRXSYSEXIT     prxsysexit = NULL;
@@ -679,12 +683,22 @@ static APIRET _executeRexxScript( PSCRIPTDATA psd)
 
 do
    {
-   if (!psd)
+   // check parms
+   if ((!pszScriptFile)  ||
+       (!*pszScriptFile) ||
+       (!prc))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-   psd->rc = 0;
+   *prc = 0;
+
+   // create per thread data
+   ptd = malloc( sizeof( THREADDATA));
+   if (!ptd)
+      break;
+   memset( ptd, 0, sizeof( THREADDATA));
+   *_threadstore() = ptd;
 
    // link REXX APIs dynamically
    rc = _initializeRexxScriptSupport( ptd);
@@ -692,8 +706,9 @@ do
       break;
 
    // if we need to pass variables, register exit handler for INIT exit
-   if ((ptd->psd) && (ptd->psd->pszEnv))
+   if (pszEnvVars)
       {
+      ptd->pszEnvVars = pszEnvVars;
       rc = RexxRegisterExitExe( REXX_INITHANDLERNAME, (PFN)&_rxscript_initialize_ExitHandler, NULL);
       if (rc != NO_ERROR)
          break;
@@ -703,12 +718,12 @@ do
 
    // run the script
    rc = RexxStart( 0, NULL,            // no arguments
-                   psd->szScriptFile,  // file to execute
+                   pszScriptFile,      // file to execute
                    NULL,               // execute plain source, no compiled image
                    "CMD",              // use CMD.EXE environment
                    RXCOMMAND,          // call type (does not matter here)
                    prxsysexit,         // list of handlers (may be NULL, see above)
-                   (PSHORT)&psd->rc,   // REXX return code
+                   (PSHORT)prc,        // REXX return code
                    NULL);              // no REXX return string used
 
    } while (FALSE);
@@ -717,7 +732,11 @@ do
 if (fInitHandlerRegistered)
    RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
 
-_terminateRexxScriptSupport( ptd);
+if (ptd) 
+   {
+   _terminateRexxScriptSupport( ptd);
+   free( ptd);
+   }
 
 return rc;
 }
@@ -728,68 +747,97 @@ static VOID _Optlink _executeScript( PVOID pvParm)
 {
 
          APIRET         rc = NO_ERROR;
+         USHORT         usScripRc = NO_ERROR;
 
          PSCRIPTDATA    psd = (PSCRIPTDATA)pvParm;
-         PTHREADDATA    ptd = NULL;
          HREDIRECTION   hredir = NULLHANDLE;
+
+         CHAR           szScriptFile[ _MAX_PATH];
+         CHAR           szStdInFile[ _MAX_PATH];
+         CHAR           szStdOutFile[ _MAX_PATH];
+         CHAR           szTmpOutFile[ _MAX_PATH];
+         BOOL           fTmpFileUsed = FALSE;
+
+         CHAR           szHeader[ 1024];
+static   PSZ            pszTimeStampMask = "\r\n\r\n%s on %04u/%02u/%02u %02u.%02u.%02u\r\n\r\n";
+         DATETIME       dt;
 
 do
    {
    // check parms
    if ((!psd)                 ||
-       (!psd->szScriptFile[ 0]))
+       (!psd->szScriptPath[ 0]))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-   // file must exist
-   if (!WtkFileExists( psd->szScriptFile))
+   // check for file to execute
+   sprintf( szScriptFile,  "%s\\%s.cmd", psd->szScriptPath, SCRIPT_STEM);
+   if (!WtkFileExists( szScriptFile))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
       }
+   strlwr( szScriptFile);
 
-   // create per thread data
-   ptd = malloc( sizeof( THREADDATA));
-   if (!ptd)
-      break;
-   memset( ptd, 0, sizeof( THREADDATA));
-   *_threadstore() = ptd;
-   ptd->psd = psd;
+   // assemble filenames
+   sprintf( szStdInFile, "%s\\%s.in", psd->szScriptPath, SCRIPT_STEM);
+   sprintf( szStdOutFile, "%s\\%s.log", psd->szScriptPath, SCRIPT_STEM);
+   strlwr( szStdOutFile);
 
+   sprintf( szTmpOutFile, "%s\\%s.???", psd->szScriptPath, SCRIPT_STEM);
+   rc = WtkCreateTmpFile( szTmpOutFile, szTmpOutFile, sizeof( szTmpOutFile));
+   if (rc == NO_ERROR)
+      fTmpFileUsed = TRUE;
+   else
+      strcpy( szTmpOutFile, szStdOutFile);
+
+   // prepare header
+   memset( szHeader, 0, sizeof( szHeader));
+   memset( szHeader, '-', 72);
+   strncpy( szHeader, "\r\n", 2);
+   DosGetDateTime( &dt);
+   sprintf( &szHeader[ strlen( szHeader)], pszTimeStampMask,
+            szScriptFile,
+            dt.year,  dt.month,   dt.day,
+            dt.hours, dt.minutes, dt.seconds);
+   WtkWriteFile( szTmpOutFile, szHeader, strlen( szHeader), TRUE);
    // redirect output
-   _initializeRedirection( &hredir, psd->szStdInFile, psd->szStdOutFile, psd->szStdErrFile);
+   _initializeRedirection( &hredir, szStdInFile, szTmpOutFile, szTmpOutFile);
 
    // run script
-   if (_isRexxScript( psd->szScriptFile))
-      rc = _executeRexxScript( psd);
+   if (_isRexxScript( szScriptFile))
+      rc = _executeRexxScript( szScriptFile, psd->pszEnvVars, &usScripRc);
    else
-      rc = _executeCmdScript( psd);
+      rc = _executeCmdScript( szScriptFile, psd->pszEnvVars, &usScripRc);
+
+   // append temporary file to logfile
+   if (fTmpFileUsed)
+      {
+      // close files
+      _terminateRedirection( hredir);
+      hredir = NULLHANDLE;
+
+      // append tmp file to log file and delete it
+      rc = DosCopy( szTmpOutFile, szStdOutFile, DCPY_APPEND);
+      rc = DosDelete( szTmpOutFile);
+      }
 
    } while (FALSE);
 
 // cleanup
 if (hredir) _terminateRedirection( hredir);
-if (ptd)    free( ptd);
 
 _endthread();
 }
 
 // --------------------------------------------------------------------------
 
-APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszVars)
+APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszEnvVars)
 {
          APIRET         rc = NO_ERROR;
          PSCRIPTDATA    psd;
-
-         CHAR           szScriptFile[ _MAX_PATH];
-         CHAR           szStdInFile[ _MAX_PATH];
-         CHAR           szStdOutFile[ _MAX_PATH];
-         CHAR           szHeader[ 1024];
-
-static   PSZ            pszTimeStampMask = "\r\n\r\n%s on %04u/%02u/%02u %02u.%02u.%02u\r\n\r\n";
-         DATETIME       dt;
 
 do
    {
@@ -817,39 +865,14 @@ do
    // get memory for script parms
    psd = malloc( sizeof( SCRIPTDATA));
    memset( psd, 0, sizeof( SCRIPTDATA));
-
-   // check for file to execute
-   sprintf( psd->szScriptFile,  "%s\\%s.cmd", pszScriptPath, SCRIPT_STEM);
-   if (!WtkFileExists( psd->szScriptFile))
-      {
-      rc = ERROR_FILE_NOT_FOUND;
-      break;
-      }
-   strlwr( psd->szScriptFile);
-
-   // assemble logfile name
-   sprintf( psd->szStdInFile, "%s\\%s.in", pszScriptPath, SCRIPT_STEM);
-   sprintf( psd->szStdOutFile, "%s\\%s.log", pszScriptPath, SCRIPT_STEM);
-   strlwr( psd->szStdOutFile);
-   strcpy( psd->szStdErrFile, psd->szStdOutFile);
-
-   // prepare header
-   memset( szHeader, 0, sizeof( szHeader));
-   memset( szHeader, '-', 72);
-   strncpy( szHeader, "\r\n", 2);
-   DosGetDateTime( &dt);
-   sprintf( &szHeader[ strlen( szHeader)], pszTimeStampMask,
-            psd->szScriptFile,
-            dt.year,  dt.month,   dt.day,
-            dt.hours, dt.minutes, dt.seconds);
-   WtkWriteFile( psd->szStdOutFile, szHeader, strlen( szHeader), TRUE);
+   strcpy( psd->szScriptPath, pszScriptPath);
 
    // transform variable list (delimited by CR) to ASCIZZ
-   psd->pszEnv = strdup( pszVars);
-   if (psd->pszEnv)
+   psd->pszEnvVars = strdup( pszEnvVars);
+   if (psd->pszEnvVars)
       {
                PSZ            p;
-      p = psd->pszEnv;
+      p = psd->pszEnvVars;
       while (*p) { if (*p == '\r') *p = 0; p++;}
       }
 
