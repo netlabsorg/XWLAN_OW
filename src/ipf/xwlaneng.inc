@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.57 2005-01-31 23:23:19 cla Exp $
+.. $Id: xwlaneng.inc,v 1.58 2005-01-31 23:29:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -130,7 +130,7 @@ is not supported by [=TITLE], english is used as the default language.
 .. ----------------------------------------
 .an IDPNL_STATUS
 .
-These are the status images being displayed in the
+These are the status symbols being displayed in the
 [=TITLE] (according to the screen resolution
 the symbols being displayed can differ
 from the ones shown here). These symbols can be
@@ -407,23 +407,23 @@ This page of the [=TITLE] properties notebook
 determines the display properties for the widget:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_BITMAPSET]
-= displays the currently selected [.IDPNL_STATUS status images]
+= displays the currently selected [.IDPNL_STATUS status symbols]
 - [=IDT_IDTXT_BITMAPSIZE]
-= determines the size of the status images
+= determines the size of the status symbols
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_DISPLAY_DEFAULT_16] or
 .
   *[=IDT_IDSTR_DISPLAY_DEFAULT_20]*
-= let the status image be of the size of the mini icons.
+= let the status symbol be of the size of the mini icons.
   This is determined by the screen resolution and the size of
   the standard font. With some video drivers the size of the
   standard font (and with it the size of the icons and mini
   icons) can be changed by switching between small and large fonts.
 - [=IDT_IDSTR_DISPLAY_FORCE_16]
-= forces the size of the status image to 16 pixel
+= forces the size of the status symbol to 16 pixel
 - [=IDT_IDSTR_DISPLAY_FORCE_20]
-= forces the size of the status image to 20 pixel
+= forces the size of the status symbol to 20 pixel
 .el
 .. -----------------
 
@@ -434,7 +434,7 @@ determines the display properties for the widget:
 .res 109
 .
 This page of the [=TITLE] properties notebook
-determines the status images to be used by the widget.
+determines the status symbols to be used by the widget.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
@@ -1040,12 +1040,12 @@ which may have been craked unoticed, remains to stay open for misuse.
 .
 the [=TITLE] allows to modify the images of the [.IDPNL_STATUS status symbols].
 For that you can drag a folder onto the [=TITLE] window, which contains one or more 
-bitmap files to replace the respective status images.
+bitmap files to replace the respective status symbols.
 
 Such a drag and drop operation opens the [.IDPNL_CHANGEBITMAPS_DIALOG], which displays
-the set of status images currently used as well as the status images available in the
-folder being dropped on the [=TITLE] window. With the dialog all status images can 
-be reset to the default built-in images, or the images of the dropped folders can 
+the set of status symbols currently used as well as the status symbols available in the
+folder being dropped on the [=TITLE] window. With the dialog all status symbols can 
+be reset to the default built-in symbols, or the symbols of the dropped folders can 
 be applied.
 
 When a user provided bitmap file for a  status symbol does not contain a bitmap in the 
@@ -1111,17 +1111,17 @@ symbols are displayed here):
 .res 402
 .
 The Status Image Dialog contains two containers, displaying
-the set of status images currently used on the left side, and 
-the status images available in the folder being dropped on the [=TITLE] window
+the set of status symbols currently used on the left side, and 
+the status symbols available in the folder being dropped on the [=TITLE] window
 on the right side. All symbols on the right side that are not yet active,
 are automatically selected.
 
 The following actions can be performed:
 .ul
-- the status images of the left side get active when the dialog is closed
-- all status images selected in the right container can be applied to the 
+- the status symbols of the left side get active when the dialog is closed
+- all status symbols selected in the right container can be applied to the 
   left side by pressing the *[=IDT_IDPBS_APPLY]* pushbutton
-- the status images of the left side can be reset to the default built-in images 
+- the status symbols of the left side can be reset to the default built-in symbols
   by pressing the *[=IDT_IDPBS_DEFAULT]* pushbutton
 - both containers can be reset to the current status of the program
   by pressing the *[=IDT_IDPBS_UNDO]* pushbutton
@@ -1195,11 +1195,11 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
-- added a new container to the [.IDPNL_PROPERTIES_PAGEDISPLAY] properties page, which shows
-  the currently used status images
+- added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
+  the currently used status symbols
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
   Before, this was only done on the very first start of the program on a given system.
-- added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status images] with user provided ones. For that
+- added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status symbols] with user provided ones. For that
   a folder containing specific bitmap files can be dropped onto the window of the [=TITLE]
 - when a user provided bitmap file for a  status symbol does not contain a bitmap in the 
   [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
@@ -1207,7 +1207,7 @@ _*New:*_
 
 _*Fixed:*_
 .ul
-- the modified size of the [.IDPNL_STATUS status image] was not correctly read
+- the modified size of the [.IDPNL_STATUS status smbols] was not correctly read
   on restart
 - implemented a workaround for a possible trap in Script-Engine, caused by a 
   damaged environment variable C1, being modified by either the Scitech Display Doctor, 
@@ -1223,7 +1223,7 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGEDISPLAY]: information about display of status image added
+- [.IDPNL_PROPERTIES_PAGEDISPLAY2]: new help panel on new properties page
 - [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog
 
@@ -1237,7 +1237,7 @@ _*New:*_
 - for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
   within a connection profile [.IDPNL_CONFIGMORETCPIP more TCP/IP options]
   can be set to configure the default gateway and Domain Name service
-- the [.IDPNL_STATUS status image] is now
+- the [.IDPNL_STATUS status symbols] is now
   - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
     according to the screen resolution (96dpi or 120 dpi), this can also be
     [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
@@ -1333,7 +1333,7 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_STATUS]: added information on new status images
+- [.IDPNL_STATUS]: added information on new status symbols
 - [.IDPNL_PROPERTIES_PAGERADIO]: new property page
 - [.IDPNL_PROPERTIES_PAGEERROR]: added new property for range beeps
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: new property page

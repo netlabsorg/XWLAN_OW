@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.54 2005-01-31 23:23:17 cla Exp $
+.. $Id: xwlandeu.inc,v 1.55 2005-01-31 23:29:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1235,7 +1235,7 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
-- neuer Container zur [.IDPNL_PROPERTIES_PAGEDISPLAY] Eigenschaften-Seite, die die
+- zweite [.IDPNL_PROPERTIES_PAGEDISPLAY2 Anzeige] Eigenschaften-Seite hinzugefÅgt, die die
   aktuell verwendeten Statussymbole anzeigt
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 
   [=TITLE] wird nun ebenfalls der Willkommens-Dialog angezeigt. Zuvor war dies nur der Fall,
@@ -1265,7 +1265,7 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGEDISPLAY]: Informationen zu neuem Container hinzugefÅgt  
+- [.IDPNL_PROPERTIES_PAGEDISPLAY2]: Neue Seite Åber die neue Eigenschaften-Seite
 - [.IDPNL_CHANGEBITMAPS]: Neue Seite Åber die neue Drag&Drop-Funktion
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: Hilfeseite fÅr neuen Dialog
 
