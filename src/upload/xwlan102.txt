@@ -1,4 +1,4 @@
-; $Id: xwlan102.txt,v 1.1 2004-06-21 20:39:50 warped Exp $ 
+; $Id: xwlan102.txt,v 1.2 2004-06-21 21:27:03 cla Exp $
 
                           Upload Information Template for Hobbes.nmsu.edu
                           ===============================================
@@ -28,7 +28,7 @@
     included in listings? yes
 
 Operating System/Version: OS/2 WARP 4 or eComStation
- Additional requirements: xWorkplace or eWorkplace,
+ Additional requirements: XWorkplace or EWorkplace,
                           Wireless LAN hardware and driver installed
 
                 Replaces: nothing
