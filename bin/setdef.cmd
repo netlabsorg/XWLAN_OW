@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.1 2004-06-21 20:39:16 warped Exp $
+: $Id: setdef.cmd,v 1.2 2004-06-21 21:35:09 cla Exp $
 :
 : ===========================================================================
 :
@@ -22,7 +22,7 @@
 :
 : **************************************************************************
 :
-: NETLABS:1.02.00 - 20040620 First public release
+: NETLABS:1.02.00 - 20040621 First public release
 
  checkdef.cmd NETLABS:1.02.002 S %TOOLENV_PRJDIR%\work\src
 
