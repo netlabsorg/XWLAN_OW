@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.dlg,v 1.3 2005-01-26 21:47:32 cla Exp $
+* $Id: statusbmpcnr.dlg,v 1.4 2005-01-29 13:50:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,7 +30,7 @@ BEGIN
     LTEXT               IDT_IDTXT_CURRENTSET,    IDTXT_CURRENTSET,       10, 120, 110, 8
     LTEXT               IDT_IDTXT_NEWSET,        IDTXT_NEWSET,          130, 120, 110, 8
     CONTAINER                                    IDCNR_CURRENTSET,       10,  20, 110, 97, CCS_SINGLESEL | WS_GROUP
-    CONTAINER                                    IDCNR_NEWSET,          130,  20, 110, 97, CCS_EXTENDSEL | WS_GROUP
+    CONTAINER                                    IDCNR_NEWSET,          130,  20, 110, 97, CCS_MULTIPLESEL | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_APPLY,         IDPBS_APPLY,            10,   3,  40, 12
     PUSHBUTTON          IDT_IDPBS_CANCEL,        IDPBS_CANCEL,           56,   3,  40, 12
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,         102,   3,  40, 12
