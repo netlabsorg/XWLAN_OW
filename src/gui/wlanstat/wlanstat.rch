@@ -6,14 +6,15 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.rch,v 1.1 2004-06-21 20:39:36 warped Exp $
+* $Id: wlanstat.rch,v 1.2 2005-01-01 23:54:12 cla Exp $
 *
 ****************************************************************************/
 
 #ifndef WLANSTAT_RCH
 #define WLANSTAT_RCH
 
-#define IDRES_FRAME               4000
+#define IDRES_FRAME     0x8000
+#define IDDLG_WELCOME   0x8100
 
 #endif // WLANSTAT_RCH
 

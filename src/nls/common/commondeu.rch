@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.24 2005-01-01 16:12:40 cla Exp $
+* $Id: commondeu.rch,v 1.25 2005-01-01 23:54:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,14 +56,25 @@
 #define IDT_IDPBS_BROWSE                    "~Suchen"
 #define IDT_IDPBS_CONFIGMORETCPIP           "~Weitere TCP/IP-Optionen..."
 
-// ---------------- dialog resource strings for selecton dialog
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Wilkommen!"
+#define IDT_IDTXT_WELCOME1                  "Wilkommen zur alleinstehenden Version des " __PROGNAME__ ", " \
+                                            "die, im Gegensatz zum XCenter Widget, ausserhalb des "        \
+                                            "XCenters verwendet wird."
+#define IDT_IDTXT_WELCOME2                  "Damit Sie das kleine Programmfenster leichter finden, wird "  \
+                                            "es blinken, bis es, nach dem Schliessen dieses Dialogs, "     \
+                                            "mit einem der Mausknîpfe angeklickt wird."
+#define IDT_IDTXT_WELCOME3                  "Das Programmfenster kann mit Mausknopf Eins verschoben werden."
+
+// ---------------- dialog resource strings for selection dialog
 
 #define IDT_IDDLG_SELECTPRF                 "Profil zum HinzufÅgen/éndern/Lîschen auswÑhlen"
 #define IDT_IDGRP_SELECTPRF                 "Profil-Auswahl"
 
 // ---------------- dialog resource strings for properties notebook
 
-#define IDT_IDDLG_PROPERTIES                  __PROGNAME__ " - Eigenschaften"
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Eigenschaften"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "GerÑt"
 #define IDT_IDGRP_DEVSELECT                 "GerÑteauswahl"

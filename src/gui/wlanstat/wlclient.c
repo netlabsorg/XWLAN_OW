@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.10 2005-01-01 19:54:07 cla Exp $
+* $Id: wlclient.c,v 1.11 2005-01-01 23:54:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,33 +43,39 @@
 
 #define __MODULE__ __APPNAME__
 
-#define TID_UPDATE 0x0001
+// user defined window message
+#define WM_USER_LAUNCHWELCOME  (WM_USER + 0x1000)
 
-// #definitions for INI settings
+// #definitions for standalone executable specific INI settings
 #define INI_KEYNAME_INITDATA       "InitData"
 
+// timer details and macos for blinking widget
 #define TIMERID_BLINK                  100
 #define TIMEOUT_BLINK                  200
+#define _activateBlink(h)    WinStartTimer( CURRENTHAB, hwnd, TIMERID_BLINK, TIMEOUT_BLINK)
+#define _deactivateBlink(h)  WinStopTimer( CURRENTHAB, hwnd, TIMERID_BLINK)
 
+// global data
 static   CHAR           szBubbleHelpText[ 256];
 
 // --------------------------------------------------------------------------
 
-static _activateBlink( HWND hwnd)
+static MRESULT EXPENTRY _welcomeDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
-WinStartTimer( CURRENTHAB, hwnd, TIMERID_BLINK, TIMEOUT_BLINK);
+
+switch (msg)
+   {
+   case WM_INITDLG:
+      WtkCenterWindow( hwnd, HWND_DESKTOP, 0);
+      break;
+   }
+
+return WinDefDlgProc( hwnd, msg, mp1, mp2);
 }
 
 // --------------------------------------------------------------------------
 
-static _deactivateBlink( HWND hwnd)
-{
-WinStopTimer( CURRENTHAB, hwnd, TIMERID_BLINK);
-}
-
-// --------------------------------------------------------------------------
-
-static _executeBlink( HWND hwnd)
+static VOID _executeBlink( HWND hwnd)
 {
 
 static   BOOL           fInvert = FALSE;
@@ -80,6 +86,7 @@ if (fInvert)
             RECTL          rcl;
             POINTL         aptl[ 3];
 
+   // let window be inverted
    WinQueryWindowRect( hwnd, &rcl);
    aptl[ 0].x = rcl.xLeft;
    aptl[ 0].y = rcl.yBottom;
@@ -93,8 +100,10 @@ if (fInvert)
    WinEndPaint( hps);
    }
 else
+   // force normal repaint
    WinInvalidateRect( hwnd, NULL, 0);
 
+// next time do the opposite thing
 fInvert = !fInvert;
 
 return;
@@ -163,8 +172,8 @@ switch (msg)
          if (!pcd->wd.ulWindowScale)
             pcd->wd.ulWindowScale = 1;
 
-         _activateBlink( hwnd);
-
+         // launch welcome dialog
+         WinPostMsg( hwnd, WM_USER_LAUNCHWELCOME, 0, 0);
          }
 
       // now size the standalone widget
@@ -180,6 +189,18 @@ switch (msg)
       return (MRESULT)FALSE;
       }
       break; // case WM_CREATE:
+
+   // ------------------------
+
+   case WM_USER_LAUNCHWELCOME:
+
+      // activate widget blinking
+      _activateBlink( hwnd);
+
+      // launch welcome screen
+      WinDlgBox(  HWND_DESKTOP, hwnd, _welcomeDlgProc, pcd->hmodResource, IDDLG_WELCOME, NULL);
+
+      break; // case WM_USER_LAUNCHWELCOME:
 
    // ------------------------
 

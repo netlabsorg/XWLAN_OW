@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.44 2004-12-31 16:08:30 cla Exp $
+.. $Id: xwlaneng.inc,v 1.45 2005-01-01 23:54:14 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1096,6 +1096,9 @@ _*New:*_
   - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
     according to the screen resolution (96dpi or 120 dpi)
   - (vertically centered also within the XCenter widget
+- on first start of the standalone executable a welcome dialog is launched, and
+  the program window blinks until it is clicked with the mouse. This eases spotting 
+  the small program window for beginners.
 
 _*Online Help:*_
 .ul compact

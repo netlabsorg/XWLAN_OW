@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.41 2004-12-31 16:08:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.42 2005-01-01 23:54:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1132,6 +1132,9 @@ _*Neu:*_
   - wird nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
     also mit 16x16 oder 20x20 Pixels angezeigt
   - wird nun auch im XCenter Widget (vertikal) zentriert angezeigt
+- beim ersten Start des alleinstehenden Programm von [=TITLE] wird nun ein Willkommens-Dialog 
+  angezeigt, und das Programmfenster blinkt, bis es mit der Maus angeklickt wird. 
+  Hierdurch wird das Auffinden des kleinen Programmfensters fÅr Neulinge erleichtert.
 
 _*Online-Hilfe:*_
 .ul compact

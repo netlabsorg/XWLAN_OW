@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.23 2005-01-01 16:12:40 cla Exp $
+* $Id: commoneng.rch,v 1.24 2005-01-01 23:54:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,14 +56,25 @@
 #define IDT_IDPBS_BROWSE                    "~Browse"
 #define IDT_IDPBS_CONFIGMORETCPIP           "~More TCP/IP Options..."
 
-// ---------------- dialog resource strings for selecton dialog
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Welcome!"
+#define IDT_IDTXT_WELCOME1                  "Welcome to the standalone version of the " __PROGNAME__ ","   \
+                                            "which, in opposite to the XCenter widget version, is used "   \
+                                            "outside of the XCenter."
+#define IDT_IDTXT_WELCOME2                  "In order to ease the spotting of the small program window, "  \
+                                            "it will blink until it is clicked on with either "            \
+                                            "mouse button, after closing this dialog."
+#define IDT_IDTXT_WELCOME3                  "The program window can be moved with mouse button one."
+
+// ---------------- dialog resource strings for selection dialog
 
 #define IDT_IDDLG_SELECTPRF                 "Select a Profile to add/edit/delete"
 #define IDT_IDGRP_SELECTPRF                 "Profile Selection"
 
 // ---------------- dialog resource strings for properties notebook
 
-#define IDT_IDDLG_PROPERTIES                  __PROGNAME__ " - Properties"
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Properties"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "Device"
 #define IDT_IDGRP_DEVSELECT                 "Device Selection"
