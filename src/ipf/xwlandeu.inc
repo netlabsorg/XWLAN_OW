@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.46 2005-01-23 17:43:09 cla Exp $
+.. $Id: xwlandeu.inc,v 1.47 2005-01-24 21:16:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1131,6 +1131,11 @@ _*Neu:*_
 - neuer Container zur [.IDPNL_PROPERTIES_PAGEDISPLAY] Eigenschaften-Seite, die die
   aktuell verwendeten Statussymbole anzeigt
 
+_*Behobene Fehler:*_
+.ul
+- die verÑnderte Grîsse der [.IDPNL_STATUS Statussymbole] wurde bei Neustart nicht
+  korrekt eingelesen
+
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEDISPLAY]: Informationen zu neuem Container hinzugefÅgt  
@@ -1145,7 +1150,7 @@ _*Neu:*_
 - fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuelle TCP/IP-Konfiguration]
   in einem Verbindungsprofil kînnen jetzt [.IDPNL_CONFIGMORETCPIP weitere TCP/IP-Optionen]
   zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
-- die [.IDPNL_STATUS Status-Bitmap] 
+- die [.IDPNL_STATUS Statussymbole] 
   - wird nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
     also mit 16x16 oder 20x20 Pixels angezeigt, kann aber auch
     [.IDPNL_PROPERTIES_PAGEDISPLAY fest eingestellt werden]

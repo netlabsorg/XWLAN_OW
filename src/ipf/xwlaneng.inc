@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.49 2005-01-23 17:43:10 cla Exp $
+.. $Id: xwlaneng.inc,v 1.50 2005-01-24 21:16:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -24,7 +24,7 @@
 .an IDPNL_MAIN
 .res 1
 .
-This is the online help for the [=TITLE]. this program provides the 
+This is the online help for the [=TITLE]. this program provides the
 following features:
 .ul compact
 - monitoring the status of your Wireless LAN connection
@@ -84,12 +84,12 @@ The package comes with the following files
 = subdirectory with program, script and help files
 
 Unzip this package into an empty directory and
-execute either *instwgt.cmd* or *instexe.cmd* 
-to install the [=TITLE] either as a XCenter Widget 
+execute either *instwgt.cmd* or *instexe.cmd*
+to install the [=TITLE] either as a XCenter Widget
 as well as a standalone program.
 
 If either *XWorkplace* or the OEM-Version *EWorkplace*,
-(contained in *eComStation V1.1* or better) is installed, 
+(contained in *eComStation V1.1* or better) is installed,
 the usage of the XCenter Widget is recommended because of
 the better integration into the user interface.
 
@@ -99,10 +99,10 @@ When updating a previous version of the [=TITLE] XCenter Widget,
 .at fc=red
 [=NOTE]
 .ul compact
-- It is highly recommended to no set any values for the TCP/IP interface 
+- It is highly recommended to no set any values for the TCP/IP interface
   of the Wireless LAN devices within the *TCP/IP configuration program*, but
   herefore only use the
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP properties notebook of a connection profile]. 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP properties notebook of a connection profile].
 .at
 
 .. ----------------------------------------
@@ -335,8 +335,8 @@ determines the scripting properties for the widget:
 = specify the path of the script file(s). The existance
   of the specified directory is not checked.
 - [=IDT_IDCHB_WAITFORSCRIPTS]
-= select this option to let [=TITLE] execute the script, 
-  waiting for it to end. It is highly recommended to deselect this 
+= select this option to let [=TITLE] execute the script,
+  waiting for it to end. It is highly recommended to deselect this
   option only under [.IDPNL_SCRIPT_ASYNC specific circumstances].
 
 .. ----------------------------------------
@@ -415,9 +415,9 @@ determines the display properties for the widget:
 .
   *[=IDT_IDSTR_DISPLAY_DEFAULT_20]*
 = let the status image be of the size of the mini icons.
-  This is determined by the screen resolution and the size of 
-  the standard font. With some video drivers the size of the 
-  standard font (and with it the size of the icons and mini 
+  This is determined by the screen resolution and the size of
+  the standard font. With some video drivers the size of the
+  standard font (and with it the size of the icons and mini
   icons) can be changed by switching between small and large fonts.
 - [=IDT_IDSTR_DISPLAY_FORCE_16]
 = forces the size of the status image to 16 pixel
@@ -441,16 +441,16 @@ displays program information.
 .an IDPNL_HOTSPOT
 .res 150
 .
-In order to detect a public acces point to a Wireless LAN (public hotspot), select 
+In order to detect a public acces point to a Wireless LAN (public hotspot), select
 the menu item *[=IDT_IDMEN_HOTSPOT]*. This will allow your Wireless LAN device to
 connect to any public Wireless LAN available in range.
 
 In order to find out to which public Wireless LAN you are currently connected
-with that profile, move the mouse over the [=TITLE]. The *SSID* of the 
+with that profile, move the mouse over the [=TITLE]. The *SSID* of the
 Wireless LAN connected to is displayed within the third line of the tooltip text.
 
 If [=TITLE] established a connection to a public hotspot, a new
-[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from 
+[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from
 this connection by selecting the menu item
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
 
@@ -476,10 +476,10 @@ or to select an existing connection profile for editing, deletion or export.
 
 In order to create a new profile, press the pushbutton *[=IDT_IDPBS_CREATEPROFILE]*.
 
-In order to copy an existing profile, select the profile and press the 
+In order to copy an existing profile, select the profile and press the
 pushbutton *[=IDT_IDPBS_COPYPROFILE]*.
 
-In order to edit an existing profile, either select the profile and press the 
+In order to edit an existing profile, either select the profile and press the
 pushbutton *[=IDT_IDPBS_EDITPROFILE]* or double-click on the profile.
 
 In order to delete an existing profile, select the slot and press the
@@ -561,7 +561,7 @@ determines the security properties:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WEPCAPTION]
 = this property determines the encryption mode, in which the
-  Wireless LAN device should connect to a partner. The partner, either 
+  Wireless LAN device should connect to a partner. The partner, either
   an access point or another Wireless LAN device in another computer, must
   use the same setting. It is recommended to [.IDPNL_SECURITY use WEP encryption]
   whereever possible.
@@ -574,18 +574,18 @@ determines the security properties:
   [.IDPNL_SECURITY public Wireless LAN].
 .
 - [=IDT_IDSTR_WEPMODE_WEP64]
-= this lets the device encrypt all data with a 64 bit WEP key. 
-  Select this option for private Wireless LANs only if no better encryption 
+= this lets the device encrypt all data with a 64 bit WEP key.
+  Select this option for private Wireless LANs only if no better encryption
   standard is available for all stations taking part in that LAN, as this level can be
-  cracked easier than stronger ones. Nevertheless this encryption level at any time 
+  cracked easier than stronger ones. Nevertheless this encryption level at any time
   provides a much better security than not using any encryption at all.
   For more details read the section [.IDPNL_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WEP128]
-= this lets the device encrypt all data with a 128 bit WEP key. 
+= this lets the device encrypt all data with a 128 bit WEP key.
   Select this option for all private Wireless LANs, wherever possible, in order
   to prevent from attacks and misuse of your system or data.
   For more details read the section [.IDPNL_SECURITY].
-. 
+.
 .el
 .. -----------------
 - [=IDT_IDTXT_TXKEYCAPTION]
@@ -638,7 +638,7 @@ determines the TCP/IP configuration properties:
   device automatically using DHCP.
   For that a DHCP server has to be reachable via the Wireless LAN.
 .
-  If the TCP/IP interface has already the same adress like after the 
+  If the TCP/IP interface has already the same adress like after the
   last successful DHCP configuration, the configuration step is skipped.
   The DHCP configuration can be forced by executing *ifconfig #lanx# down*
   on the command line for the respective TCP/IP interface before selecting the
@@ -696,7 +696,7 @@ or unconfigured.
 .. ----------------------------------------
 .an IDPNL_SCRIPT_FILES
 .
-The following files are used by [=TITLE] when 
+The following files are used by [=TITLE] when
 existing within the
 [.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
 .pl [=PARMLIST_PARMS]
@@ -708,7 +708,7 @@ existing within the
   [.IDPNL_SCRIPT_REDIRINPUT keyboard input redirection]
 
 The following files are written by [=TITLE]
-within the 
+within the
 [.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
 .pl [=PARMLIST_PARMS]
 - xwlan.log
@@ -725,7 +725,7 @@ within the
 .. ----------------------------------------
 .an IDPNL_SCRIPT_CMD
 .
-When using a plain [.IDPNL_APPENDIXSCRIPT_CMD CMD script] 
+When using a plain [.IDPNL_APPENDIXSCRIPT_CMD CMD script]
 for (dis)connect events,
 the following environment variables are passed to it in
 order to allow to take appropriate action within the script:
@@ -790,7 +790,7 @@ In other words, to stay on the safe side, deselect the
 .. ----------------------------------------
 .an IDPNL_SCRIPT_REDIRINPUT
 .
-In case that any command executed within the script 
+In case that any command executed within the script
 needs keyboard input, you may use the contents of the
 file [.IDPNL_SCRIPT_FILES xwlan.in]
 within the [.IDPNL_PROPERTIES_PAGESCRIPT script directory]
@@ -817,8 +817,8 @@ is the current directory.
 .at fc=red
 [=NOTE]
 .ul compact
-- the script may not change the current directory or at least reset it 
-  to the previous directory before ending your script, otherwise you 
+- the script may not change the current directory or at least reset it
+  to the previous directory before ending your script, otherwise you
   change the working directory for the complete *Workplace Shell*, this may
   lead to unpredictable results.
 - in order to reset the current directory the following methods can be used
@@ -830,9 +830,9 @@ is the current directory.
 .el
 .
     Note hoever that these commands cannot be nested.
-  - in a [.IDPNL_APPENDIXSCRIPT_REXX REXX script] 
+  - in a [.IDPNL_APPENDIXSCRIPT_REXX REXX script]
 .ul compact
-    - at start call the [inf:rexx SETLOCAL] function and 
+    - at start call the [inf:rexx SETLOCAL] function and
     - at the end call the [inf:rex ENDLOCAL] function
 .el
 .el
@@ -851,7 +851,7 @@ and has one of the following values:
 .ul compact
 - CONNECT
 - DISCONNECT
-.el  
+.el
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -876,7 +876,7 @@ CMD script variable: WLAN__SSID
 .
 REXX script variable: WLan.__SSID
 
-This variable specifies the [=IDT_IDTXT_SSIDCAPTION] of the access point 
+This variable specifies the [=IDT_IDTXT_SSIDCAPTION] of the access point
 connected to.
 
 .. + + + + + + + + + + + + + + + + + + + +
@@ -895,7 +895,7 @@ and has one of the following values:
 - NONE
 - MANUALLY
 - DHCP
-.el  
+.el
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -916,7 +916,7 @@ CMD script variable: WLAN__IPADDRESS
 .
 REXX script variable: WLan.__IPADDRESS
 
-This variable specifies the TCP/IP address that the interface 
+This variable specifies the TCP/IP address that the interface
 of the Wireless LAN device is currently configured to.
 
 .. + + + + + + + + + + + + + + + + + + + +
@@ -927,7 +927,7 @@ CMD script variable: WLAN__IPNETMASK
 .
 REXX script variable: WLan.__IPNETMASK
 
-This variable specifies the network mask that the interface of 
+This variable specifies the network mask that the interface of
 the Wireless LAN device is currently configured to.
 
 .. + + + + + + + + + + + + + + + + + + + +
@@ -963,7 +963,7 @@ CMD script variable: WLAN__SCRIPTDIR
 REXX script variable: WLan.__SCRIPTDIR
 
 This variable specifies the script directory
-that the script resides in, 
+that the script resides in,
 like entered on the [.IDPNL_PROPERTIES_PAGESCRIPT]
 properties page.
 
@@ -977,11 +977,11 @@ attacks from outside, as your system otherwise can be accessed easily.
 
 .at fc=red
 It is a widely spread mistake to think that a system not holding important data
-does not need to be protected. Any system that has connection to the internet 
-may be misused for illegal actions within the internet, leaving your 
+does not need to be protected. Any system that has connection to the internet
+may be misused for illegal actions within the internet, leaving your
 TCP/IP address as the only visible trace and with it you under suspect,
-having commmitted that illegal action. Moreover, if you don't have a flatrate for 
-internet access, it may cause additional costs for you if somebody uses your 
+having commmitted that illegal action. Moreover, if you don't have a flatrate for
+internet access, it may cause additional costs for you if somebody uses your
 internet connection.
 .at
 
@@ -990,12 +990,12 @@ Depending on if the Wireless LAN is public or not, the following actions are rec
 _*Taking part in public Wireless LANs*_
 .
 Public Wireless LANs are accessed via so-called hot spots, which are nothing else
-than a public and thus unsecured access point. When accessing a hot spot, it 
-does obviously not make sense to use data encryption at all, as any encryption key would 
+than a public and thus unsecured access point. When accessing a hot spot, it
+does obviously not make sense to use data encryption at all, as any encryption key would
 have necessarily to be publicly available anyway.
 .
-In this case it is highly recommended to at least run firewall sofware on your system to 
-prevent possible attacks, being configured, if running, to prevent any access 
+In this case it is highly recommended to at least run firewall sofware on your system to
+prevent possible attacks, being configured, if running, to prevent any access
 .ul compact
 - to your File and Print Services via the network protocol *NetBIOS over TCP/IP*
 - to any TCP/IP services on your system like Web-, Telnet or FTP servers.
@@ -1004,20 +1004,20 @@ prevent possible attacks, being configured, if running, to prevent any access
 
 _*Taking part in private Wireless LANs*_
 .
-When establishing a private Wireless LAN, no matter wether an access point is used 
-or it is a so-called adhoc network without an access point, it is highly recommended to 
+When establishing a private Wireless LAN, no matter wether an access point is used
+or it is a so-called adhoc network without an access point, it is highly recommended to
 use the best encryption standard being available
 for all stations taking part. This is important as
 .ul compact
-- a WEP secured Wireless LAN is a less interesting target for attacks compared to 
-  an unsecured one, especially for attackers that only want to have a quick and free 
+- a WEP secured Wireless LAN is a less interesting target for attacks compared to
+  an unsecured one, especially for attackers that only want to have a quick and free
   access to the internet
-- unfortunately, WEP encryption can be hacked, but using the highest standard at least 
+- unfortunately, WEP encryption can be hacked, but using the highest standard at least
   increases the efforts to crack the encryption.
-  For WEP 128 bit encryption, depending on the amount of traffic being sent within a given 
-  Wireless LAN, it takes at least hours to days to crack the encryption (less data means more 
+  For WEP 128 bit encryption, depending on the amount of traffic being sent within a given
+  Wireless LAN, it takes at least hours to days to crack the encryption (less data means more
   time required)
-- in some countries/states it is at least illegal to spy out a Wireless LAN being secured by 
+- in some countries/states it is at least illegal to spy out a Wireless LAN being secured by
   encryption
 
 It is also good practise to change the WEP keys from time to time, otherwise a system,
@@ -1056,13 +1056,13 @@ On the other hand connection profiles exported by the version 1.02 of the [=TITL
 by the current version. As a result the connection profiles of *WifiState* can be moved to the current
 version of [=TITLE] as follows:
 .ol
-- export all required connection profiles by the [=TITLE] V1.02, either by the *XCenter* widget 
+- export all required connection profiles by the [=TITLE] V1.02, either by the *XCenter* widget
   version or the standalone executable, where you store each connection profile into
   a different file named ***.wlp*.
 .
   Make sure that neither any instance of *WifiState* nor any other
   instance of the [=TITLE] is active at that time.
-- launch the current version of the [=TITLE] and import from all previously exported 
+- launch the current version of the [=TITLE] and import from all previously exported
   connection profiles.
 
 .. ----------------------------------------
@@ -1073,7 +1073,7 @@ version of [=TITLE] as follows:
 The current version of [=TITLE] has the following limitations:
 .ul
 - the [=TITLE] currently cannot automatically determine the
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred 
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred
   Wireless LAN device driver. Therefore this information at this time must be configured
   by the user.
 .
@@ -1095,6 +1095,11 @@ _*New:*_
 - added a new container to the [.IDPNL_PROPERTIES_PAGEDISPLAY] properties page, which shows
   the currently used status images
 
+_*Fixed:*_
+.ul
+- the modified size of the [.IDPNL_STATUS status image] was not correctly read
+  on restart
+
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEDISPLAY]: information about display of status image added
@@ -1111,11 +1116,11 @@ _*New:*_
   can be set to configure the default gateway and Domain Name service
 - the [.IDPNL_STATUS status image] is now
   - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
-    according to the screen resolution (96dpi or 120 dpi), this can also be 
+    according to the screen resolution (96dpi or 120 dpi), this can also be
     [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
   - (vertically centered also within the XCenter widget
 - on first start of the standalone executable a welcome dialog is launched, and
-  the program window blinks until it is clicked with the mouse. This eases spotting 
+  the program window blinks until it is clicked with the mouse. This eases spotting
   the small program window for beginners.
 
 _*Online Help:*_
@@ -1130,17 +1135,17 @@ _*Online Help:*_
 .
 _*New:*_
 .ul
-- IP address range conflicts are now also dectected, 
+- IP address range conflicts are now also dectected,
   when any other interfaces is configured to a TCP/IP address
   of the same range of the interface of the Wireless LAN device
 .
-  (before range was checked only at that point of time when 
+  (before range was checked only at that point of time when
   TCP/IP interface of the Wireless LAN device got configured)
 
 _*Fixed:*_
 .ul
 - The configuration via DHCP did not work if another TCP/IP interface was previously
-  configured with a *dhcpstrt* command. In such cases the TCP/IP interface of the 
+  configured with a *dhcpstrt* command. In such cases the TCP/IP interface of the
   Wireless LAN device remained deactivated.
 
 
@@ -1178,8 +1183,8 @@ _*New:*_
   - [=IDT_IDMEN_SELECTDEVICE]
 - connection profiles can now be [.IDPNL_PROFILE copied]
 - [=TITLE] now appends the default extension ***.wlp* to the names of the files,
-  to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension 
-  has been specified. In order to store to a file without a filename extension, specify 
+  to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension
+  has been specified. In order to store to a file without a filename extension, specify
   a dot at the end of the filename.
 - adds Wireless LAN driver title to tooltip text if no card is detected
 
@@ -1188,7 +1193,7 @@ _*Fixed:*_
 - in order to replace the XCenter Widget DLL it is now sufficient to
   close all XCenter instances. Before, it was required to restart the Workplace Shell.
 - encryption data is now being sent to the Wireless LAN driver only if it reported to support
-  encryption. If it was sent anyway before, this would 
+  encryption. If it was sent anyway before, this would
   leave the [=TITLE] in an indefinite state
 - switching between Wireless LAN drivers will now properly work
 - fixed undo error on the properties page [.IDPNL_PROPERTIES_DEVICE]
@@ -1229,17 +1234,17 @@ _*New:*_
   [.IDPNL_WIFISTATE downwards compatible] to those of the older application *WifiState*,
   being part of some Wireless LAN driver packages.
 .at
-- the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
+- the [=TITLE] executes DHCP configuration only if the TCP/IP interface does
   not have the same IP address as after the last successful DHCP configuration.
 - the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
-- the tooltip text has been reworked and now also includes the System Service 
+- the tooltip text has been reworked and now also includes the System Service
   Identifier (SSID) of the WLAN partner as well as the transfer rate
-- the DCHP request handling has been reworked, so that no DHCP request is being put 
+- the DCHP request handling has been reworked, so that no DHCP request is being put
   if the last requested address is still configured for the TCP/IP interface
 
 _*Fixed:*_
 .ul
-- the [.IDPNL_INSTALL_WIDGET installation scripts] 
+- the [.IDPNL_INSTALL_WIDGET installation scripts]
   instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
 
 _*Online Help:*_

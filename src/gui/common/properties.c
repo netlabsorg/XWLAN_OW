@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.14 2005-01-16 15:02:04 cla Exp $
+* $Id: properties.c,v 1.15 2005-01-24 21:16:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -240,7 +240,7 @@ do
    if (!READINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts))
       ppd->fWaitForScripts = DEFAULT_WAITFORSCRIPTS;
 
-   if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE, szFile))
+   if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE, ppd->ulBitmapStyle))
       ppd->ulBitmapStyle = DEFAULT_BITMAPSTYLE;
 
    // different handling for bitmap source files
