@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.7 2004-12-30 19:43:41 cla Exp $
+* $Id: wlclient.c,v 1.8 2004-12-30 22:05:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,6 +66,7 @@ MRESULT EXPENTRY ClientDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
          APIRET         rc = NO_ERROR;
          PCLIENTDATA    pcd = WinQueryWindowPtr( hwnd, QWL_USER);
 
+
 // DPRINTF(( "msg 0x%04x\n", msg));
 
 switch (msg)
@@ -93,8 +94,10 @@ switch (msg)
       fResult = READINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
       pcd->wd.swp.fl = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
 
-       // determine widget size from size of system icon + 2 pels for a border
-       ptlSize.x = ptlSize.y = ulBitmapSize + 2;
+       // determine widget size from size of system icon
+       // + 2 pels for a border
+       // + 2 * margin
+       ptlSize.x = ptlSize.y = ulBitmapSize + 2 + (2 * WIDGET_BITMAPMARGIN);
 
       // determine scale factor
       if (pcd->wd.ulWindowScale)
@@ -120,9 +123,10 @@ switch (msg)
       WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
 
       // size and position client window
+      ptlSize.x = ptlSize.y = (ulBitmapSize * pcd->wd.ulWindowScale) + (2 * WIDGET_BITMAPMARGIN);
       WinSetWindowPos( hwnd, HWNDFRAME,
-                       1, 1, 
-                       ulBitmapSize, ulBitmapSize,
+                       1, 1,
+                       ptlSize.x, ptlSize.y,
                        SWP_MOVE | SWP_SIZE);
 
       // enable executable attributes
@@ -187,13 +191,18 @@ switch (msg)
 
          case IDMEN_LARGESIZE:
             {
-                     POINTL         ptlSize = {WIDGET_DIMENSIONS};
+                     POINTL         ptlSize;
                      ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
 
             if (pcd->wd.ulWindowScale > 1)
                pcd->wd.ulWindowScale = 1;
             else
                pcd->wd.ulWindowScale = 2;
+
+            // determine widget size from size of system icon
+            // + 2 pels for a border
+            // + 2 * margin
+            ptlSize.x = ptlSize.y = ulBitmapSize + 2 + (2 * WIDGET_BITMAPMARGIN);
 
             // resize window
             WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);

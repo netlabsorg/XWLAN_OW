@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.70 2004-12-30 19:42:00 cla Exp $
+* $Id: client.c,v 1.71 2004-12-30 22:05:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -1673,7 +1673,7 @@ VOID ClientPaint( HWND hwnd, PCLIENTDATA pcd)
          ULONG          ulBgColor = CLR_PALEGRAY;
 
          RECTL          rclWin;
-         POINTL         ptlPos = {0, 0};
+         POINTL         ptlPos = {WIDGET_BITMAPMARGIN, WIDGET_BITMAPMARGIN};
          RECTL          rectlPos;
          ULONG          ulSignal;
 
