@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.3 2004-10-26 20:28:20 cla Exp $
+* $Id: script.c,v 1.4 2004-10-26 21:26:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -98,7 +98,6 @@ typedef struct _REDIRECTIONDATA {
 #define RexxStart            pfnRexxStart
 #define RexxDeregisterExit   pfnRexxDeregisterExit
 
-static   BOOL           fRexxInitialized = FALSE;
 static   HMODULE        hmodRexx               = NULLHANDLE;
 static   HMODULE        hmodRexxApi            = NULLHANDLE;
 static   PFN            pfnRexxVariablePool    = NULL;
@@ -571,6 +570,7 @@ static APIRET _executeRexxScript( PSCRIPTDATA psd)
                                          { NULL,                 RXENDLST} };
          RXHANDLERPARMS rxhp;
          RXSTRING       rxsReturnValue;
+         BOOL           fRexxInitialized = FALSE;
 
 do
    {
