@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.3 2004-07-07 17:49:24 cla Exp $
+* $Id: profiledlg.c,v 1.4 2004-07-11 12:33:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -638,7 +638,7 @@ ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd)
          PSZ            pszStatusText;
 
          NOTEBOOKINFO   ni;
-         PROFILEDATA    pdTmp;
+         LEGACYPRFDATA  lpdTmp;
          PNAMEDATA      pnd;
 
          CHAR           szHelpTitle[ 256];
@@ -674,7 +674,7 @@ do
       break;
 
    // create temporary copy of profile data
-   memcpy( &pdTmp, &ppdd->lpd, sizeof( PROFILEDATA));
+   memcpy( &lpdTmp, &ppdd->lpd, sizeof( PROFILEDATA));
 
    // load some strings
    LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
@@ -758,7 +758,7 @@ do
    ulResult = WtkNotebookDlg( &ni);
 
    // did profile change ?
-   if (memcmp( &ppdd->lpd, &pdTmp, sizeof( PROFILEDATA)))
+   if (memcmp( &ppdd->lpd, &lpdTmp, sizeof( PROFILEDATA)))
       {
       pnd = &ppdd->lpd.nd;
 
@@ -772,7 +772,7 @@ do
       }
 
    // did TCP/IP config change ?
-   if (memcmp( &ppdd->lpd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
+   if (memcmp( &ppdd->lpd.tcd, &lpdTmp.tcd, sizeof( TCPCFGDATA)))
       ppdd->fTcpCfgChanged = TRUE;
 
    //  cleanup
