@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.8 2004-12-30 22:05:25 cla Exp $
+* $Id: wlclient.c,v 1.9 2004-12-31 14:19:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,62 +79,10 @@ switch (msg)
                BOOL           fResult;
                ULONG          i;
                PULONG         pulResId;
-               POINTL         ptlSize;
-               ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
-
 
       // save window data ptr
       pcd = (PCLIENTDATA) mp1;
       WinSetWindowPtr( hwnd, QWL_USER, pcd);
-
-      // set defaults before loading settings
-      pcd->wd.fShowSSID  = TRUE;
-
-      // load the window position from the USER_INI profile
-      fResult = READINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
-      pcd->wd.swp.fl = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
-
-       // determine widget size from size of system icon
-       // + 2 pels for a border
-       // + 2 * margin
-       ptlSize.x = ptlSize.y = ulBitmapSize + 2 + (2 * WIDGET_BITMAPMARGIN);
-
-      // determine scale factor
-      if (pcd->wd.ulWindowScale)
-         {
-         ptlSize.x += (pcd->wd.ulWindowScale - 1) * ulBitmapSize;
-         ptlSize.y += (pcd->wd.ulWindowScale - 1) * ulBitmapSize;
-         }
-
-      if (fResult)
-         {
-         pcd->wd.swp.hwnd = HWNDFRAME;
-         pcd->wd.swp.cx   = ptlSize.x;
-         pcd->wd.swp.cy   = ptlSize.y;
-         WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
-         }
-      else
-         {
-         WinSetWindowPos( HWNDFRAME, HWND_TOP,
-                          WIDGET_INITIALPOS,
-                          ptlSize.x, ptlSize.y,
-                          pcd->wd.swp.fl);
-         }
-      WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
-
-      // size and position client window
-      ptlSize.x = ptlSize.y = (ulBitmapSize * pcd->wd.ulWindowScale) + (2 * WIDGET_BITMAPMARGIN);
-      WinSetWindowPos( hwnd, HWNDFRAME,
-                       1, 1,
-                       ptlSize.x, ptlSize.y,
-                       SWP_MOVE | SWP_SIZE);
-
-      // enable executable attributes
-      PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
-      WinSetVisibleRegionNotify( HWNDFRAME, pcd->wd.fStayOnTop);
-
-      // start saving window positions
-      pcd->fWindowInitialized = TRUE;
 
       // check for driver and start update timer
 #ifdef DEBUG
@@ -146,6 +94,36 @@ switch (msg)
       // initialize bubble help
       WtkInitializeBubbleHelp( hwnd, NULL, &pcd->hwndBubbleHelp);
       _updateTooltipText( pcd);
+
+      // set defaults before loading settings
+      pcd->wd.fShowSSID  = TRUE;
+
+      // load the window position from the USER_INI profile
+      fResult = READINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
+      if (!fResult)
+         {
+
+                  POINTL ptlPos = {WIDGET_INITIALPOS};
+
+         // else place at initial pos
+         pcd->wd.swp.x = ptlPos.x;
+         pcd->wd.swp.y = ptlPos.y;
+
+         // adjust window scale, must be at least one
+         if (!pcd->wd.ulWindowScale)
+            pcd->wd.ulWindowScale = 1;
+         }
+
+      // now size the standalone widget
+      ClientSizeStandaloneWidget( hwnd, pcd);
+
+      // enable executable attributes
+      PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
+      WinSetVisibleRegionNotify( HWNDFRAME, pcd->wd.fStayOnTop);
+
+      // start saving window positions
+      pcd->fWindowInitialized = TRUE;
+
 
       return (MRESULT)FALSE;
       }
@@ -190,31 +168,14 @@ switch (msg)
             break;
 
          case IDMEN_LARGESIZE:
-            {
-                     POINTL         ptlSize;
-                     ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
-
             if (pcd->wd.ulWindowScale > 1)
                pcd->wd.ulWindowScale = 1;
             else
                pcd->wd.ulWindowScale = 2;
 
-            // determine widget size from size of system icon
-            // + 2 pels for a border
-            // + 2 * margin
-            ptlSize.x = ptlSize.y = ulBitmapSize + 2 + (2 * WIDGET_BITMAPMARGIN);
-
-            // resize window
-            WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
-            pcd->wd.swp.hwnd = HWNDFRAME;
-            pcd->wd.swp.cx   = ptlSize.x + ((pcd->wd.ulWindowScale - 1) * ulBitmapSize);
-            pcd->wd.swp.cy   = ptlSize.y + ((pcd->wd.ulWindowScale - 1) * ulBitmapSize);
-            WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
-
-            // WinInvalidateRect( hwnd, NULL, TRUE);
-            }
+            // determine new widget size
+            ClientSizeStandaloneWidget( hwnd, pcd);
             break;
-
 
          case IDMEN_EXIT:
             WinPostMsg( hwnd, WM_CLOSE, 0, 0);

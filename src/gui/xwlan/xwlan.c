@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.9 2004-12-30 22:05:25 cla Exp $
+* $Id: xwlan.c,v 1.10 2004-12-31 14:19:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -188,15 +188,10 @@ switch (msg)
                   case XN_QUERYSIZE:
                      {
                        PSIZEL pszl = (PSIZEL)mp2;
-                       SIZEL  szlWidget;
-                       ULONG  ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+                       WIDGETDIMENSIONS wd;
 
-                     // determine widget size from size of system icon
-                     // + 2 pels for a border
-                     // + 2 * margin
-                     szlWidget.cx = szlWidget.cy = ulBitmapSize + 2 + (2 * WIDGET_BITMAPMARGIN);
-
-                     memcpy( pszl, &szlWidget, sizeof( SIZEL));
+                     ClientDetermineWidgetDimensions( pcd, &wd);
+                     pszl->cx = pszl->cy = wd.ulWidgetSize;
                      return (MRESULT) TRUE;
                      }
                    break;
