@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.11 2004-10-27 10:09:41 cla Exp $
+* $Id: drvtcp.c,v 1.12 2004-10-27 12:51:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -272,8 +272,8 @@ do
    // terminate DHCP client
    _executeCommand( "dhcpmon /t");
 
-   // remove arp entries
-   _executeCommand( "arp -f");
+   // completely disable interface
+   WLanUnconfigureStaticIpInterface( ulInterface);
 
    fResult = TRUE;
 
