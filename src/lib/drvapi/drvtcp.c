@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.3 2004-10-19 13:59:12 cla Exp $
+* $Id: drvtcp.c,v 1.4 2004-10-19 14:29:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -221,7 +221,7 @@ do
    _executeCommand( "ifconfig lan%u down", ulInterface);
 
    // set interface address
-   _executeCommand( "ifconfig lan%u %s up netmask %s",
+   _executeCommand( "ifconfig lan%u %s netmask %s",
                     ulInterface, szIpAddress, szNetmask);
 
    // interface configured
