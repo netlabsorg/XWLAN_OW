@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.3 2004-10-31 22:35:02 cla Exp $
+* $Id: properties.c,v 1.4 2004-10-31 23:16:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,34 +118,34 @@ do
 
    if (!fResult)
       {
-      if (!READINITDATA( INI_KEYNAME_ENABLEPROFILEERRORBEEP, ppd->fEnableProfileErrorBeep))
+      if (!READINITVALUE( INI_KEYNAME_ENABLEPROFILEERRORBEEP, ppd->fEnableProfileErrorBeep))
          ppd->fEnableProfileErrorBeep = DEFAULT_BEEPPROFILEERR;
 
-      if (!READINITDATA( INI_KEYNAME_ENABLECONFIGERRORBEEP, ppd->fEnableConfigErrorBeep))
+      if (!READINITVALUE( INI_KEYNAME_ENABLECONFIGERRORBEEP, ppd->fEnableConfigErrorBeep))
          ppd->fEnableConfigErrorBeep = DEFAULT_BEEPCONFIGERR;
 
-      if (!READINITDATA( INI_KEYNAME_ENABLERADIO, ppd->fEnableRadio))
+      if (!READINITVALUE( INI_KEYNAME_ENABLERADIO, ppd->fEnableRadio))
          ppd->fEnableRadio = DEFAULT_ENABLERADIO;
 
-      if (!READINITDATA( INI_KEYNAME_SCANPROFILESONSTARTUP, ppd->fScanProfilesOnStartup))
+      if (!READINITVALUE( INI_KEYNAME_SCANPROFILESONSTARTUP, ppd->fScanProfilesOnStartup))
          ppd->fScanProfilesOnStartup = DEFAULT_SCANONSTARTUP;
 
-      if (!READINITDATA( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion))
+      if (!READINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion))
          ppd->fScanProfilesOnReinsertion = DEFAULT_SCANONREINSERT;
 
-      if (!READINITDATA( INI_KEYNAME_SCANINTERVALSECONDS, ppd->ulScanIntervalSeconds))
+      if (!READINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS, ppd->ulScanIntervalSeconds))
          ppd->ulScanIntervalSeconds = DEFAULT_SCANINTERVALSECONDS;
 
-      if (!READINITDATA( INI_KEYNAME_SCANRETRIES, ppd->ulScanRetries))
+      if (!READINITVALUE( INI_KEYNAME_SCANRETRIES, ppd->ulScanRetries))
          ppd->ulScanRetries = DEFAULT_SCANRETRIES;
 
-      if (!READINITDATA( INI_KEYNAME_ENABLERADIOONSTARTUP, ppd->ulEnableRadioOnStartup))
+      if (!READINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP, ppd->ulEnableRadioOnStartup))
          ppd->ulEnableRadioOnStartup = DEFAULT_ENABLERADIOONSTARTUP;
 
-      if (!READINITDATA( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
+      if (!READINITVALUE( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
          ppd->ulActionMB1DBL = DEFAULT_MB1DBLCLICK;
 
-      if (!READINITDATA( INI_KEYNAME_IPINTERFACE, ppd->ulIpInterface))
+      if (!READINITVALUE( INI_KEYNAME_IPINTERFACE, ppd->ulIpInterface))
          ppd->ulIpInterface = DEFAULT_IPINTERFACE;
 
       READINITSTRING( INI_KEYNAME_DRIVERNAME, ppd->szDriverName);
@@ -193,16 +193,16 @@ do
    if (!ppd)
       break;
 
-   WRITEINITDATA( INI_KEYNAME_ENABLEPROFILEERRORBEEP,    ppd->fEnableProfileErrorBeep);
-   WRITEINITDATA( INI_KEYNAME_ENABLECONFIGERRORBEEP,     ppd->fEnableConfigErrorBeep);
-   WRITEINITDATA( INI_KEYNAME_ENABLERADIO,               ppd->fEnableRadio);
-   WRITEINITDATA( INI_KEYNAME_SCANPROFILESONSTARTUP,     ppd->fScanProfilesOnStartup);
-   WRITEINITDATA( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);
-   WRITEINITDATA( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
-   WRITEINITDATA( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
-   WRITEINITDATA( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
-   WRITEINITDATA( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
-   WRITEINITDATA( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
+   WRITEINITVALUE( INI_KEYNAME_ENABLEPROFILEERRORBEEP,    ppd->fEnableProfileErrorBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLECONFIGERRORBEEP,     ppd->fEnableConfigErrorBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERADIO,               ppd->fEnableRadio);
+   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONSTARTUP,     ppd->fScanProfilesOnStartup);
+   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);
+   WRITEINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
+   WRITEINITVALUE( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
+   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
+   WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
 
    WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,   ppd->szDriverName);
    WRITEINITSTRING( INI_KEYNAME_PROFILENAME,  ppd->szProfileName);
