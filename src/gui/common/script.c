@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.8 2004-10-30 20:33:56 cla Exp $
+* $Id: script.c,v 1.9 2004-10-30 21:55:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -821,7 +821,8 @@ do
 
       // append tmp file to log file and delete it
       rc = DosCopy( szTmpOutFile, szStdOutFile, DCPY_APPEND);
-      rc = DosDelete( szTmpOutFile);
+      if (rc == NO_ERROR)
+         DosDelete( szTmpOutFile);
       }
 
    } while (FALSE);
