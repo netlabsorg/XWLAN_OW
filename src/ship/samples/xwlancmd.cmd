@@ -12,7 +12,7 @@
 :
 : Copyright (c) WLan Project 2004
 :
-: $Id: xwlancmd.cmd,v 1.3 2004-11-21 18:01:34 cla Exp $
+: $Id: xwlancmd.cmd,v 1.4 2004-11-21 18:26:41 cla Exp $
 :
 : ===========================================================================
 :
@@ -51,7 +51,7 @@
 :   This is less overhead than checking every single name explicitely here.
 
  IF .%WLAN_SSID% == . GOTO end
- GOTO .%WLAN_SSID%
+ GOTO %WLAN_SSID%
 
 : ------------- connect and disconncet code for specific access points
 : NOTE:
