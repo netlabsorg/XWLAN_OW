@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.29 2005-01-29 15:43:54 cla Exp $
+* $Id: commoneng.rch,v 1.30 2005-01-31 22:47:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -121,9 +121,12 @@
 #define IDT_IDCHB_BEEPRANGE                 "error beep, when getting out of range"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Display"
-#define IDT_IDGRP_DISPLAYSETUP              "Display Properties"
-#define IDT_IDTXT_BITMAPSET                 "Current status images:"
+#define IDT_IDGRP_DISPLAYSETUP              "Display Properties 1/2"
 #define IDT_IDTXT_BITMAPSIZE                "Status Bitmap Size"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Display"
+#define IDT_IDGRP_DISPLAYSETUP2             "Display Properties 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Current status images:"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Product Information"
@@ -290,6 +293,10 @@
 #define IDT_IDSTR_TITLE_DESCRIPTION         "Description"
 #define IDT_IDSTR_TITLE_RESOURCE            "Source"
 #define IDT_IDSTR_DEFAULTSOURCE             "-internal-"
+
+// ---------------- general notebook strings
+
+#define IDT_IDSTR_PAGESTATUSMASK            "Page %u of %u"
 
 #endif // COMMONENG_RCH
 

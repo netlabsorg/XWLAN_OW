@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.22 2005-01-29 13:56:15 cla Exp $
+* $Id: propertiesdlg.c,v 1.23 2005-01-31 22:47:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -201,6 +201,7 @@ static VOID _initGuiControls( HWND hwnd, PVOID pvData)
 // setup controls
 switch (ulWindowId)
    {
+
    case IDDLG_PROPERTIES_PAGESCAN:
       DLGINITSPIN( hwnd, IDSPB_SCANINTERVAL,  RANGE_MAX_SCANINTERVAL, RANGE_MIN_SCANINTERVAL);
       DLGINITSPIN( hwnd, IDSPB_SCANRETRIES,   RANGE_MAX_SCANRETRIES,  RANGE_MIN_SCANRETRIES);
@@ -240,6 +241,9 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDISPLAY2:
       StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
 
       // subclass window and send address of old procedure right away
@@ -552,6 +556,12 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
 
          ULONG          ulIpInterfaceTmp;
          CHAR           szHelpTitle[ 64];
+
+         CHAR           szStatusMask[ 64];
+         CHAR           szStatus12[ 64];
+         CHAR           szStatus22[ 64];
+
+
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
@@ -560,6 +570,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
                                         IDDLG_PROPERTIES_PAGEDISPLAY,
+                                        IDDLG_PROPERTIES_PAGEDISPLAY2,
                                         IDDLG_PROPERTIES_PAGEINFO};
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
@@ -568,6 +579,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
+                                        IDPNL_PROPERTIES_PAGEDISPLAY,
                                         IDPNL_PROPERTIES_PAGEDISPLAY,
                                         IDPNL_PROPERTIES_PAGEINFO};
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
@@ -579,6 +591,12 @@ do
    if (!psdd)
       break;
 
+   // load page status string mask
+   // and setup page status strings required
+   LOADSTRING( psdd->hmodResource, IDSTR_PAGESTATUSMASK, szStatusMask);
+   sprintf( szStatus12, szStatusMask, 1, 2);
+   sprintf( szStatus22, szStatusMask, 2, 2);
+
    // backup old interface
    ulIpInterfaceTmp = psdd->pd.ulIpInterface;
 
@@ -589,17 +607,37 @@ do
    memset( anpi, 0, sizeof( anpi));
    for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)
       {
-      anpi[ i].ulDlgResId        = aulPageId[ i];
-      anpi[ i].usPageStyle       = BKA_MAJOR | BKA_AUTOPAGESIZE;
-      anpi[ i].usPageOrder       = BKA_LAST;
-      anpi[ i].pszTabText        = NULL;
-      anpi[ i].pszMinorTabText   = NULL;
-      anpi[ i].pszStatusText     = NULL;
-      anpi[ i].ulHelpPanel       = aulHelpId[ i];
-      anpi[ i].ulFocusId         = IDPBS_UNDO;
-      anpi[ i].ulUndoButtonId    = IDPBS_UNDO;
-      anpi[ i].ulDefaultButtonId = IDPBS_DEFAULT;
-      anpi[ i].ulHelpButtonId    = IDPBS_HELP;
+
+      // select page style and status text
+      switch (aulPageId[ i])
+         {
+         default:
+            anpi[ i].usPageStyle   = BKA_MAJOR;
+            anpi[ i].pszStatusText = NULL;
+            break;
+
+         case IDDLG_PROPERTIES_PAGEDISPLAY:
+            anpi[ i].usPageStyle   = BKA_MAJOR;
+            anpi[ i].pszStatusText = szStatus12;
+            break;
+
+         case IDDLG_PROPERTIES_PAGEDISPLAY2:
+            anpi[ i].usPageStyle   = BKA_MINOR;
+            anpi[ i].pszStatusText = szStatus22;
+            break;
+         }
+
+      // setup generic part (same for all pages)
+      anpi[ i].ulDlgResId         = aulPageId[ i];
+      anpi[ i].usPageStyle       |= BKA_AUTOPAGESIZE | BKA_STATUSTEXTON;
+      anpi[ i].usPageOrder        = BKA_LAST;
+      anpi[ i].pszTabText         = NULL;
+      anpi[ i].pszMinorTabText    = NULL;
+      anpi[ i].ulHelpPanel        = aulHelpId[ i];
+      anpi[ i].ulFocusId          = IDPBS_UNDO;
+      anpi[ i].ulUndoButtonId     = IDPBS_UNDO;
+      anpi[ i].ulDefaultButtonId  = IDPBS_DEFAULT;
+      anpi[ i].ulHelpButtonId     = IDPBS_HELP;
       }
 
    // prepare notebook

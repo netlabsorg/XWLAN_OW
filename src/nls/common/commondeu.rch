@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.31 2005-01-29 15:43:53 cla Exp $
+* $Id: commondeu.rch,v 1.32 2005-01-31 22:47:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -122,9 +122,12 @@
 #define IDT_IDCHB_BEEPRANGE                 "Audiowarnung bei Verlassen der Reichweite"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Anzeige"
-#define IDT_IDGRP_DISPLAYSETUP              "Einstellungen fÅr Anzeige"
-#define IDT_IDTXT_BITMAPSET                 "Aktuelle Statussymbole:"
+#define IDT_IDGRP_DISPLAYSETUP              "Einstellungen fÅr Anzeige 1/2"
 #define IDT_IDTXT_BITMAPSIZE                "Grîsse des Statussymbols"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Anzeige"
+#define IDT_IDGRP_DISPLAYSETUP2             "Einstellungen fÅr Anzeige 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Aktuelle Statussymbole:"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Produktinformation"
@@ -292,6 +295,10 @@
 #define IDT_IDSTR_TITLE_DESCRIPTION         "Beschreibung"
 #define IDT_IDSTR_TITLE_RESOURCE            "Quelle"
 #define IDT_IDSTR_DEFAULTSOURCE             "-intern-"
+
+// ---------------- general notebook strings
+
+#define IDT_IDSTR_PAGESTATUSMASK            "Seite %u von %u"
 
 #endif // COMMONDEU_RCH
 
