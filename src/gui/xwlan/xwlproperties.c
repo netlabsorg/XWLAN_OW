@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlproperties.c,v 1.1 2004-06-21 20:39:42 warped Exp $
+* $Id: xwlproperties.c,v 1.2 2004-10-31 01:34:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,13 +56,8 @@ do
    if (!pData)
       break;
 
-   // check ptr to widget
-   pWidget = pData->pView;
-   if (!pWidget)
-      break;
-
-   pPrivate = (PWLANPRIVATE)pWidget->pUser;
-   if (!pPrivate)
+   // check required pointers
+   if ((!pWidget) || (!pPrivate))
       break;
 
    ClientLaunchPropertiesNotebook( pPrivate->hwndWidget, &pPrivate->cd);
