@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.4 2004-10-31 23:16:51 cla Exp $
+* $Id: properties.c,v 1.5 2004-11-01 00:31:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,6 +66,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_PROFILENAME               "ProfileName"
 #define INI_KEYNAME_PROFILEPATH               "ProfilePath"
 #define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
+#define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
 
 // --------------------------------------------------------------------------
 
@@ -102,6 +103,8 @@ do
    // initialize target data
    memset( ppd, 0, sizeof( PROPERTIESDATA));
 
+   // ------------------------------------------------------------------------------
+
    // try to read first key - if not found, we may find  old data structure
    if (INITDATASIZE( INI_KEYNAME_ENABLEPROFILEERRORBEEP) == 0)
       {
@@ -115,6 +118,8 @@ do
          fResult = READINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA_1002));
          }
       }
+
+   // ------------------------------------------------------------------------------
 
    if (!fResult)
       {
@@ -150,7 +155,10 @@ do
 
       READINITSTRING( INI_KEYNAME_DRIVERNAME, ppd->szDriverName);
       READINITSTRING( INI_KEYNAME_PROFILENAME, ppd->szProfileName);
+
       }
+
+   // ------------------------------------------------------------------------------
 
    // always read newer vars separately
    READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
@@ -170,6 +178,9 @@ do
       strcpy( strrchr( ppd->szScriptPath, '\\'), "");
       }
 #endif
+
+   if (!READINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts))
+      ppd->fEnableScripts = DEFAULT_ENABLESCRIPTS;
 
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
@@ -211,6 +222,8 @@ do
 #ifndef DEBUG
    WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,   ppd->szScriptPath);
 #endif
+
+   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts);
 
    fResult = TRUE;
 

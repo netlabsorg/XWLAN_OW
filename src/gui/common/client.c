@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.51 2004-10-31 23:26:52 cla Exp $
+* $Id: client.c,v 1.52 2004-11-01 00:31:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -166,6 +166,10 @@ do
    {
    // check parms
    if (!pcd)
+      break;
+
+   // if sciptsare not enabled, bail out
+   if (!pcd->pd.fEnableScripts)
       break;
 
    // no script may be running

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.10 2004-11-01 00:03:41 cla Exp $
+* $Id: propertiesdlg.c,v 1.11 2004-11-01 00:31:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -172,6 +172,10 @@ switch (ulWindowId)
       hwndPageTcpip = hwnd;
       break;
 
+   case IDDLG_PROPERTIES_PAGESCRIPT:
+      CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
+      break;
+
    case IDDLG_PROPERTIES_PAGEMOUSE:
       _setupActionListbox( hwnd, IDCBX_MB1DBLCLICK, psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN, CLIENT__MAX_MB1DBL);
       break;
@@ -282,6 +286,14 @@ switch( SHORT1FROMMP( mp1))
          }
       break; // case IDCBX_DRVSELECT:
 
+
+   case IDCHB_ENABLESCRIPTS:
+      psdd->pd.fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
+      ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH, psdd->pd.fEnableScripts);
+      ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH, psdd->pd.fEnableScripts);
+      ENABLEWINDOW( hwnd, IDPBS_BROWSE, psdd->pd.fEnableScripts);
+      break; // case IDCHB_ENABLESCRIPTS:
+
    } // switch( SHORT1FROMMP( mp1))
 
 return;
@@ -310,6 +322,11 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGETCPIP:
       psdd->pd.ulIpInterface = QUERYSELECTION( hwnd, IDCBX_IPINTERFACE, LIT_FIRST);
+      break;
+
+   case IDDLG_PROPERTIES_PAGESCRIPT:
+      psdd->pd.fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
+      QUERYTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:
@@ -399,6 +416,11 @@ switch (ulWindowId)
          }
       else
          SETSELECTION( hwnd, IDCBX_IPINTERFACE, psdd->pd.ulIpInterface);
+      break;
+
+   case IDDLG_PROPERTIES_PAGESCRIPT:
+      SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
+      SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:

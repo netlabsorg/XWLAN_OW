@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.21 2004-10-31 22:35:02 cla Exp $
+* $Id: client.h,v 1.22 2004-11-01 00:31:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,6 +66,7 @@
 #define DEFAULT_ENABLERADIOONSTARTUP  RADIO_USESAVEDVALUE
 #define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
 #define DEFAULT_IPINTERFACE           -1
+#define DEFAULT_ENABLESCRIPTS         TRUE
 
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget
