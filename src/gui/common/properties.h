@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.10 2004-12-31 16:08:27 cla Exp $
+* $Id: properties.h,v 1.11 2005-01-09 18:43:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,6 +23,8 @@
 
 #ifndef PROPERTIES_H
 #define PROPERTIES_H
+
+#include <status.h>
 
 typedef struct _PROPERTIESDATA {
          BOOL           fEnableProfileErrorBeep;
@@ -43,6 +45,9 @@ typedef struct _PROPERTIESDATA {
          BOOL           fEnableScripts;
          BOOL           fWaitForScripts;
          ULONG          ulBitmapStyle;
+
+         BITMAPFILELIST bfl;
+
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
 // values for PROPERTIESDATA.ulBitmapStyle

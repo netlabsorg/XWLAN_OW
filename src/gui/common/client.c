@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.76 2005-01-02 15:38:37 cla Exp $
+* $Id: client.c,v 1.77 2005-01-09 18:43:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -219,7 +219,7 @@ do
 
    // determine new layout
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, TRUE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.bfl, wd.ulBitmapSize, TRUE);
    
    if (pcd->hwndBubbleHelp)
       // resize standalone widget
@@ -1419,7 +1419,7 @@ do
 
    // load bitmaps and strings
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, FALSE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.bfl, wd.ulBitmapSize, FALSE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // query amount of available drivers

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.11 2004-12-31 16:08:27 cla Exp $
+* $Id: properties.c,v 1.12 2005-01-09 18:43:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,6 +70,22 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
 #define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
 #define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
+
+#define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAP_CONNNONE
+#define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAP_CONN20
+#define INI_KEYNAME_BMP_CONN40                NAME_STATUSBITMAP_CONN40
+#define INI_KEYNAME_BMP_CONN60                NAME_STATUSBITMAP_CONN60
+#define INI_KEYNAME_BMP_CONN80                NAME_STATUSBITMAP_CONN80
+#define INI_KEYNAME_BMP_CONN100               NAME_STATUSBITMAP_CONN100
+#define INI_KEYNAME_BMP_NOCARD                NAME_STATUSBITMAP_NOCARD
+#define INI_KEYNAME_BMP_NODRIVER              NAME_STATUSBITMAP_NODRIVER
+#define INI_KEYNAME_BMP_DISABLED              NAME_STATUSBITMAP_DISABLED
+#define INI_KEYNAME_BMP_SEARCHING             NAME_STATUSBITMAP_SEARCHING
+#define INI_KEYNAME_BMP_SCANNING              NAME_STATUSBITMAP_SCANNING
+#define INI_KEYNAME_BMP_CONFIGURING           NAME_STATUSBITMAP_CONFIGURING
+#define INI_KEYNAME_BMP_NODATAACCESS          NAME_STATUSBITMAP_NODATAACCESS
+#define INI_KEYNAME_BMP_IPDISABLED            NAME_STATUSBITMAP_IPDISABLED
+#define INI_KEYNAME_BMP_SCRIPT                NAME_STATUSBITMAP_SCRIPT
 
 // --------------------------------------------------------------------------
 
@@ -136,6 +152,7 @@ BOOL ReadProperties( PPROPERTIESDATA ppd)
          APIRET         rc = NO_ERROR;
          ULONG          ulSize;
          ULONG          ulVersion;
+         CHAR           szFile[ _MAX_PATH];
 
 do
    {
@@ -223,8 +240,29 @@ do
    if (!READINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts))
       ppd->fWaitForScripts = DEFAULT_WAITFORSCRIPTS;
 
-   if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE,  ppd->ulBitmapStyle))
+   if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE, szFile))
       ppd->ulBitmapStyle = DEFAULT_BITMAPSTYLE;
+
+   // different handling for bitmap source files
+   // memory to be allocated !
+
+#define READFILESETTING(k,s) if (READINITSTRING( k, szFile)) s = strdup( szFile)
+
+   READFILESETTING( INI_KEYNAME_BMP_CONNNONE,     ppd->bfl.pszBmpFileNotConnected);
+   READFILESETTING( INI_KEYNAME_BMP_CONN20,       ppd->bfl.pszBmpFileConnected20);
+   READFILESETTING( INI_KEYNAME_BMP_CONN40,       ppd->bfl.pszBmpFileConnected40);
+   READFILESETTING( INI_KEYNAME_BMP_CONN60,       ppd->bfl.pszBmpFileConnected60);
+   READFILESETTING( INI_KEYNAME_BMP_CONN80,       ppd->bfl.pszBmpFileConnected80);
+   READFILESETTING( INI_KEYNAME_BMP_CONN100,      ppd->bfl.pszBmpFileConnected100);
+   READFILESETTING( INI_KEYNAME_BMP_NOCARD,       ppd->bfl.pszBmpFileNoCard);
+   READFILESETTING( INI_KEYNAME_BMP_NODRIVER,     ppd->bfl.pszBmpFileNoDriver);
+   READFILESETTING( INI_KEYNAME_BMP_DISABLED,     ppd->bfl.pszBmpFileDisabled);
+   READFILESETTING( INI_KEYNAME_BMP_SEARCHING,    ppd->bfl.pszBmpFileSearching);
+   READFILESETTING( INI_KEYNAME_BMP_SCANNING,     ppd->bfl.pszBmpFileScanning);
+   READFILESETTING( INI_KEYNAME_BMP_CONFIGURING,  ppd->bfl.pszBmpFileConfiguring);
+   READFILESETTING( INI_KEYNAME_BMP_NODATAACCESS, ppd->bfl.pszBmpFileNoDataAccess);
+   READFILESETTING( INI_KEYNAME_BMP_IPDISABLED,   ppd->bfl.pszBmpFileIpDisabled);
+   READFILESETTING( INI_KEYNAME_BMP_SCRIPT,       ppd->bfl.pszBmpFileScript);
 
    // ------------------------------------------------------------------------------
 
@@ -273,6 +311,22 @@ do
    WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,   ppd->fEnableScripts);
    WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts);
    WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,     ppd->ulBitmapStyle);
+
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONNNONE,     ppd->bfl.pszBmpFileNotConnected);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONN20,       ppd->bfl.pszBmpFileConnected20);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONN40,       ppd->bfl.pszBmpFileConnected40);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONN60,       ppd->bfl.pszBmpFileConnected60);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONN80,       ppd->bfl.pszBmpFileConnected80);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONN100,      ppd->bfl.pszBmpFileConnected100);
+   WRITEINITSTRING( INI_KEYNAME_BMP_NOCARD,       ppd->bfl.pszBmpFileNoCard);
+   WRITEINITSTRING( INI_KEYNAME_BMP_NODRIVER,     ppd->bfl.pszBmpFileNoDriver);
+   WRITEINITSTRING( INI_KEYNAME_BMP_DISABLED,     ppd->bfl.pszBmpFileDisabled);
+   WRITEINITSTRING( INI_KEYNAME_BMP_SEARCHING,    ppd->bfl.pszBmpFileSearching);
+   WRITEINITSTRING( INI_KEYNAME_BMP_SCANNING,     ppd->bfl.pszBmpFileScanning);
+   WRITEINITSTRING( INI_KEYNAME_BMP_CONFIGURING,  ppd->bfl.pszBmpFileConfiguring);
+   WRITEINITSTRING( INI_KEYNAME_BMP_NODATAACCESS, ppd->bfl.pszBmpFileNoDataAccess);
+   WRITEINITSTRING( INI_KEYNAME_BMP_IPDISABLED,   ppd->bfl.pszBmpFileIpDisabled);
+   WRITEINITSTRING( INI_KEYNAME_BMP_SCRIPT,       ppd->bfl.pszBmpFileScript);
 
    fResult = TRUE;
 

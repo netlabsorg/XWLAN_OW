@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.3 2004-12-31 16:08:28 cla Exp $
+* $Id: status.h,v 1.4 2005-01-09 18:43:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,9 +29,62 @@
 // #definitions for resource strings
 #define WLAN_STATUS_STRING_MAXLEN 64
 
+#define NAME_STATUSBITMAP_CONNNONE              "BitmapFile_NotConnected"
+#define NAME_STATUSBITMAP_CONN20                "BitmapFile_Connected20"
+#define NAME_STATUSBITMAP_CONN40                "BitmapFile_Connected40"
+#define NAME_STATUSBITMAP_CONN60                "BitmapFile_Connected60"
+#define NAME_STATUSBITMAP_CONN80                "BitmapFile_Connected80"
+#define NAME_STATUSBITMAP_CONN100               "BitmapFile_Connected100"
+#define NAME_STATUSBITMAP_NOCARD                "BitmapFile_NoCard"
+#define NAME_STATUSBITMAP_NODRIVER              "BitmapFile_NoDriver"
+#define NAME_STATUSBITMAP_DISABLED              "BitmapFile_Disabled"
+#define NAME_STATUSBITMAP_SEARCHING             "BitmapFile_Searching"
+#define NAME_STATUSBITMAP_SCANNING              "BitmapFile_Scanning"
+#define NAME_STATUSBITMAP_CONFIGURING           "BitmapFile_Configuring"
+#define NAME_STATUSBITMAP_NODATAACCESS          "BitmapFile_NoDataAccess"
+#define NAME_STATUSBITMAP_IPDISABLED            "BitmapFile_IpDisabled"
+#define NAME_STATUSBITMAP_SCRIPT                "BitmapFile_Script"
+
+
+// define name list and data strcuture
+// !!! keep the order in both lists !!!
+#define STATUS_BITMAP_NAMELIST { NAME_STATUSBITMAP_CONNNONE,     \
+                                 NAME_STATUSBITMAP_CONN20,       \
+                                 NAME_STATUSBITMAP_CONN40,       \
+                                 NAME_STATUSBITMAP_CONN60,       \
+                                 NAME_STATUSBITMAP_CONN80,       \
+                                 NAME_STATUSBITMAP_CONN100,      \
+                                 NAME_STATUSBITMAP_NOCARD,       \
+                                 NAME_STATUSBITMAP_NODRIVER,     \
+                                 NAME_STATUSBITMAP_DISABLED,     \
+                                 NAME_STATUSBITMAP_SEARCHING,    \
+                                 NAME_STATUSBITMAP_SCANNING,     \
+                                 NAME_STATUSBITMAP_CONFIGURING,  \
+                                 NAME_STATUSBITMAP_NODATAACCESS, \
+                                 NAME_STATUSBITMAP_IPDISABLED,   \
+                                 NAME_STATUSBITMAP_SCRIPT}
+
+typedef struct _BITMAPFILELIST {
+  PSZ            pszBmpFileNotConnected;
+  PSZ            pszBmpFileConnected20;
+  PSZ            pszBmpFileConnected40;
+  PSZ            pszBmpFileConnected60;
+  PSZ            pszBmpFileConnected80;
+  PSZ            pszBmpFileConnected100;
+  PSZ            pszBmpFileNoCard;
+  PSZ            pszBmpFileNoDriver;
+  PSZ            pszBmpFileDisabled;
+  PSZ            pszBmpFileSearching;
+  PSZ            pszBmpFileScanning;
+  PSZ            pszBmpFileConfiguring;
+  PSZ            pszBmpFileNoDataAccess;
+  PSZ            pszBmpFileIpDisabled;
+  PSZ            pszBmpFileScript;
+} BITMAPFILELIST, *PBITMAPFILELIST;
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
-BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize, BOOL fForceReload);
+BOOL LoadSignalBitmaps( HMODULE hmodResource, PBITMAPFILELIST pbfl,
+                        ULONG ulBitmapSize, BOOL fForceReload);
 
 PSZ GetStatusString( ULONG ulStatus);
 HBITMAP GetSignalBitmap( ULONG ulStatus);

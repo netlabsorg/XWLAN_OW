@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.3 2004-12-31 16:08:28 cla Exp $
+* $Id: status.c,v 1.4 2005-01-09 18:43:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,8 +46,88 @@ static   ULONG          ulStringsLoaded = 0;
 static   CHAR           aszStatusTable[ WLAN__MAX_STATUS][ WLAN_STATUS_STRING_MAXLEN];
 
 static   ULONG          ulBitmapsUseCount = 0;
-static   ULONG          ulBitmapsLoaded = 0;
 static   HBITMAP        ahbmpSignalTable[ WLAN__MAX_SIGNAL];
+static   PSZ            apszBitmapName[] = STATUS_BITMAP_NAMELIST;
+
+#define STATUS_BITMAPCOUNT (sizeof( ahbmpSignalTable) / sizeof( HBITMAP))
+#define STATUS_NAMECOUNT   (sizeof( apszBitmapName) / sizeof( PSZ))
+
+#define RESID_ERROR  -1
+
+// --------------------------------------------------------------------------
+
+static ULONG _getResId( HMODULE hmodResource, ULONG ulResId, PSZ pszKey)
+{
+         ULONG          ulResultId = RESID_ERROR;
+         BOOL           fEntryFound = FALSE;
+         APIRET         rc = NO_ERROR;
+
+         CHAR           szValue[ 64];
+         PSZ            pszTag;
+         PSZ            pszValue;
+         PSZ            pszDelimiter;
+
+         ULONG          ulValue;
+         PSZ            pszEndPtr;
+
+do
+   {
+   // check key
+   if (!pszKey)
+      break;
+   
+   while (!fEntryFound)
+      {
+      // load the string
+      if (!LOADSTRING( hmodResource, ulResId, szValue))
+         {
+         // no string found: bail out
+         break;
+         }
+
+   
+      // determine the resource identifier
+      pszTag = szValue;
+      pszDelimiter = strchr( pszTag, '=');
+      if (!pszDelimiter)
+         // invalid data: break;
+         break;
+      *pszDelimiter = 0;
+      pszValue = pszDelimiter + 1;
+   
+      // check if entry is the desired one
+      if (!stricmp( pszKey, pszTag))
+         {
+         fEntryFound = TRUE;
+         break;
+         }
+       else
+         {
+         // entry not valid
+         if (ulResId == IDSTR_STATUS_BASEID)
+            // don't search further for the base entry
+            break;
+         else
+            ulResId++;
+         }
+      }
+
+   // bail out if not found
+   if (!fEntryFound)
+      break;
+
+   // convert to numeric value
+   ulValue = strtol( pszValue, &pszEndPtr, 0);
+   if ((!pszEndPtr) || (*pszEndPtr))
+      break;
+
+   // hand over result
+   ulResultId = ulValue;
+
+   } while (FALSE);
+
+return ulResultId;
+}
 
 // --------------------------------------------------------------------------
 
@@ -105,7 +185,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize, BOOL fForceReload)
+BOOL LoadSignalBitmaps( HMODULE hmodResource, PBITMAPFILELIST pbfl, ULONG ulBitmapSize, BOOL fForceReload)
 {
 
          BOOL           fResult = FALSE;
@@ -114,6 +194,13 @@ BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapS
          HPS            hps = WinGetPS( HWND_DESKTOP);
          ULONG          i;
          ULONG          ulResId;
+
+         CHAR           szError[ 20];
+         HMODULE        hmod;
+
+         HMODULE        hmodBitmapResource = NULLHANDLE;
+         PSZ            pszBitmapResourceFile;
+         ULONG          ulBaseId;
 
 do
    {
@@ -132,7 +219,7 @@ do
 
    // unload loaded icons
    if (fForceReload)
-      for (i = 0, ulResId = ulBaseResId; i < WLAN__MAX_SIGNAL; i++, ulResId++)
+      for (i = 0; i < STATUS_BITMAPCOUNT; i++)
          {
          if (ahbmpSignalTable[ i])
             GpiDeleteBitmap( ahbmpSignalTable[ i]);
@@ -146,22 +233,53 @@ do
       ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
 
    // load resources
-   for (i = 0, ulResId = ulBaseResId; i < WLAN__MAX_SIGNAL; i++, ulResId++)
+   for (i = 0; ((i < STATUS_BITMAPCOUNT) && (i <= STATUS_NAMECOUNT)); i++)
       {
-      ahbmpSignalTable[ i] = GpiLoadBitmap( hps, hmodResource, ulResId, ulBitmapSize, ulBitmapSize);
+      // determine name of external file
+      hmodBitmapResource    = NULLHANDLE;
+      hmod                  = hmodResource; // use default module as default
+      pszBitmapResourceFile = (pbfl) ? (PSZ)pbfl + i : NULL;
+
+      // check if resource file
+      if ((pszBitmapResourceFile) && (*pszBitmapResourceFile))
+         {
+         // load this module
+         rc = DosLoadModule( szError, sizeof( szError), pszBitmapResourceFile, &hmodBitmapResource);
+         if (rc != NO_ERROR) 
+            break;
+   
+         // use it for loading the bitmap
+         hmod = hmodBitmapResource;
+         }
+
+      // get base identifier for this module
+      ulBaseId = _getResId( hmod, IDSTR_STATUS_BASEID, IDK_IDSTR_STATUS_BASEID);
+      if (ulBaseId == RESID_ERROR)
+         break;
+
+      // search entry for this bitmap
+      ulResId = _getResId( hmod, ulBaseId, apszBitmapName[ i]);
+      if (ulResId == RESID_ERROR)
+         break;
+
+      // load the bitmap
+      ahbmpSignalTable[ i] = GpiLoadBitmap( hps, hmod, ulResId, ulBitmapSize, ulBitmapSize);
 
       if (ahbmpSignalTable[ i])
          {
 #if COMPILE_LOGRESOURCELOAD
          DPRINTF(( "%s: loading bmp 0x%04x -> 0x%08x\n", __FUNCTION__, ulResId, ahbmpSignalTable[ i]));
 #endif
-         ulBitmapsLoaded++;
          }
       else
          {
          DPRINTF(( "%s: ERROR: loading bmp 0x%04x -> 0x%08x\n", __FUNCTION__, ulResId, ahbmpSignalTable[ i]));
          break;
          }
+
+      // free specific module again
+      if (hmodBitmapResource)
+         DosFreeModule( hmodBitmapResource);
       }
 
    // increase use count
@@ -196,7 +314,7 @@ HBITMAP GetSignalBitmap( ULONG ulStatus)
 {
          HBITMAP        hbmpResult = NULLHANDLE;
 
-if (ulStatus < ulBitmapsLoaded)
+if (ulStatus < STATUS_BITMAPCOUNT)
     hbmpResult = ahbmpSignalTable[ ulStatus];
 
 return hbmpResult;
@@ -220,12 +338,11 @@ if (ulBitmapsUseCount)
    if (!ulBitmapsUseCount)
       {
       // if not longer used, destroy bitmaps
-      for (i = 0; i < ulBitmapsLoaded; i++)
+      for (i = 0; i < STATUS_BITMAPCOUNT; i++)
          {
          if (ahbmpSignalTable[ i])
             GpiDeleteBitmap( ahbmpSignalTable[ i]);
          }
-      ulBitmapsLoaded = 0;
       }
    }
 
@@ -233,4 +350,4 @@ DosExitCritSec();
 
 return;
 }
-
+     
