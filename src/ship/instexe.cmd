@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.2 2004-06-21 21:25:52 cla Exp $
+* $Id: instexe.cmd,v 1.3 2004-06-25 17:49:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -76,6 +76,9 @@
     rc = ShowHelp();
     EXIT(ERROR.INVALID_PARAMETER);
  END;
+
+ call RxFuncAdd    'SysLoadFuncs', 'RexxUtil', 'SysLoadFuncs'
+ call SysLoadFuncs
 
  /* dafault values */
  GlobalVars = GlobalVars 'CallDir AppName';

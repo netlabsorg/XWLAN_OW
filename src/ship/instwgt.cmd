@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.1 2004-06-21 20:39:50 warped Exp $
+* $Id: instwgt.cmd,v 1.2 2004-06-25 17:49:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,6 +72,9 @@
     rc = ShowHelp();
     EXIT(ERROR.INVALID_PARAMETER);
  END;
+
+ call RxFuncAdd    'SysLoadFuncs', 'RexxUtil', 'SysLoadFuncs'
+ call SysLoadFuncs
 
  /* dafault values */
  GlobalVars = GlobalVars 'CallDir AppName';
