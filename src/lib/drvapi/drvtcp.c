@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.18 2004-11-29 22:07:38 cla Exp $
+* $Id: drvtcp.c,v 1.19 2004-11-29 23:24:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -322,7 +322,7 @@ return fResult;
 
 static ULONG _getInterfaceItem( ULONG ulInterface, ULONG ulRequestCode)
 {
-         ULONG          ulItem;
+         ULONG          ulItem = 0;
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
          struct ifreq   ifreq;
@@ -800,6 +800,10 @@ do
    ulNetAddress = _getInterfaceItem( ulInterface, SIOCGIFADDR) &
                   _getInterfaceItem( ulInterface, SIOCGIFNETMASK);
 
+   // don't check for an inactive address
+   if (!ulNetAddress)
+      break;
+
    // now compare with all other interfaces
    for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
       {
@@ -814,6 +818,12 @@ do
       // determine net address part for interface to check
       ulCheckNetAddress = _getInterfaceItem( i, SIOCGIFADDR) &
                           _getInterfaceItem( i, SIOCGIFNETMASK);
+
+      // don't check unconfigured interfaces
+      if (!ulCheckNetAddress)
+         continue;
+
+      // now check the range
       if (ulNetAddress == ulCheckNetAddress)
          {
          rc = ERROR_SHARING_VIOLATION;
