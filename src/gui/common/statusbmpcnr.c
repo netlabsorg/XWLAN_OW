@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.8 2005-01-29 13:56:15 cla Exp $
+* $Id: statusbmpcnr.c,v 1.9 2005-01-29 15:30:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,6 +81,10 @@ static   CHAR           srResourceBuiltIn[ 256];
                      CM_QUERYDETAILFIELDINFO,    \
                      MPFROMP( pcfi),             \
                      MPFROMLONG( CMA_DATAWIDTH)) * 1.4);
+
+// check style from RECORDCORE
+#define RECORDATTR_SELECTED (pbrec->rec.flRecordAttr & CRA_SELECTED)
+#define RECORDATTR_CURSORED (pbrec->rec.flRecordAttr & CRA_CURSORED)
 
 // --------------------------------------------------------------------------
 
@@ -199,7 +203,6 @@ do
             if (*ppszBitmapFile)
                free( *ppszBitmapFile);
             *ppszBitmapFile = NULL;
-
             }
          }
       else
@@ -344,9 +347,6 @@ return _statusInitializeBitmapContainer( hwnd, hmodResource,
 
 // todo# check for system colors instead of CLR_*
 
-// check style from RECORDCORE
-#define RECORDATTR_SELECTED (pbrec->rec.flRecordAttr & CRA_SELECTED)
-#define RECORDATTR_CURSORED (pbrec->rec.flRecordAttr & CRA_CURSORED)
 
 MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2, BOOL fDrawSelection)
 {
@@ -631,6 +631,34 @@ switch (msg)
       switch (LONGFROMMP( mp1))
          {
          case IDPBS_APPLY:
+            {
+                  PSZ           *ppszBitmapFile;
+                  ULONG         i;
+
+                  PRECORDCORE    prec;
+                  PBMPRECORDCORE pbrec;
+
+            // get recordcore base pointer
+            prec = WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+
+
+            // check all records, make sure only the selected ones
+            // are passed back
+            for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbd->psbflNew;
+                 i < STATUS_NAMECOUNT;
+                 i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, ppszBitmapFile++)
+               {
+
+               if (!RECORDATTR_SELECTED)
+                  {
+                  // ... wipe out the entry in the status bitmap file list
+                  if (*ppszBitmapFile)
+                     free( *ppszBitmapFile);
+                  *ppszBitmapFile = NULL;
+                  }
+               }
+
+            }
             WinDismissDlg( hwnd, DID_OK);
             break;
 

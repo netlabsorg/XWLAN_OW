@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.88 2005-01-29 13:47:03 cla Exp $
+* $Id: client.c,v 1.89 2005-01-29 15:30:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -262,6 +262,9 @@ do
            i < ENTRYCOUNT_STATUSBITMAPFILELIST;
            i++, ppszSource++, ppszTarget++)
          {
+         if (!*ppszSource)
+            continue;
+
          if (*ppszTarget)
             {
             free( *ppszTarget);
