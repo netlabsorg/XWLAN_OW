@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.1 2004-06-21 20:39:20 warped Exp $
+* $Id: init.c,v 1.2 2004-07-11 13:53:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -74,6 +74,35 @@ return PrfWriteProfileData( HINI_USERPROFILE, INI_APPNAME, pszKey, pvData, ulBuf
 BOOL WriteInitString( PSZ pszKey, PSZ pszString)
 {
 return PrfWriteProfileString( HINI_USERPROFILE, INI_APPNAME, pszKey, pszString);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL DeleteInitData( PSZ pszKey)
+{
+if (!pszKey)
+   return FALSE;
+
+return WriteInitData( pszKey, NULL, 0);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL QueryInitDataSize( PSZ pszKey)
+{
+         ULONG          ulDataSize = 0;
+
+do
+   {
+   // check parms
+   if (!pszKey)
+      return FALSE;
+
+   PrfQueryProfileSize( HINI_USERPROFILE, INI_APPNAME, pszKey, &ulDataSize);
+
+   } while (FALSE);
+
+return ulDataSize;
 }
 
 // --------------------------------------------------------------------------

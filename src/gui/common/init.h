@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.h,v 1.1 2004-06-21 20:39:21 warped Exp $
+* $Id: init.h,v 1.2 2004-07-11 13:53:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,13 +33,19 @@
 #define WRITEINITSTRING(k,d)         WriteInitString( k, d)
 #define WRITEINDEXEDINITDATA(k,i,d)  WriteIndexedInitData( k, i, &d, sizeof( d))
 
+#define DELETEINITDATA(k,d)          DeleteInitData( k)
 #define DELETEINDEXEDINITDATA(k,i,d) DeleteIndexedInitData( k, i)
 
 #define READEXTINITDATA(h,k,d)       ReadExtInitData( h, k, &d, sizeof( d))
 #define WRITEEXTINITDATA(h,k,d)      WriteExtInitData( h, k, &d, sizeof( d))
 
+#define IMPORTINITDATA(h,k,d)        ((READEXTINITDATA(h,k,d)) ? WRITEINITDATA(k,d) : TRUE)
+#define EXPORTINITDATA(h,k,d)        ((READINITDATA(k,d)) ? WRITEEXTINITDATA(h,k,d) : TRUE)
+
 #define IMPORTINDEXEDINITDATA(h,k,i,d) ((READEXTINITDATA(h,k,d)) ? WRITEINDEXEDINITDATA(k,i,d) : TRUE)
 #define EXPORTINDEXEDINITDATA(h,k,i,d) ((READINDEXEDINITDATA(k,i,d)) ? WRITEEXTINITDATA(h,k,d) : TRUE)
+
+#define INITDATASIZE(k)              QueryInitDataSize( k)
 
 /* prototypes */
 BOOL ReadInitData( PSZ pszKey, PVOID pvData, ULONG ulBuflen);
@@ -50,6 +56,10 @@ BOOL WriteInitData( PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL WriteInitString( PSZ pszKey, PSZ pszString);
 BOOL WriteIndexedInitData( PSZ pszKey, ULONG ulIndex,
                            PVOID pvData, ULONG ulBuflen);
+
+BOOL QueryInitDataSize( PSZ pszKey);
+
+BOOL DeleteInitData( PSZ pszKey);
 BOOL DeleteIndexedInitData( PSZ pszKey, ULONG ulIndex);
 
 
