@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.5 2004-10-26 22:15:02 cla Exp $
+* $Id: script.c,v 1.6 2004-10-28 21:32:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,9 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_EXECUTE_IN_SEPTRHEAD 0
+#define COMPILE_USE_REXXHANDLER 1
 
 #define COMPILE_USEDYNLINKAGE 1
 
@@ -612,6 +615,7 @@ do
    // allocate memory for the return value
    memset( &rxsReturnValue, 0, sizeof( rxsReturnValue));
 
+#if COMPILE_USE_REXXHANDLER
    // register exit handler,pass over pointer list to variables
    rxhp.pvUser1 = psd->pszEnv;
    rxhp.pvUser2 = NULL;
@@ -619,6 +623,7 @@ do
    if (rc != NO_ERROR)
       break;
    fInitHandlerRegistered = TRUE;
+#endif
 
    // run the script
    rc = RexxStart( 0, NULL,            // no arguments
@@ -630,16 +635,21 @@ do
                    (PSHORT)&psd->rc,   // REXX return code
                    &rxsReturnValue);   // REXX return string (not really used)
 
+#if COMPILE_USE_REXXHANDLER
    // deregister handler
    rc = RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
+#endif
 
    } while (FALSE);
 
 // cleanup
 if (rxsReturnValue.strptr)
    DosFreeMem( rxsReturnValue.strptr);
+
+#if COMPILE_USE_REXXHANDLER
 if (fInitHandlerRegistered)
    RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
+#endif
 
 if (fRexxInitialized)
    {
@@ -659,8 +669,17 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+#if COMPILE_EXECUTE_IN_SEPTRHEAD
+static VOID _Optlink _executeScript( PVOID pvParm)
+#else
 static APIRET _executeScript( PSCRIPTDATA psd)
+#endif
 {
+
+#if COMPILE_EXECUTE_IN_SEPTRHEAD
+         PSCRIPTDATA    psd = (PSCRIPTDATA)pvParm;
+#endif
+
 
          APIRET         rc = NO_ERROR;
 
@@ -711,7 +730,13 @@ do
 // cleanup
 if (hredir)
    _terminateIoRedirection( hredir);
+
+
+#if COMPILE_EXECUTE_IN_SEPTRHEAD
+_endthread();
+#else
 return rc;
+#endif
 }
 
 
@@ -786,14 +811,19 @@ do
       while (*p) { if (*p == '\r') *p = 0; p++; }
       }
 
-   // execute script
+   // execute script in second thread
    memset( &sd, 0, sizeof( sd));
    sd.pszScriptFile = szScriptFile;
    sd.pszStdInFile  = szInputFile;
    sd.pszStdOutFile = szOutputFile;
    sd.pszStdErrFile = szOutputFile;
    sd.pszEnv        = pszVars;
+
+#if COMPILE_EXECUTE_IN_SEPTRHEAD
+   _beginthread( &_executeScript, NULL, 16384, &sd);
+#else
    rc = _executeScript( &sd);
+#endif
 
    } while (FALSE);
 
