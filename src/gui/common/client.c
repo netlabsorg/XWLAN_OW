@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.60 2004-11-04 20:22:38 cla Exp $
+* $Id: client.c,v 1.61 2004-11-04 21:34:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,6 +88,45 @@ static   CHAR           szHotspotPrfName[ 32];
 
 // WEP mode
 static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+#define BEEP_TYPE_ERROR_PROFILE 0
+#define BEEP_TYPE_ERROR_CONFIG  1
+
+#define BEEP_ERROR_PROFILE(pcd)  _errorBeep( pcd, BEEP_TYPE_ERROR_PROFILE)
+#define BEEP_ERROR_CONFIG(pcd)   _errorBeep( pcd, BEEP_TYPE_ERROR_CONFIG)
+
+static VOID _errorBeep( PCLIENTDATA pcd, ULONG ulStyle)
+{
+         BOOL           fBeep = FALSE;
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   switch (ulStyle)
+      {
+      case BEEP_TYPE_ERROR_PROFILE:
+         fBeep = pcd->pd.fEnableProfileErrorBeep;
+         break;
+
+      case BEEP_TYPE_ERROR_CONFIG:
+         fBeep = pcd->pd.fEnableConfigErrorBeep;
+         break;
+      }
+
+   if (!fBeep)
+      break;
+
+   // raise alarm
+   WinAlarm( HWND_DESKTOP, WA_ERROR);
+
+   } while (FALSE);
+
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -658,10 +697,10 @@ if (rc == NO_ERROR)
    _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
 
    rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-   if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+   if (rc != NO_ERROR)
       {
+      BEEP_ERROR_CONFIG( pcd);
       DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
-      WinAlarm( HWND_DESKTOP, WA_ERROR);
       }
 
    pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
@@ -805,10 +844,10 @@ do
    } while (FALSE);
 
 // audio error notification
-if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
+if (!fResult)
    {
+   BEEP_ERROR_PROFILE( pcd);
    DPRINTF(( "_activateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
-   WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
 
 return fResult;
@@ -908,10 +947,10 @@ do
    } while (FALSE);
 
 // audio error notification
-if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
+if (!fResult)
    {
+   BEEP_ERROR_PROFILE( pcd);
    DPRINTF(( "_activateNextProfile: error loading profile, rc=%u\n", rc));
-   WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
 
 return fResult;
@@ -1120,14 +1159,11 @@ do
 
       DPRINTF_STATUSCHECK(( "-- old status %u new status from card: %u\n", pcd->ulStatus, (ULONG) sid.usStatus));
 
-      if (sid.usStatus != 0)
-         {
-         WinAlarm( HWND_DESKTOP, WLAN_SOUND_INRANGE);
-         }
-      else
-         {
-         WinAlarm( HWND_DESKTOP, WLAN_SOUND_OUTRANGE);
-         }
+      // give out of range sounds
+      if (sid.usStatus == WLAN_STATUS_OUTOFRANGE)
+         DosBeep( WLAN_SOUND_INRANGE, 100);
+      else if (pcd->ulStatus == WLAN_STATUS_OUTOFRANGE)
+         DosBeep( WLAN_SOUND_OUTRANGE, 100);
 
       // make sure window is repainted to indicate status change
       fUpdateRequired = TRUE;
@@ -1860,10 +1896,10 @@ switch (ulCommandId)
             if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
                {
                rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-               if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+               if (rc != NO_ERROR)
                   {
+                  BEEP_ERROR_CONFIG( pcd);
                   DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
-                  WinAlarm( HWND_DESKTOP, WA_ERROR);
                   }
                }
             pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
@@ -2036,10 +2072,10 @@ switch (ulTimerId)
 
                   // configure TCP/IP interface
                   rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-                  if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+                  if (rc != NO_ERROR)
                      {
+                     BEEP_ERROR_CONFIG( pcd);
                      DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
-                     WinAlarm( HWND_DESKTOP, WA_ERROR);
                      }
 
                   if (fRadioEnabled)
