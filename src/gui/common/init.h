@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.h,v 1.3 2004-07-18 18:03:47 cla Exp $
+* $Id: init.h,v 1.4 2004-10-31 23:01:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,10 +55,12 @@
 
 /* prototypes */
 BOOL ReadInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
+BOOL ReadInitValue( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL ReadInitString( PSZ pszApp, PSZ pszKey, PSZ pszString, ULONG ulBuflen);
 BOOL ReadIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex,
                           PVOID pvData, ULONG ulBuflen);
 BOOL WriteInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
+BOOL WriteInitValue( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL WriteInitString( PSZ pszApp, PSZ pszKey, PSZ pszString);
 BOOL WriteIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex,
                            PVOID pvData, ULONG ulBuflen);
@@ -70,7 +72,9 @@ BOOL DeleteIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex);
 
 
 BOOL ReadExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen, BOOL fCheckSize);
+BOOL ReadExtInitValue( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL WriteExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
+BOOL WriteExtInitValue( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 ULONG QueryExtInitDataSize( HINI hini, PSZ pszApp, PSZ pszKey);
 
 #endif // INIT_H

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.3 2004-07-18 18:03:47 cla Exp $
+* $Id: init.c,v 1.4 2004-10-31 23:01:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include <common.h>
 
@@ -39,6 +40,14 @@ BOOL ReadInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
 memset( pvData, 0, ulBuflen);
 return ReadExtInitData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen, TRUE);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL ReadInitValue( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+{
+memset( pvData, 0, ulBuflen);
+return ReadExtInitValue( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
@@ -67,6 +76,13 @@ return ReadInitData( pszApp, szTmp, pvData, ulBuflen);
 BOOL WriteInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
 return PrfWriteProfileData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WriteInitValue( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+{
+return WriteExtInitValue( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
@@ -147,9 +163,106 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+BOOL ReadExtInitValue( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulValue;
+         CHAR           szValue[ 16];
+         PSZ            p;
+do
+   {
+   // get the data
+   fResult = PrfQueryProfileString( HINI_USERPROFILE, pszApp, pszKey, NULL, szValue, sizeof( szValue));
+   if (!fResult)
+      break;
+
+   // check if it is all numeric
+   p = szValue;
+   while (*p)
+      {
+      if (!isdigit( *p))
+         {
+         fResult = FALSE;
+         break;
+         }
+      p++;
+      }
+   if (!fResult)
+      break;
+
+   // transfer data
+   ulValue = atol( szValue);
+   switch (ulBuflen)
+      {
+      case sizeof( BYTE):
+         if (ulValue < (BYTE) -1)
+            *(PBYTE)pvData = (BYTE) ulValue;
+         else
+            fResult = FALSE;
+         break;
+   
+      case sizeof( USHORT):
+         if (ulValue < (USHORT) -1)
+            *(PUSHORT)pvData = (USHORT) ulValue;
+         else
+            fResult = FALSE;
+         break;
+   
+      case sizeof( ULONG):
+         if (ulValue < (ULONG) -1)
+            *(PULONG)pvData = (ULONG) ulValue;
+         else
+            fResult = FALSE;
+         break;
+   
+      default:
+         fResult = FALSE;
+         break;
+      }
+   if (!fResult)
+      break;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
 BOOL WriteExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
 return PrfWriteProfileData( hini, pszApp, pszKey, pvData, ulBuflen);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WriteExtInitValue( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+{
+         CHAR           szValue[ 16];
+         ULONG          ulValue;
+
+switch (ulBuflen)
+   {
+   case sizeof( BYTE):
+      ulValue = (ULONG) *(PBYTE)pvData;
+      break;
+
+   case sizeof( USHORT):
+      ulValue = (ULONG) *(PUSHORT)pvData;
+      break;
+
+   case sizeof( ULONG):
+      ulValue = (ULONG) *(PUSHORT)pvData;
+      break;
+
+   default:
+      return FALSE;
+      break;
+   }
+
+_ltoa( ulValue, szValue, 10);
+
+return PrfWriteProfileString( hini, pszApp, pszKey, szValue);
 }
 
 // --------------------------------------------------------------------------
