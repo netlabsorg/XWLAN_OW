@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.36 2004-11-24 21:31:54 cla Exp $
+.. $Id: xwlaneng.inc,v 1.37 2004-11-25 20:30:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -33,6 +33,7 @@ following features:
 - automatic connection scan on startup
 - automatic generation of WEP keys
 - [.IDPNL_HOTSPOT detection] of public Wireless LANs
+- execution of a [.IDPNL_SCRIPT script] on (dis)connect events
 
 The [=TITLE] is available both as a XCenter Widget as well as a standalone program.
 If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
@@ -326,7 +327,8 @@ determines the scripting properties for the widget:
 = select this option to let [=TITLE] execute a
   a [.IDPNL_SCRIPT_CMD CMD] or
   [.IDPNL_SCRIPT_REXX REXX] style script
-  on connect and disconnect events
+  on connect and disconnect events (after configuration
+  or unconfiguration of the TCP/IP interface)
 - [=IDT_IDTXT_SCRIPTPATH]
 = specify the path of the script file(s). The existance
   of the specified directory is not checked.
@@ -629,6 +631,9 @@ determines the TCP/IP configuration properties:
 [=TITLE] can execute scripts (plain CMD scripts or REXX type) on connect
 and disconnect events in order to process any user defined commands for your
 Wireless LAN connections.
+
+This script is executed after the TCP/IP interface has been either configured
+or unconfigured.
 
 [=TOPICS]
 .su H50
@@ -1026,10 +1031,15 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.. .. ----------------------------------------
+.. .3 Unreleased version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
+
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 1.10
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_110
 .
 _*New:*_
 .ul

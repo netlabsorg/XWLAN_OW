@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.33 2004-11-24 21:31:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.34 2004-11-25 20:30:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -33,6 +33,7 @@ Funktionen:
 - automatische Verbindungssuche beim Start
 - automatische Generierung von WEP-SchlÅsseln
 - [.IDPNL_HOTSPOT AufspÅren] von îffentlichen Wireless LANs
+- AusfÅhren eines [.IDPNL_SCRIPT Scripts] bei Verbindungsauf- und abbau
 
 Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
 verfÅgbar. Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder hîher
@@ -331,6 +332,8 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 = wÑhlen Sie diese Option, damit [=TITLE] bei Verbindungsaufbau
   und Verbindungsabbau ein [.IDPNL_SCRIPT_CMD CMD] oder
   [.IDPNL_SCRIPT_REXX REXX] Skript ausfÅhrt
+  (nach der Konfiguration oder Dekonfiguration der
+  TCP/IP-Schnittstelle)
 - [=IDT_IDTXT_SCRIPTPATH]
 = gibt den Pfad fÅr Scriptdateien an. Die Existenz des
   angegebenen Verzeichnisses wird nicht ÅberprÅft.
@@ -650,6 +653,9 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
 [=TITLE] kann ein Skript (einfaches CMD Skripts oderr REXX) bei erfolgtem
 Verbindungsaufbau oder -abbau ausfÅhren, um benutzerdefinierte Aktionen
 fÅr Ihre Wireless LAN-Verbindungen zu verarbeiten.
+
+Dieses Skript wird ausgefÅhrt, nachdem die TCP/IP-Schnittstelle
+konfiguriert bwz. dekonfiguriert wurde.
 
 [=TOPICS]
 .su H50
@@ -1058,10 +1064,15 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
+.. .. ----------------------------------------
+.. .3 Unverîffentlichte Version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
+
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 1.10
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_110
 .
 _*Neu:*_
 .ul
