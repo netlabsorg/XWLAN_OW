@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.5 2004-12-30 20:32:49 cla Exp $
+# $Id: makefile,v 1.6 2005-01-02 00:03:08 cla Exp $
 #
 # ===========================================================================
 #
@@ -91,12 +91,20 @@ ALL:
 
 VIEW: SHOW
 
+VIEWINF: SHOWINF
+
 !ifdef NLS
 SHOW: BUILD
    start view $(TARGET) $(PANEL)
+
+SHOWINF: SHOW
 !else
 SHOW:
   @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo ALL  TYPE=HLP NLS=%%a CALLED=1
+  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
+  @echo $(ENDMSG)
+
+SHOWINF:
   @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 !endif
