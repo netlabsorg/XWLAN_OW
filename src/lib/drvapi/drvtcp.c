@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.10 2004-10-26 23:45:08 cla Exp $
+* $Id: drvtcp.c,v 1.11 2004-10-27 10:09:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -294,6 +294,9 @@ do
    // release lease
    _releaseDhcpLease( ulInterface);
 
+   // start client daemon
+   _executeCommand( "detach dhcpcd");
+
    // request DHCP lease
    _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
 
@@ -445,11 +448,6 @@ do
 
    // interface is available
    fResult = (strcmp( szLabel, "0.0.0.0") > 0);
-
-   if (!fResult)
-      {
-      DPRINTF_IPCONFIG(( "-- lan%u configuration incomplete\n", ulInterface));
-      }
 
    } while (FALSE);
 
