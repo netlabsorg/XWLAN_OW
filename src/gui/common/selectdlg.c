@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.11 2004-11-04 20:30:53 cla Exp $
+* $Id: selectdlg.c,v 1.12 2004-11-08 21:51:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -139,6 +139,13 @@ switch(msg)
 
       // fill the listbox
       _fillProfileListbox( hwnd);
+
+      // create help instance
+      if (psdd->pszHelpLibrary)
+         {
+         LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+         WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
+         }
 
       // ecexute control code for buttons
       SELECTEDLBITEM( hwnd, IDLBX_SELECTPROFILE);
@@ -521,6 +528,14 @@ switch(msg)
    case WM_HELP:
       WtkDisplayHelpPanel( hwnd, IDPNL_PROFILE);
       return (MRESULT) 0;
+      break;
+
+   // -------------------------------
+
+   case WM_DESTROY:
+      // destroy help instance
+      if (psdd->pszHelpLibrary)
+         WtkDestroyHelpInstance( hwnd);
       break;
 
    } // switch(msg)

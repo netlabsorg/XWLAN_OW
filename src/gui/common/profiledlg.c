@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.9 2004-11-04 20:22:41 cla Exp $
+* $Id: profiledlg.c,v 1.10 2004-11-08 21:51:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -753,9 +753,12 @@ do
    ni.pfnwcmdSave       = _saveGuiValues;
    ni.pfnwcmdRestore    = _restoreGuiValues;
    ni.pfnwcmdDefault    = _defaultGuiValues;
-   ni.pszHelpLibrary    = ppdd->pszHelpLibrary;
    ni.fUndoAllPages     = FALSE;
    ni.fDefaultAllPages  = FALSE;
+
+   // do not create a help instance, this would destroy
+   // the help instance of the calling dialog
+   // ni.pszHelpLibrary    = ppdd->pszHelpLibrary;
 
    ulResult = WtkNotebookDlg( &ni);
 

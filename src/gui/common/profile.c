@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.11 2004-11-04 20:57:12 cla Exp $
+* $Id: profile.c,v 1.12 2004-11-08 21:51:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,8 @@
 
 typedef struct _COPYPRFDLG {
    HPOINTER       hptrSysIcon;
+   HMODULE        hmodResource;
+   PSZ            pszHelpLibrary;
    CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } COPYPRFDLG, *PCOPYPRFDLG;
 
@@ -493,6 +495,7 @@ static MRESULT EXPENTRY _NewProfileNameDlgProc( HWND hwnd, ULONG msg, MPARAM mp1
          BOOL           fResult;
          APIRET         rc;
 
+         CHAR           szHelpTitle[ 64];
          PCOPYPRFDLG    pcpd = WinQueryWindowPtr( hwnd, QWL_USER);
 
 switch (msg)
@@ -511,6 +514,13 @@ switch (msg)
 
       // set sysmenu icon
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) pcpd->hptrSysIcon, 0L);
+
+      // create help instance
+      if (pcpd->pszHelpLibrary)
+         {
+         LOADSTRING( pcpd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+         WtkCreateHelpInstance( hwnd, szHelpTitle, pcpd->pszHelpLibrary);
+         }
 
       SETTEXTLIMIT( hwnd, IDENT_NEWPRFNAME, pcpd->szProfileName);
       SETFOCUS( hwnd, IDENT_NEWPRFNAME);
@@ -554,6 +564,14 @@ switch (msg)
       return (MRESULT) 0;
       break;
 
+   // -------------------------------
+
+   case WM_DESTROY:
+      // destroy help instance
+      if (pcpd->pszHelpLibrary)
+         WtkDestroyHelpInstance( hwnd);
+      break;
+
    } //switch (msg)
 
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
@@ -562,7 +580,8 @@ return WinDefDlgProc(hwnd,msg,mp1,mp2);
 // --------------------------------------------------------------------------
 
 ULONG CopyProfileDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
-                         HPOINTER hptrSysIcon, PSZ pszBuffer, ULONG ulBuflen)
+                         PSZ pszHelpLibrary, HPOINTER hptrSysIcon,
+                         PSZ pszBuffer, ULONG ulBuflen)
 {
          ULONG          ulResult = DID_ERROR;
          COPYPRFDLG     cpd;
@@ -576,7 +595,9 @@ do
 
    // launch dialog
    memset( &cpd, 0, sizeof( COPYPRFDLG));
-   cpd.hptrSysIcon = hptrSysIcon;
+   cpd.hptrSysIcon    = hptrSysIcon;
+   cpd.hmodResource   = hmodResource;
+   cpd.pszHelpLibrary = pszHelpLibrary;
    ulResult = WinDlgBox( hwndOwner, hwndParent, _NewProfileNameDlgProc, hmodResource, IDDLG_NEWPROFILE, &cpd);
    if (ulResult != DID_OK)
       break;

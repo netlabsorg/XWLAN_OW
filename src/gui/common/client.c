@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.65 2004-11-08 20:22:40 cla Exp $
+* $Id: client.c,v 1.66 2004-11-08 21:51:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -1308,7 +1308,6 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
          CHAR           szResMask[ _MAX_PATH];
          CHAR           szHlpMask[ _MAX_PATH];
          CHAR           szInfMask[ _MAX_PATH];
-         CHAR           szHelpTitle[ 64];
 
 do
    {
@@ -1367,10 +1366,6 @@ do
    // load bitmaps and strings
    LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
-
-   // create help instance
-   LOADSTRING( pcd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
-   WtkCreateHelpInstance( hwnd, szHelpTitle, pcd->szHelpLibrary);
 
    // load icon
    pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
@@ -1966,7 +1961,7 @@ switch (ulCommandId)
                PROFILEDATA    pdTmp;
                CHAR           szNewProfileName[  PROFILE_NAME_MAXLEN + 1];
 
-      if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource,
+      if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource, pcd->szHelpLibrary,
                              pcd->hptrSysIcon, szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
          {                     
          // create copy of hotspot profile
@@ -2261,16 +2256,12 @@ if (pcd)
    // destroy bitmap resources
    ReleaseStatusResources();
 
-   // destroy help instance
-   WtkDestroyHelpInstance( hwnd);
-
    // close driver
    rc = WLanCloseDriver( pcd->hfileDriver);
 
    // release exclusive access
    _releaseExclusiveAccess( pcd->hevDriverAccess);
    _releaseExclusiveAccess( pcd->hevProfilesAccess);
-
    }
 
 return TRUE;
