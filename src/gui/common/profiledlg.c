@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.15 2004-12-03 20:35:31 cla Exp $
+* $Id: profiledlg.c,v 1.16 2005-02-25 19:55:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -941,6 +941,7 @@ do
             break;
          }
 
+      anpi[ i].cbFix              = sizeof( NOTEBOOKPAGEINFO);
       anpi[ i].ulDlgResId        = aulPageId[ i];
       anpi[ i].usPageStyle       = ulMajorStyle | BKA_AUTOPAGESIZE;
       anpi[ i].usPageOrder       = BKA_LAST;
@@ -957,6 +958,7 @@ do
    // prepare notebook
    memset( &ni, 0, sizeof( ni));
 
+   ni.cbFix             = sizeof( NOTEBOOKINFO);
    ni.hwndParent        = HWND_DESKTOP;
    ni.hwndOwner         = hwndOwner;
    ni.ulDlgResId        = IDDLG_PROFILE;
