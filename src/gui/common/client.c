@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.18 2004-10-19 14:08:44 cla Exp $
+* $Id: client.c,v 1.19 2004-10-19 14:17:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -335,7 +335,7 @@ do
       break;
 
    // always configure if manual configuration selected
-   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
+   if (ptcd->ulCfgType != WLAN_TCPCFG_DHCP)
       break;
 
    // get last label
@@ -381,7 +381,7 @@ do
       break;
 
    // don't store for manual configuration
-   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY)
+   if (pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP)
       break;
 
    // get current label
@@ -690,7 +690,6 @@ do
 
 return;
 }
-
 
 // --------------------------------------------------------------------------
 
