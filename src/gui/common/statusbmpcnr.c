@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.4 2005-01-24 22:48:23 cla Exp $
+* $Id: statusbmpcnr.c,v 1.5 2005-01-24 23:11:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -443,6 +443,50 @@ switch (msg)
       return (MRESULT) TRUE;
       }
       break; // case WM_INITDLG:
+
+   // -------------------------------
+
+   case WM_CONTROL:
+      if (SHORT2FROMMP( mp1) == CN_SCROLL)
+         {
+         switch (SHORT1FROMMP( mp1))
+            {
+            case IDCNR_CURRENTSET:
+            case IDCNR_NEWSET:
+               {
+
+            static      BOOL           fScrollActive = FALSE;
+                        ULONG          ulOtherContainer;
+                        PNOTIFYSCROLL  pns = PVOIDFROMMP( mp2);
+
+               // check parms
+               if (!pns)
+                  break;
+
+               // don't scroll if other container sent this message
+               if (fScrollActive)
+                  break;
+
+               // clear all flags except required ones
+               pns->fScroll &= (CMA_HORIZONTAL | CMA_VERTICAL);
+
+               // act on other container
+               ulOtherContainer = (SHORT1FROMMP( mp1) == IDCNR_CURRENTSET) ?
+                                  IDCNR_NEWSET :
+                                  IDCNR_CURRENTSET;
+
+               // let it (sc)roll ;-)
+               fScrollActive = TRUE;
+               WinSendDlgItemMsg( hwnd, ulOtherContainer,
+                                  CM_SCROLLWINDOW,
+                                  MPFROMLONG( pns->fScroll),
+                                  MPFROMLONG( pns->lScrollInc));
+               fScrollActive = FALSE;
+               }
+               break;
+            }
+         }
+      break; // case WM_CONTROL:
 
    // -------------------------------
 
