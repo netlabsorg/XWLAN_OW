@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.12 2004-10-31 01:03:29 cla Exp $
+* $Id: commondeu.rch,v 1.13 2004-10-31 15:19:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -194,6 +194,7 @@
 #define IDT_IDSTR_STATUS_CONFIGURING        "IP-Schnittstelle wird konfiguriert"
 #define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor bereits aktiv!"
 #define IDT_IDSTR_STATUS_IPDISABLED         "IP-Schnittstelle ist deaktiviert"
+#define IDT_IDSTR_STATUS_SCRIPT             "Script wird ausgefÅhrt..."
 
 
 #endif // COMMONDEU_RCH
