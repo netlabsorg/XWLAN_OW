@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.1 2004-06-21 20:39:23 warped Exp $
+* $Id: profiledlg.c,v 1.2 2004-07-07 17:16:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -544,7 +544,7 @@ static VOID _restoreGuiValues( HWND hwnd, PVOID pvData)
          CHAR           szTmp[ 128];
 
 // reload profile data
-LoadProfile( ppdd->ulProfileNo, &ppdd->pd);
+LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->pd);
 
 switch (ulWindowId)
    {
@@ -576,7 +576,7 @@ switch (ulWindowId)
                ULONG          i;
 
       // load profile data
-      LoadProfile( ppdd->ulProfileNo, &ppdd->pd);
+      LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->pd);
 
       SETSELECTION( hwnd, IDCBX_WEP, ppdd->pd.ed.usEncType);
       WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)ppdd->pd.ed.usTransmitKey, 0);
@@ -767,7 +767,7 @@ do
          strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
 
       // store modified profile
-      SaveProfile( pnd->usProfileNo, &ppdd->pd);
+      SaveLegacyProfile( pnd->usProfileNo, &ppdd->pd);
       ppdd->fChanged = TRUE;
       }
 

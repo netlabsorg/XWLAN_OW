@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.1 2004-06-21 20:39:25 warped Exp $
+* $Id: selectdlg.c,v 1.2 2004-07-07 17:16:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -162,7 +162,7 @@ switch(msg)
       // load all available profiles from the ini file
       for (i = 1; i < WLAN_KEY_COUNT + 1; i++)
          {
-         rc = LoadProfileName( i, szProfileName, sizeof( szProfileName));
+         rc = LoadLegacyProfileName( i, szProfileName, sizeof( szProfileName));
          if (rc == NO_ERROR)
             {
             pszName = szProfileName;
@@ -250,7 +250,7 @@ switch(msg)
                break;
 
             // delete profile and set new status
-            DeleteProfile( psdd->ulSelectedProfileNo);
+            DeleteLegacyProfile( psdd->ulSelectedProfileNo);
             WinSetDlgItemText( hwnd, ulButtonId, szNewProfile);
             psdd->afProfilePresent[ psdd->ulSelectedProfileNo - 1] = FALSE;
 
@@ -276,7 +276,7 @@ switch(msg)
             pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
             pdd.pszInfLibrary   = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed = szUnnamedProfile;
-            LoadProfile( pdd.ulProfileNo, &pdd.pd);
+            LoadLegacyProfile( pdd.ulProfileNo, &pdd.pd);
 
             ulResult = LaunchProfileNotebook( hwnd, &pdd);
 
@@ -324,7 +324,7 @@ switch(msg)
             if (fd.szFullFile[ 0])
                strcat( fd.szFullFile, "\\");
 
-            rc = LoadProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
+            rc = LoadLegacyProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
             if (rc == NO_ERROR)
                _transformFilename( szProfileName);
             strcat( fd.szFullFile, (rc == NO_ERROR) ? szProfileName : "*");
@@ -348,7 +348,7 @@ switch(msg)
                   }
 
                // go and export
-               rc = ExportProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
+               rc = ExportLegacyProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
                if (rc != NO_ERROR)
                   {
                            CHAR           szPromptError[ 256];
@@ -391,7 +391,7 @@ switch(msg)
                strcpy( psdd->szProfilePath, fd.szFullFile);
                strcpy( strrchr( psdd->szProfilePath, '\\'), "");
 
-               rc = ImportProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
+               rc = ImportLegacyProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
                if (rc != NO_ERROR)
                   {
                            CHAR           szPromptError[ 256];
@@ -408,7 +408,7 @@ switch(msg)
                psdd->afProfilePresent[ psdd->ulSelectedProfileNo - 1] = TRUE;
 
                // set title !
-               rc = LoadProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
+               rc = LoadLegacyProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
                if (rc == NO_ERROR)
                   {
                   ulButtonId = IDRBT_PROFILE1 + psdd->ulSelectedProfileNo - 1;

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.1 2004-06-21 20:39:19 warped Exp $
+* $Id: common.h,v 1.2 2004-07-07 17:16:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,7 @@
 #include <init.h>
 #include <pmhelper.h>
 #include <profile.h>
+#include <legacyprf.h>
 #include <selectdlg.h>
 #include <profiledlg.h>
 #include <propertiesdlg.h>

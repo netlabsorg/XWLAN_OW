@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.3 2004-07-02 16:31:12 cla Exp $
+* $Id: client.c,v 1.4 2004-07-07 17:16:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -221,7 +221,7 @@ do
       break;
 
    // load the profile
-   rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
+   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
    if (rc != NO_ERROR)
       break;
 
@@ -722,8 +722,8 @@ do
       break;
 
    // load the profile
-   rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
-   DPRINTF_ACTIVATION(( "%s LoadProfile rc=%u\n", __FUNCTION__, rc));
+   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
+   DPRINTF_ACTIVATION(( "%s LoadLegacyProfile rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
@@ -797,7 +797,7 @@ do
       if (fAutomaticSelection)
          {
          // load profile
-         rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
+         rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
          if (rc == NO_ERROR)
             fProfileIncluded = pdTmp.cfgd.fIncludeInAutoScan;
 
@@ -1006,7 +1006,7 @@ for (i = 1; i < 5; i++)
    {
    ulMenuItem        = IDMEN_PROFILE1 + i - 1;
 
-   if ( LoadProfileName( i, szProfileName, sizeof( szProfileName)) == NO_ERROR)
+   if ( LoadLegacyProfileName( i, szProfileName, sizeof( szProfileName)) == NO_ERROR)
       {
       // entry available
       fEnableItem = TRUE;
@@ -1072,7 +1072,7 @@ switch (ulCommandId)
                      BOOL           fIpInterfaceModified;
    
             // load the profile
-            rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
+            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
             if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
                {
                rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
@@ -1186,7 +1186,7 @@ switch (ulTimerId)
           if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
             {
             // load the profile
-            rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
+            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
             if (rc == NO_ERROR)
                {
                // configure only if the IP interface is not setup already
@@ -1322,7 +1322,7 @@ do
 
    // load profile name
    szProfileName[ 0] = 0;
-   LoadProfileName( pcd->pd.usActiveProfileID, szProfileName, sizeof( szProfileName));
+   LoadLegacyProfileName( pcd->pd.usActiveProfileID, szProfileName, sizeof( szProfileName));
 
    // determine WEP encryption level
    szWep[ 0] = 0;
