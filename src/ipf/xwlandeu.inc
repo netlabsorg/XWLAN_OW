@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.20 2004-11-01 00:03:42 cla Exp $
+.. $Id: xwlandeu.inc,v 1.21 2004-11-04 20:23:10 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -32,7 +32,7 @@ Funktionen:
 - optionale Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit
 - automatische Verbindungssuche beim Start
 - automatische Generierung von WEP-SchlÅsseln
-- [.IDPNL_PUBLICWLANS AufspÅren] von îffentlichen Wireless LANs
+- [.IDPNL_HOTSPOT AufspÅren] von îffentlichen Wireless LANs
 
 Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
 verfÅgbar. Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder hîher
@@ -385,6 +385,38 @@ Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 zeigt Informationen zum Programm an.
 
 .. ----------------------------------------
+.3 ôffentlichen Zugang verwenden
+.. ----------------------------------------
+.an IDPNL_HOTSPOT
+.res 150
+.
+Um îffentliche Wireless LAN-ZugÑnge aufzufinden, wÑhlen Sie den MenÅeintrag
+*[=IDT_IDMEN_HOTSPOT]*. Dies wird Ihrer Wireless LAN-Einheit ermîglichen, 
+zu beliebigen îffentlichen Wireless LANs Verbindung aufzunehmen, die in Reichweite
+sind.
+
+Um zu erfahren, mit welchem îffentlichen Wireless LAN Sie verbunden sind, bewegen
+Sie den Mauszeiger Åber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
+Verbindung haben, wird in der dritten Zeile des Tooltip-Texts angezeigt.
+
+Wenn der [=TITLE] eine Verbindung zu einem îffentlichen Zugang aufgebaut hat,
+kann aus dieser Verbindung Åber den MenÅeintrag
+*[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*
+ein [.IDPNL_HOTSPOT_NEWPROFILE neues Verbindungsprofil erstellt] werden. 
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_NEWPROFILE]
+.. ----------------------------------------
+.an IDPNL_HOTSPOT_NEWPROFILE
+.res 151
+.
+Dieser Dialog ermîglicht es, einen Namen fÅr das Profil zu vergeben,
+welches aus der aktuellen Verbindung zu einem îffentlichen 
+Wireless LAN-Zugang erstellt wird.
+
+Nach erfolgreicher Erstellung des Profils wird dieses aktiviert.
+
+.. ----------------------------------------
 .3 ein Verbindungsprofil editieren
 .. ----------------------------------------
 .an IDPNL_PROFILE
@@ -588,23 +620,6 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   passende Standard-Netzwerkmaske verwendet.
 
 .. ----------------------------------------
-.3 ôffentliche Wireless LANs suchen
-.. ----------------------------------------
-.an IDPNL_PUBLICWLANS
-.
-Um îffentliche Wireless LANs aufzufinden, erstellen und wÑhlen Sie ein 
-Verbindungsprofil aus, worin Sie keine [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION SSID]
-angeben. Dies wird Ihrer Wireless LAN-Einheit ermîglichen, zu beliebigen îffentlichen
-Wireless LANs Verbindung in Reichweite aufzunehmen. Stellen Sie ausserdem sicher,
-dass Sie den korrekten Verbindungstyp
-([=IDT_IDSTR_STATIONMODE_BSS] oder [=IDT_IDSTR_STATIONMODE_ADHOC]) einstellen
-und die [.IDPNL_PROFILEPROPERTIES_PAGESECURITY VerschlÅsselung] ausschalten.
-
-Um zu erfahren, mit welchem îffentlichen Wireless LAN Sie verbunden sind, bewegen
-Sie den Mauszeiger Åber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
-Verbindung haben, wird in der dritten Zeile des Tooltip-Texts angezeigt.
-
-.. ----------------------------------------
 .3 Verwendung von VerschlÅsselung in Wireless LANs
 .. ----------------------------------------
 .an IDPNL_SECURITY
@@ -789,7 +804,7 @@ _*Behobene Fehler:*_
   - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
   - [.IDPNL_EXEOPTIONS]: Hinweis auf die neue Funktion zur vergrîsserten Anzeige des [=TITLE] hinzugefÅgt
-  - [.IDPNL_PUBLICWLANS]: Information Åber das AufspÅren von îffentlichen Wireless LANs hinzugefÅgt
+  - [.IDPNL_HOTSPOT]: Information Åber das AufspÅren von îffentlichen Wireless LANs hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.02

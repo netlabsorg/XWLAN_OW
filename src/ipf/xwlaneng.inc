@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.22 2004-11-01 00:03:42 cla Exp $
+.. $Id: xwlaneng.inc,v 1.23 2004-11-04 20:23:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -32,7 +32,7 @@ following features:
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic connection scan on startup
 - automatic generation of WEP keys
-- [.IDPNL_PUBLICWLANS detection] of public Wireless LANs
+- [.IDPNL_HOTSPOT detection] of public Wireless LANs
 
 The [=TITLE] is available both as a XCenter Widget as well as a standalone program.
 If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
@@ -380,6 +380,36 @@ This page of the [=TITLE] properties notebook
 displays program information.
 
 .. ----------------------------------------
+.3 Detecting public Wireless LANs
+.. ----------------------------------------
+.an IDPNL_HOTSPOT
+.res 150
+.
+In order to detect a public acces point to a Wireless LAN (public hotspot), select 
+the menu item *[=IDT_IDMEN_HOTSPOT]*. This will allow your Wireless LAN device to
+connect to any public Wireless LAN available in range.
+
+In order to find out to which public Wireless LAN you are currently connected
+with that profile, move the mouse over the [=TITLE]. The *SSID* of the 
+Wireless LAN connected to is displayed within the third line of the tooltip text.
+
+If [=TITLE] established a connection to a public hotspot, a new
+[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created} from 
+this connection by selecting the menu item
+*[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_NEWPROFILE]
+.. ----------------------------------------
+.an IDPNL_HOTSPOT_NEWPROFILE
+.res 151
+.
+This dialog allows to give a name to the profile, which is to be created
+from a current connection to a public Wireless LAN.
+
+The new profile will be activated after having been created successfully.
+
+.. ----------------------------------------
 .3 Edit a connection profile
 .. ----------------------------------------
 .an IDPNL_PROFILE
@@ -568,23 +598,6 @@ determines the TCP/IP configuration properties:
   is used.
 
 .. ----------------------------------------
-.3 Detecting public Wireless LANs
-.. ----------------------------------------
-.an IDPNL_PUBLICWLANS
-.
-In order to detect any public Wireless LAN, create and then select 
-a connection profile with no [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION SSID] set.
-This will allow the Wireless LAN device to connect to any public Wireless LAN
-available in range. Make sure that you also select the correct 
-connection type
-([=IDT_IDSTR_STATIONMODE_BSS] oder [=IDT_IDSTR_STATIONMODE_ADHOC]) and disable
-[.IDPNL_PROFILEPROPERTIES_PAGESECURITY encryption].
-
-In order to find out to which public Wireless LAN you are currently connected
-with that profile, move the mouse over the [=TITLE]. The *SSID* of the 
-Wireless LAN connected to is displayed within the third line of the tooltip text.
-
-.. ----------------------------------------
 .3 Using encryption in Wireless LANs
 .. ----------------------------------------
 .an IDPNL_SECURITY
@@ -759,7 +772,7 @@ _*Fixed:*_
   - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
   - [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
-  - [.IDPNL_PUBLICWLANS]: Added information on detection of public Wireless LANs
+  - [.IDPNL_HOTSPOT]: Added information on detection of public Wireless LANs
 
 .. ----------------------------------------
 .3 Version 1.02
