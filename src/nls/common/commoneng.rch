@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.12 2004-10-31 15:19:40 cla Exp $
+* $Id: commoneng.rch,v 1.13 2004-11-01 00:03:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,7 @@
 #define IDT_IDPBS_EXPORTPROFILE             "~Export..."
 #define IDT_IDPBS_GENERATE                  "~Generate..."
 #define IDT_IDPBS_MOREINFO                  "~Details..."
+#define IDT_IDPBS_BROWSE                    "~Browse"
 
 // ---------------- dialog resource strings for selecton dialog
 
@@ -73,16 +74,21 @@
 #define IDT_IDTXT_SCANINTERVAL              "Interval between profile changes in secs."
 #define IDT_IDTXT_SCANRETRIES               "Amount of retries"
 
-#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"
-#define IDT_IDGRP_MASELECT                  "Mouse Action Properties"
-#define IDT_IDTXT_MB1DBLCLICK               "Action on Double-click of Button 1"
-
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Selection of TCP/IP interface"
 #define IDT_IDTXT_IPINTERFACE               "TCP/IP interface to use"
 #define IDT_IDTXT_IPWARNING                 "Warning: when using IP configuration within " __PROGNAME__ ", no other " \
                                             "TCP/IP interface than used by the selected "    \
                                             "Wireless LAN device must be specified!"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Scripts"
+#define IDT_IDGRP_SCRIPT                    "Script Properties"
+#define IDT_IDCHB_ENABLESCRIPTS             "activate scripts"
+#define IDT_IDTXT_SCRIPTPATH                "Path for script files"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"
+#define IDT_IDGRP_MASELECT                  "Mouse Action Properties"
+#define IDT_IDTXT_MB1DBLCLICK               "Action on Double-click of Button 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Errorhandling"
 #define IDT_IDGRP_NOTIFYSETUP               "Error Notification"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.13 2004-10-31 15:19:39 cla Exp $
+* $Id: commondeu.rch,v 1.14 2004-11-01 00:03:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,7 @@
 #define IDT_IDPBS_EXPORTPROFILE             "~Exportieren..."
 #define IDT_IDPBS_GENERATE                  "~Generieren..."
 #define IDT_IDPBS_MOREINFO                  "~Details..."
+#define IDT_IDPBS_BROWSE                    "~Suchen"
 
 // ---------------- dialog resource strings for selecton dialog
 
@@ -73,16 +74,21 @@
 #define IDT_IDTXT_SCANINTERVAL              "Intervall zwischen Umschalten der Profile in Sek."
 #define IDT_IDTXT_SCANRETRIES               "Anzahl der Wiederholungen"
 
-#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mausaktionen"
-#define IDT_IDGRP_MASELECT                  "Einstellungen fÅr Mausaktionen"
-#define IDT_IDTXT_MB1DBLCLICK               "Aktion fÅr Doppelklick Mausknopf 1"
-
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Auswahl der TCP/IP-Schnittstelle"
 #define IDT_IDTXT_IPINTERFACE               "Zu verwendende TCP/IP-Schnittstelle"
 #define IDT_IDTXT_IPWARNING                 "Warnung: Wenn in " __PROGNAME__ " die TCP/IP-Konfiguration verwendet wird, " \
                                             "darf keine andere TCP/IP-Schnittstelle ausgewÑhlt werden als diese, " \
                                             "die von der Wireless LAN-Einheit verwendet wird!"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Scripts"
+#define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Scripts"
+#define IDT_IDCHB_ENABLESCRIPTS             "Scripts aktivieren"
+#define IDT_IDTXT_SCRIPTPATH                "Pfad fÅr Scriptdateien"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mausaktionen"
+#define IDT_IDGRP_MASELECT                  "Einstellungen fÅr Mausaktionen"
+#define IDT_IDTXT_MB1DBLCLICK               "Aktion fÅr Doppelklick Mausknopf 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Fehlerbehandlung"
 #define IDT_IDGRP_NOTIFYSETUP               "Fehlerbenachrichtigung"

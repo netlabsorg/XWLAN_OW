@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.19 2004-10-19 14:00:42 cla Exp $
+.. $Id: xwlandeu.inc,v 1.20 2004-11-01 00:03:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -280,10 +280,52 @@ des Treibers an:
   die die vorhandenen Wireless LAN Einheiten steuern.
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP
+.res 103
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
+
+Der [=TITLE] kann diese TCP/IP-Schnittstelle konfigurieren, wenn
+die Verbindung fÅr ein Verbindungsprofil hergestellt wurde. HierfÅr
+muss in dem entsprechenden Verbindungsprofil auf der Seite
+fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
+des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
+
+.at fc=red
+[=NOTE]
+.ul compact
+.. - Die TCP/IP-Schnittstelle kann nur dann manuell ausgewÑhlt werden,
+..   wenn eine veraltete Version des Einheitentreibers verwendet wird,
+..   die nicht in der Lage ist, dem [=TITLE] mitzuteilen, welche
+..   TCP/IP-Schnittstelle mit der Wireless LAN-Einheit verbunden ist.
+..   Ansonsten wird die richtige Schnittstelle automatisch ausgewÑhlt
+..   und kann nicht verÑndert werden.
+- Seien Sie vorsichtig, wenn Sie die TCP/IP-Schnittstelle manuell
+  auswÑhlen. Wenn Sie die falsche Schnittstelle auswÑhlen, kann deren
+  Konfiguration durch den [=TITLE] zur Unterbrechung von Verbindungen
+  Åber andere TCP/IP-Schnittstellen als die der Wireless LAN-Einheit fÅhren.
+- Aus SicherheitsgrÅnden wird als Standardwert die TCP/IP-Schnittstelle mit der
+  hîchsten Nummer, die verfÅgbar ist, konfiguriert, damit nicht eine existierende
+  Schnittstelle falsch konfiguriert wird.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGESCRIPT
+.res 105
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Scriptingeigenschaften fÅr das Widget fest:
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEMOUSE
-.res 103
+.res 106
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Mausaktionen fÅr das Widget fest:
@@ -316,43 +358,10 @@ legt die Mausaktionen fÅr das Widget fest:
 .at fc
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
-.. ----------------------------------------
-.an IDPNL_PROPERTIES_PAGETCPIP
-.res 104
-.
-Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-legt die TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
-
-Der [=TITLE] kann diese TCP/IP-Schnittstelle konfigurieren, wenn
-die Verbindung fÅr ein Verbindungsprofil hergestellt wurde. HierfÅr
-muss in dem entsprechenden Verbindungsprofil auf der Seite
-fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
-des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
-
-.at fc=red
-[=NOTE]
-.ul compact
-.. - Die TCP/IP-Schnittstelle kann nur dann manuell ausgewÑhlt werden,
-..   wenn eine veraltete Version des Einheitentreibers verwendet wird,
-..   die nicht in der Lage ist, dem [=TITLE] mitzuteilen, welche
-..   TCP/IP-Schnittstelle mit der Wireless LAN-Einheit verbunden ist.
-..   Ansonsten wird die richtige Schnittstelle automatisch ausgewÑhlt
-..   und kann nicht verÑndert werden.
-- Seien Sie vorsichtig, wenn Sie die TCP/IP-Schnittstelle manuell
-  auswÑhlen. Wenn Sie die falsche Schnittstelle auswÑhlen, kann deren
-  Konfiguration durch den [=TITLE] zur Unterbrechung von Verbindungen
-  Åber andere TCP/IP-Schnittstellen als die der Wireless LAN-Einheit fÅhren.
-- Aus SicherheitsgrÅnden wird als Standardwert die TCP/IP-Schnittstelle mit der
-  hîchsten Nummer, die verfÅgbar ist, konfiguriert, damit nicht eine existierende
-  Schnittstelle falsch konfiguriert wird.
-.at
-
-.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEERROR
-.res 105
+.res 107
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt fest, wie der Anwender Åber Fehler benachrichtigt wird:

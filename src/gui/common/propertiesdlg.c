@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.9 2004-10-31 23:24:30 cla Exp $
+* $Id: propertiesdlg.c,v 1.10 2004-11-01 00:03:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -425,6 +425,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
                                         IDDLG_PROPERTIES_PAGETCPIP,
+                                        IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
                                         IDDLG_PROPERTIES_PAGEINFO};
@@ -432,6 +433,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
                                         IDPNL_PROPERTIES_PAGETCPIP,
+                                        IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
                                         IDPNL_PROPERTIES_PAGEINFO};

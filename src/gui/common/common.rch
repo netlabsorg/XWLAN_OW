@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.10 2004-10-28 15:55:24 cla Exp $
+* $Id: common.rch,v 1.11 2004-11-01 00:03:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,7 @@
 #define IDPBS_EXPORTPROFILE            0x100B
 #define IDPBS_GENERATE                 0x100C
 #define IDPBS_MOREINFO                 0x100D
+#define IDPBS_BROWSE                   0x100E
 
 // ---------------- dialog resource ids for selecton dialog
 
@@ -84,21 +85,29 @@
 #define IDTXT_DEVCAP                   0x3206
 #define IDSTA_DEVCAP                   0x3207
 
-#define IDDLG_PROPERTIES_PAGEMOUSE     0x3300
-#define IDGRP_MASELECT                 0x3301
-#define IDTXT_MB1DBLCLICK              0x3302
-#define IDCBX_MB1DBLCLICK              0x3303
+#define IDDLG_PROPERTIES_PAGETCPIP     0x3300
+#define IDGRP_TCPIPSELECT              0x3301
+#define IDTXT_IPINTERFACE              0x3302
+#define IDCBX_IPINTERFACE              0x3303
+#define IDTXT_IPWARNING                0x3304
 
-#define IDDLG_PROPERTIES_PAGETCPIP     0x3400
-#define IDGRP_TCPIPSELECT              0x3401
-#define IDTXT_IPINTERFACE              0x3402
-#define IDCBX_IPINTERFACE              0x3403
-#define IDTXT_IPWARNING                0x3404
+#define IDDLG_PROPERTIES_PAGETCPIP2    0x3400
 
-#define IDDLG_PROPERTIES_PAGEERROR     0x3500
-#define IDGRP_NOTIFYSETUP              0x3501
-#define IDCHB_BEEPPROFILEERR           0x3502
-#define IDCHB_BEEPCONFIGERR            0x3503
+#define IDDLG_PROPERTIES_PAGESCRIPT    0x3500
+#define IDGRP_SCRIPT                   0x3501
+#define IDCHB_ENABLESCRIPTS            0x3502
+#define IDTXT_SCRIPTPATH               0x3503
+#define IDENT_SCRIPTPATH               0x3504
+
+#define IDDLG_PROPERTIES_PAGEMOUSE     0x3600
+#define IDGRP_MASELECT                 0x3601
+#define IDTXT_MB1DBLCLICK              0x3602
+#define IDCBX_MB1DBLCLICK              0x3603
+
+#define IDDLG_PROPERTIES_PAGEERROR     0x3700
+#define IDGRP_NOTIFYSETUP              0x3701
+#define IDCHB_BEEPPROFILEERR           0x3702
+#define IDCHB_BEEPCONFIGERR            0x3703
 
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01

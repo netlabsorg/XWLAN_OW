@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.21 2004-10-19 14:00:42 cla Exp $
+.. $Id: xwlaneng.inc,v 1.22 2004-11-01 00:03:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -276,10 +276,51 @@ well as capabilities of the driver:
   the Wireless LAN devices in the system
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP
+.res 103
+.
+This page of the [=TITLE] properties notebook
+determines the TCP/IP interface to be used
+with the Wireless LAN device.
+
+The [=TITLE] may configure this TCP/IP interface, if a connection
+could be established for a given connection profile. For that
+the configuration must be activated on the page for the
+[.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
+within the properties notebook for this connection profile.
+
+.at fc=red
+[=NOTE]
+.ul compact
+.. - The TCP/IP interface must be selected only, if an outdated version of
+..   the Wireless LAN device driver is used that is not capable
+..   of reporting, which TCP/IP interface is attached to the
+..   Wireless LAN device. Otherwise the correct interface is
+..   determined automatically and cannot be changed
+- Take caution when selecting the TCP/IP interface manually. If you
+  select the wrong interface, letting the [=TITLE] configure it
+  may lead to non-functional TCP/IP connections on other
+  TCP/IP interfaces than the one attached to the Wireless LAN device.
+- For security the TCP/IP interface with the highest number available in the system
+  is cnfigured as default, in order to not misconfigure an existing interface.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGESCRIPT
+.res 105
+.
+This page of the [=TITLE] properties notebook
+determines the scripting properties for the widget:
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEMOUSE
-.res 103
+.res 106
 .
 This page of the [=TITLE] properties notebook
 determines the mouse actions for the widget:
@@ -311,42 +352,10 @@ determines the mouse actions for the widget:
 .at fc
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
-.. ----------------------------------------
-.an IDPNL_PROPERTIES_PAGETCPIP
-.res 104
-.
-This page of the [=TITLE] properties notebook
-determines the TCP/IP interface to be used
-with the Wireless LAN device.
-
-The [=TITLE] may configure this TCP/IP interface, if a connection
-could be established for a given connection profile. For that
-the configuration must be activated on the page for the
-[.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
-within the properties notebook for this connection profile.
-
-.at fc=red
-[=NOTE]
-.ul compact
-.. - The TCP/IP interface must be selected only, if an outdated version of
-..   the Wireless LAN device driver is used that is not capable
-..   of reporting, which TCP/IP interface is attached to the
-..   Wireless LAN device. Otherwise the correct interface is
-..   determined automatically and cannot be changed
-- Take caution when selecting the TCP/IP interface manually. If you
-  select the wrong interface, letting the [=TITLE] configure it
-  may lead to non-functional TCP/IP connections on other
-  TCP/IP interfaces than the one attached to the Wireless LAN device.
-- For security the TCP/IP interface with the highest number available in the system
-  is cnfigured as default, in order to not misconfigure an existing interface.
-.at
-
-.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEERROR
-.res 105
+.res 107
 .
 This page of the [=TITLE] properties notebook
 determines how the user is notified of errors:
