@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.7 2004-07-08 20:16:54 cla Exp $
+* $Id: client.c,v 1.8 2004-07-08 20:46:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -770,8 +770,6 @@ BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
          USHORT         usOldProfileID;
 
          LEGACYPRFDATA  lpdTmp;
-         BOOL           fProfileIncluded = FALSE;
-
 
 do
    {
@@ -792,15 +790,15 @@ do
       if (pcd->pd.usActiveProfileID == usOldProfileID)
          break;
 
+      // check if profile is available
+      rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
+      if (rc != NO_ERROR)
+         continue;
+
       // if this is an automatic selection by startup scan
       // check if this profile is included in the scan
       if (fAutomaticSelection)
          {
-         // load profile
-         rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
-         if (rc == NO_ERROR)
-            fProfileIncluded = lpdTmp.cfgd.fIncludeInAutoScan;
-
          // check for retries - if all done, exit scan
          if (pcd->usFirstProfileID ==  pcd->pd.usActiveProfileID)
             {
@@ -813,7 +811,7 @@ do
                }
             }
 
-         if (!fProfileIncluded)
+         if (!lpdTmp.cfgd.fIncludeInAutoScan)
             continue;
          }
 
