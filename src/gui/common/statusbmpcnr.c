@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.15 2005-01-30 22:42:08 cla Exp $
+* $Id: statusbmpcnr.c,v 1.16 2005-01-31 22:31:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,7 @@ typedef struct _STATBMPDLG {
    PSTATUSBITMAPFILELIST psbflNew;
    // control part
    BOOL           fScrollActive;
+   HACCEL         haccel;
 } STATBMPDLG, *PSTATBMPDLG;
 
 typedef struct _BMPRECORDCORE
@@ -551,6 +552,13 @@ switch (msg)
          break;
          }
 
+      // load accel table (why the hell does the FCF_ACCELTABLE in the
+      // dialog template not do this ???)
+      psbd->haccel = WinLoadAccelTable( CURRENTHAB, psbd->hmodResource, IDDLG_STATUSBMP);
+      printf( "acceltable %u\n", psbd->haccel);
+      if (psbd->haccel)
+         WinSetAccelTable( CURRENTHAB, psbd->haccel, hwnd);
+
       // set sysmenu icon
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psbd->hptrSysIcon, 0L);
 
@@ -701,21 +709,42 @@ switch (msg)
 
       switch (LONGFROMMP( mp1))
          {
-         case IDPBS_APPLY:
+         case IDCMD_SELECTALL:
             {
-                  ULONG         i;
-                  PRECORDCORE    prec;
-                  PBMPRECORDCORE pbrec;
-                  PSZ            pszSource;
-                  PSZ            pszTarget;
+                     ULONG          i;
+                     PBMPRECORDCORE pbrec;
+                     PBMPRECORDCORE pbrecSelected;
 
             // get recordcore base pointer
-            prec = WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+            pbrec = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
+                                                       0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+            // get first selected record
+            pbrecSelected = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORDEMPHASIS, 
+                                                              MPFROMLONG( CMA_FIRST), 
+                                                              MPFROMLONG( CRA_SELECTED));
+            // (de)select all if (not) selected
+            while (pbrec)
+               {
+               WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_SETRECORDEMPHASIS, 
+                                  MPFROMP( pbrec), MPFROM2SHORT( (pbrecSelected == NULL), CRA_SELECTED));
 
-            // check all records, transfwe
-            // are passed back
-            for (i = 0, pbrec = (PBMPRECORDCORE) prec,
-                    pszTarget = (PSZ)psbd->psbflNew;
+               pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord;
+               }
+            }
+            break;
+
+         case IDPBS_APPLY:
+            {
+                     ULONG         i;
+                     PBMPRECORDCORE pbrec;
+                     PSZ            pszSource;
+                     PSZ            pszTarget;
+
+            // get recordcore base pointer
+            pbrec = (PBMPRECORDCORE) WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
+                                                        0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+            // apply selected ones
+            for (i = 0, pszTarget = (PSZ)psbd->psbflNew;
                  i < STATUS_NAMECOUNT;
                  i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord,
                     pszTarget += _MAX_PATH)
@@ -772,6 +801,10 @@ switch (msg)
       // deinitialize containers
       _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET);
       _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET);
+
+      // destroy accel table
+      if (psbd->haccel)
+         WinDestroyAccelTable( psbd->haccel);
 
       break; // case WM_DESTROY:
 

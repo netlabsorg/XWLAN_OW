@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.rch,v 1.1 2005-01-23 15:30:29 cla Exp $
+* $Id: statusbmpcnr.rch,v 1.2 2005-01-31 22:31:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -27,7 +27,11 @@
 // ---------------- dialog resource ids for buttons used by this dialog
 //                  more pushbuttons see common.rch
 
-#define IDPBS_APPLY                    0x1100
+#define IDPBS_APPLY                         0x1100
+
+// ---------------- dialog resource ids for command items
+
+#define IDCMD_SELECTALL                     0x1200
 
 // ---------------- dialog resource ids for this dialog
 
@@ -60,6 +64,7 @@
 #define IDSTR_TITLE_RESOURCE                0x6103
 
 #define IDSTR_DEFAULTSOURCE                 0x6200
+
 
 #endif // STATUSBMPCNR_RCH
 
