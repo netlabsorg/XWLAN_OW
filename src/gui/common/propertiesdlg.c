@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.6 2004-10-28 16:33:26 cla Exp $
+* $Id: propertiesdlg.c,v 1.7 2004-10-28 20:47:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -158,6 +158,10 @@ switch (ulWindowId)
          ENABLEWINDOW( hwnd, IDTXT_DEVVERSION, FALSE);
          ENABLEWINDOW( hwnd, IDTXT_DEVCAP, FALSE);
          }
+
+      // store selection for later undo
+      psdd->ulItemDriver = QUERYSELECTION( hwnd, IDCBX_DRVSELECT, LIT_FIRST);
+
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
@@ -377,6 +381,10 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, psdd->pd.fScanProfilesOnReinsertion);
       DLGSETSPIN( hwnd, IDSPB_SCANINTERVAL, psdd->pd.ulScanIntervalSeconds);
       DLGSETSPIN( hwnd, IDSPB_SCANRETRIES, psdd->pd.ulScanRetries);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDEVSELECT:
+      SETSELECTION( hwnd, IDCBX_DRVSELECT, psdd->ulItemDriver);
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:

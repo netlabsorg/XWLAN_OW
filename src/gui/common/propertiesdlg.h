@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.h,v 1.2 2004-10-27 11:07:14 cla Exp $
+* $Id: propertiesdlg.h,v 1.3 2004-10-28 20:47:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@ typedef struct _PROPERTIESDLGDATA {
 
          BOOL           fDriverChanged;
          CHAR           szNewDriverName[ 20];
+         ULONG          ulItemDriver;
 
          PDRIVERLIST    pdl;
          PROPERTIESDATA pd;
