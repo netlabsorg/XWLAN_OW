@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.25 2005-02-01 21:42:37 cla Exp $
+* $Id: propertiesdlg.c,v 1.26 2005-02-01 21:47:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -244,8 +244,6 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:
-      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
-
       // subclass window and send address of old procedure right away
       WinSendMsg( hwnd, WM_USER_STOREPROC, MPFROMP( WinSubclassWindow( hwnd, _pageSubclassProc)), 0);
       break;
@@ -289,6 +287,10 @@ switch( SHORT1FROMMP( mp1))
 
    case IDPBS_MOREINFO:
       ClientLoadInfFile( psdd->pszInfLibrary, NULL);
+      break;
+
+   case IDPBS_LOADSET:
+      printf( " IDPBS_LOADSET \n");
       break;
        
    case IDCBX_DRVSELECT:
@@ -426,6 +428,7 @@ return;
 
 static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
 {
+         PPROPERTIESDLGDATA  psdd = pvData;
          ULONG             ulWindowId =  WINDOWID(hwnd);
 
 switch (ulWindowId)
@@ -448,6 +451,15 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       SETSELECTION( hwnd, IDCBX_BITMAPSIZE, DEFAULT_BITMAPSTYLE);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDISPLAY2:
+      {
+               STATUSBITMAPFILELIST sbfl;
+
+      memset( &sbfl, 0, sizeof( sbfl));
+      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &sbfl);
+      }
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
@@ -516,6 +528,10 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       SETSELECTION( hwnd, IDCBX_BITMAPSIZE, psdd->pd.ulBitmapStyle);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDISPLAY2:
+      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
