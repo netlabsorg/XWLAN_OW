@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.10 2005-01-16 15:58:15 cla Exp $
+* $Id: status.h,v 1.11 2005-01-23 15:26:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -111,12 +111,14 @@ BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
 BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
                         ULONG ulBitmapSize, BOOL fForceReload);
 
-APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
 
 PSZ GetStatusString( ULONG ulStatus);
 HBITMAP GetSignalBitmap( ULONG ulStatus);
 
 VOID ReleaseStatusResources( VOID);
+
+APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
+BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20);
 
 #endif // STATUS_H
 

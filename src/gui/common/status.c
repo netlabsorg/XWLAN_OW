@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.6 2005-01-16 15:12:01 cla Exp $
+* $Id: status.c,v 1.7 2005-01-23 15:26:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,9 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#define INCL_WTK
+#include <wtk.h>
 
 #include <common.h>
 
@@ -322,8 +325,9 @@ do
 // cleanup
 WinReleasePS( hps);
 
-return rc;
+return fResult;
 }
+
 // --------------------------------------------------------------------------
 
 PSZ GetStatusString( ULONG ulStatus)
@@ -420,7 +424,7 @@ do
       break;
       }
 
-   // get name set
+   // get set name
    rc = _getResValue( hmodResource, ulBaseId, NAME_STATUSBITMAP_SETNAME, 
                       szSetName, sizeof( szSetName));
    if (rc != NO_ERROR)
@@ -450,6 +454,102 @@ do
 if ((rc != NO_ERROR) && (psbs))
    free( psbs);
 if (hmodResource) DosFreeModule( hmodResource);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+         CHAR           szError[ 20];
+         ULONG          ulBaseId;
+         ULONG          ulResId;
+
+         HPS            hps = WinGetPS( HWND_DESKTOP);
+         HMODULE        hmodTmpResource = NULLHANDLE;
+
+         USHORT         usSignature;
+         BOOL           fReadResourceDLL = FALSE;
+
+do
+   {
+   // check parms
+   if ((!pszBitmapName) ||
+       (!phbmp16)       ||
+       (!phbmp20))
+      break;
+
+   // is file specified, check for type
+   if (pszSourceName)
+      {
+      rc = WtkReadFilePart( pszSourceName, 0, &usSignature, sizeof( &usSignature));
+      if (rc != NO_ERROR)
+         break;
+
+      switch (usSignature)
+         {
+         case (USHORT) 'MZ':
+            // open resource DLL
+            rc = DosLoadModule( szError, sizeof( szError), pszSourceName, &hmodTmpResource);
+            fReadResourceDLL = TRUE;
+            break;
+
+         case (USHORT) 'BM':
+         case (USHORT) 'BA':
+            // read bitmap files
+            break;
+
+         default:
+            // no valid file
+            rc = ERROR_INVALID_DATA;
+            break;
+
+         }
+
+      }
+   else
+      fReadResourceDLL = TRUE;
+
+   // exit on error
+   if (rc != NO_ERROR)
+      break;
+
+   if (fReadResourceDLL)
+      {
+      // get base identifier for this module
+      ulBaseId = _getResId( hmodResource, IDSTR_STATUS_BASEID, IDK_IDSTR_STATUS_BASEID);
+      if (ulBaseId == RESID_ERROR)
+         {
+         rc = ERROR_INVALID_DATA;
+         break;
+         }
+
+      // get resource identifier for bitmap resource
+      ulResId = _getResId( hmodResource, ulBaseId, pszBitmapName);
+      if (ulResId == RESID_ERROR)
+         {
+         rc = ERROR_INVALID_DATA;
+         break;
+         }
+
+      // load bitmaps
+      if (phbmp16) *phbmp16 = GpiLoadBitmap( hps, hmodResource, ulResId, 16, 16);
+      if (phbmp20) *phbmp20 = GpiLoadBitmap( hps, hmodResource, ulResId, 20, 20);
+      }
+   else
+      {
+      // load bitmaps from external resource file
+      if (phbmp16) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp16, 16, 16, TRUE);
+      if (phbmp20) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp20, 20, 20, TRUE);
+      }
+
+   } while (FALSE);
+
+// cleanup
+WinReleasePS( hps);
 return rc;
 }
 
