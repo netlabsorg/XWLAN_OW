@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.5 2004-08-22 18:29:24 cla Exp $
+* $Id: xwlan.c,v 1.6 2004-09-01 19:38:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,13 +58,62 @@
 
 static   CHAR           szTTip[ MAXLEN_TOOLTIPTEXT];
 static   HMODULE        g_hResDLL;
+// --------------------------------------------------------------------------
+
+static BOOL _isMouseOverWindow( HWND hwnd)
+{
+         BOOL           fResult = FALSE;
+         SWP            swp;
+         POINTL         aptlWindow[ 2];
+         POINTL         ptl;
+do
+   {
+
+
+   // check if mouse ptr is still over window
+   if (!WinQueryWindowPos( hwnd, &swp))
+      break;
+
+
+   // check mouse position
+   aptlWindow[ 0].x = swp.x;
+   aptlWindow[ 0].y = swp.y;
+   aptlWindow[ 1].x = swp.x + swp.cx;
+   aptlWindow[ 1].y = swp.y + swp.cy;
+   WinMapWindowPoints( hwnd, HWND_DESKTOP, aptlWindow, 2);
+   WinQueryPointerPos( HWND_DESKTOP, &ptl);
+
+   // mouse still over control
+   fResult = ((ptl.x >= aptlWindow[ 0].x) &&
+              (ptl.x <= aptlWindow[ 1].x) &&
+              (ptl.y >= aptlWindow[ 0].y) &&
+              (ptl.y <= aptlWindow[ 1].y));
+
+
+   } while (FALSE);
+
+return fResult;
+}
 
 // --------------------------------------------------------------------------
 
-static VOID _updateTooltipText( PXCENTERWIDGET pWidget, PCLIENTDATA pcd)
+#define _startTooltipText(pWidget)  _activateTooltipText( pWidget, TRUE)
+#define _stopTooltipText(pWidget)   _activateTooltipText( pWidget, FALSE)
+
+static VOID _activateTooltipText( PXCENTERWIDGET pWidget, BOOL fEnable)
 {
-ClientDetermineTooltipText( pcd, szTTip, sizeof( szTTip));
-WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_UPDATETIPTEXT, (MPARAM)szTTip, 0);
+WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_ACTIVATE, (MPARAM)fEnable, 0);
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _updateTooltipText( HWND hwnd, PXCENTERWIDGET pWidget, PCLIENTDATA pcd)
+{
+if (_isMouseOverWindow( hwnd))
+   {
+   ClientDetermineTooltipText( pcd, szTTip, sizeof( szTTip));
+   WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_UPDATETIPTEXT, (MPARAM)szTTip, 0);
+   }
 }
 
 // --------------------------------------------------------------------------
@@ -208,7 +257,7 @@ switch (msg)
 
       // update tooltip text
       if (pPrivate->fTooltipShowing)
-         _updateTooltipText( pWidget, pcd);
+         _updateTooltipText( hwnd, pWidget, pcd);
       return (MRESULT)TRUE;
       break;
 
@@ -234,6 +283,7 @@ switch (msg)
 
          pPrivate->fContextMenuExtended = TRUE;
          }
+
       }
       break;
 
