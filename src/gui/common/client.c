@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.6 2004-07-08 20:08:06 cla Exp $
+* $Id: client.c,v 1.7 2004-07-08 20:16:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,7 @@
 #define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
 #define INI_KEYNAME_PROFILEPATH            "ProfilePath"
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
-#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_lan%u"
+#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_Profile%u_lan%u"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -184,7 +184,7 @@ do
       break;
 
    // get last label
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.ulIpInterface);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID, pcd->pd.ulIpInterface);
    if (!READINITSTRING( szIniKey, szLastIpLabel))
       break;
 
@@ -235,7 +235,7 @@ do
       break;
 
    // store it
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.ulIpInterface);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID, pcd->pd.ulIpInterface);
    WRITEINITSTRING( szIniKey, szCurrentIpLabel);
 
    } while (FALSE);
@@ -912,7 +912,7 @@ do
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
          // store for next check
-         if (pcd->fIpConfigPending) 
+         if (!pcd->fIpConfigPending) 
             _storeIpLabel( pcd);
 
          // make sure that widget gets an update
