@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.13 2004-12-01 23:55:49 cla Exp $
+* $Id: profiledlg.c,v 1.14 2004-12-03 20:21:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -128,22 +128,6 @@ switch (msg)
                CHAR           szTitleMask[ 64];
                CHAR           szTitle[ 64];
 
-               SWP            swpDialog;
-               SWP            swpButtonOk;
-               SWP            swpButtonHelp;
-
-               ULONG          ulRequiredDlgWidth;
-               ULONG          ulModifyWidth;
-
-               ULONG          aulDialogControl[ ] = { IDTXT_GATEWAY, 
-                                                     IDENT_GATEWAY,
-                                                     IDCHB_CONFIGDNS,
-                                                     IDTXT_DOMAIN,
-                                                     IDENT_DOMAIN,
-                                                     IDTXT_DNS,
-                                                     IDENT_DNS};
-#define DIALOGCONTROLCOUNT (sizeof( aulDialogControl) / sizeof( ULONG))
-
       // save window data ptr
       pcmd = (PCONFIGMOREDLG) mp2;
       WinSetWindowPtr( hwnd, QWL_USER, pcmd);
@@ -167,44 +151,6 @@ switch (msg)
       // initialize controls
       SETTEXTLIMIT( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
       WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_UNDO), 0);
-
-      // expand dialog width
-      WinQueryWindowPos( hwnd, &swpDialog);
-      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_OK),    &swpButtonOk);
-      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_HELP),  &swpButtonHelp);
-      ulRequiredDlgWidth = swpButtonOk.x + swpButtonHelp.x + swpButtonHelp.cx;
-      if (ulRequiredDlgWidth > swpDialog.cx)
-         {
-         // resize dialog
-#if COMPILE_MOVEDIALOGCONTROLS
-         ulModifyWidth = (ulRequiredDlgWidth - swpDialog.cx) / 2;
-#else
-         ulModifyWidth = (swpDialog.cx - swpButtonOk.x);
-#endif
-         swpDialog.cx = ulRequiredDlgWidth;
-         swpDialog.fl = SWP_SIZE;
-         WinSetMultWindowPos( hwnd, &swpDialog, 1);
-         PmhKeepFrameOnScreen( hwnd);
-
-         // center or size dialog controls
-         for (i = 0; i < DIALOGCONTROLCOUNT; i++)
-            {
-               SWP            swp;
-               HWND           hwndControl = WinWindowFromID( hwnd, aulDialogControl[ i]);
-
-            WinQueryWindowPos( hwndControl, &swp);
-
-#if COMPILE_MOVEDIALOGCONTROLS
-            swp.x += ulModifyWidth;
-            swpDialog.fl = SWP_MOVE;
-#else
-            swp.cx = swpDialog.cx - swpButtonOk.x - swp.x;
-            swpDialog.fl = SWP_SIZE;
-#endif
-
-            WinSetMultWindowPos( hwndControl, &swp, 1);
-            }
-         }
 
       return (MRESULT) TRUE;
       }
@@ -1093,4 +1039,4 @@ do
 
 return ulResult;
 }
-  
+   
