@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.6 2004-07-18 18:12:28 cla Exp $
+* $Id: profile.h,v 1.7 2004-08-28 13:09:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,7 +51,7 @@ APIRET GetProfileList( PSZ pszBuffer, PULONG pulBuflen);
 APIRET ExportProfile( PSZ pszProfileName, PSZ pszFilename);
 APIRET ImportProfile( PSZ pszFilename, PSZ pszBuffer, ULONG ulBufLen);
 
-APIRET GetUniqueProfileName(  PSZ pszProfileName, ULONG ulBuflen);
+APIRET GetUniqueProfileName( PPROFILEDATA ppd);
 APIRET ConvertLegacyProfile( PPROFILEDATA ppd, PLEGACYPRFDATA plpd);
 
 #endif // PROFILE_H

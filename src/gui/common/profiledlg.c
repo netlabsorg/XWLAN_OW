@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.6 2004-07-18 18:27:32 cla Exp $
+* $Id: profiledlg.c,v 1.7 2004-08-28 13:09:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -767,8 +767,11 @@ do
          strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
 
       // if name has changed, check if name is already used
-      if (strcmp( ppdd->pd.nd.szProfileName, pdTmp.nd.szProfileName))
-         GetUniqueProfileName( pnd->szProfileName, sizeof( pnd->szProfileName));
+      if (strcmp( pnd->szProfileName, pdTmp.nd.szProfileName))
+         {
+         GetUniqueProfileName( &ppdd->pd);
+         strcpy( pdTmp.nd.szProfileName, pnd->szProfileName);
+         }
 
       // make name available to struct of caller
       strcpy( ppdd->szProfileName, pnd->szProfileName);

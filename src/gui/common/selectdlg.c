@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.4 2004-07-18 18:27:32 cla Exp $
+* $Id: selectdlg.c,v 1.5 2004-08-28 13:09:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -441,7 +441,7 @@ switch(msg)
                      {
                      ConvertLegacyProfile( &pd, &lpd);
                      strcpy( szProfileName, pd.nd.szProfileName);
-                     GetUniqueProfileName( szProfileName, sizeof( szProfileName));
+                     GetUniqueProfileName( &pd);
                      SaveProfile( szProfileName, &pd);
                      }
 

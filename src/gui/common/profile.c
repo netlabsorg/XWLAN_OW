@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.4 2004-07-18 18:12:28 cla Exp $
+* $Id: profile.c,v 1.5 2004-08-28 13:09:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -366,17 +366,17 @@ do
       }
 
    // check for unique profile name
-   GetUniqueProfileName( szProfileName, sizeof( szProfileName));
+   GetUniqueProfileName( &pd);
 
    // check buffer
-   if (strlen( szProfileName) + 1 > ulBufLen)
+   if (strlen( pd.nd.szProfileName) + 1 > ulBufLen)
       {
       rc = ERROR_BUFFER_OVERFLOW;
       break;
       }
-   strcpy( pszBuffer, szProfileName);
+   strcpy( pszBuffer, pd.nd.szProfileName);
 
-   if (!WRITEINITDATA( szProfileName, pd))
+   if (!WRITEINITDATA( pd.nd.szProfileName, pd))
       {
       rc = LASTERROR;
       break;
@@ -395,25 +395,24 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET GetUniqueProfileName(  PSZ pszProfileName, ULONG ulBuflen)
+APIRET GetUniqueProfileName( PPROFILEDATA ppd)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i = 0;
-         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
          BOOL           f;
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 do
    {
    // check parms
-   if ((!pszProfileName) ||
-       (!*pszProfileName))
+   if (!ppd)
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-   // if profile does bot exist, everything is fine
-   if (!IsProfileAvailable( pszProfileName))
+   // if profile does not exist, everything is fine
+   if (!IsProfileAvailable( ppd->nd.szProfileName))
       break;
 
    // generate new name
@@ -421,17 +420,13 @@ do
    while (TRUE)
       {
       i++;
-      sprintf( szProfileName, "%s:%u", pszProfileName, i);
+      sprintf( szProfileName, "%s:%u", ppd->nd.szProfileName, i);
       if (!IsProfileAvailable( szProfileName))
          break;
       }
 
-   // check buffer len
-   if (strlen( szProfileName) + 1 > ulBuflen)
-      break;
-
    // hand over new name
-   strcpy( pszProfileName, szProfileName);
+   strcpy( ppd->nd.szProfileName, szProfileName);
 
    } while (FALSE);
 
