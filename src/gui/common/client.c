@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.31 2004-10-26 23:50:57 cla Exp $
+* $Id: client.c,v 1.32 2004-10-27 09:39:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -1903,11 +1903,17 @@ do
          break;
       }
 
+#ifdef DEBUG
+   // append some debug data
+   sprintf( &szText[ strlen( szText)],
+            "\rdebug: %s\r",
+            pcd->pd.szDriverName);
+#endif
+
    // remove last CR if lst line empty
    p = &szText[ strlen( szText) - 1];
    if (*p == '\r')
       *p = 0;
-
 
    // check buffer
    if (strlen( szText) + 1 > ulBuflen)
