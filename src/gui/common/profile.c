@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.12 2004-11-08 21:51:42 cla Exp $
+* $Id: profile.c,v 1.13 2004-12-01 21:19:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -94,7 +94,7 @@ do
    if (VERSION_PROFILEDATA == ulVersionNumber);
       {
       // load
-      if (!READINITDATAP( pszProfileName, ppd, sizeof( PROFILEDATA)))
+      if (!READINITDATAPV( pszProfileName, ppd, sizeof( PROFILEDATA)))
          {
          rc = ERROR_FILE_NOT_FOUND;
          break;
