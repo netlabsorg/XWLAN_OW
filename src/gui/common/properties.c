@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.17 2005-02-20 17:12:16 cla Exp $
+* $Id: properties.c,v 1.18 2005-02-20 17:31:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -225,7 +225,8 @@ do
    READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
 
    if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
-       (ppd->szScriptPath[ 0] == 0))
+       (ppd->szScriptPath[ 0] == 0) ||
+       (!WtkDirExists( ppd->szScriptPath)))
       rc = PropertiesGetScriptPath( ppd->szScriptPath, sizeof(  ppd->szScriptPath));
 
    if (!READINITVALUE( INI_KEYNAME_ENABLERANGEBEEP, ppd->fEnableRangeBeep))
@@ -260,7 +261,8 @@ do
    READINITSTRING( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
 
    if ((!READINITSTRING( INI_KEYNAME_LASTBITMAPDIR, ppd->szLastBitmapDir)) ||
-       (ppd->szLastBitmapDir[ 0] == 0))
+       (ppd->szLastBitmapDir[ 0] == 0) ||
+       (!WtkDirExists( ppd->szLastBitmapDir)))
       rc = PropertiesGetBitmapPath( ppd->szLastBitmapDir, sizeof(  ppd->szLastBitmapDir));
 
    // ------------------------------------------------------------------------------
