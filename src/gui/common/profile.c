@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.10 2004-11-04 20:36:43 cla Exp $
+* $Id: profile.c,v 1.11 2004-11-04 20:57:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -550,7 +550,7 @@ switch (msg)
    // -------------------------------
 
    case WM_HELP:
-//    WtkDisplayHelpPanel( hwnd, IDPNL_NEWPROFILENAME);
+      WtkDisplayHelpPanel( hwnd, IDPNL_HOTSPOT_NEWPROFILE);
       return (MRESULT) 0;
       break;
 
