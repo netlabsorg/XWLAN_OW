@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.4 2004-07-11 12:33:22 cla Exp $
+* $Id: profiledlg.c,v 1.5 2004-07-11 13:04:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -674,7 +674,7 @@ do
       break;
 
    // create temporary copy of profile data
-   memcpy( &lpdTmp, &ppdd->lpd, sizeof( PROFILEDATA));
+   memcpy( &lpdTmp, &ppdd->lpd, sizeof( LEGACYPRFDATA));
 
    // load some strings
    LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
@@ -758,7 +758,7 @@ do
    ulResult = WtkNotebookDlg( &ni);
 
    // did profile change ?
-   if (memcmp( &ppdd->lpd, &lpdTmp, sizeof( PROFILEDATA)))
+   if (memcmp( &ppdd->lpd, &lpdTmp, sizeof( LEGACYPRFDATA)))
       {
       pnd = &ppdd->lpd.nd;
 

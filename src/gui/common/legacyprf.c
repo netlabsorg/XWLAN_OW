@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.3 2004-07-08 20:44:06 cla Exp $
+* $Id: legacyprf.c,v 1.4 2004-07-11 13:06:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -239,7 +239,7 @@ return fResult;
 APIRET ExportLegacyProfile( ULONG ulProfileID, PSZ pszFilename)
 {
          APIRET         rc = NO_ERROR;
-         PROFILEDATA    pd;
+         LEGACYPRFDATA  lpd;
          HINI           hini = NULLHANDLE;
          CHAR           szNameBackup[ _MAX_PATH];
 
@@ -264,27 +264,27 @@ do
       }
 
    // export all data
-   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_PROFILENAME, ulProfileID, pd.nd))
+   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_PROFILENAME, ulProfileID, lpd.nd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_ENCDATA,     ulProfileID, pd.ed))
+   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_ENCDATA,     ulProfileID, lpd.ed))
       {
       rc = LASTERROR;
       break;
       }
-   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONNDATA,    ulProfileID, pd.cd))
+   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONNDATA,    ulProfileID, lpd.cd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONFIGDATA,  ulProfileID, pd.cfgd))
+   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONFIGDATA,  ulProfileID, lpd.cfgd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_TCPCFGDATA,  ulProfileID, pd.tcd))
+   if (!EXPORTINDEXEDINITDATA( hini, INI_KEYNAME_TCPCFGDATA,  ulProfileID, lpd.tcd))
       {
       rc = LASTERROR;
       break;
@@ -306,7 +306,7 @@ return rc;
 APIRET ImportLegacyProfile( ULONG ulProfileID, PSZ pszFilename)
 {
          APIRET         rc = NO_ERROR;
-         PROFILEDATA    pd;
+         LEGACYPRFDATA  lpd;
          HINI           hini = NULLHANDLE;
          CHAR           szNameBackup[ _MAX_PATH];
 
@@ -330,27 +330,27 @@ do
       }
 
    // import all data
-   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_PROFILENAME, ulProfileID, pd.nd))
+   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_PROFILENAME, ulProfileID, lpd.nd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_ENCDATA,     ulProfileID, pd.ed))
+   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_ENCDATA,     ulProfileID, lpd.ed))
       {
       rc = LASTERROR;
       break;
       }
-   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONNDATA,    ulProfileID, pd.cd))
+   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONNDATA,    ulProfileID, lpd.cd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONFIGDATA,  ulProfileID, pd.cfgd))
+   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_CONFIGDATA,  ulProfileID, lpd.cfgd))
       {
       rc = LASTERROR;
       break;
       }
-   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_TCPCFGDATA,  ulProfileID, pd.tcd))
+   if (!IMPORTINDEXEDINITDATA( hini, INI_KEYNAME_TCPCFGDATA,  ulProfileID, lpd.tcd))
       {
       rc = LASTERROR;
       break;
