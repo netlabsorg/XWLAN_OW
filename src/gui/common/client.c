@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.11 2004-07-10 15:13:07 cla Exp $
+* $Id: client.c,v 1.12 2004-07-11 13:39:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -528,7 +528,7 @@ do
       break;
 
    // don't scan if no profile available
-   if (!IsProfileAvailable( ANYPROFILE))
+   if (!IsLegacyProfileAvailable( ANYLEGACYPROFILE))
          break;
 
    if (ulOptions & CLIENT_PROFILESCAN_ONREINSERTONLY)

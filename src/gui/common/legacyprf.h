@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.h,v 1.3 2004-07-07 17:49:23 cla Exp $
+* $Id: legacyprf.h,v 1.4 2004-07-11 13:39:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,8 +53,8 @@ APIRET  LoadLegacyProfileName( ULONG ulProfileID, PSZ pszBuffer, ULONG ulBuflen)
 APIRET  SaveLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd);
 APIRET  DeleteLegacyProfile( ULONG ulProfileID);
 
-BOOL IsProfileAvailable( ULONG ulProfileID);
-#define ANYPROFILE 0
+BOOL IsLegacyProfileAvailable( ULONG ulProfileID);
+#define ANYLEGACYPROFILE 0
 APIRET  ExportLegacyProfile( ULONG ulProfileID, PSZ pszFilename);
 APIRET  ImportLegacyProfile( ULONG ulProfileID, PSZ pszFilename);
 

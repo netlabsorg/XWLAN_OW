@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.4 2004-07-11 13:06:24 cla Exp $
+* $Id: legacyprf.c,v 1.5 2004-07-11 13:39:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -194,7 +194,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL IsProfileAvailable( ULONG ulProfileID)
+BOOL IsLegacyProfileAvailable( ULONG ulProfileID)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
