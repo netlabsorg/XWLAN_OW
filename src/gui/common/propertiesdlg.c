@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.18 2005-01-23 17:35:30 cla Exp $
+* $Id: propertiesdlg.c,v 1.19 2005-01-24 19:02:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,7 +58,7 @@ static   PFNWP          pfnwpOrgWindowProc = NULL;
 switch( msg )
    {
    case WM_USER_STOREPROC:
-      pfnwpOrgWindowProc = PVOIDFROMMP( mp1);
+      pfnwpOrgWindowProc = (PFNWP) PVOIDFROMMP( mp1);
       break;
 
    case WM_DRAWITEM:
