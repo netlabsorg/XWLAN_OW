@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.1 2004-06-21 20:39:25 warped Exp $
+* $Id: status.c,v 1.2 2004-12-30 19:40:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,7 @@
 #define INCL_ERRORS
 #define INCL_DOS
 #define INCL_WIN
+#define INCL_GPI
 #include <os2.h>
 
 #include <string.h>
@@ -104,7 +105,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId)
+BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize)
 {
 
          BOOL           fResult = FALSE;
@@ -131,10 +132,15 @@ do
    // initialize memory
    memset( ahbmpSignalTable, 0, sizeof( ahbmpSignalTable));
 
+   // if no force bitmap size given, use the system icon size
+   if (!ulBitmapSize)
+      ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+
    // load resources
    for (i = 0, ulResId = ulBaseResId; i < WLAN__MAX_SIGNAL; i++, ulResId++)
       {
-      ahbmpSignalTable[ i] = GpiLoadBitmap( hps, hmodResource, ulResId, 0, 0);
+      ahbmpSignalTable[ i] = GpiLoadBitmap( hps, hmodResource, ulResId, ulBitmapSize, ulBitmapSize);
+
       if (ahbmpSignalTable[ i])
          {
 #if COMPILE_LOGRESOURCELOAD
@@ -159,6 +165,7 @@ do
 
 // cleanup
 WinReleasePS( hps);
+
 return rc;
 }
 // --------------------------------------------------------------------------
