@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.37 2004-11-30 20:11:54 cla Exp $
+.. $Id: xwlandeu.inc,v 1.38 2004-12-03 20:33:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1085,10 +1085,20 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unverîffentlichte Version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+
+_*Neu:*_
+.ul
+- fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuelle TCP/IP-Konfiguration]
+  in einem Verbindungsprofil kînnen jetzt [.IDPNL_CONFIGMORETCPIP weitere TCP/IP-Optionen]
+  zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_CONFIGMORETCPIP]: neuer Konfigurations-Dialog
 
 .. ----------------------------------------
 .3 Version 1.11

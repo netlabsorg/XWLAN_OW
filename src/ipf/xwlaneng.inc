@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.40 2004-11-30 20:11:56 cla Exp $
+.. $Id: xwlaneng.inc,v 1.41 2004-12-03 20:33:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1052,10 +1052,20 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unreleased version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+
+_*New:*_
+.ul
+- for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
+  within a connection profile [.IDPNL_CONFIGMORETCPIP more TCP/IP options]
+  can be set to configure the default gateway and Domain Name service
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_CONFIGMORETCPIP]: new configuration dialog
 
 .. ----------------------------------------
 .3 Version 1.11
