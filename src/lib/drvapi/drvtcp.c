@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvtcp.c,v 1.2 2004-07-18 17:51:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -338,6 +338,10 @@ BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface)
 
 do
    {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
    // check if API is linked already
    if (!_isApiInterfaceInitialized())
       break;
@@ -391,6 +395,10 @@ BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface)
 
 do
    {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
    // get label
    rc = WLanGetInterfaceIpLabel( ulInterface, szLabel, sizeof( szLabel));
    if (rc != NO_ERROR)
@@ -421,6 +429,10 @@ BOOL WLanIsIpInterfaceUp( ULONG ulInterface)
 
 do
    {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
    // check if API is linked already
    if (!_isApiInterfaceInitialized())
       break;
@@ -475,6 +487,9 @@ do
    // check parms
    if (!ptcd)
       break;
+   if (ulInterface > 9)
+      break;
+
 
    // check if interface is available
    if (!WLanIsIpInterfaceAvailable( ulInterface))
@@ -603,6 +618,10 @@ APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen
 
 do
    {
+   // checkparms
+   if (ulInterface > 9)
+      break;
+
    // check if API is linked already
    if (!_isApiInterfaceInitialized())
       {
