@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.7 2005-01-26 21:47:32 cla Exp $
+* $Id: statusbmpcnr.c,v 1.8 2005-01-29 13:56:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,10 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+
+// test conditions
+#define DEBUG_DRAWCURSOR 0
 
 #define INCL_WTK
 #include <wtk.h>
@@ -80,9 +84,9 @@ static   CHAR           srResourceBuiltIn[ 256];
 
 // --------------------------------------------------------------------------
 
-BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
-                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
-                                      PSZ pszNewResource)
+static _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+                                         ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
+                                         PSZ pszNewResource)
 {
          BOOL           fResult = FALSE;
          APIRET         rc;
@@ -326,6 +330,18 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+// external function may not specify a new resource, this is only
+// meant when used by the dialog provided in this module !!!
+BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl)
+{
+
+return _statusInitializeBitmapContainer( hwnd, hmodResource,
+                                         ulCnrId, psbfl, NULL);
+}
+
+// --------------------------------------------------------------------------
+
 // todo# check for system colors instead of CLR_*
 
 // check style from RECORDCORE
@@ -371,7 +387,7 @@ do
    pcdii = (PCNRDRAWITEMINFO)poi->hItem;
    pbrec = (PBMPRECORDCORE) pcdii->pRecord;
 
-printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
+// printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
 
    // check attributes for entries belonging to a non-empty record
    if ((fDrawSelection) && 
@@ -387,7 +403,7 @@ printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
       // draw selection and cursor according to attributes
       WinFillRect( poi->hps, &poi->rclItem, (fSelected) ? CLR_DARKGRAY : CLR_WHITE);
 
-#if 1 | DEBUG_DRAWCURSOR
+#if DEBUG_DRAWCURSOR
       if ((RECORDATTR_CURSORED) && (RECORDATTR_SELECTED))
          {
          GpiSetLineType( poi->hps, LINETYPE_ALTERNATE);
@@ -538,8 +554,8 @@ switch (msg)
          }
 
       // fill container controls with current set
-      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
-                                       psbd->psbflCurrent, NULL);
+      _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
+                                        psbd->psbflCurrent, NULL);
 
 
       // copy old data to new strcuture
@@ -552,8 +568,8 @@ switch (msg)
          }
 
       // fill container controls with new set, returns modified list !
-      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
-                                       psbd->psbflNew, psbd->pszNewResource);
+      _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
+                                        psbd->psbflNew, psbd->pszNewResource);
 
       // set focus to default pushbutton
       SETFOCUS( hwnd, IDPBS_APPLY);

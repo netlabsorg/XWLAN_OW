@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.21 2005-01-26 21:47:31 cla Exp $
+* $Id: propertiesdlg.c,v 1.22 2005-01-29 13:56:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -240,7 +240,7 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
-      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl, NULL);
+      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
 
       // subclass window and send address of old procedure right away
       WinSendMsg( hwnd, WM_USER_STOREPROC, MPFROMP( WinSubclassWindow( hwnd, _pageSubclassProc)), 0);
