@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.29 2004-11-21 15:11:05 cla Exp $
+.. $Id: xwlandeu.inc,v 1.30 2004-11-21 18:27:07 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -335,13 +335,8 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
   angegebenen Verzeichnisses wird nicht ÅberprÅft.
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] auf die Bendigung von Skripts wartet.
-  Es wird dringend empfohlen, fÅr die meisten FÑlle diese Option auszuwÑhlen,
-  es sei denn
-.ul compact
-  - das Skript benîtigt mehr als eine Sekunde fÅr die AusfÅhrung *und*
-  - die vom Skript ausgefÅhrten Aktionen fÅr Verbindungsaufbau und -abbau
-    hÑngen nicht voneinander ab.
-.el
+  Es wird dringend empfohlen, dieseOption nur unter
+  [.IDPNL_SCRIPT_ASYNC bestimmten UmstÑnden] auszuschalten.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -647,6 +642,299 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   passende Standard-Netzwerkmaske verwendet.
 
 .. ----------------------------------------
+.3 Verwendung von Skripts fÅr Verbindungsauf- und abbau
+.. ----------------------------------------
+.an IDPNL_SCRIPT
+.
+[=TITLE] kann ein Skript (einfaches CMD Skripts oderr REXX) bei erfolgtem
+Verbindungsaufbau oder -abbau ausfÅhren, um benutzerdefinierte Aktionen
+fÅr Ihre Wireless LAN-Verbindungen zu verarbeiten.
+
+[=TOPICS]
+.su H50
+
+.. ----------------------------------------
+.4 Skript- und Logdateinamen
+.. ----------------------------------------
+.an IDPNL_SCRIPT_FILES
+.
+Die folgenden Dateien werden von [=TITLE] verwendet, wenn
+sie im 
+[.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis] vorhanden sind:
+.pl [=PARMLIST_PARMS]
+- xwlan.cmd
+= entweder ein [.IDPNL_SCRIPT_CMD CMD] oder
+  [.IDPNL_SCRIPT_REXX REXX] Skript
+- xwlan.in
+= Textdatei, die die Daten fÅr 
+  [.IDPNL_SCRIPT_REDIRINPUT Tastatureingabe-Umleitung]
+  enthalten
+
+
+Die folgenden Dateien werden von [=TITLE] im
+[.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis] geschrieben:
+.pl [=PARMLIST_PARMS]
+- xwlan.log
+= kummulierte Logdatei mit der Standardausgabe und Fehlerausgabe der
+  Aufrufe des xwlan.cmd Skripts.
+- xwlan.#xxx#
+= wobei #xxx# eine dreistellige Zufallszahl: temporÑre Logdatei
+  mit der Ausgabe eines Aufrufs des xwlan.cmd Skripts. Im Falle, dass
+  eine solche temporÑre Logdatei nicht an die kummulierte Logdatei
+  angehÑngt werden kann, verbleibt die temporÑre Datei im Skriptverzeichnis.
+
+.. ----------------------------------------
+.4 Verwendung eines CMD-Skripts
+.. ----------------------------------------
+.an IDPNL_SCRIPT_CMD
+.
+Wenn ein einfaches [.IDPNL_APPENDIXSCRIPT_CMD CMD-Skript] 
+fÅr Verbindungsaufbau und -abbau verwendet wird, werden folgende
+Umgebungsvariablen an dieses Åbergeben, sodass das Skript die
+entsprechenden Akionen ausfÅhren kann:
+.ul compact
+- [.FN_VAR_EVENT WLAN__EVENT]
+- [.FN_VAR_PROFILENAME WLAN__PROFILENAME]
+- [.FN_VAR_SSID WLAN__SSID]
+- [.FN_VAR_IPCONFIG WLAN__IPCONFIG]
+- [.FN_VAR_IPINTERFACE WLAN__IPINTERFACE]
+- [.FN_VAR_IPNETMASK WLAN__IPNETMASK]
+- [.FN_VAR_DRIVERNAME WLAN__DRIVERNAME]
+- [.FN_VAR_DRIVERTITLE WLAN__DRIVERTITLE]
+- [.FN_VAR_SCRIPTDIR WLAN__SCRIPTDIR]
+
+.. ----------------------------------------
+.4 Verwendung eines REXX-Skripts
+.. ----------------------------------------
+.an IDPNL_SCRIPT_REXX
+.
+Wenn ein [.IDPNL_APPENDIXSCRIPT_REXX REXXSkript] 
+fÅr Verbindungsaufbau und -abbau verwendet wird, werden folgende
+Variablen an dieses Åbergeben, sodass das Skript die
+entsprechenden Akionen ausfÅhren kann:
+.ul compact
+- [.FN_VAR_EVENT WLan.__EVENT]
+- [.FN_VAR_PROFILENAME WLan.__PROFILENAME]
+- [.FN_VAR_SSID WLan.__SSID]
+- [.FN_VAR_IPCONFIG WLan.__IPCONFIG]
+- [.FN_VAR_IPINTERFACE WLan.__IPINTERFACE]
+- [.FN_VAR_IPNETMASK WLan.__IPNETMASK]
+- [.FN_VAR_DRIVERNAME WLan.__DRIVERNAME]
+- [.FN_VAR_DRIVERTITLE WLan.__DRIVERTITLE]
+- [.FN_VAR_SCRIPTDIR WLan.__SCRIPTDIR]
+
+.. ----------------------------------------
+.4 asynchrone AusfÅhrung des Skripts
+.. ----------------------------------------
+.an IDPNL_SCRIPT_ASYNC
+.
+Nornmalerweise wartet [=TITLE] auf das Ende der AusfÅhrung des Skripts,
+bevor die Prozedur zum Verbindungsauf- oder abbau weiter ausgefÅhrt wird,
+sodass aufeinanderfolgende Skript-Aufrufe serialisiert werden.
+
+Es kann aber auch gute GrÅnde dafÅr geben, nicht auf die Beendigung
+der Skriptverarbeitung zu warten:
+.ul compact
+- das Skript benîtigt zur AusfÅhrung viel Zeit und blockiert damit
+  den [=TITLE] zu lange
+- die Befehle, die das Skript jeweils fÅr Verbindungsauf- oder abbau
+  ausfÅhrt, sind nicht voneinander abhÑngig, sodass es keinen Grund dafÅr
+  gibt, die AusfÅhrung des Scripts fÅr diese Ereignisse zu serialisieren
+
+Mit anderen Worten bleibt man auf der sicheren Seite, wenn die Option
+*[=IDT_IDCHB_WAITFORSCRIPTS]* auf der
+[.IDPNL_PROPERTIES_PAGESCRIPT] Einstellungsseite nur dann ausschaltet, wenn
+.ul compact
+- die AusfÅhrung lÑnger als eine Sekunde dauert  *und*
+- die Aktionen des Skripts fÅr den Verbindungsauf- oder abbau nicht
+  voneinander abhÑngen
+.el
+
+.. ----------------------------------------
+.4 Verwendung von Tastatur-Eingabeumleitung
+.. ----------------------------------------
+.an IDPNL_SCRIPT_REDIRINPUT
+.
+Im Falle, dass Kommandos des Skripts Tastatureingabe benîtigt,
+kann der Inhalt der Datei [.IDPNL_SCRIPT_FILES xwlan.in] im
+[.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis]
+anstelle von Tastatureingaben verwendet werden. Andernfalls
+wird das Skript bei der AusfÅhrung von Kommandos, die 
+Tastatureingaben erwarten, hÑngen bleiben und nicht beendet werden.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- Eingabeumleitung wird nur mit Kommandos funktionieren, die
+  *nicht den Inhalt des Tastaturpuffers lîschen*, bevor sie 
+  weitere TastendrÅcke akzeptieren. Befehle, die den Tastaturpuffer
+  lîschen, kînnen im xwlan.cmd Skript nicht verwendet weren
+.at
+
+.. ----------------------------------------
+.4 Wichtige Betrachtungen zum Arbeitsverzeichnis
+.. ----------------------------------------
+.an IDPNL_SCRIPT_WORKINGDIR
+.
+Wenn die Widget-Version des [=TITLE] ein Skript ausfÅhrt,
+ist das Wurzelverzeichnis des Startlaufwerkes des Betriebssystems
+das aktuelle Verzeichnis.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- Das Skript darf das aktuelle Verzeichnis nicht verÑndern oder muss dieses 
+  wenigstens bei Beendigung des Skripts wieder auf den vorherigen Wert setzen,
+  sonst wird das Arbeitsverzeichnis der gesamten *Workplace Shell* verÑnbdert,
+  und das kann zu unvorhergesehenen Ereignissen fÅhren.
+- zum ZurÅcksetzen des aktuellen Verzeichnisses kann wie folgt vorgegangen werden:
+.ul
+  - im [.IDPNL_APPENDIXSCRIPT_CMD CMD-Skript]
+.ul compact
+    - zu Beginn AusfÅhren des [inf:cmdref SETLOCAL]-Befehls und
+    - zu Ende AusfÅhren des [inf:cmdref ENDLOCAL]-Befehls
+.el
+.
+    Beachten Sie aber, dass diese Befehle nicht verschachtelt werden kînnen.
+  - im [.IDPNL_APPENDIXSCRIPT_REXX REXX-Skript]
+.ul compact
+    - zu Beginn AusfÅhren der [inf:rexx SETLOCAL]-Funktion und
+    - zum Ende AusfÅhren der [inf:rexx ENDLOCAL]-Funktion
+.el
+.el
+.at
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_EVENT
+.
+CMD Skriptvariable: WLAN__EVENT
+.
+REXX Skriptvariable: WLan.__EVENT
+
+Diese Variable gibt das Ereignis an, wegen dem das Skript aufgerufen wurde,
+und hat einen der folgenden Werte:
+.ul compact
+- CONNECT
+- DISCONNECT
+.el  
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_PROFILENAME
+.
+CMD Skriptvariable: WLAN__PROFILENAME
+.
+REXX Skriptvariable: WLan.__PROFILENAME
+
+Diese Variable gibt den Namen des aktuellen Profils an,
+wie er auf der [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION]
+Profil-Eigenschaftenseite eingegeben wurde.
+
+Wenn hingengen eine Verbindung zu einem
+[.IDPNL_HOTSPOT îffentlichen Zugang] besteht,
+ist diese Variable leer.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_SSID
+.
+CMD Skriptvariable: WLAN__SSID
+.
+REXX Skriptvariable: WLan.__SSID
+
+Diese Variable gibt den [=IDT_IDTXT_SSIDCAPTION] des Access Points an,
+zu dem eine Verbindun besteht.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPCONFIG
+.
+CMD Skriptvariable: WLAN__IPCONFIG
+.
+REXX Skriptvariable: WLan.__IPCONFIG
+
+Diese Variable gibt den Typ der TCP/IP-Konfiguration an,
+wie dies auf der [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+Profil-Eigenschaftenseite eingegeben wurde,
+und hat einen der folgenden Werte:
+.ul compact
+- NONE
+- MANUALLY
+- DHCP
+.el  
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPINTERFACE
+.
+CMD Skriptvariable: WLAN__IPINTERFACE
+.
+REXX Skriptvariable: WLan.__IPINTERFACE
+
+Diese Variable gibt die TCP/IP-Schnittstelle an, an die die
+Wireless LAN-Einheit gebunden ist.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPADDRESS
+.
+CMD Skriptvariable: WLAN__IPADDRESS
+.
+REXX Skriptvariable: WLan.__IPADDRESS
+
+Diese Variable gibt die TCP/IP-Adresse an, auf die die 
+TCP/IP-Schnittstelle der Wireless LAN-Einheit gegenwÑrtig
+konfiguriert ist.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPNETMASK
+.
+CMD Skriptvariable: WLAN__IPNETMASK
+.
+REXX Skriptvariable: WLan.__IPNETMASK
+
+Diese Variable gibt die Netzwerkmaske an, auf die die 
+TCP/IP-Schnittstelle der Wireless LAN-Einheit gegenwÑrtig
+konfiguriert ist.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_DRIVERNAME
+.
+CMD Skriptvariable: WLAN__DRIVERNAME
+.
+REXX Skriptvariable: WLan.__DRIVERNAME
+
+Diese Variable gibt den Namen des Treibers fÅr
+die Wireless LAN-Einheit an,wie z.B.: *PRISMC$*
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_DRIVERTITLE
+.
+CMD Skriptvariable: WLAN__DRIVERTITLE
+.
+REXX Skriptvariable: WLan.__DRIVERTITLE
+
+Diese Variable gibt den Titel des Treibers fÅr
+die Wireless LAN-Einheit an,wie z.B.:
+*Generic PRISM driver for PCMCIA/PLX cards*
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_SCRIPTDIR
+.
+CMD Skriptvariable: WLAN__SCRIPTDIR
+.
+REXX Skriptvariable: WLan.__SCRIPTDIR
+
+Diese Variable gibt das Skriptverzeichnis an,
+wie dies auf der [.IDPNL_PROPERTIES_PAGESCRIPT]
+Eigenschaftenseite eingegeben wurde.
+
+.. ----------------------------------------
 .3 Verwendung von VerschlÅsselung in Wireless LANs
 .. ----------------------------------------
 .an IDPNL_SECURITY
@@ -926,4 +1214,28 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 = Christian Langanke [mailto:cla@clanganke.de]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+
+.. =============================================================================
+.2 Anhang: Beispielskripte
+.. =============================================================================
+.an IDPNL_APPENDIXSCRIPT
+.
+[=TOPICS]
+.su V30
+
+.. ----------------------------------------
+.3 Beispiel-CMD-Skript
+.. ----------------------------------------
+.an IDPNL_APPENDIXSCRIPT_CMD
+.fo off
+.textinclude ..\ship\samples\xwlancmd.cmd
+.fo on
+
+.. ----------------------------------------
+.3 Beispiel-REXX-Skript
+.. ----------------------------------------
+.an IDPNL_APPENDIXSCRIPT_REXX
+.fo off
+.textinclude ..\ship\samples\xwlanrx.cmd
+.fo on
 

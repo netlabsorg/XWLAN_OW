@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2004-06-21 20:39:43 warped Exp $
+# $Id: makefile,v 1.2 2004-11-21 18:27:06 cla Exp $
 #
 # ===========================================================================
 #
@@ -35,6 +35,8 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 !if [@echo $(STARTMSG)]
 !endif
 !endif
+
+INCLUDEDFILES=*$(NLS).inc title.inc common\*.$(NLS) ..\nls\common\common$(NLS).rch ..\ship\samples\xwlan*.cmd
 
 # --- definitions for this makefile
 
@@ -121,13 +123,13 @@ CLEAN:
    @echo cleaning up files ...
    -@for %%a in ($(FILESTOCLEAN)) do @del %%a /N >NUL 2>&1
 
-$(CMPDIR)\$(STEM)$(NLS).hlp: $(STEM)h$(NLS).txt *$(NLS).inc title.inc common\*.$(NLS) ..\nls\common\common$(NLS).rch
+$(CMPDIR)\$(STEM)$(NLS).hlp: $(STEM)h$(NLS).txt $(INCLUDEDFILES)
    htext /N /H /RCH $(STEM)h$(NLS).txt $(CMPDIR)\$(STEM)h$(NLS).ipf $(TARGET) $(CMPDIR)\$(STEM)ipf.rch
 !ifdef SHOWIFNEW
   @start view $(TARGET) $(PANEL)
 !endif
 
-$(CMPDIR)\$(STEM)$(NLS).inf: $(STEM)i$(NLS).txt  *$(NLS).inc title.inc common\*.$(NLS) ..\nls\common\common$(NLS).rch
+$(CMPDIR)\$(STEM)$(NLS).inf: $(STEM)i$(NLS).txt $(INCLUDEDFILES)
    htext /N $(STEM)i$(NLS).txt $(CMPDIR)\$(STEM)i$(NLS).ipf $(TARGET)
 !ifdef SHOWIFNEW
   @start view $(TARGET) $(PANEL)

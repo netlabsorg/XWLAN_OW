@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.32 2004-11-21 15:11:05 cla Exp $
+.. $Id: xwlaneng.inc,v 1.33 2004-11-21 18:27:08 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -330,13 +330,8 @@ determines the scripting properties for the widget:
   of the specified directory is not checked.
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = select this option to let [=TITLE] execute the script, 
-  waiting for it to end. It is highly recommended to select this 
-  option for most cases and should be deselected only if
-.ul compact
-  - the processing takes longer than one second  *and*
-  - the actions executed by the script for a disconect and connect
-    event do not rely on each other.
-.el
+  waiting for it to end. It is highly recommended to deselect this 
+  option only under [.IDPNL_SCRIPT_ASYNC specific circumstances].
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -625,6 +620,294 @@ determines the TCP/IP configuration properties:
   is used.
 
 .. ----------------------------------------
+.3 Using scripts for (dis)connect events
+.. ----------------------------------------
+.an IDPNL_SCRIPT
+.
+[=TITLE] can execute scripts (plain CMD scripts or REXX type) on connect
+and disconnect events in order to process any user defined commands for your
+Wireless LAN connections.
+
+[=TOPICS]
+.su H50
+
+.. ----------------------------------------
+.4 Script and log filenames
+.. ----------------------------------------
+.an IDPNL_SCRIPT_FILES
+.
+The following files are used by [=TITLE] when 
+existing within the
+[.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
+.pl [=PARMLIST_PARMS]
+- xwlan.cmd
+= either a [.IDPNL_SCRIPT_CMD CMD] or
+  [.IDPNL_SCRIPT_REXX REXX] style script
+- xwlan.in
+= text file containing the data for
+  [.IDPNL_SCRIPT_REDIRINPUT keyboard input redirection]
+
+The following files are written by [=TITLE]
+within the 
+[.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
+.pl [=PARMLIST_PARMS]
+- xwlan.log
+= cummulated logfile with the standard output and error output
+  of the calls to the xwlan.cmd script
+- xwlan.#xxx#
+= where #xxx# is a three digit random number: temporary logfile
+  with the output of one call to the xwlan.cmd script. In case that
+  such a temporary logfile cannot be appended to the cumulated logfile,
+  the temporary logfile remains in the script directory
+
+.. ----------------------------------------
+.4 Using a CMD script
+.. ----------------------------------------
+.an IDPNL_SCRIPT_CMD
+.
+When using a plain [.IDPNL_APPENDIXSCRIPT_CMD CMD script] 
+for (dis)connect events,
+the following environment variables are passed to it in
+order to allow to take appropriate action within the script:
+.ul compact
+- [.FN_VAR_EVENT WLAN__EVENT]
+- [.FN_VAR_PROFILENAME WLAN__PROFILENAME]
+- [.FN_VAR_SSID WLAN__SSID]
+- [.FN_VAR_IPCONFIG WLAN__IPCONFIG]
+- [.FN_VAR_IPINTERFACE WLAN__IPINTERFACE]
+- [.FN_VAR_IPNETMASK WLAN__IPNETMASK]
+- [.FN_VAR_DRIVERNAME WLAN__DRIVERNAME]
+- [.FN_VAR_DRIVERTITLE WLAN__DRIVERTITLE]
+- [.FN_VAR_SCRIPTDIR WLAN__SCRIPTDIR]
+
+.. ----------------------------------------
+.4 Using a REXX script
+.. ----------------------------------------
+.an IDPNL_SCRIPT_REXX
+.
+When using a [.IDPNL_APPENDIXSCRIPT_REXX REXX script]
+for (dis)connect events,
+the following variables are passed to it in
+order to allow to take appropriate action within the script:
+.ul compact
+- [.FN_VAR_EVENT WLan.__EVENT]
+- [.FN_VAR_PROFILENAME WLan.__PROFILENAME]
+- [.FN_VAR_SSID WLan.__SSID]
+- [.FN_VAR_IPCONFIG WLan.__IPCONFIG]
+- [.FN_VAR_IPINTERFACE WLan.__IPINTERFACE]
+- [.FN_VAR_IPNETMASK WLan.__IPNETMASK]
+- [.FN_VAR_DRIVERNAME WLan.__DRIVERNAME]
+- [.FN_VAR_DRIVERTITLE WLan.__DRIVERTITLE]
+- [.FN_VAR_SCRIPTDIR WLan.__SCRIPTDIR]
+
+.. ----------------------------------------
+.4 running the script asynchronously
+.. ----------------------------------------
+.an IDPNL_SCRIPT_ASYNC
+.
+By default, [=TITLE] waits for the end of the script execution before further
+processing a disconnect or connect procedure, so that consecutive calls
+to the script are serialized.
+
+There may be, however, good reasons not to wait for the script completion:
+.ul compact
+- the script may need much time to execute and block the [=TITLE] too long
+- the commands the script executes for access points and connect and disconnect
+  events don't interfere each other, so there is no reason to serialize
+  execution of the script for these events.
+
+In other words, to stay on the safe side, deselect the
+*[=IDT_IDCHB_WAITFORSCRIPTS]* option on the
+[.IDPNL_PROPERTIES_PAGESCRIPT] properties page only if
+.ul compact
+- the processing takes longer than one second  *and*
+- the actions executed by the script for a disconect and connect
+  event do not rely on each other.
+.el
+
+.. ----------------------------------------
+.4 Using Keyboard Input Redirection
+.. ----------------------------------------
+.an IDPNL_SCRIPT_REDIRINPUT
+.
+In case that any command executed within the script 
+needs keyboard input, you may use the contents of the
+file [.IDPNL_SCRIPT_FILES xwlan.in]
+within the [.IDPNL_PROPERTIES_PAGESCRIPT script directory]
+in place of keyboard input. Otherwise the scipt may just hang and
+never end when executing commands expecting keyboard input.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- this will work only for commands *not flushing the keyboard buffer*
+  before accepting the keyboard input. Commands flushing the keyboard
+  buffer cannot be used in the xwlan.cmd script.
+.at
+
+.. ----------------------------------------
+.4 Important Working Directory Considerations
+.. ----------------------------------------
+.an IDPNL_SCRIPT_WORKINGDIR
+.
+When the widget of the [=TITLE] executes a script,
+the root directory of the boot drive of the operating system
+is the current directory.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- the script may not change the current directory or at least reset it 
+  to the previous directory before ending your script, otherwise you 
+  change the working directory for the complete *Workplace Shell*, this may
+  lead to unpredictable results.
+- in order to reset the current directory the following methods can be used
+.ul
+  - in a [.IDPNL_APPENDIXSCRIPT_CMD CMD script]
+.ul compact
+    - at start execute the [inf:cmdref SETLOCAL] command and
+    - at the end exectute the [inf:cmdref ENDLOCAL] command
+.el
+.
+    Note hoever that these commands cannot be nested.
+  - in a [.IDPNL_APPENDIXSCRIPT_REXX REXX script] 
+.ul compact
+    - at start call the [inf:rexx SETLOCAL] function and 
+    - at the end call the [inf:rex ENDLOCAL] function
+.el
+.el
+.at
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_EVENT
+.
+CMD script variable: WLAN__EVENT
+.
+REXX script variable: WLan.__EVENT
+
+This variable specifies the event that the script is called on,
+and has one of the following values:
+.ul compact
+- CONNECT
+- DISCONNECT
+.el  
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_PROFILENAME
+.
+CMD script variable: WLAN__PROFILENAME
+.
+REXX script variable: WLan.__PROFILENAME
+
+This variable specifies the name of the profile,
+like entered on the [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION]
+profiles properties page.
+
+If a connection to a [.IDPNL_HOTSPOT hotspot] is active,
+this variable is empty.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_SSID
+.
+CMD script variable: WLAN__SSID
+.
+REXX script variable: WLan.__SSID
+
+This variable specifies the [=IDT_IDTXT_SSIDCAPTION] of the access point 
+connected to.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPCONFIG
+.
+CMD script variable: WLAN__IPCONFIG
+.
+REXX script variable: WLan.__IPCONFIG
+
+This variable specifies the type of TCP/IP configuration being taken,
+like entered on the [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+profiles properties page,
+and has one of the following values:
+.ul compact
+- NONE
+- MANUALLY
+- DHCP
+.el  
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPINTERFACE
+.
+CMD script variable: WLAN__IPINTERFACE
+.
+REXX script variable: WLan.__IPINTERFACE
+
+This variable specifies the TCP/IP interface that the
+Wireless LAN device is bound to.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPADDRESS
+.
+CMD script variable: WLAN__IPADDRESS
+.
+REXX script variable: WLan.__IPADDRESS
+
+This variable specifies the TCP/IP address that the interface 
+of the Wireless LAN device is currently configured to.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_IPNETMASK
+.
+CMD script variable: WLAN__IPNETMASK
+.
+REXX script variable: WLan.__IPNETMASK
+
+This variable specifies the network mask that the interface of 
+the Wireless LAN device is currently configured to.
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_DRIVERNAME
+.
+CMD script variable: WLAN__DRIVERNAME
+.
+REXX script variable: WLan.__DRIVERNAME
+.
+Script variable: DRIVERNAME
+
+This variable specifies the name of your Wireless LAN device
+driver, like e.g.: *PRISMC$*
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_DRIVERTITLE
+.
+CMD script variable: WLAN__DRIVERTITLE
+.
+REXX script variable: WLan.__DRIVERTITLE
+
+This variable specifies the title of your Wireless LAN device
+driver, like e.g.: *Generic PRISM driver for PCMCIA/PLX cards*
+
+.. + + + + + + + + + + + + + + + + + + + +
+.fn
+.an FN_VAR_SCRIPTDIR
+.
+CMD script variable: WLAN__SCRIPTDIR
+.
+REXX script variable: WLan.__SCRIPTDIR
+
+This variable specifies the script directory
+that the script resides in, 
+like entered on the [.IDPNL_PROPERTIES_PAGESCRIPT]
+properties page.
+
+.. ----------------------------------------
 .3 Using encryption in Wireless LANs
 .. ----------------------------------------
 .an IDPNL_SECURITY
@@ -892,4 +1175,29 @@ into the respective language:
 = Christian Langanke [mailto:cla@clanganke.de]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+
+.. =============================================================================
+.2 Appendix: Sample scripts
+.. =============================================================================
+.an IDPNL_APPENDIXSCRIPT
+.
+[=TOPICS]
+.su V30
+
+.. ----------------------------------------
+.3 Sample CMD Script
+.. ----------------------------------------
+.an IDPNL_APPENDIXSCRIPT_CMD
+.fo off
+.textinclude ..\ship\samples\xwlancmd.cmd
+.fo on
+
+
+.. ----------------------------------------
+.3 Sample REXX Script
+.. ----------------------------------------
+.an IDPNL_APPENDIXSCRIPT_REXX
+.fo off
+.textinclude ..\ship\samples\xwlanrx.cmd
+.fo on
 
