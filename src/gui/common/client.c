@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.64 2004-11-08 16:45:14 cla Exp $
+* $Id: client.c,v 1.65 2004-11-08 20:22:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -1942,8 +1942,6 @@ switch (ulCommandId)
          _activateProfile( pcd, NULL);
          }
 
-      // cleanup
-      WinDestroyPointer( sdd.hptrSysIcon);
       }
       break;
 
