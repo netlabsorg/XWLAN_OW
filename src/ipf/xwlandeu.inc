@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.48 2005-01-27 23:24:30 cla Exp $
+.. $Id: xwlandeu.inc,v 1.49 2005-01-29 15:43:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1130,6 +1130,9 @@ _*Neu:*_
 .ul
 - neuer Container zur [.IDPNL_PROPERTIES_PAGEDISPLAY] Eigenschaften-Seite, die die
   aktuell verwendeten Statussymbole anzeigt
+- beim ersten Start einer neuen Version des alleinstehenden Programm von 
+  [=TITLE] wird nun ebenfalls der Willkommens-Dialog angezeigt. Zuvor war dies nur der Fall,
+  wenn das Programm zum allerersten Mal auf einem System egstartet wurde.
 
 _*Behobene Fehler:*_
 .ul

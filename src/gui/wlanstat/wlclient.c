@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.18 2005-01-23 22:41:30 cla Exp $
+* $Id: wlclient.c,v 1.19 2005-01-29 15:43:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,8 @@
 
 // global data
 static   CHAR           szBubbleHelpText[ 256];
+
+static   PSZ            pszVersion = __VERSION__;
 
 // --------------------------------------------------------------------------
 
@@ -161,6 +163,8 @@ switch (msg)
                BOOL           fResult;
                ULONG          i;
                PULONG         pulResId;
+               BOOL           fDisplayWelcome = FALSE;
+               CHAR           szVersionStored[ 20];
 
       // save window data ptr
       pcd = (PCLIENTDATA) mp1;
@@ -195,9 +199,19 @@ switch (msg)
          if (!pcd->wd.ulWindowScale)
             pcd->wd.ulWindowScale = 1;
 
-         // launch welcome dialog
-         WinPostMsg( hwnd, WM_USER_LAUNCHWELCOME, 0, 0);
+         // make sure to launch welcome dialog
+         fDisplayWelcome = TRUE;
          }
+
+      // load the version number last stored
+      fResult = READINITSTRING( INI_KEYNAME_INITVERSION, szVersionStored);
+      if ((!fResult) || (strcmp( szVersionStored, pszVersion)))
+         // make sure to launch welcome dialog on new version
+         fDisplayWelcome = TRUE;
+
+      // make sure to launch welcome dialog
+      if (fDisplayWelcome)
+         WinPostMsg( hwnd, WM_USER_LAUNCHWELCOME, 0, 0);
 
       // now size the standalone widget
       ClientSizeStandaloneWidget( hwnd, pcd);
@@ -393,6 +407,9 @@ switch (msg)
          // save the window position in the USER_INI profile
          WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
          WRITEINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
+
+         // write version information
+         WRITEINITSTRING( INI_KEYNAME_INITVERSION, pszVersion);
          }
       break; // case WM_DESTROY:
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.51 2005-01-27 23:24:31 cla Exp $
+.. $Id: xwlaneng.inc,v 1.52 2005-01-29 15:43:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1094,6 +1094,8 @@ _*New:*_
 .ul
 - added a new container to the [.IDPNL_PROPERTIES_PAGEDISPLAY] properties page, which shows
   the currently used status images
+- now on first start of a new version of the standalone executable the welcome dialog is launched.
+  Before, this was only done on the very first start of the program on a given system.
 
 _*Fixed:*_
 .ul

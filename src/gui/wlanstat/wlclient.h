@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.h,v 1.2 2005-01-02 16:01:38 cla Exp $
+* $Id: wlclient.h,v 1.3 2005-01-29 15:43:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,7 @@
 
 // #definitions for standalone executable specific INI settings
 #define INI_KEYNAME_INITDATA       "InitData"
+#define INI_KEYNAME_INITVERSION    "InitVersion"
 
 MRESULT EXPENTRY ClientDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2);
 

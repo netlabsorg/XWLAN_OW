@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.30 2005-01-25 22:51:11 cla Exp $
+* $Id: commondeu.rch,v 1.31 2005-01-29 15:43:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,10 +60,10 @@
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
 #define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Wilkommen!"
-#define IDT_IDTXT_WELCOME1                  "Wilkommen zur alleinstehenden Version des " __PROGNAME__ ", " \
+#define IDT_IDTXT_WELCOME1                  "Wilkommen zu der neuen alleinstehenden Version des " __PROGNAME__ ", " \
                                             "die, im Gegensatz zum XCenter Widget, ausserhalb des "        \
                                             "XCenters verwendet wird."
-#define IDT_IDTXT_WELCOME2                  "Damit Sie das kleine Programmfenster leichter finden, wird "  \
+#define IDT_IDTXT_WELCOME2                  "Damit Sie das Programmfenster leichter finden, wird "  \
                                             "es blinken, bis es, nach dem Schliessen dieses Dialogs, "     \
                                             "mit einem der Mausknîpfe angeklickt wird."
 #define IDT_IDTXT_WELCOME3                  "DrÅcken Sie den Schaltknopf 'Details', um mehr "              \
