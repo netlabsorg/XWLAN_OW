@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.11 2005-01-29 18:09:05 cla Exp $
+* $Id: statusbmpcnr.c,v 1.12 2005-01-29 19:54:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -91,7 +91,7 @@ static   CHAR           srResourceBuiltIn[ 256];
 
 static _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
                                          ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
-                                         PSZ pszNewResource)
+                                         PSZ pszNewResource, PSTATUSBITMAPFILELIST psbflSource)
 {
          BOOL           fResult = FALSE;
          APIRET         rc;
@@ -101,6 +101,7 @@ static _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
 
 
          PSZ           *ppszBitmapFile;
+         PSZ           *ppszBitmapFileSource;
          ULONG          ulActualColumnCount = (pszNewResource) ? CNR_COLUMNS_COUNT - 1 : CNR_COLUMNS_COUNT;
 
          PRECORDCORE    prec;
@@ -219,7 +220,13 @@ do
          }
 
       // in "new" container set selected on by default
-      pbrec->rec.flRecordAttr |= CRA_SELECTED;
+      if ((*ppszBitmapFile) && (pszNewResource) && (psbflSource))
+         {
+         ppszBitmapFileSource = (PSZ*)psbflSource + i;
+
+         if ((!*ppszBitmapFileSource) || (stricmp( *ppszBitmapFile, *ppszBitmapFileSource)))
+            pbrec->rec.flRecordAttr |= CRA_SELECTED;
+         }
 
       } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl; ...
 
@@ -341,7 +348,7 @@ BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
 {
 
 return _statusInitializeBitmapContainer( hwnd, hmodResource,
-                                         ulCnrId, psbfl, NULL);
+                                         ulCnrId, psbfl, NULL, NULL);
 }
 
 // --------------------------------------------------------------------------
@@ -557,7 +564,7 @@ switch (msg)
 
       // fill container controls with current set
       _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
-                                        psbd->psbflCurrent, NULL);
+                                        psbd->psbflCurrent, NULL, NULL);
 
 
       // copy old data to new strcuture
@@ -571,7 +578,7 @@ switch (msg)
 
       // fill container controls with new set, returns modified list !
       _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
-                                        psbd->psbflNew, psbd->pszNewResource);
+                                        psbd->psbflNew, psbd->pszNewResource, psbd->psbflCurrent);
 
       // create help instance
       if (psbd->pszHelpLibrary)

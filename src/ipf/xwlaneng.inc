@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.53 2005-01-29 18:09:09 cla Exp $
+.. $Id: xwlaneng.inc,v 1.54 2005-01-29 19:54:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1098,8 +1098,11 @@ the set of status images currently used on the left side, and
 the status images available in the folder being dropped on the [=TITLE] window
 on the right side.
 
-The wollowing actions can be performed:
+The following actions can be performed:
 .ul
+- in the right container the symbols can be selected which are to be
+  applied. When the dialog comes up, all symbols are already selected
+  that are not yet active
 - all status images can be reset to the default built-in images 
   by pressing the *[=IDT_IDPBS_DEFAULT]* pushbutton
 - all status images selected in the right container can be applied
@@ -1178,7 +1181,7 @@ _*New:*_
   the currently used status images
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
   Before, this was only done on the very first start of the program on a given system.
-- added Drag&Drop support to modify the status images with user provided ones. For that
+- added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status images] with user provided ones. For that
   a folder containing specific bitmap files can be dropped onto the widnow of the [=TITLE]
 
 _*Fixed:*_

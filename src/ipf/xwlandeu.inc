@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.50 2005-01-29 18:09:08 cla Exp $
+.. $Id: xwlandeu.inc,v 1.51 2005-01-29 19:54:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1128,10 +1128,13 @@ Die Dateien in dem Ordner mssen folgende Dateinamen haben, um verwendet zu werd
 .
 Der Statussymbol-Dialog beinhaltet zwei Container, die auf der linken Seite die aktuell
 verwendeten Statussymbole anzeigen, und auf der rechten Seite die Statussymbole aus 
-dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde.
+dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde. 
 
 Die folgenden Aktionen k”nnen ausgefhrt werden:
 .ul
+- im rechten Container k”nnen die Symbole ausgew„hlt werden, die bernommen
+  werden. Bei Start des Dialogs sind alle Symbole bereits ausgew„hlt, die noch 
+  nicht verwendet werden.
 - alle Statussymbole k”nnen auf die eingebauten Standardsymbole zurckgesetzt
   werden, indem die Schaltfl„che *[=IDT_IDPBS_DEFAULT]* gedrckt wird
 - alle Statussymbole, die im rechten Container ausgew„hlt sind, k”nnen
@@ -1214,7 +1217,7 @@ _*Neu:*_
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 
   [=TITLE] wird nun ebenfalls der Willkommens-Dialog angezeigt. Zuvor war dies nur der Fall,
   wenn das Programm zum allerersten Mal auf einem System gestartet wurde.
-- Ziehen&šbergeben-Funktion (Drag&Drop) zur Ersetzung der verwendeten Statussymbole
+- Ziehen&šbergeben-Funktion (Drag&Drop) zur [.IDPNL_CHANGEBITMAPS Ersetzung der verwendeten Statussymbole]
   durch benutzerdefinierte Symbole hinzugefgt. Hierfr kann ein Ordner auf das Fenster des 
   [=TITLE] fallen gelassen werde, der bestimmte Bitmap-Dateien beinhaltet
 
