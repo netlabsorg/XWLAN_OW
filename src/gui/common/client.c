@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.62 2004-11-04 21:56:16 cla Exp $
+* $Id: client.c,v 1.63 2004-11-05 17:24:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,8 +60,8 @@
 // --------------------------------------------------------------------------
 
 // error sound definitions
-#define WLAN_SOUND_INRANGE           1000
-#define WLAN_SOUND_OUTRANGE          300
+#define WLAN_SOUND_INRANGE  WinAlarm( HWND_DESKTOP, WA_NOTE)
+#define WLAN_SOUND_OUTRANGE WinAlarm( HWND_DESKTOP, WA_ERROR) 
 
 // #definitions for INI settings
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
@@ -1163,9 +1163,9 @@ do
       if (pcd->pd.fEnableRangeBeep)
          {
          if (sid.usStatus == WLAN_STATUS_OUTOFRANGE)
-            DosBeep( WLAN_SOUND_INRANGE, 100);
+            WLAN_SOUND_INRANGE;
          else if (pcd->ulStatus == WLAN_STATUS_OUTOFRANGE)
-            DosBeep( WLAN_SOUND_OUTRANGE, 100);
+            WLAN_SOUND_OUTRANGE;
          }
 
       // make sure window is repainted to indicate status change
