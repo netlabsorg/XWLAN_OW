@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.24 2005-01-31 23:23:16 cla Exp $
+* $Id: propertiesdlg.c,v 1.25 2005-02-01 21:42:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -558,8 +558,6 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
          CHAR           szHelpTitle[ 64];
 
          CHAR           szStatusMask[ 64];
-         CHAR           szStatus12[ 64];
-         CHAR           szStatus22[ 64];
 
 
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
@@ -594,8 +592,6 @@ do
    // load page status string mask
    // and setup page status strings required
    LOADSTRING( psdd->hmodResource, IDSTR_PAGESTATUSMASK, szStatusMask);
-   sprintf( szStatus12, szStatusMask, 1, 2);
-   sprintf( szStatus22, szStatusMask, 2, 2);
 
    // backup old interface
    ulIpInterfaceTmp = psdd->pd.ulIpInterface;
@@ -613,21 +609,15 @@ do
          {
          default:
             anpi[ i].usPageStyle   = BKA_MAJOR;
-            anpi[ i].pszStatusText = NULL;
-            break;
-
-         case IDDLG_PROPERTIES_PAGEDISPLAY:
-            anpi[ i].usPageStyle   = BKA_MAJOR;
-            anpi[ i].pszStatusText = szStatus12;
             break;
 
          case IDDLG_PROPERTIES_PAGEDISPLAY2:
             anpi[ i].usPageStyle   = BKA_MINOR;
-            anpi[ i].pszStatusText = szStatus22;
             break;
          }
 
       // setup generic part (same for all pages)
+      anpi[ i].cbFix              = sizeof( NOTEBOOKPAGEINFO);
       anpi[ i].ulDlgResId         = aulPageId[ i];
       anpi[ i].usPageStyle       |= BKA_AUTOPAGESIZE | BKA_STATUSTEXTON;
       anpi[ i].usPageOrder        = BKA_LAST;
@@ -643,6 +633,7 @@ do
    // prepare notebook
    memset( &ni, 0, sizeof( ni));
 
+   ni.cbFix             = sizeof( NOTEBOOKINFO);
    ni.hwndParent        = HWND_DESKTOP;
    ni.hwndOwner         = hwndOwner;
    ni.ulDlgResId        = IDDLG_PROPERTIES;
@@ -650,6 +641,7 @@ do
    ni.ulSysIconId       = IDICO_XWLAN;
    ni.hmodResource      = psdd->hmodResource;
    ni.pszHelpTitle      = szHelpTitle;
+   ni.pszStatusMask     = szStatusMask;
    ni.pvData            = psdd;
    ni.ulNbPageCount     = NOTEBOOK_PAGECOUNT;
    ni.panpi             = anpi;
