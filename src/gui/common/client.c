@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.77 2005-01-09 18:43:11 cla Exp $
+* $Id: client.c,v 1.78 2005-01-16 15:09:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -219,7 +219,7 @@ do
 
    // determine new layout
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.bfl, wd.ulBitmapSize, TRUE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, TRUE);
    
    if (pcd->hwndBubbleHelp)
       // resize standalone widget
@@ -1419,7 +1419,7 @@ do
 
    // load bitmaps and strings
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.bfl, wd.ulBitmapSize, FALSE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, FALSE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // query amount of available drivers
@@ -2691,5 +2691,83 @@ do
    } while (FALSE);
 
 return ulIpInterface;
+}
+
+// --------------------------------------------------------------------------
+
+MRESULT ClientProcessManipulationRequest( MPARAM mp, BOOL fDrop)
+{
+               PDRAGINFO      pdi = PVOIDFROMMP( mp);
+               ULONG          i;
+               PDRAGITEM      pdt = NULL;
+               USHORT         usOperation = DOR_NEVERDROP;
+               CHAR           szSourceName[ _MAX_PATH];
+
+do
+   {
+   // access shared info data
+   if (!DrgAccessDraginfo( pdi))
+      break;
+
+   // we only accept a single item
+   if (pdi->cditem != 1)
+      break;
+
+   // we only accept a default operation
+   // no copy, create shadow, move, create etc
+   // (any key combinations pressed...)
+   switch (pdi->usOperation)
+      {
+      case DO_DEFAULT:
+         usOperation = DOR_DROP;
+         break;
+
+      case DO_COPY:
+         usOperation = DOR_DROP;
+         break;
+
+      default:
+         usOperation = DOR_NEVERDROP;
+         break;
+      }
+   if (usOperation == DOR_NEVERDROP)
+      break;
+
+   // access shared item data
+   pdt = DrgQueryDragitemPtr( pdi, 0);
+   if (!pdt)
+      break;
+
+   // ask for data source
+   memset( szSourceName, 0, sizeof( szSourceName));
+   if (!DrgQueryStrName( pdt->hstrContainerName, sizeof( szSourceName), szSourceName))
+      break;
+   if (!DrgQueryStrName( pdt->hstrSourceName, 
+                         sizeof( szSourceName) - strlen( szSourceName), 
+                         &szSourceName[ strlen( szSourceName)]))
+      break;
+
+   // accept only directories
+   if (!WtkIsDirectory( szSourceName))
+      {
+      usOperation = DOR_NEVERDROP;
+      break;
+      }
+
+   // perform drop action
+   if (fDrop)
+      {
+      WinMessageBox( HWND_DESKTOP, HWND_DESKTOP, szSourceName, "check folder:", 0, MB_MOVEABLE | MB_OK);
+      }
+
+   } while (FALSE);
+
+
+// cleanup
+DrgFreeDraginfo( pdi);
+if (fDrop)
+   return (MRESULT) 0;
+else
+   return (MRESULT) (MPFROM2SHORT( usOperation, DO_COPY));
 }
 

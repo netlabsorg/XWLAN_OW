@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.10 2004-12-31 14:19:18 cla Exp $
+* $Id: xwlan.c,v 1.11 2005-01-16 15:09:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -308,6 +308,13 @@ switch (msg)
          free( pPrivate);
          }
        break;
+
+   // ------------------------
+
+   case DM_DRAGOVER:
+   case DM_DROP:
+      return ClientProcessManipulationRequest( PVOIDFROMMP( mp1), (msg == DM_DROP));
+      break; // case DM_DRAGOVER: DM_DROP:
 
   } // end switch(msg)
 

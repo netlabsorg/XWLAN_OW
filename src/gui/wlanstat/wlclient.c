@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.14 2005-01-02 16:01:38 cla Exp $
+* $Id: wlclient.c,v 1.15 2005-01-16 15:09:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -396,8 +396,15 @@ switch (msg)
          }
       break; // case WM_DESTROY:
 
+   // -----------------------------------------
+
+   case DM_DRAGOVER:
+   case DM_DROP:
+      return ClientProcessManipulationRequest( PVOIDFROMMP( mp1), (msg == DM_DROP));
+      break; // case DM_DRAGOVER: DM_DROP:
+
    }
 
 return WinDefWindowProc( hwnd, msg, mp1, mp2);
 }
-
+ 
