@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.15 2004-10-30 22:26:34 cla Exp $
+* $Id: drvtcp.c,v 1.16 2004-10-31 00:52:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,7 +32,6 @@
  */
 
 #define COMPILE_PRINTCOMMANDS     0
-#define COMPILE_USEDYNAMICLINKAGE 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -73,54 +72,27 @@
 #define DPRINTF_IPCONFIG(p)
 #endif
 
-#if 0
-#define DPRINTF_APIINIT(p) printf p
-#define DPRINTF_APITRY(p) printf p
-#else
-#define DPRINTF_APIINIT(p)
-#define DPRINTF_APITRY(p)
-#endif
-
-#ifndef DEBUG
-#define ENTERCRITSEC DosEnterCritSec()
-#define EXITCRITSEC  DosExitCritSec()
-#else
-#define ENTERCRITSEC
-#define EXITCRITSEC
-#endif
-
 // ----------------------------------------------------------------------
 
-// Hint: retrieve ordinals form lib with; ilib <libname>,<listname>;
-
-   #define _MyApi  _System
-// #define _MyApi  _Far16 _Pascal
-
 // typedefs and ordinals for imported functions of sys\socket.h / so32dll.dll
-typedef int _MyApi FNSOCKET( int, int, int );
+typedef int _System FNSOCKET( int, int, int );
 typedef FNSOCKET *PFNSOCKET;
-#define ORDINAL_FNSOCKET 30
 
-typedef int _MyApi FNSOCLOSE( int );
+typedef int _System FNSOCLOSE( int );
 typedef FNSOCLOSE *PFNSOCLOSE;
-#define ORDINAL_FNSOCLOSE  32
 
-typedef int _MyApi FNSOCK_INIT( void );
+typedef int _System FNSOCK_INIT( void );
 typedef FNSOCK_INIT *PFNSOCK_INIT;
-#define ORDINAL_FNSOCK_INIT 51
 
-typedef int _MyApi FNIOCTL( int, int, char *, int);
+typedef int _System FNIOCTL( int, int, char *, int);
 typedef FNIOCTL *PFNIOCTL;
-#define ORDINAL_FNIOCTL 14
 
 // typedefs for imported functions of netinet\in.h / tcp32dll
-typedef unsigned long _MyApi FNINET_ADDR( char *);
+typedef unsigned long _System FNINET_ADDR( char *);
 typedef FNINET_ADDR *PFNINET_ADDR;
-#define ORDINAL_FNINET_ADDR 8
 
-typedef char * _MyApi FNINET_NTOA( struct in_addr);
+typedef char * _System FNINET_NTOA( struct in_addr);
 typedef FNINET_NTOA *PFNINET_NTOA;
-#define ORDINAL_FNINET_NTOA 18
 
 // global data
 static   ULONG          ulUsedCount   = 0;
@@ -133,34 +105,23 @@ static   PFNIOCTL       pfnIOCTL      = NULL;
 static   PFNINET_ADDR   pfnINET_ADDR  = NULL;
 static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
 
-#if COMPILE_USEDYNAMICLINKAGE
 #define socket    pfnSOCKET
 #define soclose   pfnSOCLOSE
 #define sock_init pfnSOCK_INIT
 #define ioctl     pfnIOCTL
 #define inet_addr pfnINET_ADDR
 #define inet_ntoa pfnINET_NTOA
-#endif
-
 
 // --------------------------------------------------------------------------
 
 static BOOL _isApiInterfaceInitialized( VOID)
 {
-#if COMPILE_USEDYNAMICLINKAGE
-
          BOOL           fIsInitialized = FALSE;
 
-ENTERCRITSEC;
+DosEnterCritSec();
 fIsInitialized = (ulUsedCount > 0);
-EXITCRITSEC;
+DosExitCritSec();
 return fIsInitialized;
-
-#else
-
-return TRUE;
-
-#endif
 
 }
 
@@ -316,7 +277,7 @@ do
    DosSleep( 100);
 
    // a previous "dhcpmon /t" may not have worked if issued
-   // during a dhcpstrt command. Then the client will hang 
+   // during a dhcpstrt command. Then the client will hang
    // and do not work anylonger, in suhc cases we explicitely kill it
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc == NO_ERROR)
@@ -372,24 +333,15 @@ do
       }
 
    // get socket
-   DPRINTF_APITRY(( "-- try sock_init\n"));
    sock_init();
-   DPRINTF_APITRY(( "-- done sock_init\n"));
-
-   DPRINTF_APITRY(( "-- try socket\n"));
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   DPRINTF_APITRY(( "-- done socket\n"));
    if (usSocket == -1)
       break;
 
    // get interface address
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-
-   DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
-   DPRINTF_APITRY(( "-- done ioctl\n"));
-
    if (rc != 0)
       break;
 
@@ -400,11 +352,8 @@ do
 
 // cleanup
 if (usSocket)
-   {
-   DPRINTF_APITRY(( "-- try soclose\n"));
    soclose( usSocket);
-   DPRINTF_APITRY(( "-- done soclose\n"));
-   }
+
 return ulItem;
 }
 // --------------------------------------------------------------------------
@@ -428,25 +377,15 @@ do
       break;
 
    // get socket
-   DPRINTF_APITRY(( "-- try sock_init\n"));
    sock_init();
-   DPRINTF_APITRY(( "-- done sock_init\n"));
-
-   DPRINTF_APITRY(( "-- try socket\n"));
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   DPRINTF_APITRY(( "-- done socket\n"));
-
    if (usSocket == -1)
       break;
 
    // get interface
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-
-   DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
-   DPRINTF_APITRY(( "-- done ioctl\n"));
-
    if (rc != 0)
       break;
 
@@ -457,11 +396,8 @@ do
 
 // cleanup
 if (usSocket)
-   {
-   DPRINTF_APITRY(( "-- try soclose\n"));
    soclose( usSocket);
-   DPRINTF_APITRY(( "-- done soclose\n"));
-   }
+
 return fResult;
 }
 
@@ -514,25 +450,15 @@ do
       break;
 
    // get socket
-   DPRINTF_APITRY(( "-- try sock_init\n"));
    sock_init();
-   DPRINTF_APITRY(( "-- done sock_init\n"));
-
-   DPRINTF_APITRY(( "-- try socket\n"));
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   DPRINTF_APITRY(( "-- done socket\n"));
-
    if (usSocket == -1)
       break;
 
    // get interface
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-
-   DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
-   DPRINTF_APITRY(( "-- done ioctl\n"));
-
    if (rc != 0)
       break;
 
@@ -543,11 +469,8 @@ do
 
 // cleanup
 if (usSocket)
-   {
-   DPRINTF_APITRY(( "-- try soclose\n"));
    soclose( usSocket);
-   DPRINTF_APITRY(( "-- done soclose\n"));
-   }
+
 return fResult;
 }
 
@@ -673,12 +596,9 @@ do
       break;
 
    memcpy( &in, &ulIpAddress, sizeof( ULONG));
-   DPRINTF_APITRY(( "-- try inet_ntoa\n"));
    pszResult = inet_ntoa( in);
-   DPRINTF_APITRY(( "-- done inet_ntoa\n"));
 
    } while (FALSE);
-
 
 return pszResult;
 }
@@ -696,11 +616,7 @@ do
       break;
 
    if (pszIpLabel)
-      {
-      DPRINTF_APITRY(( "-- try inet_addr\n"));
       ulResult = inet_addr( pszIpLabel);
-      DPRINTF_APITRY(( "-- done inet_addr\n"));
-      }
 
    } while (FALSE);
 
@@ -722,9 +638,7 @@ do
 
    if (pszIpLabel)
       {
-      DPRINTF_APITRY(( "-- try inet_addr\n"));
       ulResult = inet_addr( pszIpLabel);
-      DPRINTF_APITRY(( "-- done inet_addr\n"));
       if (ulResult != (ULONG) -1)
          fResult = TRUE;
       }
@@ -761,24 +675,15 @@ do
       }
 
    // get socket
-   DPRINTF_APITRY(( "-- try sock_init\n"));
    sock_init();
-   DPRINTF_APITRY(( "-- done sock_init\n"));
-
-   DPRINTF_APITRY(( "-- try socket\n"));
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   DPRINTF_APITRY(( "-- done socket\n"));
    if (usSocket == -1)
       break;
 
    // get interface
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-
-   DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, SIOCGIFADDR , (PSZ)&ifreq, sizeof( ifreq));
-   DPRINTF_APITRY(( "-- done ioctl\n"));
-
    if (rc != 0)
       break;
 
@@ -797,11 +702,8 @@ do
 
 // cleanup
 if (usSocket)
-   {
-   DPRINTF_APITRY(( "-- try soclose\n"));
    soclose( usSocket);
-   DPRINTF_APITRY(( "-- done soclose\n"));
-   }
+
 return rc;
 }
 
@@ -832,24 +734,15 @@ do
       }
 
    // get socket
-   DPRINTF_APITRY(( "-- try sock_init\n"));
    sock_init();
-   DPRINTF_APITRY(( "-- done sock_init\n"));
-
-   DPRINTF_APITRY(( "-- try socket\n"));
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   DPRINTF_APITRY(( "-- done socket\n"));
    if (usSocket == -1)
       break;
 
    // get interface
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-
-   DPRINTF_APITRY(( "-- try ioctl\n"));
    rc = ioctl( usSocket, SIOCGIFNETMASK, (PSZ)&ifreq, sizeof( ifreq));
-   DPRINTF_APITRY(( "-- done ioctl\n"));
-
    if (rc != 0)
       break;
 
@@ -868,11 +761,8 @@ do
 
 // cleanup
 if (usSocket)
-   {
-   DPRINTF_APITRY(( "-- try soclose\n"));
    soclose( usSocket);
-   DPRINTF_APITRY(( "-- done soclose\n"));
-   }
+
 return rc;
 }
 
@@ -933,7 +823,7 @@ APIRET WLanIpApiInitialize( VOID)
          APIRET         rc = NO_ERROR;
          CHAR           szError[ 32];
 
-ENTERCRITSEC;
+DosEnterCritSec();
 
 do
    {
@@ -942,7 +832,6 @@ do
    if (ulUsedCount)
       {
       // already in use, just increase count
-      DPRINTF_APIINIT(( "-- increase IP API usecount to %u\n", ulUsedCount));
       ulUsedCount++;
       break;
       }
@@ -952,21 +841,20 @@ do
    rc = DosLoadModule( szError, sizeof( szError), "TCP32DLL", &hmodInet); if (rc != NO_ERROR) break;
 
    // get func pointers
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCKET,    NULL, (PFN*)&pfnSOCKET);    if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCLOSE,   NULL, (PFN*)&pfnSOCLOSE);   if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNSOCK_INIT, NULL, (PFN*)&pfnSOCK_INIT); if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNIOCTL,     NULL, (PFN*)&pfnIOCTL);     if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNINET_ADDR, NULL, (PFN*)&pfnINET_ADDR); if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, ORDINAL_FNINET_NTOA, NULL, (PFN*)&pfnINET_NTOA); if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, 0, "SOCKET",    (PFN*)&pfnSOCKET);    if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, 0, "SOCLOSE",   (PFN*)&pfnSOCLOSE);   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, 0, "SOCK_INIT", (PFN*)&pfnSOCK_INIT); if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodSock, 0, "IOCTL",     (PFN*)&pfnIOCTL);     if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodInet, 0, "INET_ADDR", (PFN*)&pfnINET_ADDR); if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( hmodInet, 0, "INET_NTOA", (PFN*)&pfnINET_NTOA); if (rc != NO_ERROR) break;
 
    // we're done
-   DPRINTF_APIINIT(( "-- IP API initialized\n"));
    ulUsedCount++;
 
    } while (FALSE);
 
 // cleanup
-EXITCRITSEC;
+DosExitCritSec();
 return rc;
 
 }
@@ -978,7 +866,7 @@ APIRET WLanIpApiTerminate( VOID)
 {
          APIRET         rc = NO_ERROR;
 
-ENTERCRITSEC;
+DosEnterCritSec();
 
 do
    {
@@ -988,7 +876,6 @@ do
    if (ulUsedCount > 1)
       {
       // in use more than once, just decrease used count
-      DPRINTF_APIINIT(( "-- decrease IP API usecount to %u\n", ulUsedCount));
       ulUsedCount--;
       break;
       }
@@ -1008,13 +895,13 @@ do
          break;
       }
 
+   // discount
    ulUsedCount = 0;
-   DPRINTF_APIINIT(( "-- IP API terminated\n"));
 
    } while (FALSE);
 
 // cleanup
-EXITCRITSEC;
+DosExitCritSec();
 return rc;
 }
-  
+
