@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.9 2004-07-02 21:38:31 cla Exp $
+.. $Id: xwlandeu.inc,v 1.10 2004-07-10 14:55:02 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -706,6 +706,7 @@ _*Neu:*_
   nicht bereits dieselbe IP-Adresse wie nach der letzen erfolgreichen DHCP-Konfiguration hat.
 - die alleinstehende Version des [=TITLE]s kann nun in
   [.IDPNL_EXEOPTIONS vergr”ssert angezeigt werden]
+- der Tooltip-Text beinhaltet nunmehr die System Service ID (SSID) des WLAN-Partners
 
 _*Behobene Fehler:*_
 .ul

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.10 2004-07-02 21:38:32 cla Exp $
+.. $Id: xwlaneng.inc,v 1.11 2004-07-10 14:55:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -677,6 +677,7 @@ _*New:*_
 - the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
   not have the same IP address as after the last successful DHCP configuration.
 - the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
+- the tooltip text now includes the System Service Identifier (SSID) of the WLAN partner
 
 _*Fixed:*_
 .ul
