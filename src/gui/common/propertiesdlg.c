@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.23 2005-01-31 22:47:39 cla Exp $
+* $Id: propertiesdlg.c,v 1.24 2005-01-31 23:23:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -580,7 +580,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
                                         IDPNL_PROPERTIES_PAGEDISPLAY,
-                                        IDPNL_PROPERTIES_PAGEDISPLAY,
+                                        IDPNL_PROPERTIES_PAGEDISPLAY2,
                                         IDPNL_PROPERTIES_PAGEINFO};
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
          NOTEBOOKPAGEINFO anpi[NOTEBOOK_PAGECOUNT];

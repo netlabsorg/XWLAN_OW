@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.56 2005-01-30 22:34:54 cla Exp $
+.. $Id: xwlaneng.inc,v 1.57 2005-01-31 23:23:19 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -398,7 +398,7 @@ determines how the user is notified of errors:
   generate an error beep when getting out of range or in range again
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY]
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY] 1/2
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEDISPLAY
 .res 108
@@ -428,10 +428,19 @@ determines the display properties for the widget:
 .. -----------------
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY] 2/2
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDISPLAY2
+.res 109
+.
+This page of the [=TITLE] properties notebook
+determines the status images to be used by the widget.
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEINFO
-.res 109
+.res 110
 .
 This page of the [=TITLE] properties notebook
 displays program information.

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.53 2005-01-30 22:34:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.54 2005-01-31 23:23:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -405,13 +405,13 @@ legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
   oder wieder erreicht wird.
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY]
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY] 1/2
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEDISPLAY
 .res 108
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-legt die Anzeigeeigenschaften fÅr das Widget fest:
+legt Anzeigeeigenschaften fÅr das Widget fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_BITMAPSET]
 = zeigt die aktuellen [.IDPNL_STATUS Statussymbole] an
@@ -438,10 +438,19 @@ festgelegt wird
 .. -----------------
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY] 2/2
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDISPLAY2
+.res 109
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Statussymbole fÅr das Widget fest.
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGEINFO
-.res 109
+.res 110
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 zeigt Informationen zum Programm an.
