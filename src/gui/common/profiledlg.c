@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.11 2004-11-30 20:11:52 cla Exp $
+* $Id: profiledlg.c,v 1.12 2004-12-01 22:52:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -113,6 +113,7 @@ static MRESULT EXPENTRY _configMoreDlgPageProc( HWND hwnd, ULONG msg, MPARAM mp1
 {
          BOOL           fResult;
          APIRET         rc;
+         CHAR           szTmp[ 64];
 
          PCONFIGMOREDLG pcmd = WinQueryWindowPtr( hwnd, QWL_USER);
 
@@ -144,11 +145,8 @@ switch (msg)
       // set focus to entry field
       SETFOCUS( hwnd, IDENT_GATEWAY);
 
-      // execute controlcode
-      CLICKEDBUTTON( hwnd, IDCHB_CONFIGDNS);
-
-//    // disable ok button
-//    ENABLEWINDOW( hwnd, IDPBS_OK, FALSE);
+      // initialize controls
+      WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_UNDO), 0);
 
       return (MRESULT) TRUE;
       }
@@ -162,21 +160,85 @@ switch (msg)
 
       switch (LONGFROMMP( mp1))
          {
+
          case IDPBS_OK:
+
             // save here
+
+            // --- gateway address
+            QUERYTEXTVALUE( hwnd, IDENT_GATEWAY, szTmp);
+            pcmd->tcd.fCfgGateway = WLanIsIpLabelValid( szTmp);
+            if (pcmd->tcd.fCfgGateway)
+               pcmd->tcd.ulGatewayAddress = WLanGetNumIpLabel( szTmp);
+            else
+               pcmd->tcd.ulGatewayAddress = -1;
+
+            // --- DNS config
+            pcmd->tcd.fCfgNameserver = QUERYCHECKVALUE( hwnd, IDCHB_CONFIGDNS);
+            if (pcmd->tcd.fCfgNameserver)
+               {
+               // --- DNS address
+               QUERYTEXTVALUE( hwnd, IDENT_DNS, szTmp);
+               if (WLanIsIpLabelValid( szTmp))
+                  pcmd->tcd.ulNameserverAddress = WLanGetNumIpLabel( szTmp);
+               else
+                  pcmd->tcd.ulNameserverAddress = -1;
+
+               // --- TCP/IP domain name
+               QUERYTEXTVALUE( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
+               }
+
             WinDismissDlg( hwnd, DID_OK);
             break;
+
+         // - - - - - - - - - - - - - - - - 
+
+         case IDPBS_UNDO:
+
+            // restore here
+
+            // --- gateway address
+            if ((pcmd->tcd.fCfgGateway) && (pcmd->tcd.ulGatewayAddress != -1))
+               {
+               strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulGatewayAddress));
+               SETTEXTVALUE( hwnd, IDENT_GATEWAY, szTmp);
+               }
+
+            // --- DNS config
+            if (pcmd->tcd.fCfgNameserver)
+               {
+               // --- set checkmark
+               SETCHECKVALUE( hwnd, IDCHB_CONFIGDNS, TRUE);
+
+               // --- DNS address
+               if (pcmd->tcd.ulNameserverAddress != -1)
+                  {
+                  strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulNameserverAddress));
+                  SETTEXTVALUE( hwnd, IDENT_DNS, szTmp);
+                  }
+
+               // --- TCP/IP domain name
+               SETTEXTVALUE( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
+               }
+            else
+               // execute control code for checkmark
+               CLICKEDBUTTON( hwnd, IDCHB_CONFIGDNS);
+            break;
+
+         // - - - - - - - - - - - - - - - - 
 
          case DID_CANCEL:
          case IDPBS_CANCEL:
             WinDismissDlg( hwnd, DID_CANCEL);
             break;
 
+         // - - - - - - - - - - - - - - - - 
+
          case IDPBS_HELP:
             WinPostMsg( hwnd, WM_HELP, 0, 0);
             break;
-
          }
+
       return (MRESULT)0;
 
       break; // case WM_COMMAND:
@@ -237,6 +299,11 @@ do
    cmd.pszProfileName = pszProfileName;
    memcpy( &cmd.tcd, ptcd, sizeof( cmd.tcd));
    ulResult = WinDlgBox( hwndOwner, hwndParent, _configMoreDlgPageProc, hmodResource, IDDLG_CONFIGMORETCPIP, &cmd);
+
+   // copy data back
+   if (ulResult = DID_OK)
+      memcpy(  ptcd, &cmd.tcd, sizeof( cmd.tcd));
+
    } while (FALSE);
 
 return ulResult;
