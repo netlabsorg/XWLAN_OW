@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.h,v 1.1 2004-07-07 17:15:52 cla Exp $
+* $Id: legacyprf.h,v 1.2 2004-07-07 17:30:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,7 @@
 #define LEGACYPRF_H
 
 #include <drvapi.h>
+#include <profile.h>
 
 /* profile data structure */
 #define PROFILE_NAME_MAXLEN 31
@@ -39,15 +40,6 @@ typedef struct _CONFIGDATA {
          ULONG          ulKeyGenerator;
 } CONFIGDATA, *PCONFIGDATA;
 
-
-/* structure to combine all profile data */
-typedef struct _PROFILEDATA {
-         NAMEDATA       nd;
-         CONNECTIONDATA cd;
-         ENCRYPTIONDATA ed;
-         CONFIGDATA     cfgd;
-         TCPCFGDATA     tcd;
-} PROFILEDATA, *PPROFILEDATA;
 
 /* prototypes */
 APIRET  LoadLegacyProfile( ULONG ulProfileID, PPROFILEDATA ppd);
