@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.12 2005-01-02 15:38:40 cla Exp $
+* $Id: wlclient.c,v 1.13 2005-01-02 15:44:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -71,6 +71,10 @@ switch (msg)
       pcd = (PCLIENTDATA) mp2;
       WinSetWindowPtr( hwnd, QWL_USER, pcd);
 
+      // set system icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) pcd->hptrSysIcon, 0L);
+
+      // center window on screen
       WtkCenterWindow( hwnd, HWND_DESKTOP, 0);
       break;
 
