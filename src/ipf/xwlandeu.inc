@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.13 2004-08-13 21:22:51 cla Exp $
+.. $Id: xwlandeu.inc,v 1.14 2004-08-28 13:22:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -699,6 +699,18 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .. ################
 .include history.deu
 .. ################
+
+.. ----------------------------------------
+.3 Version 1.04
+.. ----------------------------------------
+.an IDPNL_REVISION_104
+.
+_*Neu:*_
+.ul
+- [=TITLE] versieht nunmehr die Namen der Dateien, in die ein Verbindungsprofil
+  [.IDPNL_PROFILE exportiert] wird, mit der Standardwerweiterung ***.wlp*, sofern 
+  keine Dateinamenserweiterung angegeben wurde. Um eine Datei ohne Namenserweiterung
+  zu speichern, ist am Ende des Dateinamens ein Punkt anzugeben.
 
 .. ----------------------------------------
 .3 Version 1.03
