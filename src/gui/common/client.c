@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.29 2004-10-26 22:58:27 cla Exp $
+* $Id: client.c,v 1.30 2004-10-26 23:24:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -430,8 +430,9 @@ do
    switch (ptcd->ulCfgType)
       {
       case WLAN_TCPCFG_NONE:
-         // always configure if 
+         // never configure if 
          // manual configuration selected
+         fResult = FALSE;
          fForceConfig = TRUE;
          break;
 
