@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.9 2005-01-29 15:30:41 cla Exp $
+* $Id: statusbmpcnr.c,v 1.10 2005-01-29 16:16:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -622,6 +622,40 @@ switch (msg)
                break;
             }
          }
+
+
+      switch (SHORT1FROMMP( mp1))
+         {
+         case IDCNR_NEWSET:
+            {
+            // check for selection, en/disable apply button
+            if ((SHORT2FROMMP( mp1) == CN_EMPHASIS) ||
+                (SHORT2FROMMP( mp1) == CN_ENTER))
+               {
+
+                        ULONG          ulSelected = 0;
+                        PBMPRECORDCORE pbrec = (PBMPRECORDCORE)CMA_FIRST;
+
+               while (pbrec)
+                  {
+                  // search first/next selected record
+                  pbrec = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, 
+                                                            CM_QUERYRECORDEMPHASIS, 
+                                                            MPFROMLONG( pbrec), 
+                                                            MPFROMLONG( CRA_SELECTED));
+                  // record may not be empty,
+                  // otherwise selection attribute must be ignored !
+                  if ((pbrec) && (pbrec->pszFile) && (*pbrec->pszFile))
+                     ulSelected++;
+                  }
+
+               // en/disable apply button
+               ENABLEWINDOW( hwnd, IDPBS_APPLY, (ulSelected > 0));
+               }
+            }
+            break; // case IDCNR_NEWSET:
+         }
+
       break; // case WM_CONTROL:
 
    // -------------------------------
@@ -733,4 +767,4 @@ do
 // cleanup
 return ulResult;
 }
- 
+  
