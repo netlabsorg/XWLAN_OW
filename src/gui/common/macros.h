@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: macros.h,v 1.2 2004-07-18 17:52:58 cla Exp $
+* $Id: macros.h,v 1.3 2005-01-23 15:21:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -152,6 +152,9 @@
 #define SETMENUCHECKVALUE(h,i,c)            WinSendMsg( h, MM_SETITEMATTR, MPFROM2SHORT( i, TRUE), MPFROM2SHORT( MIA_CHECKED, (c) ? MIA_CHECKED : ~MIA_CHECKED))
 #define INSERTMENUITEM(h,p,t)               WinSendMsg( h, MM_INSERTITEM, p, t)
 #define QUERYMENUITEMTEXT(h,i,buf)          WinSendMsg( h, MM_QUERYITEMTEXT, MPFROM2SHORT( i, sizeof(buf)), MPFROMP( buf));
+
+// container macros
+#define RECORD_EXTRAMEMORY(t) (sizeof( t) - sizeof( RECORDCORE))
 
 // resource macros
 #define LOADSTRING(h,i,s)                   WinLoadString( CURRENTHAB, h, i, sizeof( s), s)
