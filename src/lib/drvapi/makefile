@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2004-06-21 20:39:49 warped Exp $
+# $Id: makefile,v 1.2 2004-10-20 12:33:30 cla Exp $
 #
 # ===========================================================================
 #
@@ -25,7 +25,8 @@ STEM=drvapi
 OBJS=$(BINDIR)\$(STEM).obj \
 $(BINDIR)\drvaccess.obj \
 $(BINDIR)\drvwepkey.obj \
-$(BINDIR)\drvtcp.obj
+$(BINDIR)\drvtcp.obj \
+$(BINDIR)\drvbindings.obj
 
 # include main definitions
 BASEDIR=..\..\..

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.h,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvapi.h,v 1.2 2004-10-20 12:33:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -27,6 +27,7 @@
 #include <drvaccess.h>
 #include <drvwepkey.h>
 #include <drvtcp.h>
+#include <drvbindings.h>
 
 #include <macros.h>
 
