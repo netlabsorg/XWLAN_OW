@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.15 2004-11-01 21:29:39 cla Exp $
+* $Id: commondeu.rch,v 1.16 2004-11-03 17:22:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -142,6 +142,12 @@
 #define IDT_IDMEN_PROPERTIES                "~Eigenschaften"
 #define IDT_IDMEN_ENABLERADIO               "Funk ~aktivieren"
 #define IDT_IDMEN_SCANCONNECTION            "Verbindungen ~suchen"
+
+#define IDT_IDMEN_HOTSPOT                   "~™ffentlicher Zugang"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Mit Zugang verbinden"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Standard-Webbrowser starten"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~Verbindungsprofil erstellen..."
+
 #define IDT_IDMEN_EDITPROFILE               "Profil ~erstellen/„ndern..."
 #define IDT_IDMEN_SELECTPROFILE             "~Profil ausw„hlen"
 
@@ -186,6 +192,8 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "N„chstes Profil w„hlen oder Verbindung suchen"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "N„chstes Profil w„hlen"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Funk aktivieren/deaktivieren"
+
+#define IDT_IDSTR_HOTSPOT_PRFNAME           "<™ffentlicher Zugang>"
 
 // ---------------- status strings
 
