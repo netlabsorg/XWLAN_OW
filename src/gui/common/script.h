@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.h,v 1.2 2004-10-30 20:33:57 cla Exp $
+* $Id: script.h,v 1.3 2004-10-31 16:47:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,7 +29,7 @@
 
 // pszVars (opt.) point to CR delimited vars
 
-APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszEnvVars);
+APIRET ExecuteScript( PSZ pszScriptPath, PTID ptid, ULONG ulAction, PSZ pszEnvVars);
 
 #endif // SCRIPT_H
 

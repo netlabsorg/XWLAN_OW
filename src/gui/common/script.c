@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.9 2004-10-30 21:55:33 cla Exp $
+* $Id: script.c,v 1.10 2004-10-31 16:47:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -57,6 +57,7 @@ typedef struct _SCRIPTDATA {
   CHAR          szScriptPath[ _MAX_PATH];
   PSZ           pszEnvVars;
   USHORT        rc;
+  PTID          ptid;
 } SCRIPTDATA, *PSCRIPTDATA;
 
 typedef struct _THREADDATA {
@@ -285,11 +286,11 @@ do
 
    // backup current standard handle
    *phfileBak  = -1;
-   DosDupHandle( hfStandard, phfileBak);
+   rc = DosDupHandle( hfStandard, phfileBak);
 
    // force the standard handle to the file handle
    hfileSet = hfStandard;
-   DosDupHandle( *phfile, &hfileSet);
+   rc = DosDupHandle( *phfile, &hfileSet);
 
    } while (FALSE);
 
@@ -300,22 +301,22 @@ return;
 
 static VOID _restoreStandardHandle( HFILE hfStandard, PHFILE phfile, PHFILE phfileBak)
 {
+         APIRET         rc = NO_ERROR;
          HFILE          hfileSet;
 do
    {
    // check parms
-   if ((!phfile)     ||
-       (!*phfile)    ||
-       (!*phfileBak) ||
-       (!phfileBak))
+   if ((!phfileBak)  ||
+       (!*phfileBak))
       break;
 
    // restore standard handle
    hfileSet = hfStandard;
-   DosDupHandle( *phfileBak, &hfileSet);
+   rc = DosDupHandle( *phfileBak, &hfileSet);
 
    // close redirection file
-   DosClose( *phfile);
+   if (phfile)
+      rc = DosClose( *phfile);
 
    } while (FALSE);
 
@@ -409,6 +410,7 @@ static APIRET _terminateRedirection( HREDIRECTION hredir)
 {
          APIRET         rc = NO_ERROR;
          PREDIRECTIONDATA prd = (PREDIRECTIONDATA) hredir;
+         PHFILE          phfileErr;
 do
    {
    // check parms
@@ -421,10 +423,15 @@ do
    // restore standard handles
    _restoreStandardHandle( HF_STDIN,  &prd->hfStdIn, &prd->hfStdInBak);
    _restoreStandardHandle( HF_STDOUT, &prd->hfStdOut, &prd->hfStdOutBak);
-   _restoreStandardHandle( HF_STDERR, &prd->hfStdErr, &prd->hfStdErrBak);
+
+   phfileErr = (prd->hfStdOut == prd->hfStdErr) ? NULL : &prd->hfStdErr;
+   _restoreStandardHandle( HF_STDERR, phfileErr, &prd->hfStdErrBak);
 
    // release memory
    free( prd);
+
+   // give up some time
+   DosSleep( 50);
 
    } while (FALSE);
 
@@ -762,6 +769,9 @@ static VOID _Optlink _executeScript( PVOID pvParm)
 static   PSZ            pszTimeStampMask = "\r\n\r\n%s on %04u/%02u/%02u %02u.%02u.%02u\r\n\r\n";
          DATETIME       dt;
 
+         PSZ            pszLogData = NULL;
+         ULONG          ulLogDataLen;
+
 do
    {
    // check parms
@@ -803,6 +813,7 @@ do
             dt.year,  dt.month,   dt.day,
             dt.hours, dt.minutes, dt.seconds);
    WtkWriteFile( szTmpOutFile, szHeader, strlen( szHeader), TRUE);
+
    // redirect output
    _initializeRedirection( &hredir, szStdInFile, szTmpOutFile, szTmpOutFile);
 
@@ -820,22 +831,34 @@ do
       hredir = NULLHANDLE;
 
       // append tmp file to log file and delete it
-      rc = DosCopy( szTmpOutFile, szStdOutFile, DCPY_APPEND);
+      // don't use DosCopy, this will fail if logfile is in read access
+      rc = WtkReadFile( szTmpOutFile, &pszLogData, &ulLogDataLen);
       if (rc == NO_ERROR)
-         DosDelete( szTmpOutFile);
+         {
+         rc = WtkWriteFile( szStdOutFile, pszLogData, ulLogDataLen, TRUE);
+         if (rc == NO_ERROR)
+            {
+            rc = DosDelete( szTmpOutFile);
+            }
+         }
       }
 
    } while (FALSE);
 
 // cleanup
 if (hredir) _terminateRedirection( hredir);
+if (pszLogData) free( pszLogData);
+
+DosEnterCritSec();
+if (psd) *psd->ptid = 0;
+DosExitCritSec();
 
 _endthread();
 }
 
 // --------------------------------------------------------------------------
 
-APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszEnvVars)
+APIRET ExecuteScript( PSZ pszScriptPath, PTID ptid, ULONG ulAction, PSZ pszEnvVars)
 {
          APIRET         rc = NO_ERROR;
          PSCRIPTDATA    psd;
@@ -844,7 +867,8 @@ do
    {
    // check parms
    if ((!pszScriptPath)  ||
-       (!*pszScriptPath))
+       (!*pszScriptPath) ||
+       (!ptid))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
@@ -867,6 +891,7 @@ do
    psd = malloc( sizeof( SCRIPTDATA));
    memset( psd, 0, sizeof( SCRIPTDATA));
    strcpy( psd->szScriptPath, pszScriptPath);
+   psd->ptid = ptid;
 
    // transform variable list (delimited by CR) to ASCIZZ
    psd->pszEnvVars = strdup( pszEnvVars);
@@ -878,10 +903,10 @@ do
       }
 
    // execute script in second thread
-   _beginthread( &_executeScript, NULL, 8192, psd);
+   *ptid = _beginthread( &_executeScript, NULL, 8192, psd);
 
    } while (FALSE);
 
 return rc;
 }
-
+ 
