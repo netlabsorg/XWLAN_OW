@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.1 2004-10-25 19:09:16 cla Exp $
+* $Id: script.c,v 1.2 2004-10-25 21:19:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_USEDYNLINKAGE 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -87,6 +89,25 @@ typedef struct _REDIRECTIONDATA {
 #define HF_STDIN  0
 #define HF_STDOUT 1
 #define HF_STDERR 2
+
+
+#if COMPILE_USEDYNLINKAGE
+#define RexxVariablePool     pfnRexxVariablePool
+#define RexxQueryExit        pfnRexxQueryExit
+#define RexxRegisterExitExe  pfnRexxRegisterExitExe
+#define RexxStart            pfnRexxStart
+#define RexxDeregisterExit   pfnRexxDeregisterExit
+
+static   BOOL           fRexxInitialized = FALSE;
+static   HMODULE        hmodRexx               = NULLHANDLE;
+static   HMODULE        hmodRexxApi            = NULLHANDLE;
+static   PFN            pfnRexxVariablePool    = NULL;
+static   PFN            pfnRexxQueryExit       = NULL;
+static   PFN            pfnRexxRegisterExitExe = NULL;
+static   PFN            pfnRexxStart           = NULL;
+static   PFN            pfnRexxDeregisterExit  = NULL;
+
+#endif
 
 // ==========================================================================
 
@@ -560,6 +581,33 @@ do
       }
    psd->rc = 0;
 
+#if COMPILE_USEDYNLINKAGE
+
+   // init REXX linkage
+   if (!fRexxInitialized)
+      {
+               CHAR           szError[ 20];
+
+      rc = DosLoadModule( szError, sizeof( szError), "REXX", &hmodRexx);
+      if (rc != NO_ERROR) break;
+      rc = DosLoadModule( szError, sizeof( szError), "REXXAPI", &hmodRexxApi);
+      if (rc != NO_ERROR) break;
+
+      rc = DosQueryProcAddr( hmodRexx,    0, "RexxVariablePool",    &pfnRexxVariablePool);
+      if (rc != NO_ERROR) break;
+      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxQueryExit",       &pfnRexxQueryExit);
+      if (rc != NO_ERROR) break;
+      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxRegisterExitExe", &pfnRexxRegisterExitExe);
+      if (rc != NO_ERROR) break;
+      rc = DosQueryProcAddr( hmodRexx,    0, "RexxStart",           &pfnRexxStart);
+      if (rc != NO_ERROR) break;
+      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxDeregisterExit",  &pfnRexxDeregisterExit);
+      if (rc != NO_ERROR) break;
+
+      fRexxInitialized = TRUE;
+      }
+#endif
+
    // with RXSTRING.strlen = 0 force the interpreter to
    // allocate memory for the return value
    memset( &rxsReturnValue, 0, sizeof( rxsReturnValue));
@@ -582,6 +630,9 @@ do
                    (PSHORT)&psd->rc,   // REXX return code
                    &rxsReturnValue);   // REXX return string (not really used)
 
+   // deregister handler
+   rc = RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
+
    } while (FALSE);
 
 // cleanup
@@ -589,6 +640,19 @@ if (rxsReturnValue.strptr)
    DosFreeMem( rxsReturnValue.strptr);
 if (fInitHandlerRegistered)
    RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
+
+if (fRexxInitialized)
+   {
+   DosFreeModule( hmodRexx);
+   DosFreeModule( hmodRexxApi);
+   hmodRexx               = NULLHANDLE;
+   hmodRexxApi            = NULLHANDLE;
+   pfnRexxVariablePool    = NULL;
+   pfnRexxQueryExit       = NULL;
+   pfnRexxRegisterExitExe = NULL;
+   pfnRexxStart           = NULL;
+   pfnRexxDeregisterExit  = NULL;
+   }
 
 return rc;
 }
@@ -656,12 +720,16 @@ return rc;
 APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszVars)
 {
          APIRET         rc = NO_ERROR;
+         PSZ            p;
          SCRIPTDATA     sd;
 
          CHAR           szScriptFile[ _MAX_PATH];
          CHAR           szInputFile[ _MAX_PATH];
          CHAR           szOutputFile[ _MAX_PATH];
+         CHAR           szHeader[ 1024];
 
+static   PSZ            pszTimeStampMask = "\n\n%s on %04u/%02u/%02u %02u.%02u.%02u\n\n";
+         DATETIME       dt;
 
 do
    {
@@ -698,6 +766,24 @@ do
    sprintf( szInputFile, "%s\\%s.in", pszScriptPath, SCRIPT_STEM);
    sprintf( szOutputFile, "%s\\%s.log", pszScriptPath, SCRIPT_STEM);
 
+   // prepare header
+   strlwr( szScriptFile);
+   memset( szHeader, 0, sizeof( szHeader));
+   memset( szHeader, '-', 70);
+   DosGetDateTime( &dt);
+   sprintf( &szHeader[ strlen( szHeader)], pszTimeStampMask,
+            szScriptFile,
+            dt.year,  dt.month,   dt.day,
+            dt.hours, dt.minutes, dt.seconds);
+   WtkWriteFile( szOutputFile, szHeader, strlen( szHeader), TRUE);
+
+   // transform variable list (delimited by CR) to ASCIZZ
+   if (pszVars)
+      {
+      p = pszVars;
+      while (*p) { if (*p == '\r') *p = 0; p++; }
+      }
+
    // execute script
    memset( &sd, 0, sizeof( sd));
    sd.pszScriptFile = szScriptFile;
@@ -711,4 +797,4 @@ do
 
 return rc;
 }
-
+ 
