@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.11 2005-01-23 15:26:09 cla Exp $
+* $Id: status.h,v 1.12 2005-01-24 19:03:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,8 +29,16 @@
 // #definitions for resource strings
 #define WLAN_STATUS_STRING_MAXLEN 64
 
+// define filename extensions
+#define FILEEXT_BMP  ".bmp"
 
-// names used by properties.c and LoadSignalBitmapSet
+// names used by
+// - properties.c
+// - LoadSignalBitmapSet
+// - IsStatusBitmapInFolder
+//
+// NOTE: the name part after the underscore is used as file basename !!!
+//       DON'T CHANGE WITHOUT URGENT REASON !!!
 
 #define NAME_STATUSBITMAP_SETNAME                 "BitmapFile_Setname"
 
@@ -119,6 +127,7 @@ VOID ReleaseStatusResources( VOID);
 
 APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
 BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20);
+BOOL IsStatusBitmapInFolder(  PSZ pszFolderName);
 
 #endif // STATUS_H
 

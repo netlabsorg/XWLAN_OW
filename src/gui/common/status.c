@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.7 2005-01-23 15:26:09 cla Exp $
+* $Id: status.c,v 1.8 2005-01-24 19:03:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -551,5 +551,53 @@ do
 // cleanup
 WinReleasePS( hps);
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL IsStatusBitmapInFolder( PSZ pszFolderName)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+         PSZ           *ppszBitmapName;
+         ULONG          i;
+         PSZ            pszNamePart;
+         CHAR           szTestName[ _MAX_PATH];
+
+
+do
+   {
+   // check parms
+   if ((!pszFolderName) ||
+       (!*pszFolderName))
+      break;
+
+   for (i = 0, ppszBitmapName = apszBitmapName;
+        ((i < STATUS_NAMECOUNT) && (!fResult));
+        i++, ppszBitmapName++)
+      {
+      // start with pathname
+      strcpy( szTestName, pszFolderName);
+      if (*(pszFolderName + strlen( pszFolderName) - 1) != '\\')
+         strcat( szTestName, "\\");
+
+      // check if name part given
+      pszNamePart = strchr( *ppszBitmapName, '_');
+      if (!pszNamePart)
+         break;
+
+      // now append filename from symbolic ID name
+      strcat( szTestName, pszNamePart + 1);
+      strcat( szTestName, FILEEXT_BMP);
+
+      // now check if file exists
+      fResult = WtkFileExists( szTestName);
+      }
+
+
+   } while (FALSE);
+
+return fResult;
 }
 
