@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.12 2005-01-16 16:00:45 cla Exp $
+* $Id: xwlan.c,v 1.13 2005-01-20 21:07:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -311,10 +311,14 @@ switch (msg)
 
    // ------------------------
 
+#if COMPILE_GLOBAL_DRAGANDDROP_SUPPORT
+
    case DM_DRAGOVER:
    case DM_DROP:
       return ClientProcessManipulationRequest( pcd, PVOIDFROMMP( mp1), (msg == DM_DROP));
       break; // case DM_DRAGOVER: DM_DROP:
+
+#endif
 
   } // end switch(msg)
 

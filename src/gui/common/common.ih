@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.ih,v 1.5 2004-12-30 22:05:25 cla Exp $
+* $Id: common.ih,v 1.6 2005-01-20 21:07:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,6 +48,9 @@
 
 // #definitions for string resource access
 #define STRING_MAXLEN 64
+
+// activate darg and drop support
+#define COMPILE_GLOBAL_DRAGANDDROP_SUPPORT 0
 
 #endif // COMMON_IH
 

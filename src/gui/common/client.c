@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.79 2005-01-16 16:00:43 cla Exp $
+* $Id: client.c,v 1.80 2005-01-20 21:07:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -2710,6 +2710,13 @@ MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop
 
 do
    {
+
+
+#if !COMPILE_GLOBAL_DRAGANDDROP_SUPPORT
+   // don't accept drag&drop in release mode
+   break;
+#endif
+
    // access shared info data
    if (!DrgAccessDraginfo( pdi))
       break;
