@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.41 2004-10-28 20:31:39 cla Exp $
+* $Id: client.c,v 1.42 2004-10-29 21:06:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -1627,7 +1627,10 @@ fProfileAvailable = _fillProfileMenu( hwndMenu, pcd->pd.szProfileName);
 
 // fill the submenu for WLAN device drivers or delete it
 if (pcd->pdl->ulDriverCount > 1)
+   {
    _fillDeviceMenu( hwndMenu, pcd->pdl, pcd->pd.szDriverName);
+   ENABLEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE, fAccessMonitorData);
+   }
 else
    DELETEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE);
 
@@ -1658,18 +1661,18 @@ switch (pcd->ulStatus)
    case WLAN_STATUS_CONNECTEDWDS:
    case WLAN_STATUS_CONFIGURING:
    case WLAN_STATUS_IPDISABLED:
-      fIpInterfaceUsable = TRUE;
+      fIpInterfaceUsable = fAccessMonitorData;
       break;
    }
 
 if (fIpInterfaceUsable)
    {
-
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, TRUE);
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_UNCONFIG, pcd->fIpInterfaceConfigured);
    }
 else
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, FALSE);
+
 return TRUE;
 }
 
