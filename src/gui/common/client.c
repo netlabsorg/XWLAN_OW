@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.63 2004-11-05 17:24:10 cla Exp $
+* $Id: client.c,v 1.64 2004-11-08 16:45:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_DRIVERFIXES 1 
+#define COMPILE_DEBUG_ALLOWMONITORACCESS 0
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -1724,7 +1725,7 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 
-#ifdef DEBUG
+#if COMPILE_DEBUG_ALLOWMONITORACCESS
          // in debug mode give access to monitor data if
          // - exclusive address to monitor data is granted
          BOOL           fAccessMonitorData = pcd->hevProfilesAccess;
@@ -1756,7 +1757,7 @@ if (!fAccessMonitorData)
 fProfileAvailable = _fillProfileMenu( hwndMenu, (fAccessMonitorData) ? pcd->pd.szProfileName : NULL);
 
 // fill the submenu for WLAN device drivers or delete it
-if (pcd->pdl->ulDriverCount > 1)
+if ((pcd->pdl) && (pcd->pdl->ulDriverCount > 1))
    {
    _fillDeviceMenu( hwndMenu, pcd->pdl, pcd->pd.szDriverName);
    ENABLEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE, fAccessMonitorData);
