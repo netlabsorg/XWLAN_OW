@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.23 2005-01-31 22:47:38 cla Exp $
+* $Id: common.rch,v 1.24 2005-01-31 23:16:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,6 +49,7 @@
 #define IDPBS_MOREINFO                 0x100D
 #define IDPBS_BROWSE                   0x100E
 #define IDPBS_CONFIGMORETCPIP          0x100F
+#define IDPBS_LOADSET                  0x1010
 
 // ---------------- dialog resource ids for selection dialog
 

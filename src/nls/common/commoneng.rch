@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.30 2005-01-31 22:47:40 cla Exp $
+* $Id: commoneng.rch,v 1.31 2005-01-31 23:16:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,7 @@
 
 // define how to make controls larger
 
+#define EXTRAWIDTH_PROPNOTEBOOK       0
 #define EXTRAWIDTH_SELECTPRF          0
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
 
@@ -55,6 +56,7 @@
 #define IDT_IDPBS_MOREINFO                  "~Details..."
 #define IDT_IDPBS_BROWSE                    "~Browse"
 #define IDT_IDPBS_CONFIGMORETCPIP           "~More TCP/IP Options..."
+#define IDT_IDPBS_LOADSET                   "~Load..."
 #define IDT_IDPBS_APPLY                     "~Apply"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
