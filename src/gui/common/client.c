@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.69 2004-11-29 23:23:31 cla Exp $
+* $Id: client.c,v 1.70 2004-12-30 19:42:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,7 @@
 #define INCL_DOS
 #define INCL_WIN
 #define INCL_WINDIALOGS
+#define INCL_GPI
 #include <os2.h>
 
 #include <string.h>
@@ -1318,7 +1319,7 @@ do
       break;
 
    // store some basic data
-   pcd->hwnd = hwnd;
+   pcd->hwnd         = hwnd;
 
    // read forced language
    memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
@@ -1366,7 +1367,7 @@ do
       } // if ((pszNlsStem) && (pszNlsStem))
 
    // load bitmaps and strings
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
+   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, 0);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // load icon
@@ -1665,16 +1666,21 @@ return;
 
 // --------------------------------------------------------------------------
 
-VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd)
+VOID ClientPaint( HWND hwnd, PCLIENTDATA pcd)
 {
          HPS            hps = WinBeginPaint( hwnd, NULLHANDLE, NULL);
          HBITMAP hBmp = NULLHANDLE;
          ULONG          ulBgColor = CLR_PALEGRAY;
 
          RECTL          rclWin;
-         POINTL         ptlPos = {2, 2};
+         POINTL         ptlPos = {0, 0};
          RECTL          rectlPos;
          ULONG          ulSignal;
+
+         SWP            swp;
+         BITMAPINFOHEADER2 bih2;
+         ULONG          ulBitmapSize;
+
 
 if (hps)
    {
@@ -1690,20 +1696,33 @@ if (hps)
          ulBgColor = CLR_RED;  // visual error code for "no bitmap"
       }
 
+   // center bitmap in widget
+   // - determine size of client area and bitmap
+   memset( &bih2, 0, sizeof( bih2));
+   bih2.cbFix = sizeof( bih2);
+   GpiQueryBitmapInfoHeader( hBmp, &bih2);
+   WinQueryWindowPos( hwnd, &swp);
 
-   // fill background and draw bitmap
+   // fill background
    WinQueryWindowRect( hwnd, &rclWin);
    WinFillRect( hps, &rclWin, ulBgColor);
+
+   // draw bitmap
    if (pcd->wd.ulWindowScale > 1)
       {
-      rectlPos.xLeft   = 2;
-      rectlPos.yBottom = 2;
-      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
-      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
+      rectlPos.xLeft   = ptlPos.x;
+      rectlPos.yBottom = ptlPos.y;
+      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * bih2.cx);
+      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * bih2.cy);
       WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
       }
    else
+      {
+      ptlPos.x = ((swp.cx - bih2.cx) / 2);
+      ptlPos.y = ((swp.cy - bih2.cy) / 2);
       WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
+      }
+
    WinEndPaint(hps);
    }
 
