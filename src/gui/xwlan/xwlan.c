@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.6 2004-09-01 19:38:20 cla Exp $
+* $Id: xwlan.c,v 1.7 2004-10-22 21:08:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -83,6 +83,11 @@ do
    WinMapWindowPoints( hwnd, HWND_DESKTOP, aptlWindow, 2);
    WinQueryPointerPos( HWND_DESKTOP, &ptl);
 
+   // don't map x coordinates, as hwnd represents the complete
+   // XCenter window instead of only the widget
+   aptlWindow[ 0].x = swp.x;
+   aptlWindow[ 1].x = swp.x + swp.cx;
+
    // mouse still over control
    fResult = ((ptl.x >= aptlWindow[ 0].x) &&
               (ptl.x <= aptlWindow[ 1].x) &&
@@ -108,7 +113,7 @@ WinSendMsg( pWidget->pGlobals->hwndTooltip, TTM_ACTIVATE, (MPARAM)fEnable, 0);
 // --------------------------------------------------------------------------
 
 static VOID _updateTooltipText( HWND hwnd, PXCENTERWIDGET pWidget, PCLIENTDATA pcd)
-{
+{ 
 if (_isMouseOverWindow( hwnd))
    {
    ClientDetermineTooltipText( pcd, szTTip, sizeof( szTTip));
