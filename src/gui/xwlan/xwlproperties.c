@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlproperties.c,v 1.2 2004-10-31 01:34:02 cla Exp $
+* $Id: xwlproperties.c,v 1.3 2004-11-08 15:34:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,8 +29,6 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-#include "shared\center.h"              // public XCenter interfaces
 
 #include "macros.h"
 
