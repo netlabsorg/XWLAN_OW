@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.74 2004-12-31 16:08:24 cla Exp $
+* $Id: client.c,v 1.75 2005-01-01 16:12:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -198,6 +198,43 @@ do
    } while (FALSE);
 
 return ulDriverId;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _changeDisplaySize( HWND hwnd, PCLIENTDATA pcd, ULONG ulNewStyle)
+{
+         WIDGETDIMENSIONS wd;
+         HWND           hwndXCenter;
+
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // store new style
+   pcd->pd.ulBitmapStyle = ulNewStyle;
+
+   // determine new layout
+   ClientDetermineWidgetDimensions( pcd, &wd);
+   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, TRUE);
+   
+   if (pcd->hwndBubbleHelp)
+      // resize standalone widget
+      ClientSizeStandaloneWidget( hwnd, pcd);
+   else
+      {
+      // resize XCenter widget widget
+      hwndXCenter = WinQueryWindow( hwnd, QW_PARENT); // always parent, as XWLAN is not trayable
+      WinPostMsg( hwndXCenter, XCM_SETWIDGETSIZE, MPFROMLONG( hwnd), MPFROMLONG( wd.ulWidgetSize));
+      }
+   
+   REDRAW;
+   } while (FALSE);
+
+return;
 }
 
 // --------------------------------------------------------------------------
@@ -1631,8 +1668,6 @@ VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
          CHAR           szIniKey[ 64];
          CHAR           szIniValue[ 10];
 
-         WIDGETDIMENSIONS wd;
-         HWND           hwndXCenter;
 
 do
    {
@@ -1678,22 +1713,7 @@ do
 
    // if bitmap size setting has changed, reload bitmaps
    if (ulBitmapStyleTmp != pcd->pd.ulBitmapStyle)
-      {
-      ClientDetermineWidgetDimensions( pcd, &wd);
-      LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, TRUE);
-
-      if (pcd->hwndBubbleHelp)
-         // resize standalone widget
-         ClientSizeStandaloneWidget( hwnd, pcd);
-      else
-         {
-         // resize XCenter widget widget
-         hwndXCenter = WinQueryWindow( hwnd, QW_PARENT); // always parent, as XWLAN is not trayable
-         WinPostMsg( hwndXCenter, XCM_SETWIDGETSIZE, MPFROMLONG( hwnd), MPFROMLONG( wd.ulWidgetSize));
-         }
-
-      REDRAW;
-      }
+      _changeDisplaySize( hwnd, pcd, pcd->pd.ulBitmapStyle);
 
    } while (FALSE);
 
@@ -2135,6 +2155,18 @@ switch (ulCommandId)
 
    case IDMEN_IPCFG_UNCONFIG:
       _unconfigureWifiInterface( pcd);
+      break;
+
+   case IDMEN_SIZEDEF:
+      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_SYSTEM);
+      break;
+
+   case IDMEN_SIZE16:
+      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_16);
+      break;
+
+   case IDMEN_SIZE20:
+      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_20);
       break;
 
    }

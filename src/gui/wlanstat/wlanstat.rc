@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.rc,v 1.1 2004-06-21 20:39:36 warped Exp $
+* $Id: wlanstat.rc,v 1.2 2005-01-01 16:12:40 cla Exp $
 *
 ****************************************************************************/
 
@@ -24,6 +24,9 @@ ICON IDRES_FRAME               ico\wlanstat.ico
 
 ACCELTABLE IDRES_FRAME
 BEGIN
-   VK_F3, IDMEN_EXIT, VIRTUALKEY
+   VK_F3, IDMEN_EXIT,      VIRTUALKEY
+   "0",   IDMEN_SIZEDEF,   CHAR, CONTROL
+   "1",   IDMEN_SIZE16,    CHAR, CONTROL
+   "2",   IDMEN_SIZE20,    CHAR, CONTROL
 END
 

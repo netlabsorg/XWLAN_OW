@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.22 2004-12-31 16:08:31 cla Exp $
+* $Id: commoneng.rch,v 1.23 2005-01-01 16:12:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -186,6 +186,11 @@
 #define IDT_IDMEN_STAYONTOP                 "~Always stay on top"
 #define IDT_IDMEN_HIDETLENTRY               "~Hide tasklist entry"
 #define IDT_IDMEN_LARGESIZE                 "~Large window size"
+
+#define IDT_IDMEN_DISPLAYCFG                "~Display"
+#define IDT_IDMEN_SIZEDEF                   "~Default"
+#define IDT_IDMEN_SIZE16                    "~16 Pixel"
+#define IDT_IDMEN_SIZE20                    "~20 Pixel"
 
 #define IDT_IDMEN_EXIT                      "E~xit"
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.18 2004-12-31 16:08:27 cla Exp $
+* $Id: common.rch,v 1.19 2005-01-01 16:12:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -213,6 +213,11 @@
 #define IDMEN_STAYONTOP                0x10E1
 #define IDMEN_HIDETLENTRY              0x10E2
 #define IDMEN_LARGESIZE                0x10E3
+
+#define IDMEN_DISPLAYCFG               0x10E8
+#define IDMEN_SIZEDEF                  0x10E9
+#define IDMEN_SIZE16                   0x10EA
+#define IDMEN_SIZE20                   0x10EB
 
 #define IDMEN_EXIT                     0x10F0
 

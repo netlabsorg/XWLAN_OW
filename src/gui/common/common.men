@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.8 2004-11-03 23:51:53 cla Exp $
+* $Id: common.men,v 1.9 2005-01-01 16:12:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define MENUSEPARATOR MENUITEM "", -1, MIS_SEPARATOR
+#define COMPILE_DISPLAYMENU 0
 
 MENU IDMEN_POPUP
 BEGIN
@@ -58,8 +59,11 @@ BEGIN
     BEGIN
     END
 
-#ifdef COMPILE_EXECUTABLE
+#if COMPILE_DISPLAYMENU | COMPILE_EXECUTABLE
     MENUSEPARATOR
+#endif
+
+#if COMPILE_EXECUTABLE
     MENUITEM    IDT_IDMEN_HELP,       IDMEN_HELP
     MENUSEPARATOR
     SUBMENU  IDT_IDMEN_WINDOWCFG,     IDMEN_WINDOWCFG
@@ -68,6 +72,19 @@ BEGIN
       MENUITEM IDT_IDMEN_HIDETLENTRY, IDMEN_HIDETLENTRY
       MENUITEM IDT_IDMEN_LARGESIZE,   IDMEN_LARGESIZE
     END
+#endif
+
+#if COMPILE_DISPLAYMENU
+
+    SUBMENU  IDT_IDMEN_DISPLAYCFG,    IDMEN_DISPLAYCFG
+    BEGIN
+      MENUITEM IDT_IDMEN_SIZEDEF,     IDMEN_SIZEDEF
+      MENUITEM IDT_IDMEN_SIZE16,      IDMEN_SIZE16
+      MENUITEM IDT_IDMEN_SIZE20,      IDMEN_SIZE20
+    END
+#endif
+
+#if COMPILE_EXECUTABLE
     MENUSEPARATOR
     MENUITEM IDT_IDMEN_EXIT,          IDMEN_EXIT
 #endif
