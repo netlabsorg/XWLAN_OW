@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.9 2004-10-19 21:43:57 cla Exp $
+* $Id: client.h,v 1.10 2004-10-25 18:03:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,7 @@
 
 #include <drvapi.h>
 #include <profile.h>
+#include <properties.h>
 
 /* macros for status retrieval */
 #define CLIENT_CARDDETECTED(ptr)    (ptr->ulStatus > WLAN_STATUS_NOCARDDETECTED)
@@ -83,25 +84,6 @@ typedef struct _WINDATA {
 
 } WINDATA, *PWINDATA;
 
-// make sure to increase version number if
-// structure for properties data gets modified
-#define VERSION_PROPERTIESDATA       0x1002
-typedef struct _PROPERTIESDATA {
-         ULONG          ulVersion;
-         BOOL           fEnableProfileErrorBeep;
-         BOOL           fEnableConfigErrorBeep;
-         BOOL           fEnableRadio;
-         BOOL           fScanProfilesOnStartup;
-         BOOL           fScanProfilesOnReinsertion;
-         ULONG          ulScanIntervalSeconds;
-         ULONG          ulScanRetries;
-         ULONG          ulEnableRadioOnStartup;
-         ULONG          ulActionMB1DBL;
-         ULONG          ulIpInterface;
-         CHAR           szDriverName[ 16];
-         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
-} PROPERTIESDATA, *PPROPERTIESDATA;
-
 typedef struct _CLIENTDATA {
 
          // GUI part
@@ -119,8 +101,6 @@ typedef struct _CLIENTDATA {
          PROPERTIESDATA pd;
          CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szConfiguredProfileName[ PROFILE_NAME_MAXLEN + 1];
-         CHAR           szProfilePath[ _MAX_PATH];
-
 
          // control part
          BOOL           fDriverInstalled;
@@ -166,9 +146,6 @@ VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions);
 VOID  ClientStopProfilesScan( PCLIENTDATA pcd);
 
 VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd);
-
-BOOL ClientReadProperties( PCLIENTDATA pcd);
-BOOL ClientWriteProperties( PCLIENTDATA pcd);
 
 BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd);
 BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection);

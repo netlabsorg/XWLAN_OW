@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.21 2004-10-22 13:17:28 cla Exp $
+* $Id: client.c,v 1.22 2004-10-25 18:03:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,9 @@
 // headers of this dir
 #include <common.h>
 
+#include <client.h>
+#include <properties.h>
+
 // --------------------------------------------------------------------------
 
 #if 0
@@ -62,8 +65,6 @@
 #define WLAN_SOUND_OUTRANGE          300
 
 // #definitions for INI settings
-#define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
-#define INI_KEYNAME_PROFILEPATH            "ProfilePath"
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
 #define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_%s"
 
@@ -479,7 +480,7 @@ do
       } // if ((pszNlsStem) && (pszNlsStem))
 
    // retrieve current settings
-   ClientReadProperties( pcd);
+   ReadProperties( &pcd->pd);
 
    // query amount of available drivers
    ulDriverCount = 0;
@@ -660,7 +661,7 @@ do
 
    // copy back result
    memcpy( &pcd->pd, &pdd.pd, sizeof( PROPERTIESDATA));
-   ClientWriteProperties( pcd);
+   WriteProperties( &pcd->pd);
 
    // if TCP/IP related config changed, we need a reconfiguration
    if (pdd.fTcpCfgChanged)
@@ -818,76 +819,6 @@ if (hps)
 
 // --------------------------------------------------------------------------
 
-BOOL ClientReadProperties( PCLIENTDATA pcd)
-{
-         BOOL           fResult = FALSE;
-         PROPERTIESDATA pdTmp;
-
-do
-   {
-   // check parm
-   if (!pcd)
-      break;
-
-   // read proprties temporarily first to check version
-   memset( &pdTmp, 0, sizeof( pdTmp));
-   if ((!READINITDATA( INI_KEYNAME_PROPERTIESDATA,  pdTmp)) ||
-       (pdTmp.ulVersion != VERSION_PROPERTIESDATA))
-      {
-      // store defaults, if no data found
-      memset( &pcd->pd, 0, sizeof( pcd->pd));
-
-      pcd->pd.ulVersion                  = VERSION_PROPERTIESDATA;
-      pcd->pd.fEnableRadio               = DEFAULT_ENABLERADIO;
-      pcd->pd.fScanProfilesOnStartup     = DEFAULT_SCANONSTARTUP;
-      pcd->pd.fScanProfilesOnReinsertion = DEFAULT_SCANONREINSERT;
-      pcd->pd.ulScanIntervalSeconds      = DEFAULT_SCANINTERVAL;
-      pcd->pd.ulScanRetries              = DEFAULT_SCANRETRIES;
-      pcd->pd.fEnableProfileErrorBeep    = DEFAULT_BEEPPROFILEERR;
-      pcd->pd.fEnableConfigErrorBeep     = DEFAULT_BEEPCONFIGERR;
-      pcd->pd.ulIpInterface              = -1;
-      pcd->pd.ulActionMB1DBL             = DEFAULT_MB1DBLCLICK;
-      }
-   else
-      memcpy( &pcd->pd, &pdTmp, sizeof( PROPERTIESDATA));
-
-   // read other settings
-   memset( pcd->szProfilePath, 0, sizeof( pcd->szProfilePath));
-   READINITSTRING( INI_KEYNAME_PROFILEPATH,  pcd->szProfilePath);
-
-   // correct invalid values
-   if (!pcd->pd.ulScanIntervalSeconds) pcd->pd.ulScanIntervalSeconds = 1;
-
-
-   fResult = TRUE;
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL ClientWriteProperties( PCLIENTDATA pcd)
-{
-         BOOL           fResult = FALSE;
-
-do
-   {
-   // check parm
-   if (!pcd)
-      break;
-
-   WRITEINITDATA( INI_KEYNAME_PROPERTIESDATA, pcd->pd);
-   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH, pcd->szProfilePath);
-
-   fResult = TRUE;
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
 BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd)
 {
          BOOL           fResult = FALSE;
@@ -920,7 +851,7 @@ do
    pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
 
    // store data
-   fResult = ClientWriteProperties( pcd);
+   fResult = WriteProperties( &pcd->pd);
 
    // configure TCP/IP interface when signal is ok
    pcd->fIpConfigPending = TRUE;
@@ -1179,15 +1110,15 @@ do
       pcd->ulSignal = WLAN_SIGNAL_DISABLED;      // <= 1                    || >= 7
    else if (CLIENT_SEARCHING( pcd))         // == WLAN_STATUS_SEARCHING
       pcd->ulSignal = WLAN_SIGNAL_SEARCHING;     // == 2
-   else if ((pcd->pd.szProfileName[ 0]) && 
-            (pcd->fIpInterfaceDisabled) && 
+   else if ((pcd->pd.szProfileName[ 0]) &&
+            (pcd->fIpInterfaceDisabled) &&
             (CLIENT_RADIOISACTIVE( pcd)))
       {
       pcd->ulSignal = WLAN_SIGNAL_IPDISABLED;
       pcd->ulStatus = WLAN_STATUS_IPDISABLED;
       }
-   else if ((pcd->pd.szProfileName[ 0]) && 
-            (!pcd->fIpInterfaceConfigured) && 
+   else if ((pcd->pd.szProfileName[ 0]) &&
+            (!pcd->fIpInterfaceConfigured) &&
             (CLIENT_RADIOISACTIVE( pcd)))
       {
       pcd->ulSignal = WLAN_SIGNAL_CONFIGURING;
@@ -1299,7 +1230,7 @@ switch (ulCommandId)
       // enable/disable radio
       pcd->pd.fEnableRadio = (!CLIENT_RADIOISACTIVE( pcd));
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
-      ClientWriteProperties( pcd);
+      WriteProperties( &pcd->pd);
 
       if (pcd->pd.fEnableRadio)
          {
@@ -1337,11 +1268,11 @@ switch (ulCommandId)
       sdd.hmodResource      = pcd->hmodResource;
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
       sdd.hptrSysIcon       = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
-      strcpy( sdd.szProfilePath, pcd->szProfilePath);
+      strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
 
       WinDlgBox( HWND_DESKTOP, hwnd, SelectDlgProc, sdd.hmodResource, IDDLG_SELECTPRF, &sdd);
 
-      strcpy( pcd->szProfilePath, sdd.szProfilePath);
+      strcpy( pcd->pd.szProfilePath, sdd.szProfilePath);
 
       // if current profile has changed, update
       if (sdd.fCurrentProfileChanged)
@@ -1597,7 +1528,7 @@ switch (ulCommandId)
          }
       if (fExit)
          break;
-   
+
       switch (pcd->pd.ulActionMB1DBL)
          {
          case CLIENT_MB1DBL_NEXTPRFSCAN:
@@ -1607,19 +1538,19 @@ switch (ulCommandId)
             else
                ClientActivateNextProfile( pcd, FALSE);
             break;
-   
+
          case CLIENT_MB1DBL_NEXTPRF:
             if (CLIENT_SCANNING(pcd))
                ClientStopProfilesScan( pcd);
             ClientActivateNextProfile( pcd, FALSE);
             break;
-   
+
          case CLIENT_MB1DBL_ENABLERADIO:
             WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
             break;
-   
+
          } // switch (pcd->pd.ulActionMB1DBL)
-   
+
       } // case IDMEN_ENABLERADIO:
       break;
 
@@ -1637,7 +1568,7 @@ BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd)
 if (pcd)
    {
    // write settings
-   ClientWriteProperties( pcd);
+   WriteProperties( &pcd->pd);
 
    // stop timer
    WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKPROFILE);
@@ -1796,7 +1727,7 @@ do
             WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpLabel, sizeof( szIpLabel));
             szIpInterfaceInfo[ 0] = 0;
             if (szIpLabel[ 0])
-               sprintf( szIpInterfaceInfo, "%s: %s", 
+               sprintf( szIpInterfaceInfo, "%s: %s",
                         szIpInterface, szIpLabel);
 
             sprintf( szText,
