@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.13 2004-07-18 18:27:31 cla Exp $
+* $Id: client.c,v 1.14 2004-07-19 20:03:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -1403,6 +1403,64 @@ switch (ulTimerId)
       break; // case TIMERID_CHECKPROFILE:
 
    } // switch (LONGFROMMP( mp1))
+
+return TRUE;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
+{
+         BOOL           fExit = FALSE;
+
+
+switch (ulCommandId)
+   {
+
+   case WM_BUTTON1DBLCLK:
+      {
+
+      // for certain actions, check for radio and available profiles first
+      switch (pcd->pd.ulActionMB1DBL)
+         {
+         case CLIENT_MB1DBL_NEXTPRFSCAN:
+         case CLIENT_MB1DBL_NEXTPRF:
+            if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
+               {
+               WinAlarm( HWND_DESKTOP, WA_ERROR);
+               fExit = TRUE;
+               }
+            break;
+         }
+      if (fExit)
+         break;
+   
+      switch (pcd->pd.ulActionMB1DBL)
+         {
+         case CLIENT_MB1DBL_NEXTPRFSCAN:
+            // emulate "scan now menu item"
+            if (CLIENT_SEARCHING(pcd))
+               WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
+            else
+               ClientActivateNextProfile( pcd, FALSE);
+            break;
+   
+         case CLIENT_MB1DBL_NEXTPRF:
+            if (CLIENT_SCANNING(pcd))
+               ClientStopProfilesScan( pcd);
+            ClientActivateNextProfile( pcd, FALSE);
+            break;
+   
+         case CLIENT_MB1DBL_ENABLERADIO:
+            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
+            break;
+   
+         } // switch (pcd->pd.ulActionMB1DBL)
+   
+      } // case IDMEN_ENABLERADIO:
+      break;
+
+   } // switch (ulCommandId)
 
 return TRUE;
 }

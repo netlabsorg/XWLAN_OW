@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.4 2004-07-19 19:47:31 cla Exp $
+* $Id: wlclient.c,v 1.5 2004-07-19 20:03:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -234,50 +234,11 @@ switch (msg)
    // ------------------------
 
    case WM_BUTTON1DBLCLK:
-      {
-               BOOL           fExit = FALSE;
-
       // stop bubble help
       DeactivateBubbleHelp( pcd->hwndBubbleHelp);
 
-      // for certain actions, check for radio and available profiles first
-      switch (pcd->pd.ulActionMB1DBL)
-         {
-         case CLIENT_MB1DBL_NEXTPRFSCAN:
-         case CLIENT_MB1DBL_NEXTPRF:
-            if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
-               {
-               WinAlarm( HWND_DESKTOP, WA_ERROR);
-               fExit = TRUE;
-               }
-            break;
-         }
-      if (fExit)
-         break;
-
-      switch (pcd->pd.ulActionMB1DBL)
-         {
-         case CLIENT_MB1DBL_NEXTPRFSCAN:
-            // emulate "scan now menu item"
-            if (CLIENT_SEARCHING(pcd))
-               WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
-            else
-               ClientActivateNextProfile( pcd, FALSE);
-            break;
-
-         case CLIENT_MB1DBL_NEXTPRF:
-            if ( CLIENT_SCANNING(pcd))
-               ClientStopProfilesScan( pcd);
-            ClientActivateNextProfile( pcd, FALSE);
-            break;
-
-         case CLIENT_MB1DBL_ENABLERADIO:
-            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
-            break;
-
-         } // switch (pcd->pd.ulActionMB1DBL)
-
-      }
+      // execute configured mouse action
+      ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK);
       break;
 
    // ---------------------------------
