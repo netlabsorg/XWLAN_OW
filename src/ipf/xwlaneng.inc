@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.52 2005-01-29 15:43:52 cla Exp $
+.. $Id: xwlaneng.inc,v 1.53 2005-01-29 18:09:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1024,6 +1024,88 @@ It is also good practise to change the WEP keys from time to time, otherwise a s
 which may have been craked unoticed, remains to stay open for misuse.
 
 .. ----------------------------------------
+.3 Changing status symbols
+.. ----------------------------------------
+.an IDPNL_CHANGEBITMAPS
+.
+the [=TITLE] allows to modify the images of the [.IDPNL_STATUS status symbols].
+For that you can drag a folder onto the [=TITLE] window, which contains one or more 
+bitmap files to replace the respective status images.
+
+Such a drag and drop operation opens the [.IDPNL_CHANGEBITMAPS_DIALOG], which displays
+the set of status images currently used as well as the status images available in the
+folder being dropped on the [=TITLE] window. With the dialog all status images can 
+be reset to the default built-in images, or the images of the dropped folders can 
+be applied.
+
+The files in the dropped folder must have the following filenames
+in order to be used:
+.pl compact break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= NoCard.bmp
+-
+.bi wlan-nodriver.bmp
+= NoDriver.bmp
+-
+.bi wlan-disabled.bmp
+= Disabled.bmp
+-
+.bi wlan-ipdisabled.bmp
+= IpDisabled.bmp
+-
+.bi wlan-nonet.bmp
+= NotConnected.bmp
+-
+.bi wlan-searching.bmp
+= Searching.bmp
+-
+.bi wlan-scanning.bmp
+= Scanning.bmp
+-
+.bi wlan-configuring.bmp
+= Configuring.bmp
+-
+.bi wlan-script.bmp
+= Scanning.bmp
+- 
+.bi wlan-100.bmp
+= Connected100.bmp
+- 
+.bi wlan-80.bmp
+= Connected80.bmp
+-
+.bi wlan-60.bmp
+= Connected60.bmp
+-
+.bi wlan-40.bmp
+= Connected40.bmp
+-
+.bi wlan-20.bmp
+= Connected20.bmp
+-
+.bi wlan-nodataaccess.bmp
+= NoDataAccess.bmp
+
+.. ----------------------------------------
+.4 Status Image Dialog
+.. ----------------------------------------
+.an IDPNL_CHANGEBITMAPS_DIALOG
+.res 402
+.
+The Status Image Dialog contains two containers, displaying
+the set of status images currently used on the left side, and 
+the status images available in the folder being dropped on the [=TITLE] window
+on the right side.
+
+The wollowing actions can be performed:
+.ul
+- all status images can be reset to the default built-in images 
+  by pressing the *[=IDT_IDPBS_DEFAULT]* pushbutton
+- all status images selected in the right container can be applied
+  by pressing the *[=IDT_IDPBS_APPLY]* pushbutton
+
+.. ----------------------------------------
 .3 Additional options for the standalone [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_EXEOPTIONS
@@ -1096,6 +1178,8 @@ _*New:*_
   the currently used status images
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
   Before, this was only done on the very first start of the program on a given system.
+- added Drag&Drop support to modify the status images with user provided ones. For that
+  a folder containing specific bitmap files can be dropped onto the widnow of the [=TITLE]
 
 _*Fixed:*_
 .ul
@@ -1116,6 +1200,8 @@ _*Fixed:*_
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEDISPLAY]: information about display of status image added
+- [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
+- [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog
 
 .. ----------------------------------------
 .3 Version 1.12

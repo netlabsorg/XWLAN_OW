@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.49 2005-01-29 15:43:51 cla Exp $
+.. $Id: xwlandeu.inc,v 1.50 2005-01-29 18:09:08 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1057,6 +1057,87 @@ Es ist auch sehr empfehlenswert, die WEP-SchlÅssel von Zeit zu Zeit auszutausche
 bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Missbrauch offen.
 
 .. ----------------------------------------
+.3 Statussymbole Ñndern
+.. ----------------------------------------
+.an IDPNL_CHANGEBITMAPS
+.
+Der [=TITLE] emîglicht es, die [.IDPNL_STATUS Statussymbole] zu Ñndern.
+HierfÅr kînnen Sie einen Ordner auf das Fenster des [=TITLE] ziehen, welcher
+eine oder mehrere Bitmapdateien beinhaltet, die die entsprechenden Statussymbole
+ersetzen.
+
+Eine solche Ziehen&öbergeben-Operation (Drag&Drop) îffnet den [.IDPNL_CHANGEBITMAPS_DIALOG],
+der sowohl die aktuell verwendeten Statussymbole anzeigt, als auch die Statussymbole,
+die sich in dem Ordner befinden, der auf dem Fenster des [=TITLE] fallen gelassen wurde.
+In dem Dialog kînnen alle Statussymbole auf die eingebauten Standardsymbole zurÅckgesetzt
+werden, oder die Symbole des Ordners aktiviert werden.
+
+Die Dateien in dem Ordner mÅssen folgende Dateinamen haben, um verwendet zu werden:
+.pl compact break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= NoCard.bmp
+-
+.bi wlan-nodriver.bmp
+= NoDriver.bmp
+-
+.bi wlan-disabled.bmp
+= Disabled.bmp
+-
+.bi wlan-ipdisabled.bmp
+= IpDisabled.bmp
+-
+.bi wlan-nonet.bmp
+= NotConnected.bmp
+-
+.bi wlan-searching.bmp
+= Searching.bmp
+-
+.bi wlan-scanning.bmp
+= Scanning.bmp
+-
+.bi wlan-configuring.bmp
+= Configuring.bmp
+-
+.bi wlan-script.bmp
+= Scanning.bmp
+- 
+.bi wlan-100.bmp
+= Connected100.bmp
+- 
+.bi wlan-80.bmp
+= Connected80.bmp
+-
+.bi wlan-60.bmp
+= Connected60.bmp
+-
+.bi wlan-40.bmp
+= Connected40.bmp
+-
+.bi wlan-20.bmp
+= Connected20.bmp
+-
+.bi wlan-nodataaccess.bmp
+= NoDataAccess.bmp
+
+.. ----------------------------------------
+.4 Statussymbol-Dialog
+.. ----------------------------------------
+.an IDPNL_CHANGEBITMAPS_DIALOG
+.res 402
+.
+Der Statussymbol-Dialog beinhaltet zwei Container, die auf der linken Seite die aktuell
+verwendeten Statussymbole anzeigen, und auf der rechten Seite die Statussymbole aus 
+dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde.
+
+Die folgenden Aktionen kînnen ausgefÅhrt werden:
+.ul
+- alle Statussymbole kînnen auf die eingebauten Standardsymbole zurÅckgesetzt
+  werden, indem die SchaltflÑche *[=IDT_IDPBS_DEFAULT]* gedrÅckt wird
+- alle Statussymbole, die im rechten Container ausgewÑhlt sind, kînnen
+  Åbernommen werden, indem die SchaltflÑche *[=IDT_IDPBS_APPLY]* gedrÅckt wird     
+
+.. ----------------------------------------
 .3 ZusÑtzliche Optionen fÅr den alleinstehenden [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_EXEOPTIONS
@@ -1132,7 +1213,10 @@ _*Neu:*_
   aktuell verwendeten Statussymbole anzeigt
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 
   [=TITLE] wird nun ebenfalls der Willkommens-Dialog angezeigt. Zuvor war dies nur der Fall,
-  wenn das Programm zum allerersten Mal auf einem System egstartet wurde.
+  wenn das Programm zum allerersten Mal auf einem System gestartet wurde.
+- Ziehen&öbergeben-Funktion (Drag&Drop) zur Ersetzung der verwendeten Statussymbole
+  durch benutzerdefinierte Symbole hinzugefÅgt. HierfÅr kann ein Ordner auf das Fenster des 
+  [=TITLE] fallen gelassen werde, der bestimmte Bitmap-Dateien beinhaltet
 
 _*Behobene Fehler:*_
 .ul
@@ -1152,6 +1236,8 @@ _*Behobene Fehler:*_
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEDISPLAY]: Informationen zu neuem Container hinzugefÅgt  
+- [.IDPNL_CHANGEBITMAPS]: Neue Seite Åber die neue Drag&Drop-Funktion
+- [.IDPNL_CHANGEBITMAPS_DIALOG]: Hilfeseite fÅr neuen Dialog
 
 .. ----------------------------------------
 .3 Version 1.12

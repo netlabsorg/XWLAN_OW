@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.89 2005-01-29 15:30:38 cla Exp $
+* $Id: client.c,v 1.90 2005-01-29 18:09:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -2789,12 +2789,6 @@ MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop
 do
    {
 
-
-#if !COMPILE_GLOBAL_DRAGANDDROP_SUPPORT
-   // don't accept drag&drop in release mode
-   break;
-#endif
-
    // access shared info data
    if (!DrgAccessDraginfo( pdi))
       break;
@@ -2892,7 +2886,9 @@ do
       }
 
    // launch dialog
-   ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, pszSource, &sbflNew);
+   ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, 
+                                         pcd->hptrSysIcon, pcd->szHelpLibrary,
+                                         &pcd->pd.sbfl, pszSource, &sbflNew);
 
    switch (ulResult)
       {

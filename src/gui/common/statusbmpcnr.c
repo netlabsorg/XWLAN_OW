@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.10 2005-01-29 16:16:36 cla Exp $
+* $Id: statusbmpcnr.c,v 1.11 2005-01-29 18:09:05 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,7 @@ typedef struct _STATBMPDLG {
    // parameter part
    HMODULE        hmodResource;
    HPOINTER       hptrSysIcon;
+   PSZ            pszHelpLibrary;
    PSTATUSBITMAPFILELIST psbflCurrent;
    PSZ            pszNewResource;
    PSTATUSBITMAPFILELIST psbflNew;
@@ -497,6 +498,7 @@ switch (msg)
                PSZ           *ppszTarget;
                ULONG          ulDefaultButton;
                LONG           lScreenX = WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
+               CHAR           szHelpTitle[ 64];
 
       // save window data ptr
       psbd = (PSTATBMPDLG) mp2;
@@ -570,6 +572,13 @@ switch (msg)
       // fill container controls with new set, returns modified list !
       _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
                                         psbd->psbflNew, psbd->pszNewResource);
+
+      // create help instance
+      if (psbd->pszHelpLibrary)
+         {
+         LOADSTRING( psbd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+         WtkCreateHelpInstance( hwnd, szHelpTitle, psbd->pszHelpLibrary);
+         }
 
       // set focus to default pushbutton
       SETFOCUS( hwnd, IDPBS_APPLY);
@@ -722,9 +731,17 @@ switch (msg)
    // -------------------------------
 
    case WM_HELP:
-///   WtkDisplayHelpPanel( hwnd, IDPNL_CONFIGMORETCPIP);
+      WtkDisplayHelpPanel( hwnd, IDPNL_CHANGEBITMAPS_DIALOG);
       return (MRESULT) 0;
-      break;
+      break; // case WM_HELP:
+
+   // -------------------------------
+
+   case WM_DESTROY:
+      // destroy help instance
+      if (psbd->pszHelpLibrary)
+         WtkDestroyHelpInstance( hwnd);
+      break; // case WM_DESTROY:
 
    } //switch (msg)
 
@@ -733,7 +750,8 @@ return WinDefDlgProc( hwnd, msg, mp1, mp2);
 
 // --------------------------------------------------------------------------
 
-ULONG LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
+ULONG LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource,
+                                 HPOINTER hptrSysIcon, PSZ pszHelpLibrary,
                                  PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource,
                                  PSTATUSBITMAPFILELIST psbflNew)
 {
@@ -755,6 +773,7 @@ do
    memset( &sbd, 0, sizeof( sbd));
    sbd.hmodResource   = hmodResource;
    sbd.hptrSysIcon    = hptrSysIcon;
+   sbd.pszHelpLibrary = pszHelpLibrary;
    sbd.psbflCurrent   = psbflCurrent;
    sbd.pszNewResource = pszNewResource;
    sbd.psbflNew       = psbflNew;
