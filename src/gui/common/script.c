@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.6 2004-10-28 21:32:07 cla Exp $
+* $Id: script.c,v 1.7 2004-10-29 22:02:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,11 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_EXECUTE_IN_SEPTRHEAD 0
-#define COMPILE_USE_REXXHANDLER 1
-
-#define COMPILE_USEDYNLINKAGE 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -45,35 +40,38 @@
 #include <script.h>
 
 #define SCRIPT_STEM "XWLAN"
+#define ENVVAR_VALUE_DELIMITER '='
 
 // --------------------------------
 
 #define REXX_QUEUENAMEBASE "\\QUEUES\\WTKREXX\\TERMINATE\\"
 
-#define REXX_ENVNAME         "CMD"
 #define REXX_INITHANDLERNAME "RWLINIT"
 
 #define REXX_VARNAME_STEM    "WLan._"
 #define REXX_ENVVARNAME_STEM "WLAN_"
 
-#define REXX_SCRIPTHEADER    "/*"
-#define REXX_VALUE_DELIMITER '='
-
-typedef struct _RXHANDLERPARMS {
-  PVOID          pvUser1;
-  PVOID          pvUser2;
-} RXHANDLERPARMS, *PRXHANDLERPARMS;
-
 // --------------------------------
 
 typedef struct _SCRIPTDATA {
-  PSZ           pszScriptFile;
-  PSZ           pszStdInFile;
-  PSZ           pszStdOutFile;
-  PSZ           pszStdErrFile;
+  CHAR          szScriptFile[ _MAX_PATH];
+  CHAR          szStdInFile[ _MAX_PATH];
+  CHAR          szStdOutFile[ _MAX_PATH];
+  CHAR          szStdErrFile[ _MAX_PATH];
   PSZ           pszEnv;
   USHORT        rc;
 } SCRIPTDATA, *PSCRIPTDATA;
+
+typedef struct _THREADDATA {
+  HMODULE        hmodRexx;
+  HMODULE        hmodRexxApi;
+  PFN            pfnRexxVariablePool;
+  PFN            pfnRexxQueryExit;
+  PFN            pfnRexxRegisterExitExe;
+  PFN            pfnRexxStart;
+  PFN            pfnRexxDeregisterExit;
+  PSCRIPTDATA    psd;
+} THREADDATA, *PTHREADDATA;
 
 // --------------------------------
 
@@ -93,25 +91,132 @@ typedef struct _REDIRECTIONDATA {
 #define HF_STDOUT 1
 #define HF_STDERR 2
 
+// ==========================================================================
 
-#if COMPILE_USEDYNLINKAGE
-#define RexxVariablePool     pfnRexxVariablePool
-#define RexxQueryExit        pfnRexxQueryExit
-#define RexxRegisterExitExe  pfnRexxRegisterExitExe
-#define RexxStart            pfnRexxStart
-#define RexxDeregisterExit   pfnRexxDeregisterExit
-
-static   HMODULE        hmodRexx               = NULLHANDLE;
-static   HMODULE        hmodRexxApi            = NULLHANDLE;
-static   PFN            pfnRexxVariablePool    = NULL;
-static   PFN            pfnRexxQueryExit       = NULL;
-static   PFN            pfnRexxRegisterExitExe = NULL;
-static   PFN            pfnRexxStart           = NULL;
-static   PFN            pfnRexxDeregisterExit  = NULL;
-
-#endif
+#define RexxVariablePool     ptd->pfnRexxVariablePool
+#define RexxQueryExit        ptd->pfnRexxQueryExit
+#define RexxRegisterExitExe  ptd->pfnRexxRegisterExitExe
+#define RexxStart            ptd->pfnRexxStart
+#define RexxDeregisterExit   ptd->pfnRexxDeregisterExit
 
 // ==========================================================================
+
+static APIRET _initializeRexxScriptSupport( PTHREADDATA ptd)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szError[ 20];
+do
+   {
+   // check parms
+   if (!ptd)
+      break;
+
+   if (!ptd->hmodRexx)
+      {
+      rc = DosLoadModule( szError, sizeof( szError), "REXX", &ptd->hmodRexx);
+      if (rc != NO_ERROR) break;
+      }
+
+   if (!ptd->hmodRexxApi)
+      {
+      rc = DosLoadModule( szError, sizeof( szError), "REXXAPI", &ptd->hmodRexxApi);
+      if (rc != NO_ERROR) break;
+      }
+
+   rc = DosQueryProcAddr( ptd->hmodRexx,    0, "RexxVariablePool",    &ptd->pfnRexxVariablePool);
+   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( ptd->hmodRexxApi, 0, "RexxQueryExit",       &ptd->pfnRexxQueryExit);
+   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( ptd->hmodRexxApi, 0, "RexxRegisterExitExe", &ptd->pfnRexxRegisterExitExe);
+   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( ptd->hmodRexx,    0, "RexxStart",           &ptd->pfnRexxStart);
+   if (rc != NO_ERROR) break;
+   rc = DosQueryProcAddr( ptd->hmodRexxApi, 0, "RexxDeregisterExit",  &ptd->pfnRexxDeregisterExit);
+   if (rc != NO_ERROR) break;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _terminateRexxScriptSupport( PTHREADDATA ptd)
+{
+
+do
+   {
+   // check parms
+   if (!ptd)
+      break;
+
+   if (ptd->hmodRexx)
+      {
+      DosFreeModule( ptd->hmodRexx);
+      ptd->hmodRexx = NULLHANDLE;
+      }
+   if (ptd->hmodRexxApi)
+      {
+      DosFreeModule( ptd->hmodRexxApi);
+      ptd->hmodRexxApi = NULLHANDLE;
+      }
+   } while (FALSE);
+
+return;
+}
+
+// ==========================================================================
+
+#define REXX_HEADERLEN 2
+
+static BOOL _isRexxScript( PSZ pszName)
+{
+         BOOL           fIsRexxScript = FALSE;
+         APIRET         rc = NO_ERROR;
+
+         HFILE          hfile = -1;
+         ULONG          ulAction;
+         ULONG          ulBytesRead;
+
+         CHAR           szHeader[ REXX_HEADERLEN + 1];
+static   PSZ            pszRexxScriptheader = "/*";
+
+do
+   {
+   // check parms
+   if ((!pszName)  ||
+       (!*pszName))
+      break;
+
+   // open the file and read it
+   rc = DosOpen( pszName,
+                 &hfile,
+                 &ulAction,
+                 0,
+                 FILE_NORMAL,
+                 OPEN_ACTION_FAIL_IF_NEW | OPEN_ACTION_OPEN_IF_EXISTS,
+                 OPEN_ACCESS_READONLY | OPEN_SHARE_DENYWRITE,
+                 (PEAOP2)NULL);
+   if (rc != NO_ERROR)
+      break;
+
+   // read file
+   memset( szHeader, 0, sizeof( szHeader));
+   rc = DosRead( hfile, szHeader, REXX_HEADERLEN, &ulBytesRead);
+   if ((rc != NO_ERROR) || (ulBytesRead != REXX_HEADERLEN))
+      break;
+
+   fIsRexxScript = (strcmp( szHeader, pszRexxScriptheader) == 0);
+
+   } while (FALSE);
+
+// cleanup
+DosClose( hfile);
+
+return fIsRexxScript;
+}
+
+// --------------------------------------------------------------------------
 
 static VOID _duplicateStandardHandle( HFILE hfStandard, PSZ pszFile, HFILE hfileDuplicate,
                                       PHFILE phfile, PHFILE phfileBak)
@@ -222,7 +327,8 @@ return;
 
 // --------------------------------------------------------------------------
 
-static APIRET _initializeIoRedirection( PHREDIRECTION phredir, PSZ pszStdInFile,
+
+static APIRET _initializeRedirection( PHREDIRECTION phredir, PSZ pszStdInFile,
                                         PSZ pszStdOutFile, PSZ pszStdErrFile)
 {
          APIRET         rc = NO_ERROR;
@@ -243,7 +349,8 @@ do
       break;
       }
 
-   // check for empty strings - at least one file must be given
+   // check for empty strings 
+   // at least one file must be given to start any redirection
    if ((pszStdInFile)  && (!*pszStdInFile))  pszStdInFile  = NULL;
    if ((pszStdOutFile) && (!*pszStdOutFile)) pszStdOutFile = NULL;
    if ((pszStdErrFile) && (!*pszStdErrFile)) pszStdErrFile = NULL;
@@ -288,7 +395,7 @@ do
    // open file and duplicate handle for stderr
    _duplicateStandardHandle( HF_STDERR, pszStdErrFile, hfDuplStdErr, &prd->hfStdErr, &prd->hfStdErrBak);
 
-   // hand over result
+   // hand over handle to result
    *phredir = (HREDIRECTION) prd;
 
    } while (FALSE);
@@ -301,7 +408,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static APIRET _terminateIoRedirection( HREDIRECTION hredir)
+static APIRET _terminateRedirection( HREDIRECTION hredir)
 {
          APIRET         rc = NO_ERROR;
          PREDIRECTIONDATA prd = (PREDIRECTIONDATA) hredir;
@@ -330,7 +437,7 @@ return rc;
 
 // ==========================================================================
 
-static INT _setRexxVariable( PSZ pszName,  PSZ pszValue)
+static INT _setRexxVariable(  PTHREADDATA ptd, PSZ pszName,  PSZ pszValue)
 {
          SHVBLOCK       block;
 
@@ -346,11 +453,12 @@ return RexxVariablePool( &block);
 
 // --------------------------------------------------------------------------
 
-static LONG _rxscript_Initialize_ExitHandler( LONG lExitNumber, LONG lSubfunction, PEXIT pexParmBlock)
+static LONG _rxscript_initialize_ExitHandler( LONG lExitNumber, LONG lSubfunction, PEXIT pexParmBlock)
 {
          LONG           lResult = RXEXIT_NOT_HANDLED;
+         PTHREADDATA    ptd = *_threadstore();
+
          APIRET         rc = NO_ERROR;
-         RXHANDLERPARMS rxhp;
          USHORT         usQueryFlag;
 
          PSZ            pszVar;
@@ -360,28 +468,23 @@ static LONG _rxscript_Initialize_ExitHandler( LONG lExitNumber, LONG lSubfunctio
 
 do
    {
-   // query parameter for handler
-   rc = RexxQueryExit( REXX_INITHANDLERNAME, NULL, &usQueryFlag, (PSZ)&rxhp);
-   if (rc != NO_ERROR)
-      break;
-
-   pszVar = rxhp.pvUser1;
-   if ((!pszVar) ||
-       (!*pszVar))
+   // memory available ?
+   if (!ptd)
       break;
 
    // add all variables passed by application
+   pszVar = ptd->psd->pszEnv;
    while (*pszVar)
       {
       // tokenize value by delimiter and add it to variable pool
-      pszDelimiter = strchr( pszVar, REXX_VALUE_DELIMITER);
+      pszDelimiter = strchr( pszVar, ENVVAR_VALUE_DELIMITER);
       if (pszDelimiter)
          {
          *pszDelimiter = 0;
          strcpy( szInternalName, REXX_VARNAME_STEM);
          strcat( szInternalName, pszVar);
-         _setRexxVariable( szInternalName, pszDelimiter + 1);
-         *pszDelimiter = REXX_VALUE_DELIMITER;
+         _setRexxVariable( ptd, szInternalName, pszDelimiter + 1);
+         *pszDelimiter = ENVVAR_VALUE_DELIMITER;
          }
 
       // next please
@@ -427,7 +530,7 @@ while (*pszEnv)
    // assemble stemmed varname
    memset( szVarName, 0, sizeof( szVarName));
    strcpy( szVarName, REXX_ENVVARNAME_STEM);
-   pszDelimiter = strchr( pszEnv,'=');
+   pszDelimiter = strchr( pszEnv, ENVVAR_VALUE_DELIMITER);
    strncpy( &szVarName[ strlen( szVarName)], pszEnv, pszDelimiter - pszEnv);
    strupr( szVarName);
 
@@ -468,14 +571,14 @@ while (*pszEnv)
    strcat( pszNewEnv, pszEnv);
 
    // uppercase varname for own vars only
-   pszDelimiter = strchr( pszNewEnv, '=');
+   pszDelimiter = strchr( pszNewEnv, ENVVAR_VALUE_DELIMITER);
    *pszDelimiter = 0;
    strupr( pszNewEnv);
 
    if (pszSkipEnv)
       fSkipVar = _isVarInEnv( pszSkipEnv, pszNewEnv);
 
-   *pszDelimiter = '=';
+   *pszDelimiter = ENVVAR_VALUE_DELIMITER;
 
    // next var
    pszEnv += ulVarSize;
@@ -496,7 +599,7 @@ static APIRET _executeCmdScript( PSCRIPTDATA psd)
          ULONG          ulEnvSize;
 
          PSZ            pszExeName = getenv( "COMSPEC");
-         CHAR           szParms[2 *  _MAX_PATH];
+         CHAR           szParms[2 * _MAX_PATH];
          CHAR           chNullByte = 0; // prevents bug
          RESULTCODES    resc;
 
@@ -542,7 +645,7 @@ do
       }
 
    // assemble parms
-   sprintf( szParms, "%s%c /c %s%c", pszExeName, 0, psd->pszScriptFile, 0);
+   sprintf( szParms, "%s%c /c %s%c", pszExeName, 0, psd->szScriptFile, 0);
 
    rc = DosExecPgm(  0L, chNullByte,
                     EXEC_SYNC, szParms,
@@ -567,13 +670,12 @@ static APIRET _executeRexxScript( PSCRIPTDATA psd)
 {
 
          APIRET         rc = NO_ERROR;
+         PTHREADDATA    ptd = *_threadstore();
 
          BOOL           fInitHandlerRegistered = FALSE;
+         PRXSYSEXIT     prxsysexit = NULL;
          RXSYSEXIT      arxsysexit[] = { { REXX_INITHANDLERNAME, RXINI},
                                          { NULL,                 RXENDLST} };
-         RXHANDLERPARMS rxhp;
-         RXSTRING       rxsReturnValue;
-         BOOL           fRexxInitialized = FALSE;
 
 do
    {
@@ -584,143 +686,83 @@ do
       }
    psd->rc = 0;
 
-#if COMPILE_USEDYNLINKAGE
-
-   // init REXX linkage
-   if (!fRexxInitialized)
-      {
-               CHAR           szError[ 20];
-
-      rc = DosLoadModule( szError, sizeof( szError), "REXX", &hmodRexx);
-      if (rc != NO_ERROR) break;
-      rc = DosLoadModule( szError, sizeof( szError), "REXXAPI", &hmodRexxApi);
-      if (rc != NO_ERROR) break;
-
-      rc = DosQueryProcAddr( hmodRexx,    0, "RexxVariablePool",    &pfnRexxVariablePool);
-      if (rc != NO_ERROR) break;
-      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxQueryExit",       &pfnRexxQueryExit);
-      if (rc != NO_ERROR) break;
-      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxRegisterExitExe", &pfnRexxRegisterExitExe);
-      if (rc != NO_ERROR) break;
-      rc = DosQueryProcAddr( hmodRexx,    0, "RexxStart",           &pfnRexxStart);
-      if (rc != NO_ERROR) break;
-      rc = DosQueryProcAddr( hmodRexxApi, 0, "RexxDeregisterExit",  &pfnRexxDeregisterExit);
-      if (rc != NO_ERROR) break;
-
-      fRexxInitialized = TRUE;
-      }
-#endif
-
-   // with RXSTRING.strlen = 0 force the interpreter to
-   // allocate memory for the return value
-   memset( &rxsReturnValue, 0, sizeof( rxsReturnValue));
-
-#if COMPILE_USE_REXXHANDLER
-   // register exit handler,pass over pointer list to variables
-   rxhp.pvUser1 = psd->pszEnv;
-   rxhp.pvUser2 = NULL;
-   rc = RexxRegisterExitExe( REXX_INITHANDLERNAME, (PFN)&_rxscript_Initialize_ExitHandler, (PSZ)&rxhp);
+   // link REXX APIs dynamically
+   rc = _initializeRexxScriptSupport( ptd);
    if (rc != NO_ERROR)
       break;
-   fInitHandlerRegistered = TRUE;
-#endif
+
+   // if we need to pass variables, register exit handler for INIT exit
+   if ((ptd->psd) && (ptd->psd->pszEnv))
+      {
+      rc = RexxRegisterExitExe( REXX_INITHANDLERNAME, (PFN)&_rxscript_initialize_ExitHandler, NULL);
+      if (rc != NO_ERROR)
+         break;
+      fInitHandlerRegistered = TRUE;
+      prxsysexit = arxsysexit;
+      }
 
    // run the script
    rc = RexxStart( 0, NULL,            // no arguments
-                   psd->pszScriptFile, // execute this file
-                   NULL,               // no INSTORE used, we execute from disk
-                   REXX_ENVNAME,       // name of our environment
+                   psd->szScriptFile,  // file to execute
+                   NULL,               // execute plain source, no compiled image
+                   "CMD",              // use CMD.EXE environment
                    RXCOMMAND,          // call type (does not matter here)
-                   arxsysexit,         // list of used handlers
+                   prxsysexit,         // list of handlers (may be NULL, see above)
                    (PSHORT)&psd->rc,   // REXX return code
-                   &rxsReturnValue);   // REXX return string (not really used)
-
-#if COMPILE_USE_REXXHANDLER
-   // deregister handler
-   rc = RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
-#endif
+                   NULL);              // no REXX return string used
 
    } while (FALSE);
 
 // cleanup
-if (rxsReturnValue.strptr)
-   DosFreeMem( rxsReturnValue.strptr);
-
-#if COMPILE_USE_REXXHANDLER
 if (fInitHandlerRegistered)
    RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
-#endif
 
-if (fRexxInitialized)
-   {
-   DosFreeModule( hmodRexx);
-   DosFreeModule( hmodRexxApi);
-   hmodRexx               = NULLHANDLE;
-   hmodRexxApi            = NULLHANDLE;
-   pfnRexxVariablePool    = NULL;
-   pfnRexxQueryExit       = NULL;
-   pfnRexxRegisterExitExe = NULL;
-   pfnRexxStart           = NULL;
-   pfnRexxDeregisterExit  = NULL;
-   }
+_terminateRexxScriptSupport( ptd);
 
 return rc;
 }
 
 // --------------------------------------------------------------------------
 
-#if COMPILE_EXECUTE_IN_SEPTRHEAD
 static VOID _Optlink _executeScript( PVOID pvParm)
-#else
-static APIRET _executeScript( PSCRIPTDATA psd)
-#endif
 {
-
-#if COMPILE_EXECUTE_IN_SEPTRHEAD
-         PSCRIPTDATA    psd = (PSCRIPTDATA)pvParm;
-#endif
-
 
          APIRET         rc = NO_ERROR;
 
-         PSZ            pszData = NULL;
-         ULONG          ulDataSize;
-
-static   PSZ            pszRexxScriptheader = REXX_SCRIPTHEADER;
-         BOOL           fIsRexxScript = FALSE;
-
+         PSCRIPTDATA    psd = (PSCRIPTDATA)pvParm;
+         PTHREADDATA    ptd = NULL;
          HREDIRECTION   hredir = NULLHANDLE;
 
 do
    {
    // check parms
    if ((!psd)                 ||
-       (!psd->pszScriptFile)  ||
-       (!*psd->pszScriptFile))
+       (!psd->szScriptFile[ 0]))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-   if (!WtkFileExists( psd->pszScriptFile))
+   // file must exist
+   if (!WtkFileExists( psd->szScriptFile))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
       }
 
-   // read file into memory - ### needs optimization - we need only 2 bytes here !
-   rc = WtkReadFile( psd->pszScriptFile, &pszData, &ulDataSize);
-   if (rc = NO_ERROR)
+   // create per thread data
+   ptd = malloc( sizeof( THREADDATA));
+   if (!ptd)
       break;
-   fIsRexxScript = (strncmp( pszData, pszRexxScriptheader, strlen( pszRexxScriptheader)) == 0);
-
-   // free memory before calling script
-   free( pszData);
+   memset( ptd, 0, sizeof( THREADDATA));
+   *_threadstore() = ptd;
+   ptd->psd = psd;
 
    // redirect output
-   _initializeIoRedirection( &hredir, psd->pszStdInFile, psd->pszStdOutFile, psd->pszStdErrFile);
+   _initializeRedirection( &hredir, psd->szStdInFile, psd->szStdOutFile, psd->szStdErrFile);
 
-   if (fIsRexxScript)
+   // run script
+   if (_isRexxScript( psd->szScriptFile))
       rc = _executeRexxScript( psd);
    else
       rc = _executeCmdScript( psd);
@@ -728,29 +770,22 @@ do
    } while (FALSE);
 
 // cleanup
-if (hredir)
-   _terminateIoRedirection( hredir);
+if (hredir) _terminateRedirection( hredir);
+if (ptd)    free( ptd);
 
-
-#if COMPILE_EXECUTE_IN_SEPTRHEAD
 _endthread();
-#else
-return rc;
-#endif
 }
-
 
 // --------------------------------------------------------------------------
 
 APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszVars)
 {
          APIRET         rc = NO_ERROR;
-         PSZ            p;
-         SCRIPTDATA     sd;
+         PSCRIPTDATA    psd;
 
          CHAR           szScriptFile[ _MAX_PATH];
-         CHAR           szInputFile[ _MAX_PATH];
-         CHAR           szOutputFile[ _MAX_PATH];
+         CHAR           szStdInFile[ _MAX_PATH];
+         CHAR           szStdOutFile[ _MAX_PATH];
          CHAR           szHeader[ 1024];
 
 static   PSZ            pszTimeStampMask = "\r\n\r\n%s on %04u/%02u/%02u %02u.%02u.%02u\r\n\r\n";
@@ -779,54 +814,50 @@ do
    if (rc != NO_ERROR)
       break;
 
+   // get memory for script parms
+   psd = malloc( sizeof( SCRIPTDATA));
+   memset( psd, 0, sizeof( SCRIPTDATA));
+
    // check for file to execute
-   sprintf( szScriptFile,  "%s\\%s.cmd", pszScriptPath, SCRIPT_STEM);
-   if (!WtkFileExists( szScriptFile))
+   sprintf( psd->szScriptFile,  "%s\\%s.cmd", pszScriptPath, SCRIPT_STEM);
+   if (!WtkFileExists( psd->szScriptFile))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
       }
+   strlwr( psd->szScriptFile);
 
    // assemble logfile name
-   sprintf( szInputFile, "%s\\%s.in", pszScriptPath, SCRIPT_STEM);
-   sprintf( szOutputFile, "%s\\%s.log", pszScriptPath, SCRIPT_STEM);
-   strlwr( szOutputFile);
+   sprintf( psd->szStdInFile, "%s\\%s.in", pszScriptPath, SCRIPT_STEM);
+   sprintf( psd->szStdOutFile, "%s\\%s.log", pszScriptPath, SCRIPT_STEM);
+   strlwr( psd->szStdOutFile);
+   strcpy( psd->szStdErrFile, psd->szStdOutFile);
 
    // prepare header
-   strlwr( szScriptFile);
    memset( szHeader, 0, sizeof( szHeader));
    memset( szHeader, '-', 72);
    strncpy( szHeader, "\r\n", 2);
    DosGetDateTime( &dt);
    sprintf( &szHeader[ strlen( szHeader)], pszTimeStampMask,
-            szScriptFile,
+            psd->szScriptFile,
             dt.year,  dt.month,   dt.day,
             dt.hours, dt.minutes, dt.seconds);
-   WtkWriteFile( szOutputFile, szHeader, strlen( szHeader), TRUE);
+   WtkWriteFile( psd->szStdOutFile, szHeader, strlen( szHeader), TRUE);
 
    // transform variable list (delimited by CR) to ASCIZZ
-   if (pszVars)
+   psd->pszEnv = strdup( pszVars);
+   if (psd->pszEnv)
       {
-      p = pszVars;
-      while (*p) { if (*p == '\r') *p = 0; p++; }
+               PSZ            p;
+      p = psd->pszEnv;
+      while (*p) { if (*p == '\r') *p = 0; p++;}
       }
 
    // execute script in second thread
-   memset( &sd, 0, sizeof( sd));
-   sd.pszScriptFile = szScriptFile;
-   sd.pszStdInFile  = szInputFile;
-   sd.pszStdOutFile = szOutputFile;
-   sd.pszStdErrFile = szOutputFile;
-   sd.pszEnv        = pszVars;
-
-#if COMPILE_EXECUTE_IN_SEPTRHEAD
-   _beginthread( &_executeScript, NULL, 16384, &sd);
-#else
-   rc = _executeScript( &sd);
-#endif
+   _beginthread( &_executeScript, NULL, 8192, psd);
 
    } while (FALSE);
 
 return rc;
 }
- 
+
