@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.13 2005-01-24 22:47:45 cla Exp $
+* $Id: status.h,v 1.14 2005-01-25 22:58:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,7 +34,6 @@
 
 // names used by
 // - properties.c
-// - LoadSignalBitmapSet
 // - IsStatusBitmapInFolder
 //
 // NOTE: the name part after the underscore is used as file basename !!!
@@ -58,8 +57,6 @@
 #define NAME_STATUSBITMAPID_IPDISABLED            "BitmapFileId_IpDisabled"
 #define NAME_STATUSBITMAPID_SCRIPT                "BitmapFileId_Script"
 
-
-// --- definitions and structures for LoadSignalBitmapSet
 
 // define name list and data strcuture
 // !!! keep the order in both lists !!!
@@ -97,23 +94,8 @@ typedef struct _STATUSBITMAPFILELIST {
   PSZ            pszBmpFileScript;
 } STATUSBITMAPFILELIST, *PSTATUSBITMAPFILELIST;
 
-// --- structures for LoadSignalBitmapSet
-
-typedef struct _STATUSBITMAPINFO {
-  HBITMAP        hbmp16;
-  HBITMAP        hbmp20;
-  CHAR           szFile[ _MAX_PATH];
-} STATUSBITMAPINFO, *PSTATUSBITMAPINFO;
-
-typedef struct _STATUSBITMAPSET {
-  CHAR           szSetName[ 256];
-  ULONG          ulBaseId;
-  ULONG          ulBitmapCount;
-  STATUSBITMAPINFO sbi[ 1];
-} STATUSBITMAPSET, *PSTATUSBITMAPSET;
-
-#define STATUSBITMAPINFO_SIZE(c) (sizeof( STATUSBITMAPSET) + ((c -1) * sizeof( STATUSBITMAPINFO)))
-
+#define ENTRYCOUNT_STATUSBITMAPFILELIST \
+   (sizeof( STATUSBITMAPFILELIST) / sizeof( PSZ))
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
 BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
@@ -125,8 +107,8 @@ HBITMAP GetSignalBitmap( ULONG ulStatus);
 
 VOID ReleaseStatusResources( VOID);
 
-APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
-BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20);
+BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,
+                            PHBITMAP phbmp16, PHBITMAP phbmp20, BOOL fForceSize);
 BOOL IsStatusBitmapInFolder(  PSZ pszFolderName);
 APIRET StatusGetBitmapFilename( PSZ pszBitmapName, PSZ pszDirectory, PSZ pszBuffer, ULONG ulBuflen);
 

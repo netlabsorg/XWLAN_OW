@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.9 2005-01-24 22:47:45 cla Exp $
+* $Id: status.c,v 1.10 2005-01-25 22:58:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -223,16 +223,13 @@ BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl, ULONG
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-         HPS            hps = WinGetPS( HWND_DESKTOP);
          ULONG          i;
-         ULONG          ulResId;
+         PSZ           *ppszBitmapResourceFile;
+         HBITMAP        hbmp16 = NULLHANDLE;
+         HBITMAP        hbmp20 = NULLHANDLE;
 
-         CHAR           szError[ 20];
-         HMODULE        hmod;
-
-         HMODULE        hmodBitmapResource = NULLHANDLE;
-         PSZ            pszBitmapResourceFile;
-         ULONG          ulBaseId;
+         PHBITMAP       phbmPreferred;
+         PHBITMAP       phbmOther;
 
 do
    {
@@ -265,53 +262,24 @@ do
       ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
 
    // load resources
-   for (i = 0; ((i < STATUS_BITMAPCOUNT) && (i <= STATUS_NAMECOUNT)); i++)
+   for (i = 0, ppszBitmapResourceFile = (PSZ*)psbfl;
+        ((i < STATUS_BITMAPCOUNT) && (i <= STATUS_NAMECOUNT));
+        i++, ppszBitmapResourceFile++)
       {
-      // determine name of external file
-      hmodBitmapResource    = NULLHANDLE;
-      hmod                  = hmodResource; // use default module as default
-      pszBitmapResourceFile = (psbfl) ? (PSZ)psbfl + i : NULL;
+      // load the bitmaps
+      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
+                            *ppszBitmapResourceFile, &hbmp16, &hbmp20, FALSE);
 
-      // check if resource file
-      if ((pszBitmapResourceFile) && (*pszBitmapResourceFile))
-         {
-         // load this module
-         rc = DosLoadModule( szError, sizeof( szError), pszBitmapResourceFile, &hmodBitmapResource);
-         if (rc != NO_ERROR) 
-            break;
-   
-         // use it for loading the bitmap
-         hmod = hmodBitmapResource;
-         }
+      // select preferred size
+      phbmPreferred = (ulBitmapSize == 16) ? &hbmp16 : &hbmp20;
+      phbmOther     = (ulBitmapSize == 16) ? &hbmp20 : &hbmp16;
 
-      // get base identifier for this module
-      ulBaseId = _getResId( hmod, IDSTR_STATUS_BASEID, IDK_IDSTR_STATUS_BASEID);
-      if (ulBaseId == RESID_ERROR)
-         break;
+      // use the preferred bitmap
+      ahbmpSignalTable[ i] = *phbmPreferred;
 
-      // search entry for this bitmap
-      ulResId = _getResId( hmod, ulBaseId, apszBitmapName[ i]);
-      if (ulResId == RESID_ERROR)
-         break;
-
-      // load the bitmap
-      ahbmpSignalTable[ i] = GpiLoadBitmap( hps, hmod, ulResId, ulBitmapSize, ulBitmapSize);
-
-      if (ahbmpSignalTable[ i])
-         {
-#if COMPILE_LOGRESOURCELOAD
-         DPRINTF(( "%s: loading bmp 0x%04x -> 0x%08x\n", __FUNCTION__, ulResId, ahbmpSignalTable[ i]));
-#endif
-         }
-      else
-         {
-         DPRINTF(( "%s: ERROR: loading bmp 0x%04x -> 0x%08x\n", __FUNCTION__, ulResId, ahbmpSignalTable[ i]));
-         break;
-         }
-
-      // free specific module again
-      if (hmodBitmapResource)
-         DosFreeModule( hmodBitmapResource);
+      // discard unused bitmap
+      if (*phbmOther)
+         GpiDeleteBitmap( *phbmOther);
       }
 
    // increase use count
@@ -321,9 +289,6 @@ do
    DosExitCritSec();
 
    } while (FALSE);
-
-// cleanup
-WinReleasePS( hps);
 
 return fResult;
 }
@@ -386,80 +351,8 @@ return;
      
 // --------------------------------------------------------------------------
 
-APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs)
-{
-         APIRET         rc = NO_ERROR;
-
-         PSTATUSBITMAPSET psbs = NULL;
-         ULONG          ulDataSize;
-         PSTATUSBITMAPINFO psbi;
-
-         CHAR           szError[ 20];
-         HMODULE        hmodResource = NULLHANDLE;
-         ULONG          ulBaseId;
-         CHAR           szSetName[ 256];
-
-do
-   {
-   // check parms
-   if ((!pszSource)  ||
-       (!*pszSource) ||
-       (!ppsbs))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-   *ppsbs = NULL;
-
-   // load resource file
-   rc = DosLoadModule( szError, sizeof( szError), pszSource, &hmodResource);
-   if (rc != NO_ERROR) 
-      break;
-
-   // get base identifier for this module
-   ulBaseId = _getResId( hmodResource, IDSTR_STATUS_BASEID, IDK_IDSTR_STATUS_BASEID);
-   if (ulBaseId == RESID_ERROR)
-      {
-      rc = ERROR_INVALID_DATA;
-      break;
-      }
-
-   // get set name
-   rc = _getResValue( hmodResource, ulBaseId, NAME_STATUSBITMAP_SETNAME, 
-                      szSetName, sizeof( szSetName));
-   if (rc != NO_ERROR)
-      {
-      rc = ERROR_INVALID_DATA;
-      break;
-      }
-
-   // get memory for result data
-   // one STATUSBITMAPINFO is already included in STATUSBITMAPSET
-   ulDataSize = sizeof( STATUSBITMAPSET) + (sizeof( STATUSBITMAPINFO )  * (STATUS_NAMECOUNT - 1));
-   psbs = malloc( ulDataSize);
-   if (!psbs)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-   memset( psbs, 0, ulDataSize);
-
-
-   // return result
-   *ppsbs = psbs;
-
-   } while (FALSE);
-
-// cleanup
-if ((rc != NO_ERROR) && (psbs))
-   free( psbs);
-if (hmodResource) DosFreeModule( hmodResource);
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,PHBITMAP phbmp16, PHBITMAP phbmp20)
+BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,
+                            PHBITMAP phbmp16, PHBITMAP phbmp20, BOOL fForceSize)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -477,9 +370,7 @@ BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSour
 do
    {
    // check parms
-   if ((!pszBitmapName) ||
-       (!phbmp16)       ||
-       (!phbmp20))
+   if (!pszBitmapName)
       break;
 
    // is file specified, check for type
@@ -509,9 +400,7 @@ do
             // no valid file
             rc = ERROR_INVALID_DATA;
             break;
-
          }
-
       }
    else
       fReadResourceDLL = TRUE;
@@ -545,8 +434,8 @@ do
    else
       {
       // load bitmaps from external resource file
-      if (phbmp16) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp16, 16, 16, TRUE);
-      if (phbmp20) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp20, 20, 20, TRUE);
+      if (phbmp16) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp16, 16, 16, fForceSize);
+      if (phbmp20) WtkLoadBitmapFromFile( hps, pszSourceName, phbmp20, 20, 20, fForceSize);
       }
 
    } while (FALSE);
