@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.10 2004-07-10 14:52:27 cla Exp $
+* $Id: client.c,v 1.11 2004-07-10 15:13:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,7 @@
 #define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
 #define INI_KEYNAME_PROFILEPATH            "ProfilePath"
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
-#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_Profile%u"
+#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_%s"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -184,7 +184,7 @@ do
       break;
 
    // get last label
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
    if (!READINITSTRING( szIniKey, szLastIpLabel))
       break;
 
@@ -235,7 +235,7 @@ do
       break;
 
    // store it
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.usActiveProfileID);
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
    WRITEINITSTRING( szIniKey, szCurrentIpLabel);
 
    } while (FALSE);
@@ -1345,13 +1345,11 @@ do
       case WLAN_STATUS_INTERNALERROR:
       case WLAN_STATUS_NOTINSTALLED:
       case WLAN_STATUS_NODATAACCESS:
-DMARK;
          strcpy( szText, pszStatus);
          break;
 
       case WLAN_STATUS_NOCARDDETECTED:
       case WLAN_STATUS_DISABLED:
-DMARK;
          sprintf( szText,
                   "%s\r"
                   "%s",
@@ -1360,7 +1358,6 @@ DMARK;
          break;
 
       case WLAN_STATUS_CONFIGURING:
-DMARK;
          sprintf( szText,
                   "%s - %u%%\r"
                   "%s (lan%u)\r"
@@ -1373,26 +1370,31 @@ DMARK;
          break;
 
       case WLAN_STATUS_SEARCHING:
-DMARK;
-         sprintf( szText,
-                  "%s\r"
-                  "%s"
-                  "%s"
-                  "%s",
-                  szProfileName,
-                  szSSIDInfo,
-                  szWep,
-                  pszStatus);
-
          if (pcd->fProfileScanActive)
-            sprintf( &szText[ strlen( szText)],
-                     " (%u/%u)",
+            sprintf( szText,
+                     "%s\r"
+                     "%s"
+                     "%s"
+                     "%s (%u/%u)",
+                     szProfileName,
+                     szSSIDInfo,
+                     szWep,
+                     pszStatus,
                      pcd->ulScanRetriesLeft,
                      pcd->ulScanIntervalSeconds);
+         else
+            sprintf( szText,
+                     "%s\r"
+                     "%s\r"
+                     "%s"
+                     "%s",
+                     szProfileName,
+                     pszStatus,
+                     szSSIDInfo,
+                     szWep);
          break;
 
       default:
-DMARK;
          // out of range: dont display signal percentage
          if (!pcd->ulSignalPercent)
             sprintf( szText,
@@ -1407,7 +1409,6 @@ DMARK;
 
          else
             {
-DMARK;
             // display everything including the IP label
             memset( szIpLabel, 0, sizeof( szIpLabel));
             WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpLabel, sizeof( szIpLabel));
