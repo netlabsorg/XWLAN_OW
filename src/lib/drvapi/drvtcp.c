@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.5 2004-10-19 19:06:46 cla Exp $
+* $Id: drvtcp.c,v 1.6 2004-10-19 19:45:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -196,10 +196,7 @@ static BOOL _unconfigureIpInterface( ULONG ulInterface)
 
 do
    {
-   // tear interface down
-   _executeCommand( "ifconfig lan%u down", ulInterface);
-
-   // delete inferface
+   // delete interface
    _executeCommand( "ifconfig lan%u delete", ulInterface);
 
    // interface configured
