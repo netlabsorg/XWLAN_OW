@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.1 2004-06-21 20:39:44 warped Exp $
+.. $Id: xwlaneng.inc,v 1.2 2004-06-21 20:51:24 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -27,7 +27,7 @@
 This is the online help for the [=TITLE], providing the following features:
 .ul compact
 - monitoring the status of your Wireless LAN connection
-- multipe connection profiles, which can be exported and imported
+- support of multipe connection profiles, which can be exported and imported
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic connection scan on startup
 - automatic generation of WEP keys
@@ -39,7 +39,7 @@ the better integration into the user interface.
 
 Currently connection profiles read and stored with the [=TITLE] 
 [.IDPNL_WIFISTATE with few exceptions are downwards conpatible]
-to those of the application *WifiState*.
+to those of the older application *WifiState*, being part of some Wireless LAN driver packages.
 
 [=TOPICS]
 .su 1
