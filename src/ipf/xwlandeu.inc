@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.12 2004-08-13 20:49:26 cla Exp $
+.. $Id: xwlandeu.inc,v 1.13 2004-08-13 21:22:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -32,6 +32,7 @@ Funktionen:
 - optionale Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit
 - automatische Verbindungssuche beim Start
 - automatische Generierung von WEP-SchlÅsseln
+- [.IDPNL_PUBLICWLANS AufspÅren] von îffentlichen Wireless LANs
 
 Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
 verfÅgbar. Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder hîher
@@ -421,6 +422,7 @@ legt die Verbindungseigenschaften fest:
 - [=IDT_IDTXT_SSIDCAPTION]
 = gibt den Namen des Wireless LAN an. Dies lÑsst die Wireless LAN-Einheit nur zu Partnern
   mit demselben Netzwerknamen Verbindung aufnehmen.
+.
   Wenn Sie keinen Netzwerknamen angeben, wird die Wireless LAN-Einheit mit beliebigen Einheiten
   Verbindung aufnehmen, die dem eingestellten Verbindungsmodus entsprechen (entweder BSS/ESS
   oder ADHOC)
@@ -547,6 +549,23 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
   Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
   passende Standard-Netzwerkmaske verwendet.
+
+.. ----------------------------------------
+.3 ôffentliche Wireless LANs suchen
+.. ----------------------------------------
+.an IDPNL_PUBLICWLANS
+.
+Um îffentliche Wireless LANs aufzufinden, erstellen und wÑhlen Sie ein 
+Verbindungsprofil aus, worin Sie keine [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION SSID]
+angeben. Dies wird Ihrer Wireless LAN-Einheit ermîglichen, zu beliebigen îffentlichen
+Wireless LANs Verbindung in Reichweite aufzunehmen. Stellen Sie ausserdem sicher,
+dass Sie den korrekten Verbindungstyp
+([=IDT_IDSTR_STATIONMODE_BSS] oder [=IDT_IDSTR_STATIONMODE_ADHOC]) einstellen
+und die [.IDPNL_PROFILEPROPERTIES_PAGESECURITY VerschlÅsselung] ausschalten.
+
+Um zu erfahren, mit welchem îffentlichen Wireless LAN Sie verbunden sind, bewegen
+Sie den Mauszeiger Åber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
+Verbindung haben, wird in der dritten Zeile des Tooltip-Texts angezeigt.
 
 .. ----------------------------------------
 .3 Verwendung von VerschlÅsselung in Wireless LANs
@@ -715,6 +734,7 @@ _*Behobene Fehler:*_
   - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
   - [.IDPNL_EXEOPTIONS]: Hinweis auf die neue Funktion zur vergrîsserten Anzeige des [=TITLE] hinzugefÅgt
+  - [.IDPNL_PUBLICWLANS]: Information Åber das AufspÅren von îffentlichen Wireless LANs hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.02

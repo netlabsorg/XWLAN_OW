@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.13 2004-08-13 20:49:26 cla Exp $
+.. $Id: xwlaneng.inc,v 1.14 2004-08-13 21:22:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -32,6 +32,7 @@ following features:
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic connection scan on startup
 - automatic generation of WEP keys
+- [.IDPNL_PUBLICWLANS detection] of public Wireless LANs
 
 The [=TITLE] is available both as a XCenter Widget as well as a standalone program.
 If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
@@ -413,6 +414,7 @@ determines the connection properties:
 - [=IDT_IDTXT_SSIDCAPTION]
 = specify the name of the Wireless LAN. This lets the Wireless LAN device establish
   connections only to partners using the same network name.
+.
   If you don't specify a network name, the Wireless LAN device will connect to any system
   matching the connection mode (either BSS/ESS or ADHOC)
 - [=IDT_IDCHB_CREATEIBSSCAP]
@@ -529,6 +531,23 @@ determines the TCP/IP configuration properties:
   of your Wireless LAN device, if configured manually
   If no value is specified, the standard netmask for the specified TCP/IP address
   is used.
+
+.. ----------------------------------------
+.3 Detecting public Wireless LANs
+.. ----------------------------------------
+.an IDPNL_PUBLICWLANS
+.
+In order to detect any public Wireless LAN, create and then select 
+a connection profile with no [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION SSID] set.
+This will allow the Wireless LAN device to connect to any public Wireless LAN
+available in range. Make sure that you also select the correct 
+connection type
+([=IDT_IDSTR_STATIONMODE_BSS] oder [=IDT_IDSTR_STATIONMODE_ADHOC]) and disable
+[.IDPNL_PROFILEPROPERTIES_PAGESECURITY encryption].
+
+In order to find out to which public Wireless LAN you are currently connected
+with that profile, move the mouse over the [=TITLE]. The *SSID* of the 
+Wireless LAN connected to is displayed within the third line of the tooltip text.
 
 .. ----------------------------------------
 .3 Using encryption in Wireless LANs
@@ -688,6 +707,7 @@ _*Fixed:*_
   - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
   - [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
+  - [.IDPNL_PUBLICWLANS]: Added information on detection of public Wireless LANs
 
 .. ----------------------------------------
 .3 Version 1.02
