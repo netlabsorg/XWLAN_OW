@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.25 2004-11-04 21:57:18 cla Exp $
+.. $Id: xwlaneng.inc,v 1.26 2004-11-04 22:06:22 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -400,7 +400,7 @@ with that profile, move the mouse over the [=TITLE]. The *SSID* of the
 Wireless LAN connected to is displayed within the third line of the tooltip text.
 
 If [=TITLE] established a connection to a public hotspot, a new
-[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created} from 
+[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from 
 this connection by selecting the menu item
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
 
