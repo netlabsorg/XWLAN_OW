@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.9 2004-10-25 20:56:56 cla Exp $
+* $Id: drvtcp.c,v 1.10 2004-10-26 23:45:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -598,30 +598,20 @@ do
 
    // ----------------------------------------------------------
 
-   // check if configuration is required
-   if (ptcd->ulCfgType == WLAN_TCPCFG_NONE)
-      break;
-
-   // ----------------------------------------------------------
-
-   // check if DHCP configuration is required
-   if (ptcd->ulCfgType == WLAN_TCPCFG_DHCP)
+   switch (ptcd->ulCfgType)
       {
-      if (_releaseDhcpLease( ulInterface))
-         fInterfaceConfigured = TRUE;
-      break;
-      }
+      case WLAN_TCPCFG_NONE:
+      case WLAN_TCPCFG_MANUALLY:
+         if (WLanUnconfigureStaticIpInterface( ulInterface))
+            fInterfaceConfigured = TRUE;
+         break;
 
-   // ----------------------------------------------------------
+      case WLAN_TCPCFG_DHCP:
+         if (_releaseDhcpLease( ulInterface))
+            fInterfaceConfigured = TRUE;
+         break;
 
-   // check if static configuration is required
-   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
-      {
-
-      if (WLanUnconfigureStaticIpInterface( ulInterface))
-         fInterfaceConfigured = TRUE;
-      break;
-      }
+      } // switch (ptcd->ulCfgType)
 
    } while (FALSE);
 
