@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.3 2004-07-11 13:54:02 cla Exp $
+* $Id: profile.c,v 1.4 2004-07-18 18:12:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,9 @@
 
 // headers of drvapi lib
 #include <drvapi.h>
+
+// define INI application used by this module
+#define INI_APPNAME "Wireless LAN Monitor:Profiles"
 
 // headers of GUI lib
 #include <common.h>
@@ -75,8 +78,8 @@ do
    // load data if version number matches
    if (VERSION_PROFILEDATA == ulVersionNumber);
       {
-      // load 
-      if (!READINITDATA( pszProfileName, ppd))
+      // load
+      if (!READINITDATAP( pszProfileName, ppd, sizeof( PROFILEDATA)))
          {
          rc = ERROR_FILE_NOT_FOUND;
          break;
@@ -109,8 +112,15 @@ do
       break;
       }
 
+   // patch number (for new profiles)
+   ppd->ulVersion = VERSION_PROFILEDATA;
+
+   // overwrite some values (currently not yet used by the driver)
+   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
+   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+
    // save data
-   if (!WRITEINITDATA( pszProfileName, ppd))
+   if (!WRITEINITDATAP( pszProfileName, ppd, sizeof( PROFILEDATA)))
       {
       rc = LASTERROR;
       break;
@@ -156,12 +166,116 @@ return (INITDATASIZE( pszProfileName) > 0);
 
 // --------------------------------------------------------------------------
 
+static int _Optlink _comparevalues ( const void *pvalueKey, const void *pvalueElement)
+{
+return stricmp( (PSZ)pvalueKey, (PSZ)pvalueElement);
+}
+
+APIRET GetProfileList( PSZ pszBuffer, PULONG pulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         ULONG          ulSize;
+
+         PSZ            pszItem;
+         PSZ            pszSortItem;
+
+         ULONG          ulItemCount = 0;
+         ULONG          ulItemMaxSize = 0;
+         ULONG          ulListSize;
+         PVOID          pvList = NULL;
+
+do
+   {
+   // check parms
+   if (!pulBuflen)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get size of list
+   ulSize = INITDATASIZE( NULL);
+
+   // we are done if only size requested
+   if (!pszBuffer)
+      {
+      *pulBuflen = ulSize;
+      break;
+      }
+
+   // check buffer size
+   if (ulSize > *pulBuflen)
+      {
+      rc = ERROR_MORE_DATA;
+      break;
+      }
+
+   // read the data
+   if (!READINITDATAP( NULL, pszBuffer, *pulBuflen))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   // count list items
+   pszItem = pszBuffer;
+   ulItemCount = 0;
+   while (*pszItem)
+      {
+      ulItemCount++;
+      ulItemMaxSize = MAX( ulItemMaxSize, strlen( pszItem) + 1);
+      pszItem = NEXTSTR( pszItem);
+      }
+
+   // now create a sort list
+   ulListSize = ulItemMaxSize * ulItemCount;
+   pvList = malloc( ulListSize);
+   if (!pvList)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+
+   // copy items to sort list
+   pszSortItem = pvList;
+   pszItem = pszBuffer;
+   for (i = 0; i < ulItemCount; i++)
+      {
+      strcpy( pszSortItem, pszItem);
+      pszSortItem += ulItemMaxSize;
+      pszItem = NEXTSTR( pszItem);
+      }
+
+   // sort list
+   qsort( (PSZ) pvList, (UINT) ulItemCount, (UINT) ulItemMaxSize, _comparevalues);
+
+   // copy items back to buffer
+   pszSortItem = pvList;
+   pszItem = pszBuffer;
+   for (i = 0; i < ulItemCount; i++)
+      {
+      strcpy( pszItem, pszSortItem);
+      pszSortItem += ulItemMaxSize;
+      pszItem = NEXTSTR( pszItem);
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (pvList) free( pvList);
+return rc;
+}
+
+
+// --------------------------------------------------------------------------
+
 APIRET ExportProfile( PSZ pszProfileName, PSZ pszFilename)
 {
          APIRET         rc = NO_ERROR;
          PROFILEDATA    pd;
          HINI           hini = NULLHANDLE;
-         CHAR           szNameBackup[ _MAX_PATH];
+         CHAR           szTempName[ _MAX_PATH];
 
 do
    {
@@ -175,9 +289,8 @@ do
       }
 
    // open specified file
-   strcpy( szNameBackup, pszFilename);
-   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
-
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
    if (!hini)
       {
       rc = LASTERROR;
@@ -197,55 +310,73 @@ do
 if (hini)
    {
    PrfCloseProfile( hini);
-   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   DosMove( pszFilename, pszFilename); // preserve case of filename
    }
 return rc;
 }
 
 // --------------------------------------------------------------------------
 
-APIRET ImportProfile( PSZ pszProfileName, PSZ pszFilename)
+APIRET ImportProfile( PSZ pszFilename, PSZ pszBuffer, ULONG ulBufLen)
 {
          APIRET         rc = NO_ERROR;
          PROFILEDATA    pd;
          HINI           hini = NULLHANDLE;
-         CHAR           szNameBackup[ _MAX_PATH];
+         CHAR           szTempName[ _MAX_PATH];
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 2];
          ULONG          ulVersionNumber;
 
 do
    {
    // check parms
-   if ((!pszProfileName)  ||
-       (!*pszProfileName) ||
-       (!pszFilename))
+   if ((!pszFilename) ||
+       (!*pszFilename))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
    // open specified file
-   strcpy( szNameBackup, pszFilename);
-   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
    if (!hini)
       {
       rc = LASTERROR;
       break;
       }
 
-   // check version number
-   if (!READEXTINITDATA( hini, pszProfileName, ulVersionNumber))
+   // read profile name
+   if (!READEXTINITDATAP( hini, NULL, szProfileName, sizeof( szProfileName)))
       {
-      rc = ERROR_FILE_NOT_FOUND;
+      rc = ERROR_INVALID_DATA;
       break;
       }
 
-   if (READEXTINITDATA( hini, pszProfileName, pd))
+   // check version number
+   if (!READEXTINITDATA( hini, szProfileName, ulVersionNumber))
+      {
+      rc = ERROR_INVALID_DATA;
+      break;
+      }
+
+   if (!READEXTINITDATA( hini, szProfileName, pd))
       {
       rc = LASTERROR;
       break;
       }
 
-   if (!WRITEINITDATA( pszProfileName, pd))
+   // check for unique profile name
+   GetUniqueProfileName( szProfileName, sizeof( szProfileName));
+
+   // check buffer
+   if (strlen( szProfileName) + 1 > ulBufLen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+   strcpy( pszBuffer, szProfileName);
+
+   if (!WRITEINITDATA( szProfileName, pd))
       {
       rc = LASTERROR;
       break;
@@ -257,8 +388,86 @@ do
 if (hini)
    {
    PrfCloseProfile( hini);
-   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   DosMove( pszFilename, pszFilename); // preserve case of filename
    }
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET GetUniqueProfileName(  PSZ pszProfileName, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i = 0;
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         BOOL           f;
+
+do
+   {
+   // check parms
+   if ((!pszProfileName) ||
+       (!*pszProfileName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // if profile does bot exist, everything is fine
+   if (!IsProfileAvailable( pszProfileName))
+      break;
+
+   // generate new name
+   i = 0;
+   while (TRUE)
+      {
+      i++;
+      sprintf( szProfileName, "%s:%u", pszProfileName, i);
+      if (!IsProfileAvailable( szProfileName))
+         break;
+      }
+
+   // check buffer len
+   if (strlen( szProfileName) + 1 > ulBuflen)
+      break;
+
+   // hand over new name
+   strcpy( pszProfileName, szProfileName);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET ConvertLegacyProfile( PPROFILEDATA ppd, PLEGACYPRFDATA plpd)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // check parms
+   if ((!ppd) ||
+       (!plpd))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // init all vars to defaults
+   memset( ppd, 0, sizeof( PROFILEDATA));
+   ppd->ulVersion        = VERSION_PROFILEDATA;
+
+#define DATACOPY(data) memcpy( &ppd->data, &plpd->data, sizeof( plpd->data))
+
+   DATACOPY( nd);
+   DATACOPY( ed);
+   DATACOPY( cd);
+   DATACOPY( cfgd);
+   DATACOPY( tcd);
+
+   } while (FALSE);
+
 return rc;
 }
 
