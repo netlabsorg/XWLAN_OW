@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.5 2004-07-07 17:49:22 cla Exp $
+* $Id: client.c,v 1.6 2004-07-08 20:08:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -912,7 +912,8 @@ do
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
          // store for next check
-         _storeIpLabel( pcd);
+         if (pcd->fIpConfigPending) 
+            _storeIpLabel( pcd);
 
          // make sure that widget gets an update
          fUpdateRequired = TRUE;
