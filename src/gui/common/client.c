@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.87 2005-01-26 21:55:00 cla Exp $
+* $Id: client.c,v 1.88 2005-01-29 13:47:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -1690,6 +1690,10 @@ do
    // determine current widget size
    ClientDetermineWidgetDimensions( pcd, &wd);
 
+   // take care for valid scale factor
+   if (!pcd->wd.ulWindowScale)
+      pcd->wd.ulWindowScale = 1;
+
    // determine extra width due to scaling
    ulAdditionalWidth  = (pcd->wd.ulWindowScale - 1) * wd.ulBitmapSize;
    wd.ulFrameSize    += ulAdditionalWidth;
@@ -1863,13 +1867,13 @@ VOID ClientPaint( HWND hwnd, PCLIENTDATA pcd)
          HBITMAP hBmp = NULLHANDLE;
          ULONG          ulBgColor = CLR_PALEGRAY;
 
+         ULONG          ulBitmapSize;
          RECTL          rclWin;
          RECTL          rectlPos;
          ULONG          ulSignal;
 
          SWP            swp;
          BITMAPINFOHEADER2 bih2;
-         ULONG          ulBitmapSize;
 
 
 if (hps)
@@ -1902,6 +1906,9 @@ if (hps)
       {
       case BITMAPSTYLE_WIDTH_SYSTEM:
       default: 
+         ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+         bih2.cx = ulBitmapSize * pcd->wd.ulWindowScale;
+         bih2.cy = ulBitmapSize * pcd->wd.ulWindowScale;
          break;
 
       case BITMAPSTYLE_WIDTH_16:
