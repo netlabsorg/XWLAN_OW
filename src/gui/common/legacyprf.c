@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.2 2004-07-07 17:49:22 cla Exp $
+* $Id: legacyprf.c,v 1.3 2004-07-08 20:44:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,7 +70,12 @@ do
    plpd->cd.usConnType    = WLAN_STATIONMODE_BSS;
 
    // load all data
-   READINDEXEDINITDATA( INI_KEYNAME_PROFILENAME,  ulProfileID, plpd->nd);
+   if (!READINDEXEDINITDATA( INI_KEYNAME_PROFILENAME,  ulProfileID, plpd->nd))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
    READINDEXEDINITDATA( INI_KEYNAME_ENCDATA,      ulProfileID, plpd->ed);
    READINDEXEDINITDATA( INI_KEYNAME_CONNDATA,     ulProfileID, plpd->cd);
    READINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,   ulProfileID, plpd->cfgd);
