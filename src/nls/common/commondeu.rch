@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.22 2004-12-03 20:21:07 cla Exp $
+* $Id: commondeu.rch,v 1.23 2004-12-31 16:08:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -106,6 +106,10 @@
 #define IDT_IDCHB_BEEPPROFILEERR            "Audiowarnung bei Aktivierungsfehler"
 #define IDT_IDCHB_BEEPCONFIGERR             "Audiowarnung bei TCP/IP-Konfigurationsfehler"
 #define IDT_IDCHB_BEEPRANGE                 "Audiowarnung bei Verlassen der Reichweite"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Anzeige"
+#define IDT_IDGRP_DISPLAYSETUP              "Einstellungen fÅr Anzeige"
+#define IDT_IDTXT_BITMAPSIZE                "Grîsse des Statussymbols"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Produktinformation"
@@ -214,6 +218,11 @@
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Funk aktivieren/deaktivieren"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<ôffentlicher Zugang>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "GemÑ· Systemeinstellung (derzeit 16 Punkte)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "GemÑ· Systemeinstellung (derzeit 20 Punkte)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Immer 16 Punkte"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Immer 20 Punkte"
 
 // ---------------- status strings
 

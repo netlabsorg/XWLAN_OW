@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.9 2004-11-21 15:11:04 cla Exp $
+* $Id: properties.h,v 1.10 2004-12-31 16:08:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,7 +42,13 @@ typedef struct _PROPERTIESDATA {
          CHAR           szScriptPath[ _MAX_PATH];
          BOOL           fEnableScripts;
          BOOL           fWaitForScripts;
+         ULONG          ulBitmapStyle;
 } PROPERTIESDATA, *PPROPERTIESDATA;
+
+// values for PROPERTIESDATA.ulBitmapStyle
+#define BITMAPSTYLE_WIDTH_SYSTEM      0
+#define BITMAPSTYLE_WIDTH_16          1
+#define BITMAPSTYLE_WIDTH_20          2 
 
 // defaults for properties
 #define DEFAULT_BEEPPROFILEERR        TRUE
@@ -58,6 +64,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_IPINTERFACE           -1
 #define DEFAULT_ENABLESCRIPTS         TRUE
 #define DEFAULT_WAITFORSCRIPTS        TRUE
+#define DEFAULT_BITMAPSTYLE           BITMAPSTYLE_WIDTH_SYSTEM
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

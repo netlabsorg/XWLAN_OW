@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.10 2004-11-21 15:11:03 cla Exp $
+* $Id: properties.c,v 1.11 2004-12-31 16:08:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -69,6 +69,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
 #define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
+#define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
 
 // --------------------------------------------------------------------------
 
@@ -222,6 +223,9 @@ do
    if (!READINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts))
       ppd->fWaitForScripts = DEFAULT_WAITFORSCRIPTS;
 
+   if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE,  ppd->ulBitmapStyle))
+      ppd->ulBitmapStyle = DEFAULT_BITMAPSTYLE;
+
    // ------------------------------------------------------------------------------
 
    // correct invalid values
@@ -268,6 +272,7 @@ do
 
    WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,   ppd->fEnableScripts);
    WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts);
+   WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,     ppd->ulBitmapStyle);
 
    fResult = TRUE;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.73 2004-12-31 14:17:11 cla Exp $
+* $Id: client.c,v 1.74 2004-12-31 16:08:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -1311,6 +1311,7 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
          CHAR           szResMask[ _MAX_PATH];
          CHAR           szHlpMask[ _MAX_PATH];
          CHAR           szInfMask[ _MAX_PATH];
+         WIDGETDIMENSIONS wd;
 
 do
    {
@@ -1366,10 +1367,6 @@ do
 
       } // if ((pszNlsStem) && (pszNlsStem))
 
-   // load bitmaps and strings
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, 0);
-   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
-
    // load icon
    pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
 
@@ -1382,6 +1379,11 @@ do
 
    // retrieve current settings
    ReadProperties( &pcd->pd);
+
+   // load bitmaps and strings
+   ClientDetermineWidgetDimensions( pcd, &wd);
+   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, FALSE);
+   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // query amount of available drivers
    ulDriverCount = 0;
@@ -1537,20 +1539,35 @@ APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd)
 {
 
          APIRET         rc = NO_ERROR;
-         ULONG          ulBitmapSize = 0; // read properties here
+         ULONG          ulBitmapStyle;
+         ULONG          ulBitmapSize;
 
 do
    {
-   if ((!pcd) || (!pwd))
+   if (!pwd)
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
    memset( pwd, 0, sizeof( WIDGETDIMENSIONS));
 
+   // if no client data provided, use system width
+   if (pcd)
+      ulBitmapStyle = pcd->pd.ulBitmapStyle;
+   else
+      ulBitmapStyle = BITMAPSTYLE_WIDTH_SYSTEM;
+
    // determine default bitmap size from system, if not given
-   if (!ulBitmapSize)
-      ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+   switch (ulBitmapStyle)
+      {
+      default: 
+      case BITMAPSTYLE_WIDTH_SYSTEM:
+         ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+         break;
+
+      case BITMAPSTYLE_WIDTH_16: ulBitmapSize = 16; break;
+      case BITMAPSTYLE_WIDTH_20: ulBitmapSize = 20; break;
+      }
 
    // now determine values
    pwd->ulBitmapMargin = WIDGET_BITMAPMARGIN;
@@ -1609,14 +1626,22 @@ VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
          PROPERTIESDLGDATA pdd;
          PPROPERTIESDLGDATA ppdd = &pdd;
 
+         ULONG          ulBitmapStyleTmp;
+
          CHAR           szIniKey[ 64];
          CHAR           szIniValue[ 10];
+
+         WIDGETDIMENSIONS wd;
+         HWND           hwndXCenter;
 
 do
    {
    // check parms
    if ((!hwnd) || (!pcd))
       break;
+
+   // save old status bitmap value
+   ulBitmapStyleTmp = pcd->pd.ulBitmapStyle; 
 
    // load settings notebook
    memset( &pdd, 0, sizeof( pdd));
@@ -1650,6 +1675,25 @@ do
    // restart scanning with new values, if already running
    if (pcd->fProfileScanActive)
       ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
+
+   // if bitmap size setting has changed, reload bitmaps
+   if (ulBitmapStyleTmp != pcd->pd.ulBitmapStyle)
+      {
+      ClientDetermineWidgetDimensions( pcd, &wd);
+      LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE, wd.ulBitmapSize, TRUE);
+
+      if (pcd->hwndBubbleHelp)
+         // resize standalone widget
+         ClientSizeStandaloneWidget( hwnd, pcd);
+      else
+         {
+         // resize XCenter widget widget
+         hwndXCenter = WinQueryWindow( hwnd, QW_PARENT); // always parent, as XWLAN is not trayable
+         WinPostMsg( hwndXCenter, XCM_SETWIDGETSIZE, MPFROMLONG( hwnd), MPFROMLONG( wd.ulWidgetSize));
+         }
+
+      REDRAW;
+      }
 
    } while (FALSE);
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.15 2004-11-21 15:11:04 cla Exp $
+* $Id: propertiesdlg.c,v 1.16 2004-12-31 16:08:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,7 +118,6 @@ static BOOL _setupActionListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResou
          ULONG          i;
          CHAR           szItem[ 256];
 
-
 // add items to list
 for (i = 0; i < ulCount; i++)
    {
@@ -129,6 +128,39 @@ for (i = 0; i < ulCount; i++)
    // insert item
    INSERTITEM( hwnd, ulListboxId, szItem);
    }
+
+// select top item
+SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+return TRUE;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _setupBitmapSizeListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szItem[ 256];
+
+         ULONG          ulDefaultItem;
+         ULONG          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
+
+// load all items separately, because of first two strings only one is used
+switch (ulBitmapSize)
+   {
+   default:
+   case 16: ulDefaultItem = IDSTR_DISPLAY_DEFAULT_16; break;
+   case 20: ulDefaultItem = IDSTR_DISPLAY_DEFAULT_20; break;
+   }
+
+// either 16 or 20 pixel default item
+if (LOADSTRING( hmodResource, ulDefaultItem, szItem))
+  INSERTITEM( hwnd, ulListboxId, szItem);
+
+if (LOADSTRING( hmodResource, IDSTR_DISPLAY_FORCE_16, szItem))
+  INSERTITEM( hwnd, ulListboxId, szItem);
+
+if (LOADSTRING( hmodResource, IDSTR_DISPLAY_FORCE_20, szItem))
+  INSERTITEM( hwnd, ulListboxId, szItem);
 
 // select top item
 SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
@@ -181,6 +213,10 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
       _setupActionListbox( hwnd, IDCBX_MB1DBLCLICK, psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN, CLIENT__MAX_MB1DBL);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDISPLAY:
+      _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
       break;
 
    case IDDLG_PROPERTIES_PAGEINFO:
@@ -331,6 +367,10 @@ switch (ulWindowId)
       psdd->pd.ulActionMB1DBL = QUERYSELECTION( hwnd, IDCBX_MB1DBLCLICK, LIT_FIRST);
       break;
 
+   case IDDLG_PROPERTIES_PAGEDISPLAY:
+      psdd->pd.ulBitmapStyle = QUERYSELECTION( hwnd, IDCBX_BITMAPSIZE, LIT_FIRST);
+      break;
+
    case IDDLG_PROPERTIES_PAGETCPIP:
       psdd->pd.ulIpInterface = QUERYSELECTION( hwnd, IDCBX_IPINTERFACE, LIT_FIRST);
       break;
@@ -373,6 +413,10 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
       SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, DEFAULT_MB1DBLCLICK);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEDISPLAY:
+      SETSELECTION( hwnd, IDCBX_BITMAPSIZE, DEFAULT_BITMAPSTYLE);
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
@@ -439,6 +483,10 @@ switch (ulWindowId)
       SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, psdd->pd.ulActionMB1DBL);
       break;
 
+   case IDDLG_PROPERTIES_PAGEDISPLAY:
+      SETSELECTION( hwnd, IDCBX_BITMAPSIZE, psdd->pd.ulBitmapStyle);
+      break;
+
    case IDDLG_PROPERTIES_PAGETCPIP:
       if (psdd->pd.ulIpInterface == -1)
          {
@@ -484,6 +532,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
+                                        IDDLG_PROPERTIES_PAGEDISPLAY,
                                         IDDLG_PROPERTIES_PAGEINFO};
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
@@ -492,6 +541,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
+                                        IDPNL_PROPERTIES_PAGEDISPLAY,
                                         IDPNL_PROPERTIES_PAGEINFO};
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
          NOTEBOOKPAGEINFO anpi[NOTEBOOK_PAGECOUNT];

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.17 2004-11-30 20:11:52 cla Exp $
+* $Id: common.rch,v 1.18 2004-12-31 16:08:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -111,6 +111,11 @@
 #define IDCHB_BEEPPROFILEERR           0x3702
 #define IDCHB_BEEPCONFIGERR            0x3703
 #define IDCHB_BEEPRANGE                0x3704
+
+#define IDDLG_PROPERTIES_PAGEDISPLAY   0x3800
+#define IDGRP_DISPLAYSETUP             0x3801
+#define IDTXT_BITMAPSIZE               0x3802
+#define IDCBX_BITMAPSIZE               0x3803
 
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01
@@ -242,6 +247,11 @@
 #define IDSTR_MB1DBL_ENABLERADIO       0x4202
 
 #define IDSTR_HOTSPOT_PRFNAME          0x4300
+
+#define IDSTR_DISPLAY_DEFAULT_16       0x4400
+#define IDSTR_DISPLAY_DEFAULT_20       0x4401
+#define IDSTR_DISPLAY_FORCE_16         0x4402
+#define IDSTR_DISPLAY_FORCE_20         0x4403
 
 #endif // COMMON_RCH
 

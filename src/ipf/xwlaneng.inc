@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.43 2004-12-30 21:42:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.44 2004-12-31 16:08:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -395,6 +395,34 @@ determines how the user is notified of errors:
 - [=IDT_IDCHB_BEEPRANGE]
 = select this option to let the [=TITLE]
   generate an error beep when getting out of range or in range again
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDISPLAY
+.res 108
+.
+This page of the [=TITLE] properties notebook
+determines the display properties for the widget:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_MB1DBLCLICK]
+= determines the size of the [.IDPNL_STATUS status images]
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_DISPLAY_DEFAULT_16] or
+.
+  *[=IDT_IDSTR_DISPLAY_DEFAULT_20]*
+= let the status image be of the size of the mini icons.
+  This is determined by the screen resolution and the size of 
+  the standard font. With some video drivers the size of the 
+  standard font (and with it the size of the icons and mini 
+  icons) can be changed by switching between small and large fonts.
+- [=IDT_IDSTR_DISPLAY_FORCE_16]
+= forces the size of the status image to 16 pixel
+- [=IDT_IDSTR_DISPLAY_FORCE_20]
+= forces the size of the status image to 20 pixel
+.el
+.. -----------------
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.2 2004-12-30 19:40:46 cla Exp $
+* $Id: status.c,v 1.3 2004-12-31 16:08:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -105,7 +105,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize)
+BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize, BOOL fForceReload)
 {
 
          BOOL           fResult = FALSE;
@@ -117,9 +117,10 @@ BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapS
 
 do
    {
+
    // resources already loaded ?
    DosEnterCritSec();
-   if (ulBitmapsUseCount)
+   if ((ulBitmapsUseCount) && (!fForceReload))
        {
        // just increase count and quit with no error
        ulBitmapsUseCount++;
@@ -128,6 +129,14 @@ do
    DosExitCritSec();
    if (fResult)
       break;
+
+   // unload loaded icons
+   if (fForceReload)
+      for (i = 0, ulResId = ulBaseResId; i < WLAN__MAX_SIGNAL; i++, ulResId++)
+         {
+         if (ahbmpSignalTable[ i])
+            GpiDeleteBitmap( ahbmpSignalTable[ i]);
+         } 
 
    // initialize memory
    memset( ahbmpSignalTable, 0, sizeof( ahbmpSignalTable));
@@ -153,12 +162,12 @@ do
          DPRINTF(( "%s: ERROR: loading bmp 0x%04x -> 0x%08x\n", __FUNCTION__, ulResId, ahbmpSignalTable[ i]));
          break;
          }
-
       }
 
    // increase use count
    DosEnterCritSec();
-   ulBitmapsUseCount++;
+   if ((!ulBitmapsUseCount) || (!fForceReload))
+     ulBitmapsUseCount++;
    DosExitCritSec();
 
    } while (FALSE);

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.40 2004-12-30 21:42:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.41 2004-12-31 16:08:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -401,6 +401,37 @@ legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
 = wÑhlen Sie diese Option, wenn der [=TITLE] einen Warton generieren
   soll, sobald die Reichweite der gegenwÑrtigen Verbindung verlassen
   oder wieder erreicht wird.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEDISPLAY
+.res 108
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Anzeigeeigenschaften fÅr das Widget fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_MB1DBLCLICK]
+= wÑhlt aus, wie die Grîsse des [.IDPNL_STATUS Statussymbols]
+festgelegt wird
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_DISPLAY_DEFAULT_16] oder
+.
+  *[=IDT_IDSTR_DISPLAY_DEFAULT_20]*
+= legt fest, dass Grîsse des Statussymbols der Grîsse
+  der Mini-Symbole entspricht. Dies wird durch die
+  Bildschirmauflîsung und die Standardschriftgrîsse festgelegt
+  (96 dpi oder 120 dpi). Bei manchen Videotreibern kann fÅr
+  bestimmte Bildschirmauflîsungen zwischen grossen und kleinen
+  Schriften umgeschaltet werden, wodurch sich auch die Grîsse der
+  Symbole und Mini-Symbole mitÑndert.
+- [=IDT_IDSTR_DISPLAY_FORCE_16]
+= legt die Grîsse des Statussymbols auf 16 Punkte fest
+- [=IDT_IDSTR_DISPLAY_FORCE_20]
+= legt die Grîsse des Statussymbols auf 20 Punkte fest
+.el
+.. -----------------
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]

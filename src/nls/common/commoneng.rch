@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.21 2004-12-03 20:21:07 cla Exp $
+* $Id: commoneng.rch,v 1.22 2004-12-31 16:08:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -106,6 +106,10 @@
 #define IDT_IDCHB_BEEPPROFILEERR            "error beep, if profile cannot be activated"
 #define IDT_IDCHB_BEEPCONFIGERR             "error beep, if TCP/IP configuration fails"
 #define IDT_IDCHB_BEEPRANGE                 "error beep, when getting out of range"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Display"
+#define IDT_IDGRP_DISPLAYSETUP              "Display Properties"
+#define IDT_IDTXT_BITMAPSIZE                "Status Bitmap Size"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Product Information"
@@ -213,6 +217,11 @@
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Enable/disable radio"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Public hotspot>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "Use system value (currently 16 pixel)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "Use system value (currently 20 pixel)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Always 16 pixel"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Always 20 pixel"
 
 // ---------------- status strings
 

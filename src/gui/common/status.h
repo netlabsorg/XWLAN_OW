@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.2 2004-12-30 19:40:46 cla Exp $
+* $Id: status.h,v 1.3 2004-12-31 16:08:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,9 +31,7 @@
 
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
-BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize);
-#define SIGNALBMP_SIZESMALL   16
-#define SIGNALBMP_SIZELARGE   20
+BOOL LoadSignalBitmaps( HMODULE hmodResource, ULONG ulBaseResId, ULONG ulBitmapSize, BOOL fForceReload);
 
 PSZ GetStatusString( ULONG ulStatus);
 HBITMAP GetSignalBitmap( ULONG ulStatus);
