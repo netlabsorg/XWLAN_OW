@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvtcp.h,v 1.2 2004-10-19 13:59:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,9 @@ APIRET WLanIpApiTerminate( VOID);
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL WLanIsIpInterfaceUp( ULONG ulInterface);
+
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
+APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
 
 PSZ WLanGetAscIpLabel( ULONG ulIpAddress);
 ULONG WLanGetNumIpLabel( PSZ pszIpLabel);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.2 2004-07-18 17:51:58 cla Exp $
+* $Id: drvtcp.c,v 1.3 2004-10-19 13:59:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -183,7 +183,6 @@ do
 return rc;
 }
 
-
 // --------------------------------------------------------------------------
 
 static BOOL _configureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
@@ -224,6 +223,30 @@ do
    // set interface address
    _executeCommand( "ifconfig lan%u %s up netmask %s",
                     ulInterface, szIpAddress, szNetmask);
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _unconfigureIpInterface( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // tear interface down
+   _executeCommand( "ifconfig lan%u down", ulInterface);
+
+   // delete inferface
+   _executeCommand( "ifconfig lan%u delete", ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -289,7 +312,10 @@ do
          continue;
 
       if (!stricmp( pszExename, pszFilename))
+         {
          rc = WtkKillProcess( hp, *ppid, TRUE);
+         DosSleep( 100L);
+         }
       }
 
 
@@ -313,11 +339,39 @@ do
    // kill process
    rc = _killProcess( "DHCPCD.EXE");
 
-   // tear interface down
+   // tear interface down - will be launched by DHCP client 
    _executeCommand( "ifconfig lan%u down", ulInterface);
 
    // request DHCP lease
    _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _releaseDhcpLease( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // we cannot truly give up DHCP lease, as we don't know if the last
+   // DHCP lease was fetched for "our" interface
+   // so we kill the client daemon and remove the interface
+   // disadvantage: the DHCP server does not know that we intended
+   //               to give up the lease
+
+// // kill process
+// rc = _killProcess( "DHCPCD.EXE");
+
+   // disable interface
+   _unconfigureIpInterface( ulInterface);
 
    fResult = TRUE;
 
@@ -519,6 +573,68 @@ do
    if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       {
       fInterfaceConfigured = _configureIpInterface( ulInterface, ptcd);
+      break;
+      }
+
+   } while (FALSE);
+
+// report config flag
+if (pfInterfaceConfigured)
+   *pfInterfaceConfigured = fInterfaceConfigured;
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fInterfaceConfigured = FALSE;
+
+do
+   {
+   // check parms
+   if (!ptcd)
+      break;
+   if (ulInterface > 9)
+      break;
+
+   if (pfInterfaceConfigured)
+      fInterfaceConfigured = *pfInterfaceConfigured;
+
+
+   // check if interface is available
+   if (!WLanIsIpInterfaceAvailable( ulInterface))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   // check if configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_NONE)
+      break;
+
+   // ----------------------------------------------------------
+
+   // check if DHCP configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_DHCP)
+      {
+      if (_releaseDhcpLease( ulInterface))
+         fInterfaceConfigured = TRUE;
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   // check if static configuration is required
+   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
+      {
+
+      if (_unconfigureIpInterface( ulInterface))
+         fInterfaceConfigured = TRUE;
       break;
       }
 

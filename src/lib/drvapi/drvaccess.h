@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.2 2004-09-01 20:30:35 cla Exp $
+* $Id: drvaccess.h,v 1.3 2004-10-19 13:59:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,7 +88,8 @@ typedef struct _SIGNALDATA {
 #define WLAN_SIGNAL_SCANNING     0x0A
 #define WLAN_SIGNAL_CONFIGURING  0x0B
 #define WLAN_SIGNAL_NODATAACCESS 0x0C
-#define WLAN__MAX_SIGNAL (WLAN_SIGNAL_NODATAACCESS + 1)
+#define WLAN_SIGNAL_IPDISABLED   0x0D
+#define WLAN__MAX_SIGNAL (WLAN_SIGNAL_IPDISABLED + 1)
 
 /* ----------------------------------------------- */
 
@@ -112,7 +113,8 @@ typedef struct _SSIDDATA {
 #define WLAN_STATUS_NOTINSTALLED        0x08
 #define WLAN_STATUS_CONFIGURING         0x09
 #define WLAN_STATUS_NODATAACCESS        0x0A
-#define WLAN__MAX_STATUS (WLAN_STATUS_NODATAACCESS + 1)
+#define WLAN_STATUS_IPDISABLED          0x0B
+#define WLAN__MAX_STATUS (WLAN_STATUS_IPDISABLED + 1)
 
 /* ----------------------------------------------- */
 
