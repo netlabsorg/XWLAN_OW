@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.11 2004-07-10 14:55:03 cla Exp $
+.. $Id: xwlaneng.inc,v 1.12 2004-08-13 18:57:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -359,14 +359,10 @@ displays program information.
 This dialog allows you to create or import a new connection profile
 or to select an existing connection profile for editing, deletion or export.
 
-In this version of the [=TITLE], a maximum of four connection profiles
-can be used. These profiles are stored in four slots, where an empty
-slot is labeled *[=IDT_IDSTR_NEWPROFILE]*. For existing profiles, the name
-of the profile is displayed.
+In order to create a new profile, press the pushbutton *[=IDT_IDPBS_EDITPROFILE]*.
 
-In order to create a new profile in an unused slot or edit an existing
-profile, either select the slot and press the pushbutton *[=IDT_IDPBS_EDITPROFILE]* or
-double-click on the slot.
+In order to edit an existing profile, either select the profile and press the 
+pushbutton *[=IDT_IDPBS_EDITPROFILE]* or double-click on the profile.
 
 In order to delete an existing profile, select the slot and press the
 *[=IDT_IDPBS_DELETEPROFILE]* button.
@@ -674,10 +670,14 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- the [=TITLE] now can handle more than four connection profiles.
 - the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
   not have the same IP address as after the last successful DHCP configuration.
 - the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
-- the tooltip text now includes the System Service Identifier (SSID) of the WLAN partner
+- the tooltip text has been reworked and now also includes the System Service 
+  Identifier (SSID) of the WLAN partner as well as the transfer rate
+- the DCHP request handling has been reworked, so that no DHCP request is being put 
+  if the last requested address is still configured for the TCP/IP interface
 
 _*Fixed:*_
 .ul
@@ -685,6 +685,7 @@ _*Fixed:*_
   instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
 - online help
 .ul compact
+  - [.IDPNL_PROFILE]: modified to reflect the new handling of connection profiles
   - [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
   - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration

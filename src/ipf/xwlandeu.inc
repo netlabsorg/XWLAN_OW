@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.10 2004-07-10 14:55:02 cla Exp $
+.. $Id: xwlandeu.inc,v 1.11 2004-08-13 18:57:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -364,16 +364,11 @@ Dieser Dialog ermîglicht es, ein neues Verbindungsprofil
 zu erstellen oder zu importieren, oder ein existierendes
 Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
 
-In dieser Version des [=TITLE]s kînnen maximal vier
-Verbindungsprofile verwendet werden. Diese Profile werden in vier
-ProfilplÑtzen gespeichert, wobei ein leerer Platz mit
-*[=IDT_IDSTR_NEWPROFILE]* angezeigt wird. FÅr belegte PlÑtze wird der Name
-des Profils angezeigt.
+Um ein neues Profil anzulegen, drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_CREATEPROFILE]*.
 
-Um ein neues Profil in einem leeren Speicherplatz anzulegen oder ein
-ein existierendes Profil zu Ñndern, wÑhlen Sie den entsprechenden
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
-klicken Sie doppelt auf den Speicherplatz.
+Um ein existierendes Profil zu Ñndern, wÑhlen Sie das entsprechende
+Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
+klicken Sie doppelt auf das Profil.
 
 Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
 Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
@@ -702,11 +697,16 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- der [=TITLE] kann nun mehr als vier Verbindungsprofile speichern
 - der [=TITLE] fÅhrt DHCP-Konfigurationen nur dann aus, wenn die TCP/IP-Schnittstelle
   nicht bereits dieselbe IP-Adresse wie nach der letzen erfolgreichen DHCP-Konfiguration hat.
-- die alleinstehende Version des [=TITLE]s kann nun in
-  [.IDPNL_EXEOPTIONS vergrîssert angezeigt werden]
-- der Tooltip-Text beinhaltet nunmehr die System Service ID (SSID) des WLAN-Partners
+- die alleinstehende Version des [=TITLE]s kann nun
+  [.IDPNL_EXEOPTIONS vergrîssert angezeigt] werden
+- der Tooltip-Text wurde grundlegend Åberabeitet und beinhaltet nunmehr auch die System 
+  Service ID (SSID) des WLAN-Partners sowie die öbertragungsgeschwindigkeit
+- die DCHP-Anforderungen wurden Åberabeitet. Es wird keine neue DHCP-Anforderung
+  gesendet, wenn die zuletzt angeforderte Adresse fÅr die TCP/IP-Schnittstelle noch
+  konfiguriert ist
 
 _*Behobene Fehler:*_
 .ul
@@ -714,6 +714,7 @@ _*Behobene Fehler:*_
   instwgt.cmd und instexe.cmd laden nunmehr die REXXUTIL-Funktionen
 - Online-Hilfe
 .ul compact
+  - [.IDPNL_PROFILE]: geÑndert bezgl. der neuen Handhabung der Verbindungsprofile
   - [.IDPNL_STATUS]: Statussymbol hinzugefÅgt fÅr den Fall, dass [=TITLE] bereits aktiv ist
   - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
