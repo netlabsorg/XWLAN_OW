@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.84 2005-01-24 22:48:21 cla Exp $
+* $Id: client.c,v 1.85 2005-01-25 23:03:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -207,7 +207,6 @@ static VOID _changeDisplaySize( HWND hwnd, PCLIENTDATA pcd, ULONG ulNewStyle)
          WIDGETDIMENSIONS wd;
          HWND           hwndXCenter;
 
-
 do
    {
    // check parms
@@ -230,6 +229,66 @@ do
       hwndXCenter = WinQueryWindow( hwnd, QW_PARENT); // always parent, as XWLAN is not trayable
       WinPostMsg( hwndXCenter, XCM_SETWIDGETSIZE, MPFROMLONG( hwnd), MPFROMLONG( wd.ulWidgetSize));
       }
+   
+   REDRAW;
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _changeDisplayBitmaps( HWND hwnd, PCLIENTDATA pcd, PSTATUSBITMAPFILELIST psbfl)
+{
+         WIDGETDIMENSIONS wd;
+         ULONG          i;
+         PSZ           *ppszSource;
+         PSZ           *ppszTarget;
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // release old bitmaps
+   ReleaseStatusResources();
+
+
+   // transfer bitmaps
+   if (psbfl)
+      {
+      for (i = 0, ppszSource = (PSZ*)psbfl, ppszTarget = (PSZ*)&pcd->pd.sbfl;
+           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
+           i++, ppszSource++, ppszTarget++)
+         {
+         if (*ppszTarget)
+            {
+            free( *ppszTarget);
+            *ppszTarget = NULL;
+            }
+   
+         *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
+         }
+      }
+   // reset all bitmaps to default
+   else
+      {
+      for (i = 0, ppszTarget = (PSZ*)&pcd->pd.sbfl;
+           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
+           i++, ppszTarget++)
+         {
+         if (*ppszTarget)
+            {
+            free( *ppszTarget);
+            *ppszTarget = NULL;
+            }
+         }
+      }
+
+   // reload bitmaps
+   ClientDetermineWidgetDimensions( pcd, &wd);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, TRUE);
    
    REDRAW;
    } while (FALSE);
@@ -1835,25 +1894,34 @@ if (hps)
    GpiQueryBitmapInfoHeader( hBmp, &bih2);
    WinQueryWindowPos( hwnd, &swp);
 
+   // force bitmap size to bitmap style
+   switch (pcd->pd.ulBitmapStyle)
+      {
+      case BITMAPSTYLE_WIDTH_SYSTEM:
+      default: 
+         break;
+
+      case BITMAPSTYLE_WIDTH_16:
+         bih2.cx = 16;
+         bih2.cy = 16;
+         break;
+
+      case BITMAPSTYLE_WIDTH_20:
+         bih2.cx = 20;
+         bih2.cy = 20;
+         break;
+      }
+
    // fill background
    WinQueryWindowRect( hwnd, &rclWin);
    WinFillRect( hps, &rclWin, ulBgColor);
 
-   // draw bitmap
-   if (pcd->wd.ulWindowScale > 1)
-      {
-      rectlPos.xLeft   = ptlPos.x;
-      rectlPos.yBottom = ptlPos.y;
-      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * bih2.cx);
-      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * bih2.cy);
-      WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
-      }
-   else
-      {
-      ptlPos.x = ((swp.cx - bih2.cx) / 2);
-      ptlPos.y = ((swp.cy - bih2.cy) / 2);
-      WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
-      }
+   // draw bitmap (with stretch factor, if required)
+   rectlPos.xLeft   = ptlPos.x;
+   rectlPos.yBottom = ptlPos.y;
+   rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * bih2.cx);
+   rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * bih2.cy);
+   WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
 
    WinEndPaint(hps);
    }
@@ -2781,6 +2849,11 @@ else
 BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource)
 {
          BOOL           fResult = FALSE;
+         ULONG          ulResult = DID_CANCEL;
+         ULONG          i;
+
+         STATUSBITMAPFILELIST sbflNew;
+         PSZ           *ppszFile;
 
 do
    {
@@ -2794,6 +2867,7 @@ do
       {
                CHAR           szString[ 256];
                CHAR           szPrompt[ 256 + _MAX_PATH];
+               STATUSBITMAPFILELIST sbflNew;
 
       LOADSTRING( pcd->hmodResource, IDSTR_PROMPTNOSTATUSBITMAPS, szString);
       sprintf( szPrompt, szString, pszSource);
@@ -2803,7 +2877,33 @@ do
       }
 
    // launch dialog
-   LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, pszSource);
+   ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, pszSource, &sbflNew);
+
+   switch (ulResult)
+      {
+      case DID_OK:
+         _changeDisplayBitmaps( pcd->hwnd, pcd, &sbflNew);
+         break;
+
+      case DID_CANCEL:
+         break;
+
+      case DID_DEFAULT:
+         _changeDisplayBitmaps( pcd->hwnd, pcd, NULL);
+         break;
+      }
+
+   // clean structure
+   for (i = 0, ppszFile = (PSZ*)&sbflNew;
+        i < ENTRYCOUNT_STATUSBITMAPFILELIST;
+        i++, ppszFile++)
+      {
+      if (*ppszFile)
+         {
+         free( *ppszFile);
+         *ppszFile = NULL;
+         }
+      }
 
    // done
    fResult = TRUE;

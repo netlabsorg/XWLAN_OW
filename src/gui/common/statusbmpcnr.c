@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.5 2005-01-24 23:11:58 cla Exp $
+* $Id: statusbmpcnr.c,v 1.6 2005-01-25 23:03:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,10 +40,14 @@
 #include "macros.h"
 
 typedef struct _STATBMPDLG {
+   // parameter part
    HMODULE        hmodResource;
    HPOINTER       hptrSysIcon;
    PSTATUSBITMAPFILELIST psbflCurrent;
    PSZ            pszNewResource;
+   PSTATUSBITMAPFILELIST psbflNew;
+   // control part
+   BOOL           fScrollActive;
 } STATBMPDLG, *PSTATBMPDLG;
 
 typedef struct _BMPRECORDCORE
@@ -93,8 +97,6 @@ BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
          PRECORDCORE    prec;
          PBMPRECORDCORE pbrec;
 
-         PSTATUSBITMAPINFO psbi;
-
          RECORDINSERT   recinsert;
          PFIELDINFO     pfi, pfiFirst, pfiLast;
          PFIELDINFO     pfi16pixel, pfi20pixel;
@@ -139,7 +141,7 @@ do
    // setup record data
    for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl;
         i < STATUS_NAMECOUNT;
-        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, psbi++)
+        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, ppszBitmapFile++)
       {
       // everything readonly
       pbrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
@@ -157,16 +159,39 @@ do
             pbrec->pszFile = pbrec->szNewFile;
          }
 
-      // load the bitmaps
+      // load the bitmaps, force bitmap siz, if loading from bitmap file
       LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, pbrec->pszFile,
-                            &pbrec->hbmp16, &pbrec->hbmp20);
+                            &pbrec->hbmp16, &pbrec->hbmp20, TRUE);
 
-      if (!pbrec->pszFile)
+      // for the "current images container" adjust the filename
+      if ((!pszNewResource) && (!pbrec->pszFile))
          pbrec->pszFile = srResourceBuiltIn;
 
-      // don't show a name when no bitmap was loaded
+      // when no bitmap was loaded ...
       if ((!pbrec->hbmp16) && (!pbrec->hbmp20))
+         {
+         // ... show no filename
          pbrec->pszFile = "";
+
+         // ... wipe out the entry in the status bitmap file list
+         if (pszNewResource)
+            {
+            if (*ppszBitmapFile)
+               free( *ppszBitmapFile);
+            *ppszBitmapFile = NULL;
+            }
+         }
+      else
+         {
+         // ... wipe out the entry in the status bitmap file list
+         if (pszNewResource)
+            {
+            if (*ppszBitmapFile)
+               free( *ppszBitmapFile);
+
+            *ppszBitmapFile = (pbrec->pszFile) ? strdup( pbrec->pszFile) : NULL;
+            }
+         }
       }
 
    // pass records to container
@@ -370,6 +395,9 @@ switch (msg)
 
    case WM_INITDLG:
       {
+               ULONG          i;
+               PSZ           *ppszSource;
+               PSZ           *ppszTarget;
                ULONG          ulDefaultButton;
                LONG           lScreenX = WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
 
@@ -378,7 +406,7 @@ switch (msg)
       WinSetWindowPtr( hwnd, QWL_USER, psbd);
       if (!psbd)
          {
-         WinPostMsg( hwnd, WM_QUIT, 0, 0);
+         WinDismissDlg( hwnd, DID_ERROR);
          break;
          }
 
@@ -386,6 +414,7 @@ switch (msg)
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psbd->hptrSysIcon, 0L);
 
       // make dialog larger if screen resolution larger than 640x480
+      // but keep it below 800x600
       if (lScreenX > 640)
          {
                   SWP            swp;
@@ -427,12 +456,23 @@ switch (msg)
          WinSetMultWindowPos( hwndCtrl, &swp, 1);
          }
 
-      // fill container controls
+      // fill container controls with current set
       StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
                                        psbd->psbflCurrent, NULL);
 
+
+      // copy old data to new strcuture
+      // NOTE. entries are strdup's !!!
+      for (i = 0, ppszSource = (PSZ*)psbd->psbflCurrent, ppszTarget = (PSZ*)psbd->psbflNew;
+           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
+           i++, ppszSource++, ppszTarget++)
+         {
+         *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
+         }
+
+      // fill container controls with new set, returns modified list !
       StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
-                                       psbd->psbflCurrent, psbd->pszNewResource);
+                                       psbd->psbflNew, psbd->pszNewResource);
 
       // set focus to default pushbutton
       SETFOCUS( hwnd, IDPBS_APPLY);
@@ -455,7 +495,6 @@ switch (msg)
             case IDCNR_NEWSET:
                {
 
-            static      BOOL           fScrollActive = FALSE;
                         ULONG          ulOtherContainer;
                         PNOTIFYSCROLL  pns = PVOIDFROMMP( mp2);
 
@@ -464,7 +503,7 @@ switch (msg)
                   break;
 
                // don't scroll if other container sent this message
-               if (fScrollActive)
+               if (psbd->fScrollActive)
                   break;
 
                // clear all flags except required ones
@@ -476,12 +515,12 @@ switch (msg)
                                   IDCNR_CURRENTSET;
 
                // let it (sc)roll ;-)
-               fScrollActive = TRUE;
+               psbd->fScrollActive = TRUE;
                WinSendDlgItemMsg( hwnd, ulOtherContainer,
                                   CM_SCROLLWINDOW,
                                   MPFROMLONG( pns->fScroll),
                                   MPFROMLONG( pns->lScrollInc));
-               fScrollActive = FALSE;
+               psbd->fScrollActive = FALSE;
                }
                break;
             }
@@ -491,36 +530,20 @@ switch (msg)
    // -------------------------------
 
    case WM_COMMAND:
-      if (!psbd)
-         break;
 
       switch (LONGFROMMP( mp1))
          {
-
-         case IDPBS_OK:
-
-            // save here
-
-
+         case IDPBS_APPLY:
             WinDismissDlg( hwnd, DID_OK);
             break;
 
-         // - - - - - - - - - - - - - - - -
-
-         case IDPBS_UNDO:
-
-            // restore here
-
-            break;
-
-         // - - - - - - - - - - - - - - - -
-
-         case DID_CANCEL:
          case IDPBS_CANCEL:
             WinDismissDlg( hwnd, DID_CANCEL);
             break;
 
-         // - - - - - - - - - - - - - - - -
+         case IDPBS_DEFAULT:
+            WinDismissDlg( hwnd, DID_DEFAULT);
+            break;
 
          case IDPBS_HELP:
             WinPostMsg( hwnd, WM_HELP, 0, 0);
@@ -551,9 +574,11 @@ return WinDefDlgProc( hwnd, msg, mp1, mp2);
 
 // --------------------------------------------------------------------------
 
-APIRET LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
-                                  PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource)
+ULONG LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
+                                 PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource,
+                                 PSTATUSBITMAPFILELIST psbflNew)
 {
+         ULONG          ulResult = MBID_CANCEL;
          APIRET         rc = NO_ERROR;
          STATBMPDLG     sbd;
 
@@ -569,16 +594,18 @@ do
 
    //setup data
    memset( &sbd, 0, sizeof( sbd));
-   sbd.hmodResource = hmodResource;
-   sbd.hptrSysIcon  = hptrSysIcon;
-   sbd.psbflCurrent = psbflCurrent;
+   sbd.hmodResource   = hmodResource;
+   sbd.hptrSysIcon    = hptrSysIcon;
+   sbd.psbflCurrent   = psbflCurrent;
    sbd.pszNewResource = pszNewResource;
+   sbd.psbflNew       = psbflNew;
 
-   WinDlgBox( HWND_DESKTOP, hwnd, _bitmapStatusDlgProc, hmodResource, IDDLG_STATUSBMP, &sbd);
+   // launch dialog
+   ulResult = WinDlgBox( HWND_DESKTOP, hwnd, _bitmapStatusDlgProc, hmodResource, IDDLG_STATUSBMP, &sbd);
 
    } while (FALSE);
 
 // cleanup
-return rc;
+return ulResult;
 }
 

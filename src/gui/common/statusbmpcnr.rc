@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.rc,v 1.1 2005-01-23 15:30:28 cla Exp $
+* $Id: statusbmpcnr.rc,v 1.2 2005-01-25 23:03:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,11 @@ BEGIN
   // strings for default values
   IDSTR_DEFAULTSOURCE             IDT_IDSTR_DEFAULTSOURCE
 
+END
+
+ACCELTABLE IDDLG_STATUSBMP
+BEGIN
+   VK_ESC,   IDPBS_CANCEL,         AF_VIRTUALKEY
 END
 
 
