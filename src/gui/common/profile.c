@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.5 2004-08-28 13:09:49 cla Exp $
+* $Id: profile.c,v 1.6 2004-08-28 13:10:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -296,6 +296,9 @@ do
       rc = LASTERROR;
       break;
       }
+
+   // make sure to delete all previously exported profiles within this file
+   WRITEEXTINITDATA( hini, NULL, pd);
 
    // export all data
    if (!EXPORTINITDATA( hini, pszProfileName, pd))
