@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.7 2004-10-19 21:21:18 cla Exp $
+* $Id: drvtcp.c,v 1.8 2004-10-19 21:51:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -178,8 +178,6 @@ do
    system( szCommand);
 
    DPRINTF_IPCONFIG(( "-- executed command: %s\n", szCommand));
-   DosSleep( 100L);
-
 
    } while (FALSE);
 
