@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.53 2004-11-01 21:29:35 cla Exp $
+* $Id: client.c,v 1.54 2004-11-03 17:21:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -82,8 +82,21 @@ static   CHAR           szHelpFile[ _MAX_PATH];
 // global static data
 static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
 
+static   CHAR           szIpConflict1[ 256];
+static   CHAR           szIpConflict2[ 256];
+static   CHAR           szHotspotPrfName[ 32];
+
 // WEP mode
 static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+static VOID _loadStrings( HMODULE hmodResource)
+{
+LOADSTRING( hmodResource, IDSTR_IPCONFLICT, szIpConflict1);
+LOADSTRING( hmodResource, IDSTR_IPCONFLICT2, szIpConflict2);
+LOADSTRING( hmodResource, IDSTR_HOTSPOT_PRFNAME, szHotspotPrfName);
+}
 
 // --------------------------------------------------------------------------
 
@@ -652,7 +665,6 @@ if (rc == NO_ERROR)
       }
 
    pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-   pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
    }
 
 return rc;
@@ -716,7 +728,6 @@ do
    pcd->szConfiguredProfileName[ 0] = 0; // make sure that configuration takes place
    pcd->fIpConfigPending            = TRUE;
    pcd->fIpInterfaceConfigured      = FALSE;
-   pcd->fIpInterfaceDisabled        = FALSE;
 
    // make sure start script is called
    pcd->fStartScriptPending         = TRUE;
@@ -740,7 +751,9 @@ do
    if (!pcd)
       break;
 
-   // if no new profile given, just reload the current ont
+   // if no new profile given, just reload the current one
+   // for this pszNewProfileName must be NULL!
+   // emtpy string represents the built.in "hotspot" profile
    if (!pszNewProfileName)
       pszNewProfileName = pcd->pd.szProfileName;
 
@@ -911,6 +924,7 @@ static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
          APIRET         rc = NO_ERROR;
          HFILE          hfileNewDriver = NULLHANDLE;
          HEV            hevNewDriverAccess = NULLHANDLE;
+         BOOL           fIpInterfaceDisabled;
 
 
          DRIVERREVDATA  drd;
@@ -943,7 +957,8 @@ do
       else
          {
          // load current profile, if interface is configured
-         fReconfigureIpInterface = (pcd->fIpInterfaceDisabled) ?
+         fIpInterfaceDisabled = WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface);
+         fReconfigureIpInterface = (fIpInterfaceDisabled) ?
                              FALSE :
                              (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
          if (fReconfigureIpInterface)
@@ -975,7 +990,6 @@ do
 
          // activate current profile (may be different to last time this driver was in access)
          pcd->szConfiguredProfileName[ 0] = 0;
-         pcd->fIpInterfaceDisabled = FALSE;
          _activateProfile( pcd, NULL);
          }
       }
@@ -1011,6 +1025,7 @@ static BOOL _checkWLanStatus( PCLIENTDATA pcd)
 {
          BOOL           fUpdateRequired = FALSE;
          ULONG          ulOldSignal;
+         BOOL           fIpInterfaceDisabled;
 
          SSIDDATA       sid;
          SIGNALDATA     sd;
@@ -1129,8 +1144,11 @@ do
    if ((pcd->fRadioIsActive) && (!pcd->pd.fEnableRadio))
       WLanEnableRadio( pcd->hfileDriver, FALSE);
 
+   // check status of IP interface
+   fIpInterfaceDisabled = !WLanIsIpInterfaceUp( pcd->pd.ulIpInterface);
+
    // check for update of IP interface, if not explicitely disabled
-   if ((!pcd->fIpInterfaceConfigured) && (!pcd->fIpInterfaceDisabled))
+   if ((!pcd->fIpInterfaceConfigured) && (!fIpInterfaceDisabled))
       {
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
@@ -1154,14 +1172,11 @@ do
    // ------------------------------------------------
 
    // check if interface is disabled
-   if ((pcd->fIpInterfaceConfigured) && (!pcd->fIpInterfaceDisabled))
+   if ((pcd->fIpInterfaceConfigured) && (!fIpInterfaceDisabled))
       {
       // check if inteface is up (and available)
       if (!WLanIsIpInterfaceUp( pcd->pd.ulIpInterface))
-         {
-         pcd->fIpInterfaceDisabled = TRUE;
          pcd->fIpInterfaceConfigured = FALSE;
-         }
       }
 
    // ------------------------------------------------
@@ -1175,15 +1190,13 @@ do
       pcd->ulSignal = WLAN_SIGNAL_DISABLED;      // <= 1                    || >= 7
    else if (CLIENT_SEARCHING( pcd))         // == WLAN_STATUS_SEARCHING
       pcd->ulSignal = WLAN_SIGNAL_SEARCHING;     // == 2
-   else if ((pcd->pd.szProfileName[ 0]) &&
-            (pcd->fIpInterfaceDisabled) &&
+   else if ((fIpInterfaceDisabled) &&
             (CLIENT_RADIOISACTIVE( pcd)))
       {
       pcd->ulSignal = WLAN_SIGNAL_IPDISABLED;
       pcd->ulStatus = WLAN_STATUS_IPDISABLED;
       }
-   else if ((pcd->pd.szProfileName[ 0]) &&
-            (!pcd->fIpInterfaceConfigured) &&
+   else if ((!pcd->fIpInterfaceConfigured) &&
             (CLIENT_RADIOISACTIVE( pcd)))
       {
       pcd->ulSignal = WLAN_SIGNAL_CONFIGURING;
@@ -1266,10 +1279,6 @@ do
    memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
    PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage));
 
-   // load bitmaps and strings
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
-   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
-
    // prepare masks for NLS files
    if ((pszNlsHlpPath) && (*pszNlsHlpPath))
       {
@@ -1310,6 +1319,13 @@ do
          }
 
       } // if ((pszNlsStem) && (pszNlsStem))
+
+   // load bitmaps and strings
+   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
+   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
+
+   // load some NLS strings
+   _loadStrings( pcd->hmodResource);
 
    // determine script path
    if (pszTmpDir)
@@ -1677,7 +1693,8 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
                                              (pcd->fRadioControlable) &&
                                              CLIENT_CARDDETECTED( pcd));
          BOOL           fIpInterfaceUsable;
-
+         BOOL           fHotspotModeActive = (pcd->pd.szProfileName[ 0] == 0);
+         BOOL           fHotspotConnected = ((fHotspotModeActive) && (_isConnected( pcd->ulSignal)));
 
 // in debug mode, read force flag for enablement of menus from os2.ini
 #ifdef DEBUG
@@ -1708,9 +1725,18 @@ SETMENUCHECKVALUE( hwndMenu, IDMEN_ENABLERADIO, (CLIENT_RADIOISACTIVE( pcd)));
 ENABLEMENUITEM( hwndMenu, ID_CRMI_PROPERTIES, pcd->hevProfilesAccess);
 ENABLEMENUITEM( hwndMenu, IDMEN_PROPERTIES, pcd->hevProfilesAccess);
 
-// allow/deny access to monitor data
-ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
+// allow/deny access to certain menu items, depending on "hotspot mode"
 ENABLEMENUITEM( hwndMenu, IDMEN_EDITPROFILE, fAccessMonitorData);
+ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
+
+SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT_CONNECT, fHotspotModeActive);
+ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_BROWSER, fHotspotConnected);
+ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_COPYPRF, fHotspotConnected);
+
+// set checkmark either oh profile or hotspot menu
+// indicating which kind of connection is active
+SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT, fHotspotModeActive);
+SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE, !fHotspotModeActive);
 
 // allow access TCP/IP interface menu items
 switch (pcd->ulStatus)
@@ -1728,6 +1754,7 @@ switch (pcd->ulStatus)
       break;
    }
 
+// turn on/off items o menu for TCP/IP interface
 if (fIpInterfaceUsable)
    {
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, TRUE);
@@ -1764,9 +1791,6 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    // read name of new profile from menu
    QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
-   // let the status bitmap be updated
-   pcd->fIpInterfaceDisabled = FALSE;
-
    // load the selected profile and write it to the card
    _activateProfile( pcd, szNewProfileName);
 
@@ -1789,9 +1813,6 @@ if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
 
    // read the driver name from the misused handle field
    pszDriverName = (PSZ) mi.hItem;
-
-   // let the status bitmap be updated
-   pcd->fIpInterfaceDisabled = FALSE;
 
    // load the selected profile and write it to the card
    _accessDriver( pszDriverName, pcd);
@@ -1869,6 +1890,18 @@ switch (ulCommandId)
       }
       break;
 
+   case IDMEN_HOTSPOT_CONNECT:
+      {
+              BOOL           fHotspotModeActive = (pcd->pd.szProfileName[ 0] == 0);
+
+      // disable all flags
+      _forceInterfaceConfiguration( pcd);
+
+      // load the selected profile and write it to the card
+      _activateProfile( pcd, "");
+      }
+      break;
+
    case IDMEN_IPCFG_CONFIG:
       {
       // first unconfigure interface
@@ -1876,7 +1909,6 @@ switch (ulCommandId)
 
       pcd->szConfiguredProfileName[ 0] = 0;
       pcd->fIpInterfaceConfigured = FALSE;
-      pcd->fIpInterfaceDisabled   = FALSE;
 
       // make sure to reconfigure TCP/IP interface when signal is ok
       _forceInterfaceConfiguration( pcd);
@@ -1927,8 +1959,10 @@ switch (ulTimerId)
                   BOOL           fIpInterfaceModified = FALSE;
                   BOOL           fRadioEnabled;
 
-          // only configure it this profile was not the last one configured
-          if (strcmp( pcd->pd.szProfileName, pcd->szConfiguredProfileName))
+          // only configure it if
+          // no profile name is given (hotspot mode)
+          // - this profile was not the last one configured
+          if ((!pcd->pd.szProfileName[ 0]) || (strcmp( pcd->pd.szProfileName, pcd->szConfiguredProfileName)))
             {
             // load the profile
             rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -1999,10 +2033,6 @@ switch (ulTimerId)
                   PROFILEDATA    pdTmp;
                   BOOL           fIpInterfaceModified = FALSE;
 
-static            CHAR           szMessageString[ 256];
-static            CHAR           szMessageString2[ 256];
-static            BOOL           fMessageRetrieved = FALSE;
-
                   CHAR           szMessage[ 512];
                   ULONG          ulConflictingInterface = pcd->ulConflictingInterface;
                   ULONG          ulResult;
@@ -2011,18 +2041,9 @@ static            BOOL           fMessageRetrieved = FALSE;
          pcd->ulConflictingInterface = -1;
          LoadProfile( pcd->pd.szProfileName, &pdTmp);
 
-         // load message
-         if (!fMessageRetrieved)
-            {
-            if (!LOADSTRING( pcd->hmodResource, IDSTR_IPCONFLICT, szMessageString))
-               break;
-            if (!LOADSTRING( pcd->hmodResource, IDSTR_IPCONFLICT2, szMessageString2))
-               break;
-            }
-
          // assemble message
-         sprintf( szMessage, szMessageString, ulConflictingInterface, ulConflictingInterface);
-         sprintf( &szMessage[ strlen(szMessage)], szMessageString2, ulConflictingInterface, ulConflictingInterface);
+         sprintf( szMessage, szIpConflict1, ulConflictingInterface, ulConflictingInterface);
+         sprintf( &szMessage[ strlen(szMessage)], szIpConflict2, ulConflictingInterface, ulConflictingInterface);
 
          ulResult = WinMessageBox( HWND_DESKTOP, hwnd, szMessage, __APPNAME__, -1, MB_YESNO | MB_ERROR | MB_MOVEABLE);
          switch (ulResult)
@@ -2184,7 +2205,7 @@ do
    if (pcd->pd.szProfileName[ 0])
       strcpy( szProfileName, pcd->pd.szProfileName);
    else
-      strcpy( szProfileName, "<no profile>");
+      strcpy( szProfileName, szHotspotPrfName);
 
    // determine SSID info
    szSSIDInfo[ 0] = 0;

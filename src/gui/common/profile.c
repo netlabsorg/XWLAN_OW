@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.6 2004-08-28 13:10:46 cla Exp $
+* $Id: profile.c,v 1.7 2004-11-03 17:21:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,9 +54,7 @@ APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
 do
    {
    // check parms
-   if ((!pszProfileName)  ||
-       (!*pszProfileName) ||
-       (!ppd))
+   if (!ppd)
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
@@ -68,6 +66,16 @@ do
    ppd->ed.usEncType     = WLAN_ENC_DISABLED;
    ppd->ed.usTransmitKey = 1;
    ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+
+   // if no profilename given, return "built-in" profile 
+   // to detect a hospot with DHCP
+   if ((!pszProfileName) ||
+       (!*pszProfileName))
+      {
+      memset( &ppd->tcd, 0, sizeof( ppd->tcd));
+      ppd->tcd.ulCfgType = WLAN_TCPCFG_DHCP;
+      break;
+      }
 
    // check version number
    if (!READINITDATA( pszProfileName, ulVersionNumber))
@@ -86,12 +94,16 @@ do
          }
       }
 
-   // overwrite some values (currently not yet used by the driver)
-   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
 
    } while (FALSE);
 
+
+if (ppd)
+   {
+   // overwrite some values (currently not yet used by the driver)
+   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
+   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   }
 return rc;
 }
 

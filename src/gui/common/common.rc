@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.3 2004-10-19 21:43:58 cla Exp $
+* $Id: common.rc,v 1.4 2004-11-03 17:21:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,8 @@ BEGIN
   IDSTR_MB1DBL_NEXTPRFSCAN       IDT_IDSTR_MB1DBL_NEXTPRFSCAN
   IDSTR_MB1DBL_NEXTPRF           IDT_IDSTR_MB1DBL_NEXTPRF
   IDSTR_MB1DBL_ENABLERADIO       IDT_IDSTR_MB1DBL_ENABLERADIO
+
+  IDSTR_HOTSPOT_PRFNAME          IDT_IDSTR_HOTSPOT_PRFNAME
 END
 
 rcinclude common.dlg

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.12 2004-11-01 21:29:38 cla Exp $
+* $Id: common.rch,v 1.13 2004-11-03 17:21:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -166,18 +166,25 @@
 
 // ---------------- menu ids
 
-#define IDMEN_POPUP                    0x1001
-#define IDMEN_PROPERTIES               0x1002
-#define IDMEN_ENABLERADIO              0x1003
-#define IDMEN_SCANCONNECTION           0x1004
-#define IDMEN_EDITPROFILE              0x1005
-#define IDMEN_SELECTPROFILE            0x1006
+#define IDMEN_POPUP                    0x1000
 
-#define IDMEN_IPCFG                    0x1007
-#define IDMEN_IPCFG_CONFIG             0x1008
-#define IDMEN_IPCFG_UNCONFIG           0x1009
+#define IDMEN_PROPERTIES               0x1010
+#define IDMEN_ENABLERADIO              0x1011
+#define IDMEN_SCANCONNECTION           0x1012
 
-#define IDMEN_SELECTDEVICE             0x100A
+#define IDMEN_HOTSPOT                  0x1020
+#define IDMEN_HOTSPOT_CONNECT          0x1021
+#define IDMEN_HOTSPOT_BROWSER          0x1022
+#define IDMEN_HOTSPOT_COPYPRF          0x1023
+
+#define IDMEN_EDITPROFILE              0x1030
+#define IDMEN_SELECTPROFILE            0x1031
+
+#define IDMEN_IPCFG                    0x1040
+#define IDMEN_IPCFG_CONFIG             0x1041
+#define IDMEN_IPCFG_UNCONFIG           0x1042
+
+#define IDMEN_SELECTDEVICE             0x1050
 
 #define IDMEN_HELP                     0x10D0
 
@@ -217,6 +224,8 @@
 #define IDSTR_MB1DBL_NEXTPRFSCAN       0x4200
 #define IDSTR_MB1DBL_NEXTPRF           0x4201
 #define IDSTR_MB1DBL_ENABLERADIO       0x4202
+
+#define IDSTR_HOTSPOT_PRFNAME          0x4300
 
 #endif // COMMON_RCH
 
