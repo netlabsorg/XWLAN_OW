@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.3 2004-07-10 14:52:28 cla Exp $
+* $Id: client.h,v 1.4 2004-07-18 18:27:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,7 +81,6 @@ typedef struct _WINDATA {
 #define VERSION_PROPERTIESDATA       0x1001
 typedef struct _PROPERTIESDATA {
          ULONG          ulVersion;
-         USHORT         usActiveProfileID;
          BOOL           fEnableProfileErrorBeep;
          BOOL           fEnableConfigErrorBeep;
          BOOL           fEnableRadio;
@@ -92,6 +91,7 @@ typedef struct _PROPERTIESDATA {
          ULONG          ulActionMB1DBL;
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
 typedef struct _CLIENTDATA {
@@ -109,6 +109,8 @@ typedef struct _CLIENTDATA {
          CHAR           szInfLibrary[ _MAX_PATH];
 
          PROPERTIESDATA pd;
+         CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
+         CHAR           szConfiguredProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szProfilePath[ _MAX_PATH];
 
 

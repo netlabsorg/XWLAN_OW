@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.3 2004-07-02 21:38:33 cla Exp $
+* $Id: commoneng.rch,v 1.4 2004-07-18 18:27:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@
 #define IDT_IDPBS_DEFAULT                   "~Default"
 #define IDT_IDPBS_HELP                      "~Help"
 #define IDT_IDPBS_CLOSE                     "~Close"
+#define IDT_IDPBS_CREATEPROFILE             "~New..."
 #define IDT_IDPBS_EDITPROFILE               "~Edit..."
 #define IDT_IDPBS_DELETEPROFILE             "~Delete..."
 #define IDT_IDPBS_IMPORTPROFILE             "~Import..."
@@ -137,12 +138,11 @@
 
 // ---------------- other strings
 
-#define IDT_IDSTR_NEWPROFILE                "<new profile>"
-#define IDT_IDSTR_UNNAMEDPROFILE            "Unnamed profile"
 #define IDT_IDSTR_PROMPTDELETE              "Delete the profile '%s' ?"
 #define IDT_IDSTR_PROMPTOVERWRITE           "The file '%s' already exists. May it be overwritten ?"
 #define IDT_IDSTR_PROMPTERROREXPORT         "Error on export of the profile '%s' into te file '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTERRORIMPORT         "Error on import of the profile from the file '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Unnamed profile"
 
 #define IDT_IDSTR_HELPTITLE                 "Help"
 #define IDT_IDSTR_PAGEOFPAGES               "Page %u of %u"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.h,v 1.1 2004-06-21 20:39:25 warped Exp $
+* $Id: selectdlg.h,v 1.2 2004-07-18 18:27:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,11 +29,9 @@
 typedef struct _SELECTDLGDATA {
          HPOINTER       hptrSysIcon;
          HMODULE        hmodResource;
-         USHORT         usActiveProfileID;
-         ULONG          ulSelectedProfileNo;
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
          BOOL           fCurrentProfileChanged;
          BOOL           fTcpCfgChanged;
-         BOOL           afProfilePresent[ WLAN_KEY_COUNT];
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
          CHAR           szProfilePath[ _MAX_PATH];

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.3 2004-07-02 21:38:33 cla Exp $
+* $Id: commondeu.rch,v 1.4 2004-07-18 18:27:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@
 #define IDT_IDPBS_HELP                      "~Hilfe"
 #define IDT_IDPBS_DEFAULT                   "~Standard"
 #define IDT_IDPBS_CLOSE                     "~Schlie·en"
+#define IDT_IDPBS_CREATEPROFILE             "~Neu..."
 #define IDT_IDPBS_EDITPROFILE               "~éndern..."
 #define IDT_IDPBS_DELETEPROFILE             "~Lîschen..."
 #define IDT_IDPBS_IMPORTPROFILE             "~Importieren..."
@@ -138,12 +139,11 @@
 
 // ---------------- other strings
 
-#define IDT_IDSTR_NEWPROFILE                "<Neues Profil>"
-#define IDT_IDSTR_UNNAMEDPROFILE            "Unbenanntes Profil"
 #define IDT_IDSTR_PROMPTDELETE              "Soll das Profil '%s' gelîscht werden ?"
 #define IDT_IDSTR_PROMPTOVERWRITE           "Die Datei '%s' existiert bereits. Soll sie Åberschrieben werden?"
 #define IDT_IDSTR_PROMPTERROREXPORT         "Fehler bei Export des Profils '%s' in die Datei '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTERRORIMPORT         "Fehler bei Import des Profils aus der Datei '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Unbenanntes Profil"
 
 #define IDT_IDSTR_HELPTITLE                 "Hilfe"
 #define IDT_IDSTR_PAGEOFPAGES               "Seite %u von %u"

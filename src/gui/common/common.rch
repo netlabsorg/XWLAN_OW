@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.3 2004-07-02 21:38:30 cla Exp $
+* $Id: common.rch,v 1.4 2004-07-18 18:27:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,23 +38,20 @@
 #define IDPBS_DEFAULT                  0x1003
 #define IDPBS_HELP                     0x1004
 #define IDPBS_CLOSE                    0x1005
-#define IDPBS_EDITPROFILE              0x1006
-#define IDPBS_DELETEPROFILE            0x1007
-#define IDPBS_IMPORTPROFILE            0x1008
-#define IDPBS_EXPORTPROFILE            0x1009
-#define IDPBS_GENERATE                 0x100A
-#define IDPBS_MOREINFO                 0x100B
+#define IDPBS_CREATEPROFILE            0x1006
+#define IDPBS_EDITPROFILE              0x1007
+#define IDPBS_DELETEPROFILE            0x1008
+#define IDPBS_IMPORTPROFILE            0x1009
+#define IDPBS_EXPORTPROFILE            0x100A
+#define IDPBS_GENERATE                 0x100B
+#define IDPBS_MOREINFO                 0x100C
 
 // ---------------- dialog resource ids for selecton dialog
 
 /* profile selection dialog resource IDs */
 #define IDDLG_SELECTPRF                0x2000
 #define IDGRP_SELECTPRF                0x2001
-/* make sure that these IDs stay in this order */
-#define IDRBT_PROFILE1                 0x2010
-#define IDRBT_PROFILE2                 0x2011
-#define IDRBT_PROFILE3                 0x2012
-#define IDRBT_PROFILE4                 0x2013
+#define IDLBX_SELECTPROFILE            0x2002
 
 // ---------------- dialog resource strings for properties notebook
 
@@ -158,11 +155,6 @@
 #define IDMEN_EDITPROFILE              0x1005
 #define IDMEN_SELECTPROFILE            0x1006
 
-#define IDMEN_PROFILE1                 0x1010
-#define IDMEN_PROFILE2                 0x1011
-#define IDMEN_PROFILE3                 0x1012
-#define IDMEN_PROFILE4                 0x1013
-
 #define IDMEN_HELP                     0x10D0
 
 #define IDMEN_WINDOWCFG                0x10E0
@@ -172,14 +164,16 @@
 
 #define IDMEN_EXIT                     0x10F0
 
+#define IDMEN_RANGE_PROFILE_START      0x8000
+#define IDMEN_RANGE_PROFILE_END        0x9000
+
 // ---------------- other stringids
 
-#define IDSTR_NEWPROFILE               0x4000
-#define IDSTR_UNNAMEDPROFILE           0x4001
-#define IDSTR_PROMPTDELETE             0x4002
-#define IDSTR_PROMPTOVERWRITE          0x4003
-#define IDSTR_PROMPTERROREXPORT        0x4004
-#define IDSTR_PROMPTERRORIMPORT        0x4005
+#define IDSTR_PROMPTDELETE             0x4000
+#define IDSTR_PROMPTOVERWRITE          0x4001
+#define IDSTR_PROMPTERROREXPORT        0x4002
+#define IDSTR_PROMPTERRORIMPORT        0x4003
+#define IDSTR_UNNAMEDPROFILE           0x4009
 
 #define IDSTR_HELPTITLE                0x4010
 #define IDSTR_PAGEOFPAGES              0x4011

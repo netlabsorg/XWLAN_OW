@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.1 2004-06-21 20:39:20 warped Exp $
+* $Id: common.rc,v 1.2 2004-07-18 18:27:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,12 +39,11 @@ ICON IDICO_XWLAN               "..\\..\\..\\src\\gui\\common\\ico\\xwlan.ico"
 
 STRINGTABLE
 BEGIN
-  IDSTR_NEWPROFILE               IDT_IDSTR_NEWPROFILE
-  IDSTR_UNNAMEDPROFILE           IDT_IDSTR_UNNAMEDPROFILE
   IDSTR_PROMPTDELETE             IDT_IDSTR_PROMPTDELETE
   IDSTR_PROMPTOVERWRITE          IDT_IDSTR_PROMPTOVERWRITE
   IDSTR_PROMPTERROREXPORT        IDT_IDSTR_PROMPTERROREXPORT
   IDSTR_PROMPTERRORIMPORT        IDT_IDSTR_PROMPTERRORIMPORT
+  IDSTR_UNNAMEDPROFILE           IDT_IDSTR_UNNAMEDPROFILE
 
   IDSTR_HELPTITLE                IDT_IDSTR_HELPTITLE
   IDSTR_PAGEOFPAGES              IDT_IDSTR_PAGEOFPAGES

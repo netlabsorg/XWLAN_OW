@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.3 2004-07-07 17:49:25 cla Exp $
+* $Id: selectdlg.c,v 1.4 2004-07-18 18:27:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,16 +40,59 @@
 #include "macros.h"
 
 // global strings (setup in WM_INITDLG)
-static   CHAR           szNewProfile[ STRING_MAXLEN];
-static   CHAR           szUnnamedProfile[ STRING_MAXLEN];
 static   CHAR           szPromptDelete[ STRING_MAXLEN];
 static   CHAR           szPromptOverwrite[ STRING_MAXLEN];
+static   CHAR           szUnnamedProfile[ STRING_MAXLEN];
+
+// --------------------------------------------------------------------------
+
+static VOID _fillProfileListbox( HWND hwnd)
+{
+         APIRET         rc;
+         ULONG          ulListboxId = IDLBX_SELECTPROFILE;
+         ULONG          ulListSize;
+         PSZ            pszList = NULL;
+         PSZ            pszEntry;
+
+do
+   {
+   // query size
+   rc = GetProfileList( NULL, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory
+   pszList = malloc( ulListSize);
+   if (!pszList)
+      break;
+
+   // read the list
+   rc = GetProfileList( pszList, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   pszEntry = pszList;
+   while (*pszEntry)
+      {
+      INSERTITEM_S( hwnd, ulListboxId, pszEntry);
+      pszEntry = NEXTSTR( pszEntry);
+      }
+
+   // select top item
+   SETSELECTION(hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+
+   } while (FALSE);
+
+// cleanup
+if (pszList) free( pszList);
+return;
+}
 
 // --------------------------------------------------------------------------
 
 static VOID _transformFilename( PSZ pszFilename)
 {
-static   PSZ            pszInvalidChars = "\\/";
+static   PSZ            pszInvalidChars = "\\/:";
 if (pszFilename)
    {
    while (*pszFilename)
@@ -62,15 +105,6 @@ if (pszFilename)
 return;
 }
 
-// --------------------------------------------------------------------------
-
-static ULONG _saveActiveProfileName( PNAMEDATA pnd, PSZ pszProfileName, ULONG ulSelectedProfile)
-{
-strcpy( pnd->szProfileName, pszProfileName);
-pnd->usProfileNo = ulSelectedProfile;
-return ulSelectedProfile;
-}
-
 // -----------------------------------------------------------------------------
 
 static PFNWP _getWindowProcPtr( HWND hwnd)
@@ -81,39 +115,6 @@ static PFNWP _getWindowProcPtr( HWND hwnd)
 WinQueryClassName( hwnd, sizeof( szClassName), szClassName);
 WinQueryClassInfo( CURRENTHAB, szClassName, &ci);
 return ci.pfnWindowProc;
-}
-
-// --------------------------------------------------------------------------
-
-static MRESULT EXPENTRY _RadioBtnProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
-{
-static   PFNWP          pfnwpOrgWindowProc = NULL;
-
-if (!pfnwpOrgWindowProc)
-   pfnwpOrgWindowProc = _getWindowProcPtr( hwnd);
-
-
-
-switch(msg)
-   {
-   // -------------------------
-
-   case WM_BUTTON1DBLCLK:
-      {
-         HWND           hwndFrame = WinQueryWindow( hwnd, QW_PARENT);
-         USHORT         usWindowId = WINDOWID( hwnd);
-
-      // let dialog act as if radio button has been selected and
-      // then Edit button has been pressed
-      WinPostMsg( hwndFrame, WM_CONTROL, MPFROM2SHORT( usWindowId, BN_CLICKED), 0);
-      WinPostMsg( hwndFrame, WM_COMMAND, MPFROMLONG( IDPBS_EDITPROFILE), 0);
-      }
-      break; // case WM_BUTON1DBLCICK:
-
-   } // switch(msg)
-
-return pfnwpOrgWindowProc( hwnd, msg, mp1, mp2);
-
 }
 
 // --------------------------------------------------------------------------
@@ -132,7 +133,7 @@ switch(msg)
    case WM_INITDLG:
       {
 //             NAMEDATA       ndTmp;
-               CHAR           szProfileName[ 32];
+               CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
 
@@ -145,43 +146,18 @@ switch(msg)
       WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
 
       // load resources
-      LOADSTRING( psdd->hmodResource, IDSTR_NEWPROFILE,      szNewProfile);
-      LOADSTRING( psdd->hmodResource, IDSTR_UNNAMEDPROFILE,  szUnnamedProfile);
       LOADSTRING( psdd->hmodResource, IDSTR_PROMPTDELETE,    szPromptDelete);
       LOADSTRING( psdd->hmodResource, IDSTR_PROMPTOVERWRITE, szPromptOverwrite);
+      LOADSTRING( psdd->hmodResource, IDSTR_UNNAMEDPROFILE,  szUnnamedProfile);
 
       // set sysmenu icon
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
 
-      // subclass radio buttons to react on double click
-      WinSubclassWindow( WinWindowFromID( hwnd, IDRBT_PROFILE1), _RadioBtnProc);
-      WinSubclassWindow( WinWindowFromID( hwnd, IDRBT_PROFILE2), _RadioBtnProc);
-      WinSubclassWindow( WinWindowFromID( hwnd, IDRBT_PROFILE3), _RadioBtnProc);
-      WinSubclassWindow( WinWindowFromID( hwnd, IDRBT_PROFILE4), _RadioBtnProc);
+      // fill the listbox
+      _fillProfileListbox( hwnd);
 
-      // load all available profiles from the ini file
-      for (i = 1; i < WLAN_KEY_COUNT + 1; i++)
-         {
-         rc = LoadLegacyProfileName( i, szProfileName, sizeof( szProfileName));
-         if (rc == NO_ERROR)
-            {
-            pszName = szProfileName;
-            psdd->afProfilePresent[ i - 1] = TRUE;
-            }
-         else
-            pszName = szNewProfile;
-         WinSetDlgItemText( hwnd, IDRBT_PROFILE1 + i - 1, pszName);
-         }
-
-      if (psdd->usActiveProfileID)
-         {
-                  ULONG          ulButtonId = IDRBT_PROFILE1 + psdd->usActiveProfileID - 1;
-
-         SETCHECKVALUE( hwnd, ulButtonId, TRUE);
-         CLICKEDBUTTON( hwnd, ulButtonId);
-         SETFOCUS( hwnd, ulButtonId);
-         return (MRESULT) TRUE;
-         }
+      // ecexute control code for buttons
+      SELECTEDLBITEM( hwnd, IDLBX_SELECTPROFILE);
 
       return (MRESULT) FALSE;
       }
@@ -193,26 +169,30 @@ switch(msg)
 
       switch( SHORT1FROMMP( mp1))
          {
-         // store index of selected profile
-         case IDRBT_PROFILE1:
-         case IDRBT_PROFILE2:
-         case IDRBT_PROFILE3:
-         case IDRBT_PROFILE4:
+         case IDLBX_SELECTPROFILE:
             {
+            switch (SHORT2FROMMP( mp1))
+               {
+               case LN_ENTER:
+                  WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_EDITPROFILE), 0);
+                  break;
 
-                     ULONG          ulProfileId = SHORT1FROMMP( mp1) - IDRBT_PROFILE1 + 1;
-                     ULONG          fProfilePresent = psdd->afProfilePresent[ ulProfileId - 1];
+               case LN_SELECT:
+                  {
+   
+                           ULONG          ulItemCount = QUERYITEMCOUNT( hwnd, IDLBX_SELECTPROFILE);
+      
+                  // dis/enable buttons
+                  ENABLEWINDOW( hwnd, IDPBS_EDITPROFILE, ulItemCount);
+                  ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, ulItemCount);
+                  ENABLEWINDOW( hwnd, IDPBS_EXPORTPROFILE, ulItemCount);
+                  }
+                  break;
 
-            // store selected id
-            psdd->ulSelectedProfileNo = ulProfileId;
-
-            // en/disable buttons depending on presence of profile
-            ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, fProfilePresent);
-            ENABLEWINDOW( hwnd, IDPBS_IMPORTPROFILE, !fProfilePresent);
-            ENABLEWINDOW( hwnd, IDPBS_EXPORTPROFILE, fProfilePresent);
+               }
             }
-
             break;
+
          }
 
       break; // case WM_CONTROL:
@@ -237,67 +217,117 @@ switch(msg)
 
          case IDPBS_DELETEPROFILE:
             {
+                     ULONG          ulItem;
                      CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
                      CHAR           szPrompt[ 128];
-                     ULONG          ulButtonId;
+                     ULONG          ulItemCount;
 
             // security prompt
-            ulButtonId = IDRBT_PROFILE1 + psdd->ulSelectedProfileNo - 1;
-            WinQueryDlgItemText( hwnd, ulButtonId, sizeof( szProfileName), szProfileName);
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
             sprintf( szPrompt, szPromptDelete, szProfileName);
             if (WinMessageBox( HWND_DESKTOP, hwnd, szPrompt, __PROGNAME__,
                                IDPNL_MAIN, MB_QUERY | MB_MOVEABLE | MB_YESNO) == MBID_NO)
                break;
 
             // delete profile and set new status
-            DeleteLegacyProfile( psdd->ulSelectedProfileNo);
-            WinSetDlgItemText( hwnd, ulButtonId, szNewProfile);
-            psdd->afProfilePresent[ psdd->ulSelectedProfileNo - 1] = FALSE;
+            DeleteProfile( szProfileName);
 
-            // execute control behaviour 
-            CLICKEDBUTTON( hwnd, ulButtonId);
+            // remove the item from the listbox
+            DELETEITEM( hwnd, IDLBX_SELECTPROFILE, ulItem);
+
+            // select the nearest item, if any
+            ulItemCount = QUERYITEMCOUNT( hwnd, IDLBX_SELECTPROFILE);
+            ulItem = (ulItem >= ulItemCount) ? ulItemCount - 1 : ulItem;
+            SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
+
+            // ecexute control code for buttons
+            SELECTEDLBITEM( hwnd, IDLBX_SELECTPROFILE);
             }
             break; // case IDPBS_DELETEPROFILE:
+
+         // - - - - - - -
+
+         case IDPBS_CREATEPROFILE:
+            {
+                     ULONG           ulResult;
+                     PROFILEDLGDATA  pdd;
+                     NAMEDATA        nd;
+                     ULONG           ulItem;
+  
+            // create profile here
+            memset( &pdd, 0,sizeof( pdd));
+            pdd.hptrSysIcon     = psdd->hptrSysIcon;
+            pdd.hmodResource    = psdd->hmodResource;
+            pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary   = psdd->pszInfLibrary;
+            pdd.pszTitleUnnamed = szUnnamedProfile;
+
+            ulResult = LaunchProfileNotebook( hwnd, &pdd);
+
+            if (pdd.fChanged)
+               {
+               // add new item and select it
+               ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, pdd.szProfileName);
+               SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
+               }
+
+            // ecexute control code for buttons
+            SELECTEDLBITEM( hwnd, IDLBX_SELECTPROFILE);
+
+            return (MRESULT)0;
+            }
+
+            break; // case IDPBS_EDITPROFILE:
+
 
          // - - - - - - -
 
          case IDPBS_EDITPROFILE:
             {
                      ULONG           ulResult;
+                     CHAR            szProfileName[ PROFILE_NAME_MAXLEN + 1];
                      PROFILEDLGDATA  pdd;
                      NAMEDATA        nd;
-                     ULONG          ulButtonId;
+                     ULONG           ulItem;
+                     BOOL            fIsCurrentProfile = FALSE;
 
             // edit profile here
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
+            fIsCurrentProfile = (!strcmp( psdd->szProfileName, szProfileName));
+
             memset( &pdd, 0,sizeof( pdd));
             pdd.hptrSysIcon     = psdd->hptrSysIcon;
             pdd.hmodResource    = psdd->hmodResource;
-            pdd.ulProfileNo     = psdd->ulSelectedProfileNo;
+            strcpy( pdd.szProfileName, szProfileName);
             pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
             pdd.pszInfLibrary   = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed = szUnnamedProfile;
-            LoadLegacyProfile( pdd.ulProfileNo, &pdd.lpd);
-
+            LoadProfile( pdd.szProfileName, &pdd.pd);
+  
             ulResult = LaunchProfileNotebook( hwnd, &pdd);
 
             if (pdd.fChanged)
                {
-               // set new name to entry
-               ulButtonId = IDRBT_PROFILE1 + psdd->ulSelectedProfileNo - 1;
-               SETTEXTVALUE( hwnd, ulButtonId, pdd.lpd.nd.szProfileName);
+               // "rename" profile data
+               if (strcmp( pdd.szProfileName, szProfileName))
+                  {
+                  // remove and reinsert item to ensure sort
+                  DELETEITEM( hwnd, IDLBX_SELECTPROFILE, ulItem);
+                  ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, pdd.szProfileName);
+                  SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
+
+                  DeleteProfile( szProfileName);
+                  SaveProfile( pdd.szProfileName, &pdd.pd);
+                  }
 
                // if current profile has been changed, set flag
-               if (psdd->ulSelectedProfileNo == psdd->usActiveProfileID)
+               if (fIsCurrentProfile)
                   {
                   psdd->fCurrentProfileChanged = TRUE;
                   psdd->fTcpCfgChanged = pdd.fTcpCfgChanged;
                   }
-
-               // mark profile as present
-               psdd->afProfilePresent[ psdd->ulSelectedProfileNo - 1] = TRUE;
-
-               // execute control behaviour 
-               CLICKEDBUTTON( hwnd, ulButtonId);
                }
 
             return (MRESULT)0;
@@ -311,9 +341,17 @@ switch(msg)
             {
 
                      APIRET         rc = NO_ERROR;
+                     ULONG           ulItem;
                      FILEDLG        fd;
-                     CHAR           szProfileName[ 64];
+                     CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+                     CHAR           szProfileFileName[ PROFILE_NAME_MAXLEN + 1];
                      CHAR           szPrompt[ 128];
+
+            // determine profile to export
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
+            strcpy( szProfileFileName, szProfileName);
+            _transformFilename( szProfileFileName);
 
             // launch dialog
             memset( &fd, 0, sizeof( fd));
@@ -324,12 +362,9 @@ switch(msg)
             if (fd.szFullFile[ 0])
                strcat( fd.szFullFile, "\\");
 
-            rc = LoadLegacyProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
-            if (rc == NO_ERROR)
-               _transformFilename( szProfileName);
-            strcat( fd.szFullFile, (rc == NO_ERROR) ? szProfileName : "*");
+            strcat( fd.szFullFile, (rc == NO_ERROR) ? szProfileFileName : "*");
             strcat( fd.szFullFile, WLAN_PROFILE_FILEEXT);
-            
+
             fResult = WinFileDlg( HWND_DESKTOP, hwnd, &fd);
             if ((fResult) && (fd.lReturn == DID_OK))
                {
@@ -348,7 +383,7 @@ switch(msg)
                   }
 
                // go and export
-               rc = ExportLegacyProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
+               rc = ExportProfile( szProfileName, fd.szFullFile);
                if (rc != NO_ERROR)
                   {
                            CHAR           szPromptError[ 256];
@@ -368,11 +403,13 @@ switch(msg)
 
          case IDPBS_IMPORTPROFILE:
             {
-
                      APIRET         rc = NO_ERROR;
                      FILEDLG        fd;
-                     CHAR           szProfileName[ 32];
-                     ULONG          ulButtonId;
+                     CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+                     ULONG          ulItem;
+                     BOOL           fIsLegacyProfile = FALSE;
+                     LEGACYPRFDATA  lpd;
+                     PROFILEDATA    pd;
 
             // launch dialog
             memset( &fd, 0, sizeof( fd));
@@ -391,12 +428,33 @@ switch(msg)
                strcpy( psdd->szProfilePath, fd.szFullFile);
                strcpy( strrchr( psdd->szProfilePath, '\\'), "");
 
-               rc = ImportLegacyProfile( psdd->ulSelectedProfileNo, fd.szFullFile);
-               if (rc != NO_ERROR)
+               // load profile
+               fIsLegacyProfile = IsLegacyProfileFile( fd.szFullFile);
+               if (fIsLegacyProfile)
+                  rc = LoadExtLegacyProfile( fd.szFullFile, &lpd);
+               else
+                  rc = ImportProfile( fd.szFullFile, szProfileName, sizeof( szProfileName));
+               if (rc == NO_ERROR)
+                  {
+                  // store legacy profile
+                  if (fIsLegacyProfile)
+                     {
+                     ConvertLegacyProfile( &pd, &lpd);
+                     strcpy( szProfileName, pd.nd.szProfileName);
+                     GetUniqueProfileName( szProfileName, sizeof( szProfileName));
+                     SaveProfile( szProfileName, &pd);
+                     }
+
+                  // add new item and select it
+                  ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, szProfileName);
+                  SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
+                  }
+               else
                   {
                            CHAR           szPromptError[ 256];
                            CHAR           szPrompt[ 256];
 
+                  // display error message
                   LOADSTRING( psdd->hmodResource, IDSTR_PROMPTERRORIMPORT, szPromptError);
                   sprintf( szPrompt, szPromptError, 
                            fd.szFullFile, rc, rc);
@@ -404,21 +462,8 @@ switch(msg)
                                  IDPNL_MAIN, MB_ERROR | MB_MOVEABLE | MB_CANCEL);
                   }
 
-               // mark profile as present
-               psdd->afProfilePresent[ psdd->ulSelectedProfileNo - 1] = TRUE;
 
-               // set title !
-               rc = LoadLegacyProfileName( psdd->ulSelectedProfileNo, szProfileName, sizeof( szProfileName));
-               if (rc == NO_ERROR)
-                  {
-                  ulButtonId = IDRBT_PROFILE1 + psdd->ulSelectedProfileNo - 1;
-                  SETTEXTVALUE( hwnd, ulButtonId, szProfileName);
-                  }
-
-               // execute control behaviour 
-               CLICKEDBUTTON( hwnd, ulButtonId);
                }
-
             }
             break; // case IDPBS_IMPORTPROFILE:
 
@@ -446,4 +491,4 @@ switch(msg)
 
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
-   
+    

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.12 2004-07-11 13:39:52 cla Exp $
+* $Id: client.c,v 1.13 2004-07-18 18:27:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -73,6 +73,151 @@ static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
 
 // WEP mode
 static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+static BOOL _getNextProfile( PSZ pszProfileName, ULONG ulBuflen)
+{
+         BOOL           fNextProfileFound = FALSE;
+         APIRET         rc;
+         PSZ            pszList = NULL;
+         PSZ            pszEntry;
+         ULONG          ulListSize;
+
+do
+   {
+   // check parms
+   if (!pszProfileName)
+      break;
+
+   // query size
+   rc = GetProfileList( NULL, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory
+   pszList = malloc( ulListSize);
+   if (!pszList)
+      break;
+
+   // read the list
+   rc = GetProfileList( pszList, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // if no profile is specified, return the first one
+   if (!*pszProfileName)
+      {
+      pszEntry = pszList;
+      fNextProfileFound = TRUE;
+      break;
+      }
+
+   pszEntry = pszList;
+   while (*pszEntry)
+      {
+      // item found ?
+      if (!strcmp( pszProfileName, pszEntry))
+         {
+         // check next item
+         pszEntry = NEXTSTR( pszEntry);
+         if (!*pszEntry)
+            pszEntry = pszList;
+         fNextProfileFound = TRUE;
+         break;
+         }
+
+      // check next item
+      pszEntry = NEXTSTR( pszEntry);
+      }
+
+   } while (FALSE);
+
+// hand over result
+if (fNextProfileFound)
+   {
+   // check buffer len
+   if (strlen( pszEntry) + 1 > ulBuflen)
+      fNextProfileFound = FALSE;
+   else
+      strcpy( pszProfileName, pszEntry);
+   }
+
+// cleanup
+if (pszList) free( pszList);
+return fNextProfileFound;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _fillProfileMenu( HWND hwnd, PSZ pszCurrentProfile)
+{
+         BOOL           fItemsAdded = FALSE;
+         APIRET         rc;
+         HWND           hwndSubMenu;
+         ULONG          ulMenuId = IDMEN_SELECTPROFILE;
+         ULONG          ulListSize;
+         PSZ            pszList = NULL;
+         PSZ            pszEntry;
+         MENUITEM       mi;
+
+
+do
+   {
+   // query handle of submenu
+   if (! (BOOL)WinSendMsg( hwnd, MM_QUERYITEM, MPFROMLONG( ulMenuId), MPFROMP( &mi)))
+      break;
+   hwndSubMenu = mi.hwndSubMenu;
+
+   // query size
+   rc = GetProfileList( NULL, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory
+   pszList = malloc( ulListSize);
+   if (!pszList)
+      break;
+
+   // read the list
+   rc = GetProfileList( pszList, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // empty menu
+   for (ulMenuId = IDMEN_RANGE_PROFILE_START;
+        ulMenuId < IDMEN_RANGE_PROFILE_END;
+        ulMenuId++)
+      {
+      if (!DELETEMENUITEM( hwnd, ulMenuId))
+         break;
+      }
+
+   // add menu items
+   ulMenuId = IDMEN_RANGE_PROFILE_START;
+   pszEntry = pszList;
+   while (*pszEntry)
+      {
+      fItemsAdded = TRUE;
+      memset( &mi, 0, sizeof( mi));
+      mi.iPosition  = MIT_END;
+      mi.afStyle    = MIS_TEXT;
+      mi.id         = ulMenuId;
+
+      if ((pszCurrentProfile) && (!strcmp( pszCurrentProfile, pszEntry)))
+         mi.afAttribute = MIA_CHECKED;
+
+      INSERTMENUITEM( hwndSubMenu, &mi, pszEntry);
+      pszEntry = NEXTSTR( pszEntry);
+      ulMenuId++;
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (pszList) free( pszList);
+return fItemsAdded;
+}
 
 // --------------------------------------------------------------------------
 
@@ -180,7 +325,7 @@ do
       break;
 
    // always configure if manual configuration selected
-   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY) 
+   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       break;
 
    // get last label
@@ -211,7 +356,7 @@ static APIRET _storeIpLabel( PCLIENTDATA pcd)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szIniKey[ 64];
-         LEGACYPRFDATA  lpdTmp;
+         PROFILEDATA    pdTmp;
          CHAR           szCurrentIpLabel[ 32];
 
 do
@@ -221,12 +366,12 @@ do
       break;
 
    // load the profile
-   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
    if (rc != NO_ERROR)
       break;
 
    // don't store for manual configuration
-   if (lpdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY) 
+   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY)
       break;
 
    // get current label
@@ -339,7 +484,7 @@ do
 
    // get exclusive access to profiles
    // do that before exiting on "no driver" error
-   // so that also here the user is aware of having 
+   // so that also here the user is aware of having
    // multiple instances running
    pcd->hevProfilesAccess = _getExclusiveProfilesAccess();
 
@@ -437,8 +582,13 @@ do
       ClientStartProfilesScan( pcd, 0);
 
    // if an active profile exists, then retrieve it, too, and write it to the card
-   if (pcd->pd.usActiveProfileID)
-      ClientActivateCurrentProfile( pcd);
+   if (pcd->pd.szProfileName[ 0])
+      {
+      // if activation fails, reset name of current profile
+      if (!ClientActivateCurrentProfile( pcd))
+         pcd->pd.szProfileName[ 0] = 0;
+      }
+
 
    // en/disable radio
    if (pcd->fRadioControlable)
@@ -528,7 +678,7 @@ do
       break;
 
    // don't scan if no profile available
-   if (!IsLegacyProfileAvailable( ANYLEGACYPROFILE))
+   if (!IsProfileAvailable( ANYPROFILE))
          break;
 
    if (ulOptions & CLIENT_PROFILESCAN_ONREINSERTONLY)
@@ -549,7 +699,7 @@ do
       // set retry value and index of current profile
       pcd->ulScanIntervalSeconds = pcd->pd.ulScanIntervalSeconds;
       pcd->ulScanRetriesLeft     = pcd->pd.ulScanRetries;
-      pcd->usFirstProfileID      = pcd->pd.usActiveProfileID;
+      strcpy( pcd->szFirstProfileName, pcd->pd.szProfileName);
 
       // first scan at once
       if (ulOptions & CLIENT_PROFILESCAN_STARTATONCE)
@@ -676,7 +826,6 @@ do
    READINITSTRING( INI_KEYNAME_PROFILEPATH,  pcd->szProfilePath);
 
    // correct invalid values
-   if (!pcd->pd.usActiveProfileID)     pcd->pd.usActiveProfileID     = 1;
    if (!pcd->pd.ulScanIntervalSeconds) pcd->pd.ulScanIntervalSeconds = 1;
 
 
@@ -713,7 +862,7 @@ BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
-         LEGACYPRFDATA  lpdTmp;
+         PROFILEDATA    pdTmp;
 
 do
    {
@@ -722,23 +871,23 @@ do
       break;
 
    // load the profile
-   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
-   DPRINTF_ACTIVATION(( "%s LoadLegacyProfile rc=%u\n", __FUNCTION__, rc));
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+   DPRINTF_ACTIVATION(( "%s LoadProfile rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
    // write data to card
-   rc = WLanPutConnectionData( pcd->hfileDriver, &lpdTmp.cd);
+   rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
    DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
-   rc = WLanPutEncryptionData( pcd->hfileDriver, &lpdTmp.ed);
+   rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
    DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
-   pcd->usEncType     = lpdTmp.ed.usEncType;
-   pcd->usTransmitKey = lpdTmp.ed.usTransmitKey;
+   pcd->usEncType     = pdTmp.ed.usEncType;
+   pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
 
    // store data
    fResult = ClientWriteProperties( pcd);
@@ -766,10 +915,10 @@ BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
          APIRET         rc = NO_ERROR;
 
          BOOL           fNewIdFound = FALSE;
-         USHORT         usNextProfileID;
-         USHORT         usOldProfileID;
+         BOOL           fOneInAutoScan = FALSE;
 
-         LEGACYPRFDATA  lpdTmp;
+         PROFILEDATA    pdTmp;
+         CHAR           szOldProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 do
    {
@@ -777,33 +926,50 @@ do
    if (!pcd)
       break;
 
+   // save name of old profile
+   strcpy( szOldProfileName,  pcd->pd.szProfileName);
+
    // check which other profile is inlcuded in scan
-   usOldProfileID = pcd->pd.usActiveProfileID;
    while (!fNewIdFound)
       {
       // select next profile
-      pcd->pd.usActiveProfileID++;
-      if (pcd->pd.usActiveProfileID > 4)
-         pcd->pd.usActiveProfileID = 1;
-
-      // bail out, if we reached the current ID again
-      if (pcd->pd.usActiveProfileID == usOldProfileID)
-         break;
+      _getNextProfile( pcd->pd.szProfileName, sizeof( pcd->pd.szProfileName));
 
       // check if profile is available
-      rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
+      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
       if (rc != NO_ERROR)
          continue;
+
+      if (pdTmp.cfgd.fIncludeInAutoScan)
+         fOneInAutoScan  = TRUE;
+
+      // bail out, if we reached the current ID again
+      if (!strcmp( pcd->pd.szProfileName, szOldProfileName))
+         {
+         if (fAutomaticSelection)
+            {
+            if (!fOneInAutoScan)
+               {
+               ClientStopProfilesScan( pcd);
+               break;
+               }
+            }
+         else
+            break;
+         }
 
       // if this is an automatic selection by startup scan
       // check if this profile is included in the scan
       if (fAutomaticSelection)
          {
          // check for retries - if all done, exit scan
-         if (pcd->usFirstProfileID ==  pcd->pd.usActiveProfileID)
+         if (!strcmp( pcd->pd.szProfileName, pcd->szFirstProfileName))
             {
             if (pcd->ulScanRetriesLeft)
+               {
                pcd->ulScanRetriesLeft--;
+               }
+
             if (!pcd->ulScanRetriesLeft)
                {
                ClientStopProfilesScan( pcd);
@@ -811,17 +977,25 @@ do
                }
             }
 
-         if (!lpdTmp.cfgd.fIncludeInAutoScan)
+         if (!pdTmp.cfgd.fIncludeInAutoScan)
             continue;
          }
 
-      // we have found an ID
+      // we have found a profile
       fNewIdFound = TRUE;
+
+      // use this profile as old one, if none was given
+      if (!szOldProfileName[ 0])
+         strcpy( szOldProfileName,  pcd->pd.szProfileName);
       }
 
    // bail out, if no other profile is included for scan
    if (!fNewIdFound)
+      {
+      if (fAutomaticSelection)
+         ClientStopProfilesScan( pcd);
       break;
+      }
 
    // update profile
    fResult = ClientActivateCurrentProfile( pcd);
@@ -830,7 +1004,7 @@ do
 
 // on error store back old id
 if ((!fResult) && (pcd))
-   pcd->pd.usActiveProfileID = usOldProfileID;
+   strcpy( pcd->pd.szProfileName, szOldProfileName);
 
 // audio error notification
 if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
@@ -838,6 +1012,7 @@ if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
    DPRINTF(( "ClientActivateNextProfile: error loading profile, rc=%u\n", rc));
    WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
+
 return fResult;
 }
 
@@ -877,7 +1052,7 @@ do
    // get status
    WLanGetSSIDInfo( pcd->hfileDriver, &sid );
    strcpy( pcd->szSSID, sid.szSSID);
-   printf( "SSID: %s, BSSID %s\n", sid.szSSID, sid.achCurrentBSSID);
+   DPRINTF_STATUSCHECK(( "SSID: %s, BSSID %s\n", sid.szSSID, sid.achCurrentBSSID));
 
    if (pcd->ulStatus != (ULONG) sid.usStatus)
       {
@@ -913,7 +1088,7 @@ do
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
          // store for next check
-         if (!pcd->fIpConfigPending) 
+         if (!pcd->fIpConfigPending)
             _storeIpLabel( pcd);
 
          // make sure that widget gets an update
@@ -948,7 +1123,9 @@ do
       pcd->ulSignal = WLAN_SIGNAL_DISABLED;      // <= 1                    || >= 7
    else if (CLIENT_SEARCHING( pcd))         // == WLAN_STATUS_SEARCHING
       pcd->ulSignal = WLAN_SIGNAL_SEARCHING;     // == 2
-   else if ((!pcd->fIpInterfaceConfigured) && (CLIENT_RADIOISACTIVE( pcd)))
+   else if ((pcd->pd.szProfileName[ 0]) && 
+            (!pcd->fIpInterfaceConfigured) && 
+            (CLIENT_RADIOISACTIVE( pcd)))
       {
       pcd->ulSignal = WLAN_SIGNAL_CONFIGURING;
       pcd->ulStatus = WLAN_STATUS_CONFIGURING;
@@ -972,7 +1149,6 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          BOOL           fEnableItem;
          BOOL           fSetItemCheckmark;
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
-         MENUITEM       mi;
 
 
 #ifdef DEBUG
@@ -1001,34 +1177,8 @@ if (!fAccessMonitorData)
    READINITDATA( INI_KEYNAME_DEBUG_FORCEDATAACCESS,  fAccessMonitorData);
 #endif
 
-// set the profile names (if available)
-for (i = 1; i < 5; i++)
-   {
-   ulMenuItem        = IDMEN_PROFILE1 + i - 1;
-
-   if ( LoadLegacyProfileName( i, szProfileName, sizeof( szProfileName)) == NO_ERROR)
-      {
-      // entry available
-      fEnableItem = TRUE;
-      fSetItemCheckmark = (pcd->pd.usActiveProfileID == i);
-      fProfileAvailable = TRUE;
-      }
-   else
-      {
-      // entry empty
-      szProfileName[ 0] = 0;
-      fEnableItem = FALSE;
-      fSetItemCheckmark = FALSE;
-      }
-
-//    DON'T REMOVE ITEM as the menu is not rebuild on each launch fo xCenter Widgets !!!
-//    WinSendMsg( hwndMenu, MM_REMOVEITEM, MPFROM2SHORT( ulMenuItem, TRUE), 0);
-
-   // enable menu item attributes and text
-   WinSetMenuItemText( hwndMenu, ulMenuItem, szProfileName);
-   ENABLEMENUITEM( hwndMenu, ulMenuItem, fEnableItem);
-   SETMENUCHECKVALUE( hwndMenu, ulMenuItem, ((fAccessMonitorData) && (fSetItemCheckmark)));
-   }
+// fill the submenu for profiles
+fProfileAvailable = _fillProfileMenu( hwndMenu, pcd->pd.szProfileName);
 
 ENABLEMENUITEM( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (fSearching) && (fProfileAvailable)));
 SETMENUCHECKVALUE( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (pcd->fProfileScanActive) && (fSearching)));
@@ -1053,6 +1203,26 @@ return TRUE;
 BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
 {
 
+         CHAR           szOldProfileName[ PROFILE_NAME_MAXLEN + 1];
+
+// check range for menu items realted to profiles
+if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
+    (ulCommandId <  IDMEN_RANGE_PROFILE_END))
+   {
+   // save name of old profile
+   strcpy( szOldProfileName,  pcd->pd.szProfileName);
+
+   // read name of new profile from menu
+   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, pcd->pd.szProfileName);
+
+   // load the selected profile and write it to the card
+   if (!ClientActivateCurrentProfile( pcd))
+      // reset profile name
+      strcpy( pcd->pd.szProfileName, szOldProfileName);
+
+   return TRUE;
+   }
+
 switch (ulCommandId)
    {
    case IDMEN_ENABLERADIO:
@@ -1068,14 +1238,14 @@ switch (ulCommandId)
          if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
             {
                      APIRET         rc = NO_ERROR;
-                     LEGACYPRFDATA  lpdTmp;
+                     PROFILEDATA    pdTmp;
                      BOOL           fIpInterfaceModified;
-   
+
             // load the profile
-            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
-            if ((rc == NO_ERROR) && (lpdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+            rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+            if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
                {
-               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &lpdTmp.tcd, &fIpInterfaceModified);
+               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
                if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
                   {
                   DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
@@ -1092,7 +1262,7 @@ switch (ulCommandId)
                SELECTDLGDATA  sdd;
 
       memset( &sdd, 0, sizeof( sdd));
-      sdd.usActiveProfileID = pcd->pd.usActiveProfileID;
+      strcpy( sdd.szProfileName, pcd->pd.szProfileName);
       sdd.hmodResource      = pcd->hmodResource;
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
       sdd.hptrSysIcon       = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
@@ -1111,32 +1281,12 @@ switch (ulCommandId)
             ClientForceInterfaceConfiguration( pcd);
 
          // now reload current profile
-         pcd->pd.usActiveProfileID = sdd.usActiveProfileID;
+         strcpy( pcd->pd.szProfileName, sdd.szProfileName);
          ClientActivateCurrentProfile( pcd);
          }
 
       // cleanup
       WinDestroyPointer( sdd.hptrSysIcon);
-      }
-      break;
-
-   case IDMEN_PROFILE1:
-   case IDMEN_PROFILE2:
-   case IDMEN_PROFILE3:
-   case IDMEN_PROFILE4:
-      {
-
-               USHORT         usOldProfileId;
-
-      // backup profile id and determine requested one
-      usOldProfileId = pcd->pd.usActiveProfileID;
-      pcd->pd.usActiveProfileID = (USHORT)ulCommandId - IDMEN_PROFILE1 + 1;
-
-      // load the selected profile and write it to the card
-      if (!ClientActivateCurrentProfile( pcd))
-         // reset id
-         pcd->pd.usActiveProfileID = usOldProfileId;
-
       }
       break;
 
@@ -1175,22 +1325,19 @@ switch (ulTimerId)
           (CLIENT_CARDDETECTED( pcd)) &&
           (pcd->fIpConfigPending))
          {
-                  LEGACYPRFDATA  lpdTmp;
+                  PROFILEDATA    pdTmp;
                   BOOL           fIpInterfaceModified = FALSE;
                   BOOL           fRadioEnabled;
 
-      // printf( "-- last configured: %u, now %u, searching %u\n",
-      //         pcd->usConfiguredProfileID, pcd->pd.usActiveProfileID, CLIENT_SEARCHING( pcd));
-
-          // only configure it thi profile was not the last one configured
-          if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
+          // only configure it this profile was not the last one configured
+          if (strcmp( pcd->pd.szProfileName, pcd->szConfiguredProfileName))
             {
             // load the profile
-            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
+            rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
             if (rc == NO_ERROR)
                {
                // configure only if the IP interface is not setup already
-               if (_isIpConfigurationRequired( pcd, &lpdTmp.tcd))
+               if (_isIpConfigurationRequired( pcd, &pdTmp.tcd))
                   {
                   // disable radio temporarily
                   fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
@@ -1199,32 +1346,32 @@ switch (ulTimerId)
                      DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
                      WLanEnableRadio( pcd->hfileDriver, FALSE);
                      }
-   
+
                   // configure TCP/IP interface
-                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &lpdTmp.tcd, &fIpInterfaceModified);
+                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
                   if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
                      {
                      DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
                      WinAlarm( HWND_DESKTOP, WA_ERROR);
                      }
-   
+
                   if (fRadioEnabled)
                      {
                      DPRINTF_IPCONFIG(( "-- reenable radio\n"));
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
                      }
-   
+
                   // don't configure same profile again
-                  pcd->usConfiguredProfileID = pcd->pd.usActiveProfileID;
-   
+                  strcpy( pcd->szConfiguredProfileName, pcd->pd.szProfileName);
+
                   // use different bitmap until interface is configured
                   pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
                   fUpdateRequired = TRUE;
-   
+
                   } // if _isIpConfigurationRequired( pcd)
 
                } // if (rc == NO_ERROR)
-   
+
             } // if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
 
          // don't configure again
@@ -1284,7 +1431,6 @@ if (pcd)
 
    // close driver
    rc = WLanCloseDriver( pcd->hfileDriver);
-// printf( "WLanCloseDriver 0x%08x, rc=%u\n", pcd->hfileDriver, rc);
 
    // release exclusive access
    _releaseExclusiveAccess( pcd->hevDriverAccess);
@@ -1300,12 +1446,16 @@ return TRUE;
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
+         PSZ            p;
+
          CHAR           szText[ 256];
          PSZ            pszStatus;
          CHAR           szProfileName[ 128];
          CHAR           szIpLabel[ 24];
-         CHAR           szWep[ 24];
          CHAR           szSSIDInfo[ 2 * WLAN_SSID_MAXLEN];
+         CHAR           szWep[ 24];
+         CHAR           szIpInterface[ 12];
+         CHAR           szIpInterfaceInfo[ 32];
 
 do
    {
@@ -1320,13 +1470,21 @@ do
    memset( szText, 0, sizeof( szText));
 
    // load profile name
-   szProfileName[ 0] = 0;
-   LoadLegacyProfileName( pcd->pd.usActiveProfileID, szProfileName, sizeof( szProfileName));
+   if (pcd->pd.szProfileName[ 0])
+      strcpy( szProfileName, pcd->pd.szProfileName);
+   else
+      strcpy( szProfileName, "<no profile>");
 
    // determine SSID info
    szSSIDInfo[ 0] = 0;
    if ( pcd->szSSID[ 0])
       sprintf( szSSIDInfo, "%s - %u MBit\r", pcd->szSSID, pcd->ulTxRate);
+
+   // determine interface
+   if (pcd->pd.ulIpInterface == -1)
+      szIpInterface[ 0] = 0;
+   else
+      sprintf( szIpInterface, "lan%u", pcd->pd.ulIpInterface);
 
    // determine WEP encryption level
    szWep[ 0] = 0;
@@ -1360,11 +1518,11 @@ do
       case WLAN_STATUS_CONFIGURING:
          sprintf( szText,
                   "%s - %u%%\r"
-                  "%s (lan%u)\r"
+                  "%s %s\r"
                   "%s"
                   "%s",
                   szProfileName, pcd->ulSignalPercent,
-                  pszStatus, pcd->pd.ulIpInterface,
+                  pszStatus, szIpInterface,
                   szSSIDInfo,
                   szWep);
          break;
@@ -1383,6 +1541,7 @@ do
                      pcd->ulScanRetriesLeft,
                      pcd->ulScanIntervalSeconds);
          else
+            {
             sprintf( szText,
                      "%s\r"
                      "%s\r"
@@ -1392,6 +1551,7 @@ do
                      pszStatus,
                      szSSIDInfo,
                      szWep);
+            }
          break;
 
       default:
@@ -1412,21 +1572,30 @@ do
             // display everything including the IP label
             memset( szIpLabel, 0, sizeof( szIpLabel));
             WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpLabel, sizeof( szIpLabel));
+            szIpInterfaceInfo[ 0] = 0;
+            if (szIpLabel[ 0])
+               sprintf( szIpInterfaceInfo, "%s: %s", 
+                        szIpInterface, szIpLabel);
 
             sprintf( szText,
                      "%s - %u%%\r"
                      "%s\r"
                      "%s"
                      "%s"
-                     "lan%u: %s",
+                     "%s",
                      szProfileName, pcd->ulSignalPercent,
                      pszStatus,
                      szSSIDInfo,
                      szWep,
-                     pcd->pd.ulIpInterface, szIpLabel);
+                     szIpInterfaceInfo);
             }
          break;
       }
+
+   // remove last CR if lst line empty
+   p = &szText[ strlen( szText) - 1];
+   if (*p == '\r')
+      *p = 0;
 
 
    // check buffer
