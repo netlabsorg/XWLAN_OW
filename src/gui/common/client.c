@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.40 2004-10-28 20:10:43 cla Exp $
+* $Id: client.c,v 1.41 2004-10-28 20:31:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -1545,7 +1545,29 @@ do
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
 
-   // call script when connected after TCP/IP config (DHCP)
+   // check if card was just plugged
+   if ((!CLIENT_CARDDETECTED( pcd)) && (pcd->fIpInterfaceConfigured))
+      {
+
+               BOOL           fConnectedBefore = _isConnected( ulOldSignal);
+               BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
+
+      if ((fConnectedBefore) && (!fConnectedNow))
+         {
+         // unconfigure (this will also call disconnect script)
+         _unconfigureWifiInterface( pcd);
+
+         // make sure we reconfigure when card is reinsterted
+         // make sure to reconfigure TCP/IP interface when signal is ok
+         pcd->szConfiguredProfileName[ 0] = 0;
+         pcd->fIpInterfaceConfigured = FALSE;
+         pcd->fIpInterfaceDisabled   = FALSE;
+         pcd->fIpConfigPending       = TRUE;
+         pcd->fStartScriptPending    = TRUE;
+         }
+      }
+
+   // call connect script when connected after TCP/IP config (DHCP)
    if ((!pcd->fIpConfigPending) && (pcd->fStartScriptPending))
       {
                BOOL           fConnectedBefore = _isConnected( ulOldSignal);
@@ -1554,6 +1576,7 @@ do
       if ((!fConnectedBefore) && (fConnectedNow))
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
       }
+
 
    }  while (FALSE);
 
