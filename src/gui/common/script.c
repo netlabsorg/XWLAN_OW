@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.4 2004-10-26 21:26:45 cla Exp $
+* $Id: script.c,v 1.5 2004-10-26 22:15:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -770,7 +770,8 @@ do
    // prepare header
    strlwr( szScriptFile);
    memset( szHeader, 0, sizeof( szHeader));
-   memset( szHeader, '-', 70);
+   memset( szHeader, '-', 72);
+   strncpy( szHeader, "\r\n", 2);
    DosGetDateTime( &dt);
    sprintf( &szHeader[ strlen( szHeader)], pszTimeStampMask,
             szScriptFile,
