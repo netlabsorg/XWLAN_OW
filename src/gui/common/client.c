@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.19 2004-10-19 14:17:56 cla Exp $
+* $Id: client.c,v 1.20 2004-10-19 21:43:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -622,6 +622,9 @@ do
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
       }
 
+   // set default value for IP range conflict detection
+   pcd->ulConflictingInterface = -1;
+
    } while (FALSE);
 
 // always check signal status at least once
@@ -1053,6 +1056,8 @@ BOOL ClientCheckWLanStatus( PCLIENTDATA pcd)
          SSIDDATA       sid;
          SIGNALDATA     sd;
 
+         APIRET         rc = NO_ERROR;
+         PROFILEDATA    pdTmp;
 
 do
    {
@@ -1114,6 +1119,13 @@ do
       {
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
+
+         // check if a DHCP request has been fulfilled
+         rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+         if (rc == NO_ERROR)
+            // now check for an IP range conflict
+            rc = WLanCheckRangeConflict( pcd->pd.ulIpInterface, &pcd->ulConflictingInterface);
+
          // store for next check
          if (!pcd->fIpConfigPending)
             _storeIpLabel( pcd);
@@ -1470,6 +1482,52 @@ switch (ulTimerId)
          {
          // update main widget
          WinInvalidateRect( hwnd, NULL, TRUE);
+         }
+
+      // if we have a conflict, launch popup
+      if (pcd->ulConflictingInterface != -1)
+         {
+                  PROFILEDATA    pdTmp;
+                  BOOL           fIpInterfaceModified = FALSE;
+
+static            CHAR           szMessageString[ 256];
+static            CHAR           szMessageString2[ 256];
+static            BOOL           fMessageRetrieved = FALSE;
+
+                  CHAR           szMessage[ 512];
+                  ULONG          ulConflictingInterface = pcd->ulConflictingInterface;
+                  ULONG          ulResult;
+
+         // reset value before launching dialog
+         pcd->ulConflictingInterface = -1;
+         LoadProfile( pcd->pd.szProfileName, &pdTmp);
+
+         // load message
+         if (!fMessageRetrieved)
+            {
+            if (!LOADSTRING( pcd->hmodResource, IDSTR_IPCONFLICT, szMessageString))
+               break;
+            if (!LOADSTRING( pcd->hmodResource, IDSTR_IPCONFLICT2, szMessageString2))
+               break;
+            }
+
+         // assemble message
+         sprintf( szMessage, szMessageString, ulConflictingInterface, ulConflictingInterface);
+         sprintf( &szMessage[ strlen(szMessage)], szMessageString2, ulConflictingInterface, ulConflictingInterface);
+
+         ulResult = WinMessageBox( HWND_DESKTOP, hwnd, szMessage, __APPNAME__, -1, MB_YESNO | MB_ERROR | MB_MOVEABLE);
+         switch (ulResult)
+            {
+            case MBID_YES:
+               WLanUnconfigureStaticIpInterface( ulConflictingInterface);
+               break;
+
+            case MBID_NO:
+               WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+               pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+               pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
+               break;
+            }
          }
 
       }

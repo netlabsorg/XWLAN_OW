@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.9 2004-10-19 14:00:43 cla Exp $
+* $Id: commondeu.rch,v 1.10 2004-10-19 21:43:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -161,6 +161,12 @@
 
 #define IDT_IDSTR_HELPTITLE                 "Hilfe"
 #define IDT_IDSTR_PAGEOFPAGES               "Seite %u von %u"
+
+#define IDT_IDSTR_IPCONFLICT                "Die TP/IP-Adresse, die der Schnittstelle der Wireless LAN-Einheit zugeordnet wurde, "  \
+                                            "steht im Konflikt mit der Adresse der Schnittstelle lan%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "DrÅcken Sie Ja, um die Schnittstelle lan%u zu deaktivieren, Nein, um die " \
+                                            "Konfiguration der Schnittstelle der Wireless LAN-Einheit zu annullieren."
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"

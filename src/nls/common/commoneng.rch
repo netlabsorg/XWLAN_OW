@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.8 2004-10-19 14:00:43 cla Exp $
+* $Id: commoneng.rch,v 1.9 2004-10-19 21:43:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -165,6 +165,12 @@
 
 #define IDT_IDSTR_HELPTITLE                 "Help"
 #define IDT_IDSTR_PAGEOFPAGES               "Page %u of %u"
+
+#define IDT_IDSTR_IPCONFLICT                "The TP/IP address assigned to the interface of the Wireless LAN device " \
+                                            "conflicts with the address assigned to interface lan%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "Press Yes to disable interface lan%u, No to annul the configuration of " \
+                                            "the interface of the Wireless LAN device"
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"

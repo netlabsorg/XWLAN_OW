@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.8 2004-10-19 14:00:41 cla Exp $
+* $Id: common.rch,v 1.9 2004-10-19 21:43:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -189,6 +189,9 @@
 
 #define IDSTR_HELPTITLE                0x4010
 #define IDSTR_PAGEOFPAGES              0x4011
+
+#define IDSTR_IPCONFLICT               0x4020
+#define IDSTR_IPCONFLICT2              0x4021
 
 #define IDSTR_STATIONMODE_BSS          0x4100
 #define IDSTR_STATIONMODE_ADHOC        0x4101
