@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.3 2004-06-21 21:29:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.4 2004-06-21 22:13:08 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -24,7 +24,7 @@
 .an IDPNL_MAIN
 .res 1
 .
-Dies ist die Onlinehilfe fr den [=TITLE]. Dieses Programm bietet die folgenden 
+Dies ist die Onlinehilfe fr den [=TITLE]. Dieses Programm bietet die folgenden
 Funktionen:
 .ul compact
 - šberwachung des Status Ihrer Wireless LAN-Verbindung
@@ -40,7 +40,9 @@ Integration des Monitors in die Benutzeroberfl„che die Verwendung des XCenter Wi
 empfohlen.
 
 Gegenw„rtig sind die von [=TITLE] gelesenen und gespeicherten Verbindungsprofile
-[.IDPNL_WIFISTATE mit wenigen Einschr„nkunen abw„rtskompatibel] zu denen der Anwendung *WifiState*.
+[.IDPNL_WIFISTATE mit wenigen Einschr„nkunen abw„rtskompatibel] zu denen der
+„lteren Anwendung *WifiState*, das Teil von einigen Einheitentreiberpaketen
+fr Wireless LAN ist.
 
 [=TOPICS]
 .su 1
@@ -87,7 +89,7 @@ Das Paket wird mit den folgenden Dateien ausgeliefert:
 = Unterverzeichnis nit Programm- und Hilfedateien
 
 Entpacken Sie das Paket in ein leeres Verzeichnis und fhren
-Sie entweder *instwgt.cmd* oder *instexe.cmd* aus, um den [=TITLE] 
+Sie entweder *instwgt.cmd* oder *instexe.cmd* aus, um den [=TITLE]
 als XCenter Widget oder als alleinstehendes Programm zu installieren.
 
 Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder
@@ -95,7 +97,7 @@ h”her enthaltene OEM-Version namens *EWorkplace* installiert ist,
 wird wegen der besseren Integration des Monitors in die
 Benutzeroberfl„che die Verwendung des XCenter Widgets empfohlen.
 
-Bei einer Aktualisierung einer vorangegangenen Version des 
+Bei einer Aktualisierung einer vorangegangenen Version des
 [=TITLE] XCenter Widgets k”nnen [.IDPNL_LIMITATIONS Probleme auftreten].
 
 .. ----------------------------------------
@@ -443,7 +445,7 @@ legt die Sicherheitseigenschaften fest:
   dem die Wireless LAN-Einheit Verbindung mit einem Partner
   aufnehmen soll. Der Partner, entweder ein Access Point oder ein weiterer PC mit
   Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
-  Es wird empfohlen, die [.IDPNL_SECURITY WEP-Verschlsselung] einzusetzen, 
+  Es wird empfohlen, die [.IDPNL_SECURITY WEP-Verschlsselung] einzusetzen,
   wo immer dies m”glich ist.
 .. -----------------
 .pl [=PARMLIST_PARMS]
@@ -455,7 +457,7 @@ legt die Sicherheitseigenschaften fest:
   [.IDPNL_SECURITY ”ffentlichen Wireless LAN] teilnehmen soll
 - [=IDT_IDSTR_WEPMODE_WEP64]
 = dies l„sst die Einheit alle Daten mit einem 64-bit WEP-Schlssel verschlsseln.
-  W„hlen Sie diese Option fr private Wireless LANs nur dann, wenn keine h”here 
+  W„hlen Sie diese Option fr private Wireless LANs nur dann, wenn keine h”here
   Verschlsselungsstufe fr alle teilnehmenden Stationen verfgbar ist, da diese
   Stufe einfacher zu knacken ist als st„rkere.
   Dennoch gilt unbedingt, dass diese Verschlsselungsstufe immerhin einen wesentlich
@@ -464,7 +466,7 @@ legt die Sicherheitseigenschaften fest:
 - [=IDT_IDSTR_WEPMODE_WEP128]
 = dies l„sst die Einheit alle Daten mit einem 128-bit WEP-Schlssel verschlsseln.
   W„hlen Sie diese Option fr jegliche private Wireless LANs, wo immer m”glich,
-  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten 
+  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten
   vorzubeugen.
   Lesen Sie auch den Abschnitt [.IDPNL_SECURITY], um weitere Details zu erfahren.
 .el
@@ -542,7 +544,7 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
 .an IDPNL_SECURITY
 .
 Bei der Teilnahme an einem Wireless LANs mssen Sie Massnahmen
-gegen Angriffe von aussen treffen, da andernfalls sehr einfach 
+gegen Angriffe von aussen treffen, da andernfalls sehr einfach
 auf Ihr System zugegriffen werden kann.
 
 .at fc=red
@@ -560,7 +562,7 @@ werden die folgenden Aktionen empfohlen:
 
 _*Teilnahme in einem ”ffentlichen Wireless LAN*_
 .
-Auf ™ffentliche Wireless LANs wird ber sogenannte HotSpots zugegriffen, die nichts 
+Auf ™ffentliche Wireless LANs wird ber sogenannte HotSpots zugegriffen, die nichts
 anderes sind als ”ffentliche und damit ungesicherte Access Points. Bei einem Zugriff auf
 einen Hotspot macht es offnsichtlich keinen Sinn, Datenverschlsselung zu verwenden, da
 dann jeglicher Schlssel hierfr wieder ohnehin ”ffentlich zug„nglich gemacht werden
@@ -582,7 +584,7 @@ empfohlen, die h”chste Verschlsselungsstufe einzustellen, die alle am Wireless 
 teilnehmenden Systeme untersttzen. Dies ist wichig, da
 .ul compact
 - ein WEP-gesichertes Netzwerk ein weniger interessantes Ziel darstellt im Vergleich
-  zu einem ungesicherten, besonders fr Angreifer, die lediglich eine schnelle und 
+  zu einem ungesicherten, besonders fr Angreifer, die lediglich eine schnelle und
   kostenlose Verbindung zum Internet suchen
 - WEP-Verschlsselung unglcklicherweise geknackt werden kann, aber die Verwendung der
   h”chstm”glichen Verschlsselungsstufe immerhin den Aufwand zum Knacken der Verschlsselung erh”ht.
@@ -632,7 +634,7 @@ folgenden Ausnahmen:
 [=NOTE]
 .ul compact
 - stellen Sie sicher, dass Sie *WifiState* und den [=TITLE] nicht zur selben Zeit verwenden,
-  da *WifiState* keinen exklusiven Zugriff auf die Verbindungsprofile anfordern kann, 
+  da *WifiState* keinen exklusiven Zugriff auf die Verbindungsprofile anfordern kann,
   so wie das die XCenter Widget Version und die alleinstehenden Programmversion des [=TITLE]s
   macht, um konkurrierenden Datenzugriff zu vermeiden.
 .at
@@ -644,7 +646,7 @@ folgenden Ausnahmen:
 .
 Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .ul
-- wenn der [=TITLE] bereits als XCenter Widget benutzt wird, ist es m”glicherweise 
+- wenn der [=TITLE] bereits als XCenter Widget benutzt wird, ist es m”glicherweise
   nicht ausreichend, alle Instanzen des XCenters zu schliessen, um die Plugin-DLL
   des [=TITLE]s fr eine aktualisierung freizugeben. In solchen F„llen ist es notwendig,
   die Workplace Shell neu zu starten, ohne ein XCenter mitzustarten. Nur dann l„sst sich
@@ -654,11 +656,11 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
   Der Grund fr dieses Verhalten scheint darin zu liegen, dass die [=TITLE] XCenter Widget DLL
   selbst die DLLs des TCP/IP-Stacks linkt (dasselbe Problem hat auch die XCenter Widget DLL
   des IP-Monitors). Offensichtlich liegt das Problem in der Art, wie das Betriebssystem
-  DLLs l„dt oder freigibt, und gegenw„rtig ist keine Methode bekannt, wie das Problem umgangen 
+  DLLs l„dt oder freigibt, und gegenw„rtig ist keine Methode bekannt, wie das Problem umgangen
   werden kann.
 ..
 - der [=TITLE] kann gegenw„rtig nicht automatisch die
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Schnittstelle] ermitteln, die vom angesprochenen 
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Schnittstelle] ermitteln, die vom angesprochenen
   Wireless LAN-Einheitentreiber verwendet wird. Daher muss diese Information gegenw„rtig noch
   vom Benutzer konfiguriert werden.
 .
