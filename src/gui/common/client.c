@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.55 2004-11-03 17:36:31 cla Exp $
+* $Id: client.c,v 1.56 2004-11-03 19:22:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -956,6 +956,9 @@ do
          }
       else
          {
+         // unconfigure interface of previous driver
+         _unconfigureWifiInterface( pcd);
+
          // load current profile, if interface is configured
          fIpInterfaceDisabled = WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface);
          fReconfigureIpInterface = (fIpInterfaceDisabled) ?
