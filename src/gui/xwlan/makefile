@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2004-06-21 20:39:39 warped Exp $
+# $Id: makefile,v 1.2 2004-10-29 20:56:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -39,7 +39,7 @@ DEF=$(STEM)res.def
 !else
 
 # - create xwlan widget
-
+MT=1
 OBJS=$(BINDIR)\$(STEM).obj \
 $(BINDIR)\xwlproperties.obj
 

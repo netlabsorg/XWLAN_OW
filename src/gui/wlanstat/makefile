@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2004-06-21 20:39:35 warped Exp $
+# $Id: makefile,v 1.2 2004-10-29 20:56:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -38,7 +38,8 @@ DEF=$(STEM)res.def
 
 !else
 
-# - create xwlan widget
+# - create wlanstat program
+MT=1
 OBJS=$(BINDIR)\wlanstat.obj \
 $(BINDIR)\wlclient.obj \
 $(BINDIR)\wlframe.obj
