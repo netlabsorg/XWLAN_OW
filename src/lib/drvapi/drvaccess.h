@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvaccess.h,v 1.2 2004-09-01 20:30:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,7 +72,9 @@ typedef struct _SIGNALDATA {
 #define WLAN_QUAL_MINLEVEL  0
 #define WLAN_QUAL_MAXLEVEL 60
 
-/* signal status values - returned from driver up to 6 */
+/* values for SIGNALDATA.usStatus                        */
+/* driver returns values up to 0x06 - WLAN_SIGNAL_NOCARD */
+/* all other values set by XWLAN GUI only                */
 #define WLAN_SIGNAL_CONNNONE     0x00
 #define WLAN_SIGNAL_CONN20       0x01
 #define WLAN_SIGNAL_CONN40       0x02
@@ -96,8 +98,9 @@ typedef struct _SSIDDATA {
   CHAR           achCurrentBSSID[ WLAN_BSSID_MAXLEN];
 } SSIDDATA, *PSSIDDATA;
 
-/* values for SSIDDATA.usStatus */
-/* driver returns values up to WLAN_STATUS_CONNECTEDWDS */
+/* values for SSIDDATA.usStatus                                */
+/* driver returns values up to 0x06 - WLAN_STATUS_CONNECTEDWDS */
+/* all other values set by XWLAN GUI only                      */
 #define WLAN_STATUS_NOCARDDETECTED      0x00
 #define WLAN_STATUS_DISABLED            0x01
 #define WLAN_STATUS_SEARCHING           0x02
