@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.14 2005-01-30 22:22:32 cla Exp $
+* $Id: statusbmpcnr.c,v 1.15 2005-01-30 22:42:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,6 +92,21 @@ static   CHAR           srResourceBuiltIn[ 256];
 
 static VOID _deInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
 {
+
+         PBMPRECORDCORE pbrec;
+
+// query first record
+pbrec = (PBMPRECORDCORE) WinSendDlgItemMsg( hwnd, ulCnrId,
+                                            CM_QUERYRECORD, 0, 
+                                            MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+// delete all loaded bitmaps
+while (pbrec)
+   {
+   if (pbrec->hbmp16) GpiDeleteBitmap( pbrec->hbmp16);
+   if (pbrec->hbmp20) GpiDeleteBitmap( pbrec->hbmp20);
+   pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord;
+   }
+
 // remove all records from the container
 WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
 
@@ -753,6 +768,11 @@ switch (msg)
       // destroy help instance
       if (psbd->pszHelpLibrary)
          WtkDestroyHelpInstance( hwnd);
+
+      // deinitialize containers
+      _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET);
+      _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET);
+
       break; // case WM_DESTROY:
 
    } //switch (msg)
