@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.5 2005-01-16 14:58:40 cla Exp $
+* $Id: status.h,v 1.6 2005-01-16 15:02:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,40 +29,40 @@
 // #definitions for resource strings
 #define WLAN_STATUS_STRING_MAXLEN 64
 
-#define NAME_STATUSBITMAP_CONNNONE              "BitmapFile_NotConnected"
-#define NAME_STATUSBITMAP_CONN20                "BitmapFile_Connected20"
-#define NAME_STATUSBITMAP_CONN40                "BitmapFile_Connected40"
-#define NAME_STATUSBITMAP_CONN60                "BitmapFile_Connected60"
-#define NAME_STATUSBITMAP_CONN80                "BitmapFile_Connected80"
-#define NAME_STATUSBITMAP_CONN100               "BitmapFile_Connected100"
-#define NAME_STATUSBITMAP_NOCARD                "BitmapFile_NoCard"
-#define NAME_STATUSBITMAP_NODRIVER              "BitmapFile_NoDriver"
-#define NAME_STATUSBITMAP_DISABLED              "BitmapFile_Disabled"
-#define NAME_STATUSBITMAP_SEARCHING             "BitmapFile_Searching"
-#define NAME_STATUSBITMAP_SCANNING              "BitmapFile_Scanning"
-#define NAME_STATUSBITMAP_CONFIGURING           "BitmapFile_Configuring"
-#define NAME_STATUSBITMAP_NODATAACCESS          "BitmapFile_NoDataAccess"
-#define NAME_STATUSBITMAP_IPDISABLED            "BitmapFile_IpDisabled"
-#define NAME_STATUSBITMAP_SCRIPT                "BitmapFile_Script"
+#define NAME_STATUSBITMAPID_CONNNONE              "BitmapFile_NotConnected"
+#define NAME_STATUSBITMAPID_CONN20                "BitmapFile_Connected20"
+#define NAME_STATUSBITMAPID_CONN40                "BitmapFile_Connected40"
+#define NAME_STATUSBITMAPID_CONN60                "BitmapFile_Connected60"
+#define NAME_STATUSBITMAPID_CONN80                "BitmapFile_Connected80"
+#define NAME_STATUSBITMAPID_CONN100               "BitmapFile_Connected100"
+#define NAME_STATUSBITMAPID_NOCARD                "BitmapFile_NoCard"
+#define NAME_STATUSBITMAPID_NODRIVER              "BitmapFile_NoDriver"
+#define NAME_STATUSBITMAPID_DISABLED              "BitmapFile_Disabled"
+#define NAME_STATUSBITMAPID_SEARCHING             "BitmapFile_Searching"
+#define NAME_STATUSBITMAPID_SCANNING              "BitmapFile_Scanning"
+#define NAME_STATUSBITMAPID_CONFIGURING           "BitmapFile_Configuring"
+#define NAME_STATUSBITMAPID_NODATAACCESS          "BitmapFile_NoDataAccess"
+#define NAME_STATUSBITMAPID_IPDISABLED            "BitmapFile_IpDisabled"
+#define NAME_STATUSBITMAPID_SCRIPT                "BitmapFile_Script"
 
 
 // define name list and data strcuture
 // !!! keep the order in both lists !!!
-#define STATUS_BITMAP_NAMELIST { NAME_STATUSBITMAP_CONNNONE,     \
-                                 NAME_STATUSBITMAP_CONN20,       \
-                                 NAME_STATUSBITMAP_CONN40,       \
-                                 NAME_STATUSBITMAP_CONN60,       \
-                                 NAME_STATUSBITMAP_CONN80,       \
-                                 NAME_STATUSBITMAP_CONN100,      \
-                                 NAME_STATUSBITMAP_NOCARD,       \
-                                 NAME_STATUSBITMAP_NODRIVER,     \
-                                 NAME_STATUSBITMAP_DISABLED,     \
-                                 NAME_STATUSBITMAP_SEARCHING,    \
-                                 NAME_STATUSBITMAP_SCANNING,     \
-                                 NAME_STATUSBITMAP_CONFIGURING,  \
-                                 NAME_STATUSBITMAP_NODATAACCESS, \
-                                 NAME_STATUSBITMAP_IPDISABLED,   \
-                                 NAME_STATUSBITMAP_SCRIPT}
+#define STATUS_BITMAP_NAMELIST { NAME_STATUSBITMAPID_CONNNONE,     \
+                                 NAME_STATUSBITMAPID_CONN20,       \
+                                 NAME_STATUSBITMAPID_CONN40,       \
+                                 NAME_STATUSBITMAPID_CONN60,       \
+                                 NAME_STATUSBITMAPID_CONN80,       \
+                                 NAME_STATUSBITMAPID_CONN100,      \
+                                 NAME_STATUSBITMAPID_NOCARD,       \
+                                 NAME_STATUSBITMAPID_NODRIVER,     \
+                                 NAME_STATUSBITMAPID_DISABLED,     \
+                                 NAME_STATUSBITMAPID_SEARCHING,    \
+                                 NAME_STATUSBITMAPID_SCANNING,     \
+                                 NAME_STATUSBITMAPID_CONFIGURING,  \
+                                 NAME_STATUSBITMAPID_NODATAACCESS, \
+                                 NAME_STATUSBITMAPID_IPDISABLED,   \
+                                 NAME_STATUSBITMAPID_SCRIPT}
 
 typedef struct _STATUSBITMAPFILELIST {
   PSZ            pszBmpFileNotConnected;
