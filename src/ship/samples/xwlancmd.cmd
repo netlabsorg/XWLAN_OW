@@ -12,7 +12,7 @@
 :
 : Copyright (c) WLan Project 2004
 :
-: $Id: xwlancmd.cmd,v 1.2 2004-11-21 17:42:30 cla Exp $
+: $Id: xwlancmd.cmd,v 1.3 2004-11-21 18:01:34 cla Exp $
 :
 : ===========================================================================
 :
@@ -28,6 +28,15 @@
 :****************************************************************************
 
 : ------------- save environment and current directory
+:
+: NOTE:
+:  - in opposite to their REXX counterparts, the CMD commands
+:    SETLOCAL and ENDLOCAL cannot be nested!
+:  - when ENDLOCAL is not executed, CMD.EXE executes it 
+:    implicitely at the end of a script!
+:  - when calling another CMD script from here, this script
+:    already will execute an ENDLOCAL (explicitely or inplicitely)
+
  SETLOCAL
 
 : ------------- echo the event to have it in the logfile
