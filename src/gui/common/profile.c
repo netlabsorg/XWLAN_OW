@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.8 2004-11-03 23:51:53 cla Exp $
+* $Id: profile.c,v 1.9 2004-11-04 20:22:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,6 +45,7 @@
 #include "macros.h"
 
 typedef struct _COPYPRFDLG {
+   HPOINTER       hptrSysIcon;
    CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } COPYPRFDLG, *PCOPYPRFDLG;
 
@@ -508,6 +509,9 @@ switch (msg)
          break;
          }
 
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) pcpd->hptrSysIcon, 0L);
+
       SETTEXTLIMIT( hwnd, IDENT_NEWPRFNAME, pcpd->szProfileName);
       SETFOCUS( hwnd, IDENT_NEWPRFNAME);
 
@@ -557,7 +561,7 @@ return WinDefDlgProc(hwnd,msg,mp1,mp2);
 // --------------------------------------------------------------------------
 
 ULONG CopyProfileDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
-                         PSZ pszBuffer, ULONG ulBuflen)
+                         HPOINTER hptrSysIcon, PSZ pszBuffer, ULONG ulBuflen)
 {
          ULONG          ulResult = DID_ERROR;
          COPYPRFDLG     cpd;
@@ -571,6 +575,7 @@ do
 
    // launch dialog
    memset( &cpd, 0, sizeof( COPYPRFDLG));
+   cpd.hptrSysIcon = hptrSysIcon;
    ulResult = WinDlgBox( hwndOwner, hwndParent, _NewProfileNameDlgProc, hmodResource, IDDLG_NEWPROFILE, &cpd);
    if (ulResult != DID_OK)
       break;

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.9 2004-11-04 18:46:33 cla Exp $
+* $Id: selectdlg.c,v 1.10 2004-11-04 20:22:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -140,10 +140,6 @@ switch(msg)
       // save window data ptr
       psdd = (PSELECTDLGDATA) mp2;
       WinSetWindowPtr( hwnd, QWL_USER, psdd);
-
-      // make help available
-      LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
-      WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
 
       // load resources
       LOADSTRING( psdd->hmodResource, IDSTR_PROMPTDELETE,    szPromptDelete);
@@ -538,13 +534,6 @@ switch(msg)
       WtkDisplayHelpPanel( hwnd, IDPNL_PROFILE);
       return (MRESULT) 0;
       break;
-
-   // -------------------------------
-
-   case WM_DESTROY:
-      WtkDestroyHelpInstance( hwnd);
-      break;
-
 
    } // switch(msg)
 

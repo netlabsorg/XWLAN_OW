@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.8 2004-08-28 19:05:10 cla Exp $
+* $Id: profiledlg.c,v 1.9 2004-11-04 20:22:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -304,7 +304,7 @@ switch (ulWindowId)
                case WLAN_ENC_WEP128:   kg.ulKeyLen = WLAN_KEY_WEP128LEN; break;
                }
 
-            if (KeyGenDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, &kg) == DID_OK)
+            if (KeyGenDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, ppdd->hptrSysIcon, &kg) == DID_OK)
                {
                // store the key generator selected
                ppdd->pd.cfgd.ulKeyGenerator = kg.ulKeyGenerator;

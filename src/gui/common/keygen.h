@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: keygen.h,v 1.1 2004-06-21 20:39:21 warped Exp $
+* $Id: keygen.h,v 1.2 2004-11-04 20:22:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,7 +32,8 @@ typedef struct _KEYGEN {
 } KEYGEN, *PKEYGEN;
 
 /* prototypes */
-APIRET KeyGenDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource, PKEYGEN ppkg);
+APIRET KeyGenDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
+                     HPOINTER hptrSysIcon, PKEYGEN ppkg);
 
 #endif // KEYGEN_H
 

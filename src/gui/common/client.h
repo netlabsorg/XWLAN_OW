@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.27 2004-11-03 22:54:17 cla Exp $
+* $Id: client.h,v 1.28 2004-11-04 20:22:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,6 +79,8 @@ typedef struct _CLIENTDATA {
          // GUI part
          BOOL           fWindowInitialized;
          HMODULE        hmodResource;
+         HPOINTER       hptrSysIcon;
+
          BOOL           fSeparateResourceFile;
          HWND           hwnd;
          HWND           hwndMenu;

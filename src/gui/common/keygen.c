@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: keygen.c,v 1.1 2004-06-21 20:39:21 warped Exp $
+* $Id: keygen.c,v 1.2 2004-11-04 20:22:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,7 @@
 #include "macros.h"
 
 typedef struct _PASSPHRASEDLG {
+   HPOINTER       hptrSysIcon;
    CHAR           szPassphrase[ _MAX_PATH];
    ULONG          ulKeyGenerator;
    ULONG          ulKeyLen;
@@ -95,6 +96,9 @@ switch (msg)
          WinPostMsg( hwnd, WM_QUIT, 0, 0);
          break;
          }
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) pppd->hptrSysIcon, 0L);
 
       _setupListbox( hwnd, IDCBX_KEYGENTYPE, apszKeygenName, KEYGEN_COUNT);
       if (!SETSELECTION( hwnd, IDCBX_KEYGENTYPE, pppd->ulKeyGenerator))
@@ -168,7 +172,8 @@ return WinDefDlgProc(hwnd,msg,mp1,mp2);
 
 // --------------------------------------------------------------------------
 
-ULONG KeyGenDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource, PKEYGEN pkg)
+ULONG KeyGenDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
+                    HPOINTER hptrSysIcon, PKEYGEN pkg)
 {
          ULONG          ulResult = DID_ERROR;
          ULONG          i;
@@ -179,6 +184,7 @@ do
    {
    // setup dialog data
    memset( &ppd, 0, sizeof( ppd));
+   ppd.hptrSysIcon    = hptrSysIcon;
    ppd.ulKeyLen       = pkg->ulKeyLen;
    ppd.ulKeyGenerator = pkg->ulKeyGenerator;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.8 2004-11-03 23:51:54 cla Exp $
+* $Id: profile.h,v 1.9 2004-11-04 20:22:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,7 +55,7 @@ APIRET GetUniqueProfileName( PPROFILEDATA ppd);
 APIRET ConvertLegacyProfile( PPROFILEDATA ppd, PLEGACYPRFDATA plpd);
 
 ULONG CopyProfileDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
-                         PSZ pszBuffer, ULONG ulBuflen);
+                         HPOINTER hptrSysIcon, PSZ pszBuffer, ULONG ulBuflen);
 
 #endif // PROFILE_H
 

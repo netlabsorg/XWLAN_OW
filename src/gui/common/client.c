@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.59 2004-11-04 18:03:40 cla Exp $
+* $Id: client.c,v 1.60 2004-11-04 20:22:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -1268,6 +1268,7 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
          CHAR           szResMask[ _MAX_PATH];
          CHAR           szHlpMask[ _MAX_PATH];
          CHAR           szInfMask[ _MAX_PATH];
+         CHAR           szHelpTitle[ 64];
 
 do
    {
@@ -1326,6 +1327,13 @@ do
    // load bitmaps and strings
    LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
+
+   // create help instance
+   LOADSTRING( pcd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+   WtkCreateHelpInstance( hwnd, szHelpTitle, pcd->szHelpLibrary);
+
+   // load icon
+   pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
 
    // load some NLS strings
    _loadStrings( pcd->hmodResource);
@@ -1874,7 +1882,7 @@ switch (ulCommandId)
       strcpy( sdd.szProfileName, pcd->pd.szProfileName);
       sdd.hmodResource      = pcd->hmodResource;
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
-      sdd.hptrSysIcon       = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
+      sdd.hptrSysIcon       = pcd->hptrSysIcon;
       strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
 
       WinDlgBox( HWND_DESKTOP, hwnd, SelectDlgProc, sdd.hmodResource, IDDLG_SELECTPRF, &sdd);
@@ -1921,7 +1929,7 @@ switch (ulCommandId)
                CHAR           szNewProfileName[  PROFILE_NAME_MAXLEN + 1];
 
       if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource,
-                             szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
+                             pcd->hptrSysIcon, szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
          {                     
          // create copy of hotspot profile
          rc = LoadProfile( "", &pdTmp);
@@ -2214,6 +2222,9 @@ if (pcd)
 
    // destroy bitmap resources
    ReleaseStatusResources();
+
+   // destroy help instance
+   WtkDestroyHelpInstance( hwnd);
 
    // close driver
    rc = WLanCloseDriver( pcd->hfileDriver);
