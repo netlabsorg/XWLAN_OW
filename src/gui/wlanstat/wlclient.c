@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.2 2004-07-02 16:31:14 cla Exp $
+* $Id: wlclient.c,v 1.3 2004-07-02 21:38:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -174,7 +174,7 @@ switch (msg)
             PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
             break;
 
-         case IDMEN_DOUBLESIZE:
+         case IDMEN_LARGESIZE:
             {
                      POINTL         ptlSize = {WIDGET_DIMENSIONS};
 
@@ -317,7 +317,7 @@ switch (msg)
       ClientMaintainContextMenu( pcd, LONGFROMMP( mp2));
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_HIDETLENTRY, !PmhIsTasklistEntryVisible( HWNDFRAME));
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_STAYONTOP, pcd->wd.fStayOnTop);
-      SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_DOUBLESIZE, (pcd->wd.ulWindowScale > 1));
+      SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_LARGESIZE, (pcd->wd.ulWindowScale > 1));
       break;
 
    // -----------------------------------------

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.2 2004-07-02 16:31:16 cla Exp $
+* $Id: commondeu.rch,v 1.3 2004-07-02 21:38:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -132,7 +132,7 @@
 #define IDT_IDMEN_WINDOWCFG                 "~Fenster"
 #define IDT_IDMEN_STAYONTOP                 "~Immer im Vordergrund"
 #define IDT_IDMEN_HIDETLENTRY               "~Fensterlisteneintrag ausblenden"
-#define IDT_IDMEN_DOUBLESIZE                "~Doppelte Gr”sse"
+#define IDT_IDMEN_LARGESIZE                 "~Vergr”ssertes Fenster"
 
 #define IDT_IDMEN_EXIT                      "~Beenden"
 
