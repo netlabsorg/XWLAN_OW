@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.66 2004-11-08 21:51:40 cla Exp $
+* $Id: client.c,v 1.67 2004-11-21 14:06:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -292,7 +292,8 @@ do
             "IPADDRESS=%s\r"
             "IPNETMASK=%s\r"
             "DRIVERNAME=%s\r"
-            "DRIVERTITLE=%s\r",
+            "DRIVERTITLE=%s\r"
+            "SCRIPTDIR=%s\r",
             pszAction,
             pcd->pd.szProfileName,
             pcd->szSSID,
@@ -301,7 +302,8 @@ do
             szIpAddress,
             szIpNetmask,
             pszDriverTitle,
-            pcd->pd.szDriverName);
+            pcd->pd.szDriverName,
+            pcd->pd.szScriptPath);
 
    // enter a value for TID to block everything else
    // (creating the thread may take a while)
@@ -1492,9 +1494,8 @@ do
    if (pcd->pd.fScanProfilesOnStartup)
       ClientStartProfilesScan( pcd, 0);
 
-   // if an active profile exists, then retrieve it, too, and write it to the card
-   if (pcd->pd.szProfileName[ 0])
-      _activateProfile( pcd, NULL);
+   // activate currrent profile
+   _activateProfile( pcd, NULL);
 
    // en/disable radio
    if (pcd->fRadioControlable)
