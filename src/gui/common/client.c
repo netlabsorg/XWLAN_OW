@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.47 2004-10-31 16:50:35 cla Exp $
+* $Id: client.c,v 1.48 2004-10-31 17:06:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,6 +88,40 @@ static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
 
 // --------------------------------------------------------------------------
 
+static PSZ _getDriverTitleFromName( PDRIVERLIST pdl, PSZ pszDriver)
+{
+         PSZ            pszTitle = "";
+         PDRIVERCONFIG  pdc;
+         ULONG          i;
+
+do
+   {
+   // check parms
+   if ((!pdl)                ||
+       (!pdl->ulDriverCount) ||
+       (!pszDriver)          ||
+       (!*pszDriver))
+      break;
+
+   // search in driver list
+   for (i = 0, pdc = pdl->adc;
+        i < pdl->ulDriverCount;
+        i++, pdc++)
+      {
+      if (!strcmp( pszDriver, pdc->szDriverName))
+         {
+         pszTitle = pdc->szDriverTitle;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pszTitle;
+}
+
+// --------------------------------------------------------------------------
+
 #define DRIVERID_CWL350$_00_91   0x1000
 
 static ULONG _getDriverId( PSZ pszDriverName, USHORT usMajorRev, USHORT usMinorRev)
@@ -123,6 +157,7 @@ static APIRET _executeScript( PCLIENTDATA pcd, ULONG ulAction)
          PSZ            pszAction;
          PROFILEDATA    pdTmp;
 
+         PSZ            pszDriverTitle;
          PSZ            pszTcpCfgType;
          CHAR           szIpAddress[ 32];
          CHAR           szIpNetmask[ 32];
@@ -189,6 +224,7 @@ do
 
    WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpAddress, sizeof( szIpAddress));
    WLanGetInterfaceIpNetmask( pcd->pd.ulIpInterface, szIpNetmask, sizeof( szIpNetmask));
+   pszDriverTitle = _getDriverTitleFromName( pcd->pdl, pcd->pd.szDriverName);
 
    // assemble variables
    sprintf( szVar,
@@ -198,14 +234,18 @@ do
             "IPCONFIG=%s\r"
             "IPINTERFACE=lan%u\r"
             "IPADDRESS=%s\r"
-            "IPNETMASK=%s\r",
+            "IPNETMASK=%s\r"
+            "DRIVERNAME=%s\r"
+            "DRIVERTITLE=%s\r",
             pszAction,
             pcd->pd.szProfileName,
             pcd->szSSID,
             pszTcpCfgType,
             pcd->pd.ulIpInterface,
             szIpAddress,
-            szIpNetmask);
+            szIpNetmask,
+            pszDriverTitle,
+            pcd->pd.szDriverName);
 
    // enter a value for TID to block everything else
    // (creating the thread may take a while)
@@ -417,40 +457,6 @@ do
    } while (FALSE);
 
 return fItemsAdded;
-}
-
-// --------------------------------------------------------------------------
-
-static PSZ _getDriverTitleFromName( PDRIVERLIST pdl, PSZ pszDriver)
-{
-         PSZ            pszTitle = "";
-         PDRIVERCONFIG  pdc;
-         ULONG          i;
-
-do
-   {
-   // check parms
-   if ((!pdl)                ||
-       (!pdl->ulDriverCount) ||
-       (!pszDriver)          ||
-       (!*pszDriver))
-      break;
-
-   // search in driver list
-   for (i = 0, pdc = pdl->adc;
-        i < pdl->ulDriverCount;
-        i++, pdc++)
-      {
-      if (!strcmp( pszDriver, pdc->szDriverName))
-         {
-         pszTitle = pdc->szDriverTitle;
-         break;
-         }
-      }
-
-   } while (FALSE);
-
-return pszTitle;
 }
 
 // --------------------------------------------------------------------------
