@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.2 2005-01-23 15:30:28 cla Exp $
+* $Id: statusbmpcnr.c,v 1.3 2005-01-23 17:29:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -277,11 +277,6 @@ do
    {
    // check pointer to owner item
    if (!poi)
-      break;
-   
-   // check container ids
-   if ((LONGFROMMP( mp1) != IDCNR_CURRENTSET) &&
-       (LONGFROMMP( mp1) != IDCNR_NEWSET))
       break;
    
    // only draw within details area
