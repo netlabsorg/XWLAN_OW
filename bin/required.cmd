@@ -9,7 +9,7 @@ EXTPROC CHECKPRG
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: required.cmd,v 1.1 2004-06-21 20:39:15 warped Exp $
+: $Id: required.cmd,v 1.2 2004-12-13 21:55:59 cla Exp $
 :
 : ===========================================================================
 :
@@ -31,3 +31,4 @@ ENV:PATH  UNZIP.EXE     UNZIP.EXE of Info-ZIP
 ENV:PATH  FASTDEP.EXE   Fast Dependency Scanner
 ENV:PATH  LXLITE.EXE    Executable Packer
 ENV:PATH  HTEXT.CMD     Hypertext/2 IPF Preprocessor
+ENV:INCLUDE WTK.H       Workplace Shell Toolkit
