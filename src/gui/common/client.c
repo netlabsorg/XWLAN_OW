@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.26 2004-10-26 21:45:28 cla Exp $
+* $Id: client.c,v 1.27 2004-10-26 22:09:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -933,8 +933,6 @@ do
    pcd->usEncType     = pdTmp.ed.usEncType;
    pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
 
-
-
    // execute stop script
    _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
 
@@ -1233,8 +1231,8 @@ do
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
 
-   // call script when connected
-   if (pcd->fStartScriptPending)
+   // call script when connected after TCP/IP config (DHCP)
+   if ((!pcd->fIpConfigPending) && (pcd->fStartScriptPending))
       {
                BOOL           fConnectedBefore = _isConnected( ulOldSignal);
                BOOL           fConnectedNow= _isConnected( pcd->ulSignal);
