@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.27 2004-11-10 20:28:58 cla Exp $
+.. $Id: xwlandeu.inc,v 1.28 2004-11-21 14:36:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -326,6 +326,23 @@ des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Scriptingeigenschaften fÅr das Widget fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_ENABLESCRIPTS]
+= wÑhlen Sie diese Option, damit [=TITLE] bei Verbindungsaufbau
+  und Verbindungsabbau ein Skript ausfÅhrt
+- [=IDT_IDTXT_SCRIPTPATH]
+= gibt den Pfad fÅr Scriptdateien an. Die Existenz des
+  angegebenen Verzeichnisses wird nicht ÅberprÅft.
+- [=IDT_IDCHB_ASYNCSCRIPTS]
+= wÑhlen Sie diese Option, damit [=TITLE] das Skript aysnchron
+  ausfÅhrt. Dies bedeutet, das das Skript ausgefÅhrt wird, ohne
+  dass auf dessen Ende gewartet wird. Dies wird nur empfohlen fÅr
+  den Fall, dass
+.ul compact
+  - das Skript mehr als 500 Millisekunden fÅr die AusfÅhrung benîtigt  *und*
+  - die vom Skript ausgefÅhrten Aktionen fÅr Verbindungsaufbau und -abbau
+    nicht voneinander abhÑngen.
+.el
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]

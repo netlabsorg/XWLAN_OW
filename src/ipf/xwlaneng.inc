@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.30 2004-11-10 20:28:59 cla Exp $
+.. $Id: xwlaneng.inc,v 1.31 2004-11-21 14:36:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -321,6 +321,22 @@ within the properties notebook for this connection profile.
 .
 This page of the [=TITLE] properties notebook
 determines the scripting properties for the widget:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_ENABLESCRIPTS]
+= select this option to let [=TITLE] execute a script
+  on connect and disconnect events
+- [=IDT_IDTXT_SCRIPTPATH]
+= specify the path of the script file(s). The existance
+  of the specified directory is not checked.
+- [=IDT_IDCHB_ASYNCSCRIPTS]
+= select this option to let [=TITLE] execute the script asynchronously.
+  This means the script is executed without waiting for it to end.
+  This is recommended only if
+.ul compact
+  - the processing takes longer than 500 milliseconds  *and*
+  - the actions executed by the script for a disconect and connect
+    event do not rely on each other.
+.el
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
