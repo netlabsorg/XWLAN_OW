@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.29 2004-11-05 20:57:04 cla Exp $
+.. $Id: xwlaneng.inc,v 1.30 2004-11-10 20:28:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -726,9 +726,9 @@ The current version of [=TITLE] has the following limitations:
 .. ################
 
 .. ----------------------------------------
-.3 Version 1.04
+.3 Unreleased version
 .. ----------------------------------------
-.an IDPNL_REVISION_104
+.an IDPNL_REVISION_UNRELEASED
 .
 _*New:*_
 .ul
