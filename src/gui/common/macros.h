@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: macros.h,v 1.1 2004-06-21 20:39:21 warped Exp $
+* $Id: macros.h,v 1.2 2004-07-18 17:52:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -140,6 +140,8 @@
 // simulate click on pushbuttons / checkboxes / radiobuttons
 // in order to process control code
 #define CLICKEDBUTTON(h,i)                  (WinPostMsg( h, WM_CONTROL, MPFROM2SHORT( i, BN_CLICKED), MPFROMLONG( WinWindowFromID( hwnd, i))))
+// same for listbox selection
+#define SELECTEDLBITEM(h,i)                 (WinPostMsg( h, WM_CONTROL, MPFROM2SHORT( i, LN_SELECT), MPFROMLONG( WinWindowFromID( hwnd, i))))
 
 // menu macros
 #define FRAMEWINDOW(h)                      WinQueryWindow( h, QW_PARENT)
@@ -148,6 +150,8 @@
 #define NODISMISSMENUITEM(h,i)              WinSendMsg( h, MM_SETITEMATTR, MPFROM2SHORT( i, TRUE), MPFROM2SHORT( MIA_NODISMISS, MIA_NODISMISS))
 #define DELETEMENUITEM(h,i)                 WinSendMsg( h, MM_DELETEITEM, MPFROM2SHORT( i, TRUE), 0)
 #define SETMENUCHECKVALUE(h,i,c)            WinSendMsg( h, MM_SETITEMATTR, MPFROM2SHORT( i, TRUE), MPFROM2SHORT( MIA_CHECKED, (c) ? MIA_CHECKED : ~MIA_CHECKED))
+#define INSERTMENUITEM(h,p,t)               WinSendMsg( h, MM_INSERTITEM, p, t)
+#define QUERYMENUITEMTEXT(h,i,buf)          WinSendMsg( h, MM_QUERYITEMTEXT, MPFROM2SHORT( i, sizeof(buf)), MPFROMP( buf));
 
 // resource macros
 #define LOADSTRING(h,i,s)                   WinLoadString( CURRENTHAB, h, i, sizeof( s), s)
