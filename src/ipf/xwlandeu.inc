@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.24 2004-11-04 22:21:03 cla Exp $
+.. $Id: xwlandeu.inc,v 1.25 2004-11-05 20:16:00 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -201,7 +201,7 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
 - wenn der Mauszeiger Åber das Widget bewegt wird, erscheint eine
   Anzeige mit dem gegenwÑrtigen Status des Widgets bzw. der
   ausgewÑhlten Wireless LAN-Einheit. Die Wireless LAN-Einheit
-  kan auf der [.IDPNL_PROPERTIES_DEVICE] Seite des
+  kan auf der [.IDPNL_PROPERTIES_PAGEDEVSELECT] Seite des
   [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] ausgewÑhlt werden.
 
 ZusÑzlich kann das Fenster des [.IDPNL_EXEOPTIONS alleinstehenden Programms]
@@ -447,6 +447,7 @@ klicken Sie doppelt auf das Profil.
 
 Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
 Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
+Es ist nicht mîglich, das gegenwÑrtig aktive Verbindungsprofil zu lîschen.
 
 Um ein existierendes Profil zu exportieren, wÑhlen Sie den entsprechenden
 Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EXPORTPROFILE]*.
@@ -772,16 +773,73 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- [.IDPNL_HOTSPOT Modus fÅr îffentlichen Zugang] implementiert nebst Funktion
+  zum Erstellen eines [.IDPNL_HOTSPOT_NEWPROFILE neuen Profils] aus einer Verbindung zu einem
+  îffentlichen Zugang
+- Funktion zur De- oder Rekonfiguration der TCP/IP Schnittstelle hinzugefÅgt
+- Aufruf eines Skripts bei Verbindungsauf- oder abbau implementiert
+- Funktion zur Erkennung von Konflikten zwischen TCP/IP-Adressbereichen hinzugefÅgt
+  fÅr FÑlle, wo die TCP/IP-Schnittstelle der Wireless LAN-Einheit auf den gleichen
+  Addressbereich konfiguriert werden soll wie eine andere TCP/IP-Schnittstelle im System
+- Neue Einstellungseiten fÅr Eigenschaften hinzugefÅgt:
+.ul compact
+  - neue Seite fÅr [.IDPNL_PROPERTIES_PAGERADIO] Eigenschaften
+  - neue Seite fÅr [.IDPNL_PROPERTIES_PAGESCRIPT] Eigenschaften
+  - neue Einstellung *[=IDT_IDCHB_BEEPRANGE]* fÅr die Seite [.IDPNL_PROPERTIES_PAGEERROR]
+- neue [.IDPNL_STATUS Statussymbole] hinzugefÅgt
+.ul compact
+  -
+.bi wlan-ipdisabled.bmp
+  TCP/IP-Schnittstelle deaktiviert
+  -
+.bi wlan-script.bmp
+  Skript wird ausgefÅhrt
+- neue MenÅeintrÑge hinzugefÅgt
+.ul compact
+  - [=IDT_IDMEN_HOTSPOT]
+  - [=IDT_IDMEN_IPCFG]
+  - [=IDT_IDMEN_SELECTDEVICE]
 - Verbindungsprofile kînnen nunmehr [.IDPNL_PROFILE kopiert] werden
 - [=TITLE] versieht nunmehr die Namen der Dateien, in die ein Verbindungsprofil
   [.IDPNL_PROFILE exportiert] wird, mit der Standardwerweiterung ***.wlp*, sofern 
   keine Dateinamenserweiterung angegeben wurde. Um eine Datei ohne Namenserweiterung
   zu speichern, ist am Ende des Dateinamens ein Punkt anzugeben.
+- Der Titel des Wireless LAN-Treibers wird zum Tooltip-Text hinzugefÅgt, wen keine
+  Karte erkannt wird
 
 _*Behobene Fehler:*_
 .ul
-- der Tooltip-Text wird nur dann aktualisiert, wenn sich der Mauszeiger Åber
-  dem eigenen Fenster befindet
+- um die XCenter Widget DLL zu Åberschreiben (z.b. bei Update auf eine neue Version),
+  ist es nun ausreichend, alle Instanzen des XCenter zu deaktivieren. Zuvor musste
+  hierfÅr die Workplace Shell neu gestartet werden.
+- VerschlÅsselungsdaten werden nur noch dann an den Wireless LAN-Treiber gesendet, wenn 
+  dieser mitteilt, dass VerschlÅsselung unterstÅtzt wird. Wenn dies zupor geschah, obwohl
+  VerschlÅsselung nicht unterstÅtzt wurde, fÅhrte dies dazu, dass [=TITLE] in einem
+  undefinierten Zustand verblieb
+- das Umschalten zwischen verschiedenen Wireless LAN-Treibern funktioniert nunmehr
+- Undo-Fehler auf der Einstellungsseite fÅr [.IDPNL_PROPERTIES_PAGEDEVSELECT] behoben
+- bei der Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit wird
+  nunmehr der ARP Cache zurÅckgesetzt
+- der [.IDPNL_PROFILE Dialog zur Auswahl eines Verbindungsprofils] erlaubt nicht mehr
+  das Lîschen des aktiven Verbindungsprofils
+- Tooltip-Text wird nicht mehr modifiziert, wenn der Mauszeiger nicht Åber dem Widget steht
+- DHCP-Konfiguration und DHCP-Freigabe Åberarbeitet und optimiert
+- Speichern der Eigenschaften-Daten Åberarbeitet, um InkompatibilitÑten zwischen
+  zukÅnfigen Versionen zu vermeiden
+- [=TITLE] lÑdt nun Statusbschreibungen auch in anderen Sprachen als Englisch
+- Alarmtîne bei Verlassen oder Erreichen der Reichweite Åberarbeitet
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_STATUS]: Informationen zu neuen Statussymbolen hinzugefÅgt
+- [.IDPNL_PROPERTIES_PAGERADIO]: neue Eigenschaftenseite
+- [.IDPNL_PROPERTIES_PAGEERROR]: neue Eigenschaft fÅr Alarmtîne bzgl. Reichweite
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: neue Eigenschaftenseite
+- [.IDPNL_HOTSPOT]: neue Seite Åber den Modus fÅr îffentlichen Zugang
+- [.IDPNL_MOUSEACTIONS] und
+.
+  [.IDPNL_EXEOPTIONS]: Information zum Verschieben des alleinstehenden Programms
+  mit Mausknopf Eins hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.03
@@ -810,14 +868,15 @@ _*Behobene Fehler:*_
 .ul
 - die [.IDPNL_INSTALL_WIDGET Installationskripte] 
   instwgt.cmd und instexe.cmd laden nunmehr die REXXUTIL-Funktionen
-- Online-Hilfe
+
+_*Online-Hilfe:*_
 .ul compact
-  - [.IDPNL_PROFILE]: geÑndert bezgl. der neuen Handhabung der Verbindungsprofile
-  - [.IDPNL_STATUS]: Statussymbol hinzugefÅgt fÅr den Fall, dass [=TITLE] bereits aktiv ist
-  - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
-  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
-  - [.IDPNL_EXEOPTIONS]: Hinweis auf die neue Funktion zur vergrîsserten Anzeige des [=TITLE] hinzugefÅgt
-  - [.IDPNL_HOTSPOT]: Information Åber das AufspÅren von îffentlichen Wireless LANs hinzugefÅgt
+- [.IDPNL_PROFILE]: geÑndert bezgl. der neuen Handhabung der Verbindungsprofile
+- [.IDPNL_STATUS]: Statussymbol hinzugefÅgt fÅr den Fall, dass [=TITLE] bereits aktiv ist
+- [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
+- [.IDPNL_EXEOPTIONS]: Hinweis auf die neue Funktion zur vergrîsserten Anzeige des [=TITLE] hinzugefÅgt
+- [.IDPNL_HOTSPOT]: Information Åber das AufspÅren von îffentlichen Wireless LANs hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.02

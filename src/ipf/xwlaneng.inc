@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.27 2004-11-04 22:21:04 cla Exp $
+.. $Id: xwlaneng.inc,v 1.28 2004-11-05 20:16:01 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -437,6 +437,8 @@ pushbutton *[=IDT_IDPBS_EDITPROFILE]* or double-click on the profile.
 
 In order to delete an existing profile, select the slot and press the
 *[=IDT_IDPBS_DELETEPROFILE]* button.
+It is not possible to delete the connection profile currently
+being active.
 
 For to export an existing profile, select one and press the *[=IDT_IDPBS_EXPORTPROFILE]* button.
 
@@ -742,15 +744,68 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- added [.IDPNL_HOTSPOT hotspot mode] and a feature to create a
+  [.IDPNL_HOTSPOT_NEWPROFILE new profile] from a connection to a hotspot
+- added feature to un- or reconfigure the TCP/IP interface
+- added feature to call a script on disconnect and connect events
+- added IP address range conflict detection for cases, where the TCP/IP
+  interface of the Wireless LAN device is to be configured for the same
+  address range like one of the other TCP/IP interfaces in the system
+- added new property settings:
+.ul compact
+  - new page for [.IDPNL_PROPERTIES_PAGERADIO] settings
+  - new page for [.IDPNL_PROPERTIES_PAGESCRIPT] settings
+  - new property *[=IDT_IDCHB_BEEPRANGE]* on page [.IDPNL_PROPERTIES_PAGEERROR]
+- added new [.IDPNL_STATUS status codes]
+.ul compact
+  -
+.bi wlan-ipdisabled.bmp
+  TCP/IP interface disabled
+  -
+.bi wlan-script.bmp
+  script executing
+- added new menu items
+.ul compact
+  - [=IDT_IDMEN_HOTSPOT]
+  - [=IDT_IDMEN_IPCFG]
+  - [=IDT_IDMEN_SELECTDEVICE]
 - connection profiles can now be [.IDPNL_PROFILE copied]
 - [=TITLE] now appends the default extension ***.wlp* to the names of the files,
   to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension 
   has been specified. In order to store to a file without a filename extension, specify 
   a dot at the end of the filename.
+- adds Wireless LAN driver title to tooltip text if no card is detected
 
 _*Fixed:*_
 .ul
-- the tooltip text is now only updated if the mosue poiter is over the own window
+- in order to replace the XCenter Widget DLL it is now sufficient to
+  close all XCenter instances. Before, it was required to restart the Workplace Shell.
+- encryption data is now being sent to the Wireless LAN driver only if it reported to support
+  encryption. If it was sent anyway before, this would 
+  leave the [=TITLE] in an indefinite state
+- switching between Wireless LAN drivers will now properly work
+- fixed undo error on the properties page [.IDPNL_PROPERTIES_DEVICE]
+- when configuring the TCP/IP interface of the Wireless LAN device, the ARP cache
+  will now be flushed
+- the [.IDPNL_PROFILE connection profile selection dialog] does not anymore allow
+  deletion of the currently active connection profile
+- tooltip text will not longer be modified if mouse pointer is not over widget
+- handling of DHCP configuration and release of DHCP lease reworked and optimized
+- storage of properties data redesigned, preventing incompatibilities between future
+  versions
+- [=TITLE] will now also load status strings in other language than english
+- reworked notificaton beeps on events when getting in range or out of range
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_STATUS]: added information on new status bitmaps
+- [.IDPNL_PROPERTIES_PAGERADIO]: new property page
+- [.IDPNL_PROPERTIES_PAGEERROR]: added new property for range beeps
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: new property page
+- [.IDPNL_HOTSPOT]: new page on hotspot mode
+- [.IDPNL_MOUSEACTIONS] and
+.
+  [.IDPNL_EXEOPTIONS]: added information on moving the standalone program with mouse button one
 
 .. ----------------------------------------
 .3 Version 1.03
@@ -777,14 +832,15 @@ _*Fixed:*_
 .ul
 - the [.IDPNL_INSTALL_WIDGET installation scripts] 
   instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
-- online help
+
+_*Online Help:*_
 .ul compact
-  - [.IDPNL_PROFILE]: modified to reflect the new handling of connection profiles
-  - [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
-  - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
-  - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
-  - [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
-  - [.IDPNL_HOTSPOT]: Added information on detection of public Wireless LANs
+- [.IDPNL_PROFILE]: modified to reflect the new handling of connection profiles
+- [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
+- [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
+- [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
+- [.IDPNL_HOTSPOT]: Added information on detection of public Wireless LANs
 
 .. ----------------------------------------
 .3 Version 1.02
