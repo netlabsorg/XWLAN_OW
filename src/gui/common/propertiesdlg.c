@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.5 2004-10-27 11:07:13 cla Exp $
+* $Id: propertiesdlg.c,v 1.6 2004-10-28 16:33:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,8 @@
 
 #define __MODULE__ __APPNAME__ " Properties Dialog Notebook"    // macros
 #include "macros.h"
+
+static   HWND           hwndPageTcpip = NULLHANDLE;
 
 // --------------------------------------------------------------------------
 
@@ -160,6 +162,10 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGETCPIP:
       _setupInterfaceListbox( hwnd, IDCBX_IPINTERFACE);
+
+      // store hwnd of this window, as we need to modify the selection
+      // in that listbox when the driver is changed
+      hwndPageTcpip = hwnd;
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
@@ -265,6 +271,10 @@ switch( SHORT1FROMMP( mp1))
          // store name of new driver for to be accessed on close of the notebook
          psdd->fDriverChanged = strcmp( pszDriverName, psdd->pd.szDriverName);
          strcpy( psdd->szNewDriverName, (psdd->fDriverChanged) ? pszDriverName : "");
+
+         // modify selection of the interface listbox
+         if (hwndPageTcpip)
+            SETSELECTION( hwndPageTcpip, IDCBX_IPINTERFACE, ClientGetIpInferfaceForDriver( pszDriverName));
          }
       break; // case IDCBX_DRVSELECT:
 
