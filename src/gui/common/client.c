@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.28 2004-10-26 22:23:40 cla Exp $
+* $Id: client.c,v 1.29 2004-10-26 22:58:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -412,8 +412,10 @@ if (hev)
 static BOOL _isIpConfigurationRequired( PCLIENTDATA pcd, PTCPCFGDATA ptcd)
 {
          BOOL           fResult = TRUE;
+
          APIRET         rc = NO_ERROR;
          CHAR           szIniKey[ 64];
+         BOOL           fForceConfig = FALSE;
 
          CHAR           szLastIpLabel[ 32];
          CHAR           szCurrentIpLabel[ 32];
@@ -425,13 +427,28 @@ do
        (!ptcd))
       break;
 
-   // always configure if manual configuration selected
-   if (ptcd->ulCfgType != WLAN_TCPCFG_DHCP)
-      break;
+   switch (ptcd->ulCfgType)
+      {
+      case WLAN_TCPCFG_NONE:
+         // always configure if 
+         // manual configuration selected
+         fForceConfig = TRUE;
+         break;
 
-   // get last label
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
-   if (!READINITSTRING( szIniKey, szLastIpLabel))
+      case WLAN_TCPCFG_MANUALLY:
+         // compare current label with
+         // the desired one
+         strcpy( szLastIpLabel, WLanGetAscIpLabel( ptcd->ulIpAddress));
+         break;
+
+      case WLAN_TCPCFG_DHCP:
+         // compare with last DHCP label used
+         sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
+         if (!READINITSTRING( szIniKey, szLastIpLabel))
+            fForceConfig = TRUE;
+         break;
+      }
+   if (fForceConfig)
       break;
 
    // get current label
@@ -439,11 +456,11 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // if currently not configured, also break
+   // if currently not configured, also force configuration
    if (!strcmp( szCurrentIpLabel, "0.0.0.0"))
       break;
 
-   // now compare: let configure newly if label is not equal
+   // now compare: let configure only if label is not equal
    fResult = strcmp( szLastIpLabel, szCurrentIpLabel);
 
    } while (FALSE);
@@ -1546,6 +1563,13 @@ switch (ulTimerId)
                   fUpdateRequired = TRUE;
 
                   } // if _isIpConfigurationRequired( pcd)
+               else
+                  {
+                  // if configuration is not required make sure that
+                  // script are (not) called accordingly
+                  pcd->fStartScriptPending = FALSE;
+                  pcd->fCallStopScriptOnDisconnect = TRUE;
+                  }
 
                } // if (rc == NO_ERROR)
 
