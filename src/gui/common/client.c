@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.35 2004-10-27 14:12:26 cla Exp $
+* $Id: client.c,v 1.36 2004-10-28 14:03:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_NOWEP_BUGFIX 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -1411,6 +1413,21 @@ do
 
    // ------------------------------------------------
 
+#if COMPILE_NOWEP_BUGFIX
+   // correct signal and status for drivers with no WEP enctyption
+   if (!pcd->fEncryptionSupported)
+      {
+
+      // CISCO350 reports "Out of range" with signal > 0
+      if ((pcd->ulStatus == WLAN_STATUS_OUTOFRANGE) &&
+          (_isConnected( pcd->ulSignal)))
+         pcd->ulStatus = WLAN_STATUS_SEARCHING;
+
+      }
+#endif
+
+   // ------------------------------------------------
+
    // now check for special signal values
    if ((pcd->fProfileScanActive) && (CLIENT_SEARCHING( pcd)))
       pcd->ulSignal = WLAN_SIGNAL_SCANNING;
@@ -1434,6 +1451,7 @@ do
       pcd->ulSignal = WLAN_SIGNAL_CONFIGURING;
       pcd->ulStatus = WLAN_STATUS_CONFIGURING;
       }
+
 
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
