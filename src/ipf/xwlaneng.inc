@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.54 2005-01-29 19:54:53 cla Exp $
+.. $Id: xwlaneng.inc,v 1.55 2005-01-29 20:14:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -133,7 +133,8 @@ is not supported by [=TITLE], english is used as the default language.
 These are the status images being displayed in the
 [=TITLE] (according to the screen resolution
 the symbols being displayed can differ
-from the ones shown here):
+from the ones shown here). These symbols can be
+[.IDPNL_CHANGEBITMAPS replaced] by user-defined symbols.
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp
@@ -1038,8 +1039,15 @@ folder being dropped on the [=TITLE] window. With the dialog all status images c
 be reset to the default built-in images, or the images of the dropped folders can 
 be applied.
 
-The files in the dropped folder must have the following filenames
-in order to be used:
+When a user provided bitmap file for a  status symbol does not contain a bitmap in the 
+[.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
+bitmap will be scaled to the configured size.
+As the built-in Presentation Manager function is used for that, this may look ugly, so it such 
+cases may be a better option to provide a bitmap with the desired size.
+
+The files in the dropped folder must include bitmaps in 16x16 and/or 20x20 pixels and 
+have the following filenames in order to be used (for better orientation the standard
+symbols are displayed here):
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp
@@ -1182,7 +1190,10 @@ _*New:*_
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
   Before, this was only done on the very first start of the program on a given system.
 - added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status images] with user provided ones. For that
-  a folder containing specific bitmap files can be dropped onto the widnow of the [=TITLE]
+  a folder containing specific bitmap files can be dropped onto the window of the [=TITLE]
+- when a user provided bitmap file for a  status symbol does not contain a bitmap in the 
+  [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
+  bitmap will be scaled to the configured size.
 
 _*Fixed:*_
 .ul

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.51 2005-01-29 19:54:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.52 2005-01-29 20:14:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -136,7 +136,9 @@ Standardsprache verwendet.
 Dies sind die Statussymbole, die im
 [=TITLE] angezeigt werden (die tatsÑchlich
 angezeigten Symbole kînnen im Aussehen je nach
-Bildschirmauflîsung hiervon abweichen):
+Bildschirmauflîsung hiervon abweichen).
+Diese Symbole kînnen durch benutzerdefinierte
+Symbole [.IDPNL_CHANGEBITMAPS ersetzt] werden.
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp
@@ -1072,7 +1074,17 @@ die sich in dem Ordner befinden, der auf dem Fenster des [=TITLE] fallen gelasse
 In dem Dialog kînnen alle Statussymbole auf die eingebauten Standardsymbole zurÅckgesetzt
 werden, oder die Symbole des Ordners aktiviert werden.
 
-Die Dateien in dem Ordner mÅssen folgende Dateinamen haben, um verwendet zu werden:
+Wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
+[.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
+beinhaltet (16x16 oderr 20x20 Pixel), wird das vorhandene Symbol bei der Anzeige
+auf die eingestellte Grîsse verkleinert bzw. vergîssert. Da hierfÅr die Funktion des 
+Presentation Manager benutzt wird, sieht das Ergebnis ggfs. nicht sehr schîn aus. 
+Daher ist es in solchen FÑllen vielleicht besser, eine Bitmap-Datei mit einer Bitmap
+der gewÅnschten Grîsse zu verwenden.
+
+Die Dateien in dem Ordner mÅssen eine Bitmap in 16x16 und/oder 20x20 Pixel enthalten
+und folgende Dateinamen haben, um verwendet zu werden (zur beseren Orientierung 
+werden hier die Standardsymbole angezeigt):
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp
@@ -1220,6 +1232,10 @@ _*Neu:*_
 - Ziehen&öbergeben-Funktion (Drag&Drop) zur [.IDPNL_CHANGEBITMAPS Ersetzung der verwendeten Statussymbole]
   durch benutzerdefinierte Symbole hinzugefÅgt. HierfÅr kann ein Ordner auf das Fenster des 
   [=TITLE] fallen gelassen werde, der bestimmte Bitmap-Dateien beinhaltet
+- wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
+  [.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
+  beinhaltet (16x16 oder 20x20 Pixel), wird das vorhandene Symbol bei Anzeige 
+  auf die eingestellte Grîsse verkleinert bzw. vergîssert. 
 
 _*Behobene Fehler:*_
 .ul
