@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.8 2004-11-04 21:56:19 cla Exp $
+* $Id: properties.h,v 1.9 2004-11-21 15:11:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,7 +41,7 @@ typedef struct _PROPERTIESDATA {
          CHAR           szProfilePath[ _MAX_PATH];
          CHAR           szScriptPath[ _MAX_PATH];
          BOOL           fEnableScripts;
-         BOOL           fAsyncScripts;
+         BOOL           fWaitForScripts;
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
 // defaults for properties
@@ -57,7 +57,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
 #define DEFAULT_IPINTERFACE           -1
 #define DEFAULT_ENABLESCRIPTS         TRUE
-#define DEFAULT_ASYNCSCRIPTS          FALSE
+#define DEFAULT_WAITFORSCRIPTS        TRUE
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

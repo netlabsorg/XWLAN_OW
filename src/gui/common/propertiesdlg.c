@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.14 2004-11-04 21:56:19 cla Exp $
+* $Id: propertiesdlg.c,v 1.15 2004-11-21 15:11:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -301,7 +301,7 @@ switch( SHORT1FROMMP( mp1))
 #else
       ENABLEWINDOW( hwnd, IDPBS_BROWSE, fEnableScripts);
 #endif
-      ENABLEWINDOW( hwnd, IDCHB_ASYNCSCRIPTS, fEnableScripts);
+      ENABLEWINDOW( hwnd, IDCHB_WAITFORSCRIPTS, fEnableScripts);
       }
       break; // case IDCHB_ENABLESCRIPTS:
 
@@ -336,8 +336,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
-      psdd->pd.fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
-      psdd->pd.fAsyncScripts  = QUERYCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS);
+      psdd->pd.fEnableScripts   = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
+      psdd->pd.fWaitForScripts  = QUERYCHECKVALUE( hwnd, IDCHB_WAITFORSCRIPTS);
       QUERYTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       break;
 
@@ -394,7 +394,7 @@ switch (ulWindowId)
       if (rc == NO_ERROR)
          SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, szScriptPath);
 
-      SETCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS, DEFAULT_ASYNCSCRIPTS);
+      SETCHECKVALUE( hwnd, IDCHB_WAITFORSCRIPTS, DEFAULT_WAITFORSCRIPTS);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
       }
       break;
@@ -452,7 +452,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGESCRIPT:
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
       SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
-      SETCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS, psdd->pd.fAsyncScripts);
+      SETCHECKVALUE( hwnd, IDCHB_WAITFORSCRIPTS, psdd->pd.fWaitForScripts);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
       break;
 

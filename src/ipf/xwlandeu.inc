@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.28 2004-11-21 14:36:38 cla Exp $
+.. $Id: xwlandeu.inc,v 1.29 2004-11-21 15:11:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -333,15 +333,14 @@ legt die Scriptingeigenschaften fr das Widget fest:
 - [=IDT_IDTXT_SCRIPTPATH]
 = gibt den Pfad fr Scriptdateien an. Die Existenz des
   angegebenen Verzeichnisses wird nicht berprft.
-- [=IDT_IDCHB_ASYNCSCRIPTS]
-= w„hlen Sie diese Option, damit [=TITLE] das Skript aysnchron
-  ausfhrt. Dies bedeutet, das das Skript ausgefhrt wird, ohne
-  dass auf dessen Ende gewartet wird. Dies wird nur empfohlen fr
-  den Fall, dass
+- [=IDT_IDCHB_WAITFORSCRIPTS]
+= w„hlen Sie diese Option, damit [=TITLE] auf die Bendigung von Skripts wartet.
+  Es wird dringend empfohlen, fr die meisten F„lle diese Option auszuw„hlen,
+  es sei denn
 .ul compact
-  - das Skript mehr als 500 Millisekunden fr die Ausfhrung ben”tigt  *und*
+  - das Skript ben”tigt mehr als eine Sekunde fr die Ausfhrung *und*
   - die vom Skript ausgefhrten Aktionen fr Verbindungsaufbau und -abbau
-    nicht voneinander abh„ngen.
+    h„ngen nicht voneinander ab.
 .el
 
 .. ----------------------------------------

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.9 2004-11-08 19:52:13 cla Exp $
+* $Id: properties.c,v 1.10 2004-11-21 15:11:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -68,7 +68,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_PROFILEPATH               "ProfilePath"
 #define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
-#define INI_KEYNAME_ASYNCSCRIPTS              "AsyncScripts"
+#define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
 
 // --------------------------------------------------------------------------
 
@@ -219,8 +219,8 @@ do
    if (!READINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts))
       ppd->fEnableScripts = DEFAULT_ENABLESCRIPTS;
 
-   if (!READINITVALUE( INI_KEYNAME_ASYNCSCRIPTS,  ppd->fAsyncScripts))
-      ppd->fAsyncScripts = DEFAULT_ASYNCSCRIPTS;
+   if (!READINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts))
+      ppd->fWaitForScripts = DEFAULT_WAITFORSCRIPTS;
 
    // ------------------------------------------------------------------------------
 
@@ -258,16 +258,16 @@ do
    WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
    WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
 
-   WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,   ppd->szDriverName);
-   WRITEINITSTRING( INI_KEYNAME_PROFILENAME,  ppd->szProfileName);
-   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
+   WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,     ppd->szDriverName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILENAME,    ppd->szProfileName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,    ppd->szProfilePath);
 
 #ifndef DEBUG
-   WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,   ppd->szScriptPath);
+   WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,     ppd->szScriptPath);
 #endif
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts);
-   WRITEINITVALUE( INI_KEYNAME_ASYNCSCRIPTS,  ppd->fAsyncScripts);
+   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,   ppd->fEnableScripts);
+   WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts);
 
    fResult = TRUE;
 

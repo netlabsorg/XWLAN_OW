@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.31 2004-11-21 14:36:39 cla Exp $
+.. $Id: xwlaneng.inc,v 1.32 2004-11-21 15:11:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -328,12 +328,12 @@ determines the scripting properties for the widget:
 - [=IDT_IDTXT_SCRIPTPATH]
 = specify the path of the script file(s). The existance
   of the specified directory is not checked.
-- [=IDT_IDCHB_ASYNCSCRIPTS]
-= select this option to let [=TITLE] execute the script asynchronously.
-  This means the script is executed without waiting for it to end.
-  This is recommended only if
+- [=IDT_IDCHB_WAITFORSCRIPTS]
+= select this option to let [=TITLE] execute the script, 
+  waiting for it to end. It is highly recommended to select this 
+  option for most cases and should be deselected only if
 .ul compact
-  - the processing takes longer than 500 milliseconds  *and*
+  - the processing takes longer than one second  *and*
   - the actions executed by the script for a disconect and connect
     event do not rely on each other.
 .el

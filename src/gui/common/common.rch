@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.15 2004-11-04 21:56:18 cla Exp $
+* $Id: common.rch,v 1.16 2004-11-21 15:11:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -98,7 +98,7 @@
 #define IDCHB_ENABLESCRIPTS            0x3502
 #define IDTXT_SCRIPTPATH               0x3503
 #define IDENT_SCRIPTPATH               0x3504
-#define IDCHB_ASYNCSCRIPTS             0x3505
+#define IDCHB_WAITFORSCRIPTS           0x3505
 
 #define IDDLG_PROPERTIES_PAGEMOUSE     0x3600
 #define IDGRP_MASELECT                 0x3601

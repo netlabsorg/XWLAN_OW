@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.18 2004-11-04 21:56:21 cla Exp $
+* $Id: commondeu.rch,v 1.19 2004-11-21 15:11:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,11 +81,11 @@
                                             "darf keine andere TCP/IP-Schnittstelle ausgewÑhlt werden als diese, " \
                                             "die von der Wireless LAN-Einheit verwendet wird!"
 
-#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Scripts"
-#define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Scripts"
-#define IDT_IDCHB_ENABLESCRIPTS             "Scripts aktivieren"
-#define IDT_IDTXT_SCRIPTPATH                "Pfad fÅr Scriptdateien"
-#define IDT_IDCHB_ASYNCSCRIPTS              "Scripte asynchron ausfÅhren"
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Skript"
+#define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Skript"
+#define IDT_IDCHB_ENABLESCRIPTS             "Skript aktivieren"
+#define IDT_IDTXT_SCRIPTPATH                "Pfad fÅr Skriptdateien"
+#define IDT_IDCHB_WAITFORSCRIPTS            "Auf Ende des Skripts warten"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mausaktionen"
 #define IDT_IDGRP_MASELECT                  "Einstellungen fÅr Mausaktionen"

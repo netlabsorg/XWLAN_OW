@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.17 2004-11-04 21:56:21 cla Exp $
+* $Id: commoneng.rch,v 1.18 2004-11-21 15:11:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,11 +81,11 @@
                                             "TCP/IP interface than used by the selected "    \
                                             "Wireless LAN device must be specified!"
 
-#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Scripts"
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
-#define IDT_IDCHB_ENABLESCRIPTS             "activate scripts"
+#define IDT_IDCHB_ENABLESCRIPTS             "activate script"
 #define IDT_IDTXT_SCRIPTPATH                "Path for script files"
-#define IDT_IDCHB_ASYNCSCRIPTS              "execute scripts asynchronously"
+#define IDT_IDCHB_WAITFORSCRIPTS            "wait for script to end"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"
 #define IDT_IDGRP_MASELECT                  "Mouse Action Properties"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.67 2004-11-21 14:06:45 cla Exp $
+* $Id: client.c,v 1.68 2004-11-21 15:11:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -320,7 +320,7 @@ do
 
    // don't make the widget wait for the script
    // if scripts are to be executed asynchronously
-   if (pcd->pd.fAsyncScripts)
+   if (!pcd->pd.fWaitForScripts)
       pcd->tidScript = 0;
 
    } while (FALSE);
