@@ -12,7 +12,7 @@
 :
 : Copyright (c) WLan Project 2004
 :
-: $Id: xwlancmd.cmd,v 1.1 2004-11-21 16:49:22 cla Exp $
+: $Id: xwlancmd.cmd,v 1.2 2004-11-21 17:42:30 cla Exp $
 :
 : ===========================================================================
 :
@@ -26,6 +26,9 @@
 : License for more details.
 :
 :****************************************************************************
+
+: ------------- save environment and current directory
+ SETLOCAL
 
 : ------------- echo the event to have it in the logfile
 
@@ -60,4 +63,7 @@
  GOTO end
 
 :end
+
+: ------------- reset environment and current directory
+ ENDLOCAL
 

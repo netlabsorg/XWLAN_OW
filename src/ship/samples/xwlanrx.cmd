@@ -11,7 +11,7 @@
 *
 * Copyright (c) WLan Project 2004
 *
-* $Id: xwlanrx.cmd,v 1.1 2004-11-21 16:49:22 cla Exp $
+* $Id: xwlanrx.cmd,v 1.2 2004-11-21 17:42:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,9 @@
 * License for more details.
 *
 ****************************************************************************/
+
+ /* save environment and current directory */
+ CALL SETLOCAL
 
  /* echo the event to have it in the logfile */
  SAY  "EVENT       =" WLan._Event;
@@ -54,4 +57,7 @@
     END;
 
  END;
+
+ /* reset environment and current directory */
+ CALL ENDLOCAL
 
