@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.47 2005-01-24 21:16:39 cla Exp $
+.. $Id: xwlandeu.inc,v 1.48 2005-01-27 23:24:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1135,6 +1135,16 @@ _*Behobene Fehler:*_
 .ul
 - die verÑnderte Grîsse der [.IDPNL_STATUS Statussymbole] wurde bei Neustart nicht
   korrekt eingelesen
+- Workaround implementiert fÅr einen Trap in Script-Engine, der durch das Kapputtschreiben 
+  der Umgebungsvariable C1 in der original CONFIG.SYS-Umgebung durch entweder
+  Scitech Display Doctor, Scitech Snap oder durch ein anderes GRADD-Modul entsteht
+  (es ist noch nicht klar, welcher Treiber schuld ist). Der Fehler konnte nur auftreten,
+  wenn zusÑtzlich zum Standard-GRADD-Modul noch mindestens ein weiteres installiert war,
+  wie z.B. WarpOverlay.
+.
+  In der CONFIG.SYS sind die Namen der GRADD Module im Wert der Variable C1 noch 
+  durch Kommas getrennt, im laufenden System hingegen durch ungÅltige (!) Nullbytes.
+  Dies beeintrÑchtigte die Manipulation der Umgebungsvariablen fÅr die Script-Engine.
 
 _*Online-Hilfe:*_
 .ul compact

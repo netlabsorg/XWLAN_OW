@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.50 2005-01-24 21:16:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.51 2005-01-27 23:24:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1099,6 +1099,17 @@ _*Fixed:*_
 .ul
 - the modified size of the [.IDPNL_STATUS status image] was not correctly read
   on restart
+- implemented a workaround for a possible trap in Script-Engine, caused by a 
+  damaged environment variable C1, being modified by either the Scitech Display Doctor, 
+  Scitech Snap driver or any other installed GRADD module in the original CONFIG.SYS 
+  environment (it is not yet clear which driver is guilty). This could only 
+  happen when more than the default GRADD module was installed, like e.g. an 
+  additional WarpOverlay.
+.
+  In the CONFIG.SYS multiple GRADD module names in the value of the C1 variable are still 
+  separated by commas, but in the running system they are separated by invalid (!) zero bytes. 
+  This had an unexpected impact on the code manipulating the einvironment variables for the 
+  script engine.
 
 _*Online Help:*_
 .ul compact
