@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2004-07-07 17:16:51 cla Exp $
+# $Id: makefile,v 1.3 2004-08-15 19:27:56 cla Exp $
 #
 # ===========================================================================
 #
@@ -35,7 +35,6 @@ $(BINDIR)\propertiesdlg.obj \
 $(BINDIR)\selectdlg.obj \
 $(BINDIR)\keygen.obj \
 $(BINDIR)\nwepgen.obj \
-$(BINDIR)\bubblehelp.obj \
 
 # include main definitions
 BASEDIR=..\..\..

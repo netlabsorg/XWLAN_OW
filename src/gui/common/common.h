@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.2 2004-07-07 17:16:50 cla Exp $
+* $Id: common.h,v 1.3 2004-08-15 19:27:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,7 +40,6 @@
 #include <status.h>
 #include <widgets.h>
 #include <keygen.h>
-#include <bubblehelp.h>
 
 #include <xwlanipf.rch>
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.5 2004-07-19 20:03:03 cla Exp $
+* $Id: wlclient.c,v 1.6 2004-08-15 19:27:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,7 +56,7 @@ static   CHAR           szBubbleHelpText[ 256];
 static VOID _updateTooltipText( PCLIENTDATA pcd)
 {
 ClientDetermineTooltipText( pcd, szBubbleHelpText, sizeof( szBubbleHelpText));
-UpdateBubbleHelp( pcd->hwndBubbleHelp, szBubbleHelpText);
+WtkUpdateBubbleHelp( pcd->hwndBubbleHelp, szBubbleHelpText);
 }
 
 // --------------------------------------------------------------------------
@@ -129,7 +129,7 @@ switch (msg)
 #endif
 
       // initialize bubble help
-      InitializeBubbleHelp( hwnd, NULL, &pcd->hwndBubbleHelp);
+      WtkInitializeBubbleHelp( hwnd, NULL, &pcd->hwndBubbleHelp);
       _updateTooltipText( pcd);
 
       return (MRESULT)FALSE;
@@ -213,7 +213,7 @@ switch (msg)
    // -----------------------------------------
 
    case WM_MOUSEMOVE:
-      ActivateBubbleHelp( pcd->hwndBubbleHelp);
+      WtkActivateBubbleHelp( pcd->hwndBubbleHelp);
       break;
 
    // -----------------------------------------
@@ -227,7 +227,7 @@ switch (msg)
    // ---------------------------------
 
    case WM_BUTTON1DOWN:
-      DeactivateBubbleHelp( pcd->hwndBubbleHelp);
+      WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
       WinSendMsg( HWNDFRAME, WM_TRACKFRAME, MPFROMLONG( TF_MOVE), 0);
       break;
 
@@ -235,7 +235,7 @@ switch (msg)
 
    case WM_BUTTON1DBLCLK:
       // stop bubble help
-      DeactivateBubbleHelp( pcd->hwndBubbleHelp);
+      WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
 
       // execute configured mouse action
       ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK);
@@ -251,7 +251,7 @@ switch (msg)
                                                     PU_MOUSEBUTTON3   | PU_KEYBOARD;
 
          // stop bubble help
-         DeactivateBubbleHelp( pcd->hwndBubbleHelp);
+         WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
 
          // destroy old menu
          if (pcd->hwndMenu)
@@ -298,7 +298,7 @@ switch (msg)
 
          // destroy resources
          ClientDestroyResources( hwnd, pcd);
-         TerminateBubbleHelp( pcd->hwndBubbleHelp);
+         WtkTerminateBubbleHelp( pcd->hwndBubbleHelp);
 
          // save the window position in the USER_INI profile
          WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
