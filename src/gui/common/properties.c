@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.8 2004-11-04 21:56:18 cla Exp $
+* $Id: properties.c,v 1.9 2004-11-08 19:52:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -231,13 +231,6 @@ do
 
    } while (FALSE);
 
-{
-         CHAR           szDir[ _MAX_PATH];
-         APIRET         rc = NO_ERROR;
-
-rc = PropertiesGetScriptPath( szDir, sizeof( szDir));
-printf( "%u: dir is: %s\n", rc, szDir);
-}
 
 return fResult;
 }
