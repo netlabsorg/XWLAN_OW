@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.39 2004-10-28 16:40:22 cla Exp $
+* $Id: client.c,v 1.40 2004-10-28 20:10:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -373,6 +373,40 @@ do
    } while (FALSE);
 
 return fItemsAdded;
+}
+
+// --------------------------------------------------------------------------
+
+static PSZ _getDriverTitleFromName( PDRIVERLIST pdl, PSZ pszDriver)
+{
+         PSZ            pszTitle = "";
+         PDRIVERCONFIG  pdc;
+         ULONG          i;
+
+do
+   {
+   // check parms
+   if ((!pdl)                ||
+       (!pdl->ulDriverCount) ||
+       (!pszDriver)          ||
+       (!*pszDriver))
+      break;
+
+   // search in driver list
+   for (i = 0, pdc = pdl->adc;
+        i < pdl->ulDriverCount;
+        i++, pdc++)
+      {
+      if (!strcmp( pszDriver, pdc->szDriverName))
+         {
+         pszTitle = pdc->szDriverTitle;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pszTitle;
 }
 
 // --------------------------------------------------------------------------
@@ -910,11 +944,7 @@ do
 
    // if an active profile exists, then retrieve it, too, and write it to the card
    if (pcd->pd.szProfileName[ 0])
-      {
-      // if activation fails, reset name of current profile
-      if (!ClientActivateProfile( pcd, NULL))
-         pcd->pd.szProfileName[ 0] = 0;
-      }
+      ClientActivateProfile( pcd, NULL);
 
    // en/disable radio
    if (pcd->fRadioControlable)
@@ -1178,7 +1208,7 @@ do
    // write connection data to card
    rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
    DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
-   if (rc != NO_ERROR)
+   if ((rc != NO_ERROR) && (rc != 65282))
       break;
 
    // write encryption data to card, if supported
@@ -1186,7 +1216,7 @@ do
       {
       rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
       DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
-      if (rc != NO_ERROR)
+      if ((rc != NO_ERROR) && (rc != 65282))
          break;
       pcd->usEncType     = pdTmp.ed.usEncType;
       pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
@@ -2098,6 +2128,15 @@ do
          break;
 
       case WLAN_STATUS_NOCARDDETECTED:
+         sprintf( szText,
+                  "%s\r"
+                  "%s\r"
+                  "%s",
+                  szProfileName,
+                  pszStatus,
+                  _getDriverTitleFromName( pcd->pdl, pcd->pd.szDriverName));
+         break;
+
       case WLAN_STATUS_DISABLED:
          sprintf( szText,
                   "%s\r"
@@ -2184,7 +2223,7 @@ do
          break;
       }
 
-#ifdef DEBUG
+#ifdef DEBUG_DRIVER
    // append some debug data
    sprintf( &szText[ strlen( szText)],
             "\rdebug: %s\r",
