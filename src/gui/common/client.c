@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.2 2004-06-27 21:17:38 cla Exp $
+* $Id: client.c,v 1.3 2004-07-02 16:31:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -600,6 +600,7 @@ VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd)
 
          RECTL          rclWin;
          POINTL         ptlPos = {2, 2};
+         RECTL          rectlPos;
          ULONG          ulSignal;
 
 if (hps)
@@ -616,11 +617,20 @@ if (hps)
          ulBgColor = CLR_RED;  // visual error code for "no bitmap"
       }
 
+
    // fill background and draw bitmap
    WinQueryWindowRect( hwnd, &rclWin);
    WinFillRect( hps, &rclWin, ulBgColor);
-   WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
-
+   if (pcd->wd.ulWindowScale > 1)
+      {
+      rectlPos.xLeft   = 2;
+      rectlPos.yBottom = 2;
+      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
+      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
+      WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
+      }
+   else
+      WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
    WinEndPaint(hps);
    }
 

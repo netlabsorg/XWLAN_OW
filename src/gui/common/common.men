@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.1 2004-06-21 20:39:20 warped Exp $
+* $Id: common.men,v 1.2 2004-07-02 16:31:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,6 +51,7 @@ BEGIN
     BEGIN
       MENUITEM IDT_IDMEN_STAYONTOP,   IDMEN_STAYONTOP
       MENUITEM IDT_IDMEN_HIDETLENTRY, IDMEN_HIDETLENTRY
+      MENUITEM IDT_IDMEN_DOUBLESIZE,  IDMEN_DOUBLESIZE
     END
     MENUSEPARATOR
     MENUITEM IDT_IDMEN_EXIT,          IDMEN_EXIT

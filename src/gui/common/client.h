@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.1 2004-06-21 20:39:18 warped Exp $
+* $Id: client.h,v 1.2 2004-07-02 16:31:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -69,6 +69,7 @@ typedef struct _WINDATA {
 
          BOOL           fHideTasklistEntry;
          BOOL           fStayOnTop;
+         ULONG          ulWindowScale;
 
          // legacy executable GUI part
          BOOL           fShowSSID;

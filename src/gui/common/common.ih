@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.ih,v 1.1 2004-06-21 20:39:19 warped Exp $
+* $Id: common.ih,v 1.2 2004-07-02 16:31:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,7 @@
 // #definitions for window size
 #define WIDGET_INITIALPOS 20, 20
 #define WIDGET_DIMENSIONS 22, 22
+#define WIDGET_BITMAPSIZE 16
 
 // #definitions for string resource access
 #define STRING_MAXLEN 64

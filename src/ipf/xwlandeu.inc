@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.7 2004-06-27 21:51:21 cla Exp $
+.. $Id: xwlandeu.inc,v 1.8 2004-07-02 16:31:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -633,6 +633,9 @@ des XCenter Widgets nicht benîtigt werden:
 - [=IDT_IDMEN_HIDETLENTRY]
 = wÑhlen Sie diese Option, wenn der Eintrag des [=TITLE]s aus der Fensterliste
   ausgeblendet werden soll
+- [=IDT_IDMEN_DOUBLESIZE]
+= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s in doppelter Grîsse
+  angezeigt werden soll.
 
 .. ----------------------------------------
 .3 KonmpatibilitÑt mit WifiState
@@ -701,6 +704,8 @@ _*Neu:*_
 .ul
 - der [=TITLE] fÅhrt DHCP-Konfigurationen nur dann aus, wenn die TCP/IP-Schnittstelle
   nicht bereits dieselbe IP-Adresse wie nach der letzen erfolgreichen DHCP-Konfiguration hat.
+- die alleinstehende Version des [=TITLE]s kann nun in
+  [.IDPNL_EXEOPTIONS in doppelter Grîsse angezeigt werden]
 
 _*Behobene Fehler:*_
 .ul
@@ -711,6 +716,7 @@ _*Behobene Fehler:*_
   - [.IDPNL_STATUS]: Statussymbol hinzugefÅgt fÅr den Fall, dass [=TITLE] bereits aktiv ist
   - [.IDPNL_INSTALL_WIDGET]: Hinweis auf TCP/IP-Konfiguration Åber den [=TITLE] hinzugefÅgt
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Hinweis auf die neue bedingte DHCP-Konfiguration hinzugefÅgt
+  - [.IDPNL_EXEOPTIONS]: Hinweis auf die neue Funktion zur Anzeige des [=TITLE] in doppelter Grîsse hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.02

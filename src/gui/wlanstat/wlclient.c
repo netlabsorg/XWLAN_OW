@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.1 2004-06-21 20:39:36 warped Exp $
+* $Id: wlclient.c,v 1.2 2004-07-02 16:31:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -78,6 +78,7 @@ switch (msg)
                BOOL           fResult;
                ULONG          i;
                PULONG         pulResId;
+               POINTL         ptlSize = {WIDGET_DIMENSIONS};
 
       // save window data ptr
       pcd = (PCLIENTDATA) mp1;
@@ -89,16 +90,29 @@ switch (msg)
       // load the window position from the USER_INI profile
       fResult = READINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
       pcd->wd.swp.fl = SWP_MOVE | SWP_SIZE | SWP_ACTIVATE | SWP_SHOW;
+
+      // determine scale factor
+      if (pcd->wd.ulWindowScale)
+         {
+         ptlSize.x += (pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE;
+         ptlSize.y += (pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE;
+         }
+
       if (fResult)
          {
          pcd->wd.swp.hwnd = HWNDFRAME;
+         pcd->wd.swp.cx   = ptlSize.x;
+         pcd->wd.swp.cy   = ptlSize.y;
          WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
          }
       else
+         {
          WinSetWindowPos( HWNDFRAME, HWND_TOP,
                           WIDGET_INITIALPOS,
-                          WIDGET_DIMENSIONS,
+                          ptlSize.x, ptlSize.y,
                           pcd->wd.swp.fl);
+         }
+      WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
 
       // enable executable attributes
       PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
@@ -159,6 +173,27 @@ switch (msg)
             pcd->wd.fHideTasklistEntry = PmhIsTasklistEntryVisible( HWNDFRAME);
             PmhShowTasklistEntry( HWNDFRAME, !pcd->wd.fHideTasklistEntry);
             break;
+
+         case IDMEN_DOUBLESIZE:
+            {
+                     POINTL         ptlSize = {WIDGET_DIMENSIONS};
+
+            if (pcd->wd.ulWindowScale > 1)
+               pcd->wd.ulWindowScale = 1;
+            else
+               pcd->wd.ulWindowScale = 2;
+
+            // resize window
+            WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
+            pcd->wd.swp.hwnd = HWNDFRAME;
+            pcd->wd.swp.cx   = ptlSize.x + ((pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE);
+            pcd->wd.swp.cy   = ptlSize.y + ((pcd->wd.ulWindowScale - 1) * WIDGET_BITMAPSIZE);
+            WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
+
+            // WinInvalidateRect( hwnd, NULL, TRUE);
+            }
+            break;
+
 
          case IDMEN_EXIT:
             WinPostMsg( hwnd, WM_CLOSE, 0, 0);
@@ -282,6 +317,7 @@ switch (msg)
       ClientMaintainContextMenu( pcd, LONGFROMMP( mp2));
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_HIDETLENTRY, !PmhIsTasklistEntryVisible( HWNDFRAME));
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_STAYONTOP, pcd->wd.fStayOnTop);
+      SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_DOUBLESIZE, (pcd->wd.ulWindowScale > 1));
       break;
 
    // -----------------------------------------
@@ -312,4 +348,4 @@ switch (msg)
 
 return WinDefWindowProc( hwnd, msg, mp1, mp2);
 }
-
+ 

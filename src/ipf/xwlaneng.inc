@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.8 2004-06-27 21:51:21 cla Exp $
+.. $Id: xwlaneng.inc,v 1.9 2004-07-02 16:31:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -608,6 +608,8 @@ context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widg
   so that it is not hidden by any other window
 - [=IDT_IDMEN_HIDETLENTRY]
 = select this option, if the entry of the [=TITLE] is to be hidden witin the window list
+- [=IDT_IDMEN_DOUBLESIZE]
+= select this option, if the window of the [=TITLE] is to be displayed in double size
 
 .. ----------------------------------------
 .3 Compatibility with WifiState
@@ -674,6 +676,7 @@ _*New:*_
 .ul
 - the [=TITLE] executes DHCP configuration only if the TCP/IP interface does 
   not have the same IP address as after the last successful DHCP configuration.
+- the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in double size]
 
 _*Fixed:*_
 .ul
@@ -684,6 +687,7 @@ _*Fixed:*_
   - [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
   - [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
   - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
+  - [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in double size
 
 .. ----------------------------------------
 .3 Version 1.02

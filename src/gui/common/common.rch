@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.1 2004-06-21 20:39:20 warped Exp $
+* $Id: common.rch,v 1.2 2004-07-02 16:31:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -168,6 +168,7 @@
 #define IDMEN_WINDOWCFG                0x10E0
 #define IDMEN_STAYONTOP                0x10E1
 #define IDMEN_HIDETLENTRY              0x10E2
+#define IDMEN_DOUBLESIZE               0x10E3
 
 #define IDMEN_EXIT                     0x10F0
 
