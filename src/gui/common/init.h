@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.h,v 1.5 2004-10-31 23:04:52 cla Exp $
+* $Id: init.h,v 1.6 2004-12-01 20:57:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,7 +28,9 @@
 
 /* access macros for to read and write INIT data */
 #define READINITDATA(k,d)            ReadInitData( a, k, &d, sizeof( d))
+#define READINITDATAV(k,d)           ReadInitDataV( a, k, &d, sizeof( d))
 #define READINITDATAP(k,p,s)         ReadInitData( a, k, p, s)
+#define READINITDATAPV(k,p,s)        ReadInitDataV( a, k, p, s)
 #define READINITVALUE(k,d)           ReadInitValue( a, k, &d, sizeof( d))
 #define READINITVALUEP(k,p,s)        ReadInitValue( a, k, p, s)
 #define READINITSTRING(k,d)          ReadInitString( a, k, (PVOID)&d, sizeof( d))
@@ -59,6 +61,7 @@
 
 /* prototypes */
 BOOL ReadInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
+BOOL ReadInitDataV( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL ReadInitValue( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen);
 BOOL ReadInitString( PSZ pszApp, PSZ pszKey, PSZ pszString, ULONG ulBuflen);
 BOOL ReadIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex,

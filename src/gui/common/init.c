@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.5 2004-10-31 23:14:14 cla Exp $
+* $Id: init.c,v 1.6 2004-12-01 20:57:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,14 @@ BOOL ReadInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
 memset( pvData, 0, ulBuflen);
 return ReadExtInitData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen, TRUE);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL ReadInitDataV( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+{
+memset( pvData, 0, ulBuflen);
+return ReadExtInitData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen, FALSE);
 }
 
 // --------------------------------------------------------------------------
