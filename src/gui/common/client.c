@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.32 2004-10-27 09:39:34 cla Exp $
+* $Id: client.c,v 1.33 2004-10-27 10:21:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -346,7 +346,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static HEV _getExclusiveDriverAccess( PSZ pszDriverName)
+HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
 {
          HEV            hev = NULLHANDLE;
          APIRET         rc = NO_ERROR;
@@ -365,7 +365,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-// printf( "_getExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+// printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -405,6 +405,11 @@ if (hev)
    rc = DosCloseEventSem( hev);
 
 // printf( "_releaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
+}
+
+VOID ClientReleaseExclusiveDriverAccess( HEV hev)
+{
+_releaseExclusiveAccess( hev);
 }
 
 // --------------------------------------------------------------------------
@@ -634,7 +639,7 @@ do
       pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName, NULL, 0);
       pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
       if (pcd->fDriverInstalled)
-         pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
+         pcd->hevDriverAccess   = ClientGetExclusiveDriverAccess( pcd->pd.szDriverName);
       }
 
    if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
@@ -666,7 +671,7 @@ do
             continue;
 
          // try exclusive access
-         pcd->hevDriverAccess = _getExclusiveDriverAccess( pdc->szDriverName);
+         pcd->hevDriverAccess = ClientGetExclusiveDriverAccess( pdc->szDriverName);
          if (!pcd->hevDriverAccess)
             {
             WLanCloseDriver( pcd->hfileDriver);

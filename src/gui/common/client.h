@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.13 2004-10-26 22:23:42 cla Exp $
+* $Id: client.h,v 1.14 2004-10-27 10:21:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -140,6 +140,9 @@ typedef struct _CLIENTDATA {
 } CLIENTDATA, *PCLIENTDATA;
 
 // prototypes
+HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName);
+VOID ClientReleaseExclusiveDriverAccess( HEV hev);
+
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);
 
