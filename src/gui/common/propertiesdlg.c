@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.12 2004-11-01 21:29:38 cla Exp $
+* $Id: propertiesdlg.c,v 1.13 2004-11-01 22:49:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_DISABLEBROWSEBUTTON 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -173,6 +175,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
+      SETTEXTLIMIT( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
       break;
 
@@ -293,7 +296,11 @@ switch( SHORT1FROMMP( mp1))
       fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
       ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH, fEnableScripts);
       ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH, fEnableScripts);
+#if COMPILE_DISABLEBROWSEBUTTON
+      ENABLEWINDOW( hwnd, IDPBS_BROWSE, FALSE);
+#else
       ENABLEWINDOW( hwnd, IDPBS_BROWSE, fEnableScripts);
+#endif
       ENABLEWINDOW( hwnd, IDCHB_ASYNCSCRIPTS, fEnableScripts);
       }
       break; // case IDCHB_ENABLESCRIPTS:
@@ -375,10 +382,20 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
+      {
+               APIRET         rc = NO_ERROR;
+               CHAR           szScriptPath[ _MAX_PATH];
+
+
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, DEFAULT_ENABLESCRIPTS);
-//    SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
+
+      rc = PropertiesGetScriptPath( szScriptPath, sizeof( szScriptPath));
+      if (rc == NO_ERROR)
+         SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, szScriptPath);
+
       SETCHECKVALUE( hwnd, IDCHB_ASYNCSCRIPTS, DEFAULT_ASYNCSCRIPTS);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
+      }
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:

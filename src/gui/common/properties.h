@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.6 2004-11-01 21:34:10 cla Exp $
+* $Id: properties.h,v 1.7 2004-11-01 22:49:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -57,10 +57,10 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_ENABLESCRIPTS         TRUE
 #define DEFAULT_ASYNCSCRIPTS          FALSE
 
-
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);
 BOOL WriteProperties( PPROPERTIESDATA ppd);
+APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen);
 
 #endif // PROPERTIES_H
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.6 2004-11-01 21:29:38 cla Exp $
+* $Id: properties.c,v 1.7 2004-11-01 22:49:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -87,11 +87,51 @@ typedef struct _PROPERTIESDATA_1002 {
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } PROPERTIESDATA_1002, *PPROPERTIESDATA_1002;
 
+
+// --------------------------------------------------------------------------
+
+static APIRET _getDefaultPath( PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         HMODULE        hmod;
+         ULONG          ulObjNum;
+         ULONG          ulOffs;
+         CHAR           szDir[ _MAX_PATH];
+
+do
+   {
+   // check parm
+   if (!pszBuffer)
+      break;
+
+   // get name of executable -may be standalone executable or XCenter Widget
+   DosQueryModFromEIP( &hmod, &ulObjNum, sizeof( szDir), szDir, &ulOffs, (PVOID)_getDefaultPath);
+   DosQueryModuleName( hmod, sizeof( szDir), szDir);
+
+   // cut of executable name
+   *(strrchr( szDir, '\\')) = 0;
+
+   // check buffer
+   if (strlen( szDir) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szDir);
+
+   } while (FALSE);
+
+return rc;
+}
+
 // --------------------------------------------------------------------------
 
 BOOL ReadProperties( PPROPERTIESDATA ppd)
 {
          BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
          ULONG          ulSize;
          ULONG          ulVersion;
 
@@ -169,15 +209,7 @@ do
 #else
    if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
        (ppd->szScriptPath[ 0] == 0))
-      {
-               HMODULE        hmod;
-               ULONG          ulObjNum;
-               ULONG          ulOffs;
-
-      DosQueryModFromEIP( &hmod, &ulObjNum, sizeof( ppd->szScriptPath), ppd->szScriptPath, &ulOffs, (PVOID)ReadProperties);
-      DosQueryModuleName( hmod, sizeof( ppd->szScriptPath), ppd->szScriptPath);
-      strcpy( strrchr( ppd->szScriptPath, '\\'), "");
-      }
+      rc = PropertiesGetScriptPath( ppd->szScriptPath, sizeof(  ppd->szScriptPath));
 #endif
 
    if (!READINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts))
@@ -194,6 +226,14 @@ do
    fResult = TRUE;
 
    } while (FALSE);
+
+{
+         CHAR           szDir[ _MAX_PATH];
+         APIRET         rc = NO_ERROR;
+
+rc = PropertiesGetScriptPath( szDir, sizeof( szDir));
+printf( "%u: dir is: %s\n", rc, szDir);
+}
 
 return fResult;
 }
@@ -239,3 +279,36 @@ do
 return fResult;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+static   PSZ            pszSubdir = "\\xwlan\\script";
+
+do
+   {
+   // check parm
+   if (!pszBuffer)
+      break;
+
+   // first get base path
+   rc = _getDefaultPath( pszBuffer, ulBuflen);
+   if (rc != NO_ERROR)
+      break;
+
+   // check buffer
+   if (strlen( pszBuffer) + strlen( pszSubdir) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcat( pszBuffer, pszSubdir);
+
+   } while (FALSE);
+
+return rc;
+}
+ 
