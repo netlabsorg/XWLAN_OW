@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.8 2004-11-04 18:18:12 cla Exp $
+* $Id: selectdlg.c,v 1.9 2004-11-04 18:46:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -362,8 +362,16 @@ switch(msg)
                   ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, pdd.szProfileName);
                   SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
 
+                  // transfer profile data
                   DeleteProfile( szProfileName);
                   SaveProfile( pdd.szProfileName, &pdd.pd);
+
+                  if (fIsCurrentProfile)
+                     {
+                     // make new name of current profile known to caller
+                     // for to reload the profile under new name
+                     strcpy( psdd->szProfileName, pdd.szProfileName);
+                     }
                   }
 
                // if current profile has been changed, set flag
