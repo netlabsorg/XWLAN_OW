@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.12 2005-01-29 19:54:51 cla Exp $
+* $Id: statusbmpcnr.c,v 1.13 2005-01-30 13:36:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -89,9 +89,22 @@ static   CHAR           srResourceBuiltIn[ 256];
 
 // --------------------------------------------------------------------------
 
-static _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
-                                         ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
-                                         PSZ pszNewResource, PSTATUSBITMAPFILELIST psbflSource)
+static VOID _deInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
+{
+// remove all records from the container
+WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
+
+// remove details field info
+WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVEDETAILFIELDINFO, 0, MPFROM2SHORT( 0, CMA_FREE));
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+                                              ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
+                                              PSZ pszNewResource, PSTATUSBITMAPFILELIST psbflSource)
 {
          BOOL           fResult = FALSE;
          APIRET         rc;
@@ -500,9 +513,6 @@ switch (msg)
 
    case WM_INITDLG:
       {
-               ULONG          i;
-               PSZ           *ppszSource;
-               PSZ           *ppszTarget;
                ULONG          ulDefaultButton;
                LONG           lScreenX = WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
                CHAR           szHelpTitle[ 64];
@@ -562,24 +572,6 @@ switch (msg)
          WinSetMultWindowPos( hwndCtrl, &swp, 1);
          }
 
-      // fill container controls with current set
-      _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
-                                        psbd->psbflCurrent, NULL, NULL);
-
-
-      // copy old data to new strcuture
-      // NOTE. entries are strdup's !!!
-      for (i = 0, ppszSource = (PSZ*)psbd->psbflCurrent, ppszTarget = (PSZ*)psbd->psbflNew;
-           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
-           i++, ppszSource++, ppszTarget++)
-         {
-         *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
-         }
-
-      // fill container controls with new set, returns modified list !
-      _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
-                                        psbd->psbflNew, psbd->pszNewResource, psbd->psbflCurrent);
-
       // create help instance
       if (psbd->pszHelpLibrary)
          {
@@ -587,11 +579,15 @@ switch (msg)
          WtkCreateHelpInstance( hwnd, szHelpTitle, psbd->pszHelpLibrary);
          }
 
+      // center dialog
+      WtkCenterWindow( hwnd, HWND_DESKTOP, WTK_CENTERWINDOW_BOTH);
+
+      // execute undo
+      WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_UNDO), 0);
+
       // set focus to default pushbutton
       SETFOCUS( hwnd, IDPBS_APPLY);
 
-      // center dialog
-      WtkCenterWindow( hwnd, HWND_DESKTOP, WTK_CENTERWINDOW_BOTH);
 
       return (MRESULT) TRUE;
       }
@@ -712,12 +708,46 @@ switch (msg)
             WinDismissDlg( hwnd, DID_OK);
             break;
 
-         case IDPBS_CANCEL:
-            WinDismissDlg( hwnd, DID_CANCEL);
+         case IDPBS_UNDO:
+            {
+                     ULONG          i;
+                     PSZ           *ppszSource;
+                     PSZ           *ppszTarget;
+
+            // avoid flickering on update
+            ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, FALSE);
+            ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, FALSE);
+
+            // deinitialize 
+            _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET);
+            _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET);
+
+            // fill container controls with current set
+            _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
+                                              psbd->psbflCurrent, NULL, NULL);
+      
+      
+            // copy old data to new strcuture
+            // NOTE. entries are strdup's !!!
+            for (i = 0, ppszSource = (PSZ*)psbd->psbflCurrent, ppszTarget = (PSZ*)psbd->psbflNew;
+                 i < ENTRYCOUNT_STATUSBITMAPFILELIST;
+                 i++, ppszSource++, ppszTarget++)
+               {
+               *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
+               }
+      
+            // fill container controls with new set, returns modified list !
+            _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
+                                              psbd->psbflNew, psbd->pszNewResource, psbd->psbflCurrent);
+
+            // avoid flickering on update
+            ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, TRUE);
+            ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, TRUE);
+            }
             break;
 
          case IDPBS_DEFAULT:
-            WinDismissDlg( hwnd, DID_DEFAULT);
+
             break;
 
          case IDPBS_HELP:

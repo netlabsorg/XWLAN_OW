@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.dlg,v 1.4 2005-01-29 13:50:11 cla Exp $
+* $Id: statusbmpcnr.dlg,v 1.5 2005-01-30 13:36:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,9 +32,9 @@ BEGIN
     CONTAINER                                    IDCNR_CURRENTSET,       10,  20, 110, 97, CCS_SINGLESEL | WS_GROUP
     CONTAINER                                    IDCNR_NEWSET,          130,  20, 110, 97, CCS_MULTIPLESEL | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_APPLY,         IDPBS_APPLY,            10,   3,  40, 12
-    PUSHBUTTON          IDT_IDPBS_CANCEL,        IDPBS_CANCEL,           56,   3,  40, 12
-    PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,         102,   3,  40, 12
-    PUSHBUTTON          IDT_IDPBS_HELP,          IDPBS_HELP,            158,   3,  40, 12
+    PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          56,   3,  40, 12
+    PUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,            102,   3,  40, 12
+    PUSHBUTTON          IDT_IDPBS_HELP,          IDPBS_HELP,            148,   3,  40, 12
   END
 END
 
