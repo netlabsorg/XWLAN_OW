@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.17 2004-11-21 14:07:39 cla Exp $
+* $Id: drvtcp.c,v 1.18 2004-11-29 22:07:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,8 @@
  *   -qQUEUENAME = send notifications to \QUEUES\QUEUENAME
  */
 
-#define COMPILE_PRINTCOMMANDS     0
+#define COMPILE_PRINTCOMMANDS      0
+#define COMPILE_DETACHCLIENTDAEMON 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -156,7 +157,7 @@ do
    if (system( szCommand) == EOS2ERR)
       rc = _doserrno;
 
-   DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand));
+   DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand, rc));
 
 
    } while (FALSE);
@@ -249,6 +250,8 @@ do
    // give up current lease
    _executeCommand( "dhcpmon /l");
 
+   DosSleep( WAIT_DHCPCD_STARTSTOP);
+
    // terminate DHCP client
    _executeCommand( "dhcpmon /t");
 
@@ -297,11 +300,13 @@ do
      DosSleep( WAIT_DHCPCD_STARTSTOP);
      }
 
+#if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
    _executeCommand( "detach dhcpcd");
 
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
+#endif
 
    // request DHCP lease
    _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
