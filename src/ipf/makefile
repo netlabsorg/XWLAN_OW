@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2004-11-21 18:27:06 cla Exp $
+# $Id: makefile,v 1.3 2004-11-24 21:26:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -36,7 +36,12 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 !endif
 !endif
 
-INCLUDEDFILES=*$(NLS).inc title.inc common\*.$(NLS) ..\nls\common\common$(NLS).rch ..\ship\samples\xwlan*.cmd
+INCLUDEDFILES=
+*$(NLS).inc \
+title.inc \
+common\*.$(NLS) \
+..\nls\common\common$(NLS).rch \
+..\ship\xcenter\xwlan\script\samples\xwlan*.cmd
 
 # --- definitions for this makefile
 
