@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.16 2005-01-31 22:31:38 cla Exp $
+* $Id: statusbmpcnr.c,v 1.17 2005-02-01 21:45:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -712,22 +712,41 @@ switch (msg)
          case IDCMD_SELECTALL:
             {
                      ULONG          i;
+                     ULONG          ulRecordCount = 0;
+                     ULONG          ulSelectCount = 0;
+                     BOOL           fSelectAllRecords;
+
                      PBMPRECORDCORE pbrec;
-                     PBMPRECORDCORE pbrecSelected;
+                     PBMPRECORDCORE pbrecFirst;
 
             // get recordcore base pointer
-            pbrec = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
-                                                       0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
-            // get first selected record
-            pbrecSelected = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORDEMPHASIS, 
-                                                              MPFROMLONG( CMA_FIRST), 
-                                                              MPFROMLONG( CRA_SELECTED));
-            // (de)select all if (not) selected
+            pbrecFirst = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
+                                                            0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+            // check how many records are selected
+            pbrec = pbrecFirst;
             while (pbrec)
                {
-               WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_SETRECORDEMPHASIS, 
-                                  MPFROMP( pbrec), MPFROM2SHORT( (pbrecSelected == NULL), CRA_SELECTED));
+               // count the record
+               ulRecordCount++;
 
+               // count record as selected
+               if (pbrec->rec.flRecordAttr & CRA_SELECTED)
+                  ulSelectCount++;
+
+               // next record
+               pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord;
+               }
+
+            // (de)select all if (not) selected
+            fSelectAllRecords = (ulRecordCount != ulSelectCount);
+            pbrec = pbrecFirst;
+            while (pbrec)
+               {
+               // (re)set select emphasis
+               WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_SETRECORDEMPHASIS, 
+                                  MPFROMP( pbrec), MPFROM2SHORT( fSelectAllRecords, CRA_SELECTED));
+
+               // next record
                pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord;
                }
             }
