@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.44 2004-10-30 19:05:03 cla Exp $
+* $Id: client.c,v 1.45 2004-10-30 19:32:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -1896,6 +1896,7 @@ switch (ulTimerId)
       // configure IP interface if required
       if ((!CLIENT_SEARCHING( pcd)) &&
           (CLIENT_CARDDETECTED( pcd)) &&
+          (CLIENT_RADIOISACTIVE( pcd)) &&
           (pcd->fIpConfigPending))
          {
                   PROFILEDATA    pdTmp;
