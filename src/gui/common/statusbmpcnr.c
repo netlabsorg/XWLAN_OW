@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.17 2005-02-01 21:45:07 cla Exp $
+* $Id: statusbmpcnr.c,v 1.18 2005-02-01 22:01:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -148,6 +148,12 @@ do
    // check parms
    if (!hwndCnr)
       break;
+
+   // avoid flickering
+   ENABLEWINDOWUPDATE( hwnd, ulCnrId, FALSE);
+
+   // remove all items
+   _deInitializeBitmapContainer( hwnd, hmodResource, ulCnrId);
 
    // get presentation space
    hps = WinGetPS( hwnd);
@@ -346,6 +352,10 @@ do
 
    } while (FALSE);
 
+// reenable window update
+if (hwndCnr)
+   ENABLEWINDOWUPDATE( hwnd, ulCnrId, TRUE);
+
 // cleanup
 if (hps) WinReleasePS( hps);
 return fResult;
@@ -368,25 +378,12 @@ return _initializeBitmapContainer( hwnd, hmodResource,
 static VOID _resetBitmapContainers( HWND hwnd, HMODULE hmodResource,
                                     PSTATUSBITMAPFILELIST psbfl, PSZ pszNewResource)
 {
-
-// avoid flickering on update
-ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, FALSE);
-ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, FALSE);
-
-// deinitialize 
-_deInitializeBitmapContainer( hwnd, hmodResource, IDCNR_CURRENTSET);
-_deInitializeBitmapContainer( hwnd, hmodResource, IDCNR_NEWSET);
-
 // fill container controls with current set
 _initializeBitmapContainer( hwnd, hmodResource, IDCNR_CURRENTSET, psbfl, NULL, NULL);
 
 // fill container controls with new set, returns modified list !
 _initializeBitmapContainer( hwnd, hmodResource, IDCNR_NEWSET,
                                   NULL, pszNewResource, psbfl);
-
-// avoid flickering on update
-ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, TRUE);
-ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, TRUE);
 }
 
 
