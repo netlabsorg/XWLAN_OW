@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.31 2004-11-24 21:02:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.32 2004-11-24 21:29:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1229,7 +1229,7 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_CMD
 .fo off
-.textinclude ..\ship\samples\xwlancmd.cmd
+.textinclude xwlancmd.cmd
 .fo on
 
 .. ----------------------------------------
@@ -1237,6 +1237,6 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_REXX
 .fo off
-.textinclude ..\ship\samples\xwlanrx.cmd
+.textinclude xwlanrx.cmd
 .fo on
 

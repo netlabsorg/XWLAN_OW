@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.3 2004-11-24 21:26:24 cla Exp $
+# $Id: makefile,v 1.4 2004-11-24 21:29:12 cla Exp $
 #
 # ===========================================================================
 #
@@ -36,7 +36,7 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 !endif
 !endif
 
-INCLUDEDFILES=
+INCLUDEDFILES=\
 *$(NLS).inc \
 title.inc \
 common\*.$(NLS) \
@@ -70,7 +70,7 @@ PANEL=Wireless
 !endif
 
 # --- extend include path for bitmaps etc
-INCLUDE=common;..\diz;..\gui\common\bmp;$(INCLUDE)
+INCLUDE=common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\script\samples;$(INCLUDE)
 
 # --- generic pseudotargets
 
