@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.20 2004-11-30 20:11:59 cla Exp $
+* $Id: commondeu.rch,v 1.21 2004-12-01 23:55:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,10 @@
 
 #define EXTRAWIDTH_SELECTPRF       15
 #define EXTRAWIDTH_CONFIGMORETCPIP 15
+
+// define button width in subdialogs
+
+#define DIALOG_BUTTONWIDTH 60
 
 // ---------------- dialog resource strings for buttons used by all dialogs
 
