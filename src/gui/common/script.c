@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.2 2004-10-25 21:19:54 cla Exp $
+* $Id: script.c,v 1.3 2004-10-26 20:28:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -728,7 +728,7 @@ APIRET ExecuteScript( PSZ pszScriptPath, ULONG ulAction, PSZ pszVars)
          CHAR           szOutputFile[ _MAX_PATH];
          CHAR           szHeader[ 1024];
 
-static   PSZ            pszTimeStampMask = "\n\n%s on %04u/%02u/%02u %02u.%02u.%02u\n\n";
+static   PSZ            pszTimeStampMask = "\r\n\r\n%s on %04u/%02u/%02u %02u.%02u.%02u\r\n\r\n";
          DATETIME       dt;
 
 do
@@ -765,6 +765,7 @@ do
    // assemble logfile name
    sprintf( szInputFile, "%s\\%s.in", pszScriptPath, SCRIPT_STEM);
    sprintf( szOutputFile, "%s\\%s.log", pszScriptPath, SCRIPT_STEM);
+   strlwr( szOutputFile);
 
    // prepare header
    strlwr( szScriptFile);
