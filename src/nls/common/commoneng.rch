@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.6 2004-08-28 19:05:12 cla Exp $
+* $Id: commoneng.rch,v 1.7 2004-10-02 19:31:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,12 @@
 #define IDT_IDTXT_DEVVERSION                "Driver version"
 #define IDT_IDTXT_DEVCAP                    "Driver capabilities"
 
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
+#define IDT_IDGRP_RADIOSELECT               "Radio Properties"
+#define IDT_IDRBT_RADIOPROFILE              "Preserve setting from last shutdown"
+#define IDT_IDRBT_RADIOON                   "Activate radion on startup"
+#define IDT_IDRBT_RADIOOFF                  "Deactivate radio on startup"
+
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Connection Scan"
 #define IDT_IDGRP_CONNECTIONSCAN            "Connection Scan Properties"
 #define IDT_IDCHB_SCANONSTARTUP             "scan for connections on startup"
@@ -74,7 +80,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Selection of TCP/IP interface"
 #define IDT_IDTXT_IPINTERFACE               "TCP/IP interface to use"
-#define IDT_IDTXT_IPWARNING                 "Warning: when using IP configuration, no other " \
+#define IDT_IDTXT_IPWARNING                 "Warning: when using IP configuration within " __PROGNAME__ ", no other " \
                                             "TCP/IP interface than used by the selected "    \
                                             "Wireless LAN device must be specified!"
 

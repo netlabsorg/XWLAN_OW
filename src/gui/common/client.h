@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.6 2004-07-19 20:03:03 cla Exp $
+* $Id: client.h,v 1.7 2004-10-02 19:31:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,11 @@
 #define RANGE_MAX_SCANRETRIES   3600
 
 
+// values for PROPERTIESDATA.ulEnableRadioOnStartup
+#define RADIO_USESAVEDVALUE    0
+#define RADIO_ENABLEONSTARTUP  1
+#define RADIO_DISABLEONSTARTUP 2
+
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget
 typedef struct _WINDATA {
@@ -80,7 +85,7 @@ typedef struct _WINDATA {
 
 // make sure to increase version number if
 // structure for properties data gets modified
-#define VERSION_PROPERTIESDATA       0x1001
+#define VERSION_PROPERTIESDATA       0x1002
 typedef struct _PROPERTIESDATA {
          ULONG          ulVersion;
          BOOL           fEnableProfileErrorBeep;
@@ -90,6 +95,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fScanProfilesOnReinsertion;
          ULONG          ulScanIntervalSeconds;
          ULONG          ulScanRetries;
+         ULONG          ulEnableRadioOnStartup;
          ULONG          ulActionMB1DBL;
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.6 2004-08-28 19:05:10 cla Exp $
+* $Id: common.rch,v 1.7 2004-10-02 19:31:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,6 +58,12 @@
 
 #define IDDLG_PROPERTIES               0x3000
 #define IDNBK_PROPERTIES               0x3001
+
+#define IDDLG_PROPERTIES_PAGERADIO     0x3080
+#define IDGRP_RADIOSELECT              0x3081
+#define IDRBT_RADIOPROFILE             0x3082
+#define IDRBT_RADIOON                  0x3083
+#define IDRBT_RADIOOFF                 0x3084
 
 #define IDDLG_PROPERTIES_PAGESCAN      0x3100
 #define IDGRP_CONNECTIONSCAN           0x3101

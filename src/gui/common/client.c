@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.15 2004-08-22 18:27:44 cla Exp $
+* $Id: client.c,v 1.16 2004-10-02 19:31:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -602,7 +602,25 @@ do
 
    // en/disable radio
    if (pcd->fRadioControlable)
+      {
+      switch (pcd->pd.ulEnableRadioOnStartup)
+         {
+         default:
+         case RADIO_USESAVEDVALUE:
+            // don't modify !
+            break;
+
+         case RADIO_ENABLEONSTARTUP:
+            pcd->pd.fEnableRadio = TRUE;
+            break;
+
+         case RADIO_DISABLEONSTARTUP:
+            pcd->pd.fEnableRadio = FALSE;
+            break;
+         }
+
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
+      }
 
    } while (FALSE);
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.19 2004-09-01 19:41:07 cla Exp $
+.. $Id: xwlaneng.inc,v 1.20 2004-10-02 19:31:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -201,6 +201,23 @@ The [=TITLE] supports the following mouse actions:
 The properties notebook of the [=TITLE]
 contains the following pages:
 .su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGERADIO]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGERADIO
+.res 99
+.
+This page of the [=TITLE] properties notebook
+determines the radio properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDRBT_RADIOPROFILE]
+= select this option to let [=TITLE] activate radio only if
+  it was active during last shutdown of the program
+- [=IDT_IDRBT_RADIOON]
+= select this option to let the [=TITLE] always activate radio during startup of the program
+- [=IDT_IDRBT_RADIOOFF]
+= select this option to let the [=TITLE] always deactivate radio during startup of the program
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.7 2004-08-28 19:05:12 cla Exp $
+* $Id: commondeu.rch,v 1.8 2004-10-02 19:31:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,12 @@
 #define IDT_IDTXT_DEVVERSION                "Treiberversion"
 #define IDT_IDTXT_DEVCAP                    "Treiberfunktionen"
 
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Funk"
+#define IDT_IDGRP_RADIOSELECT               "Einstellungen fÅr Funk"
+#define IDT_IDRBT_RADIOPROFILE              "letzte Einstellung beibehalten"
+#define IDT_IDRBT_RADIOON                   "Bei Start aktivieren"
+#define IDT_IDRBT_RADIOOFF                  "Bei Start deaktivieren"
+
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Verbindungssuche"
 #define IDT_IDGRP_CONNECTIONSCAN            "Einstellungen fÅr Verbindungssuche"
 #define IDT_IDCHB_SCANONSTARTUP             "Verbindungssuche bei Start"
@@ -74,7 +80,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIPSELECT               "Auswahl der TCP/IP-Schnittstelle"
 #define IDT_IDTXT_IPINTERFACE               "Zu verwendende TCP/IP-Schnittstelle"
-#define IDT_IDTXT_IPWARNING                 "Warnung: Wenn die TCP/IP-Konfiguration verwendet wird, " \
+#define IDT_IDTXT_IPWARNING                 "Warnung: Wenn in " __PROGNAME__ " die TCP/IP-Konfiguration verwendet wird, " \
                                             "darf keine andere TCP/IP-Schnittstelle ausgewÑhlt werden als diese, " \
                                             "die von der Wireless LAN-Einheit verwendet wird!"
 

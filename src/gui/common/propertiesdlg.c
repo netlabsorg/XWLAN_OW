@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.1 2004-06-21 20:39:24 warped Exp $
+* $Id: propertiesdlg.c,v 1.2 2004-10-02 19:31:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -190,6 +190,12 @@ static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
 switch( SHORT1FROMMP( mp1))
    {
 
+   case IDRBT_RADIOPROFILE:
+   case IDRBT_RADIOON:
+   case IDRBT_RADIOOFF:
+      psdd->pd.ulEnableRadioOnStartup = (SHORT1FROMMP( mp1) - IDRBT_RADIOPROFILE);
+      break;
+
    case IDPBS_MOREINFO:
       ClientLoadInfFile( psdd->pszInfLibrary);
       break;
@@ -297,6 +303,11 @@ static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
 
 switch (ulWindowId)
    {
+   case IDDLG_PROPERTIES_PAGERADIO:
+      SETCHECKVALUE( hwnd, IDRBT_RADIOPROFILE, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_RADIOPROFILE);
+      break;
+
    case IDDLG_PROPERTIES_PAGESCAN:
       SETCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP,  DEFAULT_SCANONSTARTUP);
       SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, DEFAULT_SCANONREINSERT);
@@ -334,6 +345,11 @@ static VOID _restoreGuiValues( HWND hwnd, PVOID pvData)
 ulWindowId =  WINDOWID( hwnd);
 switch (ulWindowId)
    {
+   case IDDLG_PROPERTIES_PAGERADIO:
+      SETCHECKVALUE( hwnd, IDRBT_RADIOPROFILE + psdd->pd.ulEnableRadioOnStartup, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_RADIOPROFILE + psdd->pd.ulEnableRadioOnStartup);
+      break;
+
    case IDDLG_PROPERTIES_PAGESCAN:
       SETCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP,  psdd->pd.fScanProfilesOnStartup);
       SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, psdd->pd.fScanProfilesOnReinsertion);
@@ -375,13 +391,15 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
 
          ULONG          ulIpInterfaceTmp;
          CHAR           szHelpTitle[ 64];
-static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGESCAN,
+static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
+                                        IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGETCPIP,
                                         IDDLG_PROPERTIES_PAGEERROR,
                                         IDDLG_PROPERTIES_PAGEINFO};
-static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGESCAN,
+static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
+                                        IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGETCPIP,

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.17 2004-09-01 19:41:06 cla Exp $
+.. $Id: xwlandeu.inc,v 1.18 2004-10-02 19:31:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -204,6 +204,25 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
 Das Eigenschaften-Notizbuch des [=TITLE]s
 enthÑlt die folgenden Seiten:
 .su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGERADIO]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGERADIO
+.res 99
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Funkeigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDRBT_RADIOPROFILE]
+= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart nur dann aktiviert,
+  wenn er zum Zeitpunkt des letzten Programmendes aktiviert war
+- [=IDT_IDRBT_RADIOON]
+= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
+  immer aktiviert
+- [=IDT_IDRBT_RADIOOFF]
+= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
+  immer deaktiviert
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
