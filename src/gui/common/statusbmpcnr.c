@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.13 2005-01-30 13:36:00 cla Exp $
+* $Id: statusbmpcnr.c,v 1.14 2005-01-30 22:22:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,8 +48,9 @@ typedef struct _STATBMPDLG {
    HMODULE        hmodResource;
    HPOINTER       hptrSysIcon;
    PSZ            pszHelpLibrary;
-   PSTATUSBITMAPFILELIST psbflCurrent;
    PSZ            pszNewResource;
+   PSTATUSBITMAPFILELIST psbflOriginal;
+   PSTATUSBITMAPFILELIST psbflCurrent;
    PSTATUSBITMAPFILELIST psbflNew;
    // control part
    BOOL           fScrollActive;
@@ -102,7 +103,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static BOOL _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+static BOOL _initializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
                                               ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
                                               PSZ pszNewResource, PSTATUSBITMAPFILELIST psbflSource)
 {
@@ -113,8 +114,8 @@ static BOOL _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
          ULONG          i;
 
 
-         PSZ           *ppszBitmapFile;
-         PSZ           *ppszBitmapFileSource;
+         PSZ            pszBitmapFile;
+         PSZ            pszBitmapFileSource;
          ULONG          ulActualColumnCount = (pszNewResource) ? CNR_COLUMNS_COUNT - 1 : CNR_COLUMNS_COUNT;
 
          PRECORDCORE    prec;
@@ -129,8 +130,7 @@ static BOOL _statusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
 do
    {
    // check parms
-   if ((!psbfl) ||
-       (!hwndCnr))
+   if (!hwndCnr)
       break;
 
    // get presentation space
@@ -162,16 +162,17 @@ do
       break;
 
    // setup record data
-   for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl;
+   for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (psbfl) ? (PSZ)psbfl : "";
         i < STATUS_NAMECOUNT;
-        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, ppszBitmapFile++)
+        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, 
+        pszBitmapFile = (psbfl) ? (pszBitmapFile + _MAX_PATH) : "")
       {
       // everything readonly
       pbrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
 
       // provide the data
       pbrec->pszDescription = aszDescription[ i];
-      pbrec->pszFile        = *ppszBitmapFile;
+      pbrec->pszFile        = pszBitmapFile;
 
       // use file of new resource, if directory is given
       if (pszNewResource)
@@ -193,17 +194,11 @@ do
 
             // show that we loaded the internal bitmap
             pbrec->pszFile = 0;
-
-            if (*ppszBitmapFile)
-               {
-               free( *ppszBitmapFile);
-               *ppszBitmapFile = NULL;
-               }
-
+            *pszBitmapFile = 0;
             }
 
       // for the "current images container" adjust the filename
-      if ((!pszNewResource) && (!pbrec->pszFile))
+      if ((!pszNewResource) && (!*pbrec->pszFile))
          pbrec->pszFile = srResourceBuiltIn;
 
       // when no bitmap was loaded ...
@@ -213,35 +208,23 @@ do
          pbrec->pszFile = "";
 
          if (pszNewResource)
-            {
             // ... wipe out the entry in the status bitmap file list
-            if (*ppszBitmapFile)
-               free( *ppszBitmapFile);
-            *ppszBitmapFile = NULL;
-            }
-         }
-      else
-         {
-         // ... wipe out the entry in the status bitmap file list
-         if (pszNewResource)
-            {
-            if (*ppszBitmapFile)
-               free( *ppszBitmapFile);
-
-            *ppszBitmapFile = (pbrec->pszFile) ? strdup( pbrec->pszFile) : NULL;
-            }
+            *pszBitmapFile = 0;
          }
 
       // in "new" container set selected on by default
-      if ((*ppszBitmapFile) && (pszNewResource) && (psbflSource))
+      // if filename is not equal to active one
+      if ((pszNewResource) && (psbflSource))
          {
-         ppszBitmapFileSource = (PSZ*)psbflSource + i;
+         pszBitmapFileSource = (PSZ)psbflSource + (i * _MAX_PATH);
 
-         if ((!*ppszBitmapFileSource) || (stricmp( *ppszBitmapFile, *ppszBitmapFileSource)))
+         if ((!pbrec->pszFile)  || 
+             (!*pbrec->pszFile) ||
+             (stricmp( pbrec->pszFile, pszBitmapFileSource)))
             pbrec->rec.flRecordAttr |= CRA_SELECTED;
          }
 
-      } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbfl; ...
+      } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (PSZ)psbfl; ...
 
 
    // pass records to container
@@ -360,9 +343,36 @@ BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
                                       ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl)
 {
 
-return _statusInitializeBitmapContainer( hwnd, hmodResource,
+return _initializeBitmapContainer( hwnd, hmodResource,
                                          ulCnrId, psbfl, NULL, NULL);
 }
+
+// --------------------------------------------------------------------------
+
+static VOID _resetBitmapContainers( HWND hwnd, HMODULE hmodResource,
+                                    PSTATUSBITMAPFILELIST psbfl, PSZ pszNewResource)
+{
+
+// avoid flickering on update
+ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, FALSE);
+ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, FALSE);
+
+// deinitialize 
+_deInitializeBitmapContainer( hwnd, hmodResource, IDCNR_CURRENTSET);
+_deInitializeBitmapContainer( hwnd, hmodResource, IDCNR_NEWSET);
+
+// fill container controls with current set
+_initializeBitmapContainer( hwnd, hmodResource, IDCNR_CURRENTSET, psbfl, NULL, NULL);
+
+// fill container controls with new set, returns modified list !
+_initializeBitmapContainer( hwnd, hmodResource, IDCNR_NEWSET,
+                                  NULL, pszNewResource, psbfl);
+
+// avoid flickering on update
+ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, TRUE);
+ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, TRUE);
+}
+
 
 // --------------------------------------------------------------------------
 
@@ -582,7 +592,7 @@ switch (msg)
       // center dialog
       WtkCenterWindow( hwnd, HWND_DESKTOP, WTK_CENTERWINDOW_BOTH);
 
-      // execute undo
+      // execute undo, use current data
       WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_UNDO), 0);
 
       // set focus to default pushbutton
@@ -678,76 +688,40 @@ switch (msg)
          {
          case IDPBS_APPLY:
             {
-                  PSZ           *ppszBitmapFile;
                   ULONG         i;
-
                   PRECORDCORE    prec;
                   PBMPRECORDCORE pbrec;
+                  PSZ            pszSource;
+                  PSZ            pszTarget;
 
             // get recordcore base pointer
             prec = WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
 
-
-            // check all records, make sure only the selected ones
+            // check all records, transfwe
             // are passed back
-            for (i = 0, pbrec = (PBMPRECORDCORE) prec, ppszBitmapFile = (PSZ*)psbd->psbflNew;
+            for (i = 0, pbrec = (PBMPRECORDCORE) prec,
+                    pszTarget = (PSZ)psbd->psbflNew;
                  i < STATUS_NAMECOUNT;
-                 i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, ppszBitmapFile++)
+                 i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord,
+                    pszTarget += _MAX_PATH)
                {
-
-               if (!RECORDATTR_SELECTED)
-                  {
-                  // ... wipe out the entry in the status bitmap file list
-                  if (*ppszBitmapFile)
-                     free( *ppszBitmapFile);
-                  *ppszBitmapFile = NULL;
-                  }
+               if (RECORDATTR_SELECTED)
+                  strcpy( pszTarget, pbrec->pszFile);
                }
 
+            // show updated containers
+            _resetBitmapContainers( hwnd, psbd->hmodResource, psbd->psbflNew, psbd->pszNewResource);
             }
-            WinDismissDlg( hwnd, DID_OK);
             break;
 
          case IDPBS_UNDO:
-            {
-                     ULONG          i;
-                     PSZ           *ppszSource;
-                     PSZ           *ppszTarget;
-
-            // avoid flickering on update
-            ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, FALSE);
-            ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, FALSE);
-
-            // deinitialize 
-            _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET);
-            _deInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET);
-
-            // fill container controls with current set
-            _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
-                                              psbd->psbflCurrent, NULL, NULL);
-      
-      
-            // copy old data to new strcuture
-            // NOTE. entries are strdup's !!!
-            for (i = 0, ppszSource = (PSZ*)psbd->psbflCurrent, ppszTarget = (PSZ*)psbd->psbflNew;
-                 i < ENTRYCOUNT_STATUSBITMAPFILELIST;
-                 i++, ppszSource++, ppszTarget++)
-               {
-               *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
-               }
-      
-            // fill container controls with new set, returns modified list !
-            _statusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
-                                              psbd->psbflNew, psbd->pszNewResource, psbd->psbflCurrent);
-
-            // avoid flickering on update
-            ENABLEWINDOWUPDATE( hwnd, IDCNR_CURRENTSET, TRUE);
-            ENABLEWINDOWUPDATE( hwnd, IDCNR_NEWSET, TRUE);
-            }
+            memcpy( psbd->psbflNew, psbd->psbflCurrent, sizeof( STATUSBITMAPFILELIST));
+            _resetBitmapContainers( hwnd, psbd->hmodResource, psbd->psbflNew, psbd->pszNewResource);
             break;
 
          case IDPBS_DEFAULT:
-
+            memset( psbd->psbflNew, 0, sizeof( STATUSBITMAPFILELIST));
+            _resetBitmapContainers( hwnd, psbd->hmodResource, psbd->psbflNew, psbd->pszNewResource);
             break;
 
          case IDPBS_HELP:
@@ -760,6 +734,7 @@ switch (msg)
       break; // case WM_COMMAND:
 
    // -------------------------------
+
 
    case WM_DRAWITEM:
       return StatusDrawBitmapItem( hwnd, mp1, mp2, (LONGFROMMP( mp1) == IDCNR_NEWSET));
@@ -823,4 +798,4 @@ do
 // cleanup
 return ulResult;
 }
-  
+   

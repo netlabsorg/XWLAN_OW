@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.15 2005-01-24 21:16:42 cla Exp $
+* $Id: properties.c,v 1.16 2005-01-30 22:22:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -224,7 +224,10 @@ do
    READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
 
 #ifdef DEBUG
-   strcpy( ppd->szScriptPath, getenv( "TMP"));
+{
+         PSZ            pszTmp = getenv( "TMP");
+   strcpy( ppd->szScriptPath, (pszTmp) ? pszTmp : "");
+}
 #else
    if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
        (ppd->szScriptPath[ 0] == 0))
@@ -246,23 +249,21 @@ do
    // different handling for bitmap source files
    // memory to be allocated !
 
-#define READFILESETTING(k,s) if (READINITSTRING( k, szFile)) s = strdup( szFile)
-
-   READFILESETTING( INI_KEYNAME_BMP_CONNNONE,     ppd->sbfl.pszBmpFileNotConnected);
-   READFILESETTING( INI_KEYNAME_BMP_CONN20,       ppd->sbfl.pszBmpFileConnected20);
-   READFILESETTING( INI_KEYNAME_BMP_CONN40,       ppd->sbfl.pszBmpFileConnected40);
-   READFILESETTING( INI_KEYNAME_BMP_CONN60,       ppd->sbfl.pszBmpFileConnected60);
-   READFILESETTING( INI_KEYNAME_BMP_CONN80,       ppd->sbfl.pszBmpFileConnected80);
-   READFILESETTING( INI_KEYNAME_BMP_CONN100,      ppd->sbfl.pszBmpFileConnected100);
-   READFILESETTING( INI_KEYNAME_BMP_NOCARD,       ppd->sbfl.pszBmpFileNoCard);
-   READFILESETTING( INI_KEYNAME_BMP_NODRIVER,     ppd->sbfl.pszBmpFileNoDriver);
-   READFILESETTING( INI_KEYNAME_BMP_DISABLED,     ppd->sbfl.pszBmpFileDisabled);
-   READFILESETTING( INI_KEYNAME_BMP_SEARCHING,    ppd->sbfl.pszBmpFileSearching);
-   READFILESETTING( INI_KEYNAME_BMP_SCANNING,     ppd->sbfl.pszBmpFileScanning);
-   READFILESETTING( INI_KEYNAME_BMP_CONFIGURING,  ppd->sbfl.pszBmpFileConfiguring);
-   READFILESETTING( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.pszBmpFileNoDataAccess);
-   READFILESETTING( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.pszBmpFileIpDisabled);
-   READFILESETTING( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.pszBmpFileScript);
+   READINITSTRING( INI_KEYNAME_BMP_CONNNONE,     ppd->sbfl.szBmpFileNotConnected);
+   READINITSTRING( INI_KEYNAME_BMP_CONN20,       ppd->sbfl.szBmpFileConnected20);
+   READINITSTRING( INI_KEYNAME_BMP_CONN40,       ppd->sbfl.szBmpFileConnected40);
+   READINITSTRING( INI_KEYNAME_BMP_CONN60,       ppd->sbfl.szBmpFileConnected60);
+   READINITSTRING( INI_KEYNAME_BMP_CONN80,       ppd->sbfl.szBmpFileConnected80);
+   READINITSTRING( INI_KEYNAME_BMP_CONN100,      ppd->sbfl.szBmpFileConnected100);
+   READINITSTRING( INI_KEYNAME_BMP_NOCARD,       ppd->sbfl.szBmpFileNoCard);
+   READINITSTRING( INI_KEYNAME_BMP_NODRIVER,     ppd->sbfl.szBmpFileNoDriver);
+   READINITSTRING( INI_KEYNAME_BMP_DISABLED,     ppd->sbfl.szBmpFileDisabled);
+   READINITSTRING( INI_KEYNAME_BMP_SEARCHING,    ppd->sbfl.szBmpFileSearching);
+   READINITSTRING( INI_KEYNAME_BMP_SCANNING,     ppd->sbfl.szBmpFileScanning);
+   READINITSTRING( INI_KEYNAME_BMP_CONFIGURING,  ppd->sbfl.szBmpFileConfiguring);
+   READINITSTRING( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.szBmpFileNoDataAccess);
+   READINITSTRING( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.szBmpFileIpDisabled);
+   READINITSTRING( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
 
    // ------------------------------------------------------------------------------
 
@@ -312,21 +313,24 @@ do
    WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts);
    WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,     ppd->ulBitmapStyle);
 
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONNNONE,     ppd->sbfl.pszBmpFileNotConnected);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONN20,       ppd->sbfl.pszBmpFileConnected20);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONN40,       ppd->sbfl.pszBmpFileConnected40);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONN60,       ppd->sbfl.pszBmpFileConnected60);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONN80,       ppd->sbfl.pszBmpFileConnected80);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONN100,      ppd->sbfl.pszBmpFileConnected100);
-   WRITEINITSTRING( INI_KEYNAME_BMP_NOCARD,       ppd->sbfl.pszBmpFileNoCard);
-   WRITEINITSTRING( INI_KEYNAME_BMP_NODRIVER,     ppd->sbfl.pszBmpFileNoDriver);
-   WRITEINITSTRING( INI_KEYNAME_BMP_DISABLED,     ppd->sbfl.pszBmpFileDisabled);
-   WRITEINITSTRING( INI_KEYNAME_BMP_SEARCHING,    ppd->sbfl.pszBmpFileSearching);
-   WRITEINITSTRING( INI_KEYNAME_BMP_SCANNING,     ppd->sbfl.pszBmpFileScanning);
-   WRITEINITSTRING( INI_KEYNAME_BMP_CONFIGURING,  ppd->sbfl.pszBmpFileConfiguring);
-   WRITEINITSTRING( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.pszBmpFileNoDataAccess);
-   WRITEINITSTRING( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.pszBmpFileIpDisabled);
-   WRITEINITSTRING( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.pszBmpFileScript);
+
+#define WRITEINITSTRINGNOTEMPTY(k,v) if (strlen( v)) WRITEINITSTRING(k,v); else DELETEINITDATA(k,v)
+
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONNNONE,     ppd->sbfl.szBmpFileNotConnected);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN20,       ppd->sbfl.szBmpFileConnected20);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN40,       ppd->sbfl.szBmpFileConnected40);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN60,       ppd->sbfl.szBmpFileConnected60);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN80,       ppd->sbfl.szBmpFileConnected80);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN100,      ppd->sbfl.szBmpFileConnected100);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NOCARD,       ppd->sbfl.szBmpFileNoCard);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODRIVER,     ppd->sbfl.szBmpFileNoDriver);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_DISABLED,     ppd->sbfl.szBmpFileDisabled);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SEARCHING,    ppd->sbfl.szBmpFileSearching);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCANNING,     ppd->sbfl.szBmpFileScanning);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONFIGURING,  ppd->sbfl.szBmpFileConfiguring);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.szBmpFileNoDataAccess);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.szBmpFileIpDisabled);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
 
    fResult = TRUE;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.14 2005-01-25 22:58:01 cla Exp $
+* $Id: status.h,v 1.15 2005-01-30 22:22:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,25 +77,25 @@
                                  NAME_STATUSBITMAPID_SCRIPT}
 
 typedef struct _STATUSBITMAPFILELIST {
-  PSZ            pszBmpFileNotConnected;
-  PSZ            pszBmpFileConnected20;
-  PSZ            pszBmpFileConnected40;
-  PSZ            pszBmpFileConnected60;
-  PSZ            pszBmpFileConnected80;
-  PSZ            pszBmpFileConnected100;
-  PSZ            pszBmpFileNoCard;
-  PSZ            pszBmpFileNoDriver;
-  PSZ            pszBmpFileDisabled;
-  PSZ            pszBmpFileSearching;
-  PSZ            pszBmpFileScanning;
-  PSZ            pszBmpFileConfiguring;
-  PSZ            pszBmpFileNoDataAccess;
-  PSZ            pszBmpFileIpDisabled;
-  PSZ            pszBmpFileScript;
+  CHAR           szBmpFileNotConnected[ _MAX_PATH];
+  CHAR           szBmpFileConnected20[ _MAX_PATH];
+  CHAR           szBmpFileConnected40[ _MAX_PATH];
+  CHAR           szBmpFileConnected60[ _MAX_PATH];
+  CHAR           szBmpFileConnected80[ _MAX_PATH];
+  CHAR           szBmpFileConnected100[ _MAX_PATH];
+  CHAR           szBmpFileNoCard[ _MAX_PATH];
+  CHAR           szBmpFileNoDriver[ _MAX_PATH];
+  CHAR           szBmpFileDisabled[ _MAX_PATH];
+  CHAR           szBmpFileSearching[ _MAX_PATH];
+  CHAR           szBmpFileScanning[ _MAX_PATH];
+  CHAR           szBmpFileConfiguring[ _MAX_PATH];
+  CHAR           szBmpFileNoDataAccess[ _MAX_PATH];
+  CHAR           szBmpFileIpDisabled[ _MAX_PATH];
+  CHAR           szBmpFileScript[ _MAX_PATH];
 } STATUSBITMAPFILELIST, *PSTATUSBITMAPFILELIST;
 
 #define ENTRYCOUNT_STATUSBITMAPFILELIST \
-   (sizeof( STATUSBITMAPFILELIST) / sizeof( PSZ))
+   (sizeof( STATUSBITMAPFILELIST) / _MAX_PATH)
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
 BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.90 2005-01-29 18:09:03 cla Exp $
+* $Id: client.c,v 1.91 2005-01-30 22:22:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -242,8 +242,8 @@ static VOID _changeDisplayBitmaps( HWND hwnd, PCLIENTDATA pcd, PSTATUSBITMAPFILE
 {
          WIDGETDIMENSIONS wd;
          ULONG          i;
-         PSZ           *ppszSource;
-         PSZ           *ppszTarget;
+         PSZ            pszSource;
+         PSZ            pszTarget;
 
 do
    {
@@ -254,40 +254,12 @@ do
    // release old bitmaps
    ReleaseStatusResources();
 
-
    // transfer bitmaps
    if (psbfl)
-      {
-      for (i = 0, ppszSource = (PSZ*)psbfl, ppszTarget = (PSZ*)&pcd->pd.sbfl;
-           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
-           i++, ppszSource++, ppszTarget++)
-         {
-         if (!*ppszSource)
-            continue;
-
-         if (*ppszTarget)
-            {
-            free( *ppszTarget);
-            *ppszTarget = NULL;
-            }
-   
-         *ppszTarget = (*ppszSource) ? strdup( *ppszSource) : NULL;
-         }
-      }
+      memcpy( &pcd->pd.sbfl, (PSZ)psbfl, sizeof( STATUSBITMAPFILELIST));
    // reset all bitmaps to default
    else
-      {
-      for (i = 0, ppszTarget = (PSZ*)&pcd->pd.sbfl;
-           i < ENTRYCOUNT_STATUSBITMAPFILELIST;
-           i++, ppszTarget++)
-         {
-         if (*ppszTarget)
-            {
-            free( *ppszTarget);
-            *ppszTarget = NULL;
-            }
-         }
-      }
+      memset( &pcd->pd.sbfl, 0, sizeof( STATUSBITMAPFILELIST));
 
    // reload bitmaps
    ClientDetermineWidgetDimensions( pcd, &wd);
@@ -2571,7 +2543,7 @@ do
 
    // determine WEP encryption level
    szWep[ 0] = 0;
-   if (pcd->usEncType != WLAN_ENC_DISABLED)
+   if ((pcd->fDriverInstalled) && (pcd->usEncType != WLAN_ENC_DISABLED))
       {
       sprintf( szWep,
                "%s - %u\r",
@@ -2890,31 +2862,7 @@ do
                                          pcd->hptrSysIcon, pcd->szHelpLibrary,
                                          &pcd->pd.sbfl, pszSource, &sbflNew);
 
-   switch (ulResult)
-      {
-      case DID_OK:
-         _changeDisplayBitmaps( pcd->hwnd, pcd, &sbflNew);
-         break;
-
-      case DID_CANCEL:
-         break;
-
-      case DID_DEFAULT:
-         _changeDisplayBitmaps( pcd->hwnd, pcd, NULL);
-         break;
-      }
-
-   // clean structure
-   for (i = 0, ppszFile = (PSZ*)&sbflNew;
-        i < ENTRYCOUNT_STATUSBITMAPFILELIST;
-        i++, ppszFile++)
-      {
-      if (*ppszFile)
-         {
-         free( *ppszFile);
-         *ppszFile = NULL;
-         }
-      }
+   _changeDisplayBitmaps( pcd->hwnd, pcd, &sbflNew);
 
    // done
    fResult = TRUE;

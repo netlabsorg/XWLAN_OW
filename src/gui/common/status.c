@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.11 2005-01-26 21:47:31 cla Exp $
+* $Id: status.c,v 1.12 2005-01-30 22:22:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -224,12 +224,14 @@ BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl, ULONG
          APIRET         rc = NO_ERROR;
 
          ULONG          i;
-         PSZ           *ppszBitmapResourceFile;
+         PSZ            pszBitmapResourceFile;
          HBITMAP        hbmp16 = NULLHANDLE;
          HBITMAP        hbmp20 = NULLHANDLE;
 
          PHBITMAP       phbmPreferred;
          PHBITMAP       phbmOther;
+
+         PBYTE          pbMaxData;
 
 do
    {
@@ -262,26 +264,26 @@ do
       ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
 
    // load resources
-   for (i = 0, ppszBitmapResourceFile = (PSZ*)psbfl;
+   pbMaxData = (PBYTE)psbfl + sizeof( STATUSBITMAPFILELIST);
+   for (i = 0, pszBitmapResourceFile = (PSZ)psbfl;
         ((i < STATUS_BITMAPCOUNT) && (i <= STATUS_NAMECOUNT));
-        i++, ppszBitmapResourceFile++)
+        i++, pszBitmapResourceFile += _MAX_PATH)
       {
+
+      if (pszBitmapResourceFile > pbMaxData)
+         break;
+
       // load the bitmaps, either stored ones ... 
       if (!LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
-                                 *ppszBitmapResourceFile, &hbmp16, &hbmp20, FALSE))
+                                 pszBitmapResourceFile, &hbmp16, &hbmp20, FALSE))
          {
          // or default ones
          LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
                                NULL, &hbmp16, &hbmp20, FALSE);
                                
          // delete filename of profile
-         if (*ppszBitmapResourceFile)
-            {
-            free( *ppszBitmapResourceFile);
-            *ppszBitmapResourceFile = NULL;
-            }
+         *pszBitmapResourceFile = 0;
          }
-
 
       // select preferred size
       phbmPreferred = (ulBitmapSize == 16) ? &hbmp16 : &hbmp20;
