@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.29 2005-02-20 18:31:41 cla Exp $
+* $Id: propertiesdlg.c,v 1.30 2005-02-25 21:25:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEBROWSEBUTTON 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -378,18 +376,32 @@ switch( SHORT1FROMMP( mp1))
          }
       break; // case IDCBX_DRVSELECT:
 
+   case IDPBS_BROWSE:
+      {
+               DIRDLG         dd;
+               BOOL           fResult;
+
+      // setup data
+      memset( &dd, 0, sizeof( dd));
+      dd.cbSize     = sizeof( dd);
+      dd.fl         = WTK_DDS_CENTER;
+      dd.pszTitle   = "Set script directory";
+      strcpy( dd.szFullDir, psdd->pd.szScriptPath);
+
+      // launch dialog
+      fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
+      if ((fResult) && (dd.lReturn == DID_OK))
+         strcpy( psdd->pd.szScriptPath, dd.szFullDir);
+      }
+      break; // case IDPBS_BROWSE:
 
    case IDCHB_ENABLESCRIPTS:
       {
          BOOL           fEnableScripts;
       fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
-      ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH, fEnableScripts);
-      ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH, fEnableScripts);
-#if COMPILE_DISABLEBROWSEBUTTON
-      ENABLEWINDOW( hwnd, IDPBS_BROWSE, FALSE);
-#else
-      ENABLEWINDOW( hwnd, IDPBS_BROWSE, fEnableScripts);
-#endif
+      ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH,     fEnableScripts);
+      ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH,     fEnableScripts);
+      ENABLEWINDOW( hwnd, IDPBS_BROWSE,         fEnableScripts);
       ENABLEWINDOW( hwnd, IDCHB_WAITFORSCRIPTS, fEnableScripts);
       }
       break; // case IDCHB_ENABLESCRIPTS:

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.58 2005-01-31 23:29:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.59 2005-02-25 21:25:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -335,6 +335,8 @@ determines the scripting properties for the widget:
 - [=IDT_IDTXT_SCRIPTPATH]
 = specify the path of the script file(s). The existance
   of the specified directory is not checked.
+- [=IDT_IDPBS_BROWSE]
+= allows selection of a directory
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = select this option to let [=TITLE] execute the script,
   waiting for it to end. It is highly recommended to deselect this
@@ -1204,10 +1206,12 @@ _*New:*_
 - when a user provided bitmap file for a  status symbol does not contain a bitmap in the 
   [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
   bitmap will be scaled to the configured size.
+- added pushbutton *[=IDT_IDPBS_BROWSE]* to [.IDPNL_PROPERTIES_PAGESCRIPT Script]
+  properties page for selection of a script directory
 
 _*Fixed:*_
 .ul
-- the modified size of the [.IDPNL_STATUS status smbols] was not correctly read
+- the modified size of the [.IDPNL_STATUS status symbols] was not correctly read
   on restart
 - implemented a workaround for a possible trap in Script-Engine, caused by a 
   damaged environment variable C1, being modified by either the Scitech Display Doctor, 
@@ -1226,6 +1230,7 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGEDISPLAY2]: new help panel on new properties page
 - [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added note for pushbutton *[=IDT_IDPBS_BROWSE]*
 
 .. ----------------------------------------
 .3 Version 1.12

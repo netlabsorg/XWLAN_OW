@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.55 2005-01-31 23:29:38 cla Exp $
+.. $Id: xwlandeu.inc,v 1.56 2005-02-25 21:25:34 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -341,6 +341,8 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 - [=IDT_IDTXT_SCRIPTPATH]
 = gibt den Pfad fÅr Scriptdateien an. Die Existenz des
   angegebenen Verzeichnisses wird nicht ÅberprÅft.
+- [=IDT_IDPBS_BROWSE]
+= erlaubt die Auswahl eines Verzeichnisses
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] auf die Bendigung von Skripts wartet.
   Es wird dringend empfohlen, dieseOption nur unter
@@ -1247,6 +1249,8 @@ _*Neu:*_
   [.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
   beinhaltet (16x16 oder 20x20 Pixel), wird das vorhandene Symbol bei Anzeige 
   auf die eingestellte Grîsse verkleinert bzw. vergîssert. 
+- SchaltflÑche *[=IDT_IDPBS_BROWSE]* zur [.IDPNL_PROPERTIES_PAGESCRIPT Script]
+  Eigenschaften-Seite zur Auswahl eines Skriptverzeichnisses hinzugefÅgt
 
 _*Behobene Fehler:*_
 .ul
@@ -1268,6 +1272,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_PROPERTIES_PAGEDISPLAY2]: Neue Seite Åber die neue Eigenschaften-Seite
 - [.IDPNL_CHANGEBITMAPS]: Neue Seite Åber die neue Drag&Drop-Funktion
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: Hilfeseite fÅr neuen Dialog
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: Information Åber SchaltflÑche *[=IDT_IDPBS_BROWSE]* hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 1.12
