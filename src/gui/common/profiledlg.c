@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.14 2004-12-03 20:21:06 cla Exp $
+* $Id: profiledlg.c,v 1.15 2004-12-03 20:35:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -202,7 +202,9 @@ switch (msg)
             // restore here
 
             // --- gateway address
-            if ((pcmd->tcd.fCfgGateway) && (pcmd->tcd.ulGatewayAddress != -1))
+            if ((pcmd->tcd.fCfgGateway) &&
+                (pcmd->tcd.ulGatewayAddress) && 
+                (pcmd->tcd.ulGatewayAddress != -1))
                {
                strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulGatewayAddress));
                SETTEXTVALUE( hwnd, IDENT_GATEWAY, szTmp);
@@ -215,7 +217,8 @@ switch (msg)
                SETCHECKVALUE( hwnd, IDCHB_CONFIGDNS, TRUE);
 
                // --- DNS address
-               if (pcmd->tcd.ulNameserverAddress != -1)
+               if ((pcmd->tcd.ulNameserverAddress) && 
+                   (pcmd->tcd.ulNameserverAddress != -1))
                   {
                   strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulNameserverAddress));
                   SETTEXTVALUE( hwnd, IDENT_DNS, szTmp);
@@ -458,11 +461,6 @@ switch (ulWindowId)
       // init radio buttons
       SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
       CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
-
-      // show new dialog in debug mode only
-#ifndef DEBUG
-      SHOWWINDOW( hwnd, IDPBS_CONFIGMORE, FALSE);
-#endif
 
       break;
    }
@@ -818,7 +816,8 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
       CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
 
-      if (ppdd->pd.tcd.ulIpAddress == -1)
+      if ((!ppdd->pd.tcd.ulIpAddress) ||
+          (ppdd->pd.tcd.ulIpAddress == -1))
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
       else
          {
@@ -827,7 +826,8 @@ switch (ulWindowId)
          }
 
 
-      if (ppdd->pd.tcd.ulNetmask == -1)
+      if ((!ppdd->pd.tcd.ulNetmask) ||
+          (ppdd->pd.tcd.ulNetmask == -1))
          SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
       else
          {
