@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.92 2005-02-20 15:53:08 cla Exp $
+* $Id: client.c,v 1.93 2005-02-20 18:28:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -2828,20 +2828,22 @@ else
 
 // --------------------------------------------------------------------------
 
-BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource)
+BOOL ClientDetermineNewBitmapSet( PCLIENTDATA pcd, PSZ pszSource,
+                                  PSTATUSBITMAPFILELIST psbflCurrent,
+                                  PSTATUSBITMAPFILELIST psbflNew)
 {
          BOOL           fResult = FALSE;
          ULONG          ulResult = DID_CANCEL;
          ULONG          i;
 
-         STATUSBITMAPFILELIST sbflNew;
          PSZ           *ppszFile;
 
 do
    {
    if ((!pcd)       ||
        (!pszSource) ||
-       (!*pszSource))
+       (!*pszSource)||
+       (!psbflNew))
       break;
 
    // check for bitmaps
@@ -2849,7 +2851,6 @@ do
       {
                CHAR           szString[ 256];
                CHAR           szPrompt[ 256 + _MAX_PATH];
-               STATUSBITMAPFILELIST sbflNew;
 
       LOADSTRING( pcd->hmodResource, IDSTR_PROMPTNOSTATUSBITMAPS, szString);
       sprintf( szPrompt, szString, pszSource);
@@ -2861,12 +2862,38 @@ do
    // launch dialog
    ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, 
                                          pcd->hptrSysIcon, pcd->szHelpLibrary,
-                                         &pcd->pd.sbfl, pszSource, &sbflNew);
+                                         psbflCurrent, pszSource, psbflNew);
 
+   // done
+   fResult = TRUE;
+   } while (FALSE);
+
+return fResult;
+}
+
+
+// --------------------------------------------------------------------------
+
+BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource)
+{
+         BOOL           fResult = FALSE;
+         STATUSBITMAPFILELIST sbflNew;
+
+do
+   {
+   if (!pcd)
+      break;
+
+   // determine new set by user interaction
+   if (!ClientDetermineNewBitmapSet( pcd, pszSource, &pcd->pd.sbfl, &sbflNew))
+      break;
+
+   // update status bitmaps
    _changeDisplayBitmaps( pcd->hwnd, pcd, &sbflNew);
 
    // done
    fResult = TRUE;
+
    } while (FALSE);
 
 return fResult;

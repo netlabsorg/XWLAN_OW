@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.34 2005-01-23 22:41:30 cla Exp $
+* $Id: client.h,v 1.35 2005-02-20 18:28:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -175,6 +175,9 @@ APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
 MRESULT ClientProcessManipulationRequest( PCLIENTDATA pcd, MPARAM mp, BOOL fDrop);
+BOOL ClientDetermineNewBitmapSet( PCLIENTDATA pcd, PSZ pszSource,
+                                  PSTATUSBITMAPFILELIST psbflCurrent,
+                                  PSTATUSBITMAPFILELIST psbflNew);
 BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource);
 
 #endif // CLIENT_H
