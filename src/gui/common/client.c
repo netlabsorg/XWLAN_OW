@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.58 2004-11-03 23:51:50 cla Exp $
+* $Id: client.c,v 1.59 2004-11-04 18:03:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -1706,7 +1706,7 @@ if (!fAccessMonitorData)
 #endif
 
 // fill the submenu for profiles
-fProfileAvailable = _fillProfileMenu( hwndMenu, pcd->pd.szProfileName);
+fProfileAvailable = _fillProfileMenu( hwndMenu, (fAccessMonitorData) ? pcd->pd.szProfileName : NULL);
 
 // fill the submenu for WLAN device drivers or delete it
 if (pcd->pdl->ulDriverCount > 1)
@@ -1717,29 +1717,32 @@ if (pcd->pdl->ulDriverCount > 1)
 else
    DELETEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE);
 
-ENABLEMENUITEM( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (fSearching) && (fProfileAvailable)));
-SETMENUCHECKVALUE( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (pcd->fProfileScanActive) && (fSearching)));
-
 // setup radio enable menu item
-ENABLEMENUITEM( hwndMenu, IDMEN_ENABLERADIO, fRadioSwitchable);
-SETMENUCHECKVALUE( hwndMenu, IDMEN_ENABLERADIO, (CLIENT_RADIOISACTIVE( pcd)));
-
-// allow access to properties
 ENABLEMENUITEM( hwndMenu, ID_CRMI_PROPERTIES, pcd->hevProfilesAccess);
 ENABLEMENUITEM( hwndMenu, IDMEN_PROPERTIES, pcd->hevProfilesAccess);
 
-// allow/deny access to certain menu items, depending on "hotspot mode"
+ENABLEMENUITEM( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (fSearching) && (fProfileAvailable)));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (pcd->fProfileScanActive) && (fSearching)));
+
+ENABLEMENUITEM( hwndMenu, IDMEN_ENABLERADIO, fRadioSwitchable);
+SETMENUCHECKVALUE( hwndMenu, IDMEN_ENABLERADIO, (CLIENT_RADIOISACTIVE( pcd)));
+
+ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT, fAccessMonitorData);
 ENABLEMENUITEM( hwndMenu, IDMEN_EDITPROFILE, fAccessMonitorData);
 ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
 
-SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT_CONNECT, fHotspotModeActive);
 ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_BROWSER, fHotspotConnected);
 ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_COPYPRF, fHotspotConnected);
 
-// set checkmark either oh profile or hotspot menu
-// indicating which kind of connection is active
-SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT, fHotspotModeActive);
-SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE, !fHotspotModeActive);
+// set checkmarks
+if (fAccessMonitorData)
+   {
+   // set checkmark either oh profile or hotspot menu
+   // indicating which kind of connection is active
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT, fHotspotModeActive);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT_CONNECT, fHotspotModeActive);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE, !fHotspotModeActive);
+   }
 
 // allow access TCP/IP interface menu items
 switch (pcd->ulStatus)
