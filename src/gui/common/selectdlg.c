@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.10 2004-11-04 20:22:42 cla Exp $
+* $Id: selectdlg.c,v 1.11 2004-11-04 20:30:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -103,18 +103,6 @@ if (pszFilename)
       }
    }
 return;
-}
-
-// -----------------------------------------------------------------------------
-
-static PFNWP _getWindowProcPtr( HWND hwnd)
-{
-         CHAR           szClassName[ 20];
-         CLASSINFO      ci;
-
-WinQueryClassName( hwnd, sizeof( szClassName), szClassName);
-WinQueryClassInfo( CURRENTHAB, szClassName, &ci);
-return ci.pfnWindowProc;
 }
 
 // --------------------------------------------------------------------------
