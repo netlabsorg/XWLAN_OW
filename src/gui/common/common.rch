@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.9 2004-10-19 21:43:58 cla Exp $
+* $Id: common.rch,v 1.10 2004-10-28 15:55:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -167,6 +167,8 @@
 #define IDMEN_IPCFG_CONFIG             0x1008
 #define IDMEN_IPCFG_UNCONFIG           0x1009
 
+#define IDMEN_SELECTDEVICE             0x100A
+
 #define IDMEN_HELP                     0x10D0
 
 #define IDMEN_WINDOWCFG                0x10E0
@@ -177,7 +179,10 @@
 #define IDMEN_EXIT                     0x10F0
 
 #define IDMEN_RANGE_PROFILE_START      0x8000
-#define IDMEN_RANGE_PROFILE_END        0x9000
+#define IDMEN_RANGE_PROFILE_END        0x8FFF
+
+#define IDMEN_RANGE_DEVICE_START       0x9000
+#define IDMEN_RANGE_DEVICE_END         0x900F
 
 // ---------------- other stringids
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.36 2004-10-28 14:03:20 cla Exp $
+* $Id: client.c,v 1.37 2004-10-28 15:55:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,7 +38,6 @@
 
 // headers of this dir
 #include <common.h>
-
 
 // --------------------------------------------------------------------------
 
@@ -320,6 +319,59 @@ do
 
 // cleanup
 if (pszList) free( pszList);
+return fItemsAdded;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _fillDeviceMenu( HWND hwnd, PDRIVERLIST pdl, PSZ pszCurrentDriver)
+{
+         BOOL           fItemsAdded = FALSE;
+         APIRET         rc;
+         ULONG          i;
+         HWND           hwndSubMenu;
+         ULONG          ulMenuId = IDMEN_SELECTDEVICE;
+         PDRIVERCONFIG  pdc;
+         MENUITEM       mi;
+
+do
+   {
+   // query handle of submenu
+   if (! (BOOL)WinSendMsg( hwnd, MM_QUERYITEM, MPFROMLONG( ulMenuId), MPFROMP( &mi)))
+      break;
+   hwndSubMenu = mi.hwndSubMenu;
+
+   // empty menu
+   for (ulMenuId = IDMEN_RANGE_DEVICE_START;
+        ulMenuId < IDMEN_RANGE_DEVICE_END;
+        ulMenuId++)
+      {
+      if (!DELETEMENUITEM( hwnd, ulMenuId))
+         break;
+      }
+
+   // add menu items
+   for (i = 0, ulMenuId = IDMEN_RANGE_DEVICE_START, pdc = pdl->adc;
+        i < pdl->ulDriverCount;
+        i++, ulMenuId++, pdc++)
+      {
+      fItemsAdded = TRUE;
+      memset( &mi, 0, sizeof( mi));
+      mi.iPosition  = MIT_END;
+      mi.afStyle    = MIS_TEXT;
+      mi.id         = ulMenuId;
+
+      if ((pszCurrentDriver) && (!strcmp( pszCurrentDriver, pdc->szDriverName)))
+         mi.afAttribute = MIA_CHECKED;
+
+      // misuse handle field to store a pointer to the driver name
+      mi.hItem      = (ULONG) pdc->szDriverName;
+
+      INSERTMENUITEM( hwndSubMenu, &mi, pdc->szDriverTitle);
+      }
+
+   } while (FALSE);
+
 return fItemsAdded;
 }
 
@@ -628,7 +680,10 @@ do
          // switch status to new driver here
          pcd->hfileDriver = hfileNewDriver;
          pcd->hevDriverAccess = hevNewDriverAccess; 
+
+         // store new driver name as current property
          strcpy( pcd->pd.szDriverName, pszDriverName);
+         WriteProperties( &pcd->pd);
 
          // check capabilities of this driver
          WLanGetDriverInfo( pcd->hfileDriver, &drd );
@@ -1414,6 +1469,7 @@ do
    // ------------------------------------------------
 
 #if COMPILE_NOWEP_BUGFIX
+
    // correct signal and status for drivers with no WEP enctyption
    if (!pcd->fEncryptionSupported)
       {
@@ -1421,10 +1477,13 @@ do
       // CISCO350 reports "Out of range" with signal > 0
       if ((pcd->ulStatus == WLAN_STATUS_OUTOFRANGE) &&
           (_isConnected( pcd->ulSignal)))
+         {
          pcd->ulStatus = WLAN_STATUS_SEARCHING;
+         }
 
       }
 #endif
+
 
    // ------------------------------------------------
 
@@ -1512,6 +1571,12 @@ if (!fAccessMonitorData)
 // fill the submenu for profiles
 fProfileAvailable = _fillProfileMenu( hwndMenu, pcd->pd.szProfileName);
 
+// fill the submenu for WLAN device drivers or delete it
+if (pcd->pdl->ulDriverCount > 1)
+   _fillDeviceMenu( hwndMenu, pcd->pdl, pcd->pd.szDriverName);
+else
+   DELETEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE);
+
 ENABLEMENUITEM( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (fSearching) && (fProfileAvailable)));
 SETMENUCHECKVALUE( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (pcd->fProfileScanActive) && (fSearching)));
 
@@ -1537,24 +1602,57 @@ return TRUE;
 BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
 {
 
-         CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
-
-// check range for menu items realted to profiles
+// check range for menu items related to profiles
 if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
     (ulCommandId <  IDMEN_RANGE_PROFILE_END))
    {
-   // read name of new profile from menu
-   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
+
+            CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
+            MENUITEM       mi;
+
+   // query menu item attributes
+   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
 
    // do not reload the same profile here
-   if (!strcmp( szNewProfileName, pcd->pd.szProfileName))
+   if (mi.afAttribute & MIA_CHECKED)
       return TRUE;
+// if (!strcmp( szNewProfileName, pcd->pd.szProfileName))
+//    return TRUE;
+
+   // read name of new profile from menu
+   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
    // let the status bitmap be updated
    pcd->fIpInterfaceDisabled = FALSE;
 
    // load the selected profile and write it to the card
    ClientActivateProfile( pcd, szNewProfileName);
+
+   return TRUE;
+   }
+
+// check range for menu items related to devices
+if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
+    (ulCommandId <  IDMEN_RANGE_DEVICE_END))
+   {
+            MENUITEM       mi;
+            PSZ            pszDriverName;
+   
+   // query menu item attributes
+   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
+
+   // do not activate current devixe again
+   if (mi.afAttribute & MIA_CHECKED)
+      return TRUE;
+
+   // read the driver name from the misused handle field
+   pszDriverName = (PSZ) mi.hItem;
+
+   // let the status bitmap be updated
+   pcd->fIpInterfaceDisabled = FALSE;
+
+   // load the selected profile and write it to the card
+   _accessDriver( pszDriverName, pcd);
 
    return TRUE;
    }

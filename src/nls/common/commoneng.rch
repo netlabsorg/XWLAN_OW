@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.9 2004-10-19 21:43:59 cla Exp $
+* $Id: commoneng.rch,v 1.10 2004-10-28 15:55:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -142,9 +142,7 @@
 #define IDT_IDMEN_IPCFG_CONFIG              "(re)~configure"
 #define IDT_IDMEN_IPCFG_UNCONFIG            "~disable"
 
-#define IDT_IDMEN_DHCP                      "~DHCP"
-#define IDT_IDMEN_DHCP_REQUEST              "~Request lease"
-#define IDT_IDMEN_DHCP_RELEASE              "Re~lease lease"
+#define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
 
 #define IDT_IDMEN_HELP                      "~Help"
 

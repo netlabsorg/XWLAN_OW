@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.10 2004-10-19 21:43:58 cla Exp $
+* $Id: commondeu.rch,v 1.11 2004-10-28 15:55:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -141,6 +141,8 @@
 #define IDT_IDMEN_IPCFG                     "~TCP/IP-Schnittstelle"
 #define IDT_IDMEN_IPCFG_CONFIG              "(erneut) ~konfigurieren"
 #define IDT_IDMEN_IPCFG_UNCONFIG            "~deaktivieren"
+
+#define IDT_IDMEN_SELECTDEVICE              "~WLAN Einheit"
 
 #define IDT_IDMEN_HELP                      "~Hilfe"
 
