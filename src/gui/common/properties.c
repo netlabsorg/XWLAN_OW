@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.2 2004-10-31 20:39:31 cla Exp $
+* $Id: properties.c,v 1.3 2004-10-31 22:35:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define INCL_ERRORS
+#define INCL_DOS
 #define INCL_WIN
 #include <os2.h>
 
@@ -38,9 +39,33 @@
 #include <client.h>
 #include <properties.h>
 
-// #definitions for INI settings
+// --------------------------------------------------------------------------
+
+APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLen,
+                                    PCHAR pBuff, ULONG *pOffset, PVOID Address);
+
+
+// --------------------------------------------------------------------------
+
+// key for old data
 #define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
-#define INI_KEYNAME_PROFILEPATH            "ProfilePath"
+
+
+// keys for new data
+#define INI_KEYNAME_ENABLEPROFILEERRORBEEP    "EnableProfileErrorBeep"
+#define INI_KEYNAME_ENABLECONFIGERRORBEEP     "EnableConfigErrorBeep"
+#define INI_KEYNAME_ENABLERADIO               "EnableRadio"
+#define INI_KEYNAME_SCANPROFILESONSTARTUP     "ScanProfilesOnStartup"
+#define INI_KEYNAME_SCANPROFILESONREINSERTION "ScanProfilesOnReinsertion"
+#define INI_KEYNAME_SCANINTERVALSECONDS       "ScanIntervalSeconds"
+#define INI_KEYNAME_SCANRETRIES               "ScanRetries"
+#define INI_KEYNAME_ENABLERADIOONSTARTUP      "EnableRadioOnStartup"
+#define INI_KEYNAME_ACTIONMB1DBL              "ActionMB1DBL"
+#define INI_KEYNAME_IPINTERFACE               "IpInterface"
+#define INI_KEYNAME_DRIVERNAME                "DriverName"
+#define INI_KEYNAME_PROFILENAME               "ProfileName"
+#define INI_KEYNAME_PROFILEPATH               "ProfilePath"
+#define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
 
 // --------------------------------------------------------------------------
 
@@ -62,58 +87,89 @@ typedef struct _PROPERTIESDATA_1002 {
 
 // --------------------------------------------------------------------------
 
-BOOL ReadProperties( PPROPERTIESACCESSDATA ppad)
+BOOL ReadProperties( PPROPERTIESDATA ppd)
 {
          BOOL           fResult = FALSE;
-         PPROPERTIESDATA ppd;
-         PROPERTIESDATA pdTmp;
-         ULONG          ulVersion;
          ULONG          ulSize;
+         ULONG          ulVersion;
 
 do
    {
    // check parm
-   if (!ppad)
+   if (!ppd)
       break;
-   ppd = &ppad->pd;
 
    // initialize target data
    memset( ppd, 0, sizeof( PROPERTIESDATA));
 
-   // read properties version and size
-   if (!READINITDATA( INI_KEYNAME_PROPERTIESDATA,  ulVersion))
-      ulVersion = VERSION_PROPERTIESDATA;
-   ulSize = INITDATASIZE( INI_KEYNAME_PROPERTIESDATA);
-
-   // read version dependant part
-   if ((ulVersion == VERSION_PROPERTIESDATA) && (ulSize == sizeof( PROPERTIESDATA)))
-      fResult = READINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA));
-   else
-   if ((ulVersion == 0x1002) && (ulSize == sizeof( PROPERTIESDATA_1002)))
+   // try to read first key - if not found, we may find  old data structure
+   if (INITDATASIZE( INI_KEYNAME_ENABLEPROFILEERRORBEEP) == 0)
       {
-      // adapt to
-      fResult = READINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA_1002));
-      READINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
-      }
-   else
-      {
-      // store defaults, if no data found
-      ppd->fEnableRadio               = DEFAULT_ENABLERADIO;
-      ppd->fScanProfilesOnStartup     = DEFAULT_SCANONSTARTUP;
-      ppd->fScanProfilesOnReinsertion = DEFAULT_SCANONREINSERT;
-      ppd->ulScanIntervalSeconds      = DEFAULT_SCANINTERVAL;
-      ppd->ulScanRetries              = DEFAULT_SCANRETRIES;
-      ppd->fEnableProfileErrorBeep    = DEFAULT_BEEPPROFILEERR;
-      ppd->fEnableConfigErrorBeep     = DEFAULT_BEEPCONFIGERR;
-      ppd->ulIpInterface              = -1;
-      ppd->ulActionMB1DBL             = DEFAULT_MB1DBLCLICK;
+      // check size
+      ulSize = INITDATASIZE( INI_KEYNAME_PROPERTIESDATA);
+      READINITDATA( INI_KEYNAME_PROPERTIESDATA,  ulVersion);
 
-      // read separate setting if available
-      READINITSTRING( INI_KEYNAME_PROFILEPATH,  ppad->szProfilePath);
+      if ((ulVersion == 0x1002) && (ulSize == sizeof( PROPERTIESDATA_1002)))
+         {
+         // read old version data
+         fResult = READINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA_1002));
+         }
       }
 
-   // set version info
-   ppd->ulVersion = VERSION_PROPERTIESDATA;
+   if (!fResult)
+      {
+      if (!READINITDATA( INI_KEYNAME_ENABLEPROFILEERRORBEEP, ppd->fEnableProfileErrorBeep))
+         ppd->fEnableProfileErrorBeep = DEFAULT_BEEPPROFILEERR;
+
+      if (!READINITDATA( INI_KEYNAME_ENABLECONFIGERRORBEEP, ppd->fEnableConfigErrorBeep))
+         ppd->fEnableConfigErrorBeep = DEFAULT_BEEPCONFIGERR;
+
+      if (!READINITDATA( INI_KEYNAME_ENABLERADIO, ppd->fEnableRadio))
+         ppd->fEnableRadio = DEFAULT_ENABLERADIO;
+
+      if (!READINITDATA( INI_KEYNAME_SCANPROFILESONSTARTUP, ppd->fScanProfilesOnStartup))
+         ppd->fScanProfilesOnStartup = DEFAULT_SCANONSTARTUP;
+
+      if (!READINITDATA( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion))
+         ppd->fScanProfilesOnReinsertion = DEFAULT_SCANONREINSERT;
+
+      if (!READINITDATA( INI_KEYNAME_SCANINTERVALSECONDS, ppd->ulScanIntervalSeconds))
+         ppd->ulScanIntervalSeconds = DEFAULT_SCANINTERVALSECONDS;
+
+      if (!READINITDATA( INI_KEYNAME_SCANRETRIES, ppd->ulScanRetries))
+         ppd->ulScanRetries = DEFAULT_SCANRETRIES;
+
+      if (!READINITDATA( INI_KEYNAME_ENABLERADIOONSTARTUP, ppd->ulEnableRadioOnStartup))
+         ppd->ulEnableRadioOnStartup = DEFAULT_ENABLERADIOONSTARTUP;
+
+      if (!READINITDATA( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
+         ppd->ulActionMB1DBL = DEFAULT_MB1DBLCLICK;
+
+      if (!READINITDATA( INI_KEYNAME_IPINTERFACE, ppd->ulIpInterface))
+         ppd->ulIpInterface = DEFAULT_IPINTERFACE;
+
+      READINITSTRING( INI_KEYNAME_DRIVERNAME, ppd->szDriverName);
+      READINITSTRING( INI_KEYNAME_PROFILENAME, ppd->szProfileName);
+      }
+
+   // always read newer vars separately
+   READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
+
+#ifdef DEBUG
+   strcpy( ppd->szScriptPath, getenv( "TMP"));
+#else
+   if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
+       (ppd->szScriptPath[ 0] == 0))
+      {
+               HMODULE        hmod;
+               ULONG          ulObjNum;
+               ULONG          ulOffs;
+
+      DosQueryModFromEIP( &hmod, &ulObjNum, sizeof( ppd->szScriptPath), ppd->szScriptPath, &ulOffs, (PVOID)ReadProperties);
+      DosQueryModuleName( hmod, sizeof( ppd->szScriptPath), ppd->szScriptPath);
+      strcpy( strrchr( ppd->szScriptPath, '\\'), "");
+      }
+#endif
 
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
@@ -127,20 +183,34 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL WriteProperties( PPROPERTIESACCESSDATA ppad)
+BOOL WriteProperties( PPROPERTIESDATA ppd)
 {
          BOOL           fResult = FALSE;
-         PPROPERTIESDATA ppd;
 
 do
    {
    // check parm
-   if (!ppad)
+   if (!ppd)
       break;
-   ppd = &ppad->pd;
 
-   WRITEINITDATAP( INI_KEYNAME_PROPERTIESDATA, ppd, sizeof( PROPERTIESDATA));
-   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,  ppad->szProfilePath);
+   WRITEINITDATA( INI_KEYNAME_ENABLEPROFILEERRORBEEP,    ppd->fEnableProfileErrorBeep);
+   WRITEINITDATA( INI_KEYNAME_ENABLECONFIGERRORBEEP,     ppd->fEnableConfigErrorBeep);
+   WRITEINITDATA( INI_KEYNAME_ENABLERADIO,               ppd->fEnableRadio);
+   WRITEINITDATA( INI_KEYNAME_SCANPROFILESONSTARTUP,     ppd->fScanProfilesOnStartup);
+   WRITEINITDATA( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);
+   WRITEINITDATA( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
+   WRITEINITDATA( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
+   WRITEINITDATA( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
+   WRITEINITDATA( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
+   WRITEINITDATA( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
+
+   WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,   ppd->szDriverName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILENAME,  ppd->szProfileName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,  ppd->szProfilePath);
+
+#ifndef DEBUG
+   WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,   ppd->szScriptPath);
+#endif
 
    fResult = TRUE;
 

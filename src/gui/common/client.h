@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.20 2004-10-31 20:39:31 cla Exp $
+* $Id: client.h,v 1.21 2004-10-31 22:35:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,27 +44,28 @@
 #define CLIENT_MB1DBL_ENABLERADIO      2
 #define CLIENT__MAX_MB1DBL CLIENT_MB1DBL_ENABLERADIO + 1
 
-/* defaults for properties */
-#define DEFAULT_ENABLERADIO     TRUE
-#define DEFAULT_SCANONSTARTUP   FALSE
-#define DEFAULT_SCANONREINSERT  FALSE
-#define DEFAULT_SCANINTERVAL    2
-#define DEFAULT_SCANRETRIES     3600
-#define DEFAULT_MB1DBLCLICK     CLIENT_MB1DBL_NEXTPRFSCAN
-#define DEFAULT_BEEPPROFILEERR  TRUE
-#define DEFAULT_BEEPCONFIGERR   TRUE
-
-/* ranges for spinbuttons */
+// ranges for spinbuttons
 #define RANGE_MIN_SCANINTERVAL  2
 #define RANGE_MAX_SCANINTERVAL  60
 #define RANGE_MIN_SCANRETRIES   1
 #define RANGE_MAX_SCANRETRIES   3600
 
-
 // values for PROPERTIESDATA.ulEnableRadioOnStartup
 #define RADIO_USESAVEDVALUE    0
 #define RADIO_ENABLEONSTARTUP  1
 #define RADIO_DISABLEONSTARTUP 2
+
+// defaults for properties
+#define DEFAULT_BEEPPROFILEERR        TRUE
+#define DEFAULT_BEEPCONFIGERR         TRUE
+#define DEFAULT_ENABLERADIO           TRUE
+#define DEFAULT_SCANONSTARTUP         FALSE
+#define DEFAULT_SCANONREINSERT        FALSE
+#define DEFAULT_SCANINTERVALSECONDS   2
+#define DEFAULT_SCANRETRIES           3600
+#define DEFAULT_ENABLERADIOONSTARTUP  RADIO_USESAVEDVALUE
+#define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_IPINTERFACE           -1
 
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget
@@ -98,13 +99,13 @@ typedef struct _CLIENTDATA {
          CHAR           szHelpLibrary[ _MAX_PATH];
          CHAR           szInfLibrary[ _MAX_PATH];
 
-         CHAR           szScriptPath[ _MAX_PATH];
          BOOL           fStartScriptPending;
          BOOL           fCallStopScriptOnDisconnect;
 
-         PROPERTIESACCESSDATA pad;
          CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szConfiguredProfileName[ PROFILE_NAME_MAXLEN + 1];
+
+         PROPERTIESDATA pd;
 
          // control part
          BOOL           fDriverInstalled;

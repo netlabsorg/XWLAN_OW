@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.7 2004-10-28 20:47:23 cla Exp $
+* $Id: propertiesdlg.c,v 1.8 2004-10-31 22:35:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -337,7 +337,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGESCAN:
       SETCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP,  DEFAULT_SCANONSTARTUP);
       SETCHECKVALUE( hwnd, IDCHB_SCANONREINSERT, DEFAULT_SCANONREINSERT);
-      DLGSETSPIN( hwnd, IDSPB_SCANINTERVAL, DEFAULT_SCANINTERVAL);
+      DLGSETSPIN( hwnd, IDSPB_SCANINTERVAL, DEFAULT_SCANINTERVALSECONDS);
       DLGSETSPIN( hwnd, IDSPB_SCANRETRIES,  DEFAULT_SCANRETRIES);
       break;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.2 2004-10-31 20:39:31 cla Exp $
+* $Id: properties.h,v 1.3 2004-10-31 22:35:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,11 +24,7 @@
 #ifndef PROPERTIES_H
 #define PROPERTIES_H
 
-// make sure to increase version number if
-// structure for properties data gets modified
-#define VERSION_PROPERTIESDATA       0x1003
 typedef struct _PROPERTIESDATA {
-         ULONG          ulVersion;
          BOOL           fEnableProfileErrorBeep;
          BOOL           fEnableConfigErrorBeep;
          BOOL           fEnableRadio;
@@ -42,17 +38,13 @@ typedef struct _PROPERTIESDATA {
          CHAR           szDriverName[ 16];
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szProfilePath[ _MAX_PATH];
+         CHAR           szScriptPath[ _MAX_PATH];
 } PROPERTIESDATA, *PPROPERTIESDATA;
-
-typedef struct _PROPERTIESACCESSDATA {
-         PROPERTIESDATA pd;
-         CHAR           szProfilePath[ _MAX_PATH];
-} PROPERTIESACCESSDATA, *PPROPERTIESACCESSDATA;
 
 
 // prototypes
-BOOL ReadProperties( PPROPERTIESACCESSDATA ppad);
-BOOL WriteProperties( PPROPERTIESACCESSDATA ppad);
+BOOL ReadProperties( PPROPERTIESDATA ppd);
+BOOL WriteProperties( PPROPERTIESDATA ppd);
 
 #endif // PROPERTIES_H
 
