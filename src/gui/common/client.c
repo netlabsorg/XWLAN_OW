@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.91 2005-01-30 22:22:29 cla Exp $
+* $Id: client.c,v 1.92 2005-02-20 15:53:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -1723,6 +1723,7 @@ do
    pdd.pszHelpLibrary    = pcd->szHelpLibrary;
    pdd.pszInfLibrary     = pcd->szInfLibrary;
    pdd.pdl               = pcd->pdl;
+   pdd.pcd               = pcd;
 
    ulResult = LaunchPropertiesNotebook( hwnd, &pdd);
 

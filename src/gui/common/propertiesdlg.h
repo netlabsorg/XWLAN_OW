@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.h,v 1.3 2004-10-28 20:47:24 cla Exp $
+* $Id: propertiesdlg.h,v 1.4 2005-02-20 15:53:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,7 @@
 #define PROPERTIESDLG_H
 
 #include <profile.h>
+#include <client.h>
 
 typedef struct _PROPERTIESDLGDATA {
          HPOINTER       hptrSysIcon;
@@ -40,6 +41,7 @@ typedef struct _PROPERTIESDLGDATA {
 
          PDRIVERLIST    pdl;
          PROPERTIESDATA pd;
+         PCLIENTDATA    pcd;
 } PROPERTIESDLGDATA, *PPROPERTIESDLGDATA;
 
 ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd);

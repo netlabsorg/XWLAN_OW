@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.26 2005-02-01 21:47:24 cla Exp $
+* $Id: propertiesdlg.c,v 1.27 2005-02-20 15:53:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -290,7 +290,21 @@ switch( SHORT1FROMMP( mp1))
       break;
 
    case IDPBS_LOADSET:
-      printf( " IDPBS_LOADSET \n");
+      {
+               DIRDLG         dd;
+               BOOL           fResult;
+      // setup data
+      memset( &dd, 0, sizeof( dd));
+      dd.cbSize     = sizeof( dd);
+      dd.fl         = WTK_DDS_CENTER;
+      dd.pszTitle   = "Load Bitmap Set from directory";
+      strcpy( dd.szFullDir, "C:\\OS2\\APPS");
+
+      // launch dialog
+      fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
+      if ((fResult) && (dd.lReturn = DID_OK))
+         ClientPerformManipulationAction( psdd->pcd, dd.szFullDir);
+      }
       break;
        
    case IDCBX_DRVSELECT:
