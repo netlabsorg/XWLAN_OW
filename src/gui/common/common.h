@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.4 2004-10-25 19:57:55 cla Exp $
+* $Id: common.h,v 1.5 2005-01-16 15:58:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,7 @@
 #include <profiledlg.h>
 #include <propertiesdlg.h>
 #include <status.h>
+#include <statusbmpcnr.h>
 #include <widgets.h>
 #include <keygen.h>
 #include <properties.h>
