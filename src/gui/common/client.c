@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.43 2004-10-30 00:28:52 cla Exp $
+* $Id: client.c,v 1.44 2004-10-30 19:05:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -1077,8 +1077,14 @@ do
    if (!pcd)
       break;
 
-   pcd->usConfiguredProfileID = 0;
-   pcd->fIpConfigPending      = TRUE;
+   // make sure we reconfigure when card is reinstered
+   pcd->szConfiguredProfileName[ 0] = 0; // make sure that configuration takes place
+   pcd->fIpConfigPending            = TRUE;
+   pcd->fIpInterfaceConfigured      = FALSE;
+   pcd->fIpInterfaceDisabled        = FALSE;
+
+   // make sure start script is called
+   pcd->fStartScriptPending         = TRUE;
 
    } while (FALSE);
 
@@ -1265,10 +1271,7 @@ do
    fResult = WriteProperties( &pcd->pd);
 
    // configure TCP/IP interface when signal is ok
-   pcd->fIpConfigPending = TRUE;
-
-   // execute start script when connection has been established
-   pcd->fStartScriptPending = TRUE;
+   ClientForceInterfaceConfiguration( pcd);
 
    } while (FALSE);
 
@@ -1584,6 +1587,7 @@ do
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
 
+
    // check if card was just pulled or radio disabled
    // then disable IP interface (does not really make sense for DHCP!)
    if ((pcd->fIpInterfaceConfigured) &&
@@ -1597,16 +1601,11 @@ do
          // unconfigure (this will also call disconnect script)
          _unconfigureWifiInterface( pcd);
 
-         // make sure we reconfigure when card is reinsterted
-         // make sure to reconfigure TCP/IP interface when signal is ok
-         pcd->szConfiguredProfileName[ 0] = 0;
-         pcd->fIpInterfaceConfigured = FALSE;
-         pcd->fIpInterfaceDisabled   = FALSE;
-         pcd->fIpConfigPending       = TRUE;
-         pcd->fStartScriptPending    = TRUE;
+         // make sure we reconfigure when card is reinstered
+         ClientForceInterfaceConfiguration( pcd);
+
          }
       }
-
    // call connect script when connected after TCP/IP config (DHCP)
    if ((!pcd->fIpConfigPending) && (pcd->fStartScriptPending))
       {
@@ -1806,6 +1805,8 @@ switch (ulCommandId)
                   }
                }
             pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+
+            ClientForceInterfaceConfiguration( pcd);
             }
          }
       break;
@@ -1849,14 +1850,12 @@ switch (ulCommandId)
       // first unconfigure interface
       _unconfigureWifiInterface( pcd);
 
-      // make sure to reconfigure TCP/IP interface when signal is ok
       pcd->szConfiguredProfileName[ 0] = 0;
       pcd->fIpInterfaceConfigured = FALSE;
       pcd->fIpInterfaceDisabled   = FALSE;
-      pcd->fIpConfigPending = TRUE;
 
-      // execute start script when connection has been established
-      pcd->fStartScriptPending = TRUE;
+      // make sure to reconfigure TCP/IP interface when signal is ok
+      ClientForceInterfaceConfiguration( pcd);
       }
       break;
 
@@ -1953,7 +1952,7 @@ switch (ulTimerId)
 
                } // if (rc == NO_ERROR)
 
-            } // if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
+            } // if (strcmp( pcd->pd.szProfileName, pcd->szConfiguredProfileName))
 
          // don't configure again
          pcd->fIpConfigPending = FALSE;
