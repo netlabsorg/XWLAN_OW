@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.5 2005-01-16 14:58:40 cla Exp $
+* $Id: status.c,v 1.6 2005-01-16 15:12:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,24 +56,22 @@ static   PSZ            apszBitmapName[] = STATUS_BITMAP_NAMELIST;
 
 // --------------------------------------------------------------------------
 
-static ULONG _getResId( HMODULE hmodResource, ULONG ulResId, PSZ pszKey)
+static APIRET _getResValue( HMODULE hmodResource, ULONG ulResId, PSZ pszKey, 
+                            PSZ pszBuffer, ULONG ulBuffer)
 {
-         ULONG          ulResultId = RESID_ERROR;
-         BOOL           fEntryFound = FALSE;
          APIRET         rc = NO_ERROR;
+         BOOL           fEntryFound = FALSE;
 
          CHAR           szValue[ 64];
          PSZ            pszTag;
          PSZ            pszValue;
          PSZ            pszDelimiter;
 
-         ULONG          ulValue;
-         PSZ            pszEndPtr;
-
 do
    {
    // check key
-   if (!pszKey)
+   if ((!pszKey) ||
+       (!pszBuffer))
       break;
    
    while (!fEntryFound)
@@ -85,7 +83,6 @@ do
          break;
          }
 
-   
       // determine the resource identifier
       pszTag = szValue;
       pszDelimiter = strchr( pszTag, '=');
@@ -116,8 +113,41 @@ do
    if (!fEntryFound)
       break;
 
+   // check buffer len
+   if (strlen( pszValue) + 1 > ulBuffer)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, pszValue);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static ULONG _getResId( HMODULE hmodResource, ULONG ulResId, PSZ pszKey)
+{
+         ULONG          ulResultId = RESID_ERROR;
+         APIRET         rc = NO_ERROR;
+
+         CHAR           szValue[ 16];
+         ULONG          ulValue;
+         PSZ            pszEndPtr;
+
+do
+   {
+   // get value
+   rc = _getResValue( hmodResource, ulResId, pszKey, szValue, sizeof( szValue));
+   if (rc != NO_ERROR)
+      break;
+   
    // convert to numeric value
-   ulValue = strtol( pszValue, &pszEndPtr, 0);
+   ulValue = strtol( szValue, &pszEndPtr, 0);
    if ((!pszEndPtr) || (*pszEndPtr))
       break;
 
@@ -350,3 +380,76 @@ DosExitCritSec();
 return;
 }
      
+// --------------------------------------------------------------------------
+
+APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs)
+{
+         APIRET         rc = NO_ERROR;
+
+         PSTATUSBITMAPSET psbs = NULL;
+         ULONG          ulDataSize;
+         PSTATUSBITMAPINFO psbi;
+
+         CHAR           szError[ 20];
+         HMODULE        hmodResource = NULLHANDLE;
+         ULONG          ulBaseId;
+         CHAR           szSetName[ 256];
+
+do
+   {
+   // check parms
+   if ((!pszSource)  ||
+       (!*pszSource) ||
+       (!ppsbs))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   *ppsbs = NULL;
+
+   // load resource file
+   rc = DosLoadModule( szError, sizeof( szError), pszSource, &hmodResource);
+   if (rc != NO_ERROR) 
+      break;
+
+   // get base identifier for this module
+   ulBaseId = _getResId( hmodResource, IDSTR_STATUS_BASEID, IDK_IDSTR_STATUS_BASEID);
+   if (ulBaseId == RESID_ERROR)
+      {
+      rc = ERROR_INVALID_DATA;
+      break;
+      }
+
+   // get name set
+   rc = _getResValue( hmodResource, ulBaseId, NAME_STATUSBITMAP_SETNAME, 
+                      szSetName, sizeof( szSetName));
+   if (rc != NO_ERROR)
+      {
+      rc = ERROR_INVALID_DATA;
+      break;
+      }
+
+   // get memory for result data
+   // one STATUSBITMAPINFO is already included in STATUSBITMAPSET
+   ulDataSize = sizeof( STATUSBITMAPSET) + (sizeof( STATUSBITMAPINFO )  * (STATUS_NAMECOUNT - 1));
+   psbs = malloc( ulDataSize);
+   if (!psbs)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( psbs, 0, ulDataSize);
+
+
+   // return result
+   *ppsbs = psbs;
+
+   } while (FALSE);
+
+// cleanup
+if ((rc != NO_ERROR) && (psbs))
+   free( psbs);
+if (hmodResource) DosFreeModule( hmodResource);
+return rc;
+}
+

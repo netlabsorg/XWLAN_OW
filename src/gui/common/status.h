@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.7 2005-01-16 15:06:32 cla Exp $
+* $Id: status.h,v 1.8 2005-01-16 15:12:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,6 +29,11 @@
 // #definitions for resource strings
 #define WLAN_STATUS_STRING_MAXLEN 64
 
+
+// names used by properties.c and LoadSignalBitmapSet
+
+#define NAME_STATUSBITMAP_SETNAME                 "BitmapFile_Setname"
+
 #define NAME_STATUSBITMAPID_CONNNONE              "BitmapFileId_NotConnected"
 #define NAME_STATUSBITMAPID_CONN20                "BitmapFileId_Connected20"
 #define NAME_STATUSBITMAPID_CONN40                "BitmapFileId_Connected40"
@@ -45,6 +50,8 @@
 #define NAME_STATUSBITMAPID_IPDISABLED            "BitmapFileId_IpDisabled"
 #define NAME_STATUSBITMAPID_SCRIPT                "BitmapFileId_Script"
 
+
+// --- definitions and structures for LoadSignalBitmapSet
 
 // define name list and data strcuture
 // !!! keep the order in both lists !!!
@@ -82,9 +89,28 @@ typedef struct _STATUSBITMAPFILELIST {
   PSZ            pszBmpFileScript;
 } STATUSBITMAPFILELIST, *PSTATUSBITMAPFILELIST;
 
+// --- structures for LoadSignalBitmapSet
+
+typedef struct _STATUSBITMAPINFO {
+  HBITMAP        hbmp16;
+  HBITMAP        hbmp20;
+  CHAR           szFile[ _MAX_PATH];
+} STATUSBITMAPINFO, *PSTATUSBITMAPINFO;
+
+typedef struct _STATUSBITMAPSET {
+  CHAR           szSetName[ 256];
+  ULONG          ulBaseId;
+  ULONG          ulBitmapCount;
+  STATUSBITMAPINFO sbi[ 1];
+} STATUSBITMAPSET, *PSTATUSBITMAPSET;
+
+
+
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
 BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
                         ULONG ulBitmapSize, BOOL fForceReload);
+
+APIRET LoadSignalBitmapSet( PSZ pszSource, PSTATUSBITMAPSET *ppsbs);
 
 PSZ GetStatusString( ULONG ulStatus);
 HBITMAP GetSignalBitmap( ULONG ulStatus);
