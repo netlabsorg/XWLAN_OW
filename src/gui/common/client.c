@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.37 2004-10-28 15:55:22 cla Exp $
+* $Id: client.c,v 1.38 2004-10-28 16:13:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -1560,6 +1560,7 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          BOOL           fRadioSwitchable  = ((pcd->fDriverInstalled) &&
                                              (pcd->fRadioControlable) &&
                                              CLIENT_CARDDETECTED( pcd));
+         BOOL           fIpInterfaceUsable;
 
 
 // in debug mode, read force flag for enablement of menus from os2.ini
@@ -1592,8 +1593,30 @@ ENABLEMENUITEM( hwndMenu, IDMEN_PROPERTIES, pcd->hevProfilesAccess);
 ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
 ENABLEMENUITEM( hwndMenu, IDMEN_EDITPROFILE, fAccessMonitorData);
 
-// allow access DHCP menu items
-ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_UNCONFIG, pcd->fIpInterfaceConfigured);
+// allow access TCP/IP interface menu items
+switch (pcd->ulStatus)
+   {
+   default:
+      fIpInterfaceUsable = FALSE;
+      break;
+
+   case WLAN_STATUS_CONNECTEDIBBS:
+   case WLAN_STATUS_CONNECTEDESS:
+   case WLAN_STATUS_CONNECTEDWDS:
+   case WLAN_STATUS_CONFIGURING:
+   case WLAN_STATUS_IPDISABLED:
+      fIpInterfaceUsable = TRUE;
+      break;
+   }
+
+if (fIpInterfaceUsable)
+   {
+
+   ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, TRUE);
+   ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_UNCONFIG, pcd->fIpInterfaceConfigured);
+   }
+else
+   ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, FALSE);
 return TRUE;
 }
 
