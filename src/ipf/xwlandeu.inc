@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.2 2004-06-21 21:21:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.3 2004-06-21 21:29:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -24,8 +24,8 @@
 .an IDPNL_MAIN
 .res 1
 .
-Dies ist die Onlinehilfe fÅr den [=TITLE], welches die folgenden Funktionen
-unterstÅtzt:
+Dies ist die Onlinehilfe fÅr den [=TITLE]. Dieses Programm bietet die folgenden 
+Funktionen:
 .ul compact
 - öberwachung des Status Ihrer Wireless LAN-Verbindung
 - mehrere Verbindungsprofile, die jeweils exportiert und importiert werden kînnen

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.3 2004-06-21 21:21:54 cla Exp $
+.. $Id: xwlaneng.inc,v 1.4 2004-06-21 21:29:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -24,7 +24,8 @@
 .an IDPNL_MAIN
 .res 1
 .
-This is the online help for the [=TITLE], providing the following features:
+This is the online help for the [=TITLE]. this program provides the 
+following features:
 .ul compact
 - monitoring the status of your Wireless LAN connection
 - support of multipe connection profiles, which can be exported and imported
