@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.19 2004-11-29 23:24:16 cla Exp $
+* $Id: drvtcp.c,v 1.20 2004-12-01 22:49:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,6 +118,48 @@ static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
 
 // --------------------------------------------------------------------------
 
+static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+
+static   PSZ            pszResolvFileMask = "%s\\resolv2";
+         PSZ            pszEnvEtc = getenv( "ETC");
+         CHAR           szFile[ _MAX_PATH];
+
+do
+   {
+   if (!pszBuffer)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   if (!pszEnvEtc)
+      {
+      rc = ERROR_ENVVAR_NOT_FOUND;
+      break;
+      }
+
+   // assemble filename
+   sprintf( szFile, pszResolvFileMask, pszEnvEtc);
+
+   // check buffer
+   if (strlen( szFile) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szFile);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
 static BOOL _isApiInterfaceInitialized( VOID)
 {
          BOOL           fIsInitialized = FALSE;
@@ -159,7 +201,6 @@ do
 
    DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand, rc));
 
-
    } while (FALSE);
 
 return rc;
@@ -200,6 +241,9 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
          CHAR           szNetmask[ 32];
          UCHAR          uchFirstByte;
 
+         CHAR           szResolvFile[ _MAX_PATH];
+         CHAR           szResolvData[ 128];
+
 do
    {
 
@@ -229,6 +273,38 @@ do
    // set interface address
    _executeCommand( "ifconfig lan%u %s netmask %s",
                     ulInterface, szIpAddress, szNetmask);
+
+   // set default route
+   if (ptcd->fCfgGateway)
+      {
+      strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
+      _executeCommand( "route add default %s", szIpAddress);
+      }
+
+   // configure naming service
+   if (ptcd->fCfgNameserver)
+      {
+      // get filename
+      rc = _getResolvFile( szResolvFile, sizeof( szResolvFile));
+      if (rc != NO_ERROR)
+         break;
+
+      // assemble data
+      strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulNameserverAddress));
+      sprintf( szResolvData,
+               "domain %s\r\n"
+               "nameserver %s\r\n",
+               ptcd->szDomainName,
+               szIpAddress);
+
+      // delete file first - ignore errors
+      WtkDeleteFile( szResolvFile);
+
+      // write file
+      rc = WtkWriteFile( szResolvFile, szResolvData, strlen( szResolvData), FALSE);
+      if (rc != NO_ERROR)
+         break;
+      }
 
    // interface configured
    fResult = TRUE;
