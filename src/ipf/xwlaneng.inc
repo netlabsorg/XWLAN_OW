@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.37 2004-11-25 20:30:30 cla Exp $
+.. $Id: xwlaneng.inc,v 1.38 2004-11-29 22:39:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1035,6 +1035,18 @@ The current version of [=TITLE] has the following limitations:
 .. .3 Unreleased version
 .. .. ----------------------------------------
 .. .an IDPNL_REVISION_UNRELEASED
+
+.. ----------------------------------------
+.3 Version 1.11
+.. ----------------------------------------
+.an IDPNL_REVISION_111
+.
+_*Fixed:*_
+.ul
+- The configuration via DHCP did not work if another TCP/IP interface was previously
+  configured with a *dhcpstrt* command. In such cases the TCP/IP interface of the 
+  Wireless LAN device remained deactivated.
+
 
 .. ----------------------------------------
 .3 Version 1.10

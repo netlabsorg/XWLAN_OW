@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.34 2004-11-25 20:30:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.35 2004-11-29 22:39:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1068,6 +1068,17 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .. .3 Unverîffentlichte Version
 .. .. ----------------------------------------
 .. .an IDPNL_REVISION_UNRELEASED
+
+.. ----------------------------------------
+.3 Version 1.11
+.. ----------------------------------------
+.an IDPNL_REVISION_111
+.
+_*Behobene Fehler:*_
+.ul
+- Die DHCP-Konfiguration funktionierte nicht, wenn zuvor auf einer anderen TCP/IP-Schnittstelle
+  ein *dhcpstrt*-Kommando ausgefÅhrt wurde. Die TCP/IP-Schnittstelle der Wireless LAN-Einheit
+  blieb in diesem Fall immer deaktiviert.
 
 .. ----------------------------------------
 .3 Version 1.10
