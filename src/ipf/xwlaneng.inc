@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.26 2004-11-04 22:06:22 cla Exp $
+.. $Id: xwlaneng.inc,v 1.27 2004-11-04 22:21:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -200,6 +200,9 @@ The [=TITLE] supports the following mouse actions:
   The Wireless LAN device can be selected within the
   [.IDPNL_PROPERTIES_DEVICE] page of the [=TITLE]
   [.IDPNL_PROPERTIES properties notebook]
+
+In addition to that the window of the [.IDPNL_EXEOPTIONS standalone program]
+can be moved with mouse button one.
 
 .. ----------------------------------------
 .3 Monitor Properties
@@ -675,6 +678,9 @@ context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widg
 = select this option, if the entry of the [=TITLE] is to be hidden witin the window list
 - [=IDT_IDMEN_LARGESIZE]
 = select this option, if the window of the [=TITLE] is to be displayed in larger size
+
+In addition to that the window of the standalone program
+can be moved with mouse button one.
 
 .. ----------------------------------------
 .3 Compatibility with WifiState

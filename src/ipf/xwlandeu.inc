@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.23 2004-11-04 21:57:17 cla Exp $
+.. $Id: xwlandeu.inc,v 1.24 2004-11-04 22:21:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -203,6 +203,9 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
   ausgewÑhlten Wireless LAN-Einheit. Die Wireless LAN-Einheit
   kan auf der [.IDPNL_PROPERTIES_DEVICE] Seite des
   [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] ausgewÑhlt werden.
+
+ZusÑzlich kann das Fenster des [.IDPNL_EXEOPTIONS alleinstehenden Programms]
+mit Mausknopf Eins verschoben werden.
 
 .. ----------------------------------------
 .3 Monitor-Eigenschaften
@@ -704,6 +707,9 @@ des XCenter Widgets nicht benîtigt werden:
 - [=IDT_IDMEN_LARGESIZE]
 = wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s vergrîssert
   angezeigt werden soll.
+
+ZusÑzlich kann das Fenster des alleinstehenden Programms
+mit Mausknopf Eins verschoben werden.
 
 .. ----------------------------------------
 .3 KonmpatibilitÑt mit WifiState
