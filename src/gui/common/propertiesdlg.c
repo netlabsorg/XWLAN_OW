@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.8 2004-10-31 22:35:03 cla Exp $
+* $Id: propertiesdlg.c,v 1.9 2004-10-31 23:24:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -424,15 +424,15 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
-                                        IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGETCPIP,
+                                        IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
                                         IDDLG_PROPERTIES_PAGEINFO};
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
-                                        IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGETCPIP,
+                                        IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
                                         IDPNL_PROPERTIES_PAGEINFO};
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
