@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2004-06-21 20:39:14 warped Exp $
+# $Id: makefile,v 1.2 2005-01-02 00:03:50 cla Exp $
 #
 # ===========================================================================
 #
@@ -96,6 +96,13 @@ LEVELGUI: RELLIB
 
 DOC:
   @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+
+VIEW: SHOW
+
+SHOW:
+  @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=VIEWINF
+
+
 
 HELP:
   @type bin\help.txt
