@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.17 2004-10-30 19:05:05 cla Exp $
+* $Id: client.h,v 1.18 2004-10-31 01:34:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -141,37 +141,24 @@ typedef struct _CLIENTDATA {
 } CLIENTDATA, *PCLIENTDATA;
 
 // prototypes
-HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName);
-VOID ClientReleaseExclusiveDriverAccess( HEV hev);
-ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
-
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);
 
-VOID ClientForceInterfaceConfiguration( PCLIENTDATA pcd);
 VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions);
 #define CLIENT_PROFILESCAN_STARTATONCE       0x0001
 #define CLIENT_PROFILESCAN_ONREINSERTONLY    0x0002
 VOID  ClientStopProfilesScan( PCLIENTDATA pcd);
 
 VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd);
-
-BOOL ClientActivateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName);
-BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection);
-
-BOOL ClientCheckWLanStatus( PCLIENTDATA pcd);
-BOOL ClientCheckWLanStrength( PCLIENTDATA pcd);
-
 BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu);
 BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
 BOOL ClientExecuteTimer( HWND hwnd, PCLIENTDATA pcd, ULONG ulTimerId);
-
 BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
 
 BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd);
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen);
-
 APIRET ClientLoadInfFile( PSZ pszInfFile);
+ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
 #endif // CLIENT_H
 

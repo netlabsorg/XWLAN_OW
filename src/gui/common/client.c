@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.45 2004-10-30 19:32:03 cla Exp $
+* $Id: client.c,v 1.46 2004-10-31 01:34:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -626,31 +626,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName)
-{
-         ULONG          ulIpInterface = 7;
-         CHAR           szIniKey[ 64];
-         CHAR           szIniValue[ 10];
-do
-   {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName))
-      break;
-
-   // retrieve IP interface for new driver, if already stored
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pszDriverName);
-   if (READINITSTRING( szIniKey, szIniValue))
-      ulIpInterface = atol( szIniValue);
-
-   } while (FALSE);
-
-return ulIpInterface;
-}
-
-// --------------------------------------------------------------------------
-
-HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
+static HEV _getExclusiveDriverAccess( PSZ pszDriverName)
 {
          HEV            hev = NULLHANDLE;
          APIRET         rc = NO_ERROR;
@@ -669,7 +645,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-// printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+// printf( "_getExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -678,7 +654,7 @@ return hev;
 
 // --------------------------------------------------------------------------
 
-VOID ClientReleaseExclusiveDriverAccess( HEV hev)
+static VOID _releaseExclusiveDriverAccess( HEV hev)
 {
 _releaseExclusiveAccess( hev);
 }
@@ -688,387 +664,12 @@ _releaseExclusiveAccess( hev);
 static VOID _releaseDriver( HFILE hfileDriver, HEV hevDriverAccess)
 {
 WLanCloseDriver( hfileDriver);
-ClientReleaseExclusiveDriverAccess( hevDriverAccess);
+_releaseExclusiveDriverAccess( hevDriverAccess);
 }
 
 // --------------------------------------------------------------------------
 
-static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
-{
-         APIRET         rc = NO_ERROR;
-         HFILE          hfileNewDriver = NULLHANDLE;
-         HEV            hevNewDriverAccess = NULLHANDLE;
-
-
-         DRIVERREVDATA  drd;
-         PROFILEDATA    pdTmp;
-         BOOL           fReconfigureIpInterface;
-         BOOL           fIpInterfaceModified;
-
-do
-   {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName)||
-       (!pcd))
-      break;
-
-   // try to get exclusive driver access to keep that driver open
-   hevNewDriverAccess = ClientGetExclusiveDriverAccess( pszDriverName);
-   if (hevNewDriverAccess)
-      {
-      // open new driver
-      hfileNewDriver = WLanOpenDriver( pszDriverName, NULL, 0);
-      if (hfileNewDriver == WLAN_NODRIVER)
-         {
-         // make sure to release access here
-         ClientReleaseExclusiveDriverAccess( hevNewDriverAccess);
-         hevNewDriverAccess = NULLHANDLE;
-         rc = ERROR_FILE_NOT_FOUND;
-         break;
-         }
-      else
-         {
-         // load current profile, if interface is configured
-         fReconfigureIpInterface = (pcd->fIpInterfaceDisabled) ?
-                             FALSE :
-                             (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
-         if (fReconfigureIpInterface)
-            _unconfigureWifiInterface( pcd);
-
-         // give up old driver
-         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
-
-         // switch status to new driver here
-         pcd->hfileDriver = hfileNewDriver;
-         pcd->hevDriverAccess = hevNewDriverAccess;
-
-         // store new driver name as current property
-         strcpy( pcd->pd.szDriverName, pszDriverName);
-         WriteProperties( &pcd->pd);
-
-         // check capabilities of this driver
-         WLanGetDriverInfo( pcd->hfileDriver, &drd );
-         pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
-         pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
-
-         // keep radio status
-         if (pcd->fRadioControlable)
-            WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
-
-         // retrieve IP interface for new driver, if already stored
-         pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName);
-
-         // activate current profile (may be different to last time this driver was in access)
-         pcd->szConfiguredProfileName[ 0] = 0;
-         pcd->fIpInterfaceDisabled = FALSE;
-         ClientActivateProfile( pcd, NULL);
-         }
-      }
-
-   } while (FALSE);
-
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNlsHlpPath)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         PSZ            pszTmpDir = getenv( "TMP");
-
-         DRIVERREVDATA  drd;
-
-         PSZ            pszDriverName;
-         ULONG          ulDriverCount;
-         ULONG          ulListSize;
-
-         PDRIVERCONFIG  pdc;
-
-         HMODULE        hmodNls = NULLHANDLE;
-
-         CHAR           szForcedLanguage[ 4];
-         CHAR           szResMask[ _MAX_PATH];
-         CHAR           szHlpMask[ _MAX_PATH];
-         CHAR           szInfMask[ _MAX_PATH];
-
-do
-   {
-   // check parms
-   if (!pcd)
-      break;
-
-   // store some basic data
-   pcd->hwnd = hwnd;
-
-   // read forced language
-   memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
-   PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage));
-
-   // load bitmaps and strings
-   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
-   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
-
-   // prepare masks for NLS files
-   if ((pszNlsHlpPath) && (*pszNlsHlpPath))
-      {
-
-      // check for help file
-      _patchMask( szHlpMask, pszNlsHlpPath, "%s.hlp", szForcedLanguage);
-      memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
-      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
-                                        szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
-
-      // check for inf file
-      _patchMask( szHlpMask, pszNlsHlpPath, "%s.inf", szForcedLanguage);
-      memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
-      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
-                                        szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
-      }
-
-   if ((pszNlsResPath) && (*pszNlsResPath))
-      {
-      _patchMask( szResMask, pszNlsResPath, "%s.nls", szForcedLanguage);
-
-      // check for other language resource dll
-      rc = WtkLoadModNlsResourceModule( (PFN)ClientInitialize, &hmodNls,
-                                        pszDefaultLanguage, NULL, szResMask);
-      if (rc == NO_ERROR)
-         {
-         if (pcd->hmodResource == hmodNls)
-            {
-            // decrease load count, if it is the DLL we are already running
-            DosFreeModule(  hmodNls);
-            }
-         else
-            {
-            // keep other DLL loaded
-            pcd->hmodResource          = hmodNls;
-            pcd->fSeparateResourceFile = TRUE;
-            }
-         }
-
-      } // if ((pszNlsStem) && (pszNlsStem))
-
-   // determine script path
-   if (pszTmpDir)
-      strcpy( pcd->szScriptPath, pszTmpDir);
-
-   // retrieve current settings
-   ReadProperties( &pcd->pd);
-
-   // query amount of available drivers
-   ulDriverCount = 0;
-   rc = WLanQueryAvailableDrivers( NULL, &ulDriverCount);
-   if ((rc == NO_ERROR) && (ulDriverCount))
-      {
-      ulListSize = WLAN_DRIVERLIST_SIZE( ulDriverCount);
-      pcd->pdl =  malloc( ulListSize);
-      if (pcd->pdl)
-         rc = WLanQueryAvailableDrivers( pcd->pdl, &ulDriverCount);
-      }
-
-   // get exclusive access to profiles
-   // do that before exiting on "no driver" error
-   // so that also here the user is aware of having
-   // multiple instances running
-   pcd->hevProfilesAccess = _getExclusiveProfilesAccess();
-
-
-   // don't initialize further, if no exclusive access
-   if (!pcd->hevProfilesAccess)
-      {
-      pcd->ulStatus = WLAN_STATUS_NODATAACCESS;
-      pcd->ulSignal = WLAN_SIGNAL_NODATAACCESS;
-      break;
-      }
-
-   // no driver found: exit
-   if (!ulDriverCount)
-      {
-      pcd->fDriverInstalled = FALSE;
-      break;
-      }
-
-   // try to access specific driver
-   if (strlen( pcd->pd.szDriverName))
-      {
-      pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName, NULL, 0);
-      pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
-      if (pcd->fDriverInstalled)
-         pcd->hevDriverAccess   = ClientGetExclusiveDriverAccess( pcd->pd.szDriverName);
-      }
-
-   if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
-      {
-      // close exclusive driver access
-      if (pcd->hevDriverAccess)
-         _releaseExclusiveAccess( pcd->hevDriverAccess);
-
-      // close driver, if opened
-      if (pcd->fDriverInstalled)
-         {
-         WLanCloseDriver( pcd->hfileDriver);
-         pcd->hfileDriver = WLAN_NODRIVER;
-         pcd->fDriverInstalled = FALSE;
-         }
-
-      // now loop through all drivers, skipping the previous one
-      for (i = 0, pdc = pcd->pdl->adc;
-           i < pcd->pdl->ulDriverCount;
-           i++, pdc++)
-         {
-         // skip the driver previously tried
-         if (!strcmp( pdc->szDriverName, pcd->pd.szDriverName))
-            continue;
-
-         // open other driver
-         pcd->hfileDriver = WLanOpenDriver( pdc->szDriverName, NULL, 0);
-         if (pcd->hfileDriver == WLAN_NODRIVER)
-            continue;
-
-         // try exclusive access
-         pcd->hevDriverAccess = ClientGetExclusiveDriverAccess( pdc->szDriverName);
-         if (!pcd->hevDriverAccess)
-            {
-            WLanCloseDriver( pcd->hfileDriver);
-            pcd->hfileDriver = WLAN_NODRIVER;
-            }
-
-         // we have gained exclusive access, store name and status
-         strcpy( pcd->pd.szDriverName, pdc->szDriverName);
-         pcd->fDriverInstalled = TRUE;
-
-         } // for (...)
-
-      } // if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
-
-   // if no driver installed, stop init
-   if (!pcd->fDriverInstalled)
-      {
-      _releaseExclusiveAccess( pcd->hevDriverAccess);
-      _releaseExclusiveAccess( pcd->hevProfilesAccess);
-      break;
-      }
-
-// printf( "WLanOpenDriver %s 0x%08x, rc=%u\n", pcd->pd.szDriverName, pcd->hfileDriver, rc);
-
-   // check capabilities
-   WLanGetDriverInfo( pcd->hfileDriver, &drd );
-   pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
-   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
-
-   // update for the first time
-   WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
-
-   // start timer to update periodically
-   WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
-
-   // start scan for profiles, which can establish a connection
-   if (pcd->pd.fScanProfilesOnStartup)
-      ClientStartProfilesScan( pcd, 0);
-
-   // if an active profile exists, then retrieve it, too, and write it to the card
-   if (pcd->pd.szProfileName[ 0])
-      ClientActivateProfile( pcd, NULL);
-
-   // en/disable radio
-   if (pcd->fRadioControlable)
-      {
-      switch (pcd->pd.ulEnableRadioOnStartup)
-         {
-         default:
-         case RADIO_USESAVEDVALUE:
-            // don't modify !
-            break;
-
-         case RADIO_ENABLEONSTARTUP:
-            pcd->pd.fEnableRadio = TRUE;
-            break;
-
-         case RADIO_DISABLEONSTARTUP:
-            pcd->pd.fEnableRadio = FALSE;
-            break;
-         }
-
-      WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
-      }
-
-   // set default value for IP range conflict detection
-   pcd->ulConflictingInterface = -1;
-
-   } while (FALSE);
-
-// always check signal status at least once
-// to obtain correct bitmap
-ClientCheckWLanStatus( pcd);
-return;
-}
-
-
-// --------------------------------------------------------------------------
-
-VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          ulResult;
-         PROPERTIESDLGDATA pdd;
-         PPROPERTIESDLGDATA ppdd = &pdd;
-
-         CHAR           szIniKey[ 64];
-         CHAR           szIniValue[ 10];
-
-do
-   {
-   // check parms
-   if ((!hwnd) || (!pcd))
-      break;
-
-   // load settings notebook
-   memset( &pdd, 0, sizeof( pdd));
-   pdd.hmodResource      = pcd->hmodResource;
-   memcpy( &pdd.pd, &pcd->pd, sizeof( PROPERTIESDATA));
-   pdd.pszHelpLibrary    = pcd->szHelpLibrary;
-   pdd.pszInfLibrary     = pcd->szInfLibrary;
-   pdd.pdl               = pcd->pdl;
-
-   ulResult = LaunchPropertiesNotebook( hwnd, &pdd);
-
-   // copy back result
-   memcpy( &pcd->pd, &pdd.pd, sizeof( PROPERTIESDATA));
-
-   // has driver changed ?
-   if ((pdd.fDriverChanged) && (pdd.szNewDriverName[ 0]))
-      _accessDriver( pdd.szNewDriverName, pcd);
-
-   // write back current properties
-   WriteProperties( &pcd->pd);
-
-   // store IP interface per driver
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pcd->pd.szDriverName);
-   _ltoa( pcd->pd.ulIpInterface, szIniValue, 10);
-   WRITEINITSTRING( szIniKey, szIniValue);
-
-   // if TCP/IP related config changed, we need a reconfiguration
-   if (pdd.fTcpCfgChanged)
-      ClientForceInterfaceConfiguration( pcd);
-
-   // restart scanning with new values, if already running
-   if (pcd->fProfileScanActive)
-      ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
-
-   } while (FALSE);
-
-return;
-}
-
-// --------------------------------------------------------------------------
-
-VOID ClientForceInterfaceConfiguration( PCLIENTDATA pcd)
+static VOID _forceInterfaceConfiguration( PCLIENTDATA pcd)
 {
 
 do
@@ -1093,129 +694,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions)
-{
-
-         BOOL           fStartScan = FALSE;
-
-do
-   {
-   // check parms
-   if (!pcd)
-      break;
-
-   // don't scan if no profile available
-   if (!IsProfileAvailable( ANYPROFILE))
-         break;
-
-   if (ulOptions & CLIENT_PROFILESCAN_ONREINSERTONLY)
-      {
-      // do nothing if radio is disabled
-      if (!CLIENT_RADIOISACTIVE( pcd))
-         break;
-
-      // enable profile scan, if card was reinserted
-      fStartScan = pcd->fScanOnCardInserted;
-      pcd->fScanOnCardInserted = FALSE;
-      }
-   else
-      fStartScan = TRUE;
-
-   if (fStartScan)
-      {
-      // set retry value and index of current profile
-      pcd->ulScanIntervalSeconds = pcd->pd.ulScanIntervalSeconds;
-      pcd->ulScanRetriesLeft     = pcd->pd.ulScanRetries;
-      strcpy( pcd->szFirstProfileName, pcd->pd.szProfileName);
-
-      // first scan at once
-      if (ulOptions & CLIENT_PROFILESCAN_STARTATONCE)
-         WinPostMsg( pcd->hwnd, WM_TIMER, MPFROMP( TIMERID_CHECKPROFILE), 0);
-
-      // make sure we have no zero interval
-      if (!pcd->pd.ulScanIntervalSeconds)
-         pcd->pd.ulScanIntervalSeconds = 1;
-
-      // start delayed scan
-      WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE, pcd->pd.ulScanIntervalSeconds * 1000);
-
-      pcd->fProfileScanActive = TRUE;
-      WinInvalidateRect( pcd->hwnd, NULL, TRUE);
-      }
-
-   } while (FALSE);
-
-return;
-}
-
-// --------------------------------------------------------------------------
-
-VOID  ClientStopProfilesScan( PCLIENTDATA pcd)
-{
-do
-   {
-   // check parms
-   if (!pcd)
-      break;
-
-   WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE);
-   pcd->fProfileScanActive = FALSE;
-   WinInvalidateRect( pcd->hwnd, NULL, TRUE);
-
-   } while (FALSE);
-
-return;
-}
-
-// --------------------------------------------------------------------------
-
-VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd)
-{
-         HPS            hps = WinBeginPaint( hwnd, NULLHANDLE, NULL);
-         HBITMAP hBmp = NULLHANDLE;
-         ULONG          ulBgColor = CLR_PALEGRAY;
-
-         RECTL          rclWin;
-         POINTL         ptlPos = {2, 2};
-         RECTL          rectlPos;
-         ULONG          ulSignal;
-
-if (hps)
-   {
-
-   DPRINTF_STATUSCHECK(( "-- status: %u, signal %u\n", pcd->ulStatus, pcd->ulSignal));
-
-   if (!pcd)
-      ulBgColor = CLR_BLUE; // visual error code for "no private data available"
-   else
-      {
-      hBmp = GetSignalBitmap( pcd->ulSignal);
-      if (!hBmp)
-         ulBgColor = CLR_RED;  // visual error code for "no bitmap"
-      }
-
-
-   // fill background and draw bitmap
-   WinQueryWindowRect( hwnd, &rclWin);
-   WinFillRect( hps, &rclWin, ulBgColor);
-   if (pcd->wd.ulWindowScale > 1)
-      {
-      rectlPos.xLeft   = 2;
-      rectlPos.yBottom = 2;
-      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
-      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
-      WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
-      }
-   else
-      WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
-   WinEndPaint(hps);
-   }
-
-}
-
-// --------------------------------------------------------------------------
-
-BOOL ClientActivateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName)
+static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -1271,14 +750,14 @@ do
    fResult = WriteProperties( &pcd->pd);
 
    // configure TCP/IP interface when signal is ok
-   ClientForceInterfaceConfiguration( pcd);
+   _forceInterfaceConfiguration( pcd);
 
    } while (FALSE);
 
 // audio error notification
 if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
    {
-   DPRINTF(( "ClientActivateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
+   DPRINTF(( "_activateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
    WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
 
@@ -1287,7 +766,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
+static BOOL _activateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -1374,18 +853,99 @@ do
       }
 
    // update profile
-   fResult = ClientActivateProfile( pcd, szNewProfileName);
+   fResult = _activateProfile( pcd, szNewProfileName);
 
    } while (FALSE);
 
 // audio error notification
 if ((!fResult) && (pcd) && (pcd->pd.fEnableProfileErrorBeep))
    {
-   DPRINTF(( "ClientActivateNextProfile: error loading profile, rc=%u\n", rc));
+   DPRINTF(( "_activateNextProfile: error loading profile, rc=%u\n", rc));
    WinAlarm( HWND_DESKTOP, WA_ERROR);
    }
 
 return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
+{
+         APIRET         rc = NO_ERROR;
+         HFILE          hfileNewDriver = NULLHANDLE;
+         HEV            hevNewDriverAccess = NULLHANDLE;
+
+
+         DRIVERREVDATA  drd;
+         PROFILEDATA    pdTmp;
+         BOOL           fReconfigureIpInterface;
+         BOOL           fIpInterfaceModified;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName)||
+       (!pcd))
+      break;
+
+   // try to get exclusive driver access to keep that driver open
+   hevNewDriverAccess = _getExclusiveDriverAccess( pszDriverName);
+   if (hevNewDriverAccess)
+      {
+      // open new driver
+      hfileNewDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+      if (hfileNewDriver == WLAN_NODRIVER)
+         {
+         // make sure to release access here
+         _releaseExclusiveDriverAccess( hevNewDriverAccess);
+         hevNewDriverAccess = NULLHANDLE;
+         rc = ERROR_FILE_NOT_FOUND;
+         break;
+         }
+      else
+         {
+         // load current profile, if interface is configured
+         fReconfigureIpInterface = (pcd->fIpInterfaceDisabled) ?
+                             FALSE :
+                             (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
+         if (fReconfigureIpInterface)
+            _unconfigureWifiInterface( pcd);
+
+         // give up old driver
+         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
+
+         // switch status to new driver here
+         pcd->hfileDriver = hfileNewDriver;
+         pcd->hevDriverAccess = hevNewDriverAccess;
+
+         // store new driver name as current property
+         strcpy( pcd->pd.szDriverName, pszDriverName);
+         WriteProperties( &pcd->pd);
+
+         // check capabilities of this driver
+         WLanGetDriverInfo( pcd->hfileDriver, &drd );
+         pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
+         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+         pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
+
+         // keep radio status
+         if (pcd->fRadioControlable)
+            WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
+
+         // retrieve IP interface for new driver, if already stored
+         pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName);
+
+         // activate current profile (may be different to last time this driver was in access)
+         pcd->szConfiguredProfileName[ 0] = 0;
+         pcd->fIpInterfaceDisabled = FALSE;
+         _activateProfile( pcd, NULL);
+         }
+      }
+
+   } while (FALSE);
+
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -1410,7 +970,7 @@ return fConnected;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientCheckWLanStatus( PCLIENTDATA pcd)
+static BOOL _checkWLanStatus( PCLIENTDATA pcd)
 {
          BOOL           fUpdateRequired = FALSE;
          ULONG          ulOldSignal;
@@ -1602,7 +1162,7 @@ do
          _unconfigureWifiInterface( pcd);
 
          // make sure we reconfigure when card is reinstered
-         ClientForceInterfaceConfiguration( pcd);
+         _forceInterfaceConfiguration( pcd);
 
          }
       }
@@ -1620,6 +1180,422 @@ do
    }  while (FALSE);
 
 return fUpdateRequired;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNlsHlpPath)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PSZ            pszTmpDir = getenv( "TMP");
+
+         DRIVERREVDATA  drd;
+
+         PSZ            pszDriverName;
+         ULONG          ulDriverCount;
+         ULONG          ulListSize;
+
+         PDRIVERCONFIG  pdc;
+
+         HMODULE        hmodNls = NULLHANDLE;
+
+         CHAR           szForcedLanguage[ 4];
+         CHAR           szResMask[ _MAX_PATH];
+         CHAR           szHlpMask[ _MAX_PATH];
+         CHAR           szInfMask[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // store some basic data
+   pcd->hwnd = hwnd;
+
+   // read forced language
+   memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
+   PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage));
+
+   // load bitmaps and strings
+   LoadSignalBitmaps( pcd->hmodResource, IDBMP_CONNNONE);
+   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
+
+   // prepare masks for NLS files
+   if ((pszNlsHlpPath) && (*pszNlsHlpPath))
+      {
+
+      // check for help file
+      _patchMask( szHlpMask, pszNlsHlpPath, "%s.hlp", szForcedLanguage);
+      memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
+      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
+                                        szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
+
+      // check for inf file
+      _patchMask( szHlpMask, pszNlsHlpPath, "%s.inf", szForcedLanguage);
+      memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
+      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
+                                        szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
+      }
+
+   if ((pszNlsResPath) && (*pszNlsResPath))
+      {
+      _patchMask( szResMask, pszNlsResPath, "%s.nls", szForcedLanguage);
+
+      // check for other language resource dll
+      rc = WtkLoadModNlsResourceModule( (PFN)ClientInitialize, &hmodNls,
+                                        pszDefaultLanguage, NULL, szResMask);
+      if (rc == NO_ERROR)
+         {
+         if (pcd->hmodResource == hmodNls)
+            {
+            // decrease load count, if it is the DLL we are already running
+            DosFreeModule(  hmodNls);
+            }
+         else
+            {
+            // keep other DLL loaded
+            pcd->hmodResource          = hmodNls;
+            pcd->fSeparateResourceFile = TRUE;
+            }
+         }
+
+      } // if ((pszNlsStem) && (pszNlsStem))
+
+   // determine script path
+   if (pszTmpDir)
+      strcpy( pcd->szScriptPath, pszTmpDir);
+
+   // retrieve current settings
+   ReadProperties( &pcd->pd);
+
+   // query amount of available drivers
+   ulDriverCount = 0;
+   rc = WLanQueryAvailableDrivers( NULL, &ulDriverCount);
+   if ((rc == NO_ERROR) && (ulDriverCount))
+      {
+      ulListSize = WLAN_DRIVERLIST_SIZE( ulDriverCount);
+      pcd->pdl =  malloc( ulListSize);
+      if (pcd->pdl)
+         rc = WLanQueryAvailableDrivers( pcd->pdl, &ulDriverCount);
+      }
+
+   // get exclusive access to profiles
+   // do that before exiting on "no driver" error
+   // so that also here the user is aware of having
+   // multiple instances running
+   pcd->hevProfilesAccess = _getExclusiveProfilesAccess();
+
+
+   // don't initialize further, if no exclusive access
+   if (!pcd->hevProfilesAccess)
+      {
+      pcd->ulStatus = WLAN_STATUS_NODATAACCESS;
+      pcd->ulSignal = WLAN_SIGNAL_NODATAACCESS;
+      break;
+      }
+
+   // no driver found: exit
+   if (!ulDriverCount)
+      {
+      pcd->fDriverInstalled = FALSE;
+      break;
+      }
+
+   // try to access specific driver
+   if (strlen( pcd->pd.szDriverName))
+      {
+      pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName, NULL, 0);
+      pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
+      if (pcd->fDriverInstalled)
+         pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
+      }
+
+   if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
+      {
+      // close exclusive driver access
+      if (pcd->hevDriverAccess)
+         _releaseExclusiveAccess( pcd->hevDriverAccess);
+
+      // close driver, if opened
+      if (pcd->fDriverInstalled)
+         {
+         WLanCloseDriver( pcd->hfileDriver);
+         pcd->hfileDriver = WLAN_NODRIVER;
+         pcd->fDriverInstalled = FALSE;
+         }
+
+      // now loop through all drivers, skipping the previous one
+      for (i = 0, pdc = pcd->pdl->adc;
+           i < pcd->pdl->ulDriverCount;
+           i++, pdc++)
+         {
+         // skip the driver previously tried
+         if (!strcmp( pdc->szDriverName, pcd->pd.szDriverName))
+            continue;
+
+         // open other driver
+         pcd->hfileDriver = WLanOpenDriver( pdc->szDriverName, NULL, 0);
+         if (pcd->hfileDriver == WLAN_NODRIVER)
+            continue;
+
+         // try exclusive access
+         pcd->hevDriverAccess = _getExclusiveDriverAccess( pdc->szDriverName);
+         if (!pcd->hevDriverAccess)
+            {
+            WLanCloseDriver( pcd->hfileDriver);
+            pcd->hfileDriver = WLAN_NODRIVER;
+            }
+
+         // we have gained exclusive access, store name and status
+         strcpy( pcd->pd.szDriverName, pdc->szDriverName);
+         pcd->fDriverInstalled = TRUE;
+
+         } // for (...)
+
+      } // if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
+
+   // if no driver installed, stop init
+   if (!pcd->fDriverInstalled)
+      {
+      _releaseExclusiveAccess( pcd->hevDriverAccess);
+      _releaseExclusiveAccess( pcd->hevProfilesAccess);
+      break;
+      }
+
+// printf( "WLanOpenDriver %s 0x%08x, rc=%u\n", pcd->pd.szDriverName, pcd->hfileDriver, rc);
+
+   // check capabilities
+   WLanGetDriverInfo( pcd->hfileDriver, &drd );
+   pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
+   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
+
+   // update for the first time
+   WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
+
+   // start timer to update periodically
+   WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
+
+   // start scan for profiles, which can establish a connection
+   if (pcd->pd.fScanProfilesOnStartup)
+      ClientStartProfilesScan( pcd, 0);
+
+   // if an active profile exists, then retrieve it, too, and write it to the card
+   if (pcd->pd.szProfileName[ 0])
+      _activateProfile( pcd, NULL);
+
+   // en/disable radio
+   if (pcd->fRadioControlable)
+      {
+      switch (pcd->pd.ulEnableRadioOnStartup)
+         {
+         default:
+         case RADIO_USESAVEDVALUE:
+            // don't modify !
+            break;
+
+         case RADIO_ENABLEONSTARTUP:
+            pcd->pd.fEnableRadio = TRUE;
+            break;
+
+         case RADIO_DISABLEONSTARTUP:
+            pcd->pd.fEnableRadio = FALSE;
+            break;
+         }
+
+      WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
+      }
+
+   // set default value for IP range conflict detection
+   pcd->ulConflictingInterface = -1;
+
+   } while (FALSE);
+
+// always check signal status at least once
+// to obtain correct bitmap
+_checkWLanStatus( pcd);
+return;
+}
+
+
+// --------------------------------------------------------------------------
+
+VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulResult;
+         PROPERTIESDLGDATA pdd;
+         PPROPERTIESDLGDATA ppdd = &pdd;
+
+         CHAR           szIniKey[ 64];
+         CHAR           szIniValue[ 10];
+
+do
+   {
+   // check parms
+   if ((!hwnd) || (!pcd))
+      break;
+
+   // load settings notebook
+   memset( &pdd, 0, sizeof( pdd));
+   pdd.hmodResource      = pcd->hmodResource;
+   memcpy( &pdd.pd, &pcd->pd, sizeof( PROPERTIESDATA));
+   pdd.pszHelpLibrary    = pcd->szHelpLibrary;
+   pdd.pszInfLibrary     = pcd->szInfLibrary;
+   pdd.pdl               = pcd->pdl;
+
+   ulResult = LaunchPropertiesNotebook( hwnd, &pdd);
+
+   // copy back result
+   memcpy( &pcd->pd, &pdd.pd, sizeof( PROPERTIESDATA));
+
+   // has driver changed ?
+   if ((pdd.fDriverChanged) && (pdd.szNewDriverName[ 0]))
+      _accessDriver( pdd.szNewDriverName, pcd);
+
+   // write back current properties
+   WriteProperties( &pcd->pd);
+
+   // store IP interface per driver
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pcd->pd.szDriverName);
+   _ltoa( pcd->pd.ulIpInterface, szIniValue, 10);
+   WRITEINITSTRING( szIniKey, szIniValue);
+
+   // if TCP/IP related config changed, we need a reconfiguration
+   if (pdd.fTcpCfgChanged)
+      _forceInterfaceConfiguration( pcd);
+
+   // restart scanning with new values, if already running
+   if (pcd->fProfileScanActive)
+      ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions)
+{
+
+         BOOL           fStartScan = FALSE;
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // don't scan if no profile available
+   if (!IsProfileAvailable( ANYPROFILE))
+         break;
+
+   if (ulOptions & CLIENT_PROFILESCAN_ONREINSERTONLY)
+      {
+      // do nothing if radio is disabled
+      if (!CLIENT_RADIOISACTIVE( pcd))
+         break;
+
+      // enable profile scan, if card was reinserted
+      fStartScan = pcd->fScanOnCardInserted;
+      pcd->fScanOnCardInserted = FALSE;
+      }
+   else
+      fStartScan = TRUE;
+
+   if (fStartScan)
+      {
+      // set retry value and index of current profile
+      pcd->ulScanIntervalSeconds = pcd->pd.ulScanIntervalSeconds;
+      pcd->ulScanRetriesLeft     = pcd->pd.ulScanRetries;
+      strcpy( pcd->szFirstProfileName, pcd->pd.szProfileName);
+
+      // first scan at once
+      if (ulOptions & CLIENT_PROFILESCAN_STARTATONCE)
+         WinPostMsg( pcd->hwnd, WM_TIMER, MPFROMP( TIMERID_CHECKPROFILE), 0);
+
+      // make sure we have no zero interval
+      if (!pcd->pd.ulScanIntervalSeconds)
+         pcd->pd.ulScanIntervalSeconds = 1;
+
+      // start delayed scan
+      WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE, pcd->pd.ulScanIntervalSeconds * 1000);
+
+      pcd->fProfileScanActive = TRUE;
+      WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+      }
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+VOID  ClientStopProfilesScan( PCLIENTDATA pcd)
+{
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE);
+   pcd->fProfileScanActive = FALSE;
+   WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd)
+{
+         HPS            hps = WinBeginPaint( hwnd, NULLHANDLE, NULL);
+         HBITMAP hBmp = NULLHANDLE;
+         ULONG          ulBgColor = CLR_PALEGRAY;
+
+         RECTL          rclWin;
+         POINTL         ptlPos = {2, 2};
+         RECTL          rectlPos;
+         ULONG          ulSignal;
+
+if (hps)
+   {
+
+   DPRINTF_STATUSCHECK(( "-- status: %u, signal %u\n", pcd->ulStatus, pcd->ulSignal));
+
+   if (!pcd)
+      ulBgColor = CLR_BLUE; // visual error code for "no private data available"
+   else
+      {
+      hBmp = GetSignalBitmap( pcd->ulSignal);
+      if (!hBmp)
+         ulBgColor = CLR_RED;  // visual error code for "no bitmap"
+      }
+
+
+   // fill background and draw bitmap
+   WinQueryWindowRect( hwnd, &rclWin);
+   WinFillRect( hps, &rclWin, ulBgColor);
+   if (pcd->wd.ulWindowScale > 1)
+      {
+      rectlPos.xLeft   = 2;
+      rectlPos.yBottom = 2;
+      rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
+      rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * WIDGET_BITMAPSIZE);
+      WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
+      }
+   else
+      WinDrawBitmap( hps, hBmp, NULL, &ptlPos, 0,0, DBM_NORMAL);
+   WinEndPaint(hps);
+   }
+
 }
 
 // --------------------------------------------------------------------------
@@ -1744,7 +1720,7 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    pcd->fIpInterfaceDisabled = FALSE;
 
    // load the selected profile and write it to the card
-   ClientActivateProfile( pcd, szNewProfileName);
+   _activateProfile( pcd, szNewProfileName);
 
    return TRUE;
    }
@@ -1806,7 +1782,7 @@ switch (ulCommandId)
                }
             pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
 
-            ClientForceInterfaceConfiguration( pcd);
+            _forceInterfaceConfiguration( pcd);
             }
          }
       break;
@@ -1833,11 +1809,11 @@ switch (ulCommandId)
 
          // make sure that TCP/IP config gets repeated
          if (sdd.fTcpCfgChanged)
-            ClientForceInterfaceConfiguration( pcd);
+            _forceInterfaceConfiguration( pcd);
 
          // now reload current profile
          strcpy( pcd->pd.szProfileName, sdd.szProfileName);
-         ClientActivateProfile( pcd, NULL);
+         _activateProfile( pcd, NULL);
          }
 
       // cleanup
@@ -1855,7 +1831,7 @@ switch (ulCommandId)
       pcd->fIpInterfaceDisabled   = FALSE;
 
       // make sure to reconfigure TCP/IP interface when signal is ok
-      ClientForceInterfaceConfiguration( pcd);
+      _forceInterfaceConfiguration( pcd);
       }
       break;
 
@@ -1881,7 +1857,7 @@ switch (ulTimerId)
                APIRET       rc = NO_ERROR;
                BOOL         fUpdateRequired = FALSE;
 
-      fUpdateRequired |= ClientCheckWLanStatus( pcd);
+      fUpdateRequired |= _checkWLanStatus( pcd);
 
       // disable scan if signal there
       if (!CLIENT_SEARCHING( pcd) && (pcd->fProfileScanActive))
@@ -2025,7 +2001,7 @@ static            BOOL           fMessageRetrieved = FALSE;
          }
 
       // select next profile
-      if (!ClientActivateNextProfile( pcd, TRUE))
+      if (!_activateNextProfile( pcd, TRUE))
          WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKPROFILE);
 
 
@@ -2071,13 +2047,13 @@ switch (ulCommandId)
             if (CLIENT_SEARCHING(pcd))
                WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
             else
-               ClientActivateNextProfile( pcd, FALSE);
+               _activateNextProfile( pcd, FALSE);
             break;
 
          case CLIENT_MB1DBL_NEXTPRF:
             if (CLIENT_SCANNING(pcd))
                ClientStopProfilesScan( pcd);
-            ClientActivateNextProfile( pcd, FALSE);
+            _activateNextProfile( pcd, FALSE);
             break;
 
          case CLIENT_MB1DBL_ENABLERADIO:
@@ -2351,5 +2327,29 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName)
+{
+         ULONG          ulIpInterface = 7;
+         CHAR           szIniKey[ 64];
+         CHAR           szIniValue[ 10];
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // retrieve IP interface for new driver, if already stored
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pszDriverName);
+   if (READINITSTRING( szIniKey, szIniValue))
+      ulIpInterface = atol( szIniValue);
+
+   } while (FALSE);
+
+return ulIpInterface;
 }
 
