@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.35 2004-11-24 21:29:13 cla Exp $
+.. $Id: xwlaneng.inc,v 1.36 2004-11-24 21:31:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -80,7 +80,7 @@ The package comes with the following files
 - file__id.diz
 = package description file
 - xcenter\**
-= subdirectory with program and help files
+= subdirectory with program, script and help files
 
 Unzip this package into an empty directory and
 execute either *instwgt.cmd* or *instexe.cmd* 

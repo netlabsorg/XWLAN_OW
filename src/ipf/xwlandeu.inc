@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.32 2004-11-24 21:29:12 cla Exp $
+.. $Id: xwlandeu.inc,v 1.33 2004-11-24 21:31:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -82,7 +82,7 @@ Das Paket wird mit den folgenden Dateien ausgeliefert:
 - file__id.diz
 = Beschreibungsdatei fÅr das Paket in englischer Sprache
 - xcenter\**
-= Unterverzeichnis nit Programm- und Hilfedateien
+= Unterverzeichnis mit Programm-, Script und Hilfedateien
 
 Entpacken Sie das Paket in ein leeres Verzeichnis und fÅhren
 Sie entweder *instwgt.cmd* oder *instexe.cmd* aus, um den [=TITLE]
