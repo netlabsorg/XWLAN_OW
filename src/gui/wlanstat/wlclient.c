@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.9 2004-12-31 14:19:18 cla Exp $
+* $Id: wlclient.c,v 1.10 2005-01-01 19:54:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,8 +48,57 @@
 // #definitions for INI settings
 #define INI_KEYNAME_INITDATA       "InitData"
 
+#define TIMERID_BLINK                  100
+#define TIMEOUT_BLINK                  200
 
 static   CHAR           szBubbleHelpText[ 256];
+
+// --------------------------------------------------------------------------
+
+static _activateBlink( HWND hwnd)
+{
+WinStartTimer( CURRENTHAB, hwnd, TIMERID_BLINK, TIMEOUT_BLINK);
+}
+
+// --------------------------------------------------------------------------
+
+static _deactivateBlink( HWND hwnd)
+{
+WinStopTimer( CURRENTHAB, hwnd, TIMERID_BLINK);
+}
+
+// --------------------------------------------------------------------------
+
+static _executeBlink( HWND hwnd)
+{
+
+static   BOOL           fInvert = FALSE;
+
+if (fInvert)
+   {
+            HPS            hps;
+            RECTL          rcl;
+            POINTL         aptl[ 3];
+
+   WinQueryWindowRect( hwnd, &rcl);
+   aptl[ 0].x = rcl.xLeft;
+   aptl[ 0].y = rcl.yBottom;
+   aptl[ 1].x = rcl.xRight;
+   aptl[ 1].y = rcl.yTop;
+   aptl[ 2].x = aptl[ 0].x;
+   aptl[ 2].y = aptl[ 0].y;
+
+   hps = WinGetPS( hwnd);
+   GpiBitBlt( hps, hps, 3, aptl, ROP_NOTSRCCOPY, 0);
+   WinEndPaint( hps);
+   }
+else
+   WinInvalidateRect( hwnd, NULL, 0);
+
+fInvert = !fInvert;
+
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -65,6 +114,7 @@ MRESULT EXPENTRY ClientDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
          APIRET         rc = NO_ERROR;
          PCLIENTDATA    pcd = WinQueryWindowPtr( hwnd, QWL_USER);
+
 
 
 // DPRINTF(( "msg 0x%04x\n", msg));
@@ -112,6 +162,9 @@ switch (msg)
          // adjust window scale, must be at least one
          if (!pcd->wd.ulWindowScale)
             pcd->wd.ulWindowScale = 1;
+
+         _activateBlink( hwnd);
+
          }
 
       // now size the standalone widget
@@ -123,7 +176,6 @@ switch (msg)
 
       // start saving window positions
       pcd->fWindowInitialized = TRUE;
-
 
       return (MRESULT)FALSE;
       }
@@ -204,11 +256,23 @@ switch (msg)
    case WM_TIMER:
       ClientExecuteTimer( hwnd, pcd, LONGFROMMP( mp1));
       _updateTooltipText( pcd);
+
+      // let widget blink
+      if (LONGFROMMP( mp1) == TIMERID_BLINK)
+         _executeBlink( hwnd);
+
       break; // case WM_TIMER:
 
    // ---------------------------------
 
+   case WM_BUTTON2DOWN:
+      _deactivateBlink( hwnd);
+      break;
+
+   // ---------------------------------
+
    case WM_BUTTON1DOWN:
+      _deactivateBlink( hwnd);
       WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
       WinSendMsg( HWNDFRAME, WM_TRACKFRAME, MPFROMLONG( TF_MOVE), 0);
       break;
