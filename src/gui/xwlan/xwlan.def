@@ -8,7 +8,7 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: xwlan.def,v 1.1 2004-06-21 20:39:40 warped Exp $
+; $Id: xwlan.def,v 1.2 2004-08-13 19:03:21 cla Exp $
 ;
 ; ===========================================================================
 ;
@@ -24,7 +24,7 @@
 ;***************************************************************************
 ;
 LIBRARY XWLAN INITGLOBAL TERMGLOBAL
-DESCRIPTION '@#NETLABS:1.02.002#@XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2004'
+DESCRIPTION '@#NETLABS:1.03.003#@XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2004'
 CODE LOADONCALL
 EXPORTS
     WgtInitModule      @1
