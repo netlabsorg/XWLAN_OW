@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.12 2004-10-27 12:51:24 cla Exp $
+* $Id: drvtcp.c,v 1.13 2004-10-27 13:54:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -288,11 +288,34 @@ static BOOL _requestDhcpLease( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
+         HPROCSTAT      hp = NULLHANDLE;
+         PROCESSINFO    pi;
 
 do
    {
    // release lease
    _releaseDhcpLease( ulInterface);
+
+   // take some time to make sure that DHCPCD is down
+   DosSleep( 100);
+
+   // a previous "dhcpmon /t" may not have worked if issued
+   // during a dhcpstrt command. Then the client will hang 
+   // and do not work anylonger, in suhc cases we explicitely kill it
+   rc = WtkInitializeProcessStatus( &hp, 0);
+   if (rc == NO_ERROR)
+      {
+      rc = WtkQueryProcess( hp, "DHCPCD.EXE", 0, &pi);
+      if (rc == NO_ERROR)
+         {
+         printf(" killing DHCPCD.EXE\n");
+         DosKillProcess( DKP_PROCESS, pi.pid);
+         }
+     WtkTerminateProcessStatus( hp);
+
+     // also here give up some time
+     DosSleep( 100);
+     }
 
    // start client daemon
    _executeCommand( "detach dhcpcd");
@@ -978,4 +1001,4 @@ do
 EXITCRITSEC;
 return rc;
 }
-
+  
