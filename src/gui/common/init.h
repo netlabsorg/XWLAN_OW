@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.h,v 1.4 2004-10-31 23:01:08 cla Exp $
+* $Id: init.h,v 1.5 2004-10-31 23:04:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,11 +29,15 @@
 /* access macros for to read and write INIT data */
 #define READINITDATA(k,d)            ReadInitData( a, k, &d, sizeof( d))
 #define READINITDATAP(k,p,s)         ReadInitData( a, k, p, s)
+#define READINITVALUE(k,d)           ReadInitValue( a, k, &d, sizeof( d))
+#define READINITVALUEP(k,p,s)        ReadInitValue( a, k, p, s)
 #define READINITSTRING(k,d)          ReadInitString( a, k, (PVOID)&d, sizeof( d))
 #define READINDEXEDINITDATA(k,i,d)   ReadIndexedInitData( a, k, i, &d, sizeof( d))
 
 #define WRITEINITDATA(k,d)           WriteInitData( a, k, &d, sizeof( d))
 #define WRITEINITDATAP(k,p,s)        WriteInitData( a, k, p, s)
+#define WRITEINITVALUE(k,d)          WriteInitValue( a, k, &d, sizeof( d))
+#define WRITEINITVALUEP(k,p,s)       WriteInitValue( a, k, p, s)
 #define WRITEINITSTRING(k,d)         WriteInitString( a, k, d)
 #define WRITEINDEXEDINITDATA(k,i,d)  WriteIndexedInitData( a, k, i, &d, sizeof( d))
 
