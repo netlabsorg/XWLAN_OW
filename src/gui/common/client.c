@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.1 2004-06-21 20:39:18 warped Exp $
+* $Id: client.c,v 1.2 2004-06-27 21:17:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,6 +55,7 @@
 #define INI_KEYNAME_PROPERTIESDATA         "PropertiesData"
 #define INI_KEYNAME_PROFILEPATH            "ProfilePath"
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
+#define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_lan%u"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -158,6 +159,88 @@ if (hev)
    rc = DosCloseEventSem( hev);
 
 // printf( "_releaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _isIpConfigurationRequired( PCLIENTDATA pcd, PTCPCFGDATA ptcd)
+{
+         BOOL           fResult = TRUE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szIniKey[ 64];
+
+         CHAR           szLastIpLabel[ 32];
+         CHAR           szCurrentIpLabel[ 32];
+
+do
+   {
+   // check parms
+   if ((!pcd) ||
+       (!ptcd))
+      break;
+
+   // always configure if manual configuration selected
+   if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY) 
+      break;
+
+   // get last label
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.ulIpInterface);
+   if (!READINITSTRING( szIniKey, szLastIpLabel))
+      break;
+
+   // get current label
+   rc = WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szCurrentIpLabel, sizeof( szCurrentIpLabel));
+   if (rc != NO_ERROR)
+      break;
+
+   // if currently not configured, also break
+   if (!strcmp( szCurrentIpLabel, "0.0.0.0"))
+      break;
+
+   // now compare: let configure newly if label is not equal
+   fResult = strcmp( szLastIpLabel, szCurrentIpLabel);
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _storeIpLabel( PCLIENTDATA pcd)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szIniKey[ 64];
+         PROFILEDATA    pdTmp;
+         CHAR           szCurrentIpLabel[ 32];
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // load the profile
+   rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
+   if (rc != NO_ERROR)
+      break;
+
+   // don't store for manual configuration
+   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY) 
+      break;
+
+   // get current label
+   rc = WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szCurrentIpLabel, sizeof( szCurrentIpLabel));
+   if (rc != NO_ERROR)
+      break;
+
+   // store it
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->pd.ulIpInterface);
+   WRITEINITSTRING( szIniKey, szCurrentIpLabel);
+
+   } while (FALSE);
+
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -818,6 +901,10 @@ do
       {
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
+         // store for next check
+         _storeIpLabel( pcd);
+
+         // make sure that widget gets an update
          fUpdateRequired = TRUE;
          pcd->fIpInterfaceConfigured = TRUE;
          }
@@ -1085,42 +1172,49 @@ switch (ulTimerId)
       // printf( "-- last configured: %u, now %u, searching %u\n",
       //         pcd->usConfiguredProfileID, pcd->pd.usActiveProfileID, CLIENT_SEARCHING( pcd));
 
+          // only configure it thi profile was not the last one configured
           if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
             {
             // load the profile
             rc = LoadProfile( pcd->pd.usActiveProfileID, &pdTmp);
             if (rc == NO_ERROR)
                {
-               // disable radio temporarily
-               fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
-               if (fRadioEnabled)
+               // configure only if the IP interface is not setup already
+               if (_isIpConfigurationRequired( pcd, &pdTmp.tcd))
                   {
-                  DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
-                  WLanEnableRadio( pcd->hfileDriver, FALSE);
-                  }
+                  // disable radio temporarily
+                  fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
+                  if (fRadioEnabled)
+                     {
+                     DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
+                     WLanEnableRadio( pcd->hfileDriver, FALSE);
+                     }
+   
+                  // configure TCP/IP interface
+                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+                  if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+                     {
+                     DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
+                     WinAlarm( HWND_DESKTOP, WA_ERROR);
+                     }
+   
+                  if (fRadioEnabled)
+                     {
+                     DPRINTF_IPCONFIG(( "-- reenable radio\n"));
+                     WLanEnableRadio( pcd->hfileDriver, TRUE);
+                     }
+   
+                  // don't configure same profile again
+                  pcd->usConfiguredProfileID = pcd->pd.usActiveProfileID;
+   
+                  // use different bitmap until interface is configured
+                  pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+                  fUpdateRequired = TRUE;
+   
+                  } // if _isIpConfigurationRequired( pcd)
 
-               // configure TCP/IP interface
-               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-               if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
-                  {
-                  DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
-                  WinAlarm( HWND_DESKTOP, WA_ERROR);
-                  }
-
-               if (fRadioEnabled)
-                  {
-                  DPRINTF_IPCONFIG(( "-- reenable radio\n"));
-                  WLanEnableRadio( pcd->hfileDriver, TRUE);
-                  }
-
-               // don't configure same profile again
-               pcd->usConfiguredProfileID = pcd->pd.usActiveProfileID;
-
-               // use different bitmap until interface is configured
-               pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-               fUpdateRequired = TRUE;
-               }
-
+               } // if (rc == NO_ERROR)
+   
             } // if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
 
          // don't configure again
