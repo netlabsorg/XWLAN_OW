@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.2 2004-07-07 17:16:52 cla Exp $
+* $Id: profiledlg.c,v 1.3 2004-07-07 17:49:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -248,8 +248,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGETCPIP:
-      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->lpd.tcd.ulCfgType, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->lpd.tcd.ulCfgType);
       break;
    }
 
@@ -296,7 +296,7 @@ switch (ulWindowId)
 
             // setup dialog data
             kg.ulKeyCount     = WLAN_KEY_COUNT;
-            kg.ulKeyGenerator = ppdd->pd.cfgd.ulKeyGenerator;
+            kg.ulKeyGenerator = ppdd->lpd.cfgd.ulKeyGenerator;
             kg.pvData         = abKeyData;
             switch (usEncType)
                {
@@ -307,7 +307,7 @@ switch (ulWindowId)
             if (KeyGenDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, &kg) == DID_OK)
                {
                // store the key generator selected
-               ppdd->pd.cfgd.ulKeyGenerator = kg.ulKeyGenerator;
+               ppdd->lpd.cfgd.ulKeyGenerator = kg.ulKeyGenerator;
 
                // set the encryption keys from the new data
                for (i = 0; i < WLAN_KEY_COUNT; i++)
@@ -393,7 +393,7 @@ switch (ulWindowId)
                ENABLEWINDOW( hwnd, IDTXT_NETMASK,      fConfigureManually);
                ENABLEWINDOW( hwnd, IDENT_NETMASK,      fConfigureManually);
          
-               ppdd->pd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
+               ppdd->lpd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
                }
             break; // case IDRBT_CONFIG*
 
@@ -412,7 +412,7 @@ static VOID _saveGuiValues( HWND hwnd, PVOID pvData)
 {
          PPROFILEDLGDATA   ppdd = pvData;
          ULONG          ulWindowId =  WINDOWID(hwnd);
-         PPROFILEDATA   ppd = &ppdd->pd;
+         PLEGACYPRFDATA plpd = &ppdd->lpd;
          CHAR           szTmp[ WLAN_NETNAME_MAXLEN + 1];
 
 
@@ -425,15 +425,15 @@ switch (ulWindowId)
                BOOL           fError = FALSE;
 
       // retrieve name data
-      ppd->nd.usProfileNo = ppdd->ulProfileNo;
-      QUERYTEXTVALUE( hwnd, IDENT_NAME, ppd->nd.szProfileName);
+      plpd->nd.usProfileNo = ppdd->ulProfileNo;
+      QUERYTEXTVALUE( hwnd, IDENT_NAME, plpd->nd.szProfileName);
 
       // retrieve connection data
-      ppd->cd.usConnType = SHORT1FROMMP( WinSendDlgItemMsg( hwnd, IDCBX_MODE, LM_QUERYSELECTION, MPFROMLONG(LIT_FIRST), 0));
-      ppd->cd.usCreateNetwork = QUERYCHECKVALUE( hwnd, IDCHB_CREATEIBSS);
-      ppd->cd.usNameLength = QUERYTEXTVALUE( hwnd, IDENT_SSID, szTmp);
-      CHRCPY( ppd->cd.auchNetworkName, szTmp);
-      ppd->cfgd.fIncludeInAutoScan = QUERYCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN);
+      plpd->cd.usConnType = SHORT1FROMMP( WinSendDlgItemMsg( hwnd, IDCBX_MODE, LM_QUERYSELECTION, MPFROMLONG(LIT_FIRST), 0));
+      plpd->cd.usCreateNetwork = QUERYCHECKVALUE( hwnd, IDCHB_CREATEIBSS);
+      plpd->cd.usNameLength = QUERYTEXTVALUE( hwnd, IDENT_SSID, szTmp);
+      CHRCPY( plpd->cd.auchNetworkName, szTmp);
+      plpd->cfgd.fIncludeInAutoScan = QUERYCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN);
 
       }
       break;
@@ -445,16 +445,16 @@ switch (ulWindowId)
                BOOL           fError = FALSE;
 
       // retrieve encryption data
-      ppd->ed.usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
-      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_TXKEY, &ppd->ed.usTransmitKey);
+      plpd->ed.usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_TXKEY, &plpd->ed.usTransmitKey);
       for (i = 0; i < WLAN_KEY_COUNT; i++)
          {
          if (!_queryAndEncodeWepKey( hwnd,
                                      IDENT_KEY1 + i,
-                                     ppd->ed.auchKey[i],
+                                     plpd->ed.auchKey[i],
                                      WLAN_KEY_MAXLEN,
-                                     ppd->ed.usEncType,
-                                     &ppd->ed.auchKeyType[ i]))
+                                     plpd->ed.usEncType,
+                                     &plpd->ed.auchKeyType[ i]))
             {
 
                      CHAR           szMessage[ 64];
@@ -475,15 +475,15 @@ switch (ulWindowId)
 
       QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
       if (WLanIsIpLabelValid( szTmp))
-         ppdd->pd.tcd.ulIpAddress = WLanGetNumIpLabel( szTmp);
+         ppdd->lpd.tcd.ulIpAddress = WLanGetNumIpLabel( szTmp);
       else
-         ppdd->pd.tcd.ulIpAddress = -1;
+         ppdd->lpd.tcd.ulIpAddress = -1;
 
       QUERYTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
       if (WLanIsIpLabelValid( szTmp))
-         ppdd->pd.tcd.ulNetmask = WLanGetNumIpLabel( szTmp);
+         ppdd->lpd.tcd.ulNetmask = WLanGetNumIpLabel( szTmp);
       else
-         ppdd->pd.tcd.ulNetmask = -1;
+         ppdd->lpd.tcd.ulNetmask = -1;
       }
       break;
 
@@ -544,7 +544,7 @@ static VOID _restoreGuiValues( HWND hwnd, PVOID pvData)
          CHAR           szTmp[ 128];
 
 // reload profile data
-LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->pd);
+LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->lpd);
 
 switch (ulWindowId)
    {
@@ -554,15 +554,15 @@ switch (ulWindowId)
                ULONG          i;
 
 
-      memcpy( szTmp, ppdd->pd.cd.auchNetworkName, sizeof ( ppdd->pd.cd.auchNetworkName));
-      ppdd->pd.cd.auchNetworkName[ ppdd->pd.cd.usNameLength] = 0;
+      memcpy( szTmp, ppdd->lpd.cd.auchNetworkName, sizeof ( ppdd->lpd.cd.auchNetworkName));
+      ppdd->lpd.cd.auchNetworkName[ ppdd->lpd.cd.usNameLength] = 0;
       SETTEXTVALUE( hwnd, IDENT_SSID, szTmp);
-      SETTEXTVALUE( hwnd, IDENT_NAME, ppdd->pd.nd.szProfileName);
+      SETTEXTVALUE( hwnd, IDENT_NAME, ppdd->lpd.nd.szProfileName);
 
-      SETSELECTION( hwnd, IDCBX_MODE, ppdd->pd.cd.usConnType);
+      SETSELECTION( hwnd, IDCBX_MODE, ppdd->lpd.cd.usConnType);
 
-      SETCHECKVALUE( hwnd, IDCHB_CREATEIBSS, ppdd->pd.cd.usCreateNetwork);
-      SETCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN, ppdd->pd.cfgd.fIncludeInAutoScan);
+      SETCHECKVALUE( hwnd, IDCHB_CREATEIBSS, ppdd->lpd.cd.usCreateNetwork);
+      SETCHECKVALUE( hwnd, IDCHB_INCLUDEINSCAN, ppdd->lpd.cfgd.fIncludeInAutoScan);
 
       // enable OK button, if name set
 //    ENABLEWINDOW( hwnd, DID_OK, _updateTitleFromProfileName( hwnd));
@@ -576,19 +576,19 @@ switch (ulWindowId)
                ULONG          i;
 
       // load profile data
-      LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->pd);
+      LoadLegacyProfile( ppdd->ulProfileNo, &ppdd->lpd);
 
-      SETSELECTION( hwnd, IDCBX_WEP, ppdd->pd.ed.usEncType);
-      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)ppdd->pd.ed.usTransmitKey, 0);
+      SETSELECTION( hwnd, IDCBX_WEP, ppdd->lpd.ed.usEncType);
+      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)ppdd->lpd.ed.usTransmitKey, 0);
 
       // set the encryption keys from the ini file
       for (i = 0; i < WLAN_KEY_COUNT; i++)
          {
          _decodeAndSetWepKey( hwnd,
                               IDENT_KEY1 + i,
-                              ppdd->pd.ed.auchKey[ i],
-                              ppdd->pd.ed.usEncType,
-                              ppdd->pd.ed.auchKeyType[ i]);
+                              ppdd->lpd.ed.auchKey[ i],
+                              ppdd->lpd.ed.usEncType,
+                              ppdd->lpd.ed.auchKeyType[ i]);
          }
 
       }
@@ -596,23 +596,23 @@ switch (ulWindowId)
 
    case IDDLG_PROFILE_PAGETCPIP:
       {
-      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->lpd.tcd.ulCfgType, TRUE);
+      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->lpd.tcd.ulCfgType);
 
-      if (ppdd->pd.tcd.ulIpAddress == -1)
+      if (ppdd->lpd.tcd.ulIpAddress == -1)
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
       else
          {
-         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulIpAddress));
+         strcpy( szTmp, WLanGetAscIpLabel( ppdd->lpd.tcd.ulIpAddress));
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
          }
 
 
-      if (ppdd->pd.tcd.ulNetmask == -1)
+      if (ppdd->lpd.tcd.ulNetmask == -1)
          SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
       else
          {
-         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulNetmask));
+         strcpy( szTmp, WLanGetAscIpLabel( ppdd->lpd.tcd.ulNetmask));
          SETTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
          }
       }
@@ -674,7 +674,7 @@ do
       break;
 
    // create temporary copy of profile data
-   memcpy( &pdTmp, &ppdd->pd, sizeof( PROFILEDATA));
+   memcpy( &pdTmp, &ppdd->lpd, sizeof( PROFILEDATA));
 
    // load some strings
    LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
@@ -758,21 +758,21 @@ do
    ulResult = WtkNotebookDlg( &ni);
 
    // did profile change ?
-   if (memcmp( &ppdd->pd, &pdTmp, sizeof( PROFILEDATA)))
+   if (memcmp( &ppdd->lpd, &pdTmp, sizeof( PROFILEDATA)))
       {
-      pnd = &ppdd->pd.nd;
+      pnd = &ppdd->lpd.nd;
 
       // if no profile name specified, use default
       if (!strlen( pnd->szProfileName))
          strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
 
       // store modified profile
-      SaveLegacyProfile( pnd->usProfileNo, &ppdd->pd);
+      SaveLegacyProfile( pnd->usProfileNo, &ppdd->lpd);
       ppdd->fChanged = TRUE;
       }
 
    // did TCP/IP config change ?
-   if (memcmp( &ppdd->pd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
+   if (memcmp( &ppdd->lpd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
       ppdd->fTcpCfgChanged = TRUE;
 
    //  cleanup

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.1 2004-07-07 17:15:51 cla Exp $
+* $Id: legacyprf.c,v 1.2 2004-07-07 17:49:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -50,7 +50,7 @@
 
 // --------------------------------------------------------------------------
 
-APIRET LoadLegacyProfile( ULONG ulProfileID, PPROFILEDATA ppd)
+APIRET LoadLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd)
 {
          APIRET         rc = NO_ERROR;
 
@@ -64,27 +64,27 @@ do
       }
 
    // init all vars to defaults
-   memset( ppd, 0, sizeof( PROFILEDATA));
-   ppd->ed.usEncType     = WLAN_ENC_DISABLED;
-   ppd->ed.usTransmitKey = 1;
-   ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+   memset( plpd, 0, sizeof( LEGACYPRFDATA));
+   plpd->ed.usEncType     = WLAN_ENC_DISABLED;
+   plpd->ed.usTransmitKey = 1;
+   plpd->cd.usConnType    = WLAN_STATIONMODE_BSS;
 
    // load all data
-   READINDEXEDINITDATA( INI_KEYNAME_PROFILENAME,  ulProfileID, ppd->nd);
-   READINDEXEDINITDATA( INI_KEYNAME_ENCDATA,      ulProfileID, ppd->ed);
-   READINDEXEDINITDATA( INI_KEYNAME_CONNDATA,     ulProfileID, ppd->cd);
-   READINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,   ulProfileID, ppd->cfgd);
+   READINDEXEDINITDATA( INI_KEYNAME_PROFILENAME,  ulProfileID, plpd->nd);
+   READINDEXEDINITDATA( INI_KEYNAME_ENCDATA,      ulProfileID, plpd->ed);
+   READINDEXEDINITDATA( INI_KEYNAME_CONNDATA,     ulProfileID, plpd->cd);
+   READINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,   ulProfileID, plpd->cfgd);
 
    // special for TCP/IP data: reset addresses to "nothing"
-   if (!READINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,   ulProfileID, ppd->tcd))
+   if (!READINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,   ulProfileID, plpd->tcd))
       {
-      ppd->tcd.ulIpAddress = -1;
-      ppd->tcd.ulNetmask   = -1;
+      plpd->tcd.ulIpAddress = -1;
+      plpd->tcd.ulNetmask   = -1;
       }
 
    // overwrite some values (currently not yet used by the driver)
-   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   plpd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
+   plpd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
 
    } while (FALSE);
 
@@ -134,7 +134,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET SaveLegacyProfile( ULONG ulProfileID, PPROFILEDATA ppd)
+APIRET SaveLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd)
 {
          APIRET         rc = NO_ERROR;
 
@@ -148,12 +148,12 @@ do
       }
 
    // save all data
-   WRITEINDEXEDINITDATA( INI_KEYNAME_PROFILENAME, ulProfileID, ppd->nd);
-   WRITEINDEXEDINITDATA( INI_KEYNAME_ENCDATA,     ulProfileID, ppd->ed);
-   WRITEINDEXEDINITDATA( INI_KEYNAME_CONNDATA,    ulProfileID, ppd->cd);
-   WRITEINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,  ulProfileID, ppd->cfgd);
+   WRITEINDEXEDINITDATA( INI_KEYNAME_PROFILENAME, ulProfileID, plpd->nd);
+   WRITEINDEXEDINITDATA( INI_KEYNAME_ENCDATA,     ulProfileID, plpd->ed);
+   WRITEINDEXEDINITDATA( INI_KEYNAME_CONNDATA,    ulProfileID, plpd->cd);
+   WRITEINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,  ulProfileID, plpd->cfgd);
 
-   WRITEINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,  ulProfileID, ppd->tcd);
+   WRITEINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,  ulProfileID, plpd->tcd);
 
    } while (FALSE);
 
@@ -176,11 +176,11 @@ do
       }
 
    // delete all data
-   DELETEINDEXEDINITDATA( INI_KEYNAME_PROFILENAME, ulProfileID, ppd->nd);
-   DELETEINDEXEDINITDATA( INI_KEYNAME_ENCDATA,     ulProfileID, ppd->ed);
-   DELETEINDEXEDINITDATA( INI_KEYNAME_CONNDATA,    ulProfileID, ppd->cd);
-   DELETEINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,  ulProfileID, ppd->cfgd);
-   DELETEINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,  ulProfileID, ppd->tcd);
+   DELETEINDEXEDINITDATA( INI_KEYNAME_PROFILENAME, ulProfileID, plpd->nd);
+   DELETEINDEXEDINITDATA( INI_KEYNAME_ENCDATA,     ulProfileID, plpd->ed);
+   DELETEINDEXEDINITDATA( INI_KEYNAME_CONNDATA,    ulProfileID, plpd->cd);
+   DELETEINDEXEDINITDATA( INI_KEYNAME_CONFIGDATA,  ulProfileID, plpd->cfgd);
+   DELETEINDEXEDINITDATA( INI_KEYNAME_TCPCFGDATA,  ulProfileID, plpd->tcd);
 
    } while (FALSE);
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.2 2004-07-07 17:16:53 cla Exp $
+* $Id: selectdlg.c,v 1.3 2004-07-07 17:49:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -276,7 +276,7 @@ switch(msg)
             pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
             pdd.pszInfLibrary   = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed = szUnnamedProfile;
-            LoadLegacyProfile( pdd.ulProfileNo, &pdd.pd);
+            LoadLegacyProfile( pdd.ulProfileNo, &pdd.lpd);
 
             ulResult = LaunchProfileNotebook( hwnd, &pdd);
 
@@ -284,7 +284,7 @@ switch(msg)
                {
                // set new name to entry
                ulButtonId = IDRBT_PROFILE1 + psdd->ulSelectedProfileNo - 1;
-               SETTEXTVALUE( hwnd, ulButtonId, pdd.pd.nd.szProfileName);
+               SETTEXTVALUE( hwnd, ulButtonId, pdd.lpd.nd.szProfileName);
 
                // if current profile has been changed, set flag
                if (psdd->ulSelectedProfileNo == psdd->usActiveProfileID)

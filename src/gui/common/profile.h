@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.3 2004-07-07 17:30:24 cla Exp $
+* $Id: profile.h,v 1.4 2004-07-07 17:49:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,7 +25,7 @@
 #define PROFILE_H
 
 #include <drvapi.h>
-
+#include <legacyprf.h>
 
 /* structure to combine all profile data */
 typedef struct _PROFILEDATA {
@@ -35,7 +35,6 @@ typedef struct _PROFILEDATA {
          CONFIGDATA     cfgd;
          TCPCFGDATA     tcd;
 } PROFILEDATA, *PPROFILEDATA;
-
 
 #endif // PROFILE_H
 

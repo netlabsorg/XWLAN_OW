@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.h,v 1.2 2004-07-07 17:30:23 cla Exp $
+* $Id: legacyprf.h,v 1.3 2004-07-07 17:49:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,7 +25,6 @@
 #define LEGACYPRF_H
 
 #include <drvapi.h>
-#include <profile.h>
 
 /* profile data structure */
 #define PROFILE_NAME_MAXLEN 31
@@ -40,11 +39,18 @@ typedef struct _CONFIGDATA {
          ULONG          ulKeyGenerator;
 } CONFIGDATA, *PCONFIGDATA;
 
+typedef struct _LEGACYPRFDATA {
+         NAMEDATA       nd;
+         CONNECTIONDATA cd;
+         ENCRYPTIONDATA ed;
+         CONFIGDATA     cfgd;
+         TCPCFGDATA     tcd;
+} LEGACYPRFDATA, *PLEGACYPRFDATA;
 
 /* prototypes */
-APIRET  LoadLegacyProfile( ULONG ulProfileID, PPROFILEDATA ppd);
+APIRET  LoadLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd);
 APIRET  LoadLegacyProfileName( ULONG ulProfileID, PSZ pszBuffer, ULONG ulBuflen);
-APIRET  SaveLegacyProfile( ULONG ulProfileID, PPROFILEDATA ppd);
+APIRET  SaveLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd);
 APIRET  DeleteLegacyProfile( ULONG ulProfileID);
 
 BOOL IsProfileAvailable( ULONG ulProfileID);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.4 2004-07-07 17:16:49 cla Exp $
+* $Id: client.c,v 1.5 2004-07-07 17:49:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -211,7 +211,7 @@ static APIRET _storeIpLabel( PCLIENTDATA pcd)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szIniKey[ 64];
-         PROFILEDATA    pdTmp;
+         LEGACYPRFDATA  lpdTmp;
          CHAR           szCurrentIpLabel[ 32];
 
 do
@@ -221,12 +221,12 @@ do
       break;
 
    // load the profile
-   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
+   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
    if (rc != NO_ERROR)
       break;
 
    // don't store for manual configuration
-   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY) 
+   if (lpdTmp.tcd.ulCfgType == WLAN_TCPCFG_MANUALLY) 
       break;
 
    // get current label
@@ -713,7 +713,7 @@ BOOL ClientActivateCurrentProfile( PCLIENTDATA pcd)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
-         PROFILEDATA    pdTmp;
+         LEGACYPRFDATA  lpdTmp;
 
 do
    {
@@ -722,23 +722,23 @@ do
       break;
 
    // load the profile
-   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
+   rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
    DPRINTF_ACTIVATION(( "%s LoadLegacyProfile rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
    // write data to card
-   rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
+   rc = WLanPutConnectionData( pcd->hfileDriver, &lpdTmp.cd);
    DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
-   rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
+   rc = WLanPutEncryptionData( pcd->hfileDriver, &lpdTmp.ed);
    DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
-   pcd->usEncType     = pdTmp.ed.usEncType;
-   pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
+   pcd->usEncType     = lpdTmp.ed.usEncType;
+   pcd->usTransmitKey = lpdTmp.ed.usTransmitKey;
 
    // store data
    fResult = ClientWriteProperties( pcd);
@@ -769,7 +769,7 @@ BOOL ClientActivateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
          USHORT         usNextProfileID;
          USHORT         usOldProfileID;
 
-         PROFILEDATA    pdTmp;
+         LEGACYPRFDATA  lpdTmp;
          BOOL           fProfileIncluded = FALSE;
 
 
@@ -797,9 +797,9 @@ do
       if (fAutomaticSelection)
          {
          // load profile
-         rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
+         rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
          if (rc == NO_ERROR)
-            fProfileIncluded = pdTmp.cfgd.fIncludeInAutoScan;
+            fProfileIncluded = lpdTmp.cfgd.fIncludeInAutoScan;
 
          // check for retries - if all done, exit scan
          if (pcd->usFirstProfileID ==  pcd->pd.usActiveProfileID)
@@ -1068,14 +1068,14 @@ switch (ulCommandId)
          if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
             {
                      APIRET         rc = NO_ERROR;
-                     PROFILEDATA    pdTmp;
+                     LEGACYPRFDATA  lpdTmp;
                      BOOL           fIpInterfaceModified;
    
             // load the profile
-            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
-            if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
+            if ((rc == NO_ERROR) && (lpdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
                {
-               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &lpdTmp.tcd, &fIpInterfaceModified);
                if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
                   {
                   DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
@@ -1175,7 +1175,7 @@ switch (ulTimerId)
           (CLIENT_CARDDETECTED( pcd)) &&
           (pcd->fIpConfigPending))
          {
-                  PROFILEDATA    pdTmp;
+                  LEGACYPRFDATA  lpdTmp;
                   BOOL           fIpInterfaceModified = FALSE;
                   BOOL           fRadioEnabled;
 
@@ -1186,11 +1186,11 @@ switch (ulTimerId)
           if (pcd->pd.usActiveProfileID != pcd->usConfiguredProfileID)
             {
             // load the profile
-            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &pdTmp);
+            rc = LoadLegacyProfile( pcd->pd.usActiveProfileID, &lpdTmp);
             if (rc == NO_ERROR)
                {
                // configure only if the IP interface is not setup already
-               if (_isIpConfigurationRequired( pcd, &pdTmp.tcd))
+               if (_isIpConfigurationRequired( pcd, &lpdTmp.tcd))
                   {
                   // disable radio temporarily
                   fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
@@ -1201,7 +1201,7 @@ switch (ulTimerId)
                      }
    
                   // configure TCP/IP interface
-                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &lpdTmp.tcd, &fIpInterfaceModified);
                   if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
                      {
                      DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.h,v 1.1 2004-06-21 20:39:24 warped Exp $
+* $Id: profiledlg.h,v 1.2 2004-07-07 17:49:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,7 +34,7 @@ typedef struct _PROFILEDLGDATA {
          BOOL           fTcpCfgChanged;
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
-         PROFILEDATA    pd;
+         LEGACYPRFDATA  lpd;
          PSZ            pszTitleUnnamed;
 } PROFILEDLGDATA, *PPROFILEDLGDATA;
 
