@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.9 2004-07-08 20:58:33 cla Exp $
+* $Id: client.c,v 1.10 2004-07-10 14:52:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -876,6 +876,9 @@ do
 
    // get status
    WLanGetSSIDInfo( pcd->hfileDriver, &sid );
+   strcpy( pcd->szSSID, sid.szSSID);
+   printf( "SSID: %s, BSSID %s\n", sid.szSSID, sid.achCurrentBSSID);
+
    if (pcd->ulStatus != (ULONG) sid.usStatus)
       {
 
@@ -923,6 +926,18 @@ do
    ulOldSignal  = pcd->ulSignal;
 
    // ------------------------------------------------
+   // determine signal strength from hardware
+   WLanGetSNRInfo( pcd->hfileDriver, &sd);
+   pcd->ulTxRate = sd.usTxRate;
+
+   // we have seven bitmaps available (0-5)
+   // so calculate the maximum level
+   pcd->ulSignalPercent = sd.usQuality * 100 / WLAN_QUAL_MAXLEVEL;
+   if (pcd->ulSignalPercent > 100)
+      pcd->ulSignalPercent = 100;
+   pcd->ulSignal = sd.usQuality / 10;
+   if (pcd->ulSignal>= (WLAN_QUAL_MAXLEVEL/10))
+      pcd->ulSignal = WLAN_SIGNAL_CONN100;
 
    // now check for special signal values
    if ((pcd->fProfileScanActive) && (CLIENT_SEARCHING( pcd)))
@@ -937,20 +952,6 @@ do
       {
       pcd->ulSignal = WLAN_SIGNAL_CONFIGURING;
       pcd->ulStatus = WLAN_STATUS_CONFIGURING;
-      }
-   else
-      {
-      // determine signal strength from hardware
-      WLanGetSNRInfo( pcd->hfileDriver, &sd );
-   
-      // we have seven bitmaps available (0-5)
-      // so calculate the maximum level
-      pcd->ulSignalPercent = sd.usQuality * 100 / WLAN_QUAL_MAXLEVEL;
-      if (pcd->ulSignalPercent > 100)
-         pcd->ulSignalPercent = 100;
-      pcd->ulSignal = sd.usQuality / 10;
-      if (pcd->ulSignal>= (WLAN_QUAL_MAXLEVEL/10))
-         pcd->ulSignal = WLAN_SIGNAL_CONN100;
       }
 
    // make sure window is repainted to indicate status change
@@ -1304,8 +1305,7 @@ APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBufle
          CHAR           szProfileName[ 128];
          CHAR           szIpLabel[ 24];
          CHAR           szWep[ 24];
-
-
+         CHAR           szSSIDInfo[ 2 * WLAN_SSID_MAXLEN];
 
 do
    {
@@ -1322,6 +1322,11 @@ do
    // load profile name
    szProfileName[ 0] = 0;
    LoadLegacyProfileName( pcd->pd.usActiveProfileID, szProfileName, sizeof( szProfileName));
+
+   // determine SSID info
+   szSSIDInfo[ 0] = 0;
+   if ( pcd->szSSID[ 0])
+      sprintf( szSSIDInfo, "%s - %u MBit\r", pcd->szSSID, pcd->ulTxRate);
 
    // determine WEP encryption level
    szWep[ 0] = 0;
@@ -1340,12 +1345,13 @@ do
       case WLAN_STATUS_INTERNALERROR:
       case WLAN_STATUS_NOTINSTALLED:
       case WLAN_STATUS_NODATAACCESS:
+DMARK;
          strcpy( szText, pszStatus);
          break;
 
       case WLAN_STATUS_NOCARDDETECTED:
       case WLAN_STATUS_DISABLED:
-         strcpy( szText, pszStatus);
+DMARK;
          sprintf( szText,
                   "%s\r"
                   "%s",
@@ -1354,49 +1360,69 @@ do
          break;
 
       case WLAN_STATUS_CONFIGURING:
+DMARK;
          sprintf( szText,
                   "%s - %u%%\r"
-                  "%s%s (lan%u)",
+                  "%s (lan%u)\r"
+                  "%s"
+                  "%s",
+                  szProfileName, pcd->ulSignalPercent,
+                  pszStatus, pcd->pd.ulIpInterface,
+                  szSSIDInfo,
+                  szWep);
+         break;
+
+      case WLAN_STATUS_SEARCHING:
+DMARK;
+         sprintf( szText,
+                  "%s\r"
+                  "%s"
+                  "%s"
+                  "%s",
                   szProfileName,
-                  pcd->ulSignalPercent,
+                  szSSIDInfo,
                   szWep,
-                  pszStatus,
-                  pcd->pd.ulIpInterface);
+                  pszStatus);
+
+         if (pcd->fProfileScanActive)
+            sprintf( &szText[ strlen( szText)],
+                     " (%u/%u)",
+                     pcd->ulScanRetriesLeft,
+                     pcd->ulScanIntervalSeconds);
          break;
 
       default:
-
-         if (szProfileName[ 0])
-            sprintf( szText, "%s\r", szProfileName);
-
-         if (szWep[ 0])
-            strcat( szText, szWep);
-
-         if ((CLIENT_SEARCHING( pcd)) && (pcd->fProfileScanActive))
-            sprintf( &szText[ strlen( szText)],
-                     "%s (%u/%u)",
-                     pszStatus,
-                     pcd->ulScanRetriesLeft,
-                     pcd->ulScanIntervalSeconds);
-
-         else if (!pcd->ulSignalPercent)
-            strcat( szText, pszStatus);
+DMARK;
+         // out of range: dont display signal percentage
+         if (!pcd->ulSignalPercent)
+            sprintf( szText,
+                     "%s\r"
+                     "%s"
+                     "%s"
+                     "%s",
+                     szProfileName,
+                     szSSIDInfo,
+                     szWep,
+                     pszStatus);
 
          else
             {
+DMARK;
+            // display everything including the IP label
             memset( szIpLabel, 0, sizeof( szIpLabel));
             WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpLabel, sizeof( szIpLabel));
 
             sprintf( szText,
                      "%s - %u%%\r"
                      "%s\r"
-                     "%slan%u: %s",
-                     szProfileName,
-                     pcd->ulSignalPercent,
+                     "%s"
+                     "%s"
+                     "lan%u: %s",
+                     szProfileName, pcd->ulSignalPercent,
                      pszStatus,
+                     szSSIDInfo,
                      szWep,
-                     pcd->pd.ulIpInterface,
-                     szIpLabel);
+                     pcd->pd.ulIpInterface, szIpLabel);
             }
          break;
       }
