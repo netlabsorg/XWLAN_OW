@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.h,v 1.4 2004-07-11 13:39:51 cla Exp $
+* $Id: legacyprf.h,v 1.5 2004-07-18 18:06:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,6 +49,7 @@ typedef struct _LEGACYPRFDATA {
 
 /* prototypes */
 APIRET  LoadLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd);
+APIRET LoadExtLegacyProfile(  PSZ pszFilename, PLEGACYPRFDATA plpd);
 APIRET  LoadLegacyProfileName( ULONG ulProfileID, PSZ pszBuffer, ULONG ulBuflen);
 APIRET  SaveLegacyProfile( ULONG ulProfileID, PLEGACYPRFDATA plpd);
 APIRET  DeleteLegacyProfile( ULONG ulProfileID);
@@ -57,6 +58,8 @@ BOOL IsLegacyProfileAvailable( ULONG ulProfileID);
 #define ANYLEGACYPROFILE 0
 APIRET  ExportLegacyProfile( ULONG ulProfileID, PSZ pszFilename);
 APIRET  ImportLegacyProfile( ULONG ulProfileID, PSZ pszFilename);
+
+BOOL IsLegacyProfileFile( PSZ pszFilename);
 
 #endif // LEGACYPRF_H
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.5 2004-07-11 13:39:51 cla Exp $
+* $Id: legacyprf.c,v 1.6 2004-07-18 18:06:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,9 @@
 
 // headers of drvapi lib
 #include <drvapi.h>
+
+// define INI application used by this module
+#define INI_APPNAME              "WifiState"
 
 // headers of GUI lib
 #include <common.h>
@@ -93,6 +96,85 @@ do
 
    } while (FALSE);
 
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET LoadExtLegacyProfile( PSZ pszFilename, PLEGACYPRFDATA plpd)
+{
+         APIRET         rc = NO_ERROR;
+         HINI           hini = NULLHANDLE;
+         CHAR           szTempName[ _MAX_PATH];
+         LEGACYPRFDATA  lpd;
+
+do
+   {
+   // exit if no profile active
+   if ((!pszFilename) ||
+       (!*pszFilename))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // open specified file
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
+   if (!hini)
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   // init all vars to defaults
+   memset( plpd, 0, sizeof( LEGACYPRFDATA));
+   plpd->ed.usEncType     = WLAN_ENC_DISABLED;
+   plpd->ed.usTransmitKey = 1;
+   plpd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+
+   // import all data
+   if (!READEXTINITDATA( hini, INI_KEYNAME_PROFILENAME, lpd.nd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+   if (!READEXTINITDATA( hini, INI_KEYNAME_ENCDATA, lpd.ed))
+      {
+      rc = LASTERROR;
+      break;
+      }
+   if (!READEXTINITDATA( hini, INI_KEYNAME_CONNDATA, lpd.cd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+   if (!READEXTINITDATA( hini, INI_KEYNAME_CONFIGDATA, lpd.cfgd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+   if (!READEXTINITDATA( hini, INI_KEYNAME_TCPCFGDATA, lpd.tcd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   // hand over data
+   memcpy( plpd, &lpd, sizeof( LEGACYPRFDATA));
+
+   // overwrite some values (currently not yet used by the driver)
+   plpd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
+   plpd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+
+   } while (FALSE);
+
+// cleanup
+if (hini)
+   {
+   PrfCloseProfile( hini);
+   DosMove( pszFilename, pszFilename); // preserve case of filename
+   }
 return rc;
 }
 
@@ -241,7 +323,7 @@ APIRET ExportLegacyProfile( ULONG ulProfileID, PSZ pszFilename)
          APIRET         rc = NO_ERROR;
          LEGACYPRFDATA  lpd;
          HINI           hini = NULLHANDLE;
-         CHAR           szNameBackup[ _MAX_PATH];
+         CHAR           szTempName[ _MAX_PATH];
 
 do
    {
@@ -254,9 +336,8 @@ do
       }
 
    // open specified file
-   strcpy( szNameBackup, pszFilename);
-   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
-
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
    if (!hini)
       {
       rc = LASTERROR;
@@ -296,7 +377,7 @@ do
 if (hini)
    {
    PrfCloseProfile( hini);
-   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   DosMove( pszFilename, pszFilename); // preserve case of filename
    }
 return rc;
 }
@@ -308,7 +389,7 @@ APIRET ImportLegacyProfile( ULONG ulProfileID, PSZ pszFilename)
          APIRET         rc = NO_ERROR;
          LEGACYPRFDATA  lpd;
          HINI           hini = NULLHANDLE;
-         CHAR           szNameBackup[ _MAX_PATH];
+         CHAR           szTempName[ _MAX_PATH];
 
 do
    {
@@ -321,8 +402,8 @@ do
       }
 
    // open specified file
-   strcpy( szNameBackup, pszFilename);
-   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
    if (!hini)
       {
       rc = LASTERROR;
@@ -362,8 +443,46 @@ do
 if (hini)
    {
    PrfCloseProfile( hini);
-   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   DosMove( pszFilename, pszFilename); // preserve case of filename
    }
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL IsLegacyProfileFile( PSZ pszFilename)
+{
+         BOOL           fResult = FALSE;
+         HINI           hini = NULLHANDLE;
+         CHAR           szTempName[ _MAX_PATH];
+         ULONG          ulSize;
+
+do
+   {
+   // exit if no profile active
+   if ((!pszFilename) ||
+       (!*pszFilename))
+      break;
+
+   // open specified file
+   strcpy( szTempName, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, szTempName);
+   if (!hini)
+      break;
+
+   // anything stored with legacy application key ?
+   ulSize = EXTINITDATASIZE( hini, INI_KEYNAME_PROFILENAME);
+   fResult = (ulSize > 0);
+
+   } while (FALSE);
+
+// cleanup
+if (hini)
+   {
+   PrfCloseProfile( hini);
+   DosMove( pszFilename, pszFilename); // preserve case of filename
+   }
+
+return fResult;
 }
 
