@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.42 2004-12-30 20:33:16 cla Exp $
+.. $Id: xwlaneng.inc,v 1.43 2004-12-30 21:42:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -131,7 +131,9 @@ is not supported by [=TITLE], english is used as the default language.
 .an IDPNL_STATUS
 .
 These are the status images being displayed in the
-[=TITLE]:
+[=TITLE] (according to the screen resolution
+the symbols being displayed can differ
+from the ones shown here):
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp

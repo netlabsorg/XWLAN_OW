@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.39 2004-12-30 20:33:15 cla Exp $
+.. $Id: xwlandeu.inc,v 1.40 2004-12-30 21:42:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -134,7 +134,9 @@ Standardsprache verwendet.
 .an IDPNL_STATUS
 .
 Dies sind die Statussymbole, die im
-[=TITLE] angezeigt werden:
+[=TITLE] angezeigt werden (die tats„chlich
+angezeigten Symbole k”nnen im Aussehen je nach
+Bildschirmaufl”sung hiervon abweichen):
 .pl compact break=none tsize=5
 -
 .bi wlan-nocard.bmp
