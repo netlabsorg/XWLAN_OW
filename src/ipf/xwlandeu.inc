@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.16 2004-08-28 19:09:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.17 2004-09-01 19:41:06 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -715,6 +715,11 @@ _*Neu:*_
   [.IDPNL_PROFILE exportiert] wird, mit der Standardwerweiterung ***.wlp*, sofern 
   keine Dateinamenserweiterung angegeben wurde. Um eine Datei ohne Namenserweiterung
   zu speichern, ist am Ende des Dateinamens ein Punkt anzugeben.
+
+_*Behobene Fehler:*_
+.ul
+- der Tooltip-Text wird nur dann aktualisiert, wenn sich der Mauszeiger Åber
+  dem eigenen Fenster befindet
 
 .. ----------------------------------------
 .3 Version 1.03

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.18 2004-08-31 17:42:42 cla Exp $
+.. $Id: xwlaneng.inc,v 1.19 2004-09-01 19:41:07 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -690,6 +690,10 @@ _*New:*_
   to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension 
   has been specified. In order to store to a file without a filename extension, specify 
   a dot at the end of the filename.
+
+_*Fixed:*_
+.ul
+- the tooltip text is now only updated if the mosue poiter is over the own window
 
 .. ----------------------------------------
 .3 Version 1.03
