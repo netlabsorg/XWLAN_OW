@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.30 2004-10-26 23:24:45 cla Exp $
+* $Id: client.c,v 1.31 2004-10-26 23:50:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -1447,7 +1447,6 @@ switch (ulCommandId)
 
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-//    if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
       if (rc == NO_ERROR)
          {
          rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
@@ -1456,9 +1455,10 @@ switch (ulCommandId)
             DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
             WinAlarm( HWND_DESKTOP, WA_ERROR);
             }
+
+         pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+         pcd->fIpInterfaceDisabled   = !fIpInterfaceModified;
          }
-      pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-      pcd->fIpInterfaceDisabled   = !fIpInterfaceModified;
       }
       break;
 
@@ -1470,7 +1470,6 @@ switch (ulCommandId)
 
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-//    if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
       if (rc == NO_ERROR)
          {
          rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
@@ -1479,9 +1478,10 @@ switch (ulCommandId)
             DPRINTF(( "ClientExecuteCommands: error unconfiguring IP interface, rc=%u\n", rc));
             WinAlarm( HWND_DESKTOP, WA_ERROR);
             }
+
+         pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+         pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
          }
-      pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-      pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
       }
       break;
 
