@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.23 2004-10-25 19:59:14 cla Exp $
+* $Id: client.c,v 1.24 2004-10-25 21:21:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -85,10 +85,83 @@ static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
 
 // --------------------------------------------------------------------------
 
+static APIRET _executeScript( PCLIENTDATA pcd, ULONG ulAction)
+{
+
+         APIRET         rc = NO_ERROR;
+
+         PSZ            pszAction;
+         PROFILEDATA    pdTmp;
+
+         PSZ            pszTcpCfgType;
+         CHAR           szIpAddress[ 32];
+         CHAR           szIpNetmask[ 32];
+         CHAR           szVar[ 1024];
+
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // load the profile
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+   if (rc != NO_ERROR)
+      break;
+
+   // format some data
+   switch (ulAction)
+      {
+      case SCRIPT_ACTION_CONNECT:    pszAction = "CONNECT";    break;
+      case SCRIPT_ACTION_DISCONNECT: pszAction = "DISCONNECT"; break;
+
+      default:
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+      }
+   if (rc!= NO_ERROR)
+      break;
+
+   switch (pdTmp.tcd.ulCfgType)
+      {
+      case WLAN_TCPCFG_NONE:     pszTcpCfgType = "NONE";     break;
+      case WLAN_TCPCFG_DHCP:     pszTcpCfgType = "DHCP";     break;
+      case WLAN_TCPCFG_MANUALLY: pszTcpCfgType = "MANUALLY"; break;
+      }
+
+   WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpAddress, sizeof( szIpAddress));
+   WLanGetInterfaceIpNetmask( pcd->pd.ulIpInterface, szIpNetmask, sizeof( szIpNetmask));
+
+   // assemble variables
+   sprintf( szVar,
+            "ACTION=%s\r"
+            "PROFILENAME=%s\r"
+            "SSID=%s\r"
+            "IPCONFIG=%s\r"
+            "IPINTERFACE=lan%u\r"
+            "IPADDRESS=%s\r"
+            "IPNETMASK=%s\r",
+            pszAction,
+            pcd->pd.szProfileName,
+            pcd->szSSID,
+            pszTcpCfgType,
+            pcd->pd.ulIpInterface,
+            szIpAddress,
+            szIpNetmask);
+
+   // launch the script
+   rc = ExecuteScript( pcd->szScriptPath, ulAction, szVar);
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
 static BOOL _getNextProfile( PSZ pszProfileName, ULONG ulBuflen)
 {
          BOOL           fNextProfileFound = FALSE;
-         APIRET         rc;
+         APIRET         rc = NO_ERROR;
          PSZ            pszList = NULL;
          PSZ            pszEntry;
          ULONG          ulListSize;
@@ -1162,7 +1235,7 @@ do
       if ((!fConnectedBefore) && (fConnectedNow))
          {
          pcd->fStartScriptPending = FALSE;
-         ExecuteScript( pcd->szScriptPath, SCRIPT_ACTION_CONNECT, "ACTION=CONNECT\0\0");
+         _executeScript( pcd, SCRIPT_ACTION_CONNECT);
          }
       }
 

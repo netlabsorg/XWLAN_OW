@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.10 2004-10-25 18:03:43 cla Exp $
+* $Id: client.h,v 1.11 2004-10-25 21:21:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -97,6 +97,9 @@ typedef struct _CLIENTDATA {
          PDRIVERLIST    pdl;
          CHAR           szHelpLibrary[ _MAX_PATH];
          CHAR           szInfLibrary[ _MAX_PATH];
+
+         CHAR           szScriptPath[ _MAX_PATH];
+         BOOL           fStartScriptPending;
 
          PROPERTIESDATA pd;
          CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
