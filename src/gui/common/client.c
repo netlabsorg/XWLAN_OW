@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.56 2004-11-03 19:22:15 cla Exp $
+* $Id: client.c,v 1.57 2004-11-03 22:54:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -1797,6 +1797,9 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    // load the selected profile and write it to the card
    _activateProfile( pcd, szNewProfileName);
 
+   // set flag that the user selected a profile
+   pcd->fProfileSelectedByUser = TRUE;
+
    return TRUE;
    }
 
@@ -1902,6 +1905,9 @@ switch (ulCommandId)
 
       // load the selected profile and write it to the card
       _activateProfile( pcd, "");
+
+      // set flag that the user selected a profile
+      pcd->fProfileSelectedByUser = TRUE;
       }
       break;
 
@@ -1939,6 +1945,7 @@ switch (ulTimerId)
       {
                APIRET       rc = NO_ERROR;
                BOOL         fUpdateRequired = FALSE;
+               BOOL         fCallScriptNow = FALSE;
 
       fUpdateRequired |= _checkWLanStatus( pcd);
 
@@ -2008,9 +2015,15 @@ switch (ulTimerId)
                else
                   {
                   // if configuration is not required make sure that
-                  // script are (not) called accordingly
-                  pcd->fStartScriptPending = FALSE;
+                  // - disconnect script will be called
                   pcd->fCallStopScriptOnDisconnect = TRUE;
+
+                  // connect script will be called only
+                  // once the user selected any profile
+                  if (!pcd->fProfileSelectedByUser)
+                     pcd->fStartScriptPending = FALSE;
+                  else
+                     fCallScriptNow = TRUE;
                   }
 
                } // if (rc == NO_ERROR)
@@ -2021,7 +2034,8 @@ switch (ulTimerId)
          pcd->fIpConfigPending = FALSE;
 
          // run start script here if not DHCP (else it is called later)
-         if ((pcd->fStartScriptPending) && (pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP))
+         if ((pcd->fStartScriptPending) && 
+             ((pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP) || (fCallScriptNow)))
             _executeScript( pcd, SCRIPT_ACTION_CONNECT);
          }
 
