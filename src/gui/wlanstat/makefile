@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.5 2005-01-01 23:54:11 cla Exp $
+# $Id: makefile,v 1.6 2005-01-09 18:42:39 cla Exp $
 #
 # ===========================================================================
 #
@@ -147,7 +147,11 @@ NLSFILE=$(CMPDIR)\commonnls.rch
 $(BINDIR)\$(STEM).exe: $(LIBS) $(OBJS) $(RES) $(DEF) $(PMPRINTF)
 
 # --- create res file
-$(RES): $(STEM).rc $(STEM).dlg ..\common\common.dlg ..\common\common.men ..\common\bmp\*.bmp ico\* $(NLSSRCFILE)
+$(RES): $(STEM).rc $(STEM).dlg \
+        ..\common\common.rc ..\common\common.rch \
+        ..\common\common.dlg ..\common\common.men ..\common\bmp\*.bmp \
+        ..\common\status.rc ..\common\status.rch \
+        ico\* $(NLSSRCFILE)
    copy $(NLSSRCFILE) $(NLSFILE) >NUL 2>&1
    $(RC) -r $(RC_FLAGS) $(STEM).rc $*.res
 !endif
