@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.10 2004-10-28 15:55:25 cla Exp $
+* $Id: commoneng.rch,v 1.11 2004-10-31 01:03:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -182,7 +182,7 @@
 
 // ---------------- status strings
 
-#define IDT_IDSTR_STATUS_NOCARDDETECTED     "No WLAN card detected!"
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "No WLAN card detected:"
 #define IDT_IDSTR_STATUS_DISABLED           "Disabled"
 #define IDT_IDSTR_STATUS_SEARCHING          "Searching..."
 #define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Connected to IBSS"
