@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.14 2004-10-27 10:21:25 cla Exp $
+* $Id: client.h,v 1.15 2004-10-27 14:12:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -109,6 +109,7 @@ typedef struct _CLIENTDATA {
          // control part
          BOOL           fDriverInstalled;
          BOOL           fRadioControlable;
+         BOOL           fEncryptionSupported;
          HFILE          hfileDriver;
          HEV            hevDriverAccess;
          HEV            hevProfilesAccess;
@@ -142,6 +143,7 @@ typedef struct _CLIENTDATA {
 // prototypes
 HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName);
 VOID ClientReleaseExclusiveDriverAccess( HEV hev);
+ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);

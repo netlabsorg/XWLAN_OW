@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.34 2004-10-27 11:07:12 cla Exp $
+* $Id: client.c,v 1.35 2004-10-27 14:12:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,7 +40,7 @@
 
 // --------------------------------------------------------------------------
 
-#if 0
+#ifdef DEBUG
 #define DPRINTF_ACTIVATION(p) printf p
 #define DPRINTF_IPCONFIG(p) printf p
 #else
@@ -65,6 +65,7 @@
 // #definitions for INI settings
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
 #define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_%s"
+#define INI_KEYNAMEMASK_IPINTERFACE        "IPInterface_%s"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -480,6 +481,59 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd)
+{
+         APIRET         rc = NO_ERROR;
+         PROFILEDATA    pdTmp;
+         BOOL           fIpInterfaceModified = FALSE;
+
+// load the profile
+rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+if (rc == NO_ERROR)
+   {
+   // execute stop script
+   _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
+
+   rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+   if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+      {
+      DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
+      WinAlarm( HWND_DESKTOP, WA_ERROR);
+      }
+
+   pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+   pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
+   }
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName)
+{
+         ULONG          ulIpInterface = 7;
+         CHAR           szIniKey[ 64];
+         CHAR           szIniValue[ 10];
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // retrieve IP interface for new driver, if already stored
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pszDriverName);
+   if (READINITSTRING( szIniKey, szIniValue))
+      ulIpInterface = atol( szIniValue);
+
+   } while (FALSE);
+
+return ulIpInterface;
+}
+
+// --------------------------------------------------------------------------
+
 HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
 {
          HEV            hev = NULLHANDLE;
@@ -515,49 +569,87 @@ _releaseExclusiveAccess( hev);
 
 // --------------------------------------------------------------------------
 
-static APIRET _accessDriver( PSZ pszDriverName, PHFILE phfileDriver, PHEV phevDriverAccess)
+static VOID _releaseDriver( HFILE hfileDriver, HEV hevDriverAccess)
+{
+WLanCloseDriver( hfileDriver);
+ClientReleaseExclusiveDriverAccess( hevDriverAccess);
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
 {
          APIRET         rc = NO_ERROR;
+         HFILE          hfileNewDriver = NULLHANDLE;
+         HEV            hevNewDriverAccess = NULLHANDLE;
+
+
+         DRIVERREVDATA  drd;
+         PROFILEDATA    pdTmp;
+         BOOL           fReconfigureIpInterface;
+         BOOL           fIpInterfaceModified;
 
 do
    {
    // check parms
    if ((!pszDriverName) ||
        (!*pszDriverName)||
-       (!phfileDriver)  ||
-       (!phevDriverAccess))
+       (!pcd))
       break;
-   *phfileDriver = NULLHANDLE;
-   *phevDriverAccess = NULLHANDLE;
 
    // try to get exclusive driver access to keep that driver open
-   *phevDriverAccess = ClientGetExclusiveDriverAccess( pszDriverName);
-   if (*phevDriverAccess)
+   hevNewDriverAccess = ClientGetExclusiveDriverAccess( pszDriverName);
+   if (hevNewDriverAccess)
       {
       // open new driver
-      *phfileDriver = WLanOpenDriver( pszDriverName, NULL, 0);
-      if (*phfileDriver == WLAN_NODRIVER)
+      hfileNewDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+      if (hfileNewDriver == WLAN_NODRIVER)
          {
          // make sure to release access here
-         ClientReleaseExclusiveDriverAccess( *phevDriverAccess);
-         *phevDriverAccess = NULLHANDLE;
-
+         ClientReleaseExclusiveDriverAccess( hevNewDriverAccess);
+         hevNewDriverAccess = NULLHANDLE;
          rc = ERROR_FILE_NOT_FOUND;
          break;
+         }
+      else
+         {
+         // load current profile, if interface is configured
+         fReconfigureIpInterface = (pcd->fIpInterfaceDisabled) ?
+                             FALSE :
+                             (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
+         if (fReconfigureIpInterface)
+            _unconfigureWifiInterface( pcd);
+
+         // give up old driver
+         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
+
+         // switch status to new driver here
+         pcd->hfileDriver = hfileNewDriver;
+         pcd->hevDriverAccess = hevNewDriverAccess; 
+         strcpy( pcd->pd.szDriverName, pszDriverName);
+
+         // check capabilities of this driver
+         WLanGetDriverInfo( pcd->hfileDriver, &drd );
+         pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
+         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+
+         // retrieve IP interface for new driver, if already stored
+         pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName);
+
+         // make sure to reconfigure TCP/IP interface when signal is ok
+         pcd->szConfiguredProfileName[ 0] = 0;
+         pcd->fIpInterfaceConfigured = FALSE;
+         pcd->fIpInterfaceDisabled   = FALSE;
+         pcd->fIpConfigPending = TRUE;
+      
+         // execute start script when connection has been established
+         pcd->fStartScriptPending = TRUE;
          }
       }
 
    } while (FALSE);
 
 return rc;
-}
-
-// --------------------------------------------------------------------------
-
-static VOID _releaseDriver( HFILE hfileDriver, HEV hevDriverAccess)
-{
-WLanCloseDriver( hfileDriver);
-ClientReleaseExclusiveDriverAccess( hevDriverAccess);
 }
 
 // --------------------------------------------------------------------------
@@ -746,7 +838,8 @@ do
 
    // check capabilities
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
-   pcd->fRadioControlable = (drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL != 0);
+   pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
+   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
 
    // update for the first time
    WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
@@ -809,8 +902,9 @@ VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
          PROPERTIESDLGDATA pdd;
          PPROPERTIESDLGDATA ppdd = &pdd;
 
-         HFILE          hfileDriver = NULLHANDLE;
-         HEV            hevDriverAccess = NULLHANDLE;
+         CHAR           szIniKey[ 64];
+         CHAR           szIniValue[ 10];
+
 do
    {
    // check parms
@@ -832,22 +926,15 @@ do
 
    // has driver changed ?
    if ((pdd.fDriverChanged) && (pdd.szNewDriverName[ 0]))
-      {
-      rc = _accessDriver( pdd.szNewDriverName, &hfileDriver, &hevDriverAccess);
-      if (rc == NO_ERROR)
-         {
-         // give up old driver
-         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
-
-         // switch status to new driver here
-         pcd->hfileDriver = hfileDriver;
-         pcd->hevDriverAccess = hevDriverAccess; 
-         strcpy( pcd->pd.szDriverName, pdd.szNewDriverName);
-         }
-      }
+      _accessDriver( pdd.szNewDriverName, pcd);
 
    // write back current properties
    WriteProperties( &pcd->pd);
+
+   // store IP interface per driver
+   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pcd->pd.szDriverName);
+   _ltoa( pcd->pd.ulIpInterface, szIniValue, 10);
+   WRITEINITSTRING( szIniKey, szIniValue);
 
    // if TCP/IP related config changed, we need a reconfiguration
    if (pdd.fTcpCfgChanged)
@@ -1031,18 +1118,27 @@ do
    pcd->fStartScriptPending = FALSE;
    pcd->fIpConfigPending = FALSE;
 
-   // write data to card
+   // write connection data to card
    rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
    DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 
-   rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
-   DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
-   if (rc != NO_ERROR)
-      break;
-   pcd->usEncType     = pdTmp.ed.usEncType;
-   pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
+   // write encryption data to card, if supported
+   if (pcd->fEncryptionSupported)
+      {
+      rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
+      DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
+      if (rc != NO_ERROR)
+         break;
+      pcd->usEncType     = pdTmp.ed.usEncType;
+      pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
+      }
+   else
+      {
+      pcd->usEncType     = WLAN_CAP_ENCRYPTION;
+      pcd->usTransmitKey = 1;
+      }
 
    // execute stop script
    _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
@@ -1515,48 +1611,22 @@ switch (ulCommandId)
 
    case IDMEN_IPCFG_CONFIG:
       {
-               APIRET         rc = NO_ERROR;
-               PROFILEDATA    pdTmp;
-               BOOL           fIpInterfaceModified = FALSE;
+      // first unconfigure interface
+      _unconfigureWifiInterface( pcd);
 
-      // load the profile
-      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-      if (rc == NO_ERROR)
-         {
-         rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-         if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
-            {
-            DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
-            WinAlarm( HWND_DESKTOP, WA_ERROR);
-            }
-
-         pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-         pcd->fIpInterfaceDisabled   = !fIpInterfaceModified;
-         }
+      // make sure to reconfigure TCP/IP interface when signal is ok
+      pcd->szConfiguredProfileName[ 0] = 0;
+      pcd->fIpInterfaceConfigured = FALSE;
+      pcd->fIpInterfaceDisabled   = FALSE;
+      pcd->fIpConfigPending = TRUE;
+   
+      // execute start script when connection has been established
+      pcd->fStartScriptPending = TRUE;
       }
       break;
 
    case IDMEN_IPCFG_UNCONFIG:
-      {
-               APIRET         rc = NO_ERROR;
-               PROFILEDATA    pdTmp;
-               BOOL           fIpInterfaceModified = FALSE;
-
-      // load the profile
-      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-      if (rc == NO_ERROR)
-         {
-         rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-         if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
-            {
-            DPRINTF(( "ClientExecuteCommands: error unconfiguring IP interface, rc=%u\n", rc));
-            WinAlarm( HWND_DESKTOP, WA_ERROR);
-            }
-
-         pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-         pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
-         }
-      }
+      _unconfigureWifiInterface( pcd);
       break;
 
    }
@@ -1612,7 +1682,7 @@ switch (ulTimerId)
                   fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
                   if (fRadioEnabled)
                      {
-                     DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
+                     // DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
                      WLanEnableRadio( pcd->hfileDriver, FALSE);
                      }
 
@@ -1626,7 +1696,7 @@ switch (ulTimerId)
 
                   if (fRadioEnabled)
                      {
-                     DPRINTF_IPCONFIG(( "-- reenable radio\n"));
+                     // DPRINTF_IPCONFIG(( "-- reenable radio\n"));
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
                      }
 
@@ -1703,9 +1773,7 @@ static            BOOL           fMessageRetrieved = FALSE;
                break;
 
             case MBID_NO:
-               WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-               pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-               pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
+               _unconfigureWifiInterface( pcd);
                break;
             }
          }
