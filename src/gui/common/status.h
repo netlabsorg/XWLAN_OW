@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.8 2005-01-16 15:12:02 cla Exp $
+* $Id: status.h,v 1.9 2005-01-16 15:57:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -104,6 +104,7 @@ typedef struct _STATUSBITMAPSET {
   STATUSBITMAPINFO sbi[ 1];
 } STATUSBITMAPSET, *PSTATUSBITMAPSET;
 
+#define STATUSBITPAMINFO_SIZE(c) (sizeof( STATUSBITMAPSET) + ((c -1) * sizeof( STATUSBITMAPINFO)))
 
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
