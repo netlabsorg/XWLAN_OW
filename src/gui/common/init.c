@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.4 2004-10-31 23:01:07 cla Exp $
+* $Id: init.c,v 1.5 2004-10-31 23:14:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -167,12 +167,13 @@ BOOL ReadExtInitValue( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ul
 {
          BOOL           fResult = FALSE;
          ULONG          ulValue;
-         CHAR           szValue[ 16];
+         CHAR           szValue[ 17];
          PSZ            p;
 do
    {
-   // get the data
-   fResult = PrfQueryProfileString( HINI_USERPROFILE, pszApp, pszKey, NULL, szValue, sizeof( szValue));
+   // get the data - take care for strings not having a zero byte at the end
+   memset( szValue, 0, sizeof( szValue) - 1);
+   fResult = PrfQueryProfileString( HINI_USERPROFILE, pszApp, pszKey, NULL, szValue, sizeof( szValue) - 1);
    if (!fResult)
       break;
 
