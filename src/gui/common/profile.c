@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.7 2004-11-03 17:21:47 cla Exp $
+* $Id: profile.c,v 1.8 2004-11-03 23:51:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,10 @@
 #define __MODULE__ __APPNAME__ " Profile"            // macros
 #include "macros.h"
 
+typedef struct _COPYPRFDLG {
+   CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+} COPYPRFDLG, *PCOPYPRFDLG;
+
 // --------------------------------------------------------------------------
 
 APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
@@ -67,7 +71,7 @@ do
    ppd->ed.usTransmitKey = 1;
    ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
 
-   // if no profilename given, return "built-in" profile 
+   // if no profilename given, return "built-in" profile
    // to detect a hospot with DHCP
    if ((!pszProfileName) ||
        (!*pszProfileName))
@@ -479,5 +483,110 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static MRESULT EXPENTRY _NewProfileNameDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         BOOL           fResult;
+         APIRET         rc;
+
+         PCOPYPRFDLG    pcpd = WinQueryWindowPtr( hwnd, QWL_USER);
+
+switch (msg)
+   {
+
+   case WM_INITDLG:
+      {
+      // save window data ptr
+      pcpd = (PCOPYPRFDLG) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, pcpd);
+      if (!pcpd)
+         {
+         WinPostMsg( hwnd, WM_QUIT, 0, 0);
+         break;
+         }
+
+      SETTEXTLIMIT( hwnd, IDENT_NEWPRFNAME, pcpd->szProfileName);
+      SETFOCUS( hwnd, IDENT_NEWPRFNAME);
+
+      return (MRESULT) TRUE;
+      }
+      break; // case WM_INITDLG:
+
+   // -------------------------------
+
+   case WM_COMMAND:
+      if (!pcpd)
+         break;
+
+      switch (LONGFROMMP( mp1))
+         {
+         case IDPBS_OK:
+            QUERYTEXTVALUE( hwnd, IDENT_NEWPRFNAME, pcpd->szProfileName);
+            WinDismissDlg( hwnd, DID_OK);
+            break;
+
+         case IDPBS_CANCEL:
+            WinDismissDlg( hwnd, DID_CANCEL);
+            break;
+
+         case IDPBS_HELP:
+            WinPostMsg( hwnd, WM_HELP, 0, 0);
+            break;
+
+         }
+
+      return (MRESULT)0;
+
+      break; // case WM_COMMAND:
+
+   // -------------------------------
+
+   case WM_HELP:
+//    WtkDisplayHelpPanel( hwnd, IDPNL_NEWPROFILENAME);
+      return (MRESULT) 0;
+      break;
+
+   } //switch (msg)
+
+return WinDefDlgProc(hwnd,msg,mp1,mp2);
+}
+
+// --------------------------------------------------------------------------
+
+ULONG CopyProfileDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
+                         PSZ pszBuffer, ULONG ulBuflen)
+{
+         ULONG          ulResult = DID_ERROR;
+         COPYPRFDLG     cpd;
+
+do
+   {
+   // check parms
+   if ((!pszBuffer) ||
+       (!ulBuflen))
+      break;
+
+   // launch dialog
+   memset( &cpd, 0, sizeof( COPYPRFDLG));
+   ulResult = WinDlgBox( hwndOwner, hwndParent, _NewProfileNameDlgProc, hmodResource, IDDLG_NEWPROFILE, &cpd);
+   if (ulResult != DID_OK)
+      break;
+
+   // check buffer
+   if (strlen( cpd.szProfileName) + 1 > ulBuflen)
+      {
+      ulResult = DID_ERROR;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, cpd.szProfileName);
+
+   } while (FALSE);
+
+return ulResult;
 }
 

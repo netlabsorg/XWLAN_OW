@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.57 2004-11-03 22:54:15 cla Exp $
+* $Id: client.c,v 1.58 2004-11-03 23:51:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -268,7 +268,7 @@ do
    pcd->tidScript = -1;
    REDRAW;
 
-   DPRINTF(( "_executeScript: starting thread for %s\n", pszAction));
+   // DPRINTF(( "_executeScript: starting thread for %s\n", pszAction));
 
    // launch the script
    rc = ExecuteScript( pcd->pd.szScriptPath, &pcd->tidScript, ulAction, szVar);
@@ -691,7 +691,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-   printf( "_getExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+   // printf( "_getExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -1908,6 +1908,39 @@ switch (ulCommandId)
 
       // set flag that the user selected a profile
       pcd->fProfileSelectedByUser = TRUE;
+      }
+      break;
+
+   case IDMEN_HOTSPOT_COPYPRF:
+      {
+               APIRET         rc = NO_ERROR;
+               PROFILEDATA    pdTmp;
+               CHAR           szNewProfileName[  PROFILE_NAME_MAXLEN + 1];
+
+      if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource,
+                             szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
+         {                     
+         // create copy of hotspot profile
+         rc = LoadProfile( "", &pdTmp);
+         if (rc != NO_ERROR)
+            break;
+
+         // insert profile name into data
+         strcpy( pdTmp.nd.szProfileName, szNewProfileName);
+
+         // insert system service identifier
+         memset( pdTmp.cd.auchNetworkName, 0, sizeof( pdTmp.cd.auchNetworkName));
+         pdTmp.cd.usNameLength = strlen( pcd->szSSID);
+         memcpy( pdTmp.cd.auchNetworkName, pcd->szSSID, pdTmp.cd.usNameLength);
+
+         // save the profile
+         rc = SaveProfile( szNewProfileName, &pdTmp);
+         if (rc != NO_ERROR)
+            break;
+
+         // activate it
+         _activateProfile( pcd, szNewProfileName);
+         }
       }
       break;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.15 2004-11-03 17:22:51 cla Exp $
+* $Id: commoneng.rch,v 1.16 2004-11-03 23:51:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,6 +135,9 @@
 #define IDT_IDDLG_KEYGEN                    "Generate WEP keys"
 #define IDT_IDTXT_KEYGENTYPE                "Key generator to use:"
 #define IDT_IDENT_PASSPHRASE                "Enter passphrase:"
+
+#define IDT_IDDLG_NEWPROFILE                "Create new profile from connection"
+#define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile:"
 
 // ---------------- menu strings
 

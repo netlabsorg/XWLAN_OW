@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.16 2004-11-03 17:22:50 cla Exp $
+* $Id: commondeu.rch,v 1.17 2004-11-03 23:51:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,7 +135,10 @@
 
 #define IDT_IDDLG_KEYGEN                    "WEP-Schl《sel generieren"
 #define IDT_IDTXT_KEYGENTYPE                "Zu verwendender Schl《selgenerator:"
-#define IDT_IDENT_PASSPHRASE                "Schl《selsatz eingeben"
+#define IDT_IDENT_PASSPHRASE                "Schl《selsatz eingeben:"
+
+#define IDT_IDDLG_NEWPROFILE                "Neues Profil aus Verbindung erstellen"
+#define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils eingeben:"
 
 // ---------------- menu strings
 
