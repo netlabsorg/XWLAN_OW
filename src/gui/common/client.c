@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.86 2005-01-26 21:15:58 cla Exp $
+* $Id: client.c,v 1.87 2005-01-26 21:55:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -1905,13 +1905,13 @@ if (hps)
          break;
 
       case BITMAPSTYLE_WIDTH_16:
-         bih2.cx = 16;
-         bih2.cy = 16;
+         bih2.cx = 16 * pcd->wd.ulWindowScale;
+         bih2.cy = 16 * pcd->wd.ulWindowScale;
          break;
 
       case BITMAPSTYLE_WIDTH_20:
-         bih2.cx = 20;
-         bih2.cy = 20;
+         bih2.cx = 20 * pcd->wd.ulWindowScale;
+         bih2.cy = 20 * pcd->wd.ulWindowScale;
          break;
       }
 
@@ -1922,8 +1922,9 @@ if (hps)
    // draw bitmap (with stretch factor, if required)
    rectlPos.xLeft   = ((swp.cx - bih2.cx) / 2);
    rectlPos.yBottom = ((swp.cy - bih2.cy) / 2);
-   rectlPos.xRight  = rectlPos.xLeft + ((pcd->wd.ulWindowScale) * bih2.cx);
-   rectlPos.yTop    = rectlPos.yBottom + ((pcd->wd.ulWindowScale) * bih2.cy);
+   rectlPos.xRight  = rectlPos.xLeft   + bih2.cx;
+   rectlPos.yTop    = rectlPos.yBottom + bih2.cy;
+
    WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
 
    WinEndPaint(hps);
