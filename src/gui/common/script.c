@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.10 2004-10-31 16:47:24 cla Exp $
+* $Id: script.c,v 1.11 2005-01-27 23:06:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -576,13 +576,16 @@ while (*pszEnv)
 
    // uppercase varname for own vars only
    pszDelimiter = strchr( pszNewEnv, ENVVAR_VALUE_DELIMITER);
-   *pszDelimiter = 0;
-   strupr( pszNewEnv);
-
-   if (pszSkipEnv)
-      fSkipVar = _isVarInEnv( pszSkipEnv, pszNewEnv);
-
-   *pszDelimiter = ENVVAR_VALUE_DELIMITER;
+   if (pszDelimiter)
+      {
+      *pszDelimiter = 0;
+      strupr( pszNewEnv);
+   
+      if (pszSkipEnv)
+         fSkipVar = _isVarInEnv( pszSkipEnv, pszNewEnv);
+   
+      *pszDelimiter = ENVVAR_VALUE_DELIMITER;
+      }
 
    // next var
    pszEnv += ulVarSize;
