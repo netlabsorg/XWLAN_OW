@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.25 2004-11-03 17:21:46 cla Exp $
+* $Id: client.h,v 1.26 2004-11-03 17:36:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,7 @@
 #define CLIENT_CARDINSERTED(ptr)    (ptr->ulStatus == WLAN_STATUS_SEARCHING)
 
 #define CLIENT_CONFIGURING(ptr)     (ptr->ulStatus == WLAN_STATUS_CONFIGURING)
+#define CLIENT_EXECUTINGSCRIPT(ptr) (ptr->ulStatus == WLAN_STATUS_SCRIPT)
 
 // actions for mouse clicks
 #define CLIENT_MB1DBL_NEXTPRFSCAN      0
