@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.14 2004-07-19 20:03:02 cla Exp $
+* $Id: client.c,v 1.15 2004-08-22 18:27:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,15 +37,25 @@
 // headers of this dir
 #include <common.h>
 
+// --------------------------------------------------------------------------
+
 #if 0
 #define DPRINTF_ACTIVATION(p) printf p
-#define DPRINTF_STATUSCHECK(p) printf p
 #define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_ACTIVATION(p)
-#define DPRINTF_STATUSCHECK(p)
 #define DPRINTF_IPCONFIG(p)
 #endif
+
+// --------------------------------------------------------------------------
+
+#if 0
+#define DPRINTF_STATUSCHECK(p) printf p
+#else
+#define DPRINTF_STATUSCHECK(p)
+#endif
+
+// --------------------------------------------------------------------------
 
 // error sound definitions
 #define WLAN_SOUND_INRANGE           1000
@@ -872,7 +882,7 @@ do
 
    // load the profile
    rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-   DPRINTF_ACTIVATION(( "%s LoadProfile rc=%u\n", __FUNCTION__, rc));
+   DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pcd->pd.szProfileName,  rc));
    if (rc != NO_ERROR)
       break;
 
