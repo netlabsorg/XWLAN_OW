@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.2 2004-07-11 13:53:36 cla Exp $
+* $Id: init.c,v 1.3 2004-07-18 18:03:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,23 +35,23 @@
 
 // --------------------------------------------------------------------------
 
-BOOL ReadInitData( PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+BOOL ReadInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
 memset( pvData, 0, ulBuflen);
-return ReadExtInitData( HINI_USERPROFILE, pszKey, pvData, ulBuflen);
+return ReadExtInitData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen, TRUE);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL ReadInitString( PSZ pszKey, PSZ pszString, ULONG ulBuflen)
+BOOL ReadInitString( PSZ pszApp, PSZ pszKey, PSZ pszString, ULONG ulBuflen)
 {
 memset( pszString, 0, ulBuflen);
-return PrfQueryProfileString( HINI_USERPROFILE, INI_APPNAME, pszKey, NULL, pszString, ulBuflen);
+return PrfQueryProfileString( HINI_USERPROFILE, pszApp, pszKey, NULL, pszString, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL ReadIndexedInitData( PSZ pszKey, ULONG ulIndex, PVOID pvData, ULONG ulBuflen)
+BOOL ReadIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex, PVOID pvData, ULONG ulBuflen)
 {
          CHAR           szTmp[ 128];
 
@@ -59,55 +59,43 @@ if (!pszKey)
    return FALSE;
 
 sprintf( szTmp, "%s_%i", pszKey, ulIndex);
-return ReadInitData( szTmp, pvData, ulBuflen);
+return ReadInitData( pszApp, szTmp, pvData, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL WriteInitData( PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+BOOL WriteInitData( PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
-return PrfWriteProfileData( HINI_USERPROFILE, INI_APPNAME, pszKey, pvData, ulBuflen);
+return PrfWriteProfileData( HINI_USERPROFILE, pszApp, pszKey, pvData, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL WriteInitString( PSZ pszKey, PSZ pszString)
+BOOL WriteInitString( PSZ pszApp, PSZ pszKey, PSZ pszString)
 {
-return PrfWriteProfileString( HINI_USERPROFILE, INI_APPNAME, pszKey, pszString);
+return PrfWriteProfileString( HINI_USERPROFILE, pszApp, pszKey, pszString);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL DeleteInitData( PSZ pszKey)
+BOOL DeleteInitData( PSZ pszApp, PSZ pszKey)
 {
 if (!pszKey)
    return FALSE;
 
-return WriteInitData( pszKey, NULL, 0);
+return WriteInitData( pszApp, pszKey, NULL, 0);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL QueryInitDataSize( PSZ pszKey)
+ULONG QueryInitDataSize( PSZ pszApp, PSZ pszKey)
 {
-         ULONG          ulDataSize = 0;
-
-do
-   {
-   // check parms
-   if (!pszKey)
-      return FALSE;
-
-   PrfQueryProfileSize( HINI_USERPROFILE, INI_APPNAME, pszKey, &ulDataSize);
-
-   } while (FALSE);
-
-return ulDataSize;
+return QueryExtInitDataSize( HINI_USERPROFILE, pszApp, pszKey);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL WriteIndexedInitData( PSZ pszKey, ULONG ulIndex, PVOID pvData, ULONG ulBuflen)
+BOOL WriteIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex, PVOID pvData, ULONG ulBuflen)
 {
          CHAR           szTmp[ 128];
 
@@ -115,12 +103,12 @@ if (!pszKey)
    return FALSE;
 
 sprintf( szTmp, "%s_%i", pszKey, ulIndex);
-return WriteInitData( szTmp, pvData, ulBuflen);
+return WriteInitData( pszApp, szTmp, pvData, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL DeleteIndexedInitData( PSZ pszKey, ULONG ulIndex)
+BOOL DeleteIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex)
 {
          CHAR           szTmp[ 128];
 
@@ -128,22 +116,30 @@ if (!pszKey)
    return FALSE;
 
 sprintf( szTmp, "%s_%i", pszKey, ulIndex);
-return WriteInitData( szTmp, NULL, 0);
+return WriteInitData( pszApp, szTmp, NULL, 0);
 }
 
 // --------------------------------------------------------------------------
 
-BOOL ReadExtInitData( HINI hini, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+BOOL ReadExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen, BOOL fCheckSize)
 {
          BOOL           fResult = FALSE;
          ULONG          ulValueLen = ulBuflen;
 do
    {
-   fResult = PrfQueryProfileData( hini, INI_APPNAME, pszKey, pvData, &ulValueLen);
+   // get the data
+   fResult = PrfQueryProfileData( hini, pszApp, pszKey, pvData, &ulValueLen);
    if (!fResult)
       break;
 
-   fResult = (ulValueLen == ulBuflen);
+   if (fCheckSize)
+      {
+      // if a key is given, check for exact size
+      if (pszKey)
+         fResult = (ulValueLen == ulBuflen);
+      else
+         fResult = ((ulValueLen + 1) == ulBuflen);
+      }
    } while (FALSE);
 
 return fResult;
@@ -151,8 +147,18 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL WriteExtInitData( HINI hini, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
+BOOL WriteExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen)
 {
-return PrfWriteProfileData( hini, INI_APPNAME, pszKey, pvData, ulBuflen);
+return PrfWriteProfileData( hini, pszApp, pszKey, pvData, ulBuflen);
+}
+
+// --------------------------------------------------------------------------
+
+ULONG QueryExtInitDataSize( HINI hini, PSZ pszApp, PSZ pszKey)
+{
+         ULONG          ulDataSize = 0;
+
+PrfQueryProfileSize( hini, pszApp, pszKey, &ulDataSize);
+return ulDataSize;
 }
 
