@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.c,v 1.3 2005-01-23 17:29:06 cla Exp $
+* $Id: statusbmpcnr.c,v 1.4 2005-01-24 22:48:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,9 +53,9 @@ typedef struct _BMPRECORDCORE
          HBITMAP        hbmp20;
          PSZ            pszDescription;
          PSZ            pszFile;
+         CHAR           szNewFile[ _MAX_PATH];
    } BMPRECORDCORE, *PBMPRECORDCORE;
 
-// define number of columns
 #define CNR_COLUMNS_COUNT 4
 
 static   PSZ            apszBitmapName[] = STATUS_BITMAP_NAMELIST;
@@ -76,18 +76,21 @@ static   CHAR           srResourceBuiltIn[ 256];
 
 // --------------------------------------------------------------------------
 
-BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, 
-                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl)
+BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl,
+                                      PSZ pszNewResource)
 {
-         BOOL      fResult = FALSE;
-         HWND      hwndCnr = WinWindowFromID( hwnd, ulCnrId);
-         HPS       hps     = NULLHANDLE;
+         BOOL           fResult = FALSE;
+         APIRET         rc;
+         HWND           hwndCnr = WinWindowFromID( hwnd, ulCnrId);
+         HPS            hps     = NULLHANDLE;
+         ULONG          i;
 
-         ULONG     i;
 
-         PSZ       *ppszBitmapFile;
+         PSZ           *ppszBitmapFile;
+         ULONG          ulActualColumnCount = (pszNewResource) ? CNR_COLUMNS_COUNT - 1 : CNR_COLUMNS_COUNT;
 
-         PRECORDCORE prec;
+         PRECORDCORE    prec;
          PBMPRECORDCORE pbrec;
 
          PSTATUSBITMAPINFO psbi;
@@ -142,15 +145,28 @@ do
       pbrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
 
       // provide the data
-      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, *ppszBitmapFile, 
-                            &pbrec->hbmp16, &pbrec->hbmp20);
-
       pbrec->pszDescription = aszDescription[ i];
       pbrec->pszFile        = *ppszBitmapFile;
 
+      // use file of new resource, if directory is given
+      if (pszNewResource)
+         {
+         rc = StatusGetBitmapFilename( apszBitmapName[ i], pszNewResource,
+                                       pbrec->szNewFile, sizeof( pbrec->szNewFile));
+         if (rc == NO_ERROR)
+            pbrec->pszFile = pbrec->szNewFile;
+         }
+
+      // load the bitmaps
+      LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, pbrec->pszFile,
+                            &pbrec->hbmp16, &pbrec->hbmp20);
+
       if (!pbrec->pszFile)
          pbrec->pszFile = srResourceBuiltIn;
-      
+
+      // don't show a name when no bitmap was loaded
+      if ((!pbrec->hbmp16) && (!pbrec->hbmp20))
+         pbrec->pszFile = "";
       }
 
    // pass records to container
@@ -170,7 +186,7 @@ do
    // get memory
    if ((pfi = WinSendMsg( hwndCnr,
                           CM_ALLOCDETAILFIELDINFO,
-                          MPFROMLONG (CNR_COLUMNS_COUNT),
+                          MPFROMLONG( ulActualColumnCount),
                           0L)) == NULL)
       break;
 
@@ -196,13 +212,19 @@ do
    pfi20pixel      = pfi;
    pfiLast         = pfi;
 
-   // description
-   pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_HORZSEPARATOR | CFA_SEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 2];
-   pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, pszDescription);
-   pfi->cxWidth    = 0;
+   // include description only in container with "current stats images"
+   // not for the one with the new files
+   if (!pszNewResource)
+      {
+      // description
+      pfi             = pfi->pNextFieldInfo;
+      pfi->flData     = CFA_STRING | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+      pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+      pfi->pTitleData = aszDetailsTitle[ 2];
+      pfi->offStruct  = FIELDOFFSET( BMPRECORDCORE, pszDescription);
+      pfi->cxWidth    = 0;
+      }
+
 
    // resource file
    pfi             = pfi->pNextFieldInfo;
@@ -216,13 +238,13 @@ do
    memset (&fii, 0, sizeof (FIELDINFOINSERT));
    fii.cb                   = sizeof (FIELDINFOINSERT);
    fii.pFieldInfoOrder      = (PFIELDINFO) CMA_END;
-   fii.cFieldInfoInsert     = (SHORT) CNR_COLUMNS_COUNT;
+   fii.cFieldInfoInsert     = (SHORT) ulActualColumnCount;
    fii.fInvalidateFieldInfo = TRUE;
 
    if (WinSendMsg( hwndCnr,
                    CM_INSERTDETAILFIELDINFO,
                    MPFROMP (pfiFirst),
-                   MPFROMP (&fii)) != (MRESULT) CNR_COLUMNS_COUNT)
+                   MPFROMP (&fii)) != (MRESULT) ulActualColumnCount)
       break;
 
    // get container info attributes
@@ -236,7 +258,7 @@ do
    cnri.flWindowAttr      = CA_DRAWICON | CA_DETAILSVIEWTITLES | CA_OWNERDRAW | CV_DETAIL;
    cnri.slBitmapOrIcon.cx = 20;  // maximum size is 20 pels
    cnri.slBitmapOrIcon.cy = 20;
-   cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +  
+   cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +
                              PmhGetStringDrawLen( hps, aszDetailsTitle[ 1])) + 45;
    cnri.pFieldInfoLast    = pfiLast;
    if (!WinSendMsg( hwndCnr,
@@ -278,17 +300,17 @@ do
    // check pointer to owner item
    if (!poi)
       break;
-   
+
    // only draw within details area
    // (so the control still draws the titles)
    if ((WINDOWID( poi->hwnd) != CID_LEFTDVWND) &&
        (WINDOWID( poi->hwnd) != CID_RIGHTDVWND))
       break;
-   
+
    // access corresponding RECORDCORE data
    pcdii = (PCNRDRAWITEMINFO)poi->hItem;
    pbrec = (PBMPRECORDCORE) pcdii->pRecord;
-   
+
    if (pcdii->pFieldInfo->flData & CFA_BITMAPORICON)
       {
       // get bitmap and its dimensions
@@ -296,7 +318,7 @@ do
       memset( &bih2, 0, sizeof( bih2));
       bih2.cbFix =  sizeof( bih2);
       GpiQueryBitmapInfoHeader( hbitmap, &bih2);
-   
+
       // make sure to always use the correct width of the column, as
       // poi->rclItem is variable (!!!) for columns left to a splitbar !
       ulColumnWidth = QUERYCNRCOLWIDTH( LONGFROMMP( mp1), pcdii->pFieldInfo);
@@ -320,7 +342,7 @@ do
          {
          poi->rclItem.xLeft  += 6;
          poi->rclItem.xRight -= 6;
-         WinDrawText( poi->hps, strlen( pszText), pszText, &poi->rclItem, 0, 0, 
+         WinDrawText( poi->hps, strlen( pszText), pszText, &poi->rclItem, 0, 0,
                       DT_LEFT | DT_VCENTER | DT_TEXTATTRS);
          }
       }
@@ -405,9 +427,12 @@ switch (msg)
          WinSetMultWindowPos( hwndCtrl, &swp, 1);
          }
 
-
       // fill container controls
-      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET, psbd->psbflCurrent);
+      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_CURRENTSET,
+                                       psbd->psbflCurrent, NULL);
+
+      StatusInitializeBitmapContainer( hwnd, psbd->hmodResource, IDCNR_NEWSET,
+                                       psbd->psbflCurrent, psbd->pszNewResource);
 
       // set focus to default pushbutton
       SETFOCUS( hwnd, IDPBS_APPLY);
@@ -436,7 +461,7 @@ switch (msg)
             WinDismissDlg( hwnd, DID_OK);
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case IDPBS_UNDO:
 
@@ -444,14 +469,14 @@ switch (msg)
 
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case DID_CANCEL:
          case IDPBS_CANCEL:
             WinDismissDlg( hwnd, DID_CANCEL);
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case IDPBS_HELP:
             WinPostMsg( hwnd, WM_HELP, 0, 0);
@@ -512,4 +537,4 @@ do
 // cleanup
 return rc;
 }
-    
+

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: statusbmpcnr.h,v 1.3 2005-01-23 17:29:36 cla Exp $
+* $Id: statusbmpcnr.h,v 1.4 2005-01-24 22:48:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,11 +24,16 @@
 #ifndef STATUSBMPCNR_H
 #define STATUSBMPCNR_H
 
-APIRET LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource, HPOINTER hptrSysIcon,
-                                  PSTATUSBITMAPFILELIST psbflCurrent, PSZ pszNewResource);
+APIRET LaunchStatusBitmapsDialog( HWND hwnd, HMODULE hmodResource,
+                                  HPOINTER hptrSysIcon,
+                                  PSTATUSBITMAPFILELIST psbflCurrent,
+                                  PSZ pszNewResource);
 
-BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, 
-                                      ULONG ulCnrId, PSTATUSBITMAPFILELIST psbfl);
+BOOL StatusInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource,
+                                      ULONG ulCnrId,
+                                      PSTATUSBITMAPFILELIST psbfl,
+                                      PSZ pszNewResource);
+
 MRESULT StatusDrawBitmapItem( HWND hwnd, MPARAM mp1, MPARAM mp2);
 
 #endif // STATUSBMPCNR_H

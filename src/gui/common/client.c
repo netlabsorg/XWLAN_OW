@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.83 2005-01-24 19:04:25 cla Exp $
+* $Id: client.c,v 1.84 2005-01-24 22:48:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -2803,7 +2803,7 @@ do
       }
 
    // launch dialog
-   LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, NULL);
+   LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, pcd->hptrSysIcon, &pcd->pd.sbfl, pszSource);
 
    // done
    fResult = TRUE;
