@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.18 2004-11-21 15:11:06 cla Exp $
+* $Id: commoneng.rch,v 1.19 2004-11-30 20:12:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,9 +24,10 @@
 #ifndef COMMONENG_RCH
 #define COMMONENG_RCH
 
-// define how to make dialogs larger
+// define how to make controls larger
 
-#define EXTRAWIDTH_SELECTPRF 0
+#define EXTRAWIDTH_SELECTPRF       0
+#define EXTRAWIDTH_CONFIGMORETCPIP 0
 
 // ---------------- dialog resource strings for buttons used by all dialogs
 
@@ -45,6 +46,7 @@
 #define IDT_IDPBS_GENERATE                  "~Generate..."
 #define IDT_IDPBS_MOREINFO                  "~Details..."
 #define IDT_IDPBS_BROWSE                    "~Browse"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~More TCP/IP Options..."
 
 // ---------------- dialog resource strings for selecton dialog
 
@@ -133,12 +135,18 @@
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP address"
 #define IDT_IDTXT_NETMASK                   "Netmask (leave empty for default mask)"
 
+#define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP Options for profile '%s'"
+#define IDT_IDTXT_GATEWAY                   "Default gateway"
+#define IDT_IDCHB_CONFIGDNS                 "Configure Domain Name Service"
+#define IDT_IDTXT_DOMAIN                    "Name of TCP/IP Domain"
+#define IDT_IDTXT_DNS                       "Domain Name Server"
+
 #define IDT_IDDLG_KEYGEN                    "Generate WEP keys"
-#define IDT_IDTXT_KEYGENTYPE                "Key generator to use:"
-#define IDT_IDENT_PASSPHRASE                "Enter passphrase:"
+#define IDT_IDTXT_KEYGENTYPE                "Key generator to use"
+#define IDT_IDTXT_PASSPHRASE                "Enter passphrase"
 
 #define IDT_IDDLG_NEWPROFILE                "Create new profile from connection"
-#define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile:"
+#define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
 // ---------------- menu strings
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.10 2004-11-08 21:51:42 cla Exp $
+* $Id: profiledlg.c,v 1.11 2004-11-30 20:11:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,10 +53,11 @@ static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMO
 static   PSZ            apszWepMode[ WEPMODE_COUNT];
 
 
-typedef struct _PASSPHRASE {
-   CHAR           szPassphrase[ _MAX_PATH];
-} PASSPHRASE, *PPASSPHRASE;
-
+typedef struct _CONFIGMOREDLG {
+   HPOINTER       hptrSysIcon;
+   TCPCFGDATA     tcd;
+   PSZ            pszProfileName;
+} CONFIGMOREDLG, *PCONFIGMOREDLG;
 
 // --------------------------------------------------------------------------
 
@@ -104,6 +105,141 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static MRESULT EXPENTRY _configMoreDlgPageProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         BOOL           fResult;
+         APIRET         rc;
+
+         PCONFIGMOREDLG pcmd = WinQueryWindowPtr( hwnd, QWL_USER);
+
+switch (msg)
+   {
+
+   case WM_INITDLG:
+      {
+               CHAR           szTitleMask[ 64];
+               CHAR           szTitle[ 64];
+
+      // save window data ptr
+      pcmd = (PCONFIGMOREDLG) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, pcmd);
+      if (!pcmd)
+         {
+         WinPostMsg( hwnd, WM_QUIT, 0, 0);
+         break;
+         }
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) pcmd->hptrSysIcon, 0L);
+
+      // add profile name to current title
+      QUERYTEXTVALUE( hwnd, FID_TITLEBAR, szTitleMask);
+      sprintf( szTitle, szTitleMask, pcmd->pszProfileName);
+      SETTEXTVALUE( hwnd, FID_TITLEBAR, szTitle);
+
+      // set focus to entry field
+      SETFOCUS( hwnd, IDENT_GATEWAY);
+
+      // execute controlcode
+      CLICKEDBUTTON( hwnd, IDCHB_CONFIGDNS);
+
+//    // disable ok button
+//    ENABLEWINDOW( hwnd, IDPBS_OK, FALSE);
+
+      return (MRESULT) TRUE;
+      }
+      break; // case WM_INITDLG:
+
+   // -------------------------------
+
+   case WM_COMMAND:
+      if (!pcmd)
+         break;
+
+      switch (LONGFROMMP( mp1))
+         {
+         case IDPBS_OK:
+            // save here
+            WinDismissDlg( hwnd, DID_OK);
+            break;
+
+         case DID_CANCEL:
+         case IDPBS_CANCEL:
+            WinDismissDlg( hwnd, DID_CANCEL);
+            break;
+
+         case IDPBS_HELP:
+            WinPostMsg( hwnd, WM_HELP, 0, 0);
+            break;
+
+         }
+      return (MRESULT)0;
+
+      break; // case WM_COMMAND:
+
+   // -------------------------------
+
+   case WM_CONTROL:
+
+      switch( SHORT1FROMMP( mp1))
+         {
+         case IDCHB_CONFIGDNS:
+            if ((SHORT2FROMMP( mp1) == BN_CLICKED)    ||
+                (SHORT2FROMMP( mp1) == BN_DBLCLICKED))
+               {
+                        BOOL           fConfigureDns;
+         
+               fConfigureDns = QUERYCHECKVALUE( hwnd, IDCHB_CONFIGDNS);
+               ENABLEWINDOW( hwnd, IDTXT_DOMAIN, fConfigureDns);
+               ENABLEWINDOW( hwnd, IDENT_DOMAIN, fConfigureDns);
+               ENABLEWINDOW( hwnd, IDTXT_DNS,    fConfigureDns);
+               ENABLEWINDOW( hwnd, IDENT_DNS,    fConfigureDns);
+               }
+            break;
+         }
+      break; // case WM_CONTROL:
+
+
+   // -------------------------------
+
+   case WM_HELP:
+      WtkDisplayHelpPanel( hwnd, IDPNL_CONFIGMORETCPIP);
+      return (MRESULT) 0;
+      break;
+
+   } //switch (msg)
+
+return WinDefDlgProc(hwnd,msg,mp1,mp2);
+}
+
+
+// --------------------------------------------------------------------------
+
+ULONG _configMoreDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource, HPOINTER hptrSysIcon,
+                         PSZ pszProfileName, PTCPCFGDATA ptcd)
+{
+         ULONG          ulResult = DID_ERROR;
+         CONFIGMOREDLG  cmd;
+
+do
+   {
+   // check parms
+   if (!ptcd)
+      break;
+
+   //setup data
+   memset( &cmd, 0, sizeof( cmd));
+   cmd.hptrSysIcon = hptrSysIcon;
+   cmd.pszProfileName = pszProfileName;
+   memcpy( &cmd.tcd, ptcd, sizeof( cmd.tcd));
+   ulResult = WinDlgBox( hwndOwner, hwndParent, _configMoreDlgPageProc, hmodResource, IDDLG_CONFIGMORETCPIP, &cmd);
+   } while (FALSE);
+
+return ulResult;
 }
 
 // --------------------------------------------------------------------------
@@ -248,8 +384,15 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGETCPIP:
+      // init radio buttons
       SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
       CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+
+      // show new dialog in debug mode only
+#ifndef DEBUG
+      SHOWWINDOW( hwnd, IDPBS_CONFIGMORE, FALSE);
+#endif
+
       break;
    }
 
@@ -388,15 +531,20 @@ switch (ulWindowId)
                         BOOL           fConfigureManually;
          
                fConfigureManually = (SHORT1FROMMP( mp1) == IDRBT_CONFIGMANUALLY);
-               ENABLEWINDOW( hwnd, IDTXT_TCPIPADDRESS, fConfigureManually);
-               ENABLEWINDOW( hwnd, IDENT_TCPIPADDRESS, fConfigureManually);
-               ENABLEWINDOW( hwnd, IDTXT_NETMASK,      fConfigureManually);
-               ENABLEWINDOW( hwnd, IDENT_NETMASK,      fConfigureManually);
+               ENABLEWINDOW( hwnd, IDTXT_TCPIPADDRESS,    fConfigureManually);
+               ENABLEWINDOW( hwnd, IDENT_TCPIPADDRESS,    fConfigureManually);
+               ENABLEWINDOW( hwnd, IDTXT_NETMASK,         fConfigureManually);
+               ENABLEWINDOW( hwnd, IDENT_NETMASK,         fConfigureManually);
+               ENABLEWINDOW( hwnd, IDPBS_CONFIGMORETCPIP, fConfigureManually);
          
                ppdd->pd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
                }
             break; // case IDRBT_CONFIG*
 
+         case IDPBS_CONFIGMORETCPIP:
+            _configMoreDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, ppdd->hptrSysIcon,
+                               ppdd->pd.nd.szProfileName, &ppdd->pd.tcd);
+            break; // case IDPBS_CONFIGDNS:
          }
 
       break; // case IDDLG_PROFILE_PAGETCPIP:

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.36 2004-11-29 23:34:36 cla Exp $
+.. $Id: xwlandeu.inc,v 1.37 2004-11-30 20:11:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -603,7 +603,7 @@ im Wireless LAN verschlÅsseln zu kînnen:
 - [=IDT_IDTXT_KEYGENTYPE]
 = wÑhlen Sie den zur Generierung der WEP-SchlÅssel zu verwendenden
   Algorithmus aus.
-- [=IDT_IDENT_PASSPHRASE]
+- [=IDT_IDTXT_PASSPHRASE]
 = Geben Sie hier eine Zeichenkette von beliebiger LÑnge ein.
 
 .. ----------------------------------------
@@ -644,6 +644,27 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
   Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
   passende Standard-Netzwerkmaske verwendet.
+- [=IDPBS_CONFIGMORETCPIP]
+= erlaubt die [.IDPNL_CONFIGMORETCPIP]
+
+.. ----------------------------------------
+.5 Konfiguration von weiteren TCP/IP-Optionen
+.. ----------------------------------------
+.an IDPNL_CONFIGMORETCPIP
+.res 401
+.
+Diser Dialog erlaubt die Konfiguration von weiteren TCP/IP-Optionen
+eines Verbinsungsprofils:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_GATEWAY]
+= gibt die TCP/IP-Zieladresse des Standardleitwegs an
+- [=IDT_IDCHB_CONFIGDNS]
+= wÑhlen Sie diese Option, damit [=TITLE] den
+  DomÑnen-Namensdienst fÅr das Wireless LAN konfiguriert
+- [=IDT_IDTXT_DOMAIN]
+= gibt den Namen der TCP/IP-DomÑne des Wireless LAN an
+- [=IDT_IDTXT_DNS]
+= gibt die TCP/IP-Adresse des DomÑnen-Namensservers an
 
 .. ----------------------------------------
 .3 Verwendung von Skripts fÅr Verbindungsauf- und abbau

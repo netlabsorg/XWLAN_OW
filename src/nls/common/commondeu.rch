@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.19 2004-11-21 15:11:06 cla Exp $
+* $Id: commondeu.rch,v 1.20 2004-11-30 20:11:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,9 +24,10 @@
 #ifndef COMMONDEU_RCH
 #define COMMONDEU_RCH
 
-// define how to make dialogs larger
+// define how to make controls larger
 
-#define EXTRAWIDTH_SELECTPRF 15
+#define EXTRAWIDTH_SELECTPRF       15
+#define EXTRAWIDTH_CONFIGMORETCPIP 15
 
 // ---------------- dialog resource strings for buttons used by all dialogs
 
@@ -45,6 +46,7 @@
 #define IDT_IDPBS_GENERATE                  "~Generieren..."
 #define IDT_IDPBS_MOREINFO                  "~Details..."
 #define IDT_IDPBS_BROWSE                    "~Suchen"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~Weitere TCP/IP-Optionen..."
 
 // ---------------- dialog resource strings for selecton dialog
 
@@ -134,12 +136,18 @@
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP-Adresse"
 #define IDT_IDTXT_NETMASK                   "Netzwerkmaske (leer fÅr Standardmaske)"
 
+#define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP-Optionen fÅr Profil '%s'"
+#define IDT_IDTXT_GATEWAY                   "Standardleitweg"
+#define IDT_IDCHB_CONFIGDNS                 "DomÑnen-Namensdienst konfigurieren"
+#define IDT_IDTXT_DOMAIN                    "Name der TCP/IP-DomÑne"
+#define IDT_IDTXT_DNS                       "Namensserver fÅr DomÑne"
+
 #define IDT_IDDLG_KEYGEN                    "WEP-SchlÅssel generieren"
-#define IDT_IDTXT_KEYGENTYPE                "Zu verwendender SchlÅsselgenerator:"
-#define IDT_IDENT_PASSPHRASE                "SchlÅsselsatz eingeben:"
+#define IDT_IDTXT_KEYGENTYPE                "Zu verwendender SchlÅsselgenerator"
+#define IDT_IDTXT_PASSPHRASE                "SchlÅsselsatz"
 
 #define IDT_IDDLG_NEWPROFILE                "Neues Profil aus Verbindung erstellen"
-#define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils eingeben:"
+#define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils"
 
 // ---------------- menu strings
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.39 2004-11-29 23:34:37 cla Exp $
+.. $Id: xwlaneng.inc,v 1.40 2004-11-30 20:11:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -584,7 +584,7 @@ send within the Wireless LAN:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_KEYGENTYPE]
 = select the algorithm to be used for generating the WEP keys
-- [=IDT_IDENT_PASSPHRASE]
+- [=IDT_IDTXT_PASSPHRASE]
 = Enter a string of any length
 
 .. ----------------------------------------
@@ -622,6 +622,27 @@ determines the TCP/IP configuration properties:
   of your Wireless LAN device, if configured manually
   If no value is specified, the standard netmask for the specified TCP/IP address
   is used.
+- [=IDPBS_CONFIGMORETCPIP]
+= allows the [.IDPNL_CONFIGMORETCPIP]
+
+.. ----------------------------------------
+.5 Configuration of more TCP/IP options
+.. ----------------------------------------
+.an IDPNL_CONFIGMORETCPIP
+.res 401
+.
+This dialog allows to configure more options for TCP/IP configuration
+for a connection profile:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_GATEWAY]
+= specifies the TCP/IP address of the default gateway
+- [=IDT_IDCHB_CONFIGDNS]
+= select this option to let [=TITLE] configure the
+  Domain Name Service for the Wireless LAN
+- [=IDT_IDTXT_DOMAIN]
+= specifies the name of the TCP/IP domain of the Wireless LAN
+- [=IDT_IDTXT_DNS]
+= specifies the TCP/IP address of the Domain Name Server
 
 .. ----------------------------------------
 .3 Using scripts for (dis)connect events
