@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.6 2004-06-25 18:58:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.7 2004-06-25 20:29:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -649,6 +649,19 @@ The current version of [=TITLE] has the following limitations:
 .. ################
 .include history.eng
 .. ################
+
+.. ----------------------------------------
+.3 Version 1.03
+.. ----------------------------------------
+.an IDPNL_REVISION_103
+.
+_*Fixed:*_
+.ul
+- the [.IDPNL_INSTALL_WIDGET installation scripts] 
+  instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
+- online help
+.ul compact
+  - [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
 
 .. ----------------------------------------
 .3 Version 1.02
