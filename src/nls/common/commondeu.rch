@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.25 2005-01-01 23:54:15 cla Exp $
+* $Id: commondeu.rch,v 1.26 2005-01-02 15:38:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,7 +65,9 @@
 #define IDT_IDTXT_WELCOME2                  "Damit Sie das kleine Programmfenster leichter finden, wird "  \
                                             "es blinken, bis es, nach dem Schliessen dieses Dialogs, "     \
                                             "mit einem der Mausknîpfe angeklickt wird."
-#define IDT_IDTXT_WELCOME3                  "Das Programmfenster kann mit Mausknopf Eins verschoben werden."
+#define IDT_IDTXT_WELCOME3                  "DrÅcken Sie den Schaltknopf 'Details', um mehr "              \
+                                            "Informationen Åber die alleinstehende Version des "           \
+                                            __PROGNAME__ " zu erhalten."
 
 // ---------------- dialog resource strings for selection dialog
 

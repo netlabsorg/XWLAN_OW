@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.30 2004-12-31 14:17:12 cla Exp $
+* $Id: client.h,v 1.31 2005-01-02 15:38:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -162,7 +162,7 @@ BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
 
 BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd);
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen);
-APIRET ClientLoadInfFile( PSZ pszInfFile);
+APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName);
 
 #endif // CLIENT_H

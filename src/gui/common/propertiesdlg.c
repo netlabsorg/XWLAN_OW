@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.16 2004-12-31 16:08:28 cla Exp $
+* $Id: propertiesdlg.c,v 1.17 2005-01-02 15:38:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -257,7 +257,7 @@ switch( SHORT1FROMMP( mp1))
       break;
 
    case IDPBS_MOREINFO:
-      ClientLoadInfFile( psdd->pszInfLibrary);
+      ClientLoadInfFile( psdd->pszInfLibrary, NULL);
       break;
        
    case IDCBX_DRVSELECT:

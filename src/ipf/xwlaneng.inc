@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.45 2005-01-01 23:54:14 cla Exp $
+.. $Id: xwlaneng.inc,v 1.46 2005-01-02 15:38:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1025,6 +1025,7 @@ which may have been craked unoticed, remains to stay open for misuse.
 .3 Additional options for the standalone [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_EXEOPTIONS
+.in __standalone
 .
 The [=TITLE] is available both as XCenter Widget as well as a standalone program.
 For the standalone program the following, additional options are available via the

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.42 2005-01-01 23:54:12 cla Exp $
+.. $Id: xwlandeu.inc,v 1.43 2005-01-02 15:38:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1058,6 +1058,7 @@ bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Mis
 .3 ZusÑtzliche Optionen fÅr den alleinstehenden [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_EXEOPTIONS
+.in __standalone
 .
 Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
 verfÅgbar. FÅr das alleinstehende Programm sind folgende, zusÑtzliche Optionen

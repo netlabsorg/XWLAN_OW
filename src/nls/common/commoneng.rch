@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.24 2005-01-01 23:54:15 cla Exp $
+* $Id: commoneng.rch,v 1.25 2005-01-02 15:38:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,7 +65,8 @@
 #define IDT_IDTXT_WELCOME2                  "In order to ease the spotting of the small program window, "  \
                                             "it will blink until it is clicked on with either "            \
                                             "mouse button, after closing this dialog."
-#define IDT_IDTXT_WELCOME3                  "The program window can be moved with mouse button one."
+#define IDT_IDTXT_WELCOME3                  "Press the button 'Details' to get more information about  "   \
+                                            "the standalone version of the " __PROGNAME__ "."
 
 // ---------------- dialog resource strings for selection dialog
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.11 2005-01-01 23:54:12 cla Exp $
+* $Id: wlclient.c,v 1.12 2005-01-02 15:38:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -62,11 +62,33 @@ static   CHAR           szBubbleHelpText[ 256];
 
 static MRESULT EXPENTRY _welcomeDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
+         PCLIENTDATA    pcd = WinQueryWindowPtr( hwnd, QWL_USER);
 
 switch (msg)
    {
    case WM_INITDLG:
+      // save window data ptr
+      pcd = (PCLIENTDATA) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, pcd);
+
       WtkCenterWindow( hwnd, HWND_DESKTOP, 0);
+      break;
+
+   // ------------------------
+
+   case WM_COMMAND:
+      switch (LONGFROMMP( mp1))
+         {
+         case IDPBS_OK:
+            WinDismissDlg( hwnd, DID_OK);
+            break;
+
+         case IDPBS_MOREINFO:
+            ClientLoadInfFile( pcd->szInfLibrary, "_standalone");
+            break;
+         }
+
+      return (MRESULT)0;
       break;
    }
 
@@ -198,7 +220,7 @@ switch (msg)
       _activateBlink( hwnd);
 
       // launch welcome screen
-      WinDlgBox(  HWND_DESKTOP, hwnd, _welcomeDlgProc, pcd->hmodResource, IDDLG_WELCOME, NULL);
+      WinDlgBox(  HWND_DESKTOP, hwnd, _welcomeDlgProc, pcd->hmodResource, IDDLG_WELCOME, pcd);
 
       break; // case WM_USER_LAUNCHWELCOME:
 
@@ -227,7 +249,7 @@ switch (msg)
             break;
 
          case IDMEN_HELP:
-            ClientLoadInfFile( pcd->szInfLibrary);
+            ClientLoadInfFile( pcd->szInfLibrary, NULL);
             break;
 
          case IDMEN_STAYONTOP:
@@ -263,13 +285,13 @@ switch (msg)
          }
 
       return (MRESULT)0;
-      break;
+      break; // case WM_COMMAND:
 
    // -----------------------------------------
 
    case WM_MOUSEMOVE:
       WtkActivateBubbleHelp( pcd->hwndBubbleHelp);
-      break;
+      break; // case WM_MOUSEMOVE
 
    // -----------------------------------------
 
@@ -288,7 +310,7 @@ switch (msg)
 
    case WM_BUTTON2DOWN:
       _deactivateBlink( hwnd);
-      break;
+      break; // case WM_BUTTON2DOWN
 
    // ---------------------------------
 
@@ -296,7 +318,7 @@ switch (msg)
       _deactivateBlink( hwnd);
       WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
       WinSendMsg( HWNDFRAME, WM_TRACKFRAME, MPFROMLONG( TF_MOVE), 0);
-      break;
+      break; // case WM_BUTTON1DOWN
 
    // ------------------------
 
@@ -306,7 +328,7 @@ switch (msg)
 
       // execute configured mouse action
       ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK);
-      break;
+      break; // case WM_BUTTON1DBLCLK
 
    // ---------------------------------
 
@@ -338,7 +360,7 @@ switch (msg)
       else
          return (MRESULT) FALSE;
 
-      break; // case WM_BUTTON2DOWN:
+      break; // case WM_BUTTON2UP:
 
    // ------------------------
 
@@ -347,14 +369,14 @@ switch (msg)
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_HIDETLENTRY, !PmhIsTasklistEntryVisible( HWNDFRAME));
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_STAYONTOP, pcd->wd.fStayOnTop);
       SETMENUCHECKVALUE( LONGFROMMP( mp2), IDMEN_LARGESIZE, (pcd->wd.ulWindowScale > 1));
-      break;
+      break; // WM_INITMENU:
 
    // -----------------------------------------
 
    case WM_VRNENABLED:
       // bring our window back to top
       WinSetWindowPos( HWNDFRAME, HWND_TOP, 0, 0, 0, 0, SWP_ZORDER);
-      break;
+      break; // case WM_VRNENABLED:
 
    // -----------------------------------------
 
@@ -371,7 +393,7 @@ switch (msg)
          WinQueryWindowPos( HWNDFRAME, &pcd->wd.swp);
          WRITEINITDATA( INI_KEYNAME_INITDATA, pcd->wd);
          }
-      break; //case WM_DESTROY:
+      break; // case WM_DESTROY:
 
    }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.75 2005-01-01 16:12:38 cla Exp $
+* $Id: client.c,v 1.76 2005-01-02 15:38:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -2631,15 +2631,13 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET ClientLoadInfFile( PSZ pszInfFile)
+APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic)
 {
          APIRET         rc = NO_ERROR;
          STARTDATA      stdata;
          CHAR           szParms[2 *  _MAX_PATH];
          ULONG          ulSession;
          PID            pid;
-
-static   PSZ            pszTopic = WLAN_INFTOPIC;
 
 do
    {
@@ -2650,6 +2648,11 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
+
+   // use defualt topic if none specified
+   if ((!pszTopic) || (!*pszTopic))
+      pszTopic = WLAN_INFTOPIC; 
+
 
    // launch INF viewer - ignore error
    strcpy( szParms, pszInfFile);
