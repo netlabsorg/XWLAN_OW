@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.20 2004-10-02 19:31:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.21 2004-10-19 14:00:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -138,6 +138,12 @@ These are the status images being displayed in the
 -
 .bi wlan-nodriver.bmp
 = no WLAN device driver installed
+-
+.bi wlan-disabled.bmp
+= radio is disabled
+-
+.bi wlan-ipdisabled.bmp
+= TCP/IP interface is disabled
 -
 .bi wlan-nonet.bmp
 = connected, but out of range

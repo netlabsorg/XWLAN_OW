@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.7 2004-10-02 19:31:45 cla Exp $
+* $Id: common.rch,v 1.8 2004-10-19 14:00:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -162,6 +162,10 @@
 #define IDMEN_SCANCONNECTION           0x1004
 #define IDMEN_EDITPROFILE              0x1005
 #define IDMEN_SELECTPROFILE            0x1006
+
+#define IDMEN_IPCFG                    0x1007
+#define IDMEN_IPCFG_CONFIG             0x1008
+#define IDMEN_IPCFG_UNCONFIG           0x1009
 
 #define IDMEN_HELP                     0x10D0
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.7 2004-10-02 19:31:43 cla Exp $
+* $Id: client.h,v 1.8 2004-10-19 14:00:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -144,6 +144,7 @@ typedef struct _CLIENTDATA {
          BOOL           fIpConfigPending;
          USHORT         usConfiguredProfileID;
          BOOL           fIpInterfaceConfigured;
+         BOOL           fIpInterfaceDisabled;
 
          USHORT         usEncType;
          USHORT         usTransmitKey;

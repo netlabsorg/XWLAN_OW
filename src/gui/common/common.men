@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.4 2004-07-18 18:27:31 cla Exp $
+* $Id: common.men,v 1.5 2004-10-19 14:00:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,11 @@ BEGIN
     BEGIN
     END
     MENUITEM IDT_IDMEN_EDITPROFILE,   IDMEN_EDITPROFILE
+    SUBMENU     IDT_IDMEN_IPCFG,      IDMEN_IPCFG
+    BEGIN
+      MENUITEM IDT_IDMEN_IPCFG_CONFIG,IDMEN_IPCFG_CONFIG
+      MENUITEM IDT_IDMEN_IPCFG_UNCONFIG,IDMEN_IPCFG_UNCONFIG
+    END
 
 #ifdef COMPILE_EXECUTABLE
     MENUSEPARATOR

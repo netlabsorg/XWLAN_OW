@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.16 2004-10-02 19:31:41 cla Exp $
+* $Id: client.c,v 1.17 2004-10-19 14:00:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -1110,8 +1110,8 @@ do
    pcd->fRadioIsActive = ((pcd->ulStatus > WLAN_STATUS_DISABLED) &&
                           (pcd->ulStatus < WLAN_STATUS_INTERNALERROR));
 
-   // check for update of IP interface
-   if (!pcd->fIpInterfaceConfigured)
+   // check for update of IP interface, if not explicitely disabled
+   if ((!pcd->fIpInterfaceConfigured) && (!pcd->fIpInterfaceDisabled))
       {
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
@@ -1151,6 +1151,13 @@ do
       pcd->ulSignal = WLAN_SIGNAL_DISABLED;      // <= 1                    || >= 7
    else if (CLIENT_SEARCHING( pcd))         // == WLAN_STATUS_SEARCHING
       pcd->ulSignal = WLAN_SIGNAL_SEARCHING;     // == 2
+   else if ((pcd->pd.szProfileName[ 0]) && 
+            (pcd->fIpInterfaceDisabled) && 
+            (CLIENT_RADIOISACTIVE( pcd)))
+      {
+      pcd->ulSignal = WLAN_SIGNAL_IPDISABLED;
+      pcd->ulStatus = WLAN_STATUS_IPDISABLED;
+      }
    else if ((pcd->pd.szProfileName[ 0]) && 
             (!pcd->fIpInterfaceConfigured) && 
             (CLIENT_RADIOISACTIVE( pcd)))
@@ -1223,6 +1230,8 @@ ENABLEMENUITEM( hwndMenu, IDMEN_PROPERTIES, pcd->hevProfilesAccess);
 ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
 ENABLEMENUITEM( hwndMenu, IDMEN_EDITPROFILE, fAccessMonitorData);
 
+// allow access DHCP menu items
+ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_UNCONFIG, pcd->fIpInterfaceConfigured);
 return TRUE;
 }
 
@@ -1280,6 +1289,7 @@ switch (ulCommandId)
                   WinAlarm( HWND_DESKTOP, WA_ERROR);
                   }
                }
+            pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
             }
          }
       break;
@@ -1315,6 +1325,52 @@ switch (ulCommandId)
 
       // cleanup
       WinDestroyPointer( sdd.hptrSysIcon);
+      }
+      break;
+
+   case IDMEN_IPCFG_CONFIG:
+      {
+               APIRET         rc = NO_ERROR;
+               PROFILEDATA    pdTmp;
+               BOOL           fIpInterfaceModified = FALSE;
+
+      // load the profile
+      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+//    if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+      if (rc == NO_ERROR)
+         {
+         rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+            {
+            DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
+            WinAlarm( HWND_DESKTOP, WA_ERROR);
+            }
+         }
+      pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+      pcd->fIpInterfaceDisabled   = !fIpInterfaceModified;
+      }
+      break;
+
+   case IDMEN_IPCFG_UNCONFIG:
+      {
+               APIRET         rc = NO_ERROR;
+               PROFILEDATA    pdTmp;
+               BOOL           fIpInterfaceModified = FALSE;
+
+      // load the profile
+      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+//    if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+      if (rc == NO_ERROR)
+         {
+         rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         if ((rc != NO_ERROR) && (pcd->pd.fEnableConfigErrorBeep))
+            {
+            DPRINTF(( "ClientExecuteCommands: error unconfiguring IP interface, rc=%u\n", rc));
+            WinAlarm( HWND_DESKTOP, WA_ERROR);
+            }
+         }
+      pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+      pcd->fIpInterfaceDisabled   = fIpInterfaceModified;
       }
       break;
 
@@ -1602,9 +1658,10 @@ do
          break;
 
       case WLAN_STATUS_CONFIGURING:
+      case WLAN_STATUS_IPDISABLED:
          sprintf( szText,
                   "%s - %u%%\r"
-                  "%s %s\r"
+                  "%s: %s\r"
                   "%s"
                   "%s",
                   szProfileName, pcd->ulSignalPercent,

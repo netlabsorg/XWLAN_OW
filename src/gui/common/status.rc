@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.rc,v 1.1 2004-06-21 20:39:26 warped Exp $
+* $Id: status.rc,v 1.2 2004-10-19 14:00:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@ BITMAP IDBMP_SEARCHING      "..\\..\\..\\src\\gui\\common\\bmp\\wlan-searching.b
 BITMAP IDBMP_SCANNING       "..\\..\\..\\src\\gui\\common\\bmp\\wlan-scanning.bmp"
 BITMAP IDBMP_CONFIGURING    "..\\..\\..\\src\\gui\\common\\bmp\\wlan-configuring.bmp"
 BITMAP IDBMP_NODATAACCESS   "..\\..\\..\\src\\gui\\common\\bmp\\wlan-nodataaccess.bmp"
+BITMAP IDBMP_IPDISABLED     "..\\..\\..\\src\\gui\\common\\bmp\\wlan-ipdisabled.bmp"
 
 STRINGTABLE
 BEGIN
@@ -51,5 +52,6 @@ BEGIN
   IDSTR_STATUS_NOTINSTALLED      IDT_IDSTR_STATUS_NOTINSTALLED
   IDSTR_STATUS_CONFIGURING       IDT_IDSTR_STATUS_CONFIGURING
   IDSTR_STATUS_NODATAACCESS      IDT_IDSTR_STATUS_NODATAACCESS
+  IDSTR_STATUS_IPDISABLED        IDT_IDSTR_STATUS_IPDISABLED
 END
 

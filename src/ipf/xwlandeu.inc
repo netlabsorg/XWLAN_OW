@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.18 2004-10-02 19:31:46 cla Exp $
+.. $Id: xwlandeu.inc,v 1.19 2004-10-19 14:00:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -141,6 +141,12 @@ Dies sind die Statussymbole, die im
 -
 .bi wlan-nodriver.bmp
 = kein WLAN-Einheitentreiber installiert
+-
+.bi wlan-disabled.bmp
+= Funk ist deaktiviert
+-
+.bi wlan-ipdisabled.bmp
+= TCP/IP-Schnittstelle ist deaktiviert
 -
 .bi wlan-nonet.bmp
 = verbunden, aber ausser Reichweite

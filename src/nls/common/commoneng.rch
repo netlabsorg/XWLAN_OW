@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.7 2004-10-02 19:31:50 cla Exp $
+* $Id: commoneng.rch,v 1.8 2004-10-19 14:00:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -137,6 +137,15 @@
 #define IDT_IDMEN_EDITPROFILE               "Add/~Edit Profile..."
 #define IDT_IDMEN_SELECTPROFILE             "Select ~Profile"
 
+
+#define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
+#define IDT_IDMEN_IPCFG_CONFIG              "(re)~configure"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~disable"
+
+#define IDT_IDMEN_DHCP                      "~DHCP"
+#define IDT_IDMEN_DHCP_REQUEST              "~Request lease"
+#define IDT_IDMEN_DHCP_RELEASE              "Re~lease lease"
+
 #define IDT_IDMEN_HELP                      "~Help"
 
 #define IDT_IDMEN_WINDOWCFG                 "~Window"
@@ -180,6 +189,7 @@
 #define IDT_IDSTR_STATUS_NOTINSTALLED       "No WLan driver installed!"
 #define IDT_IDSTR_STATUS_CONFIGURING        "IP interface is being configured"
 #define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor already active!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "IP interface is disabled"
 
 
 #endif // COMMONENG_RCH

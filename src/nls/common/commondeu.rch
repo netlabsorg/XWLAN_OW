@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.8 2004-10-02 19:31:49 cla Exp $
+* $Id: commondeu.rch,v 1.9 2004-10-19 14:00:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -138,6 +138,10 @@
 #define IDT_IDMEN_EDITPROFILE               "Profil ~erstellen/„ndern..."
 #define IDT_IDMEN_SELECTPROFILE             "~Profil ausw„hlen"
 
+#define IDT_IDMEN_IPCFG                     "~TCP/IP-Schnittstelle"
+#define IDT_IDMEN_IPCFG_CONFIG              "(erneut) ~konfigurieren"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~deaktivieren"
+
 #define IDT_IDMEN_HELP                      "~Hilfe"
 
 #define IDT_IDMEN_WINDOWCFG                 "~Fenster"
@@ -181,6 +185,7 @@
 #define IDT_IDSTR_STATUS_NOTINSTALLED       "Kein WLan-Treiber installiert!"
 #define IDT_IDSTR_STATUS_CONFIGURING        "IP-Schnittstelle wird konfiguriert"
 #define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor bereits aktiv!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "IP-Schnittstelle ist deaktiviert"
 
 
 #endif // COMMONDEU_RCH

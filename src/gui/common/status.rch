@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.rch,v 1.1 2004-06-21 20:39:27 warped Exp $
+* $Id: status.rch,v 1.2 2004-10-19 14:00:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,7 @@
 #define IDBMP_SCANNING                 0x800A
 #define IDBMP_CONFIGURING              0x800B
 #define IDBMP_NODATAACCESS             0x800C
+#define IDBMP_IPDISABLED               0x800D
 
 #define IDSTR_STATUS_NOCARDDETECTED    0x5000
 #define IDSTR_STATUS_DISABLED          0x5001
@@ -49,6 +50,7 @@
 #define IDSTR_STATUS_NOTINSTALLED      0x5008
 #define IDSTR_STATUS_CONFIGURING       0x5009
 #define IDSTR_STATUS_NODATAACCESS      0x500A
+#define IDSTR_STATUS_IPDISABLED        0x500B
 
 #endif // STATUS_RCH
 
