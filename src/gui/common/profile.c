@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.2 2004-07-07 17:16:51 cla Exp $
+* $Id: profile.c,v 1.3 2004-07-11 13:54:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,4 +40,225 @@
 
 #define __MODULE__ __APPNAME__ " Profile"            // macros
 #include "macros.h"
+
+// --------------------------------------------------------------------------
+
+APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulVersionNumber;
+
+do
+   {
+   // check parms
+   if ((!pszProfileName)  ||
+       (!*pszProfileName) ||
+       (!ppd))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // init all vars to defaults
+   memset( ppd, 0, sizeof( PROFILEDATA));
+   ppd->ulVersion        = VERSION_PROFILEDATA;
+   ppd->ed.usEncType     = WLAN_ENC_DISABLED;
+   ppd->ed.usTransmitKey = 1;
+   ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+
+   // check version number
+   if (!READINITDATA( pszProfileName, ulVersionNumber))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+   // load data if version number matches
+   if (VERSION_PROFILEDATA == ulVersionNumber);
+      {
+      // load 
+      if (!READINITDATA( pszProfileName, ppd))
+         {
+         rc = ERROR_FILE_NOT_FOUND;
+         break;
+         }
+      }
+
+   // overwrite some values (currently not yet used by the driver)
+   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
+   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET SaveProfile( PSZ pszProfileName, PPROFILEDATA ppd)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // check parms
+   if ((!pszProfileName)  ||
+       (!*pszProfileName) ||
+       (!ppd))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // save data
+   if (!WRITEINITDATA( pszProfileName, ppd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET DeleteProfile(  PSZ pszProfileName)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // exit if no profile active
+   if ((!pszProfileName)  ||
+       (!*pszProfileName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // delete all data
+   DELETEINITDATA( pszProfileName, NULL);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL IsProfileAvailable( PSZ pszProfileName)
+{
+         BOOL           fResult = FALSE;
+
+return (INITDATASIZE( pszProfileName) > 0);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET ExportProfile( PSZ pszProfileName, PSZ pszFilename)
+{
+         APIRET         rc = NO_ERROR;
+         PROFILEDATA    pd;
+         HINI           hini = NULLHANDLE;
+         CHAR           szNameBackup[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if ((!pszProfileName)  ||
+       (!*pszProfileName) ||
+       (!pszFilename))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // open specified file
+   strcpy( szNameBackup, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
+
+   if (!hini)
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   // export all data
+   if (!EXPORTINITDATA( hini, pszProfileName, pd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (hini)
+   {
+   PrfCloseProfile( hini);
+   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   }
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET ImportProfile( PSZ pszProfileName, PSZ pszFilename)
+{
+         APIRET         rc = NO_ERROR;
+         PROFILEDATA    pd;
+         HINI           hini = NULLHANDLE;
+         CHAR           szNameBackup[ _MAX_PATH];
+         ULONG          ulVersionNumber;
+
+do
+   {
+   // check parms
+   if ((!pszProfileName)  ||
+       (!*pszProfileName) ||
+       (!pszFilename))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // open specified file
+   strcpy( szNameBackup, pszFilename);
+   hini = PrfOpenProfile( CURRENTHAB, pszFilename);
+   if (!hini)
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   // check version number
+   if (!READEXTINITDATA( hini, pszProfileName, ulVersionNumber))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   if (READEXTINITDATA( hini, pszProfileName, pd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   if (!WRITEINITDATA( pszProfileName, pd))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (hini)
+   {
+   PrfCloseProfile( hini);
+   DosMove( szNameBackup, szNameBackup); // preserve case of filename
+   }
+return rc;
+}
 

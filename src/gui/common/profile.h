@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.4 2004-07-07 17:49:23 cla Exp $
+* $Id: profile.h,v 1.5 2004-07-11 13:54:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,13 +28,26 @@
 #include <legacyprf.h>
 
 /* structure to combine all profile data */
+#define VERSION_PROFILEDATA   0x1000
 typedef struct _PROFILEDATA {
+         ULONG          ulVersion;
          NAMEDATA       nd;
          CONNECTIONDATA cd;
          ENCRYPTIONDATA ed;
          CONFIGDATA     cfgd;
          TCPCFGDATA     tcd;
 } PROFILEDATA, *PPROFILEDATA;
+
+// prototypes
+APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd);
+APIRET SaveProfile( PSZ pszProfileName, PPROFILEDATA ppd);
+APIRET DeleteProfile(  PSZ pszProfileName);
+
+BOOL IsProfileAvailable( PSZ pszProfileName);
+#define ANYPROFILE NULL
+
+APIRET ExportProfile( PSZ pszProfileName, PSZ pszFilename);
+APIRET ImportProfile( PSZ pszProfileName, PSZ pszFilename);
 
 #endif // PROFILE_H
 
