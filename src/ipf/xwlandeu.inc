@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.14 2004-08-28 13:22:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.15 2004-08-28 19:05:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -361,6 +361,9 @@ zu erstellen oder zu importieren, oder ein existierendes
 Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
 
 Um ein neues Profil anzulegen, drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_CREATEPROFILE]*.
+
+Um ein existierendes Profil zu kopieren, wÑhlen Sie das entsprechende
+Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_COPYPROFILE]*.
 
 Um ein existierendes Profil zu Ñndern, wÑhlen Sie das entsprechende
 Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder

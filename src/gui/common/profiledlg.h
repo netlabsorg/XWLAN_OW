@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.h,v 1.3 2004-07-18 18:27:32 cla Exp $
+* $Id: profiledlg.h,v 1.4 2004-08-28 19:05:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,7 +38,9 @@ typedef struct _PROFILEDLGDATA {
          PSZ            pszTitleUnnamed;
 } PROFILEDLGDATA, *PPROFILEDLGDATA;
 
-ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd);
+ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd, ULONG ulAction);
+#define PROFILE_ACTION_EDIT 0x0000
+#define PROFILE_ACTION_COPY 0x0001
 
 #endif // PROFILEDLG_H
 

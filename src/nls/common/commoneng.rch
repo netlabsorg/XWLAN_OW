@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.5 2004-07-20 19:10:13 cla Exp $
+* $Id: commoneng.rch,v 1.6 2004-08-28 19:05:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,7 @@
 #define IDT_IDPBS_HELP                      "~Help"
 #define IDT_IDPBS_CLOSE                     "~Close"
 #define IDT_IDPBS_CREATEPROFILE             "~New..."
+#define IDT_IDPBS_COPYPROFILE               "~Copy..."
 #define IDT_IDPBS_EDITPROFILE               "~Edit..."
 #define IDT_IDPBS_DELETEPROFILE             "~Delete..."
 #define IDT_IDPBS_IMPORTPROFILE             "~Import..."

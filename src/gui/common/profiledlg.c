@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.7 2004-08-28 13:09:50 cla Exp $
+* $Id: profiledlg.c,v 1.8 2004-08-28 19:05:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -627,11 +627,12 @@ return;
 
 #define USE_SECOND_TCPIP_PAGE 0
 
-ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd)
+ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd, ULONG ulAction)
 {
          ULONG          ulResult = MBID_ERROR;
          ULONG          i;
          CHAR           szTmp[ 256];
+         BOOL           fProfileChanged = FALSE;
 
          ULONG          ulMajorStyle;
          PSZ            pszMinorTabText;
@@ -640,6 +641,7 @@ ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd)
          NOTEBOOKINFO   ni;
          PROFILEDATA    pdTmp;
          PNAMEDATA      pnd;
+         PNAMEDATA      pndTmp;
 
          CHAR           szHelpTitle[ 256];
          CHAR           szPageOfPages[ 256];
@@ -757,33 +759,52 @@ do
 
    ulResult = WtkNotebookDlg( &ni);
 
-   // did profile change ?
-   if (memcmp( &ppdd->pd, &pdTmp, sizeof( PROFILEDATA)))
+   // now check data
+   pnd    = &ppdd->pd.nd;
+   pndTmp = &pdTmp.nd;
+   fProfileChanged = memcmp( &ppdd->pd, &pdTmp, sizeof( PROFILEDATA));
+
+   // if no profile name specified, use default
+   if (!strlen( pnd->szProfileName))
+      strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
+
+
+   switch (ulAction)
       {
-      pnd = &ppdd->pd.nd;
+      case PROFILE_ACTION_EDIT:
+         {
+         // did profile change ?
+         if (fProfileChanged)
+            {
+            // if name has changed, check if name is already used
+            if (strcmp( pnd->szProfileName, pndTmp->szProfileName))
+               GetUniqueProfileName( &ppdd->pd);
+      
+            // store modified profile
+            ppdd->fChanged = TRUE;
+            }
 
-      // if no profile name specified, use default
-      if (!strlen( pnd->szProfileName))
-         strcpy( pnd->szProfileName, ppdd->pszTitleUnnamed);
+         // did TCP/IP config change ?
+         if (memcmp( &ppdd->pd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
+            ppdd->fTcpCfgChanged = TRUE;
+         }
+         break; // case PROFILE_ACTION_EDIT:
 
-      // if name has changed, check if name is already used
-      if (strcmp( pnd->szProfileName, pdTmp.nd.szProfileName))
+      case PROFILE_ACTION_COPY:
          {
          GetUniqueProfileName( &ppdd->pd);
-         strcpy( pdTmp.nd.szProfileName, pnd->szProfileName);
+         ppdd->fChanged = TRUE;
          }
+         break; // case PROFILE_ACTION_COPY:
 
-      // make name available to struct of caller
-      strcpy( ppdd->szProfileName, pnd->szProfileName);
+      } // switch (ulAction)
 
-      // store modified profile
+   // make name available to struct of caller
+   strcpy( ppdd->szProfileName, pnd->szProfileName);
+
+   // store profile
+   if (ppdd->fChanged)
       SaveProfile( ppdd->szProfileName, &ppdd->pd);
-      ppdd->fChanged = TRUE;
-      }
-
-   // did TCP/IP config change ?
-   if (memcmp( &ppdd->pd.tcd, &pdTmp.tcd, sizeof( TCPCFGDATA)))
-      ppdd->fTcpCfgChanged = TRUE;
 
    //  cleanup
    for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)

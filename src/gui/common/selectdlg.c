@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.6 2004-08-28 13:11:38 cla Exp $
+* $Id: selectdlg.c,v 1.7 2004-08-28 19:05:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -263,7 +263,7 @@ switch(msg)
             pdd.pszInfLibrary   = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed = szUnnamedProfile;
 
-            ulResult = LaunchProfileNotebook( hwnd, &pdd);
+            ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);
 
             if (pdd.fChanged)
                {
@@ -279,6 +279,38 @@ switch(msg)
             }
 
             break; // case IDPBS_EDITPROFILE:
+
+
+         // - - - - - - -
+
+         case IDPBS_COPYPROFILE:
+            {
+                     ULONG           ulResult;
+                     CHAR            szProfileName[ PROFILE_NAME_MAXLEN + 1];
+                     PROFILEDLGDATA  pdd;
+                     NAMEDATA        nd;
+                     ULONG           ulItem;
+
+            // edit profile here
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
+
+            memset( &pdd, 0,sizeof( pdd));
+            pdd.hptrSysIcon     = psdd->hptrSysIcon;
+            pdd.hmodResource    = psdd->hmodResource;
+            strcpy( pdd.szProfileName, szProfileName);
+            pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary   = psdd->pszInfLibrary;
+            LoadProfile( pdd.szProfileName, &pdd.pd);
+  
+            ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_COPY);
+
+            // add new item and select it
+            ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, pdd.pd.nd.szProfileName);
+            SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);
+            }
+
+            break; // case IDPBS_COPYPROFILE:
 
 
          // - - - - - - -
@@ -306,7 +338,7 @@ switch(msg)
             pdd.pszTitleUnnamed = szUnnamedProfile;
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
-            ulResult = LaunchProfileNotebook( hwnd, &pdd);
+            ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);
 
             if (pdd.fChanged)
                {

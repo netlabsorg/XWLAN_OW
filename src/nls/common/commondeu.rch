@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.6 2004-08-13 21:10:56 cla Exp $
+* $Id: commondeu.rch,v 1.7 2004-08-28 19:05:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,10 +33,11 @@
 #define IDT_IDPBS_OK                        "~Ok"
 #define IDT_IDPBS_CANCEL                    "~Abbruch"
 #define IDT_IDPBS_UNDO                      "~Wiederherstellen"
-#define IDT_IDPBS_HELP                      "~Hilfe"
 #define IDT_IDPBS_DEFAULT                   "~Standard"
+#define IDT_IDPBS_HELP                      "~Hilfe"
 #define IDT_IDPBS_CLOSE                     "~Schlieáen"
 #define IDT_IDPBS_CREATEPROFILE             "~Neu..."
+#define IDT_IDPBS_COPYPROFILE               "~Kopieren..."
 #define IDT_IDPBS_EDITPROFILE               "~Žndern..."
 #define IDT_IDPBS_DELETEPROFILE             "~L”schen..."
 #define IDT_IDPBS_IMPORTPROFILE             "~Importieren..."

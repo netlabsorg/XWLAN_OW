@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.15 2004-08-28 13:22:11 cla Exp $
+.. $Id: xwlaneng.inc,v 1.16 2004-08-28 19:05:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -357,6 +357,9 @@ This dialog allows you to create or import a new connection profile
 or to select an existing connection profile for editing, deletion or export.
 
 In order to create a new profile, press the pushbutton *[=IDT_IDPBS_EDITPROFILE]*.
+
+In order to copy an existing profile, select the profile and press the 
+pushbutton *[=IDT_IDPBS_COPYPROFILE]*.
 
 In order to edit an existing profile, either select the profile and press the 
 pushbutton *[=IDT_IDPBS_EDITPROFILE]* or double-click on the profile.
