@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.14 2004-10-28 16:50:42 cla Exp $
+* $Id: drvtcp.c,v 1.15 2004-10-30 22:26:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,16 @@
 * License for more details.
 *
 ****************************************************************************/
+
+/*
+ * DHCPMON command line options:
+ *
+ *   -l = request DHCP client to release IP address
+ *   -t = request DHCP client to terminate
+ *   -r = request DHCP client to renew the IP address
+ *   -v = verbose messages
+ *   -qQUEUENAME = send notifications to \QUEUES\QUEUENAME
+ */
 
 #define COMPILE_PRINTCOMMANDS     0
 #define COMPILE_USEDYNAMICLINKAGE 0
