@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.16 2004-11-03 23:51:54 cla Exp $
+* $Id: commoneng.rch,v 1.17 2004-11-04 21:56:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,6 +95,7 @@
 #define IDT_IDGRP_NOTIFYSETUP               "Error Notification"
 #define IDT_IDCHB_BEEPPROFILEERR            "error beep, if profile cannot be activated"
 #define IDT_IDCHB_BEEPCONFIGERR             "error beep, if TCP/IP configuration fails"
+#define IDT_IDCHB_BEEPRANGE                 "error beep, when getting out of range"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Product Information"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.7 2004-11-01 22:49:26 cla Exp $
+* $Id: properties.c,v 1.8 2004-11-04 21:56:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 // keys for new data
 #define INI_KEYNAME_ENABLEPROFILEERRORBEEP    "EnableProfileErrorBeep"
 #define INI_KEYNAME_ENABLECONFIGERRORBEEP     "EnableConfigErrorBeep"
+#define INI_KEYNAME_ENABLERANGEBEEP           "EnableRangeBeep"
 #define INI_KEYNAME_ENABLERADIO               "EnableRadio"
 #define INI_KEYNAME_SCANPROFILESONSTARTUP     "ScanProfilesOnStartup"
 #define INI_KEYNAME_SCANPROFILESONREINSERTION "ScanProfilesOnReinsertion"
@@ -211,6 +212,9 @@ do
        (ppd->szScriptPath[ 0] == 0))
       rc = PropertiesGetScriptPath( ppd->szScriptPath, sizeof(  ppd->szScriptPath));
 #endif
+
+   if (!READINITVALUE( INI_KEYNAME_ENABLERANGEBEEP, ppd->fEnableRangeBeep))
+      ppd->fEnableRangeBeep = DEFAULT_ENABLEBEEPRANGE;
 
    if (!READINITVALUE( INI_KEYNAME_ENABLESCRIPTS, ppd->fEnableScripts))
       ppd->fEnableScripts = DEFAULT_ENABLESCRIPTS;

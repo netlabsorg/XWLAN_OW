@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.7 2004-11-01 22:49:26 cla Exp $
+* $Id: properties.h,v 1.8 2004-11-04 21:56:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -27,6 +27,7 @@
 typedef struct _PROPERTIESDATA {
          BOOL           fEnableProfileErrorBeep;
          BOOL           fEnableConfigErrorBeep;
+         BOOL           fEnableRangeBeep;
          BOOL           fEnableRadio;
          BOOL           fScanProfilesOnStartup;
          BOOL           fScanProfilesOnReinsertion;
@@ -46,6 +47,7 @@ typedef struct _PROPERTIESDATA {
 // defaults for properties
 #define DEFAULT_BEEPPROFILEERR        TRUE
 #define DEFAULT_BEEPCONFIGERR         TRUE
+#define DEFAULT_ENABLEBEEPRANGE       TRUE
 #define DEFAULT_ENABLERADIO           TRUE
 #define DEFAULT_SCANONSTARTUP         FALSE
 #define DEFAULT_SCANONREINSERT        FALSE

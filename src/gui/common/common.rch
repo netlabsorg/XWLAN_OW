@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.14 2004-11-03 23:51:53 cla Exp $
+* $Id: common.rch,v 1.15 2004-11-04 21:56:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -109,6 +109,7 @@
 #define IDGRP_NOTIFYSETUP              0x3701
 #define IDCHB_BEEPPROFILEERR           0x3702
 #define IDCHB_BEEPCONFIGERR            0x3703
+#define IDCHB_BEEPRANGE                0x3704
 
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01

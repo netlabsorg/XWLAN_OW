@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.13 2004-11-01 22:49:26 cla Exp $
+* $Id: propertiesdlg.c,v 1.14 2004-11-04 21:56:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -344,6 +344,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEERROR:
       psdd->pd.fEnableProfileErrorBeep = QUERYCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR);
       psdd->pd.fEnableConfigErrorBeep = QUERYCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR);
+      psdd->pd.fEnableRangeBeep  = QUERYCHECKVALUE( hwnd, IDCHB_BEEPRANGE);
       break;
    }
 
@@ -401,6 +402,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEERROR:
       SETCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR, DEFAULT_BEEPCONFIGERR);
       SETCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR,  DEFAULT_BEEPCONFIGERR);
+      SETCHECKVALUE( hwnd, IDCHB_BEEPRANGE,      DEFAULT_ENABLEBEEPRANGE);
       break;
    }
 
@@ -457,6 +459,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEERROR:
       SETCHECKVALUE( hwnd, IDCHB_BEEPPROFILEERR,  psdd->pd.fEnableProfileErrorBeep);
       SETCHECKVALUE( hwnd, IDCHB_BEEPCONFIGERR,   psdd->pd.fEnableConfigErrorBeep);
+      SETCHECKVALUE( hwnd, IDCHB_BEEPRANGE,       psdd->pd.fEnableRangeBeep);
       break;
    }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.61 2004-11-04 21:34:09 cla Exp $
+* $Id: client.c,v 1.62 2004-11-04 21:56:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -1160,10 +1160,13 @@ do
       DPRINTF_STATUSCHECK(( "-- old status %u new status from card: %u\n", pcd->ulStatus, (ULONG) sid.usStatus));
 
       // give out of range sounds
-      if (sid.usStatus == WLAN_STATUS_OUTOFRANGE)
-         DosBeep( WLAN_SOUND_INRANGE, 100);
-      else if (pcd->ulStatus == WLAN_STATUS_OUTOFRANGE)
-         DosBeep( WLAN_SOUND_OUTRANGE, 100);
+      if (pcd->pd.fEnableRangeBeep)
+         {
+         if (sid.usStatus == WLAN_STATUS_OUTOFRANGE)
+            DosBeep( WLAN_SOUND_INRANGE, 100);
+         else if (pcd->ulStatus == WLAN_STATUS_OUTOFRANGE)
+            DosBeep( WLAN_SOUND_OUTRANGE, 100);
+         }
 
       // make sure window is repainted to indicate status change
       fUpdateRequired = TRUE;

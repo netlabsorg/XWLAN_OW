@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.21 2004-11-04 20:23:10 cla Exp $
+.. $Id: xwlandeu.inc,v 1.22 2004-11-04 21:56:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -374,6 +374,10 @@ legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
 = wÑhlen Sie diese Option, wenn der [=TITLE] einen Warton generieren
   soll, sobald fÅr das gegenwÑrtige Verbindungsprofil die TCP/IP-Konfiguration
   eingestellt ist und diese Konfiguration fehlgeschlagen ist
+- [=IDT_IDCHB_BEEPRANGE]
+= wÑhlen Sie diese Option, wenn der [=TITLE] einen Warton generieren
+  soll, sobald die Reichweite der gegenwÑrtigen Verbindung verlassen
+  oder wieder erreicht wird.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.23 2004-11-04 20:23:11 cla Exp $
+.. $Id: xwlaneng.inc,v 1.24 2004-11-04 21:56:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -369,6 +369,9 @@ determines how the user is notified of errors:
   generate an error beep, if TCP/IP configuration is selected
   for the current connection profile and this configuration
   was not successful
+- [=IDT_IDCHB_BEEPRANGE]
+= select this option to let the [=TITLE]
+  generate an error beep when getting out of range or in range again
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
