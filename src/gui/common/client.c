@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.38 2004-10-28 16:13:57 cla Exp $
+* $Id: client.c,v 1.39 2004-10-28 16:40:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -155,7 +155,7 @@ do
 
    // assemble variables
    sprintf( szVar,
-            "ACTION=%s\r"
+            "EVENT=%s\r"
             "PROFILENAME=%s\r"
             "SSID=%s\r"
             "IPCONFIG=%s\r"
@@ -456,7 +456,7 @@ do
    switch (ptcd->ulCfgType)
       {
       case WLAN_TCPCFG_NONE:
-         // never configure if 
+         // never configure if
          // manual configuration selected
          fResult = FALSE;
          fForceConfig = TRUE;
@@ -679,7 +679,7 @@ do
 
          // switch status to new driver here
          pcd->hfileDriver = hfileNewDriver;
-         pcd->hevDriverAccess = hevNewDriverAccess; 
+         pcd->hevDriverAccess = hevNewDriverAccess;
 
          // store new driver name as current property
          strcpy( pcd->pd.szDriverName, pszDriverName);
@@ -698,7 +698,7 @@ do
          pcd->fIpInterfaceConfigured = FALSE;
          pcd->fIpInterfaceDisabled   = FALSE;
          pcd->fIpConfigPending = TRUE;
-      
+
          // execute start script when connection has been established
          pcd->fStartScriptPending = TRUE;
          }
@@ -1660,7 +1660,7 @@ if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
    {
             MENUITEM       mi;
             PSZ            pszDriverName;
-   
+
    // query menu item attributes
    WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
 
@@ -1758,7 +1758,7 @@ switch (ulCommandId)
       pcd->fIpInterfaceConfigured = FALSE;
       pcd->fIpInterfaceDisabled   = FALSE;
       pcd->fIpConfigPending = TRUE;
-   
+
       // execute start script when connection has been established
       pcd->fStartScriptPending = TRUE;
       }
