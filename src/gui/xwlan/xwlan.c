@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.4 2004-07-19 20:03:03 cla Exp $
+* $Id: xwlan.c,v 1.5 2004-08-22 18:29:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -225,6 +225,8 @@ switch (msg)
       {
       if (!pPrivate->fContextMenuExtended)
          {
+         // store handle of widget context menu
+         pcd->hwndMenu = pWidget->hwndContextMenu;
 
          WtkInsertMenu( hwnd, pWidget->hwndContextMenu, ID_CRMI_PROPERTIES,
                         pPrivate->cd.hmodResource, IDMEN_POPUP,
