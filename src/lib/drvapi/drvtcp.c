@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.20 2004-12-01 22:49:50 cla Exp $
+* $Id: drvtcp.c,v 1.21 2005-05-14 19:18:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,7 @@
  *   -qQUEUENAME = send notifications to \QUEUES\QUEUENAME
  */
 
-#define COMPILE_PRINTCOMMANDS      0
+#define COMPILE_PRINTCOMMANDS      1
 #define COMPILE_DETACHCLIENTDAEMON 0
 
 #define INCL_DOS
@@ -221,6 +221,51 @@ do
 
    // remove arp entries
    _executeCommand( "arp -f");
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // delete interface
+   _executeCommand( "ifconfig lan%u down", ulInterface);
+
+   // remove arp entries
+   _executeCommand( "arp -f");
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanResumeStaticIpInterface( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // delete interface
+   _executeCommand( "ifconfig lan%u up", ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -671,6 +716,84 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fInterfaceConfigured = FALSE;
+
+do
+   {
+   // check parms
+   if (!ptcd)
+      break;
+   if (ulInterface > 9)
+      break;
+
+   if (pfInterfaceConfigured)
+      fInterfaceConfigured = *pfInterfaceConfigured;
+
+   // check if interface is available
+   if (!WLanIsIpInterfaceAvailable( ulInterface))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   if (WLanSuspendStaticIpInterface( ulInterface))
+      fInterfaceConfigured = TRUE;
+
+   } while (FALSE);
+
+// report config flag
+if (pfInterfaceConfigured)
+   *pfInterfaceConfigured = fInterfaceConfigured;
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fInterfaceConfigured = FALSE;
+
+do
+   {
+   // check parms
+   if (!ptcd)
+      break;
+   if (ulInterface > 9)
+      break;
+
+   if (pfInterfaceConfigured)
+      fInterfaceConfigured = *pfInterfaceConfigured;
+
+   // check if interface is available
+   if (!WLanIsIpInterfaceAvailable( ulInterface))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // ----------------------------------------------------------
+
+   if (WLanResumeStaticIpInterface( ulInterface))
+      fInterfaceConfigured = TRUE;
+
+   } while (FALSE);
+
+// report config flag
+if (pfInterfaceConfigured)
+   *pfInterfaceConfigured = fInterfaceConfigured;
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
 PSZ WLanGetAscIpLabel( ULONG ulIpAddress)
 {
          PSZ            pszResult = "";
@@ -783,6 +906,7 @@ do
       rc = ERROR_BUFFER_OVERFLOW;
       break;
       }
+   memset( pszBuffer, 0, ulBuflen);
    strcpy( pszBuffer, pszAddr);
 
    } while (FALSE);
