@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.21 2005-05-14 19:18:22 cla Exp $
+* $Id: drvtcp.c,v 1.22 2005-05-14 19:23:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,7 @@
  *   -qQUEUENAME = send notifications to \QUEUES\QUEUENAME
  */
 
-#define COMPILE_PRINTCOMMANDS      1
+#define COMPILE_PRINTCOMMANDS      0
 #define COMPILE_DETACHCLIENTDAEMON 0
 
 #define INCL_DOS
