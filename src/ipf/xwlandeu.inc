@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.56 2005-02-25 21:25:34 cla Exp $
+.. $Id: xwlandeu.inc,v 1.57 2005-05-14 19:37:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1237,6 +1237,12 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- die Handhabung von TCP/IP-Schnittstellen, die Åber DHCP konfiguriert werden, wude 
+  geÑndert. Wenn der Funk abgeschaltet oder die Wireless LAN-Einheit entfernt wird,
+  so wird die TCP/IP-Schnittstelle nur deaktiviert, anstatt deren Konfiguration komplett
+  zurÅckzusetzen. Damit entfÑllt eine unnîtige und zeitaufwÑndige Rekonfiguration 
+  der TCP/IP-Schnittstelle per DHCP, wenn der Funk wieder aktiviert bzw. die
+  Wireless LAN-Einheit wieder zugesteckt wird.
 - zweite [.IDPNL_PROPERTIES_PAGEDISPLAY2 Anzeige] Eigenschaften-Seite hinzugefÅgt, die die
   aktuell verwendeten Statussymbole anzeigt
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 

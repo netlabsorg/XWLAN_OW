@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.59 2005-02-25 21:25:35 cla Exp $
+.. $Id: xwlaneng.inc,v 1.60 2005-05-14 19:37:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1197,6 +1197,10 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- modified handling for TCP/IP interfaces configured via DHCP. When radio is disabled
+  or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead 
+  of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP 
+  interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
 - added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
   the currently used status symbols
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
