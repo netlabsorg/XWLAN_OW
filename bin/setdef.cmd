@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.9 2005-01-20 21:57:19 cla Exp $
+: $Id: setdef.cmd,v 1.10 2005-05-15 21:10:55 cla Exp $
 :
 : ===========================================================================
 :
@@ -24,12 +24,13 @@
 :
 : NETLABS:1.02.002 - 20040621 V1.02 release - First public release
 : NETLABS:1.02.003 - 20040813 V1.03 release
-: NETLABS:1.03.004 - 20041019 test release
-: NETLABS:1.03.005 - 20041110 test release
-: NETLABS:1.03.006 - 20041121 test release
+: NETLABS:1.03.004 - 20041019 test  release
+: NETLABS:1.03.005 - 20041110 test  release
+: NETLABS:1.03.006 - 20041121 test  release
 : NETLABS:1.10.007 - 20041124 V1.10 release
 : NETLABS:1.11.008 - 20041124 V1.11 release
 : NETLABS:1.12.009 - 20050120 V1.12 release
+: NETLABS:1.13.010 - 20050515 V1.13 release
 
- checkdef.cmd NETLABS:1.12.009 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:1.13.010 S %TOOLENV_PRJDIR%\work\src
 

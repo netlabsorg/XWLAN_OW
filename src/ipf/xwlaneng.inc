@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.61 2005-05-15 19:06:04 cla Exp $
+.. $Id: xwlaneng.inc,v 1.62 2005-05-15 21:10:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1198,10 +1198,15 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 1.13
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_113
 .
 _*New:*_
 .ul
