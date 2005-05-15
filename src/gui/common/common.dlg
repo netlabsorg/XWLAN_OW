@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.dlg,v 1.24 2005-05-15 19:05:46 cla Exp $
+* $Id: common.dlg,v 1.25 2005-05-15 19:10:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -257,7 +257,7 @@ BEGIN
     LTEXT               IDT_IDTXT_BITMAPSIZE,    IDTXT_BITMAPSIZE,       10,  38, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
     COMBOBOX            "",                      IDCBX_BITMAPSIZE,       10,   8, 155 + EXTRAWIDTH_PROPNOTEBOOK,  30, CBS_DROPDOWNLIST
     LTEXT               IDT_IDTXT_BITMAPROTATION,IDTXT_BITMAPROTATION,   10,  18, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    COMBOBOX            "",                      IDCBX_BITMAPROTATION,   10, -12, 155 + EXTRAWIDTH_PROPNOTEBOOK,  30, CBS_DROPDOWNLIST
+    COMBOBOX            "",                      IDCBX_BITMAPROTATION,   10, -20, 155 + EXTRAWIDTH_PROPNOTEBOOK,  38, CBS_DROPDOWNLIST
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                            12, BS_NOTEBOOKBUTTON | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          61,   4,  51,                            12, BS_NOTEBOOKBUTTON | NOT WS_TABSTOP
