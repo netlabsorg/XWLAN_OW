@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.24 2005-01-31 23:16:18 cla Exp $
+* $Id: common.rch,v 1.25 2005-05-15 19:05:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,6 +118,8 @@
 #define IDGRP_DISPLAYSETUP             0x3801
 #define IDTXT_BITMAPSIZE               0x3802
 #define IDCBX_BITMAPSIZE               0x3803
+#define IDTXT_BITMAPROTATION           0x3804
+#define IDCBX_BITMAPROTATION           0x3805
 
 #define IDDLG_PROPERTIES_PAGEDISPLAY2  0x3900
 #define IDGRP_DISPLAYSETUP2            0x3901
@@ -214,17 +216,21 @@
 
 #define IDMEN_SELECTDEVICE             0x1050
 
-#define IDMEN_HELP                     0x10D0
+#define IDMEN_HELP                     0x10C0
 
-#define IDMEN_WINDOWCFG                0x10E0
-#define IDMEN_STAYONTOP                0x10E1
-#define IDMEN_HIDETLENTRY              0x10E2
-#define IDMEN_LARGESIZE                0x10E3
+#define IDMEN_WINDOWCFG                0x10D0
+#define IDMEN_STAYONTOP                0x10D1
+#define IDMEN_HIDETLENTRY              0x10D2
+#define IDMEN_LARGESIZE                0x10D3
 
-#define IDMEN_DISPLAYCFG               0x10E8
-#define IDMEN_SIZEDEF                  0x10E9
-#define IDMEN_SIZE16                   0x10EA
-#define IDMEN_SIZE20                   0x10EB
+#define IDMEN_DISPLAYCFG               0x10E0
+#define IDMEN_SIZEDEF                  0x10E1
+#define IDMEN_SIZE16                   0x10E2
+#define IDMEN_SIZE20                   0x10E3
+#define IDMEN_ROTATE0                  0x10E4
+#define IDMEN_ROTATE90                 0x10E5
+#define IDMEN_ROTATE180                0x10E6
+#define IDMEN_ROTATE270                0x10E7
 
 #define IDMEN_EXIT                     0x10F0
 
@@ -265,6 +271,11 @@
 #define IDSTR_DISPLAY_DEFAULT_20       0x4401
 #define IDSTR_DISPLAY_FORCE_16         0x4402
 #define IDSTR_DISPLAY_FORCE_20         0x4403
+
+#define IDSTR_ROTATION_0               0x4410
+#define IDSTR_ROTATION_90              0x4411
+#define IDSTR_ROTATION_180             0x4412
+#define IDSTR_ROTATION_270             0x4413
 
 #define IDSTR_PAGESTATUSMASK           0x4FFF
 

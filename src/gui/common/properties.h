@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.13 2005-02-20 17:12:16 cla Exp $
+* $Id: properties.h,v 1.14 2005-05-15 19:05:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fEnableScripts;
          BOOL           fWaitForScripts;
          ULONG          ulBitmapStyle;
+         ULONG          ulBitmapRotation;
 
          STATUSBITMAPFILELIST sbfl;
 
@@ -55,6 +56,12 @@ typedef struct _PROPERTIESDATA {
 #define BITMAPSTYLE_WIDTH_SYSTEM      0
 #define BITMAPSTYLE_WIDTH_16          1
 #define BITMAPSTYLE_WIDTH_20          2
+
+// values for PROPERTIESDATA.ulBitmapRotation
+#define BITMAPSTYLE_ROTATION_0      0
+#define BITMAPSTYLE_ROTATION_90     1
+#define BITMAPSTYLE_ROTATION_180    2
+#define BITMAPSTYLE_ROTATION_270    3
 
 // defaults for properties
 #define DEFAULT_BEEPPROFILEERR        TRUE
@@ -71,6 +78,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_ENABLESCRIPTS         TRUE
 #define DEFAULT_WAITFORSCRIPTS        TRUE
 #define DEFAULT_BITMAPSTYLE           BITMAPSTYLE_WIDTH_SYSTEM
+#define DEFAULT_BITMAPROTATION        BITMAPSTYLE_ROTATION_0
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

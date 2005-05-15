@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.30 2005-02-25 21:25:33 cla Exp $
+* $Id: propertiesdlg.c,v 1.31 2005-05-15 19:05:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -132,8 +132,8 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-static BOOL _setupActionListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource,
-                                 ULONG ulBaseId, ULONG ulCount)
+static BOOL _setupListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource,
+                           ULONG ulBaseId, ULONG ulCount)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -234,11 +234,16 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
-      _setupActionListbox( hwnd, IDCBX_MB1DBLCLICK, psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN, CLIENT__MAX_MB1DBL);
+      _setupListbox( hwnd, IDCBX_MB1DBLCLICK, 
+                     psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
+                     CLIENT__MAX_MB1DBL);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
+      _setupListbox( hwnd, IDCBX_BITMAPROTATION, 
+                     psdd->hmodResource, IDSTR_ROTATION_0,
+                     IDSTR_ROTATION_270 - IDSTR_ROTATION_0 + 1);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:
@@ -433,7 +438,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
-      psdd->pd.ulBitmapStyle = QUERYSELECTION( hwnd, IDCBX_BITMAPSIZE, LIT_FIRST);
+      psdd->pd.ulBitmapStyle    = QUERYSELECTION( hwnd, IDCBX_BITMAPSIZE,     LIT_FIRST);
+      psdd->pd.ulBitmapRotation = QUERYSELECTION( hwnd, IDCBX_BITMAPROTATION, LIT_FIRST);
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
@@ -482,7 +488,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
-      SETSELECTION( hwnd, IDCBX_BITMAPSIZE, DEFAULT_BITMAPSTYLE);
+      SETSELECTION( hwnd, IDCBX_BITMAPSIZE,     DEFAULT_BITMAPSTYLE);
+      SETSELECTION( hwnd, IDCBX_BITMAPROTATION, DEFAULT_BITMAPROTATION);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:
@@ -559,7 +566,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
-      SETSELECTION( hwnd, IDCBX_BITMAPSIZE, psdd->pd.ulBitmapStyle);
+      SETSELECTION( hwnd, IDCBX_BITMAPSIZE,     psdd->pd.ulBitmapStyle);
+      SETSELECTION( hwnd, IDCBX_BITMAPROTATION, psdd->pd.ulBitmapRotation);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:

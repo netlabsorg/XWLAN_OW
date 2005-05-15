@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.8 2005-01-31 22:47:38 cla Exp $
+* $Id: common.rc,v 1.9 2005-05-15 19:05:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -68,6 +68,11 @@ BEGIN
   IDSTR_DISPLAY_DEFAULT_20       IDT_IDSTR_DISPLAY_DEFAULT_20
   IDSTR_DISPLAY_FORCE_16         IDT_IDSTR_DISPLAY_FORCE_16
   IDSTR_DISPLAY_FORCE_20         IDT_IDSTR_DISPLAY_FORCE_20
+
+  IDSTR_ROTATION_0               IDT_IDSTR_ROTATION_0
+  IDSTR_ROTATION_90              IDT_IDSTR_ROTATION_90
+  IDSTR_ROTATION_180             IDT_IDSTR_ROTATION_180
+  IDSTR_ROTATION_270             IDT_IDSTR_ROTATION_270
 
   IDSTR_PAGESTATUSMASK           IDT_IDSTR_PAGESTATUSMASK
 

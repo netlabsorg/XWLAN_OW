@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.95 2005-05-14 19:27:02 cla Exp $
+* $Id: client.c,v 1.96 2005-05-15 19:05:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -218,7 +218,7 @@ do
 
    // determine new layout
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, TRUE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, TRUE);
    
    if (pcd->hwndBubbleHelp)
       // resize standalone widget
@@ -263,7 +263,7 @@ do
 
    // reload bitmaps
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, TRUE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, TRUE);
    
    REDRAW;
    } while (FALSE);
@@ -1468,7 +1468,7 @@ do
 
    // load bitmaps and strings
    ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, FALSE);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, FALSE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // query amount of available drivers
@@ -1717,6 +1717,7 @@ VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
          PPROPERTIESDLGDATA ppdd = &pdd;
 
          ULONG          ulBitmapStyleTmp;
+         ULONG          ulBitmapRotationTmp;
 
          CHAR           szIniKey[ 64];
          CHAR           szIniValue[ 10];
@@ -1729,7 +1730,8 @@ do
       break;
 
    // save old status bitmap value
-   ulBitmapStyleTmp = pcd->pd.ulBitmapStyle; 
+   ulBitmapStyleTmp    = pcd->pd.ulBitmapStyle; 
+   ulBitmapRotationTmp = pcd->pd.ulBitmapRotation;
 
    // load settings notebook
    memset( &pdd, 0, sizeof( pdd));
@@ -1767,7 +1769,8 @@ do
       ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
 
    // if bitmap size setting has changed, reload bitmaps
-   if (ulBitmapStyleTmp != pcd->pd.ulBitmapStyle)
+   if ((ulBitmapStyleTmp    != pcd->pd.ulBitmapStyle) ||
+       (ulBitmapRotationTmp != pcd->pd.ulBitmapRotation))
       _changeDisplaySize( hwnd, pcd, pcd->pd.ulBitmapStyle);
 
    // if bitmaps have changed, update !
@@ -1928,7 +1931,8 @@ if (hps)
    rectlPos.xRight  = rectlPos.xLeft   + bih2.cx;
    rectlPos.yTop    = rectlPos.yBottom + bih2.cy;
 
-   WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0,0, DBM_NORMAL | DBM_STRETCH);
+   // draw and rotate window in screen
+   WinDrawBitmap( hps, hBmp, NULL, (PPOINTL)&rectlPos, 0, 0, DBM_NORMAL | DBM_STRETCH);
 
    WinEndPaint(hps);
    }
@@ -2039,6 +2043,17 @@ if (fIpInterfaceUsable)
    }
 else
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, FALSE);
+
+
+// check items in display submenu
+SETMENUCHECKVALUE( hwndMenu, IDMEN_SIZEDEF, (pcd->pd.ulBitmapStyle == BITMAPSTYLE_WIDTH_SYSTEM));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_SIZE16,  (pcd->pd.ulBitmapStyle == BITMAPSTYLE_WIDTH_16));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_SIZE20,  (pcd->pd.ulBitmapStyle == BITMAPSTYLE_WIDTH_20));
+
+SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE0,   (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_0));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE90,  (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_90));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE180, (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_180));
+SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE270, (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_270));
 
 return TRUE;
 }
@@ -2250,6 +2265,26 @@ switch (ulCommandId)
 
    case IDMEN_SIZE20:
       _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_20);
+      break;
+
+   case IDMEN_ROTATE0:
+      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_0;
+      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+      break;
+
+   case IDMEN_ROTATE90:
+      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_90;
+      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+      break;
+
+   case IDMEN_ROTATE180:
+      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_180;
+      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+      break;
+
+   case IDMEN_ROTATE270:
+      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_270;
+      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
       break;
 
    }

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: pmhelper.c,v 1.2 2005-01-23 15:22:01 cla Exp $
+* $Id: pmhelper.c,v 1.3 2005-05-15 19:05:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,21 +36,6 @@
 
 #include "common.h"
 #include "macros.h"
-
-typedef struct _NOTEBOOKDATA {
-         HWND           hwndFrame;
-         HWND           hwndNotebook;
-         HPOINTER       hptrSysIcon;
-         PNOTEBOOKINFO pni;
-} NOTEBOOKDATA, *PNOTEBOOKDATA;
-
-typedef struct _NOTEBOOKPAGEDATA {
-         ULONG          ulPageIndex;
-         HWND           hwndFrame;
-         HWND           hwndNotebook;
-         PNOTEBOOKINFO  pni;
-         PNOTEBOOKPAGEINFO pnpi;
-} NOTEBOOKPAGEDATA, *PNOTEBOOKPAGEDATA;
 
 #define __MODULE__ "pmhelper"
 
@@ -317,4 +302,206 @@ if (paptl) free( paptl);
 return ulStrLen;
 }
 
+// --------------------------------------------------------------------------
+
+BOOL PmhRotateBitmap( HBITMAP hbmp, ULONG ulRotation)
+{
+         BOOL           fResult = FALSE;
+         ULONG          r,c;
+
+         HAB            hab = WinQueryAnchorBlock( HWND_DESKTOP);
+
+         HDC            hdcMem = NULLHANDLE;
+         HPS            hpsMem = NULLHANDLE;
+
+static   PSZ            apszData[] = { "Display", NULL, NULL, NULL };
+         SIZEL          sizlPage = {0, 0};
+
+         BITMAPINFOHEADER2 bih2;
+         ULONG          ulInfoLen;
+
+         ULONG          ulBitmapInfoLen;
+         PBITMAPINFO2   pbi2 = NULL;
+
+         ULONG          ulBytesPerPel;
+         ULONG          ulBytesPerLine;
+         ULONG          ulBufferLen;
+         PBYTE          pbSource = NULL;
+         PBYTE          pbTarget = NULL;
+         ULONG          ulScansReturned;
+         ULONG          ulScansSet;
+
+         PBYTE          pbSourcePel;
+         PBYTE          pbTargetPel;
+         ULONG          ulCols;
+         ULONG          ulRows;
+
+         ULONG          ulColsRotated;
+         ULONG          ulRowsRotated;
+         ULONG          ulBytesPerLineRotated;
+
+         BOOL           fRotateError = FALSE;
+
+do
+   {
+   // if rotation not required, leave
+   if (!ulRotation)
+      break;
+   if (ulRotation > 3)
+      break;
+
+   // create memory device context and presentation space
+   hdcMem = DevOpenDC( hab, OD_MEMORY, "*",
+                       sizeof( apszData) /  sizeof( PSZ),
+                       (PDEVOPENDATA) apszData,
+                       NULLHANDLE);
+   if (!hdcMem)
+      break;
+
+   hpsMem = GpiCreatePS( hab, hdcMem, &sizlPage,
+                         PU_PELS | GPIA_ASSOC | GPIT_MICRO);
+   if (!hpsMem)
+      break;
+
+   // select bitmap to rotate into device context
+   fResult = GpiSetBitmap( hpsMem, hbmp);
+   if (fResult == HBM_ERROR)
+      break;
+
+   // query bitmap info
+   memset( &bih2, 0, sizeof( BITMAPINFOHEADER2));
+   bih2.cbFix = sizeof( BITMAPINFOHEADER2);
+   fResult = GpiQueryBitmapInfoHeader( hbmp, &bih2);
+   if (!fResult)
+      break;
+   ulCols = bih2.cx;
+   ulRows = bih2.cy;
+
+   // get data layed out to 16 pixels per bit
+   bih2.cBitCount = 16;
+   bih2.cPlanes   =  1;
+
+   // allocate memory for bitmap data and manipulation
+   ulBitmapInfoLen = sizeof( BITMAPINFO2) + (sizeof(RGB2) * (1 << bih2.cBitCount));
+   pbi2 = malloc( ulBitmapInfoLen);
+
+   ulBytesPerPel     = bih2.cBitCount / 8;
+   ulBytesPerLine    = bih2.cx * bih2.cBitCount / 8;
+   ulBufferLen       = ulBytesPerLine * bih2.cy * bih2.cPlanes;
+   switch (ulRotation)
+      {
+      case 1:
+      case 3:
+         ulBytesPerLineRotated = bih2.cx * bih2.cBitCount / 8;
+         ulColsRotated         = ulRows;
+         ulRowsRotated         = ulCols;
+         break;
+
+      default:
+         ulBytesPerLineRotated = ulBytesPerLine;
+         ulColsRotated         = ulCols;
+         ulRowsRotated         = ulRows;
+         break;
+      }
+
+   pbSource = malloc( ulBufferLen);
+   pbTarget = malloc( ulBufferLen);
+
+   if ((!pbi2) || (!pbSource) || (!pbTarget))
+      break;
+
+   memset( pbTarget, 0, ulBufferLen);
+
+   // get bitmap data
+   memset( pbi2, 0, sizeof( BITMAPINFO2));
+   pbi2->cbFix     = FIELDOFFSET( BITMAPINFO2, ulCompression);
+   pbi2->cx        = bih2.cx;
+   pbi2->cy        = bih2.cy;
+   pbi2->cPlanes   = bih2.cPlanes;
+   pbi2->cBitCount = bih2.cBitCount;
+   ulScansReturned = GpiQueryBitmapBits( hpsMem, 0L, (LONG) ulRows, pbSource, pbi2);
+   if (ulScansReturned == GPI_ALTERROR)
+      break;
+
+   // manipulate data
+   // all rows
+   for (r = 0;
+           r < ulRows;
+              r++)
+      {
+
+      // all columns
+      for (c = 0;
+              c < ulCols;
+              c++)
+         {
+
+         pbSourcePel = pbSource + (r * ulBytesPerLine) + (c * ulBytesPerPel);
+
+         switch (ulRotation)
+            {
+            case 1: // 90ø
+
+               pbTargetPel = pbTarget +
+                             ((ulColsRotated - c - 1) * ulBytesPerLineRotated) +
+                             (r * ulBytesPerPel);
+               break;
+
+            case 2: // 180ø
+               pbTargetPel = pbTarget +
+                             ((ulRowsRotated - r - 1) * ulBytesPerLineRotated) +
+                             ((ulColsRotated - c - 1) * ulBytesPerPel);
+               break;
+
+            case 3: // 270ø
+               pbTargetPel = pbTarget + 
+                             (c * ulBytesPerLineRotated) + 
+                             ((ulRowsRotated - r - 1)* ulBytesPerPel);
+               break;
+            }
+
+         if ((pbSourcePel < pbSource) ||
+             (pbSourcePel > pbSource + ulBufferLen))
+            {
+            fRotateError = TRUE;
+            break;
+            }
+
+         if ((pbTargetPel < pbTarget) ||
+             (pbTargetPel > pbTarget + ulBufferLen))
+            {
+            fRotateError = TRUE;
+            break;
+            }
+
+         memcpy( pbTargetPel, pbSourcePel, ulBytesPerPel);
+
+         } // for (c = 0; ...
+
+      if (fRotateError)
+         break;
+
+      } // for (r = 0; ...
+
+   // set bitmap bits
+   ulScansSet = GpiSetBitmapBits( hpsMem, 0L, (LONG) ulRows, pbTarget, pbi2);
+   if (ulScansSet == GPI_ALTERROR)
+      break;
+
+   // deselect bitmap
+   fResult = GpiSetBitmap( hpsMem, NULLHANDLE);
+
+   // we are done
+   fResult = TRUE;
+
+   } while (FALSE);
+
+// cleanup
+if (pbi2) free( pbi2);
+if (pbSource) free( pbSource);
+if (pbTarget) free( pbTarget);
+if (hpsMem) GpiDestroyPS( hpsMem);
+if (hdcMem) DevCloseDC( hdcMem);
+return fResult;
+}
 

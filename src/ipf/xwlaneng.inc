@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.60 2005-05-14 19:37:37 cla Exp $
+.. $Id: xwlaneng.inc,v 1.61 2005-05-15 19:06:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -408,8 +408,6 @@ determines how the user is notified of errors:
 This page of the [=TITLE] properties notebook
 determines the display properties for the widget:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_BITMAPSET]
-= displays the currently selected [.IDPNL_STATUS status symbols]
 - [=IDT_IDTXT_BITMAPSIZE]
 = determines the size of the status symbols
 .. -----------------
@@ -426,6 +424,16 @@ determines the display properties for the widget:
 = forces the size of the status symbol to 16 pixel
 - [=IDT_IDSTR_DISPLAY_FORCE_20]
 = forces the size of the status symbol to 20 pixel
+.el
+.. -----------------
+- [=IDT_IDTXT_BITMAPROTATION]
+= determines the rotation of the status symbols
+.. -----------------
+.sl compact
+- *[=IDT_IDSTR_ROTATION_0]*
+- *[=IDT_IDSTR_ROTATION_90]*
+- *[=IDT_IDSTR_ROTATION_180]*
+- *[=IDT_IDSTR_ROTATION_270]*
 .el
 .. -----------------
 
@@ -1201,6 +1209,8 @@ _*New:*_
   or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead 
   of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP 
   interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
+- the status symbols now can be rotated by determining the rotation on the
+  first [.IDPNL_PROPERTIES_PAGEDISPLAY display] properties page.
 - added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
   the currently used status symbols
 - now on first start of a new version of the standalone executable the welcome dialog is launched.
@@ -1231,6 +1241,7 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: added rotation of the status symbols
 - [.IDPNL_PROPERTIES_PAGEDISPLAY2]: new help panel on new properties page
 - [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog

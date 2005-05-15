@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.32 2005-02-01 22:01:57 cla Exp $
+* $Id: commoneng.rch,v 1.33 2005-05-15 19:06:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -126,6 +126,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Display"
 #define IDT_IDGRP_DISPLAYSETUP              "Display Properties 1/2"
 #define IDT_IDTXT_BITMAPSIZE                "Status Bitmap Size"
+#define IDT_IDTXT_BITMAPROTATION            "Status Bitmap Rotation"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Display"
 #define IDT_IDGRP_DISPLAYSETUP2             "Display Properties 2/2"
@@ -217,6 +218,10 @@
 #define IDT_IDMEN_SIZEDEF                   "~Default"
 #define IDT_IDMEN_SIZE16                    "~16 Pixel"
 #define IDT_IDMEN_SIZE20                    "~20 Pixel"
+#define IDT_IDMEN_ROTATE0                   "~0ø"
+#define IDT_IDMEN_ROTATE90                  "~90ø"
+#define IDT_IDMEN_ROTATE180                 "1~80ø"
+#define IDT_IDMEN_ROTATE270                 "2~70ø"
 
 #define IDT_IDMEN_EXIT                      "E~xit"
 
@@ -254,6 +259,11 @@
 #define IDT_IDSTR_DISPLAY_DEFAULT_20        "Use system value (currently 20 pixel)"
 #define IDT_IDSTR_DISPLAY_FORCE_16          "Always 16 pixel"
 #define IDT_IDSTR_DISPLAY_FORCE_20          "Always 20 pixel"
+
+#define IDT_IDSTR_ROTATION_0                "0ø"
+#define IDT_IDSTR_ROTATION_90               "90ø"
+#define IDT_IDSTR_ROTATION_180              "180ø"
+#define IDT_IDSTR_ROTATION_270              "270ø"
 
 // ---------------- status strings
 

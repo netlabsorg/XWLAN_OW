@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.c,v 1.12 2005-01-30 22:22:31 cla Exp $
+* $Id: status.c,v 1.13 2005-05-15 19:05:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -218,7 +218,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl, ULONG ulBitmapSize, BOOL fForceReload)
+BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
+                        ULONG ulBitmapSize, ULONG ulRotation, BOOL fForceReload)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -291,6 +292,9 @@ do
 
       // use the preferred bitmap
       ahbmpSignalTable[ i] = *phbmPreferred;
+
+      // rotate it
+      PmhRotateBitmap( ahbmpSignalTable[ i], ulRotation);
 
       // discard unused bitmap
       if (*phbmOther)

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: status.h,v 1.15 2005-01-30 22:22:32 cla Exp $
+* $Id: status.h,v 1.16 2005-05-15 19:05:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -99,7 +99,7 @@ typedef struct _STATUSBITMAPFILELIST {
 
 BOOL LoadStatusStrings( HMODULE hmodResource, ULONG ulBaseResId);
 BOOL LoadSignalBitmaps( HMODULE hmodResource, PSTATUSBITMAPFILELIST psbfl,
-                        ULONG ulBitmapSize, BOOL fForceReload);
+                        ULONG ulBitmapSize, ULONG ulRotation, BOOL fForceReload);
 
 
 PSZ GetStatusString( ULONG ulStatus);

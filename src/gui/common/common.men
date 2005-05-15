@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.9 2005-01-01 16:12:39 cla Exp $
+* $Id: common.men,v 1.10 2005-05-15 19:05:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,6 +81,11 @@ BEGIN
       MENUITEM IDT_IDMEN_SIZEDEF,     IDMEN_SIZEDEF
       MENUITEM IDT_IDMEN_SIZE16,      IDMEN_SIZE16
       MENUITEM IDT_IDMEN_SIZE20,      IDMEN_SIZE20
+      MENUSEPARATOR
+      MENUITEM IDT_IDMEN_ROTATE0,     IDMEN_ROTATE0
+      MENUITEM IDT_IDMEN_ROTATE90,    IDMEN_ROTATE90
+      MENUITEM IDT_IDMEN_ROTATE180,   IDMEN_ROTATE180
+      MENUITEM IDT_IDMEN_ROTATE270,   IDMEN_ROTATE270
     END
 #endif
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.34 2005-02-01 22:01:56 cla Exp $
+* $Id: commondeu.rch,v 1.35 2005-05-15 19:06:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -127,6 +127,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Anzeige"
 #define IDT_IDGRP_DISPLAYSETUP              "Einstellungen fÅr Anzeige 1/2"
 #define IDT_IDTXT_BITMAPSIZE                "Grîsse des Statussymbols"
+#define IDT_IDTXT_BITMAPROTATION            "Drehung des Statussymbols"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Anzeige"
 #define IDT_IDGRP_DISPLAYSETUP2             "Einstellungen fÅr Anzeige 2/2"
@@ -219,6 +220,10 @@
 #define IDT_IDMEN_SIZEDEF                   "~Standard"
 #define IDT_IDMEN_SIZE16                    "~16 Punkte"
 #define IDT_IDMEN_SIZE20                    "~20 Punkte"
+#define IDT_IDMEN_ROTATE0                   "~0¯"
+#define IDT_IDMEN_ROTATE90                  "~90¯"
+#define IDT_IDMEN_ROTATE180                 "1~80¯"
+#define IDT_IDMEN_ROTATE270                 "2~70¯"
 
 #define IDT_IDMEN_EXIT                      "~Beenden"
 
@@ -256,6 +261,11 @@
 #define IDT_IDSTR_DISPLAY_DEFAULT_20        "GemÑ· Systemeinstellung (derzeit 20 Punkte)"
 #define IDT_IDSTR_DISPLAY_FORCE_16          "Immer 16 Punkte"
 #define IDT_IDSTR_DISPLAY_FORCE_20          "Immer 20 Punkte"
+
+#define IDT_IDSTR_ROTATION_0                "0¯"
+#define IDT_IDSTR_ROTATION_90               "90¯"
+#define IDT_IDSTR_ROTATION_180              "180¯"
+#define IDT_IDSTR_ROTATION_270              "270¯"
 
 // ---------------- status strings
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: pmhelper.h,v 1.2 2005-01-23 15:22:01 cla Exp $
+* $Id: pmhelper.h,v 1.3 2005-05-15 19:05:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,8 @@ BOOL PmhSizeWindowToString( HWND hwnd, PSZ pszString);
 BOOL PmhGetSwitchEntry( HWND hwnd, PSWENTRY pswEntry);
 
 ULONG PmhGetStringDrawLen( HPS hps, PSZ pszString);
+
+BOOL PmhRotateBitmap( HBITMAP hbmp, ULONG ulRotation);
 
 #endif // PMHELPER_H
 

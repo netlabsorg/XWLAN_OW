@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.57 2005-05-14 19:37:35 cla Exp $
+.. $Id: xwlandeu.inc,v 1.58 2005-05-15 19:05:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -415,8 +415,6 @@ legt fest, wie der Anwender Åber Fehler benachrichtigt wird:
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt Anzeigeeigenschaften fÅr das Widget fest:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_BITMAPSET]
-= zeigt die aktuellen [.IDPNL_STATUS Statussymbole] an
 - [=IDT_IDTXT_BITMAPSIZE]
 = wÑhlt aus, wie die Grîsse der Statussymbole
 festgelegt wird
@@ -436,6 +434,16 @@ festgelegt wird
 = legt die Grîsse des Statussymbols auf 16 Punkte fest
 - [=IDT_IDSTR_DISPLAY_FORCE_20]
 = legt die Grîsse des Statussymbols auf 20 Punkte fest
+.el
+.. -----------------
+- [=IDT_IDTXT_BITMAPROTATION]
+= legt die Rotation der Statussymbole fest
+.. -----------------
+.sl compact
+- *[=IDT_IDSTR_ROTATION_0]*
+- *[=IDT_IDSTR_ROTATION_90]*
+- *[=IDT_IDSTR_ROTATION_180]*
+- *[=IDT_IDSTR_ROTATION_270]*
 .el
 .. -----------------
 
@@ -1243,6 +1251,8 @@ _*Neu:*_
   zurÅckzusetzen. Damit entfÑllt eine unnîtige und zeitaufwÑndige Rekonfiguration 
   der TCP/IP-Schnittstelle per DHCP, wenn der Funk wieder aktiviert bzw. die
   Wireless LAN-Einheit wieder zugesteckt wird.
+- die Statussymbole kînnen nun gedreht werden, dies wird auf der ersten
+  [.IDPNL_PROPERTIES_PAGEDISPLAY Anzeige] Eigenschaften-Seite eingestellt.
 - zweite [.IDPNL_PROPERTIES_PAGEDISPLAY2 Anzeige] Eigenschaften-Seite hinzugefÅgt, die die
   aktuell verwendeten Statussymbole anzeigt
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 
@@ -1275,6 +1285,7 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: Drehung der Statussymbole hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGEDISPLAY2]: Neue Seite Åber die neue Eigenschaften-Seite
 - [.IDPNL_CHANGEBITMAPS]: Neue Seite Åber die neue Drag&Drop-Funktion
 - [.IDPNL_CHANGEBITMAPS_DIALOG]: Hilfeseite fÅr neuen Dialog
@@ -1291,8 +1302,8 @@ _*Neu:*_
   in einem Verbindungsprofil kînnen jetzt [.IDPNL_CONFIGMORETCPIP weitere TCP/IP-Optionen]
   zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
 - die [.IDPNL_STATUS Statussymbole] 
-  - wird nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
-    also mit 16x16 oder 20x20 Pixels angezeigt, kann aber auch
+  - werden nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
+    also mit 16x16 oder 20x20 Pixels angezeigt, dies kann aber auch
     [.IDPNL_PROPERTIES_PAGEDISPLAY fest eingestellt werden]
   - wird nun auch im XCenter Widget (vertikal) zentriert angezeigt
 - beim ersten Start des alleinstehenden Programm von [=TITLE] wird nun ein Willkommens-Dialog 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.18 2005-02-20 17:31:51 cla Exp $
+* $Id: properties.c,v 1.19 2005-05-15 19:05:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,6 +70,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
 #define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
 #define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
+#define INI_KEYNAME_BITMAPROTATION            "BitmapRotation"
 #define INI_KEYNAME_LASTBITMAPDIR             "LastBitmapDir"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
@@ -241,6 +242,9 @@ do
    if (!READINITVALUE( INI_KEYNAME_BITMAPSTYLE, ppd->ulBitmapStyle))
       ppd->ulBitmapStyle = DEFAULT_BITMAPSTYLE;
 
+   if (!READINITVALUE( INI_KEYNAME_BITMAPROTATION, ppd->ulBitmapRotation))
+      ppd->ulBitmapRotation = DEFAULT_BITMAPROTATION;
+
    // different handling for bitmap source files
    // memory to be allocated !
 
@@ -309,10 +313,10 @@ do
    WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,     ppd->szScriptPath);
 #endif
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,   ppd->fEnableScripts);
-   WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,  ppd->fWaitForScripts);
-   WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,     ppd->ulBitmapStyle);
-
+   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,     ppd->fEnableScripts);
+   WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,    ppd->fWaitForScripts);
+   WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,       ppd->ulBitmapStyle);
+   WRITEINITVALUE( INI_KEYNAME_BITMAPROTATION, ppd->ulBitmapRotation);
 
 #define WRITEINITSTRINGNOTEMPTY(k,v) if (strlen( v)) WRITEINITSTRING(k,v); else DELETEINITDATA(k,v)
 
