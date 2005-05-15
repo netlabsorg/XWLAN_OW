@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.4 2005-01-20 21:57:22 cla Exp $
+* $Id: instexe.cmd,v 1.5 2005-05-15 21:06:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -197,9 +197,10 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
  DefPanel = 'Wireless';
  EnvVar   = 'XWLAN_LANGUAGE';
 
- ExeDir   = CallDir'\XCENTER';
- ExeName  = ExeDir'\WLANSTAT.EXE';
- HlpDir   = CallDir'\XCENTER\XWLAN';
+ ExeDir    = CallDir'\XCENTER';
+ ExeName   = ExeDir'\WLANSTAT.EXE';
+ HlpDir    = CallDir'\XCENTER\XWLAN';
+ BitmapDir = HlpDir'\Bitmap';
 
 
  DO 1
@@ -227,6 +228,19 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
     rc = SysCreateObject( 'WPFolder', AppName, '<WP_DESKTOP>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=15 40 40 20;OBJECTID=<WLAN_FOLDER>;', 'U');
     rc = SysCreateObject( 'WPProgram', AppName, '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME='ExeName';STARTUPDIR='ExeDir';OBJECTID=<WLAN_EXEC>;', 'U');
     rc = SysCreateObject( 'WPProgram', AppName 'Help', '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile DefPanel';OBJECTID=<WLAN_HELP>;', 'U');
+
+    rcx = SysFileTree( BitmapDir'\*', 'Folder.', 'DO');
+    IF ((rcx = 0) & (Folder.0 > 0)) THEN
+    DO
+       rc = SysCreateObject( 'WPFolder', 'Bitmaps', '<WLAN_FOLDER>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=35 20 40 20;OBJECTID=<WLAN_BITMAP_FOLDER>;', 'U');
+       DO i = 1 TO Folder.0
+
+          FolderName = FILESPEC( 'N', Folder.i);
+          FolderId = TRANSLATE( FolderName);
+          rc = SysCreateObject( 'WPShadow', FolderName, '<WLAN_BITMAP_FOLDER>', 'SHADOWID='Folder.i';OBJECTID=<WLAN_BITMAP_'FolderId'>;', 'U');
+       END;
+    END;
+
     SAY 'Ok.';
 
     DO 2
