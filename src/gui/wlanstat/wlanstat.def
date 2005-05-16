@@ -6,10 +6,10 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: wlanstat.def,v 1.9 2005-05-15 21:10:56 cla Exp $
+; $Id: wlanstat.def,v 1.10 2005-05-16 19:28:07 cla Exp $
 ;
 ;****************************************************************************
 NAME WIFISTAT WINDOWAPI
-DESCRIPTION '@#NETLABS:1.13.010#@WLANSTAT - Wireless LAN Monitor utility - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:1.20.010#@WLANSTAT - Wireless LAN Monitor utility - Copyright WLan Project 2003-2005'
 PROTMODE
 STACKSIZE  32768

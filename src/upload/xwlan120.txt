@@ -2,7 +2,7 @@
                           Upload Information Template for Hobbes.nmsu.edu
                           ===============================================
 
-        Archive Filename: xwlan113.zip
+        Archive Filename: xwlan120.zip
        Short Description: Wireless LAN Monitor XCenter Widget
         Long Description: This XCenter widget allows to monitor the
                           status of your wireless LAN devices,
