@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.31 2005-05-15 19:05:54 cla Exp $
+* $Id: propertiesdlg.c,v 1.32 2005-05-16 11:05:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -493,12 +493,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY2:
-      {
-               STATUSBITMAPFILELIST sbfl;
-
-      memset( &sbfl, 0, sizeof( sbfl));
-      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &sbfl);
-      }
+      memset( &psdd->pd.sbfl, 0, sizeof( psdd->pd.sbfl));
+      StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
@@ -612,6 +608,8 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
          NOTEBOOKINFO   ni;
 
          ULONG          ulIpInterfaceTmp;
+         STATUSBITMAPFILELIST sbflTmp;
+
          CHAR           szHelpTitle[ 64];
 
          CHAR           szStatusMask[ 64];
@@ -652,6 +650,9 @@ do
 
    // backup old interface
    ulIpInterfaceTmp = psdd->pd.ulIpInterface;
+
+   // backup old status bitmap fileliist
+   memcpy( &sbflTmp, &psdd->pd.sbfl, sizeof( sbflTmp));
 
    // load title of help panel
    LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
@@ -714,8 +715,10 @@ do
    ulResult = WtkNotebookDlg( &ni);
 
    // did TCP/IP config change ?
-   if (ulIpInterfaceTmp != psdd->pd.ulIpInterface)
-      psdd->fTcpCfgChanged = TRUE;
+   psdd->fTcpCfgChanged = (ulIpInterfaceTmp != psdd->pd.ulIpInterface);
+
+   // did status bitmap filelist change ?
+   psdd->fBitmapsChanged = memcmp( &sbflTmp, &psdd->pd.sbfl, sizeof( sbflTmp));
 
    } while (FALSE);
 
