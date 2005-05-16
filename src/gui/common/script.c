@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.11 2005-01-27 23:06:36 cla Exp $
+* $Id: script.c,v 1.12 2005-05-16 19:01:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -753,7 +753,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static VOID _Optlink _executeScript( PVOID pvParm)
+static VOID _Optlink _executeScriptThread( PVOID pvParm)
 {
 
          APIRET         rc = NO_ERROR;
@@ -853,7 +853,16 @@ if (hredir) _terminateRedirection( hredir);
 if (pszLogData) free( pszLogData);
 
 DosEnterCritSec();
-if (psd) *psd->ptid = 0;
+if (psd)
+   {
+   // reset thread identifier
+   *psd->ptid = 0;
+
+   // cleanup resources
+   if (psd->pszEnvVars)
+      free( psd->pszEnvVars);
+   free( psd);
+   }
 DosExitCritSec();
 
 _endthread();
@@ -906,7 +915,7 @@ do
       }
 
    // execute script in second thread
-   *ptid = _beginthread( &_executeScript, NULL, 8192, psd);
+   *ptid = _beginthread( &_executeScriptThread, NULL, 8192, psd);
 
    } while (FALSE);
 
