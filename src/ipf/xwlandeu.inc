@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.59 2005-05-15 21:10:57 cla Exp $
+.. $Id: xwlandeu.inc,v 1.60 2005-05-16 10:51:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1272,6 +1272,12 @@ _*Neu:*_
   auf die eingestellte Grîsse verkleinert bzw. vergîssert. 
 - SchaltflÑche *[=IDT_IDPBS_BROWSE]* zur [.IDPNL_PROPERTIES_PAGESCRIPT Script]
   Eigenschaften-Seite zur Auswahl eines Skriptverzeichnisses hinzugefÅgt
+- das [.IDPNL_INSTALL_WIDGET Installationskript] *instexe.cmd* fÅr
+  das alleinstehende Programm legt im WPS-Ordner fÅr den [=TITLE]
+  nun einen Unterordner an, der eine Referenz auf den mitgelieferten Symbolsatz 
+  *Smiley* enthÑlt. Ein zusÑtzliches Hilfeobjekt in diesem Unterordner verweist 
+  auf die Hilfe fÅr die Konfiguration der Statussymbole mittels Ziehen&öbergeben 
+  (Drag&Drop).
 
 _*Behobene Fehler:*_
 .ul

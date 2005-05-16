@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.5 2005-05-15 21:06:25 cla Exp $
+* $Id: instexe.cmd,v 1.6 2005-05-16 10:51:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -195,6 +195,7 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
 
  InfStem  = 'xwlan';
  DefPanel = 'Wireless';
+ BmpPanel = 'Changing';
  EnvVar   = 'XWLAN_LANGUAGE';
 
  ExeDir    = CallDir'\XCENTER';
@@ -233,6 +234,7 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
     IF ((rcx = 0) & (Folder.0 > 0)) THEN
     DO
        rc = SysCreateObject( 'WPFolder', 'Bitmaps', '<WLAN_FOLDER>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=35 20 40 20;OBJECTID=<WLAN_BITMAP_FOLDER>;', 'U');
+    rc = SysCreateObject( 'WPProgram', 'Help on changing^status sybmols', '<WLAN_BITMAP_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile BmpPanel';OBJECTID=<WLAN_BITMAP_HELP>;', 'U');
        DO i = 1 TO Folder.0
 
           FolderName = FILESPEC( 'N', Folder.i);

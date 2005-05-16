@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.62 2005-05-15 21:10:58 cla Exp $
+.. $Id: xwlaneng.inc,v 1.63 2005-05-16 10:51:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1227,6 +1227,11 @@ _*New:*_
   bitmap will be scaled to the configured size.
 - added pushbutton *[=IDT_IDPBS_BROWSE]* to [.IDPNL_PROPERTIES_PAGESCRIPT Script]
   properties page for selection of a script directory
+- the [.IDPNL_INSTALL_WIDGET installation script] *instexe.cmd* 
+  for the standalone executable now creates a subfolder within the 
+  WPS folder of the [=TITLE], containing a shadow of the supplied status symol 
+  set *Smiley*. An additional help icon refers to the online help for to
+  configure the status symbols with Drag&Drop.
 
 _*Fixed:*_
 .ul
