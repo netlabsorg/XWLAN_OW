@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.6 2005-05-16 10:51:55 cla Exp $
+* $Id: instexe.cmd,v 1.7 2005-05-16 12:03:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -195,7 +195,7 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
 
  InfStem  = 'xwlan';
  DefPanel = 'Wireless';
- BmpPanel = 'Changing';
+ BmpPanel = '_dragdrop';
  EnvVar   = 'XWLAN_LANGUAGE';
 
  ExeDir    = CallDir'\XCENTER';

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.63 2005-05-16 10:51:54 cla Exp $
+.. $Id: xwlaneng.inc,v 1.64 2005-05-16 12:03:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -135,7 +135,7 @@ These are the status symbols being displayed in the
 the symbols being displayed can differ
 from the ones shown here). These symbols can be
 [.IDPNL_CHANGEBITMAPS replaced] by user-defined symbols.
-.pl compact break=none tsize=5
+.pl break=none tsize=5
 -
 .bi wlan-nocard.bmp
 = no WLAN card inserted
@@ -445,6 +445,20 @@ determines the display properties for the widget:
 .
 This page of the [=TITLE] properties notebook
 determines the status symbols to be used by the widget.
+
+Within this dialog
+.ul
+- new status symbols can be load by pressing te button *[=IDT_IDPBS_LOADSET]*.
+  For that within the following dialog a folder must be selected, containing
+  the [.IDPNL_APPENDIXOWNBITMAPS respective bitmap files].
+..
+- all status symbols can be reset to their default view
+  by pressing te button *[=IDT_IDPBS_DEFAULT]*.
+
+[=NOTE]
+.ul compact
+- a folder with status bitmap files can also be loaded by 
+  [.IDPNL_CHANGEBITMAPS dragging] it onto the [=TITLE] window      
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
@@ -1048,71 +1062,19 @@ which may have been craked unoticed, remains to stay open for misuse.
 .. ----------------------------------------
 .an IDPNL_CHANGEBITMAPS
 .
-the [=TITLE] allows to modify the images of the [.IDPNL_STATUS status symbols].
-For that you can drag a folder onto the [=TITLE] window, which contains one or more 
-bitmap files to replace the respective status symbols.
+The [=TITLE] allows to modify the images of the [.IDPNL_STATUS status symbols].
 
-Such a drag and drop operation opens the [.IDPNL_CHANGEBITMAPS_DIALOG], which displays
-the set of status symbols currently used as well as the status symbols available in the
-folder being dropped on the [=TITLE] window. With the dialog all status symbols can 
-be reset to the default built-in symbols, or the symbols of the dropped folders can 
-be applied.
+For that you need to place one or more 
+[.IDPNL_APPENDIXOWNBITMAPS bitmap files with certain filenames]
+into a folder.
 
-When a user provided bitmap file for a  status symbol does not contain a bitmap in the 
-[.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
-bitmap will be scaled to the configured size.
-As the built-in Presentation Manager function is used for that, this may look ugly, so it such 
-cases may be a better option to provide a bitmap with the desired size.
+In order to load the bitmap files within this folder
+.ul
+- drag the folder onto the [=TITLE] window 
+..
+- load the folder via the [.IDPNL_PROPERTIES_PAGEDISPLAY2 second display properties page]
 
-The files in the dropped folder must include bitmaps in 16x16 and/or 20x20 pixels and 
-have the following filenames in order to be used (for better orientation the standard
-symbols are displayed here):
-.pl compact break=none tsize=5
--
-.bi wlan-nocard.bmp
-= NoCard.bmp
--
-.bi wlan-nodriver.bmp
-= NoDriver.bmp
--
-.bi wlan-disabled.bmp
-= Disabled.bmp
--
-.bi wlan-ipdisabled.bmp
-= IpDisabled.bmp
--
-.bi wlan-nonet.bmp
-= NotConnected.bmp
--
-.bi wlan-searching.bmp
-= Searching.bmp
--
-.bi wlan-scanning.bmp
-= Scanning.bmp
--
-.bi wlan-configuring.bmp
-= Configuring.bmp
--
-.bi wlan-script.bmp
-= Scanning.bmp
-- 
-.bi wlan-100.bmp
-= Connected100.bmp
-- 
-.bi wlan-80.bmp
-= Connected80.bmp
--
-.bi wlan-60.bmp
-= Connected60.bmp
--
-.bi wlan-40.bmp
-= Connected40.bmp
--
-.bi wlan-20.bmp
-= Connected20.bmp
--
-.bi wlan-nodataaccess.bmp
-= NoDataAccess.bmp
+Both actions open the [.IDPNL_CHANGEBITMAPS_DIALOG].
 
 .. ----------------------------------------
 .4 Status Image Dialog
@@ -1478,4 +1440,79 @@ into the respective language:
 .fo off
 .textinclude xwlanrx.cmd
 .fo on
+
+.. =============================================================================
+.2 Appendix: using self-defined status symbols
+.. =============================================================================
+.an IDPNL_APPENDIXOWNBITMAPS
+.in __dragdrop
+.
+User-defined status bitmaps must be provided in bitmap files within a folder,
+where these files need to follow a certain nameing scheme. Then this folder
+is to be [.IDPNL_CHANGEBITMAPS loaded] into the [=TITLE].
+
+It is not absolutely necessary to provide a bitmap file for all of the status symbols
+in such a directory. In that case the symbols corresponding to the missing files 
+are not modified.
+
+The files in the folder must include bitmaps in 16x16 and/or 20x20 pixels, where the
+bitmap being used for diplay of a symbol is determined by 
+.ul compact
+- the bitmap(s) provided in the file  and
+- the [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel)
+
+When a user-provided bitmap file for a  status symbol does not contain a bitmap in the 
+configured size, (one of) the existing bitmap(s) will be scaled to the configured size.
+As the built-in Presentation Manager function is used for that, this may look ugly, 
+so it most likely will be a better option to provide a bitmap with the desired size.
+
+Moreover, the bitmap files must have the following filenames in order to be used
+.
+(for better orientation, the standard symbols are displayed here):
+.pl break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= NoCard.bmp
+-
+.bi wlan-nodriver.bmp
+= NoDriver.bmp
+-
+.bi wlan-disabled.bmp
+= Disabled.bmp
+-
+.bi wlan-ipdisabled.bmp
+= IpDisabled.bmp
+-
+.bi wlan-nonet.bmp
+= NotConnected.bmp
+-
+.bi wlan-searching.bmp
+= Searching.bmp
+-
+.bi wlan-scanning.bmp
+= Scanning.bmp
+-
+.bi wlan-configuring.bmp
+= Configuring.bmp
+-
+.bi wlan-script.bmp
+= Scanning.bmp
+- 
+.bi wlan-100.bmp
+= Connected100.bmp
+- 
+.bi wlan-80.bmp
+= Connected80.bmp
+-
+.bi wlan-60.bmp
+= Connected60.bmp
+-
+.bi wlan-40.bmp
+= Connected40.bmp
+-
+.bi wlan-20.bmp
+= Connected20.bmp
+-
+.bi wlan-nodataaccess.bmp
+= NoDataAccess.bmp
 

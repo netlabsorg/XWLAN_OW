@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.60 2005-05-16 10:51:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.61 2005-05-16 12:03:02 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -139,7 +139,7 @@ angezeigten Symbole kînnen im Aussehen je nach
 Bildschirmauflîsung hiervon abweichen).
 Diese Symbole kînnen durch benutzerdefinierte
 Symbole [.IDPNL_CHANGEBITMAPS ersetzt] werden.
-.pl compact break=none tsize=5
+.pl break=none tsize=5
 -
 .bi wlan-nocard.bmp
 = Keine WLAN-Karte eingesteckt
@@ -455,6 +455,20 @@ festgelegt wird
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Statussymbole fÅr das Widget fest.
+
+In diesem Dialog kînnen
+.ul
+- mit der SchaltflÑche *[=IDT_IDPBS_LOADSET]* neue Statussymbole geladen werden.
+  Hierzu wird im folgenden Dialog ein Ordner ausgewÑhlt, der die
+  [.IDPNL_APPENDIXOWNBITMAPS entsprechenden Bitmapdateien] enthÑlt.
+..
+- mit der SchaltflÑche *[=IDT_IDPBS_DEFAULT]* alle Statussymbole auf ihr
+  Standardaussehen zurÅckgesetzt werden.
+
+[=NOTE]
+.ul compact
+- Ein Ordner mit Status-Bitmapdateien kann auch dadurch geladen werden,
+  indem er auf das Fenster des [=TITLE] [.IDPNL_CHANGEBITMAPS gezogen] wird.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
@@ -1083,73 +1097,19 @@ bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Mis
 .an IDPNL_CHANGEBITMAPS
 .
 Der [=TITLE] emîglicht es, die [.IDPNL_STATUS Statussymbole] zu Ñndern.
-HierfÅr kînnen Sie einen Ordner auf das Fenster des [=TITLE] ziehen, welcher
-eine oder mehrere Bitmapdateien beinhaltet, die die entsprechenden Statussymbole
-ersetzen.
 
-Eine solche Ziehen&öbergeben-Operation (Drag&Drop) îffnet den [.IDPNL_CHANGEBITMAPS_DIALOG],
-der sowohl die aktuell verwendeten Statussymbole anzeigt, als auch die Statussymbole,
-die sich in dem Ordner befinden, der auf dem Fenster des [=TITLE] fallen gelassen wurde.
-In dem Dialog kînnen alle Statussymbole auf die eingebauten Standardsymbole zurÅckgesetzt
-werden, oder die Symbole des Ordners aktiviert werden.
+Stellen Sie hierfÅr eine oder mehrere
+[.IDPNL_APPENDIXOWNBITMAPS Bitmapdateien mit entsprechenden Dateinamen]
+in einen Ordner.
 
-Wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
-[.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
-beinhaltet (16x16 oderr 20x20 Pixel), wird das vorhandene Symbol bei der Anzeige
-auf die eingestellte Grîsse verkleinert bzw. vergîssert. Da hierfÅr die Funktion des 
-Presentation Manager benutzt wird, sieht das Ergebnis ggfs. nicht sehr schîn aus. 
-Daher ist es in solchen FÑllen vielleicht besser, eine Bitmap-Datei mit einer Bitmap
-der gewÅnschten Grîsse zu verwenden.
+Um die Bitmapdateien aus diesem Ordner zu laden
+.ul
+- ziehen Sie diesen Ordner auf das Fenster des [=TITLE]
+..
+- laden Sie diesen Ordner Åber die 
+[.IDPNL_PROPERTIES_PAGEDISPLAY2 zweite Anzeige-Eigenschaftenseite]
 
-Die Dateien in dem Ordner mÅssen eine Bitmap in 16x16 und/oder 20x20 Pixel enthalten
-und folgende Dateinamen haben, um verwendet zu werden (zur beseren Orientierung 
-werden hier die Standardsymbole angezeigt):
-.pl compact break=none tsize=5
--
-.bi wlan-nocard.bmp
-= NoCard.bmp
--
-.bi wlan-nodriver.bmp
-= NoDriver.bmp
--
-.bi wlan-disabled.bmp
-= Disabled.bmp
--
-.bi wlan-ipdisabled.bmp
-= IpDisabled.bmp
--
-.bi wlan-nonet.bmp
-= NotConnected.bmp
--
-.bi wlan-searching.bmp
-= Searching.bmp
--
-.bi wlan-scanning.bmp
-= Scanning.bmp
--
-.bi wlan-configuring.bmp
-= Configuring.bmp
--
-.bi wlan-script.bmp
-= Scanning.bmp
-- 
-.bi wlan-100.bmp
-= Connected100.bmp
-- 
-.bi wlan-80.bmp
-= Connected80.bmp
--
-.bi wlan-60.bmp
-= Connected60.bmp
--
-.bi wlan-40.bmp
-= Connected40.bmp
--
-.bi wlan-20.bmp
-= Connected20.bmp
--
-.bi wlan-nodataaccess.bmp
-= NoDataAccess.bmp
+Beide Aktionen îfnen den [.IDPNL_CHANGEBITMAPS_DIALOG].
 
 .. ----------------------------------------
 .4 Statussymbol-Dialog
@@ -1527,4 +1487,83 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 .fo off
 .textinclude xwlanrx.cmd
 .fo on
+
+.. =============================================================================
+.2 Anhang: Verwenden benutzerdefinierter Statussymbole
+.. =============================================================================
+.an IDPNL_APPENDIXOWNBITMAPS
+.in __dragdrop
+.
+Benutzerdefinierte Statussymbole mÅssen in Bitmapdateien in einem Ordner
+vorliegen, wobei diese Dateien einem bestimmten Namensschema folgen mÅssen. 
+Dann kann dieser Ordner in den [=TITLE] [.IDPNL_CHANGEBITMAPS geladen werden].
+
+Es ist nicht unbedingt notwendig, fÅr jedes Statussymbol eine Datei in 
+diesem Ordner vorzuhalten. In diesem Fall werden die den fehlenden Dateien
+entsprechenden Symbole nicht verÑndert.
+
+Die Dateien in dem Ordner mÅssen eine Bitmap in 16x16 und/oder 20x20 Pixel
+enthalten, wobei die Bitmap, die dann je Symbol zur Anzeige verwendet wird, 
+festgelegt wird durch:
+.ul compact
+- die in der jeweiligen Datei einthaltenen Bitmap(s)  und
+- die [.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellte Gîsse]
+  (16x16 oder 20x20 Pixel)
+
+Wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
+gegenwÑrtig eingestellten Grîsse beinhaltet, wird das vorhandene Symbol bei der Anzeige
+auf die eingestellte Grîsse verkleinert bzw. vergîssert. Da hierfÅr die Funktion des 
+Presentation Manager benutzt wird, sieht das Ergebnis ggfs. nicht sehr schîn aus. 
+Daher ist es in solchen FÑllen vielleicht besser, in der Bitmap-Datei eine Bitmap
+in der gewÅnschten Grîsse zur VerfÅgung zu stellen.
+
+Ausserdem mÅssen die Bitmapdateien folgende Dateinamen haben, um verwendet zu werden:
+.
+(zur beseren Orientierung werden hier die Standardsymbole angezeigt):
+.pl break=none tsize=5
+-
+.bi wlan-nocard.bmp
+= NoCard.bmp
+-
+.bi wlan-nodriver.bmp
+= NoDriver.bmp
+-
+.bi wlan-disabled.bmp
+= Disabled.bmp
+-
+.bi wlan-ipdisabled.bmp
+= IpDisabled.bmp
+-
+.bi wlan-nonet.bmp
+= NotConnected.bmp
+-
+.bi wlan-searching.bmp
+= Searching.bmp
+-
+.bi wlan-scanning.bmp
+= Scanning.bmp
+-
+.bi wlan-configuring.bmp
+= Configuring.bmp
+-
+.bi wlan-script.bmp
+= Scanning.bmp
+- 
+.bi wlan-100.bmp
+= Connected100.bmp
+- 
+.bi wlan-80.bmp
+= Connected80.bmp
+-
+.bi wlan-60.bmp
+= Connected60.bmp
+-
+.bi wlan-40.bmp
+= Connected40.bmp
+-
+.bi wlan-20.bmp
+= Connected20.bmp
+-
+.bi wlan-nodataaccess.bmp
+= NoDataAccess.bmp
 
