@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.61 2005-05-16 12:03:02 cla Exp $
+.. $Id: xwlandeu.inc,v 1.62 2005-05-16 12:16:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1210,28 +1210,33 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
-- die Handhabung von TCP/IP-Schnittstellen, die Åber DHCP konfiguriert werden, wude 
-  geÑndert. Wenn der Funk abgeschaltet oder die Wireless LAN-Einheit entfernt wird,
-  so wird die TCP/IP-Schnittstelle nur deaktiviert, anstatt deren Konfiguration komplett
-  zurÅckzusetzen. Damit entfÑllt eine unnîtige und zeitaufwÑndige Rekonfiguration 
-  der TCP/IP-Schnittstelle per DHCP, wenn der Funk wieder aktiviert bzw. die
-  Wireless LAN-Einheit wieder zugesteckt wird.
-- die Statussymbole kînnen nun gedreht werden, dies wird auf der ersten
-  [.IDPNL_PROPERTIES_PAGEDISPLAY Anzeige] Eigenschaften-Seite eingestellt.
-- zweite [.IDPNL_PROPERTIES_PAGEDISPLAY2 Anzeige] Eigenschaften-Seite hinzugefÅgt, die die
-  aktuell verwendeten Statussymbole anzeigt
+- grundlegende Skin-UnterstÅzung
+  - zweite [.IDPNL_PROPERTIES_PAGEDISPLAY2 Anzeige] Eigenschaften-Seite hinzugefÅgt,
+    die die aktuell verwendeten Statussymbole anzeigt, und Åber die andere Symbol 
+    geladen werden kînnen
+  - Ziehen&öbergeben-Funktion (Drag&Drop) zur [.IDPNL_CHANGEBITMAPS Ersetzung der
+    verwendeten Statussymbole] durch benutzerdefinierte Symbole hinzugefÅgt. 
+    HierfÅr kann ein Ordner auf das Fenster des [=TITLE] fallen gelassen werden ,
+    der die Bitmap-Dateien beinhaltet
+- Verbesserung der Handhabung von Statussymbolen
+  - wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
+    [.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
+    beinhaltet (16x16 oder 20x20 Pixel), wird das vorhandene Symbol bei Anzeige 
+    auf die eingestellte Grîsse verkleinert bzw. vergîssert. 
+  - die Statussymbole kînnen nun gedreht werden, dies wird auf der ersten
+    [.IDPNL_PROPERTIES_PAGEDISPLAY Anzeige] Eigenschaften-Seite eingestellt.
+- TCP/IP-Konfiguration
+  - die Handhabung von TCP/IP-Schnittstellen, die Åber DHCP konfiguriert werden, wude 
+    geÑndert. Wenn der Funk abgeschaltet oder die Wireless LAN-Einheit entfernt wird,
+    so wird die TCP/IP-Schnittstelle nur deaktiviert, anstatt deren Konfiguration komplett
+    zurÅckzusetzen. Damit entfÑllt eine unnîtige und zeitaufwÑndige Rekonfiguration 
+    der TCP/IP-Schnittstelle per DHCP, wenn der Funk wieder aktiviert bzw. die
+    Wireless LAN-Einheit wieder zugesteckt wird.
+- SchaltflÑche *[=IDT_IDPBS_BROWSE]* zur [.IDPNL_PROPERTIES_PAGESCRIPT Script]
+  Eigenschaften-Seite zur Auswahl eines Skriptverzeichnisses hinzugefÅgt
 - beim ersten Start einer neuen Version des alleinstehenden Programm von 
   [=TITLE] wird nun ebenfalls der Willkommens-Dialog angezeigt. Zuvor war dies nur der Fall,
   wenn das Programm zum allerersten Mal auf einem System gestartet wurde.
-- Ziehen&öbergeben-Funktion (Drag&Drop) zur [.IDPNL_CHANGEBITMAPS Ersetzung der verwendeten Statussymbole]
-  durch benutzerdefinierte Symbole hinzugefÅgt. HierfÅr kann ein Ordner auf das Fenster des 
-  [=TITLE] fallen gelassen werde, der bestimmte Bitmap-Dateien beinhaltet
-- wenn eine vom Benutzer aktivierte Bitmap-Datei keine Bitmap in der 
-  [.IDPNL_PROPERTIES_PAGEDISPLAY gegenwÑrtig eingestellten Grîsse]
-  beinhaltet (16x16 oder 20x20 Pixel), wird das vorhandene Symbol bei Anzeige 
-  auf die eingestellte Grîsse verkleinert bzw. vergîssert. 
-- SchaltflÑche *[=IDT_IDPBS_BROWSE]* zur [.IDPNL_PROPERTIES_PAGESCRIPT Script]
-  Eigenschaften-Seite zur Auswahl eines Skriptverzeichnisses hinzugefÅgt
 - das [.IDPNL_INSTALL_WIDGET Installationskript] *instexe.cmd* fÅr
   das alleinstehende Programm legt im WPS-Ordner fÅr den [=TITLE]
   nun einen Unterordner an, der eine Referenz auf den mitgelieferten Symbolsatz 

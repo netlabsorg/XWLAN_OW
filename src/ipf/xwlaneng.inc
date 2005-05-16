@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.64 2005-05-16 12:03:03 cla Exp $
+.. $Id: xwlaneng.inc,v 1.65 2005-05-16 12:16:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1172,23 +1172,26 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
-- modified handling for TCP/IP interfaces configured via DHCP. When radio is disabled
-  or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead 
-  of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP 
-  interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
-- the status symbols now can be rotated by determining the rotation on the
-  first [.IDPNL_PROPERTIES_PAGEDISPLAY display] properties page.
-- added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
-  the currently used status symbols
-- now on first start of a new version of the standalone executable the welcome dialog is launched.
-  Before, this was only done on the very first start of the program on a given system.
-- added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status symbols] with user provided ones. For that
-  a folder containing specific bitmap files can be dropped onto the window of the [=TITLE]
-- when a user provided bitmap file for a  status symbol does not contain a bitmap in the 
-  [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
-  bitmap will be scaled to the configured size.
+- basic skin support
+  - added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
+    the currently used status symbols and allows loading a new set of bitmaps
+  - added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status symbols] with user provided ones. For that
+    a folder containing the bitmap files can be dropped onto the window of the [=TITLE]
+- extensions to status symbol handling
+  - when a user provided bitmap file for a  status symbol does not contain a bitmap in the 
+    [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing 
+    bitmap will be scaled to the configured size.
+  - the status symbols now can be rotated by determining the rotation on the
+    first [.IDPNL_PROPERTIES_PAGEDISPLAY display] properties page.
+- TCP/IP configuration
+  - modified handling for TCP/IP interfaces configured via DHCP. When radio is disabled
+    or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead 
+    of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP 
+    interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
 - added pushbutton *[=IDT_IDPBS_BROWSE]* to [.IDPNL_PROPERTIES_PAGESCRIPT Script]
   properties page for selection of a script directory
+- now on first start of a new version of the standalone executable the welcome dialog is launched.
+  Before, this was only done on the very first start of the program on a given system.
 - the [.IDPNL_INSTALL_WIDGET installation script] *instexe.cmd* 
   for the standalone executable now creates a subfolder within the 
   WPS folder of the [=TITLE], containing a shadow of the supplied status symol 
