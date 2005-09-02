@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.15 2005-01-29 18:09:07 cla Exp $
+* $Id: xwlan.c,v 1.16 2005-09-02 19:46:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -362,7 +362,7 @@ else
    ulClassCount = 1;
 
    // initialize dynamically linked IP interface for our driver lib
-   WLanIpApiInitialize();
+   WLanDriverInitialize();
    }
 
    FUNCEXIT;
@@ -376,7 +376,7 @@ VOID EXPENTRY WgtUnInitModule(VOID)
 
    FUNCEXIT;
 
-WLanIpApiTerminate();
+WLanDriverTerminate();
 }
 
 // --------------------------------------------------------------------------

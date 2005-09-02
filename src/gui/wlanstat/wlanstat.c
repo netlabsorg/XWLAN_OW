@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.c,v 1.2 2005-01-02 16:01:37 cla Exp $
+* $Id: wlanstat.c,v 1.3 2005-09-02 19:46:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,7 +90,7 @@ do
       }
 
    // initialize dynamically linked IP interface for our driver lib
-   rc = WLanIpApiInitialize();
+   rc = WLanDriverInitialize();
 
 #ifdef CRASHTEST
 WLanIsIpInterfaceAvailable( 0);
@@ -104,7 +104,7 @@ WLanIsIpInterfaceAvailable( 0);
    } while (FALSE);
 
 // cleanup
-WLanIpApiTerminate();
+WLanDriverTerminate();
 if (hmq) WinDestroyMsgQueue( hmq);
 if (hab) WinTerminate( hab);
 if (hevExeActiveSem) DosCloseEventSem( hevExeActiveSem);

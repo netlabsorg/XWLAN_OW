@@ -1,0 +1,21 @@
+;****************************** Module Header ******************************\
+;
+; Module Name: genprism.def
+;
+; Wireless LAN driver genprism driver interface module definition file
+;
+; Copyright (c) WLan Project 2003
+;
+; $Id: genprism.def,v 1.1 2005-09-02 19:47:00 cla Exp $
+;
+; ===========================================================================
+;
+;***************************************************************************/
+;
+;  1.00 1.00.1000
+;
+LIBRARY GENPRISM
+DESCRIPTION '@#CLANGANKE:1.20.010#@GENPRISM - Wireless LAN Monitor genprism driver interface module - Copyright WLan Project 2003-2005'
+
+PROTMODE
+STACKSIZE 16384

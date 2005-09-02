@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.c,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvapi.c,v 1.2 2005-09-02 19:47:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,37 @@
 #include <stdio.h>
 #include <string.h>
 
-static VOID _dummy( VOID)
+#include "drvaccess.h"
+#include "drvtcp.h"
+
+// --------------------------------------------------------------------------
+
+APIRET WLanDriverInitialize( VOID)
+
 {
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   rc = WLanIpApiInitialize();
+   if (rc != NO_ERROR)
+      break;
+
+   rc = WLanDriverAccessInitialize();
+   if (rc != NO_ERROR)
+      break;
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanDriverTerminate( VOID)
+
+{
+WLanIpApiTerminate();
+WLanDriverAccessTerminate();
+return NO_ERROR;
 }
 

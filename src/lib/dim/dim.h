@@ -1,0 +1,42 @@
+/****************************** Module Header *******************************
+*
+* Module Name: dim.h
+*
+* Wireless LAN driver interface module header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: dim.h,v 1.1 2005-09-02 19:46:59 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef DIM_H
+#define DIM_H
+
+#include <drvaccess.h>
+
+/* prototypes */
+BOOL APIENTRY DimIsDriverSupported( PSZ pszDriverName);
+APIRET APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
+HFILE APIENTRY DimOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
+APIRET APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
+APIRET APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);
+APIRET APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
+APIRET APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable);
+APIRET APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET APIENTRY DimCloseDriver( HFILE hfileDriver);
+
+#endif // DIM_H
+

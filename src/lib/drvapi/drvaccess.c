@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.1 2004-06-21 20:39:48 warped Exp $
+* $Id: drvaccess.c,v 1.2 2005-09-02 19:47:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,67 +37,441 @@
 
 #include <drvapi.h>
 
-// static driver list
-#define DRIVERNAMELIST {             \
-                         "AMBPLX$",  \
-                         "ARWLAN$",  \
-                         "CWL350$",  \
-                         "IBMWFL$",  \
-                         "PRISMC$",  \
-                         "PRISMP$",  \
-                         "PWLPLX$",  \
-                         ""}
+#define COMIPLE_DISCARD_UNUSED_DIM 1
 
+// function pointer definitions
+/* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
+/* DimQueryAvailableDrivers  */ typedef HFILE  APIENTRY (FNQAD)   (PDRIVERLIST pdl, PULONG pulDriverCount);
+/* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+/* DimGetDriverInfo          */ typedef APIRET APIENTRY (FNGDI)   (HFILE hfileDriver, PDRIVERREVDATA pdrd);
+/* DimGetSSIDInfo            */ typedef APIRET APIENTRY (FNGSSIDI)(HFILE hfileDriver, PSSIDDATA psd);
+/* DimGetSNRInfo             */ typedef APIRET APIENTRY (FNGSNRI) (HFILE hfileDriver, PSIGNALDATA psd);
+/* DimSetupConnection        */ typedef APIRET APIENTRY (FNPSC)   (HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
+/* DimEnableRadio            */ typedef APIRET APIENTRY (FNER)    (HFILE hfileDriver, BOOL fEnable);
+/* DimQueryDriverTitle       */ typedef APIRET APIENTRY (FNQDT)   (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+/* DimCloseDriver            */ typedef APIRET APIENTRY (FNCD)    (HFILE hfileDriver);
 
-// definitions for driver access
-#define CAT_ORINOCO             0x80
-#define FNC_GET_DRV_REV         0x60
-#define FNC_GET_FIRMWARE        0x61
-#define FNC_GET_TALLIES         0x62
-#define FNC_GET_SIGNAL          0x63
-#define FNC_GET_SSID            0x64
-#define FNC_GET_ENCDATA         0x65
-#define FNC_WRITE_ENCDATA       0x66
-#define FNC_WRITE_RID           0x6A
-#define FNC_READ_RID            0x6B
-#define FNC_WRITE_CONNDATA      0x6C
+typedef FNIDS     *PFNIDS;
+typedef FNQAD     *PFNQAD;
+typedef FNOD      *PFNOD;
+typedef FNGDI     *PFNGDI;
+typedef FNGSSIDI  *PFNGSSIDI;
+typedef FNGSNRI   *PFNGSNRI;
+typedef FNPSC     *PFNSC;
+typedef FNER      *PFNER;
+typedef FNQDT     *PFNQDT;
+typedef FNCD      *PFNCD;
 
-#define FNC_RADIO_ON            0x40
-#define FNC_RADIO_OFF           0x41
+typedef struct _DIM {
+  HMODULE        hmod;
+  ULONG          ulDriverCount;
+  PFNIDS         pfnids;
+  PFNQAD         pfnqad;
+  PFNOD          pfnod;
+  PFNGDI         pfngdi;
+  PFNGSSIDI      pfngssidi;
+  PFNGSNRI       pfngsnri;
+  PFNSC          pfnsc;
+  PFNER          pfner;
+  PFNQDT         pfnqdt;
+  PFNCD          pfncd;
+} DIM, *PDIM;
 
-// --------------------------------------------------------------------------
+// internal macro
+#define LOADFUNCPTR(p)                                     \
+rc = DosQueryProcAddr( *phmod, 0, __FUNCTION__, (PFN*)&p); \
+if (rc != NO_ERROR)                                        \
+   break;                                                  \
 
-static APIRET _getDriverData( HFILE hfileDriver, PVOID pvData, ULONG ulDataLen, ULONG ulCategory, ULONG ulCommand)
+// ##########################################################################
+
+#define MAX_MODULES 64
+#define MAX_DRIVERS 64
+
+// global data
+static   ULONG          ulUsedCount   = 0;
+static   PDIM           padim         = NULL;
+static   ULONG          ulModuleCount = 0;
+static   PDRIVERLIST    pdlGlobal     = NULL;
+
+// ##########################################################################
+
+static BOOL _isApiInterfaceInitialized( VOID)
 {
+         BOOL           fIsInitialized = FALSE;
 
-         APIRET         rc = NO_ERROR;
-         ULONG          ulDatalen;
-
-do
-   {
-   // check parms
-   if (!pvData)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-   memset( pvData, 0, ulDataLen);
-
-   // get data
-   rc = DosDevIOCtl( hfileDriver, ulCategory, ulCommand, NULL, 0, NULL,
-                     pvData, ulDataLen, &ulDataLen);
-
-   } while (FALSE);
-
-return rc;
+DosEnterCritSec();
+fIsInitialized = ((ulUsedCount > 0)    &&
+                  (padim)              &&
+                  (ulModuleCount > 0) &&
+                  (pdlGlobal));
+DosExitCritSec();
+return fIsInitialized;
 }
 
 // --------------------------------------------------------------------------
 
-APIRET _putDriverData( HFILE hfileDriver, PVOID pvData, ULONG ulDataLen, ULONG ulCategory, ULONG ulCommand)
+static PDIM _getModuleFromDriverName( PSZ pszDriverName)
 {
-return DosDevIOCtl( hfileDriver, ulCategory, ulCommand, NULL, 0, NULL,
-                    pvData, ulDataLen, &ulDataLen);
+         PDIM           pdimResult = NULL;
+         ULONG          i;
+         PDIM           pdim;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   for (i = 0, pdim = padim; i < ulModuleCount; i++, pdim++)
+      {
+      if (pdim->pfnids( pszDriverName))
+         {
+         pdimResult = pdim;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pdimResult;
+}
+
+// --------------------------------------------------------------------------
+
+static PDRIVERCONFIG _getConfigFromDriverHandle( HFILE hfileDriver)
+{
+         PDRIVERCONFIG  pdcResult = NULL;
+         PDRIVERCONFIG  pdc;
+         ULONG          i;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // first, check for module handle
+   for (i = 0, pdc = pdlGlobal->adc; i < pdlGlobal->ulDriverCount; i++, pdc++)
+      {
+      if (pdc->hfileDriver == hfileDriver)
+         {
+         pdcResult = pdc;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pdcResult;
+}
+
+// --------------------------------------------------------------------------
+
+static PDIM _getModuleFromDriverHandle( HFILE hfileDriver)
+{
+         PDIM           pdimResult = NULL;
+
+         ULONG          i;
+         PDRIVERCONFIG  pdc;
+         PDIM           pdim;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // first, check for module handle
+   pdc = _getConfigFromDriverHandle( hfileDriver);
+   if (!pdc)
+      break;
+
+
+   // now check for DIM entry
+   for (i = 0, pdim = padim; i < ulModuleCount; i++, pdim++)
+      {
+      if (pdim->hmod == pdc->hmod)
+         {
+         pdimResult = pdim;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pdimResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _storeDriverHandle( HFILE hfileDriver, PSZ pszDriverName)
+{
+         BOOL           fResult = FALSE;
+
+         ULONG          i;
+         PDRIVERCONFIG  pdc;
+         HMODULE        hmod = NULLHANDLE;
+
+do
+   {
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // search driver config entry and store handle
+   for (i = 0, pdc = pdlGlobal->adc; i < pdlGlobal->ulDriverCount; i++, pdc++)
+      {
+      if (!strcmp( pdc->szDriverName, pszDriverName))
+         {
+         pdc->hfileDriver = hfileDriver;
+         fResult = TRUE;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// ##########################################################################
+
+APIRET WLanDriverAccessInitialize( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i,j;
+
+         CHAR           szError[ 32];
+         HMODULE        ahmod[ MAX_MODULES];
+         PHMODULE       phmod;
+
+         ULONG          ulDimTableSize;
+         ULONG          ulDriverTableSize;
+         ULONG          ulDriverCount = 0;
+
+         PDIM           pdim;
+         PDRIVERLIST    pdl = NULL;
+
+         PDRIVERCONFIG  pdcGlobal;
+         PDRIVERCONFIG  pdc;
+
+
+DosEnterCritSec();
+
+do
+   {
+
+   if (ulUsedCount)
+      {
+      // already in use, just increase count
+      ulUsedCount++;
+      break;
+      }
+
+   // load modules
+   ulModuleCount = MAX_MODULES;
+   rc = WtkLoadModModules( (PFN) &WLanDriverAccessInitialize, ahmod, &ulModuleCount, "*.dim;xwlan\\*.dim");
+   if (rc != NO_ERROR)
+      break;
+
+   // ---------------------------------
+
+   // get memory for global dim table
+   ulDimTableSize = ulModuleCount * sizeof( DIM);
+   padim = malloc( ulDimTableSize);
+   if (!padim)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( padim, 0, ulDimTableSize);
+
+   // ---------------------------------
+
+   // load function pointers
+   for (i = 0, phmod = ahmod, pdim = padim; i < ulModuleCount; i++, phmod++, pdim++)
+      {
+      // store available data
+      pdim->hmod = *phmod;
+
+      // load function pointers
+      rc = NO_ERROR;
+      rc += DosQueryProcAddr( *phmod, 0,"DimIsDriverSupported",      (PFN*)&pdim->pfnids);
+      rc += DosQueryProcAddr( *phmod, 0,"DimQueryAvailableDrivers",  (PFN*)&pdim->pfnqad);
+      rc += DosQueryProcAddr( *phmod, 0,"DimOpenDriver",             (PFN*)&pdim->pfnod);
+      rc += DosQueryProcAddr( *phmod, 0,"DimGetDriverInfo",          (PFN*)&pdim->pfngdi);
+      rc += DosQueryProcAddr( *phmod, 0,"DimGetSSIDInfo",            (PFN*)&pdim->pfngssidi);
+      rc += DosQueryProcAddr( *phmod, 0,"DimGetSNRInfo",             (PFN*)&pdim->pfngsnri);
+      rc += DosQueryProcAddr( *phmod, 0,"DimSetupConnection",        (PFN*)&pdim->pfnsc);
+      rc += DosQueryProcAddr( *phmod, 0,"DimEnableRadio",            (PFN*)&pdim->pfner);
+      rc += DosQueryProcAddr( *phmod, 0,"DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
+      rc += DosQueryProcAddr( *phmod, 0,"DimCloseDriver",            (PFN*)&pdim->pfncd);
+
+      // get number of available drivers
+      if (pdim->pfnqad)
+#if COMIPLE_DISCARD_UNUSED_DIM
+         rc += pdim->pfnqad( NULL, &pdim->ulDriverCount);
+#else
+         pdim->pfnqad( NULL, &pdim->ulDriverCount);
+#endif
+
+      // handle errors - remove module entry
+      if (rc != NO_ERROR)
+         {
+         // free module
+         DosFreeModule( pdim->hmod);
+
+         // reset dim struct
+         memset( pdim, 0, sizeof( DIM));
+         pdim--;
+
+         // discount module by one
+         ulModuleCount--;
+
+         // skip rest of loop processing
+         continue;
+         }
+
+      // sum up total count of drivers
+      ulDriverCount += pdim->ulDriverCount;
+
+      }
+
+#if COMIPLE_DISCARD_UNUSED_DIM
+   // if no driver found, exit
+   if (!ulDriverCount)
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+#endif
+
+   // ---------------------------------
+
+   // --- don't use ahmod from here, it may include obsolete entries ---
+
+   // get memory for driver list
+   ulDriverTableSize = WLAN_DRIVERLIST_SIZE( ulDriverCount);
+   pdlGlobal = malloc( ulDriverTableSize);
+   if (!pdlGlobal)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( pdlGlobal, 0, ulDriverTableSize);
+
+   // ---------------------------------
+
+   // determine driver info from all DIMs
+   pdlGlobal->ulDriverCount = ulDriverCount;
+   for (i = 0, pdim = padim, pdcGlobal = pdlGlobal->adc; i < ulModuleCount; i++, pdim++)
+      {
+      // allocate memory for the driver list of this DIM
+      if (pdl) free( pdl);
+      ulDriverTableSize = WLAN_DRIVERLIST_SIZE( pdim->ulDriverCount);
+      pdl = malloc( ulDriverTableSize);
+      if (!pdl)
+         {
+         rc = ERROR_NOT_ENOUGH_MEMORY;
+         break;
+         }
+      memset( pdl, 0, ulDriverTableSize);
+
+      // query available drivers for this DIM
+      rc = pdim->pfnqad( pdl, &pdim->ulDriverCount);
+      if (rc != NO_ERROR)
+         {
+         rc = NO_ERROR;
+         continue;
+         }
+
+      // copy module handle to all config entries
+      for (j = 0, pdc = pdl->adc; j < pdl->ulDriverCount; j++, pdc++)
+         {
+         pdc->hmod = pdim->hmod;
+         }
+
+      // copy over data to the global list
+      memcpy( pdcGlobal, pdl->adc, pdl->ulDriverCount * sizeof( DRIVERCONFIG));
+      pdcGlobal += pdim->ulDriverCount;
+      }
+   if (rc != NO_ERROR)
+      break;
+
+   // we're done
+   ulUsedCount++;
+
+   } while (FALSE);
+
+// cleanup on error
+if (rc != NO_ERROR)
+   {
+   if (ulModuleCount)
+      {
+      // deallocate module handling
+      WtkFreeModules( ahmod, ulModuleCount);
+      ulModuleCount = 0;
+      }
+   if (padim)
+      free( padim);
+   }
+
+if (pdl) free( pdl);
+
+DosExitCritSec();
+return rc;
+
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanDriverAccessTerminate( VOID)
+
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PDIM           pdim;
+
+DosEnterCritSec();
+
+do
+   {
+   if (!ulUsedCount)
+      break;
+
+   if (ulUsedCount > 1)
+      {
+      // in use more than once, just decrease used count
+      ulUsedCount--;
+      break;
+      }
+
+   // deallocate resources for DIM module handling
+   if (padim)
+      {
+      for (i = 0, pdim = padim; i < ulModuleCount; i++, pdim++)
+         {
+         DosFreeModule( pdim->hmod);
+         }
+      free( padim);
+      padim = NULL;
+      }
+   if (pdlGlobal)
+      {
+      free( pdlGlobal);
+      pdlGlobal = NULL;
+      }
+   ulModuleCount = 0;
+
+   // discount
+   ulUsedCount = 0;
+
+   } while (FALSE);
+
+// cleanup
+DosExitCritSec();
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -105,64 +479,44 @@ return DosDevIOCtl( hfileDriver, ulCategory, ulCommand, NULL, 0, NULL,
 APIRET WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          i;
-         PSZ            p;
-         PDRIVERCONFIG  pdc;
-         ULONG          ulMaxDriver;
-         PSZ            apszDriver[] = DRIVERNAMELIST;
-         PSZ           *ppszDriver;
-#define  DRIVERCOUNT (sizeof( apszDriver) / sizeof( PSZ))
-
-         HFILE          hfile = WLAN_NODRIVER;
+         ULONG          ulDriverTableSize;
 
 do
    {
-   // chec parms and initialize target vars
    if (!pulDriverCount)
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-   ulMaxDriver = *pulDriverCount;
-   *pulDriverCount = 0;
+
    if (pdl)
-      memset( pdl, 0, WLAN_DRIVERLIST_SIZE( ulMaxDriver));
+      memset( pdl, 0, WLAN_DRIVERLIST_SIZE( *pulDriverCount));
 
-   // scan driver list
-   for (i = 0, ppszDriver = apszDriver; i < DRIVERCOUNT; i++, ppszDriver++)
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
       {
-      // break on end mark
-      if (!**ppszDriver)
-         break;
-
-      hfile = WLanOpenDriver( *ppszDriver, NULL, 0);
-      if (hfile != WLAN_NODRIVER)
-         {
-         if (pdl)
-            {
-            pdc = &pdl->adc[ pdl->ulDriverCount];
-            strncpy( pdc->szDriverName, *ppszDriver, MIN( WLAN_DRVNAME_MAXLEN, strlen( *ppszDriver)));
-            WLanQueryDriverTitle( *ppszDriver, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
-            pdl->ulDriverCount++;
-            }
-         (*pulDriverCount)++;
-         WLanCloseDriver( hfile);
-         }
-
-      // if we write to memory, bail out if maximum count reached
-      if (pdl)
-         {
-         if (*pulDriverCount == ulMaxDriver)
-            break;
-         }
-      }
-
-   // error if none found
-   if (!(*pulDriverCount))
-      {
-      rc = ERROR_FILE_NOT_FOUND;
+      rc = ERROR_INVALID_FUNCTION;
       break;
       }
+
+   // only driver count requested ?
+   if (!pdl)
+      {
+      *pulDriverCount = pdlGlobal->ulDriverCount;
+      break;
+      }
+
+   // does buffer fit ?
+   if (pdlGlobal->ulDriverCount > *pulDriverCount)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // copy existing list and counter
+   ulDriverTableSize = sizeof( DRIVERLIST) + (sizeof( DRIVERCONFIG) * (pdlGlobal->ulDriverCount - 1));
+   memcpy( pdl, pdlGlobal, ulDriverTableSize);
+   *pulDriverCount = pdlGlobal->ulDriverCount;
 
    } while (FALSE);
 
@@ -175,135 +529,11 @@ return rc;
 HFILE WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          i;
-
          HFILE          hfile = WLAN_NODRIVER;
-         ULONG          ulAction;
 
-         PSZ            apszDriver[] = DRIVERNAMELIST;
-         PSZ           *ppszDriver;
-
-#define  DRIVERCOUNT (sizeof( apszDriver) / sizeof( PSZ))
-
-do
-   {
-   // check parms
-   if (pszBuffer)
-      {
-      memset( pszBuffer, 0, ulBuflen);
-      }
-
-   // open driver with given name
-   if ((pszDriverName) && (*pszDriverName))
-      {
-      rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                    OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW, OPEN_SHARE_DENYNONE, NULL);
-      break;
-      }
-
-   for (i = 0, ppszDriver = apszDriver; i < DRIVERCOUNT; i++, ppszDriver++)
-      {
-      if (!**ppszDriver)
-         break;
-      pszDriverName = *ppszDriver;
-
-      rc = DosOpen ( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                     OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW, OPEN_SHARE_DENYNONE, NULL);
-
-      if (rc == NO_ERROR)
-         break;
-      }
-
-   // return name of opened driver, if requested
-   if ((rc == NO_ERROR) && (pszBuffer))
-      {
-      if (strlen( pszDriverName) + 1 > ulBuflen)
-         {
-         rc = ERROR_BUFFER_OVERFLOW;
-         WLanCloseDriver( hfile);
-         break;
-         }
-
-      strcpy( pszBuffer, pszDriverName);
-      }
-
-
-   } while (FALSE);
-
-if (rc != NO_ERROR)
-   {
-   // reset file handle to reserved value, as
-   // zero may be a valid file handle in second
-   // threads !
-   hfile = WLAN_NODRIVER;
-
-// DPRINTF(( __FUNCNAME__": error opening driver, rc=%u\n", rc));
-   }
-return hfile;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
-{
-return _getDriverData( hfileDriver, pdrd, sizeof( DRIVERREVDATA), CAT_ORINOCO, FNC_GET_DRV_REV);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
-{
-return _getDriverData( hfileDriver, psd, sizeof( SSIDDATA), CAT_ORINOCO, FNC_GET_SSID);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
-{
-return _getDriverData( hfileDriver, psd, sizeof( SIGNALDATA), CAT_ORINOCO, FNC_GET_SIGNAL);
-}
-
-
-// --------------------------------------------------------------------------
-
-APIRET WLanPutConnectionData( HFILE hfileDriver, PCONNECTIONDATA pcd)
-{
-return _putDriverData( hfileDriver, pcd, sizeof( CONNECTIONDATA), CAT_ORINOCO, FNC_WRITE_CONNDATA);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanPutEncryptionData( HFILE hfileDriver, PENCRYPTIONDATA ped)
-{
-return _putDriverData( hfileDriver, ped, sizeof( ENCRYPTIONDATA), CAT_ORINOCO, FNC_WRITE_ENCDATA);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanEnableRadio( HFILE hfileDriver, BOOL fEnable)
-{
-return _putDriverData( hfileDriver, NULL, 0, CAT_ORINOCO, (fEnable) ? FNC_RADIO_ON : FNC_RADIO_OFF);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
-{
-         APIRET         rc = NO_ERROR;
-         PSZ            p;
-
-static   PSZ            pszExecutable = "MPTS.EXE";
-         CHAR           szBasePath[ _MAX_PATH];
-         CHAR           szNifFileMask[ _MAX_PATH];
-         CHAR           szNifFile[ _MAX_PATH];
-         HDIR           hdir = NULLHANDLE;
-         HINIT          hinit;
-
-         CHAR           szSection[ 256];
-         ULONG          ulValuelen;
-         CHAR           szValue[ 1024];
-         BOOL           fTitleFound = FALSE;
-
+         ULONG          i;
+         PDIM           pdim;
+         PDRIVERCONFIG  pdc;
 
 do
    {
@@ -315,86 +545,216 @@ do
       break;
       }
 
-   // determine base path of LAPS code
-   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
-                       "PATH",
-                       pszExecutable,
-                       szBasePath,
-                       sizeof( szBasePath));
-   if (rc != NO_ERROR)
-      break;
-   p = strrchr( szBasePath, '\\');
-   *p = 0;
-
-   // loop though all nif files
-   sprintf( szNifFileMask, "%s\\MACS\\*.nif", szBasePath);
-
-   do
+   // get module info
+   pdim = _getModuleFromDriverName( pszDriverName);
+   if (!pdim)
       {
-      // get first/next file
-      rc = WtkGetNextFile( szNifFileMask,  &hdir, szNifFile, sizeof( szNifFile));
-
-      // break, if no more files
-      if (rc == ERROR_NO_MORE_FILES)
-         {
-         // everything ok
-         rc = NO_ERROR;
-         break;
-         }
-
-      // break also on real error
-      if (rc != NO_ERROR)
-         break;
-
-      // open nif file
-      rc = WtkOpenInitProfile( szNifFile, &hinit,
-                               WTK_INIT_OPEN_READONLY | WTK_INIT_OPEN_ALLOWERRORS,
-                               0, NULL);
-
-      if (rc == NO_ERROR)
-         {
-         // determine section list
-         ulValuelen = WtkQueryInitProfileString( hinit, NULL, NULL, NULL, szSection, sizeof( szSection));
-         if (ulValuelen)
-            {
-            ulValuelen = WtkQueryInitProfileString( hinit, szSection, "Drivername", "", szValue, sizeof( szValue));
-            if ((ulValuelen) && (!strcmp( szValue, pszDriverName)))
-               {
-               WtkQueryInitProfileString( hinit, szSection, "Title", "", szValue, sizeof( szValue));
-               fTitleFound = TRUE;
-               }
-            }
-
-         // close file
-         WtkCloseInitProfile( hinit, FALSE);
-
-         // break out if found
-         if (fTitleFound)
-            break;
-         }
-      else
-         rc = NO_ERROR;
-
-      } while (TRUE);
-
-   // bail out, if not found
-   if (rc != NO_ERROR)
-      break;
-   if ((!fTitleFound) || (!strlen( szValue)))
-      {
-      rc = ERROR_FILE_NOT_FOUND;
+      rc = ERROR_INVALID_FUNCTION;
       break;
       }
 
-   // check buffer
-   if (strlen( szValue) + 1 > ulBuflen)
+   // execute call from module
+   hfile = pdim->pfnod( pszDriverName, pszBuffer, ulBuflen);
+
+   // store driver handle
+   if (hfile != WLAN_NODRIVER)
       {
-      rc = ERROR_BUFFER_OVERFLOW;
+      if (!_storeDriverHandle( hfile, pszDriverName))
+         {
+         WLanCloseDriver( hfile);
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return hfile;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
       break;
       }
 
-   // hand over result
-   strcpy( pszBuffer, szValue);
+   // execute call from module
+   rc = pdim->pfngdi( hfileDriver, pdrd);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfngssidi( hfileDriver, psd);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfngsnri( hfileDriver, psd);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfnsc( hfileDriver, pcd, ped);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanEnableRadio( HFILE hfileDriver, BOOL fEnable)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfner( hfileDriver, fEnable);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get module info
+   pdim = _getModuleFromDriverName( pszDriverName);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfnqdt( pszDriverName, pszBuffer, ulBuflen);
+
+   } while (FALSE);
+
+// cleanup
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+         PDRIVERCONFIG  pdc;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfncd( hfileDriver);
+
+   // get config to delete stored handle
+   pdc = _getConfigFromDriverHandle( hfileDriver);
+   if (!pdc)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+   pdc->hfileDriver = WLAN_NODRIVER;
+
 
    } while (FALSE);
 

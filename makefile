@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2005-01-02 00:03:50 cla Exp $
+# $Id: makefile,v 1.3 2005-09-02 19:46:55 cla Exp $
 #
 # ===========================================================================
 #
@@ -33,7 +33,7 @@ BASEDIR=.
 #      - keep module gui\common before all other gui submodules
 #      - keep module wis last in order to have all required
 #        files available !
-LIBMODULELIST=lib\drvapi gui\common
+LIBMODULELIST=lib\drvapi lib\dim gui\common
 GUIMODULELIST=gui\xwlan gui\wlanstat
 DOCMODULELIST=ipf
 

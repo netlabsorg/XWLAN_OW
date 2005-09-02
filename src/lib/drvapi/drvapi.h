@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.h,v 1.2 2004-10-20 12:33:29 cla Exp $
+* $Id: drvapi.h,v 1.3 2005-09-02 19:47:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,10 @@
 #include <drvbindings.h>
 
 #include <macros.h>
+
+/* prototypes */
+APIRET WLanDriverInitialize( VOID);
+APIRET WLanDriverTerminate( VOID);
 
 #endif // DRVAPI_H
 

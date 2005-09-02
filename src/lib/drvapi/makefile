@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.3 2004-10-29 21:03:36 cla Exp $
+# $Id: makefile,v 1.4 2005-09-02 19:47:03 cla Exp $
 #
 # ===========================================================================
 #
@@ -27,7 +27,7 @@ OBJS=$(BINDIR)\$(STEM).obj \
 $(BINDIR)\drvaccess.obj \
 $(BINDIR)\drvwepkey.obj \
 $(BINDIR)\drvtcp.obj \
-$(BINDIR)\drvbindings.obj
+$(BINDIR)\drvbindings.obj \
 
 # include main definitions
 BASEDIR=..\..\..

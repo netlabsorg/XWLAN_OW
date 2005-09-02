@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.96 2005-05-15 19:05:42 cla Exp $
+* $Id: client.c,v 1.97 2005-09-02 19:46:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -896,21 +896,15 @@ do
    pcd->fIpConfigPending = FALSE;
 
    // write connection data to card
-   rc = WLanPutConnectionData( pcd->hfileDriver, &pdTmp.cd);
-   DPRINTF_ACTIVATION(( "%s WLanPutConnectionData rc=%u\n", __FUNCTION__, rc));
-   if ((rc != NO_ERROR) && (rc != 65282))
+   rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
+                             (pcd->fEncryptionSupported) ? &pdTmp.ed : NULL);
+   DPRINTF_ACTIVATION(( "%s WLanSetupConnectionData rc=%u\n", __FUNCTION__, rc));
+   if (rc != NO_ERROR)
       break;
 
-   // give up some time
-   DosSleep( 50);
-
-   // write encryption data to card, if supported
+   // store current encryption settings in client data
    if (pcd->fEncryptionSupported)
       {
-      rc = WLanPutEncryptionData( pcd->hfileDriver, &pdTmp.ed);
-      DPRINTF_ACTIVATION(( "%s WLanPutEncryptionData rc=%u\n", __FUNCTION__, rc));
-      if ((rc != NO_ERROR) && (rc != 65282))
-         break;
       pcd->usEncType     = pdTmp.ed.usEncType;
       pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
       }

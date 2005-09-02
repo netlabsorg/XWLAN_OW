@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.4 2004-10-31 15:19:40 cla Exp $
+* $Id: drvaccess.h,v 1.5 2005-09-02 19:47:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -160,6 +160,8 @@ typedef struct _DRIVERCONFIG {
   CHAR           szDriverName[ WLAN_DRVNAME_MAXLEN  + 1];
   CHAR           szDriverTitle[ WLAN_DRVTITLE_MAXLEN + 1];
   ULONG          ulIpInterface;
+  HFILE          hfileDriver;
+  HMODULE        hmod;
 } DRIVERCONFIG, *PDRIVERCONFIG;
 
 typedef struct _DRIVERLIST {
@@ -171,21 +173,27 @@ typedef struct _DRIVERLIST {
 
 #pragma pack()
 
+
+#ifndef DIM_H
+
 /* prototypes */
-APIRET WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
+APIRET WLanDriverAccessInitialize( VOID);
+APIRET WLanDriverAccessTerminate( VOID);
 
-HFILE WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
-APIRET WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
-APIRET WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
-APIRET WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);
-APIRET WLanPutConnectionData( HFILE hfileDriver, PCONNECTIONDATA pcd);
-APIRET WLanPutEncryptionData( HFILE hfileDriver, PENCRYPTIONDATA ped);
-APIRET WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
-APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+BOOL APIENTRY WLanIsDriverSupported( PSZ pszDriverName);
+APIRET APIENTRY WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
 
+HFILE APIENTRY WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET APIENTRY WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
+APIRET APIENTRY WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
+APIRET APIENTRY WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);
+APIRET APIENTRY WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
+APIRET APIENTRY WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
+APIRET APIENTRY WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
 
-/* pseudo API */
-#define WLanCloseDriver DosClose
+APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver);
+
+#endif // DIM_H
 
 #endif // DRVACCESS_H
 

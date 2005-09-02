@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.22 2005-05-14 19:23:43 cla Exp $
+* $Id: drvtcp.c,v 1.23 2005-09-02 19:47:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -1104,16 +1104,14 @@ do
    // otherwise free the modules
    if (hmodSock)
       {
-      rc = DosFreeModule( hmodSock);
-      if (rc != NO_ERROR)
-         break;
+      DosFreeModule( hmodSock);
+      hmodSock = NULLHANDLE;
       }
 
    if (hmodInet)
       {
-      rc = DosFreeModule( hmodInet);
-      if (rc != NO_ERROR)
-         break;
+      DosFreeModule( hmodInet);
+      hmodInet = NULLHANDLE;
       }
 
    // discount
