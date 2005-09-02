@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.66 2005-05-16 19:28:09 cla Exp $
+.. $Id: xwlaneng.inc,v 1.67 2005-09-02 19:52:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1160,11 +1160,16 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- Implementation of the driver access with the new Driver Interface Modules (DIM),
+  with integration of the GenMac driver of Willibald Meyer.
+
 .. ----------------------------------------
 .3 Version 1.20
 .. ----------------------------------------
