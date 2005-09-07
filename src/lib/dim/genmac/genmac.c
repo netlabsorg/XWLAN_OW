@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.1 2005-09-07 20:21:34 cla Exp $
+* $Id: genmac.c,v 1.2 2005-09-07 20:44:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -186,7 +186,7 @@ do
 
       default:
       case NDIS_802_11_DISCONNECTED:
-         usResult = WLAN_STATUS_DISABLED;
+         usResult = WLAN_STATUS_SEARCHING;
          break;
       }
 
