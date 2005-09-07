@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.13 2004-12-01 21:19:52 cla Exp $
+* $Id: profile.c,v 1.14 2005-09-07 20:37:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -107,9 +107,9 @@ do
 
 if (ppd)
    {
-   // overwrite some values (currently not yet used by the driver)
-   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   // overwrite some values (currently not yet used by genprism)
+   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
    }
 return rc;
 }
@@ -134,9 +134,9 @@ do
    // patch number (for new profiles)
    ppd->ulVersion = VERSION_PROFILEDATA;
 
-   // overwrite some values (currently not yet used by the driver)
-   ppd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   ppd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   // overwrite some values (currently not yet used by genprism)
+   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
 
    // save data
    if (!WRITEINITDATAP( pszProfileName, ppd, sizeof( PROFILEDATA)))

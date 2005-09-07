@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: legacyprf.c,v 1.6 2004-07-18 18:06:57 cla Exp $
+* $Id: legacyprf.c,v 1.7 2005-09-07 20:37:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,9 +90,9 @@ do
       plpd->tcd.ulNetmask   = -1;
       }
 
-   // overwrite some values (currently not yet used by the driver)
-   plpd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   plpd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   // overwrite some values (currently not yet used by genprism)
+   plpd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   plpd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
 
    } while (FALSE);
 
@@ -163,9 +163,9 @@ do
    // hand over data
    memcpy( plpd, &lpd, sizeof( LEGACYPRFDATA));
 
-   // overwrite some values (currently not yet used by the driver)
-   plpd->ed.usExcludeUnencrypted = 1; // preset the ExcludeUnencrypted flag
-   plpd->ed.usAuthType = 0x0003;      // preset the Authentication type to any
+   // overwrite some values (currently not yet used by genprism)
+   plpd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   plpd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
 
    } while (FALSE);
 
