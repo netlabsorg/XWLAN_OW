@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.33 2005-09-07 21:19:26 cla Exp $
+* $Id: propertiesdlg.c,v 1.34 2005-09-07 21:45:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -327,6 +327,7 @@ switch( SHORT1FROMMP( mp1))
                   CHAR           szText[ _MAX_PATH];
                   HFILE          hfileDriver;
                   HEV            hevDriverAccess;
+                  BOOL           fCurrentDriver = FALSE;
 
          // get current selected drivername
          ulItem = QUERYSELECTION( hwnd, IDCBX_DRVSELECT, LIT_FIRST);
@@ -336,11 +337,17 @@ switch( SHORT1FROMMP( mp1))
 
          // determine driver info
          memset( &drd, 0, sizeof( drd));
-         hfileDriver = WLanOpenDriver( pszDriverName);
-         if (hfileDriver != WLAN_NODRIVER)
+         fCurrentDriver = !strcmp( pszDriverName, psdd->pd.szDriverName);
+         if (fCurrentDriver)
+            WLanGetDriverInfo( psdd->pcd->hfileDriver, &drd);
+         else
             {
-            WLanGetDriverInfo( hfileDriver, &drd);
-            WLanCloseDriver( hfileDriver);
+            hfileDriver = WLanOpenDriver( pszDriverName);
+            if (hfileDriver != WLAN_NODRIVER)
+               {
+               WLanGetDriverInfo( hfileDriver, &drd);
+               WLanCloseDriver( hfileDriver);
+               }
             }
 
          // assemble version info
@@ -372,7 +379,7 @@ switch( SHORT1FROMMP( mp1))
          SETTEXTVALUE( hwnd, IDSTA_DEVCAP, szText);
 
          // store name of new driver for to be accessed on close of the notebook
-         psdd->fDriverChanged = strcmp( pszDriverName, psdd->pd.szDriverName);
+         psdd->fDriverChanged = !fCurrentDriver;
          strcpy( psdd->szNewDriverName, (psdd->fDriverChanged) ? pszDriverName : "");
 
          // modify selection of the interface listbox
