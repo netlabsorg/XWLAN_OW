@@ -1,0 +1,21 @@
+;****************************** Module Header ******************************\
+;
+; Module Name: genmac.def
+;
+; Wireless LAN driver genmac driver interface module definition file
+;
+; Copyright (c) WLan Project 2003
+;
+; $Id: genmac.def,v 1.1 2005-09-07 20:21:35 cla Exp $
+;
+; ===========================================================================
+;
+;***************************************************************************/
+;
+;  1.00 1.00.1000
+;
+LIBRARY GENMAC
+DESCRIPTION '@#CLANGANKE:1.20.010#@GENMAC - Wireless LAN Monitor genmac driver interface module - Copyright WLan Project 2003-2005'
+
+PROTMODE
+STACKSIZE 16384
