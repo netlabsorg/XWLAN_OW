@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2005-09-07 20:21:35 cla Exp $
+# $Id: makefile,v 1.2 2005-09-07 21:20:08 cla Exp $
 #
 # ===========================================================================
 #
@@ -70,6 +70,8 @@ clean:
 dep:
    $(BASEDIR)\bin\makedep $(BINDIR) $(DEPENDFILE)
 
+!include $(BASEDIR)\config\common.in
+
 # --- include dependencies - create dependency file if not present
 
 !if [@dir $(DEPENDFILE) >NUL 2>&1 || $(BASEDIR)\bin\makedep $(BINDIR) $(DEPENDFILE)]
@@ -78,7 +80,7 @@ dep:
 
 # --- build library
 
-$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF)
+$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF) $(PMPRINTF)
 
 $(BINDIR)\$(STEM).obj: $(STEM).c
 
