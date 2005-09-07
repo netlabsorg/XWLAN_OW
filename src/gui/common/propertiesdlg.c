@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.32 2005-05-16 11:05:43 cla Exp $
+* $Id: propertiesdlg.c,v 1.33 2005-09-07 21:19:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -336,7 +336,7 @@ switch( SHORT1FROMMP( mp1))
 
          // determine driver info
          memset( &drd, 0, sizeof( drd));
-         hfileDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+         hfileDriver = WLanOpenDriver( pszDriverName);
          if (hfileDriver != WLAN_NODRIVER)
             {
             WLanGetDriverInfo( hfileDriver, &drd);

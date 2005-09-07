@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.6 2005-09-07 20:37:11 cla Exp $
+* $Id: drvaccess.h,v 1.7 2005-09-07 21:19:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -192,7 +192,7 @@ APIRET WLanDriverAccessTerminate( VOID);
 BOOL APIENTRY WLanIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
 
-HFILE APIENTRY WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+HFILE APIENTRY WLanOpenDriver( PSZ pszDriverName);
 APIRET APIENTRY WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
 APIRET APIENTRY WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
 APIRET APIENTRY WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);

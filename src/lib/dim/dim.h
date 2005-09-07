@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.1 2005-09-02 19:46:59 cla Exp $
+* $Id: dim.h,v 1.2 2005-09-07 21:19:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,7 +29,7 @@
 /* prototypes */
 BOOL APIENTRY DimIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
-HFILE APIENTRY DimOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+HFILE APIENTRY DimOpenDriver( PSZ pszDriverName);
 APIRET APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
 APIRET APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
 APIRET APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);

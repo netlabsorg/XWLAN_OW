@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.1 2005-09-02 19:47:00 cla Exp $
+* $Id: genprism.c,v 1.2 2005-09-07 21:19:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -180,7 +180,7 @@ do
       if (!**ppszDriver)
          break;
 
-      hfile = DimOpenDriver( *ppszDriver, NULL, 0);
+      hfile = DimOpenDriver( *ppszDriver);
       if (hfile != WLAN_NODRIVER)
          {
          if (pdl)
@@ -216,7 +216,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -224,53 +224,19 @@ HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ul
          HFILE          hfile = WLAN_NODRIVER;
          ULONG          ulAction;
 
-         PSZ            apszDriver[] = DRIVERNAMELIST;
-         PSZ           *ppszDriver;
-
-#define  DRIVERCOUNT (sizeof( apszDriver) / sizeof( PSZ))
-
 do
    {
    // check parms
-   if (pszBuffer)
-      {
-      memset( pszBuffer, 0, ulBuflen);
-      }
-
-   // open driver with given name
-   if ((pszDriverName) && (*pszDriverName))
-      {
-      rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                    OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW, OPEN_SHARE_DENYNONE, NULL);
+   if ((!pszDriverName)  ||
+       (!*pszDriverName))
       break;
-      }
 
-   for (i = 0, ppszDriver = apszDriver; i < DRIVERCOUNT; i++, ppszDriver++)
-      {
-      if (!**ppszDriver)
-         break;
-      pszDriverName = *ppszDriver;
-
-      rc = DosOpen ( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                     OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW, OPEN_SHARE_DENYNONE, NULL);
-
-      if (rc == NO_ERROR)
-         break;
-      }
-
-   // return name of opened driver, if requested
-   if ((rc == NO_ERROR) && (pszBuffer))
-      {
-      if (strlen( pszDriverName) + 1 > ulBuflen)
-         {
-         rc = ERROR_BUFFER_OVERFLOW;
-         DimCloseDriver( hfile);
-         break;
-         }
-
-      strcpy( pszBuffer, pszDriverName);
-      }
-
+   // open driver
+   rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
+                 OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW,
+                 OPEN_SHARE_DENYNONE, NULL);
+   if (rc != NO_ERROR)
+      break;
 
    } while (FALSE);
 

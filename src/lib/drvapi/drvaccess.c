@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.2 2005-09-02 19:47:00 cla Exp $
+* $Id: drvaccess.c,v 1.3 2005-09-07 21:19:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,7 +42,7 @@
 // function pointer definitions
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
 /* DimQueryAvailableDrivers  */ typedef HFILE  APIENTRY (FNQAD)   (PDRIVERLIST pdl, PULONG pulDriverCount);
-/* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+/* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName);
 /* DimGetDriverInfo          */ typedef APIRET APIENTRY (FNGDI)   (HFILE hfileDriver, PDRIVERREVDATA pdrd);
 /* DimGetSSIDInfo            */ typedef APIRET APIENTRY (FNGSSIDI)(HFILE hfileDriver, PSSIDDATA psd);
 /* DimGetSNRInfo             */ typedef APIRET APIENTRY (FNGSNRI) (HFILE hfileDriver, PSIGNALDATA psd);
@@ -526,7 +526,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-HFILE WLanOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+HFILE WLanOpenDriver( PSZ pszDriverName)
 {
          APIRET         rc = NO_ERROR;
          HFILE          hfile = WLAN_NODRIVER;
@@ -554,7 +554,7 @@ do
       }
 
    // execute call from module
-   hfile = pdim->pfnod( pszDriverName, pszBuffer, ulBuflen);
+   hfile = pdim->pfnod( pszDriverName);
 
    // store driver handle
    if (hfile != WLAN_NODRIVER)

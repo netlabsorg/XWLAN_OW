@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.3 2005-09-07 20:50:52 cla Exp $
+* $Id: genmac.c,v 1.4 2005-09-07 21:19:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -271,7 +271,7 @@ do
                   pszDriverDefaultName : pszDriverNameMask,
                i);
 
-      hfile = DimOpenDriver( szDriverName, NULL, 0);
+      hfile = DimOpenDriver( szDriverName);
       if (hfile == WLAN_NODRIVER)
          break;
 
@@ -305,7 +305,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -319,48 +319,27 @@ FUNCENTER;
 do
    {
    // check parms
-   if (pszBuffer)
+   if ((!pszDriverName)  ||
+       (!*pszDriverName))
+      break;
+
+   // open driver
+   rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
+                 OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW,
+                 OPEN_SHARE_DENYNONE, NULL);
+   if (rc != NO_ERROR)
+      break;
+
+   // check if this nic is wireless
+   rc = OIDGET( hfile, OID_PRIVATE_WRAPPER_ISWIRELESS, ulNdisType);
+   if (rc != NO_ERROR)
+      break;
+   if (ulNdisType == 0)
       {
-      memset( pszBuffer, 0, ulBuflen);
-      }
-
-   // open driver with given name
-   if ((pszDriverName) && (*pszDriverName))
-      {
-      rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                    OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW,
-                    OPEN_SHARE_DENYNONE, NULL);
-      if (rc != NO_ERROR)
-         break;
-
-      rc = OIDGET( hfile, OID_PRIVATE_WRAPPER_ISWIRELESS, ulNdisType);
-      if (rc != NO_ERROR)
-         break;
-
-      if (ulNdisType == 0)
-         {
-         // not a wireless adapter
-         DosClose( hfile);
-         rc = ERROR_FILE_NOT_FOUND;
-         break;
-         }
-      }
-
-   // CLEANUP HERE - not longer required:
-   // open first valid driver if none specified
-   // ...
-
-   // return name of opened driver, if requested
-   if ((rc == NO_ERROR) && (pszBuffer))
-      {
-      if (strlen( pszDriverName) + 1 > ulBuflen)
-         {
-         rc = ERROR_BUFFER_OVERFLOW;
-         DimCloseDriver( hfile);
-         break;
-         }
-
-      strcpy( pszBuffer, pszDriverName);
+      // not a wireless adapter
+      DosClose( hfile);
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
       }
 
    } while (FALSE);

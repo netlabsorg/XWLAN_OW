@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.97 2005-09-02 19:46:56 cla Exp $
+* $Id: client.c,v 1.98 2005-09-07 21:19:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -1067,7 +1067,7 @@ do
    if (hevNewDriverAccess)
       {
       // open new driver
-      hfileNewDriver = WLanOpenDriver( pszDriverName, NULL, 0);
+      hfileNewDriver = WLanOpenDriver( pszDriverName);
       if (hfileNewDriver == WLAN_NODRIVER)
          {
          // make sure to release access here
@@ -1501,7 +1501,7 @@ do
    // try to access specific driver
    if (strlen( pcd->pd.szDriverName))
       {
-      pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName, NULL, 0);
+      pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName);
       pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
       if (pcd->fDriverInstalled)
          pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
@@ -1531,7 +1531,7 @@ do
             continue;
 
          // open other driver
-         pcd->hfileDriver = WLanOpenDriver( pdc->szDriverName, NULL, 0);
+         pcd->hfileDriver = WLanOpenDriver( pdc->szDriverName);
          if (pcd->hfileDriver == WLAN_NODRIVER)
             continue;
 
