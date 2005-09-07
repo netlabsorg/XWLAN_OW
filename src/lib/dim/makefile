@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2005
 #
-# $Id: makefile,v 1.1 2005-09-02 19:46:59 cla Exp $
+# $Id: makefile,v 1.2 2005-09-07 20:23:16 cla Exp $
 #
 # ===========================================================================
 #
@@ -21,7 +21,7 @@ PRJINC=$(BASEDIR)\config\project.in
 # --- module list
 #     NOTE:
 #      - module names must be identical to the subdirectory below scp directory
-DIMMODULELIST=genprism
+DIMMODULELIST=genprism genmac
 
 # - generic default target for building a module
 

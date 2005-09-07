@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2005-09-02 19:47:00 cla Exp $
+# $Id: makefile,v 1.2 2005-09-07 20:23:16 cla Exp $
 #
 # ===========================================================================
 #
@@ -30,6 +30,7 @@ DLL=1
 DLLEXT=.dim
 LXLITE=1
 EXTLIBS=wpstk
+PMPRINTF=1
 
 # include main definitions
 BASEDIR=..\..\..\..
@@ -42,10 +43,6 @@ DESCRIPTION=WLAN genprism driver interface module makefile
 !endif
 !endif
 
-
-# --- define APIs and the libs here for to retrieve the ordinals
-DYNAPIS=socket soclose sock_init ioctl inet_addr inet_ntoa
-DYNLIBS=so32dll tcp32dll
 
 # --- some file definitions for this makefile
 
