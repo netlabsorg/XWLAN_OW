@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.2 2005-09-07 20:44:22 cla Exp $
+* $Id: genmac.c,v 1.3 2005-09-07 20:50:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,8 @@
 #include <wtk.h>
 
 #include <dim.h>
+
+#undef DEBUG
 #include <macros.h>
 
 #include "ntndis.h"
@@ -498,7 +500,7 @@ do
    rc = OIDGET( hfileDriver, OID_GEN_LINK_SPEED, ulLinkSpeed);
    if (rc != NO_ERROR)
       break;
-   psd->usTxRate = (USHORT) ulLinkSpeed / 1000;
+   psd->usTxRate = (USHORT) (ulLinkSpeed / 10000);
 
    // not used in XWLan
    //   USHORT         usSignalLevel;
