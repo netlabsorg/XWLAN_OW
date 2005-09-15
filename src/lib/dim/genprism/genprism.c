@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.2 2005-09-07 21:19:28 cla Exp $
+* $Id: genprism.c,v 1.3 2005-09-15 20:06:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -107,6 +107,15 @@ if (rc == 65282)
    rc = NO_ERROR;
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
+{
+return ( ulVersion == DIM_MODULEVERSION) ?
+          NO_ERROR : 
+          ERROR_INVALID_FUNCTION;
 }
 
 // --------------------------------------------------------------------------

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.3 2005-09-07 21:19:28 cla Exp $
+* $Id: drvaccess.c,v 1.4 2005-09-15 20:06:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,11 +36,13 @@
 #include <wtk.h>
 
 #include <drvapi.h>
+#include <dim.h>
 
 #define COMIPLE_DISCARD_UNUSED_DIM 1
 
 // function pointer definitions
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
+/* DimVerifyVersion          */ typedef APIRET APIENTRY (FNVV)    (ULONG ulVersion);
 /* DimQueryAvailableDrivers  */ typedef HFILE  APIENTRY (FNQAD)   (PDRIVERLIST pdl, PULONG pulDriverCount);
 /* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName);
 /* DimGetDriverInfo          */ typedef APIRET APIENTRY (FNGDI)   (HFILE hfileDriver, PDRIVERREVDATA pdrd);
@@ -52,6 +54,7 @@
 /* DimCloseDriver            */ typedef APIRET APIENTRY (FNCD)    (HFILE hfileDriver);
 
 typedef FNIDS     *PFNIDS;
+typedef FNVV      *PFNVV;
 typedef FNQAD     *PFNQAD;
 typedef FNOD      *PFNOD;
 typedef FNGDI     *PFNGDI;
@@ -66,6 +69,7 @@ typedef struct _DIM {
   HMODULE        hmod;
   ULONG          ulDriverCount;
   PFNIDS         pfnids;
+  PFNVV          pfnvv;
   PFNQAD         pfnqad;
   PFNOD          pfnod;
   PFNGDI         pfngdi;
@@ -256,7 +260,6 @@ APIRET WLanDriverAccessInitialize( VOID)
          PDRIVERCONFIG  pdcGlobal;
          PDRIVERCONFIG  pdc;
 
-
 DosEnterCritSec();
 
 do
@@ -297,16 +300,21 @@ do
 
       // load function pointers
       rc = NO_ERROR;
-      rc += DosQueryProcAddr( *phmod, 0,"DimIsDriverSupported",      (PFN*)&pdim->pfnids);
-      rc += DosQueryProcAddr( *phmod, 0,"DimQueryAvailableDrivers",  (PFN*)&pdim->pfnqad);
-      rc += DosQueryProcAddr( *phmod, 0,"DimOpenDriver",             (PFN*)&pdim->pfnod);
-      rc += DosQueryProcAddr( *phmod, 0,"DimGetDriverInfo",          (PFN*)&pdim->pfngdi);
-      rc += DosQueryProcAddr( *phmod, 0,"DimGetSSIDInfo",            (PFN*)&pdim->pfngssidi);
-      rc += DosQueryProcAddr( *phmod, 0,"DimGetSNRInfo",             (PFN*)&pdim->pfngsnri);
-      rc += DosQueryProcAddr( *phmod, 0,"DimSetupConnection",        (PFN*)&pdim->pfnsc);
-      rc += DosQueryProcAddr( *phmod, 0,"DimEnableRadio",            (PFN*)&pdim->pfner);
-      rc += DosQueryProcAddr( *phmod, 0,"DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
-      rc += DosQueryProcAddr( *phmod, 0,"DimCloseDriver",            (PFN*)&pdim->pfncd);
+      rc += DosQueryProcAddr( *phmod, 0, "DimIsDriverSupported",      (PFN*)&pdim->pfnids);
+      rc += DosQueryProcAddr( *phmod, 0, "DimVerifyVersion",          (PFN*)&pdim->pfnvv);
+      rc += DosQueryProcAddr( *phmod, 0, "DimQueryAvailableDrivers",  (PFN*)&pdim->pfnqad);
+      rc += DosQueryProcAddr( *phmod, 0, "DimOpenDriver",             (PFN*)&pdim->pfnod);
+      rc += DosQueryProcAddr( *phmod, 0, "DimGetDriverInfo",          (PFN*)&pdim->pfngdi);
+      rc += DosQueryProcAddr( *phmod, 0, "DimGetSSIDInfo",            (PFN*)&pdim->pfngssidi);
+      rc += DosQueryProcAddr( *phmod, 0, "DimGetSNRInfo",             (PFN*)&pdim->pfngsnri);
+      rc += DosQueryProcAddr( *phmod, 0, "DimSetupConnection",        (PFN*)&pdim->pfnsc);
+      rc += DosQueryProcAddr( *phmod, 0, "DimEnableRadio",            (PFN*)&pdim->pfner);
+      rc += DosQueryProcAddr( *phmod, 0, "DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
+      rc += DosQueryProcAddr( *phmod, 0, "DimCloseDriver",            (PFN*)&pdim->pfncd);
+
+      // verify version number
+      if (pdim->pfnvv)
+         rc += pdim->pfnvv( DIM_MODULEVERSION);
 
       // get number of available drivers
       if (pdim->pfnqad)

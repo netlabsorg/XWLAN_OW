@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.2 2005-09-07 21:19:27 cla Exp $
+* $Id: dim.h,v 1.3 2005-09-15 20:06:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,7 +26,10 @@
 
 #include <drvaccess.h>
 
+#define DIM_MODULEVERSION 0x1000
+
 /* prototypes */
+APIRET APIENTRY DimVerifyVersion( ULONG ulVersion);
 BOOL APIENTRY DimIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
 HFILE APIENTRY DimOpenDriver( PSZ pszDriverName);

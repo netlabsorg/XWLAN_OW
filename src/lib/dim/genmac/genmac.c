@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.5 2005-09-15 19:22:52 cla Exp $
+* $Id: genmac.c,v 1.6 2005-09-15 20:06:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -195,6 +195,15 @@ do
    } while (FALSE);
 
 return usResult;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
+{
+return ( ulVersion == DIM_MODULEVERSION) ?
+          NO_ERROR : 
+          ERROR_INVALID_FUNCTION;
 }
 
 // --------------------------------------------------------------------------
