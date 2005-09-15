@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.4 2005-09-07 21:19:27 cla Exp $
+* $Id: genmac.c,v 1.5 2005-09-15 19:22:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -551,7 +551,7 @@ do
          switch (ped->usExcludeUnencrypted)
             {
             default:
-            case WLAN_FILTER_EXCLUENONE:
+            case WLAN_FILTER_EXCLUDENONE:
                ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
                break;
    

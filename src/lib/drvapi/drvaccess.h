@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.7 2005-09-07 21:19:29 cla Exp $
+* $Id: drvaccess.h,v 1.8 2005-09-15 19:22:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -139,7 +139,7 @@ typedef struct _ENCRYPTIONDATA {
 #define WLAN_ENC_TYPELIST { "-", "WEP64", "WEP128"}
 
 /* values for ENCRYPTIONDATA.usExcludeUnencrypted */
-#define WLAN_FILTER_EXCLUENONE    0
+#define WLAN_FILTER_EXCLUDENONE   0
 #define WLAN_FILTER_EXCLUDEUNENC  1
 
 /* values for ENCRYPTIONDATA.usAuthType */
