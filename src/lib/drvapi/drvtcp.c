@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.23 2005-09-02 19:47:02 cla Exp $
+* $Id: drvtcp.c,v 1.24 2005-09-16 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -168,7 +168,6 @@ DosEnterCritSec();
 fIsInitialized = (ulUsedCount > 0);
 DosExitCritSec();
 return fIsInitialized;
-
 }
 
 // --------------------------------------------------------------------------
@@ -204,6 +203,60 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static ULONG _getInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode)
+{
+         ULONG          ulItem = 0;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         struct sockaddr_in sa_in;
+         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
+
+do
+   {
+   // checkparms
+   if (ulInterface > 9)
+      break;
+
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get interface address
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
+   if (rc != 0)
+      break;
+
+   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+   ulItem = psa_in->sin_addr.s_addr;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
+
+return ulItem;
+}
+
+// --------------------------------------------------------------------------
+
+static PSZ _getInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
+{
+return WLanGetAscIpLabel( _getInterfaceAddressItem( ulInterface, ulRequestCode));
 }
 
 // --------------------------------------------------------------------------
@@ -439,55 +492,6 @@ do
 return fResult;
 }
 
-// --------------------------------------------------------------------------
-
-static ULONG _getInterfaceItem( ULONG ulInterface, ULONG ulRequestCode)
-{
-         ULONG          ulItem = 0;
-         APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
-         struct sockaddr_in sa_in;
-         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
-
-do
-   {
-   // checkparms
-   if (ulInterface > 9)
-      break;
-
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      {
-      rc = ERROR_INVALID_FUNCTION;
-      break;
-      }
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface address
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
-   ulItem = psa_in->sin_addr.s_addr;
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-return ulItem;
-}
 // --------------------------------------------------------------------------
 
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface)
@@ -863,9 +867,6 @@ return fResult;
 APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
          PSZ            pszAddr;
 
 do
@@ -884,21 +885,8 @@ do
       break;
       }
 
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, SIOCGIFADDR , (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
-   pszAddr = WLanGetAscIpLabel( psa_in->sin_addr.s_addr);
+   // determine adddress
+   pszAddr = _getInterfaceAddressItemLabel( ulInterface, SIOCGIFADDR);
 
    // check buffer, hand over result
    if (strlen( pszAddr) + 1 > ulBuflen)
@@ -911,10 +899,6 @@ do
 
    } while (FALSE);
 
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
 return rc;
 }
 
@@ -923,9 +907,6 @@ return rc;
 APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
          PSZ            pszAddr;
 
 do
@@ -944,21 +925,8 @@ do
       break;
       }
 
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, SIOCGIFNETMASK, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
-   pszAddr = WLanGetAscIpLabel( psa_in->sin_addr.s_addr);
+   // determine netmask
+   pszAddr = _getInterfaceAddressItemLabel( ulInterface, SIOCGIFNETMASK);
 
    // check buffer, hand over result
    if (strlen( pszAddr) + 1 > ulBuflen)
@@ -969,10 +937,6 @@ do
    strcpy( pszBuffer, pszAddr);
 
    } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
 
 return rc;
 }
@@ -997,8 +961,8 @@ do
    *pulConflictingInterface = -1;
 
    // determine net part of address of interface to check
-   ulNetAddress = _getInterfaceItem( ulInterface, SIOCGIFADDR) &
-                  _getInterfaceItem( ulInterface, SIOCGIFNETMASK);
+   ulNetAddress = _getInterfaceAddressItem( ulInterface, SIOCGIFADDR) &
+                  _getInterfaceAddressItem( ulInterface, SIOCGIFNETMASK);
 
    // don't check for an inactive address
    if (!ulNetAddress)
@@ -1016,8 +980,8 @@ do
          continue;
 
       // determine net address part for interface to check
-      ulCheckNetAddress = _getInterfaceItem( i, SIOCGIFADDR) &
-                          _getInterfaceItem( i, SIOCGIFNETMASK);
+      ulCheckNetAddress = _getInterfaceAddressItem( i, SIOCGIFADDR) &
+                          _getInterfaceAddressItem( i, SIOCGIFNETMASK);
 
       // don't check unconfigured interfaces
       if (!ulCheckNetAddress)
