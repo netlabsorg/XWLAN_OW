@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.24 2005-09-16 20:16:11 cla Exp $
+* $Id: drvtcp.c,v 1.25 2005-09-16 20:51:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -219,14 +219,6 @@ static ULONG _getInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode)
 
 do
    {
-   // checkparms
-   if (ulInterface > 9)
-      break;
-
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    // get socket
    sock_init();
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
@@ -257,6 +249,65 @@ return ulItem;
 static PSZ _getInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
 {
 return WLanGetAscIpLabel( _getInterfaceAddressItem( ulInterface, ulRequestCode));
+}
+
+// --------------------------------------------------------------------------
+
+static USHORT _maintainInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
+{
+         USHORT         usFlags = 0;
+         APIRET         rc = NO_ERROR;
+
+         ULONG          ulRequestCode;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+
+do
+   {
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // check action
+   ulRequestCode = (usNewFlags) ?
+                      SIOCSIFFLAGS :
+                      SIOCGIFFLAGS;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
+   if (rc != 0)
+      break;
+
+   // return the flags set
+   usFlags = (usNewFlags) ?
+                usNewFlags :
+                ifreq.ifr_flags;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
+
+return usFlags;
+}
+
+// --------------------------------------------------------------------------
+
+static USHORT _getInterfaceFlags( ULONG ulInterface)
+{
+return _maintainInterfaceFlags( ulInterface, 0);
+}
+
+// --------------------------------------------------------------------------
+
+static USHORT _setInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
+{
+return _maintainInterfaceFlags( ulInterface, usNewFlags);
 }
 
 // --------------------------------------------------------------------------
@@ -569,11 +620,8 @@ return fResult;
 
 BOOL WLanIsIpInterfaceUp( ULONG ulInterface)
 {
-
          BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
+         USHORT         usFlags;
 
 do
    {
@@ -585,27 +633,15 @@ do
    if (!_isApiInterfaceInitialized())
       break;
 
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
+   // get interface flags
+   usFlags = _getInterfaceFlags( ulInterface);
+   if (!usFlags)
       break;
 
    // interface is available
-   fResult = ((ifreq.ifr_flags & IFF_UP) == IFF_UP);
+   fResult = ((usFlags & IFF_UP) == IFF_UP);
 
    } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
 
 return fResult;
 }
