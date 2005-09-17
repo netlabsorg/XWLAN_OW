@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.98 2005-09-07 21:19:24 cla Exp $
+* $Id: client.c,v 1.99 2005-09-17 17:16:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -791,6 +791,9 @@ if (rc == NO_ERROR)
          DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
          }
       }
+
+   // disable radio
+   WLanEnableRadio( pcd->hfileDriver, FALSE);
 
    pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
    }
