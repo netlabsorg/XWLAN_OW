@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.11 2005-09-17 17:10:49 cla Exp $
+* $Id: genmac.c,v 1.12 2005-09-17 17:53:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,10 @@
 * License for more details.
 *
 ****************************************************************************/
+
+
+#define COMPILE_FAKEDRIVERNAME    1
+#define COMPILE_FAKEDRIVERVERSION 1
 
 #pragma strings(readonly)
 
@@ -58,7 +62,9 @@ static   ENCRYPTIONDATA edCached;
 static   fConnectionDataCacheInitialized = FALSE;
 static   BOOL           fRadioDisabled = FALSE;
 
-// --------------------------------------------------------------------------
+static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
+
+// ##########################################################################
 
 #define OIDGET(h,i,d) _oidGet( h, i, &d, sizeof( d))
 static APIRET _oidGet( HFILE hfileDriver, ULONG ulOid, PVOID pvData, ULONG ulDataLen)
@@ -200,12 +206,17 @@ do
          break;
       }
 
+   // save handle of currently used driver, so that
+   // DimQueryDriverTitle can somewhat safely determine
+   // which driver is used for a connection
+   hfileDriverUsed = hfileDriver;
+
    } while (FALSE);
 
 return usResult;
 }
 
-// --------------------------------------------------------------------------
+// ##########################################################################
 
 APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
 {
@@ -370,6 +381,7 @@ return hfile;
 APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
 {
          APIRET         rc = NO_ERROR;
+         ULONG          ulVersion;
 
 do
    {
@@ -381,9 +393,17 @@ do
       }
    memset( pdrd, 0, sizeof( DRIVERREVDATA));
 
-   // TODO : query version of genmac with OID_PRIVATE_WRAPPER_DRIVER_VERSION
-   pdrd->usMajorRev = 1;
-   pdrd->usMinorRev = 0;
+   // determine driver version
+#if COMPILE_FAKEDRIVERVERSION
+   pdrd->usMajorRev = 0;
+   pdrd->usMinorRev = 99;
+#else
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_VERSION, ulVersion); 
+   if (rc != NO_ERROR)
+      break;
+   pdrd->usMajorRev = SHORT1FROMMP( ulVersion);
+   pdrd->usMinorRev = SHORT2FROMMP( ulVersion); 
+#endif
 
    // return data
    // .. TODO : CAP queries
@@ -652,7 +672,8 @@ do
       break;
 
 
-   // TODO !!! DON'T KNOW HOW TO HANDLE pcd->usCreateNetwork;                           
+   // TODO: Don't know how to handle pcd->usCreateNetwork
+   // Win drivers seem to have to handle that automatically
 
    } while (FALSE);
 
@@ -723,6 +744,7 @@ APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, U
 {
          APIRET         rc = NO_ERROR;
          CHAR           szValue[ 1024];
+         HFILE          hfileDriver = WLAN_NODRIVER;
 
 do
    {
@@ -734,8 +756,23 @@ do
       break;
       }
 
+#if COMPILE_FAKEDRIVERNAME
    // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_DRIVER_VERSION
    sprintf( szValue, "GenMac windows driver %s", pszDriverName);
+#else
+
+   // open the driver
+   hfileDriver = DimOpenDriver( pszDriverName);
+   if (hfileDriver == WLAN_NODRIVER)
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_NAME, szValue);
+   if (rc != NO_ERROR)
+      break;
+#endif
 
    // check buffer
    if (strlen( szValue) + 1 > ulBuflen)
@@ -750,6 +787,14 @@ do
    } while (FALSE);
 
 // cleanup
+
+#if !COMPILE_FAKEDRIVERNAME
+// close the driver only if it is not the
+// driver handling an open connection
+if (hfileDriverUsed != hfileDriver)
+   DimCloseDriver( hfileDriver);
+#endif
+
 return rc;
 }
 // --------------------------------------------------------------------------
