@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.25 2005-09-16 20:51:11 cla Exp $
+* $Id: drvtcp.c,v 1.26 2005-09-17 14:39:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -59,6 +59,20 @@
 #define PROTOCOL_IP               0
 #define PROTOCOL_TCP              6
 #define PROTOCOL_UDP             22
+
+// flags=3c2a<BROADCAST,LOOPBACK,NOTRAILERS,DEFMTU,MULTICAST,BRIDGE,SNAP>
+#define IFFLAGS_UNUSED                 /* 0x3c2a */ \
+        (IFF_BRIDGE | IFF_SNAP |       /* 0x3000 */ \
+         IFF_DEFMTU | IFF_MULTICAST |  /* 0x0c00 */ \
+         IFF_NOTRAILERS |              /* 0x0020 */ \
+         IFF_LOOPBACK | IFF_BROADCAST) /* 0x000a */ \
+
+// flags=bc62<BROADCAST,NOTRAILERS,RUNNING,DEFMTU,MULTICAST,BRIDGE,SNAP,LOOPBRD>
+#define IFFLAGS_DELETED                        /* 0xbc62 */ \
+        (IFF_BRIDGE | IFF_SNAP | IFF_LOOPBRD | /* 0xb000 */ \
+         IFF_DEFMTU | IFF_MULTICAST |          /* 0x0c00 */ \
+         IFF_RUNNING | IFF_NOTRAILERS |        /* 0x0060 */ \
+         IFF_BROADCAST)                        /* 0x000a */ \
 
 #include <drvapi.h>
 
@@ -1039,17 +1053,17 @@ return rc;
 // --------------------------------------------------------------------------
 
 APIRET WLanIpApiInitialize( VOID)
-
 {
          APIRET         rc = NO_ERROR;
+         ULONG          i;
+
          CHAR           szError[ 32];
+         USHORT         usFlags;
 
 DosEnterCritSec();
 
 do
    {
-
-
    if (ulUsedCount)
       {
       // already in use, just increase count
@@ -1071,6 +1085,27 @@ do
 
    // we're done
    ulUsedCount++;
+   DosExitCritSec();
+
+   // loop through all interfaces and find unconfigured ones,
+   // which may cause DHCP client to fail:
+   // due to a bug all interfaces below that one issuing the 
+   // DHCP request must be condifured at least once
+   for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
+      {
+      usFlags = _getInterfaceFlags( i);
+      if (usFlags == IFFLAGS_UNUSED)
+         {
+         // just setting the flags doesnt work, so
+         // configure the interface and delete it
+
+         // configure interface
+         _executeCommand( "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255", i);
+
+         // delete interface
+         _executeCommand( "ifconfig lan%u delete", i);
+         }
+      }
 
    } while (FALSE);
 
