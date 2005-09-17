@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.9 2005-09-17 16:10:14 cla Exp $
+* $Id: genmac.c,v 1.10 2005-09-17 16:44:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,6 +51,12 @@ static   PSZ            pszDriverNameMask    = "WRND32%u$";
 
 #define NDIS_802_11_CONNECTED    0x4001000b
 #define NDIS_802_11_DISCONNECTED 0x4001000c
+
+// cache connection data here for radio reenable
+static   CONNECTIONDATA cdCached;
+static   ENCRYPTIONDATA edCached;
+static   fConnectionDataCacheInitialized = FALSE;
+static   BOOL           fRadioDisabled = FALSE;
 
 // --------------------------------------------------------------------------
 
@@ -188,7 +194,9 @@ do
 
       default:
       case NDIS_802_11_DISCONNECTED:
-         usResult = WLAN_STATUS_SEARCHING;
+         usResult = (fRadioDisabled) ?
+                    WLAN_STATUS_DISABLED :
+                    WLAN_STATUS_SEARCHING;
          break;
       }
 
@@ -373,19 +381,18 @@ do
       }
    memset( pdrd, 0, sizeof( DRIVERREVDATA));
 
-   // return data ... TODO : versioning
-   // OID_GEN_DRIVER_VERSION
-   // OID_GEN_VENDOR_DRIVER_VERSION
+   // TODO : query version of genmac with OID_PRIVATE_WRAPPER_DRIVER_VERSION
    pdrd->usMajorRev = 1;
    pdrd->usMinorRev = 0;
 
    // return data
    // .. TODO : CAP queries
    // -> OID_802_11_TX_POWER_LEVEL ge/set, returns NDIS_STATUS_NOT_SUPPORTED on error
-   pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL |
-                          WLAN_CAP_ENCRYPTION |
-                          WLAN_CAP_INF_SIGNAL |
-                          WLAN_CAP_INF_CONFIG |
+   pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL    |
+                          WLAN_CAP_ENCRYPTION    |
+                          WLAN_CAP_INF_SIGNAL    |
+                          WLAN_CAP_INF_CONFIG    |
+                          WLAN_CAP_RADIO_CONTROL | /* implemented by this DIM ! */
                           WLAN_CAP_SET_CONFIG;
 
    } while (FALSE);
@@ -640,7 +647,16 @@ do
    if (rc != NO_ERROR)
       break;
 
+
    // TODO !!! DON'T KNOW HOW TO HANDLE pcd->usCreateNetwork;                           
+
+   // save this data to the cache to allow reenable radio
+   memcpy( &cdCached, pcd, sizeof( CONNECTIONDATA));
+   if (ped)
+      memcpy( &edCached, ped, sizeof( ENCRYPTIONDATA));
+   else                       
+      memset( &edCached, 0, sizeof( ENCRYPTIONDATA));
+   fConnectionDataCacheInitialized = TRUE;
 
    } while (FALSE);
 
@@ -652,8 +668,44 @@ return rc;
 APIRET _Export APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable)
 {
          APIRET         rc = NO_ERROR;
-// return _putDriverData( hfileDriver, NULL, 0, CAT_ORINOCO, (fEnable) ? FNC_RADIO_ON : FNC_RADIO_OFF);
-rc = ERROR_INVALID_FUNCTION;
+         ULONG          ulLinkStatus;
+         ULONG          ulMode;
+         BOOL           fDummy;
+
+do
+   {
+   // get link information
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_LINKSTATUS, ulLinkStatus);
+   if (rc != NO_ERROR)
+      break;
+
+   // don't take action if not necessary
+   if ((fEnable) && (ulLinkStatus == NDIS_802_11_CONNECTED))
+      break;
+
+   if (fEnable)
+      {
+      // for reenabling the radio we need the 
+      // cached data from previous connection setup
+      if (!fConnectionDataCacheInitialized)
+         {
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+         }
+
+      // just reissue the connect
+      rc = DimSetupConnection( hfileDriver, &cdCached, &edCached);
+      fRadioDisabled = FALSE;
+      }
+   else
+      {
+      // just disconnect (fDummy used to keep the macro satisfied)
+      rc = OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
+      fRadioDisabled = TRUE;
+      }
+
+   } while (FALSE);
+
 return rc;
 }
 
@@ -674,7 +726,7 @@ do
       break;
       }
 
-   // TODO: ioctl to driver
+   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_DRIVER_VERSION
    sprintf( szValue, "GenMac windows driver %s", pszDriverName);
 
    // check buffer
@@ -698,4 +750,4 @@ APIRET _Export APIENTRY DimCloseDriver( HFILE hfileDriver)
 {
 return DosClose( hfileDriver);
 }
-     
+       
