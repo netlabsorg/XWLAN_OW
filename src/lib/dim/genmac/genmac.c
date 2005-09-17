@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.10 2005-09-17 16:44:40 cla Exp $
+* $Id: genmac.c,v 1.11 2005-09-17 17:10:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -498,7 +498,6 @@ APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA p
          APIRET         rc = NO_ERROR;
          ULONG          i;
 
-
          ULONG          ulMode;
          ULONG          ulPrivacyFilter;
          ULONG          ulAuthenticationMode;
@@ -518,6 +517,11 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
+
+   // if radio is disabled, don't setup connection
+   // (data is cached below)
+   if (fRadioDisabled)
+      break;
 
    // set infrastructure mode
 
@@ -650,15 +654,19 @@ do
 
    // TODO !!! DON'T KNOW HOW TO HANDLE pcd->usCreateNetwork;                           
 
-   // save this data to the cache to allow reenable radio
+   } while (FALSE);
+
+
+// save connection data to the cache to allow reenable radio
+if (pcd)
+   {
    memcpy( &cdCached, pcd, sizeof( CONNECTIONDATA));
    if (ped)
       memcpy( &edCached, ped, sizeof( ENCRYPTIONDATA));
    else                       
       memset( &edCached, 0, sizeof( ENCRYPTIONDATA));
    fConnectionDataCacheInitialized = TRUE;
-
-   } while (FALSE);
+   }
 
 return rc;
 }
@@ -694,8 +702,8 @@ do
          }
 
       // just reissue the connect
+      fRadioDisabled = FALSE;  // this first !!!
       rc = DimSetupConnection( hfileDriver, &cdCached, &edCached);
-      fRadioDisabled = FALSE;
       }
    else
       {
