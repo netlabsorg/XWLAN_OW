@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.8 2005-09-17 15:28:00 cla Exp $
+* $Id: genmac.c,v 1.9 2005-09-17 16:10:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -214,8 +214,6 @@ BOOL _Export APIENTRY DimIsDriverSupported( PSZ pszDriverName)
          ULONG          i;
          CHAR           szDriverName[ 20];
 
-FUNCENTER;
-
 do
    {
    // error if none found
@@ -239,7 +237,6 @@ do
 
    } while (FALSE);
 
-FUNCEXIT;
 return fResult;
 }
 
@@ -256,8 +253,6 @@ APIRET _Export APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDri
 
          HFILE          hfile = WLAN_NODRIVER;
 
-
-FUNCENTER;
 
 do
    {
@@ -308,7 +303,6 @@ do
 
    } while (FALSE);
 
-FUNCEXITRC;
 return rc;
 }
 
@@ -322,8 +316,6 @@ HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
          HFILE          hfile = WLAN_NODRIVER;
          ULONG          ulAction;
          ULONG          ulNdisType;
-
-FUNCENTER;
 
 do
    {
@@ -360,10 +352,8 @@ if (rc != NO_ERROR)
    // threads !
    hfile = WLAN_NODRIVER;
 
-// DPRINTF(( __FUNCNAME__": error opening driver, rc=%u\n", rc));
    }
 
-FUNCEXIT;
 return hfile;
 }
 
@@ -410,8 +400,6 @@ APIRET _Export APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
          APIRET         rc = NO_ERROR;
          NDIS_802_11_SSID ssid;
 
-FUNCENTER;
-
 do
    {
    // check parms
@@ -437,7 +425,6 @@ do
 
    } while (FALSE);
 
-FUNCEXITRC;
 return rc;
 }
 
@@ -448,8 +435,6 @@ APIRET _Export APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
          APIRET         rc = NO_ERROR;
          LONG           lSignalLevel; // in dBm
          ULONG          ulLinkSpeed;
-
-FUNCENTER;
 
 do
    {
@@ -496,7 +481,6 @@ do
 
    } while (FALSE);
 
-FUNCEXITRC;
 return rc;
 }
 
@@ -519,8 +503,6 @@ APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA p
 
          NDIS_802_11_SSID ssid;
 
-FUNCENTER;
-
 do
    {
    // check parms
@@ -531,8 +513,11 @@ do
       }
 
    // set infrastructure mode
-   // NOTE: delete all keys set by OID_802_11_ADD_WEP and OID_802_11_ADD_KEY
-   // when setting the mode !
+
+   // TODO: according to the docs it is required 
+   // to delete all keys set by OID_802_11_ADD_WEP 
+   // and OID_802_11_ADD_KEY when setting the mode !
+
    switch (WLAN_STATIONMODE_BSS)
       {
       default:
@@ -659,7 +644,6 @@ do
 
    } while (FALSE);
 
-FUNCEXITRC;
 return rc;
 }
 
