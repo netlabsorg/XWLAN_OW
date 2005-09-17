@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.6 2005-09-15 20:06:13 cla Exp $
+* $Id: genmac.c,v 1.7 2005-09-17 14:51:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -171,7 +171,7 @@ do
    switch (ulLinkStatus)
       {
       case NDIS_802_11_CONNECTED:
-         rc = OIDSET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
+         rc = OIDGET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
          if (rc != NO_ERROR)
             break;
          switch (ulMode)
