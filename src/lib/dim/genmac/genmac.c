@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.7 2005-09-17 14:51:16 cla Exp $
+* $Id: genmac.c,v 1.8 2005-09-17 15:28:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,7 +58,7 @@ static   PSZ            pszDriverNameMask    = "WRND32%u$";
 static APIRET _oidGet( HFILE hfileDriver, ULONG ulOid, PVOID pvData, ULONG ulDataLen)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          aulParms[ 10];
+         ULONG          aulParms[ 4];
          ULONG          ulParmLen;
 
 do
@@ -101,7 +101,7 @@ return rc;
 static APIRET _oidSet( HFILE hfileDriver, ULONG ulOid, PVOID pvData, ULONG ulDataLen)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          aulParms[ 10];
+         ULONG          aulParms[ 4];
          ULONG          ulParmLen;
          ULONG          ulValue;
 
