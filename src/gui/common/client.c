@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.99 2005-09-17 17:16:28 cla Exp $
+* $Id: client.c,v 1.100 2005-09-18 17:45:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -1114,7 +1114,9 @@ do
             WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
 
          // retrieve IP interface for new driver, if already stored
-         pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName);
+         pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName,
+                                                                pcd->hfileDriver,
+                                                                NULL);
 
          // activate current profile (may be different to last time this driver was in access)
          pcd->szConfiguredProfileName[ 0] = 0;
@@ -1563,6 +1565,11 @@ do
       }
 
 // printf( "WLanOpenDriver %s 0x%08x, rc=%u\n", pcd->pd.szDriverName, pcd->hfileDriver, rc);
+
+   // make sure to determine IP interface from driver
+   pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName,
+                                                          pcd->hfileDriver,
+                                                          NULL);
 
    // check capabilities
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
@@ -2791,9 +2798,11 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName)
+ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName, HFILE hfileDriver,
+                                     PBOOL pfFromDriver)
 {
          ULONG          ulIpInterface = 7;
+         APIRET         rc = NO_ERROR;
          CHAR           szIniKey[ 64];
          CHAR           szIniValue[ 10];
 do
@@ -2802,6 +2811,19 @@ do
    if ((!pszDriverName) ||
        (!*pszDriverName))
       break;
+
+   // initialize
+   if (pfFromDriver)
+      *pfFromDriver = FALSE;
+
+   // try to get the interface from driver
+   rc = WLanQueryIpInterface( hfileDriver, &ulIpInterface);
+   if (rc == NO_ERROR)
+      {
+      if (pfFromDriver)
+         *pfFromDriver = TRUE;
+      break;
+      }
 
    // retrieve IP interface for new driver, if already stored
    sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pszDriverName);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.34 2005-09-07 21:45:03 cla Exp $
+* $Id: propertiesdlg.c,v 1.35 2005-09-18 17:45:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -190,6 +190,68 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
+static VOID _getDriverInfo( PPROPERTIESDLGDATA  psdd, PSZ pszDriverName,
+                            PDRIVERREVDATA pdrd, PBOOL pfNewDriver)
+{
+         HFILE          hfileDriver = WLAN_NODRIVER;
+         BOOL           fNewDriver = FALSE;
+         ULONG          ulIpInterface = 7;
+         BOOL           fQueriedFromDriver = FALSE;
+do
+   {
+   // check parms
+   if ((!psdd)                ||
+       (!pszDriverName)       ||
+       (!*pszDriverName))
+      break;
+
+   // initialize
+   if (pdrd)
+      memset( pdrd, 0, sizeof( DRIVERREVDATA));
+
+   // make sure to not open the currently used drivers
+   fNewDriver = strcmp( pszDriverName, psdd->pd.szDriverName);
+   if (fNewDriver)
+      {
+      hfileDriver = WLanOpenDriver( pszDriverName);
+      if (hfileDriver == WLAN_NODRIVER)
+         break;
+      }
+   else
+      hfileDriver = psdd->pcd->hfileDriver;
+
+   // now get the info
+   if (pdrd)
+      WLanGetDriverInfo( hfileDriver, pdrd);
+   ulIpInterface = ClientGetIpInferfaceForDriver( pszDriverName, 
+                                                  hfileDriver,
+                                                  &fQueriedFromDriver);
+
+   // modify selection of the interface listbox
+   // and make it changable
+   if (hwndPageTcpip)
+      {
+      SETSELECTION( hwndPageTcpip, IDCBX_IPINTERFACE, ulIpInterface);
+      ENABLEWINDOW( hwndPageTcpip, IDGRP_TCPIPSELECT, !fQueriedFromDriver);
+      ENABLEWINDOW( hwndPageTcpip, IDTXT_IPINTERFACE, !fQueriedFromDriver);
+      ENABLEWINDOW( hwndPageTcpip, IDCBX_IPINTERFACE, !fQueriedFromDriver);
+      SHOWWINDOW( hwndPageTcpip, IDTXT_IPWARNING, !fQueriedFromDriver);
+      }
+
+   // hand over driver flag
+   if (pfNewDriver)
+      *pfNewDriver = fNewDriver;
+
+   } while (FALSE);
+
+// clanup
+if ((fNewDriver) && (hfileDriver != WLAN_NODRIVER))
+   WLanCloseDriver( hfileDriver);
+return;
+}
+
+// --------------------------------------------------------------------------
+
 static VOID _initGuiControls( HWND hwnd, PVOID pvData)
 {
          PPROPERTIESDLGDATA  psdd = pvData;
@@ -221,11 +283,15 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      _setupInterfaceListbox( hwnd, IDCBX_IPINTERFACE);
-
       // store hwnd of this window, as we need to modify the selection
       // in that listbox when the driver is changed
       hwndPageTcpip = hwnd;
+
+      // fill listbox
+      _setupInterfaceListbox( hwnd, IDCBX_IPINTERFACE);
+
+      // determine driver interface
+      _getDriverInfo( psdd, psdd->pd.szDriverName, NULL, NULL);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -327,7 +393,10 @@ switch( SHORT1FROMMP( mp1))
                   CHAR           szText[ _MAX_PATH];
                   HFILE          hfileDriver;
                   HEV            hevDriverAccess;
-                  BOOL           fCurrentDriver = FALSE;
+                  ULONG          ulIpInterface;
+                  BOOL           fQueriedFromDriver;
+                  BOOL           fNewDriver = FALSE;
+
 
          // get current selected drivername
          ulItem = QUERYSELECTION( hwnd, IDCBX_DRVSELECT, LIT_FIRST);
@@ -336,19 +405,8 @@ switch( SHORT1FROMMP( mp1))
             break;
 
          // determine driver info
-         memset( &drd, 0, sizeof( drd));
-         fCurrentDriver = !strcmp( pszDriverName, psdd->pd.szDriverName);
-         if (fCurrentDriver)
-            WLanGetDriverInfo( psdd->pcd->hfileDriver, &drd);
-         else
-            {
-            hfileDriver = WLanOpenDriver( pszDriverName);
-            if (hfileDriver != WLAN_NODRIVER)
-               {
-               WLanGetDriverInfo( hfileDriver, &drd);
-               WLanCloseDriver( hfileDriver);
-               }
-            }
+         _getDriverInfo( psdd, pszDriverName,
+                         &drd, &fNewDriver);
 
          // assemble version info
          sprintf( szText, "%s  V%u.%02u", pszDriverName, drd.usMajorRev, drd.usMinorRev);
@@ -379,12 +437,9 @@ switch( SHORT1FROMMP( mp1))
          SETTEXTVALUE( hwnd, IDSTA_DEVCAP, szText);
 
          // store name of new driver for to be accessed on close of the notebook
-         psdd->fDriverChanged = !fCurrentDriver;
+         psdd->fDriverChanged = fNewDriver;
          strcpy( psdd->szNewDriverName, (psdd->fDriverChanged) ? pszDriverName : "");
 
-         // modify selection of the interface listbox
-         if (hwndPageTcpip)
-            SETSELECTION( hwndPageTcpip, IDCBX_IPINTERFACE, ClientGetIpInferfaceForDriver( pszDriverName));
          }
       break; // case IDCBX_DRVSELECT:
 
@@ -658,7 +713,7 @@ do
    // backup old interface
    ulIpInterfaceTmp = psdd->pd.ulIpInterface;
 
-   // backup old status bitmap fileliist
+   // backup old status bitmap filelist
    memcpy( &sbflTmp, &psdd->pd.sbfl, sizeof( sbflTmp));
 
    // load title of help panel
