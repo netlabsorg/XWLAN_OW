@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.9 2005-09-18 12:30:17 cla Exp $
+* $Id: drvaccess.h,v 1.10 2005-09-18 17:37:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,9 @@
 
 /* return value of WLanOpenDriver */
 #define WLAN_NODRIVER (ULONG) -1
+
+/* uknown IP interface number where it cannot be determined */
+#define WLAN_UNKNOWNIPINTERFACE (ULONG) -1
 
 
 /* some maxlen values */
@@ -202,7 +205,7 @@ APIRET APIENTRY WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
 APIRET APIENTRY WLanQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver);
 
-#endif // DIM_H
+#endif // ! DIM_H
 
 #endif // DRVACCESS_H
 

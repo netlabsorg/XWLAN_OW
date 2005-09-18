@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.4 2005-09-18 12:30:16 cla Exp $
+* $Id: genprism.c,v 1.5 2005-09-18 17:37:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -197,6 +197,10 @@ do
             pdc = &pdl->adc[ pdl->ulDriverCount];
             strncpy( pdc->szDriverName, *ppszDriver, MIN( WLAN_DRVNAME_MAXLEN, strlen( *ppszDriver)));
             DimQueryDriverTitle( *ppszDriver, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
+
+            // with this driver the IP interface cannot be queried
+            pdc->ulIpInterface = WLAN_UNKNOWNIPINTERFACE;
+
             pdl->ulDriverCount++;
             }
          (*pulDriverCount)++;

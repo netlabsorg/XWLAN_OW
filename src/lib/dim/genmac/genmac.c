@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.13 2005-09-18 12:30:15 cla Exp $
+* $Id: genmac.c,v 1.14 2005-09-18 17:37:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -303,6 +303,7 @@ do
          pdc = &pdl->adc[ pdl->ulDriverCount];
          strncpy( pdc->szDriverName, szDriverName, MIN( WLAN_DRVNAME_MAXLEN, strlen( szDriverName)));
          DimQueryDriverTitle( szDriverName, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
+         DimQueryIpInterface( hfile, pdc->ulIpInterface);
          pdl->ulDriverCount++;
          }
       (*pulDriverCount)++;
@@ -801,7 +802,29 @@ return rc;
 
 APIRET _Export APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface)
 {
-return ERROR_INVALID_FUNCTION;
+         APIRET         rc = NO_ERROR;
+         ULONG          ulIpInterface = WLAN_UNKNOWNIPINTERFACE;
+do
+   {
+   // check parms
+   if (!pulInterface)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get IP interface number
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_LANNUMBER, ulIpInterface);
+   if (rc != NO_ERROR)
+      break;
+
+   // hand over result
+   *pulInterface = ulIpInterface;
+
+
+   } while (FALSE);
+
+return rc;
 }
 
 // --------------------------------------------------------------------------
