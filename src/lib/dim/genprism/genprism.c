@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.3 2005-09-15 20:06:14 cla Exp $
+* $Id: genprism.c,v 1.4 2005-09-18 12:30:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -114,7 +114,7 @@ return rc;
 APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
 {
 return ( ulVersion == DIM_MODULEVERSION) ?
-          NO_ERROR : 
+          NO_ERROR :
           ERROR_INVALID_FUNCTION;
 }
 
@@ -221,102 +221,6 @@ do
    } while (FALSE);
 
 return rc;
-}
-
-// --------------------------------------------------------------------------
-
-HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-
-         HFILE          hfile = WLAN_NODRIVER;
-         ULONG          ulAction;
-
-do
-   {
-   // check parms
-   if ((!pszDriverName)  ||
-       (!*pszDriverName))
-      break;
-
-   // open driver
-   rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
-                 OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW,
-                 OPEN_SHARE_DENYNONE, NULL);
-   if (rc != NO_ERROR)
-      break;
-
-   } while (FALSE);
-
-if (rc != NO_ERROR)
-   {
-   // reset file handle to reserved value, as
-   // zero may be a valid file handle in second
-   // threads !
-   hfile = WLAN_NODRIVER;
-
-// DPRINTF(( __FUNCNAME__": error opening driver, rc=%u\n", rc));
-   }
-return hfile;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
-{
-return _getDriverData( hfileDriver, pdrd, sizeof( DRIVERREVDATA), CAT_ORINOCO, FNC_GET_DRV_REV);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET _Export APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
-{
-return _getDriverData( hfileDriver, psd, sizeof( SSIDDATA), CAT_ORINOCO, FNC_GET_SSID);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET _Export APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
-{
-return _getDriverData( hfileDriver, psd, sizeof( SIGNALDATA), CAT_ORINOCO, FNC_GET_SIGNAL);
-}
-
-
-// --------------------------------------------------------------------------
-
-APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
-{
-         APIRET         rc = NO_ERROR;
-
-do
-   {
-   // setup connection data
-   rc = _putDriverData( hfileDriver, pcd, sizeof( CONNECTIONDATA), CAT_ORINOCO, FNC_WRITE_CONNDATA);
-   if (rc != NO_ERROR)
-      break;
-
-
-   // encrpytion requested ?
-   if (ped)
-      {
-      // give up some time, otherwise driver may fail to set encrpytion data
-      DosSleep( 50);
-
-      // setup encrpytion data, if requested
-      rc = _putDriverData( hfileDriver, ped, sizeof( ENCRYPTIONDATA), CAT_ORINOCO, FNC_WRITE_ENCDATA);
-      }
-
-   } while (FALSE);
-
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET _Export APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable)
-{
-return _putDriverData( hfileDriver, NULL, 0, CAT_ORINOCO, (fEnable) ? FNC_RADIO_ON : FNC_RADIO_OFF);
 }
 
 // --------------------------------------------------------------------------
@@ -435,6 +339,110 @@ do
 // cleanup
 return rc;
 }
+
+// --------------------------------------------------------------------------
+
+HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         HFILE          hfile = WLAN_NODRIVER;
+         ULONG          ulAction;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName)  ||
+       (!*pszDriverName))
+      break;
+
+   // open driver
+   rc = DosOpen( pszDriverName, &hfile, &ulAction, 0, FILE_NORMAL,
+                 OPEN_ACTION_OPEN_IF_EXISTS | OPEN_ACTION_FAIL_IF_NEW,
+                 OPEN_SHARE_DENYNONE, NULL);
+   if (rc != NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+if (rc != NO_ERROR)
+   {
+   // reset file handle to reserved value, as
+   // zero may be a valid file handle in second
+   // threads !
+   hfile = WLAN_NODRIVER;
+
+// DPRINTF(( __FUNCNAME__": error opening driver, rc=%u\n", rc));
+   }
+return hfile;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
+{
+return _getDriverData( hfileDriver, pdrd, sizeof( DRIVERREVDATA), CAT_ORINOCO, FNC_GET_DRV_REV);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
+{
+return _getDriverData( hfileDriver, psd, sizeof( SSIDDATA), CAT_ORINOCO, FNC_GET_SSID);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
+{
+return _getDriverData( hfileDriver, psd, sizeof( SIGNALDATA), CAT_ORINOCO, FNC_GET_SIGNAL);
+}
+
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // setup connection data
+   rc = _putDriverData( hfileDriver, pcd, sizeof( CONNECTIONDATA), CAT_ORINOCO, FNC_WRITE_CONNDATA);
+   if (rc != NO_ERROR)
+      break;
+
+
+   // encrpytion requested ?
+   if (ped)
+      {
+      // give up some time, otherwise driver may fail to set encrpytion data
+      DosSleep( 50);
+
+      // setup encrpytion data, if requested
+      rc = _putDriverData( hfileDriver, ped, sizeof( ENCRYPTIONDATA), CAT_ORINOCO, FNC_WRITE_ENCDATA);
+      }
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable)
+{
+return _putDriverData( hfileDriver, NULL, 0, CAT_ORINOCO, (fEnable) ? FNC_RADIO_ON : FNC_RADIO_OFF);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface)
+{
+return ERROR_INVALID_FUNCTION;
+}
+
 // --------------------------------------------------------------------------
 
 APIRET _Export APIENTRY DimCloseDriver( HFILE hfileDriver)

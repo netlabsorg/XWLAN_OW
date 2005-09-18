@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.3 2005-09-15 20:06:13 cla Exp $
+* $Id: dim.h,v 1.4 2005-09-18 12:30:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,15 +30,18 @@
 
 /* prototypes */
 APIRET APIENTRY DimVerifyVersion( ULONG ulVersion);
+
 BOOL APIENTRY DimIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);
+APIRET APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+
 HFILE APIENTRY DimOpenDriver( PSZ pszDriverName);
 APIRET APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd);
 APIRET APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd);
 APIRET APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd);
 APIRET APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 APIRET APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable);
-APIRET APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY DimCloseDriver( HFILE hfileDriver);
 
 #endif // DIM_H

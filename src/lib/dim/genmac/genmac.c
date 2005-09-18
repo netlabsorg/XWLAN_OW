@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.12 2005-09-17 17:53:45 cla Exp $
+* $Id: genmac.c,v 1.13 2005-09-18 12:30:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -221,7 +221,7 @@ return usResult;
 APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
 {
 return ( ulVersion == DIM_MODULEVERSION) ?
-          NO_ERROR : 
+          NO_ERROR :
           ERROR_INVALID_FUNCTION;
 }
 
@@ -243,7 +243,7 @@ do
    for (i = 1; i < 10; i++)
       {
       // assemble name
-      sprintf( szDriverName, 
+      sprintf( szDriverName,
                (i == 1) ?
                   pszDriverDefaultName : pszDriverNameMask,
                i);
@@ -289,7 +289,7 @@ do
    for (i = 1; i < 10; i++)
       {
       // assemble name
-      sprintf( szDriverName, 
+      sprintf( szDriverName,
                (i == 1) ?
                   pszDriverDefaultName : pszDriverNameMask,
                i);
@@ -325,6 +325,65 @@ do
 return rc;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szValue[ 1024];
+         HFILE          hfileDriver = WLAN_NODRIVER;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+#if COMPILE_FAKEDRIVERNAME
+   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_DRIVER_VERSION
+   sprintf( szValue, "GenMac windows driver %s", pszDriverName);
+#else
+
+   // open the driver
+   hfileDriver = DimOpenDriver( pszDriverName);
+   if (hfileDriver == WLAN_NODRIVER)
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_NAME, szValue);
+   if (rc != NO_ERROR)
+      break;
+#endif
+
+   // check buffer
+   if (strlen( szValue) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szValue);
+
+   } while (FALSE);
+
+// cleanup
+
+#if !COMPILE_FAKEDRIVERNAME
+// close the driver only if it is not the
+// driver handling an open connection
+if (hfileDriverUsed != hfileDriver)
+   DimCloseDriver( hfileDriver);
+#endif
+
+return rc;
+}
 // --------------------------------------------------------------------------
 
 HFILE _Export APIENTRY DimOpenDriver( PSZ pszDriverName)
@@ -398,11 +457,11 @@ do
    pdrd->usMajorRev = 0;
    pdrd->usMinorRev = 99;
 #else
-   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_VERSION, ulVersion); 
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_VERSION, ulVersion);
    if (rc != NO_ERROR)
       break;
    pdrd->usMajorRev = SHORT1FROMMP( ulVersion);
-   pdrd->usMinorRev = SHORT2FROMMP( ulVersion); 
+   pdrd->usMinorRev = SHORT2FROMMP( ulVersion);
 #endif
 
    // return data
@@ -491,7 +550,7 @@ do
    //                                0                 190
    lSignalLevel += 200;
 
-   // scale to range between WLAN_QUAL_MINLEVEL and WLAN_QUAL_MAXLEVEL 
+   // scale to range between WLAN_QUAL_MINLEVEL and WLAN_QUAL_MAXLEVEL
    // range in:    0           95              190
    // range out:   0           30               60
    psd->usQuality = lSignalLevel * WLAN_QUAL_MAXLEVEL / 190;
@@ -545,8 +604,8 @@ do
 
    // set infrastructure mode
 
-   // TODO: according to the docs it is required 
-   // to delete all keys set by OID_802_11_ADD_WEP 
+   // TODO: according to the docs it is required
+   // to delete all keys set by OID_802_11_ADD_WEP
    // and OID_802_11_ADD_KEY when setting the mode !
 
    switch (WLAN_STATIONMODE_BSS)
@@ -579,7 +638,7 @@ do
             case WLAN_FILTER_EXCLUDENONE:
                ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
                break;
-   
+
             case WLAN_FILTER_EXCLUDEUNENC:
                ulPrivacyFilter = Ndis802_11PrivFilter8021xWEP;
                break;
@@ -631,7 +690,7 @@ do
             case WLAN_ENC_WEP64:
                ulKeyLength = 5;
                break;
- 
+
             case WLAN_ENC_WEP128:
                ulKeyLength = 13;
                break;
@@ -684,7 +743,7 @@ if (pcd)
    memcpy( &cdCached, pcd, sizeof( CONNECTIONDATA));
    if (ped)
       memcpy( &edCached, ped, sizeof( ENCRYPTIONDATA));
-   else                       
+   else
       memset( &edCached, 0, sizeof( ENCRYPTIONDATA));
    fConnectionDataCacheInitialized = TRUE;
    }
@@ -714,7 +773,7 @@ do
 
    if (fEnable)
       {
-      // for reenabling the radio we need the 
+      // for reenabling the radio we need the
       // cached data from previous connection setup
       if (!fConnectionDataCacheInitialized)
          {
@@ -740,67 +799,15 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+APIRET _Export APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface)
 {
-         APIRET         rc = NO_ERROR;
-         CHAR           szValue[ 1024];
-         HFILE          hfileDriver = WLAN_NODRIVER;
-
-do
-   {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-#if COMPILE_FAKEDRIVERNAME
-   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_DRIVER_VERSION
-   sprintf( szValue, "GenMac windows driver %s", pszDriverName);
-#else
-
-   // open the driver
-   hfileDriver = DimOpenDriver( pszDriverName);
-   if (hfileDriver == WLAN_NODRIVER)
-      {
-      rc = ERROR_FILE_NOT_FOUND;
-      break;
-      }
-
-   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_NAME, szValue);
-   if (rc != NO_ERROR)
-      break;
-#endif
-
-   // check buffer
-   if (strlen( szValue) + 1 > ulBuflen)
-      {
-      rc = ERROR_BUFFER_OVERFLOW;
-      break;
-      }
-
-   // hand over result
-   strcpy( pszBuffer, szValue);
-
-   } while (FALSE);
-
-// cleanup
-
-#if !COMPILE_FAKEDRIVERNAME
-// close the driver only if it is not the
-// driver handling an open connection
-if (hfileDriverUsed != hfileDriver)
-   DimCloseDriver( hfileDriver);
-#endif
-
-return rc;
+return ERROR_INVALID_FUNCTION;
 }
+
 // --------------------------------------------------------------------------
 
 APIRET _Export APIENTRY DimCloseDriver( HFILE hfileDriver)
 {
 return DosClose( hfileDriver);
 }
-       
+

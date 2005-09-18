@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.4 2005-09-15 20:06:14 cla Exp $
+* $Id: drvaccess.c,v 1.5 2005-09-18 12:30:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,25 +44,27 @@
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
 /* DimVerifyVersion          */ typedef APIRET APIENTRY (FNVV)    (ULONG ulVersion);
 /* DimQueryAvailableDrivers  */ typedef HFILE  APIENTRY (FNQAD)   (PDRIVERLIST pdl, PULONG pulDriverCount);
+/* DimQueryDriverTitle       */ typedef APIRET APIENTRY (FNQDT)   (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
 /* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName);
 /* DimGetDriverInfo          */ typedef APIRET APIENTRY (FNGDI)   (HFILE hfileDriver, PDRIVERREVDATA pdrd);
 /* DimGetSSIDInfo            */ typedef APIRET APIENTRY (FNGSSIDI)(HFILE hfileDriver, PSSIDDATA psd);
 /* DimGetSNRInfo             */ typedef APIRET APIENTRY (FNGSNRI) (HFILE hfileDriver, PSIGNALDATA psd);
 /* DimSetupConnection        */ typedef APIRET APIENTRY (FNPSC)   (HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 /* DimEnableRadio            */ typedef APIRET APIENTRY (FNER)    (HFILE hfileDriver, BOOL fEnable);
-/* DimQueryDriverTitle       */ typedef APIRET APIENTRY (FNQDT)   (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
+/* DimQueryIpInterface       */ typedef APIRET APIENTRY (FNQII)   (HFILE hfileDriver, PULONG pulInterface);
 /* DimCloseDriver            */ typedef APIRET APIENTRY (FNCD)    (HFILE hfileDriver);
 
 typedef FNIDS     *PFNIDS;
 typedef FNVV      *PFNVV;
 typedef FNQAD     *PFNQAD;
+typedef FNQDT     *PFNQDT;
 typedef FNOD      *PFNOD;
 typedef FNGDI     *PFNGDI;
 typedef FNGSSIDI  *PFNGSSIDI;
 typedef FNGSNRI   *PFNGSNRI;
 typedef FNPSC     *PFNSC;
 typedef FNER      *PFNER;
-typedef FNQDT     *PFNQDT;
+typedef FNQII     *PFNQII;
 typedef FNCD      *PFNCD;
 
 typedef struct _DIM {
@@ -71,13 +73,14 @@ typedef struct _DIM {
   PFNIDS         pfnids;
   PFNVV          pfnvv;
   PFNQAD         pfnqad;
+  PFNQDT         pfnqdt;
   PFNOD          pfnod;
   PFNGDI         pfngdi;
   PFNGSSIDI      pfngssidi;
   PFNGSNRI       pfngsnri;
   PFNSC          pfnsc;
   PFNER          pfner;
-  PFNQDT         pfnqdt;
+  PFNQII         pfnqii;
   PFNCD          pfncd;
 } DIM, *PDIM;
 
@@ -303,13 +306,14 @@ do
       rc += DosQueryProcAddr( *phmod, 0, "DimIsDriverSupported",      (PFN*)&pdim->pfnids);
       rc += DosQueryProcAddr( *phmod, 0, "DimVerifyVersion",          (PFN*)&pdim->pfnvv);
       rc += DosQueryProcAddr( *phmod, 0, "DimQueryAvailableDrivers",  (PFN*)&pdim->pfnqad);
+      rc += DosQueryProcAddr( *phmod, 0, "DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
       rc += DosQueryProcAddr( *phmod, 0, "DimOpenDriver",             (PFN*)&pdim->pfnod);
       rc += DosQueryProcAddr( *phmod, 0, "DimGetDriverInfo",          (PFN*)&pdim->pfngdi);
       rc += DosQueryProcAddr( *phmod, 0, "DimGetSSIDInfo",            (PFN*)&pdim->pfngssidi);
       rc += DosQueryProcAddr( *phmod, 0, "DimGetSNRInfo",             (PFN*)&pdim->pfngsnri);
       rc += DosQueryProcAddr( *phmod, 0, "DimSetupConnection",        (PFN*)&pdim->pfnsc);
       rc += DosQueryProcAddr( *phmod, 0, "DimEnableRadio",            (PFN*)&pdim->pfner);
-      rc += DosQueryProcAddr( *phmod, 0, "DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
+      rc += DosQueryProcAddr( *phmod, 0, "DimQueryIpInterface",       (PFN*)&pdim->pfnqii);
       rc += DosQueryProcAddr( *phmod, 0, "DimCloseDriver",            (PFN*)&pdim->pfncd);
 
       // verify version number
@@ -531,6 +535,39 @@ do
 return rc;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get module info
+   pdim = _getModuleFromDriverName( pszDriverName);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfnqdt( pszDriverName, pszBuffer, ulBuflen);
+
+   } while (FALSE);
+
+// cleanup
+return rc;
+}
 
 // --------------------------------------------------------------------------
 
@@ -702,23 +739,14 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
+APIRET APIENTRY WLanQueryIpInterface( HFILE hfileDriver, PULONG pulInterface)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
-
 do
    {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
    // get module info
-   pdim = _getModuleFromDriverName( pszDriverName);
+   pdim = _getModuleFromDriverHandle( hfileDriver);
    if (!pdim)
       {
       rc = ERROR_INVALID_FUNCTION;
@@ -726,11 +754,10 @@ do
       }
 
    // execute call from module
-   rc = pdim->pfnqdt( pszDriverName, pszBuffer, ulBuflen);
+   rc = pdim->pfnqii( hfileDriver, pulInterface);
 
    } while (FALSE);
 
-// cleanup
 return rc;
 }
 
