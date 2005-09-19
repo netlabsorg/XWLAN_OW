@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.8 2005-05-16 19:28:06 cla Exp $
+* $Id: project.h,v 1.9 2005-09-19 17:42:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,7 +26,7 @@
 
 #define __PROGNAME__                        "Wireless LAN Monitor"
 #define __PROGSTEM__                        "XWLan"
-#define __VERSION__                         "V1.20"
+#define __VERSION__                         "V1.99"
 #define __AUTHORS__                         "Christian Langanke"
 #define __PROJECT__                         "Netlabs WLan Project"
 #define __YEARS__                           "2003-2005"
