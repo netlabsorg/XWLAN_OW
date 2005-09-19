@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.14 2005-09-18 17:37:17 cla Exp $
+* $Id: genmac.c,v 1.15 2005-09-19 17:48:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -303,7 +303,7 @@ do
          pdc = &pdl->adc[ pdl->ulDriverCount];
          strncpy( pdc->szDriverName, szDriverName, MIN( WLAN_DRVNAME_MAXLEN, strlen( szDriverName)));
          DimQueryDriverTitle( szDriverName, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
-         DimQueryIpInterface( hfile, pdc->ulIpInterface);
+         DimQueryIpInterface( hfile, &pdc->ulIpInterface);
          pdl->ulDriverCount++;
          }
       (*pulDriverCount)++;
