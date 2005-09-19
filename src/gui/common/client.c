@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.100 2005-09-18 17:45:11 cla Exp $
+* $Id: client.c,v 1.101 2005-09-19 18:43:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -759,7 +759,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd, BOOL fDownOnly)
+static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd, BOOL fDownOnly, BOOL fRadioOff)
 {
          APIRET         rc = NO_ERROR;
          PROFILEDATA    pdTmp;
@@ -793,7 +793,8 @@ if (rc == NO_ERROR)
       }
 
    // disable radio
-   WLanEnableRadio( pcd->hfileDriver, FALSE);
+   if (fRadioOff)
+      WLanEnableRadio( pcd->hfileDriver, FALSE);
 
    pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
    }
@@ -1082,7 +1083,7 @@ do
       else
          {
          // unconfigure interface of previous driver
-         _unconfigureWifiInterface( pcd, FALSE);
+         _unconfigureWifiInterface( pcd, FALSE, TRUE);
 
          // load current profile, if interface is configured
          fIpInterfaceDisabled = WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface);
@@ -1090,7 +1091,7 @@ do
                              FALSE :
                              (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
          if (fReconfigureIpInterface)
-            _unconfigureWifiInterface( pcd, FALSE);
+            _unconfigureWifiInterface( pcd, FALSE, TRUE);
 
          // give up old driver
          _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
@@ -1351,7 +1352,7 @@ do
          {
          // unconfigure (this will also call disconnect script)
          // but for DHCP only take interface down
-         _unconfigureWifiInterface( pcd, TRUE);
+         _unconfigureWifiInterface( pcd, TRUE, TRUE);
 
          // make sure we reconfigure when card is reinstered
          _forceInterfaceConfiguration( pcd);
@@ -2155,7 +2156,7 @@ switch (ulCommandId)
             }
          else
             {
-            if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+            if (rc == NO_ERROR)
                // for DHCP at least resume operation
                WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
             }
@@ -2245,7 +2246,7 @@ switch (ulCommandId)
    case IDMEN_IPCFG_CONFIG:
       {
       // first unconfigure interface
-      _unconfigureWifiInterface( pcd, FALSE);
+      _unconfigureWifiInterface( pcd, FALSE, FALSE);
 
       pcd->szConfiguredProfileName[ 0] = 0;
       pcd->fIpInterfaceConfigured = FALSE;
@@ -2256,7 +2257,7 @@ switch (ulCommandId)
       break;
 
    case IDMEN_IPCFG_UNCONFIG:
-      _unconfigureWifiInterface( pcd, FALSE);
+      _unconfigureWifiInterface( pcd, FALSE, FALSE);
       break;
 
    case IDMEN_SIZEDEF:
@@ -2446,7 +2447,7 @@ switch (ulTimerId)
                break;
 
             case MBID_NO:
-               _unconfigureWifiInterface( pcd, FALSE);
+               _unconfigureWifiInterface( pcd, FALSE, TRUE);
                break;
             }
          }
