@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.15 2005-09-19 17:48:38 cla Exp $
+* $Id: genmac.c,v 1.16 2005-09-19 21:23:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,13 +40,24 @@
 #include <wtk.h>
 
 #include <dim.h>
-
-#undef DEBUG
 #include <macros.h>
 
 #include "ntndis.h"
 #include "poid.hpp"
 #include "ioctl.hpp"
+
+// --------------------------------------------------
+
+#define DEBUG_OIDCALLS 0
+
+
+#if DEBUG_OIDCALLS
+#define DPRINTF_OIDCALLS DPRINTF
+#else
+#define DPRINTF_OIDCALLS(p)
+#endif
+
+// --------------------------------------------------
 
 static   PSZ            pszDriverDefaultName = "WRND32$";
 static   PSZ            pszDriverNameMask    = "WRND32%u$";
@@ -93,8 +104,8 @@ do
    rc = DosDevIOCtl( hfileDriver, GENMAC_CATEGORY,GENMAC_WRAPPER_OID_GET,
                      aulParms, ulParmLen, &ulParmLen,
                      pvData, ulDataLen, &ulDataLen);
-   DPRINTF(( "OIDGET : rc %u - 0x%08x - %d %d 0x%08x\n",
-             rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
+   DPRINTF_OIDCALLS(( "OIDGET : rc %u - 0x%08x - %d %d 0x%08x\n",
+                      rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
    if (rc != NO_ERROR)
       break;
 
@@ -139,8 +150,8 @@ do
    rc = DosDevIOCtl( hfileDriver, GENMAC_CATEGORY, GENMAC_WRAPPER_OID_SET,
                      aulParms, ulParmLen, &ulParmLen,
                      pvData, ulDataLen, &ulDataLen);
-   DPRINTF(( "OIDSET : rc %u - 0x%08x - %d %d 0x%08x [0x%08x]\n",
-             rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
+   DPRINTF_OIDCALLS(( "OIDSET : rc %u - 0x%08x - %d %d 0x%08x [0x%08x]\n",
+                       rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
    if (rc != NO_ERROR)
       break;
 
