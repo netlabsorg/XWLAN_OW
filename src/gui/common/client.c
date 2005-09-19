@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.101 2005-09-19 18:43:41 cla Exp $
+* $Id: client.c,v 1.102 2005-09-19 19:25:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -2833,7 +2833,6 @@ do
 
    } while (FALSE);
 
-printf( "%s <-\n", __FUNCTION__);
 return ulIpInterface;
 }
 
