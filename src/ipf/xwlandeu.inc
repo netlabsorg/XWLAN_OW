@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.65 2005-09-19 17:41:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.66 2005-09-19 18:06:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1211,6 +1211,8 @@ _*Neu:*_
 _*Behobene Fehler:*_
 .ul
 - Grî·e der Textfelder im Willkommensdialog angepasst
+- beim Start des Auswahldialogs fÅr Profile wird das aktuelle Profil
+  vorausgewÑhlt
 
 .. ----------------------------------------
 .3 Version 1.20

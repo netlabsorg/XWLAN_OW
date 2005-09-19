@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.12 2004-11-08 21:51:43 cla Exp $
+* $Id: selectdlg.c,v 1.13 2005-09-19 18:06:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,13 +46,15 @@ static   CHAR           szUnnamedProfile[ STRING_MAXLEN];
 
 // --------------------------------------------------------------------------
 
-static VOID _fillProfileListbox( HWND hwnd)
+static VOID _fillProfileListbox( HWND hwnd, PSZ pszCurrentProfile)
 {
          APIRET         rc;
          ULONG          ulListboxId = IDLBX_SELECTPROFILE;
          ULONG          ulListSize;
          PSZ            pszList = NULL;
          PSZ            pszEntry;
+         ULONG          ulItem;
+         ULONG          ulItemSelected = LIT_NONE;
 
 do
    {
@@ -74,12 +76,17 @@ do
    pszEntry = pszList;
    while (*pszEntry)
       {
-      INSERTITEM_S( hwnd, ulListboxId, pszEntry);
+      ulItem = INSERTITEM_S( hwnd, ulListboxId, pszEntry);
+      if (!strcmp( pszCurrentProfile, pszEntry))
+         ulItemSelected = ulItem;
+
       pszEntry = NEXTSTR( pszEntry);
       }
 
    // select top item
-   SETSELECTION(hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+   if (ulItemSelected == LIT_NONE)
+      ulItemSelected = QUERYTOPITEM( hwnd, ulListboxId);
+   SETSELECTION(hwnd, ulListboxId, ulItemSelected);
 
    } while (FALSE);
 
@@ -138,7 +145,7 @@ switch(msg)
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
 
       // fill the listbox
-      _fillProfileListbox( hwnd);
+      _fillProfileListbox( hwnd, psdd->szProfileName);
 
       // create help instance
       if (psdd->pszHelpLibrary)

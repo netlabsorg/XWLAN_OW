@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.68 2005-09-19 17:41:31 cla Exp $
+.. $Id: xwlaneng.inc,v 1.69 2005-09-19 18:06:43 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1167,12 +1167,14 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
-- Implementation of the driver access with the new Driver Interface Modules (DIM),
-  with integration of the GenMac driver of Willibald Meyer.
+- Implementation of the driver access with the new Driver Interface
+  Modules (DIM), with integration of the GenMac driver of Willibald Meyer.
 
 _*Fixed:*_
 .ul
 - adapted size of text fields in welcome dialog
+- when starting the profile selection dialog, the profile being currently 
+  active is being preselected
 
 .. ----------------------------------------
 .3 Version 1.20
