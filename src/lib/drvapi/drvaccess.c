@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.5 2005-09-18 12:30:16 cla Exp $
+* $Id: drvaccess.c,v 1.6 2005-09-19 17:47:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -336,10 +336,11 @@ do
 
          // reset dim struct
          memset( pdim, 0, sizeof( DIM));
-         pdim--;
 
-         // discount module by one
+         // discount all by one
+         pdim--;
          ulModuleCount--;
+         i--;
 
          // skip rest of loop processing
          continue;
