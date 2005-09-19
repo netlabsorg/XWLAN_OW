@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.67 2005-09-02 19:52:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.68 2005-09-19 17:41:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1169,6 +1169,10 @@ _*New:*_
 .ul
 - Implementation of the driver access with the new Driver Interface Modules (DIM),
   with integration of the GenMac driver of Willibald Meyer.
+
+_*Fixed:*_
+.ul
+- adapted size of text fields in welcome dialog
 
 .. ----------------------------------------
 .3 Version 1.20

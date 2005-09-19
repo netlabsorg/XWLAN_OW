@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.64 2005-09-02 19:52:39 cla Exp $
+.. $Id: xwlandeu.inc,v 1.65 2005-09-19 17:41:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1205,9 +1205,12 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .
 _*Neu:*_
 .ul
-- 
 - Implementation der Treiberanbindung mit Driver Interface Modules (DIM),
-  damit Inegration des GenMac-Treibers von Willibald Meyer
+  damit Integration des GenMac-Treibers von Willibald Meyer
+
+_*Behobene Fehler:*_
+.ul
+- Gr”áe der Textfelder im Willkommensdialog angepasst
 
 .. ----------------------------------------
 .3 Version 1.20
