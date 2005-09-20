@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.69 2005-09-19 18:06:43 cla Exp $
+.. $Id: xwlaneng.inc,v 1.70 2005-09-20 22:03:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -294,28 +294,37 @@ well as capabilities of the driver:
 This page of the [=TITLE] properties notebook
 determines the TCP/IP interface to be used
 with the Wireless LAN device.
-
-The [=TITLE] may configure this TCP/IP interface, if a connection
-could be established for a given connection profile. For that
-the configuration must be activated on the page for the
-[.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
-within the properties notebook for this connection profile.
-
 .at fc=red
+It will only be inserted, if at least one 
+Wireless LAN device driver is used that is not capable
+of reporting to the [=TITLE], which TCP/IP interface is attached to the
+Wireless LAN device.
+.at
+
+If the page is inserted, but the selection of the TCP/IP interface
+is not necessary for a given device driver,
+.ul compact
+- the correct interface is being automatically selected
+- all controls on this page are deactivated
+
+In all other cases you must determine the TCP/IP interface 
+corresponding to the currently selected device.
+
 [=NOTE]
 .ul compact
-.. - The TCP/IP interface must be selected only, if an outdated version of
-..   the Wireless LAN device driver is used that is not capable
-..   of reporting, which TCP/IP interface is attached to the
-..   Wireless LAN device. Otherwise the correct interface is
-..   determined automatically and cannot be changed
+- The [=TITLE] can configure this TCP/IP interface only, if a connection
+  could be established for a given connection profile. For that
+  the configuration must be activated on the page for the
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
+  within the properties notebook for this connection profile.
+.at fc=red
 - Take caution when selecting the TCP/IP interface manually. If you
   select the wrong interface, letting the [=TITLE] configure it
   may lead to non-functional TCP/IP connections on other
   TCP/IP interfaces than the one attached to the Wireless LAN device.
-- For security the TCP/IP interface with the highest number available in the system
-  is cnfigured as default, in order to not misconfigure an existing interface.
 .at
+- For security the TCP/IP interface with the highest number available in the system
+  is configured as default, in order to not misconfigure an existing interface.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1175,6 +1184,10 @@ _*Fixed:*_
 - adapted size of text fields in welcome dialog
 - when starting the profile selection dialog, the profile being currently 
   active is being preselected
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added comments on automatic TCP/IP interface selection
 
 .. ----------------------------------------
 .3 Version 1.20

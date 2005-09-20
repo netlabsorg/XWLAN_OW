@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.35 2005-09-18 17:45:14 cla Exp $
+* $Id: propertiesdlg.c,v 1.36 2005-09-20 22:03:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,34 @@
 
 static   HWND           hwndPageTcpip = NULLHANDLE;
 
+
+// ---------------------------------------------------------------------
+
+static VOID _deleteUlongFromList( ULONG ulDeleteEntry, PULONG pulList, ULONG ulEntries)
+{
+         ULONG          i;
+do
+   {
+   // check parms
+   if ((!pulList) ||
+       (!ulEntries))
+      break;
+
+   // delete id from ULONG list
+   for (i = 0; i < ulEntries; i++)
+      {
+      if (*(pulList + i) == ulDeleteEntry)
+         {
+         memcpy( pulList + i,
+                 pulList + i + 1,
+                 (ulEntries - i - 1)  * sizeof( ULONG));
+         }
+      }
+
+   } while (FALSE);
+
+return;
+}
 
 // ---------------------------------------------------------------------
 
@@ -244,7 +272,7 @@ do
 
    } while (FALSE);
 
-// clanup
+// cleanup
 if ((fNewDriver) && (hfileDriver != WLAN_NODRIVER))
    WLanCloseDriver( hfileDriver);
 return;
@@ -673,9 +701,7 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
          STATUSBITMAPFILELIST sbflTmp;
 
          CHAR           szHelpTitle[ 64];
-
          CHAR           szStatusMask[ 64];
-
 
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
@@ -687,6 +713,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGEDISPLAY,
                                         IDDLG_PROPERTIES_PAGEDISPLAY2,
                                         IDDLG_PROPERTIES_PAGEINFO};
+
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
@@ -697,14 +724,37 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGEDISPLAY,
                                         IDPNL_PROPERTIES_PAGEDISPLAY2,
                                         IDPNL_PROPERTIES_PAGEINFO};
+
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
          NOTEBOOKPAGEINFO anpi[NOTEBOOK_PAGECOUNT];
+
+         ULONG          ulNotebookPageCount = NOTEBOOK_PAGECOUNT;
+         BOOL           fInterfacePageRequired = FALSE;
+         PULONG         pulScanId;
+         PDRIVERCONFIG  pdc;
 
 do
    {
    // check parm
    if (!psdd)
       break;
+
+   // check all drivers, if any does not provide the IP interface
+   for (i = 0, pdc = psdd->pdl->adc; i < psdd->pdl->ulDriverCount; i++, pdc++)
+      {
+      if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
+         {
+         fInterfacePageRequired = TRUE;
+         break;
+         }
+      }
+
+   if (!fInterfacePageRequired)
+      {
+      _deleteUlongFromList( IDDLG_PROPERTIES_PAGETCPIP, aulPageId, ulNotebookPageCount);
+      _deleteUlongFromList( IDPNL_PROPERTIES_PAGETCPIP, aulHelpId, ulNotebookPageCount);
+      ulNotebookPageCount--;
+      }
 
    // load page status string mask
    // and setup page status strings required
@@ -721,7 +771,7 @@ do
 
    // prepare notebook page info
    memset( anpi, 0, sizeof( anpi));
-   for (i = 0; i < NOTEBOOK_PAGECOUNT; i++)
+   for (i = 0; i < ulNotebookPageCount; i++)
       {
 
       // select page style and status text
@@ -763,7 +813,7 @@ do
    ni.pszHelpTitle      = szHelpTitle;
    ni.pszStatusMask     = szStatusMask;
    ni.pvData            = psdd;
-   ni.ulNbPageCount     = NOTEBOOK_PAGECOUNT;
+   ni.ulNbPageCount     = ulNotebookPageCount;
    ni.panpi             = anpi;
    ni.pfnwcmdInitialize = _initGuiControls;
    ni.pfnwcntControl    = _controlGuiValues;
@@ -786,4 +836,4 @@ do
 
 return ulResult;
 }
-
+  

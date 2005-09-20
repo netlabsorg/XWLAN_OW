@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.66 2005-09-19 18:06:41 cla Exp $
+.. $Id: xwlandeu.inc,v 1.67 2005-09-20 22:03:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -298,30 +298,38 @@ des Treibers an:
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die TCP/IP-Schnittstelle fr die Wireless LAN-Einheit fest.
-
-Der [=TITLE] kann diese TCP/IP-Schnittstelle konfigurieren, wenn
-die Verbindung fr ein Verbindungsprofil hergestellt wurde. Hierfr
-muss in dem entsprechenden Verbindungsprofil auf der Seite
-fr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
-des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
-
 .at fc=red
+Sie wird nur dann eingefgt, wenn ein wenn mindestens ein 
+Wireless LAN Einheitentreiber verwendet wird, der nicht in 
+der Lage ist, dem [=TITLE] mitzuteilen, welche TCP/IP-Schnittstelle 
+mit der Wireless LAN-Einheit verbunden ist.
+.at
+
+Falls die Seite eingefgt wird, die Auswahl der TCP/IP-Schnittstelle
+fr einen bestimmten Einheitentreiber aber nicht notwendig ist, 
+.ul compact
+- wird die richtige Schnittstelle automatisch ausgew„hlt
+- sind die Kontrollelemente dieser Seite deaktiviert.
+
+Andernfalls mssen Sie fr das gegenw„rtig ausgew„hlte Ger„t die
+zugeh”rige TCP/IP-Schnittstelle angeben.
+
 [=NOTE]
 .ul compact
-.. - Die TCP/IP-Schnittstelle kann nur dann manuell ausgew„hlt werden,
-..   wenn eine veraltete Version des Einheitentreibers verwendet wird,
-..   die nicht in der Lage ist, dem [=TITLE] mitzuteilen, welche
-..   TCP/IP-Schnittstelle mit der Wireless LAN-Einheit verbunden ist.
-..   Ansonsten wird die richtige Schnittstelle automatisch ausgew„hlt
-..   und kann nicht ver„ndert werden.
+- Der [=TITLE] kann diese TCP/IP-Schnittstelle nur dann konfigurieren, wenn
+  die Verbindung fr ein Verbindungsprofil hergestellt wurde. Hierfr
+  muss in dem entsprechenden Verbindungsprofil auf der Seite
+  fr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
+  des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
+.at fc=red
 - Seien Sie vorsichtig, wenn Sie die TCP/IP-Schnittstelle manuell
   ausw„hlen. Wenn Sie die falsche Schnittstelle ausw„hlen, kann deren
   Konfiguration durch den [=TITLE] zur Unterbrechung von Verbindungen
   ber andere TCP/IP-Schnittstellen als die der Wireless LAN-Einheit fhren.
+.at
 - Aus Sicherheitsgrnden wird als Standardwert die TCP/IP-Schnittstelle mit der
   h”chsten Nummer, die verfgbar ist, konfiguriert, damit nicht eine existierende
   Schnittstelle falsch konfiguriert wird.
-.at
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1213,6 +1221,11 @@ _*Behobene Fehler:*_
 - Gr”áe der Textfelder im Willkommensdialog angepasst
 - beim Start des Auswahldialogs fr Profile wird das aktuelle Profil
   vorausgew„hlt
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGETCPIP]: Kommentare ber automatische Ermittlung 
+  der TCP/IP-Schnittstelle hinzugefgt
 
 .. ----------------------------------------
 .3 Version 1.20
