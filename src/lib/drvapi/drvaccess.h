@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.10 2005-09-18 17:37:18 cla Exp $
+* $Id: drvaccess.h,v 1.11 2005-09-20 20:57:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,9 @@ typedef struct _DRIVERREVDATA {
 #define WLAN_CAP_SET_CONFIG          0x00000020L
 #define WLAN_CAP_RAW_CMD             0x00000040L
 #define WLAN_CAP_RADIO_CONTROL       0x00000080L
+
+/* XWLAN values for DRIVERREVDATA.ulCapabilities */
+#define WLAN_CAP_SCAN                0x80000000L
 
 /* ----------------------------------------------- */
 

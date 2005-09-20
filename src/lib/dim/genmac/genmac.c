@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.16 2005-09-19 21:23:56 cla Exp $
+* $Id: genmac.c,v 1.17 2005-09-20 20:57:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -484,7 +484,8 @@ do
                           WLAN_CAP_INF_SIGNAL    |
                           WLAN_CAP_INF_CONFIG    |
                           WLAN_CAP_RADIO_CONTROL | /* implemented by this DIM ! */
-                          WLAN_CAP_SET_CONFIG;
+                          WLAN_CAP_SET_CONFIG    |
+                          WLAN_CAP_SCAN;
 
    } while (FALSE);
 
