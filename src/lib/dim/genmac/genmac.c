@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.17 2005-09-20 20:57:11 cla Exp $
+* $Id: genmac.c,v 1.18 2005-09-21 17:53:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -62,17 +62,21 @@
 static   PSZ            pszDriverDefaultName = "WRND32$";
 static   PSZ            pszDriverNameMask    = "WRND32%u$";
 
-#define MAX_WEPKEYDATALEN   13
-
 #define NDIS_802_11_CONNECTED    0x4001000b
 #define NDIS_802_11_DISCONNECTED 0x4001000c
 
 // cache connection data here for radio reenable
 static   CONNECTIONDATA cdCached;
 static   ENCRYPTIONDATA edCached;
-static   fConnectionDataCacheInitialized = FALSE;
+static   BOOL           fConnectionDataCacheInitialized = FALSE;
 static   BOOL           fRadioDisabled = FALSE;
 
+// cache ssid here to implement "out of range"
+static   CHAR           szSSIDCachedLastConnected[ WLAN_SSID_MAXLEN + 1];
+static   BOOL           fOutOfRange = FALSE;
+
+// cache handle of currently used driver so it does 
+// not accidentally closed by DimQueryDriverTitle
 static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
 
 // ##########################################################################
@@ -166,10 +170,93 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static USHORT _getStatus( HFILE hfileDriver)
+#define MAX_WEPKEYDATALEN   13
+
+static VOID _setWEPKeys( HFILE hfileDriver, PENCRYPTIONDATA ped)
+{
+         ULONG          i;
+         ULONG          ulKeyLength;
+         BYTE           bWEPData[ sizeof( NDIS_802_11_WEP) + MAX_WEPKEYDATALEN];
+         PNDIS_802_11_WEP pwep = (PNDIS_802_11_WEP)bWEPData;
+
+do
+   {
+   // check parms
+   if (!ped)
+      break;
+
+   // determine length of key data
+   switch (ped->usEncType)
+      {
+      case WLAN_ENC_WEP64:
+         ulKeyLength = 5;
+         break;
+   
+      case WLAN_ENC_WEP128:
+         ulKeyLength = 13;
+         break;
+   
+      default:
+         ulKeyLength = 0;
+         break;
+      }
+   if (!ulKeyLength)
+      break;
+   
+   // loop all keys
+   for (i = 0; i < WLAN_KEY_COUNT; i++)
+      {
+      memset( pwep, 0, sizeof( NDIS_802_11_WEP));
+      pwep->Length    = sizeof( NDIS_802_11_WEP);
+      pwep->KeyIndex  = i;
+      pwep->KeyLength = ulKeyLength;
+      memcpy( pwep->KeyMaterial, ped->auchKey[ i], ulKeyLength);
+      
+      // mark transmit key
+      if ((ped->usTransmitKey  - 1) == i)
+         pwep->KeyIndex |= 1 << 31;
+      
+      // set the key
+      OIDSET( hfileDriver, OID_802_11_ADD_WEP, bWEPData);
+      }
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _resetWEPKeys( HFILE hfileDriver)
+{
+         ULONG          i;
+
+for (i = 0; i < WLAN_KEY_COUNT; i++)
+   {
+   OIDSET( hfileDriver, OID_802_11_REMOVE_WEP, i);
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+// _getStatus returns:
+//  USHORT            - current status value (see drvaccess.h for WLAN_STATUS_*)
+//  PSZ    pszBuffer  - current SSID (optional)
+
+// TODO: make use of the following OIDs ?
+// - OID_GEN_HARDWARE_STATUS
+// - OID_GEN_MEDIA_CONNECT_STATUS
+
+static USHORT _getStatus( HFILE hfileDriver, PSZ pszBuffer, ULONG ulBuflen)
 {
          ULONG          usResult = WLAN_STATUS_NOCARDDETECTED;
          APIRET         rc = NO_ERROR;
+
+         NDIS_802_11_SSID ssid;
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         ULONG          ulSSIDLength;
 
          ULONG          ulLinkStatus;
          ULONG          ulMode;
@@ -183,20 +270,36 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
    if (rc != NO_ERROR)
       break;
+   rc = OIDGET( hfileDriver, OID_802_11_SSID, ssid);
+   if (rc != NO_ERROR)
+      break;
 
-   // TODO: make use of the following OIDs ?
-   // - OID_GEN_HARDWARE_STATUS
-   // - OID_GEN_MEDIA_CONNECT_STATUS
+   // hand over SSID
+   ulSSIDLength = MIN( ssid.SsidLength,  sizeof( szSSID) - 1);
+   strncpy( szSSID, ssid.Ssid, ulSSIDLength);
+   szSSID[ ulSSIDLength] = 0;
+   if (pszBuffer)
+      {
+      memset( pszBuffer, 0, ulBuflen);
+      if (strlen( szSSID) + 1 > ulBuflen)
+         strcpy( pszBuffer, szSSID);
+      }
 
-   // traqnsform to link status
-   // from WLAN_STATUS_NOCARDDETECTED to WLAN_STATUS_CONNECTEDWDS
-   // ... TODO: get link stati of windows driver
+   // adapt  to link status from the genprism interface
+   //   WLAN_STATUS_NOCARDDETECTED      0x00 / not needed without PCMCIA
+   //   WLAN_STATUS_DISABLED            0x01 * implemented by genmac.dim
+   //   WLAN_STATUS_SEARCHING           0x02 * NDIS_802_11_DISCONNECTED
+   //   WLAN_STATUS_CONNECTEDIBBS       0x03 * NDIS_802_11_CONNECTED to Ndis802_11IBSS
+   //   WLAN_STATUS_CONNECTEDESS        0x04 * NDIS_802_11_CONNECTED to Ndis802_11Infrastructure
+   //   WLAN_STATUS_OUTOFRANGE          0x05 * implemented by genmac.dim
+   //   WLAN_STATUS_CONNECTEDWDS        0x06 / ignore - not existant in windows NDIS model
    switch (ulLinkStatus)
       {
       case NDIS_802_11_CONNECTED:
          rc = OIDGET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
          if (rc != NO_ERROR)
             break;
+
          switch (ulMode)
             {
             case Ndis802_11Infrastructure:
@@ -207,17 +310,23 @@ do
                usResult = WLAN_STATUS_CONNECTEDIBBS;
                break;
             }
+
          break;
 
       default:
       case NDIS_802_11_DISCONNECTED:
-         usResult = (fRadioDisabled) ?
-                    WLAN_STATUS_DISABLED :
-                    WLAN_STATUS_SEARCHING;
+
+         if (fRadioDisabled)
+            usResult = WLAN_STATUS_DISABLED;
+         else if (fOutOfRange)
+            usResult = WLAN_STATUS_OUTOFRANGE;
+         else
+            usResult = WLAN_STATUS_SEARCHING;
+
          break;
       }
 
-   // save handle of currently used driver, so that
+   // cache handle of currently used driver, so that
    // DimQueryDriverTitle can somewhat safely determine
    // which driver is used for a connection
    hfileDriverUsed = hfileDriver;
@@ -283,7 +392,6 @@ APIRET _Export APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDri
 
          HFILE          hfile = WLAN_NODRIVER;
 
-
 do
    {
    // chec parms and initialize target vars
@@ -305,10 +413,12 @@ do
                   pszDriverDefaultName : pszDriverNameMask,
                i);
 
+      // try to open driver
       hfile = DimOpenDriver( szDriverName);
       if (hfile == WLAN_NODRIVER)
          break;
 
+      // store information about the driver
       if (pdl)
          {
          pdc = &pdl->adc[ pdl->ulDriverCount];
@@ -368,6 +478,7 @@ do
       break;
       }
 
+   // get title of windows driver
    rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_NAME, szValue);
    if (rc != NO_ERROR)
       break;
@@ -421,7 +532,7 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // check if this nic is wireless
+   // check if this NIC is wireless
    rc = OIDGET( hfile, OID_PRIVATE_WRAPPER_ISWIRELESS, ulNdisType);
    if (rc != NO_ERROR)
       break;
@@ -441,7 +552,6 @@ if (rc != NO_ERROR)
    // zero may be a valid file handle in second
    // threads !
    hfile = WLAN_NODRIVER;
-
    }
 
 return hfile;
@@ -453,6 +563,7 @@ APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd
 {
          APIRET         rc = NO_ERROR;
          ULONG          ulVersion;
+         ULONG          ulPowerMode;
 
 do
    {
@@ -476,16 +587,24 @@ do
    pdrd->usMinorRev = SHORT2FROMMP( ulVersion);
 #endif
 
-   // return data
-   // .. TODO : CAP queries
-   // -> OID_802_11_TX_POWER_LEVEL ge/set, returns NDIS_STATUS_NOT_SUPPORTED on error
+   // determine general driver capabilities of genprism type
    pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL    |
                           WLAN_CAP_ENCRYPTION    |
                           WLAN_CAP_INF_SIGNAL    |
                           WLAN_CAP_INF_CONFIG    |
-                          WLAN_CAP_RADIO_CONTROL | /* implemented by this DIM ! */
                           WLAN_CAP_SET_CONFIG    |
                           WLAN_CAP_SCAN;
+
+   // add flags for capabilities implemented by genmac.dim
+   pdrd->ulCapabilities |= WLAN_CAP_RADIO_CONTROL;
+
+   // add flag for capabilities that must be queried from the driver
+
+   // - determine power management capability
+   //   should return NDIS_STATUS_NOT_SUPPORTED when not supported
+   rc = OIDGET( hfileDriver, OID_802_11_POWER_MODE, ulPowerMode);
+   if (rc == NO_ERROR)
+      pdrd->ulCapabilities |= WLAN_CAP_POWERMODE;
 
    } while (FALSE);
 
@@ -497,7 +616,6 @@ return rc;
 APIRET _Export APIENTRY DimGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
 {
          APIRET         rc = NO_ERROR;
-         NDIS_802_11_SSID ssid;
 
 do
    {
@@ -510,17 +628,10 @@ do
    memset( psd, 0, sizeof( SSIDDATA));
 
    // get currrent status
-   psd->usStatus = _getStatus( hfileDriver);
+   psd->usStatus = _getStatus( hfileDriver, psd->szSSID, sizeof( psd->szSSID));
 
-   // get current SSID
-   rc = OIDGET( hfileDriver, OID_802_11_SSID, ssid);
-   if (rc != NO_ERROR)
-      break;
-   memset( psd->szSSID, 0, sizeof( psd->szSSID));
-   strncpy( psd->szSSID, ssid.Ssid, MIN( ssid.SsidLength,  sizeof( psd->szSSID) - 1));
-
-   // get current BSSID
-   // ... TODO: is this required ?
+   // genprism driver interface fields not used in XWLAN (so we don't fill them)
+   // - SSIDDATA.achCurrentBSSID
 
    } while (FALSE);
 
@@ -532,8 +643,10 @@ return rc;
 APIRET _Export APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
 {
          APIRET         rc = NO_ERROR;
-         LONG           lSignalLevel; // in dBm
+         LONG           lSignalLevel; // from Windows driver in dBm
          ULONG          ulLinkSpeed;
+
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
 
 do
    {
@@ -545,13 +658,9 @@ do
       }
    memset( psd, 0, sizeof( SIGNALDATA));
 
-   // get currrent status
-   psd->usStatus = _getStatus( hfileDriver);
-
    // ------------------------------------------------------
 
-   // get signal level - typical values are -10 to -200
-   // ...TODO: determine scale
+   // get signal level - typical values are -200 to -10
    rc = OIDGET( hfileDriver, OID_802_11_RSSI, lSignalLevel);
    if (rc != NO_ERROR)
       break;
@@ -563,7 +672,7 @@ do
    //                                0                 190
    lSignalLevel += 200;
 
-   // scale to range between WLAN_QUAL_MINLEVEL and WLAN_QUAL_MAXLEVEL
+   // scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
    // range in:    0           95              190
    // range out:   0           30               60
    psd->usQuality = lSignalLevel * WLAN_QUAL_MAXLEVEL / 190;
@@ -574,9 +683,28 @@ do
       break;
    psd->usTxRate = (USHORT) (ulLinkSpeed / 10000);
 
-   // not used in XWLan
-   //   USHORT         usSignalLevel;
-   //   USHORT         usNoiseLevel;
+   // get currrent status and SSID
+   psd->usStatus = _getStatus( hfileDriver, szSSID, sizeof( szSSID));
+
+   // ------------------------------------------------------
+
+   // implement "out of range" detecion
+   if (psd->usQuality > 0)
+      {
+      // we have a signal: cache this connection
+      strcpy( szSSIDCachedLastConnected, szSSID);
+      fOutOfRange = FALSE;
+      }
+   else
+      // we have no signal: detect "out of range" if SSID 
+      // did not change from last good signal reception
+      fOutOfRange = (strcmp( szSSIDCachedLastConnected, szSSID) == 0);
+
+   // ------------------------------------------------------
+
+   // genprism driver interface fields not used in XWLAN (so we don't fill them)
+   //   - SIGNALDATA.usSignalLevel
+   //   - SIGNALDATA.usNoiseLevel
 
    } while (FALSE);
 
@@ -594,10 +722,7 @@ APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA p
          ULONG          ulPrivacyFilter;
          ULONG          ulAuthenticationMode;
          ULONG          ulEncryptionMode;
-         ULONG          ulKeyLength;
-
-         BYTE           bWEPData[ sizeof( NDIS_802_11_WEP) + MAX_WEPKEYDATALEN];
-         PNDIS_802_11_WEP pwep = (PNDIS_802_11_WEP)bWEPData;
+         BOOL           fIsTransmitKey;
 
          NDIS_802_11_SSID ssid;
 
@@ -611,16 +736,18 @@ do
       }
 
    // if radio is disabled, don't setup connection
-   // (data is cached below)
+   // (NOTE: connection data is cached below)
    if (fRadioDisabled)
       break;
 
-   // set infrastructure mode
+   // --------------------------------------------------
 
-   // TODO: according to the docs it is required
-   // to delete all keys set by OID_802_11_ADD_WEP
-   // and OID_802_11_ADD_KEY when setting the mode !
+   // clear SSID cache used for "out of range detection"
+   szSSIDCachedLastConnected[ 0] = 0;
 
+   // --------------------------------------------------
+
+   // determine infrastructure mode
    switch (WLAN_STATIONMODE_BSS)
       {
       default:
@@ -632,39 +759,14 @@ do
          ulMode = Ndis802_11IBSS;
          break;
       }
-   rc = OIDSET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
-   if (rc != NO_ERROR)
-      break;
 
-   // --------------------------------------------------
-
+   // determine settings when using WEP encrpytion
    if (ped)
       {
-
-      // set privacy filter
-      if (ped->usEncType == WLAN_ENC_DISABLED)
-         ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
-      else
-         switch (ped->usExcludeUnencrypted)
-            {
-            default:
-            case WLAN_FILTER_EXCLUDENONE:
-               ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
-               break;
-
-            case WLAN_FILTER_EXCLUDEUNENC:
-               ulPrivacyFilter = Ndis802_11PrivFilter8021xWEP;
-               break;
-            }
-      rc = OIDSET( hfileDriver, OID_802_11_PRIVACY_FILTER, ulPrivacyFilter);
-      if (rc != NO_ERROR)
-         break;
-
-      // ------------------------
-
-      // set authentication mode
+      // determine authentication mode
       switch (ped->usAuthType)
          {
+         default:
          case WLAN_AUTHMODE_OPEN:
             ulAuthenticationMode = Ndis802_11AuthModeOpen;
             break;
@@ -677,63 +779,67 @@ do
             ulAuthenticationMode = Ndis802_11AuthModeAutoSwitch;
             break;
          }
-      rc = OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulAuthenticationMode);
-      if (rc != NO_ERROR)
-         break;
 
-      // ------------------------
-
-      // set/reset WEP keys
-      if (ped->usEncType == WLAN_ENC_DISABLED)
+      // determine encryption standard and privacy filter
+      switch (ped->usEncType)
          {
-         // remove WEP keys
-         for (i = 0; i < WLAN_KEY_COUNT; i++)
-            {
-            OIDSET( hfileDriver, OID_802_11_REMOVE_WEP, i);
-            }
+         default:
+         case WLAN_ENC_DISABLED:
+            ulEncryptionMode = Ndis802_11EncryptionDisabled;
+            ulPrivacyFilter  = Ndis802_11PrivFilterAcceptAll;
+            break;
 
-         // disable encryption
-         ulEncryptionMode = Ndis802_11EncryptionDisabled;
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            ulEncryptionMode = Ndis802_11Encryption1Enabled;
+
+            switch (ped->usExcludeUnencrypted)
+               {
+               default:
+               case WLAN_FILTER_EXCLUDENONE:
+                  ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
+                  break;
+   
+               case WLAN_FILTER_EXCLUDEUNENC:
+                  ulPrivacyFilter = Ndis802_11PrivFilter8021xWEP;
+                  break;
+               }
+            break;
          }
-      else
-         {
-         // determine length of key data
-         switch (ped->usEncType)
-            {
-            case WLAN_ENC_WEP64:
-               ulKeyLength = 5;
-               break;
-
-            case WLAN_ENC_WEP128:
-               ulKeyLength = 13;
-               break;
-            }
-
-         // set WEP keys
-         for (i = 0; i < WLAN_KEY_COUNT; i++)
-            {
-            memset( pwep, 0, sizeof( NDIS_802_11_WEP));
-            pwep->Length    = sizeof( NDIS_802_11_WEP);
-            pwep->KeyIndex  = i;
-            pwep->KeyLength = ulKeyLength;
-            memcpy( pwep->KeyMaterial, ped->auchKey[ i], ulKeyLength);
-
-            // mark transmit key
-            if ((ped->usTransmitKey  - 1) == i)
-               pwep->KeyIndex |= 1 << 31;
-
-            // set the key
-            rc = OIDSET( hfileDriver, OID_802_11_ADD_WEP, bWEPData);
-            }
-
-         // enable WEP encryption
-         ulEncryptionMode = Ndis802_11Encryption1Enabled;
-         }
-
-      // now set encryption mode
-      rc = OIDSET( hfileDriver, OID_802_11_ENCRYPTION_STATUS, ulEncryptionMode);
-
       }
+   else
+      {
+      // determine settings when using no encrpytion
+      ulAuthenticationMode = Ndis802_11AuthModeAutoSwitch;
+      ulEncryptionMode     = Ndis802_11EncryptionDisabled;
+      ulPrivacyFilter      = Ndis802_11PrivFilterAcceptAll;
+      }
+
+   // --------------------------------------------------
+
+   // remove WEP keys (according to NDIS docs all keys must
+   // be deleted before setting the infrastructure mode )
+   _resetWEPKeys( hfileDriver);
+
+   // set infrastructure mode
+   rc = OIDSET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
+   if (rc != NO_ERROR)
+      break;
+
+   // set WEP keys
+   if (ulEncryptionMode == Ndis802_11Encryption1Enabled)
+      _setWEPKeys( hfileDriver, ped);
+
+   // activate new mode and security settings
+   rc = OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulAuthenticationMode);
+   if (rc != NO_ERROR)
+      break;
+   rc = OIDSET( hfileDriver, OID_802_11_ENCRYPTION_STATUS, ulEncryptionMode);
+   if (rc != NO_ERROR)
+      break;
+   rc = OIDSET( hfileDriver, OID_802_11_PRIVACY_FILTER, ulPrivacyFilter);
+   if (rc != NO_ERROR)
+      break;
 
    // finally set SSID
    memset( &ssid, 0, sizeof( ssid));
@@ -743,9 +849,14 @@ do
    if (rc != NO_ERROR)
       break;
 
+   // --------------------------------------------------
 
-   // TODO: Don't know how to handle pcd->usCreateNetwork
-   // Win drivers seem to have to handle that automatically
+   // genprism driver interface fields not used in genprism.dim:
+   // - CONNECTIONDATA.usCreateNetwork
+
+   // Win drivers seem to have to handle that automatically that is,
+   // there seems to be no way of preventing a win driver from
+   // creating a new IBBS if none found !
 
    } while (FALSE);
 
@@ -800,7 +911,7 @@ do
       }
    else
       {
-      // just disconnect (fDummy used to keep the macro satisfied)
+      // just disconnect (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
       fRadioDisabled = TRUE;
       }
@@ -832,7 +943,6 @@ do
 
    // hand over result
    *pulInterface = ulIpInterface;
-
 
    } while (FALSE);
 
