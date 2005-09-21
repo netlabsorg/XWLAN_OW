@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.4 2005-09-18 12:30:15 cla Exp $
+* $Id: dim.h,v 1.5 2005-09-21 17:31:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,7 +26,7 @@
 
 #include <drvaccess.h>
 
-#define DIM_MODULEVERSION 0x1000
+#define DIM_MODULEVERSION 0x1001
 
 /* prototypes */
 APIRET APIENTRY DimVerifyVersion( ULONG ulVersion);
