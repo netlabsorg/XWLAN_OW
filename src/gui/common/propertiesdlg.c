@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.36 2005-09-20 22:03:36 cla Exp $
+* $Id: propertiesdlg.c,v 1.37 2005-09-21 17:57:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -739,16 +739,20 @@ do
    if (!psdd)
       break;
 
-   // check all drivers, if any does not provide the IP interface
-   for (i = 0, pdc = psdd->pdl->adc; i < psdd->pdl->ulDriverCount; i++, pdc++)
+   if (psdd->pdl)
       {
-      if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
+      // check all drivers, if any does not provide the IP interface
+      for (i = 0, pdc = psdd->pdl->adc; i < psdd->pdl->ulDriverCount; i++, pdc++)
          {
-         fInterfacePageRequired = TRUE;
-         break;
+         if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
+            {
+            fInterfacePageRequired = TRUE;
+            break;
+            }
          }
       }
-
+   
+   // remove interface page if not required
    if (!fInterfacePageRequired)
       {
       _deleteUlongFromList( IDDLG_PROPERTIES_PAGETCPIP, aulPageId, ulNotebookPageCount);
