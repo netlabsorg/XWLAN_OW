@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.3 2005-09-02 19:46:55 cla Exp $
+# $Id: makefile,v 1.4 2005-09-21 18:05:57 cla Exp $
 #
 # ===========================================================================
 #
@@ -33,8 +33,9 @@ BASEDIR=.
 #      - keep module gui\common before all other gui submodules
 #      - keep module wis last in order to have all required
 #        files available !
-LIBMODULELIST=lib\drvapi lib\dim gui\common
-GUIMODULELIST=gui\xwlan gui\wlanstat
+DIMMODULELIST=lib\dim
+LIBMODULELIST=lib\drvapi
+GUIMODULELIST=gui\common gui\xwlan gui\wlanstat
 DOCMODULELIST=ipf
 
 INSTALLMODULELIST=$(GUIMODULELIST) $(DOCMODULELIST)
@@ -63,35 +64,42 @@ DEFAULT: HELP
 # --- other pseudotargets
 #     currently all mapped to legacy modules
 
+# NOTE: DOC must be build before GUI, as it generates header files
+
 ALL: DOC GUI
 
 RUN:
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=RUN
 
-REL: RELLIB RELGUI
+REL: RELDIM RELGUI
 
 LEVEL: LEVELGUI
 
-INSTALL: LIB
+INSTALL: DIM
   @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL
 
-INSTREL: RELLIB
+INSTREL: RELDIM
   @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL NDEBUG=1
 
-GUI: DOC LIB
+GUI: DOC DIM
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-RELGUI: DOC RELLIB
+RELGUI: DOC RELDIM
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-LIB: DOC
+DIM: LIB
+  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+
+RELDIM: RELLIB
+  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+
+LIB:
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-RELLIB: DOC
+RELLIB:
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-
-LEVELGUI: RELLIB
+LEVELGUI: RELDIM
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=LEVEL
 
 DOC:
