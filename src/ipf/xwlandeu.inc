@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.67 2005-09-20 22:03:37 cla Exp $
+.. $Id: xwlandeu.inc,v 1.68 2005-09-22 18:18:22 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1221,6 +1221,8 @@ _*Behobene Fehler:*_
 - Grî·e der Textfelder im Willkommensdialog angepasst
 - beim Start des Auswahldialogs fÅr Profile wird das aktuelle Profil
   vorausgewÑhlt
+- Das MenÅ fÅr Verbindung zu îffentlichen ZugÑngen wird dekativiert, wenn
+  der Funk deaktiviert ist
 
 _*Online-Hilfe:*_
 .ul compact

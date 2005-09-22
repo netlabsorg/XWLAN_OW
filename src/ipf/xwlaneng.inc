@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.70 2005-09-20 22:03:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.71 2005-09-22 18:18:23 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1184,6 +1184,7 @@ _*Fixed:*_
 - adapted size of text fields in welcome dialog
 - when starting the profile selection dialog, the profile being currently 
   active is being preselected
+- the hotspot menu is disabled when radio is deactivated
 
 _*Online Help:*_
 .ul compact
