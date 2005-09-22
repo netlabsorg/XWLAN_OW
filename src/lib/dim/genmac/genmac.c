@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.18 2005-09-21 17:53:37 cla Exp $
+* $Id: genmac.c,v 1.19 2005-09-22 17:44:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -281,7 +281,7 @@ do
    if (pszBuffer)
       {
       memset( pszBuffer, 0, ulBuflen);
-      if (strlen( szSSID) + 1 > ulBuflen)
+      if (strlen( szSSID) < ulBuflen)
          strcpy( pszBuffer, szSSID);
       }
 
