@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.19 2005-09-22 17:44:37 cla Exp $
+* $Id: genmac.c,v 1.20 2005-09-22 18:01:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -75,7 +75,7 @@ static   BOOL           fRadioDisabled = FALSE;
 static   CHAR           szSSIDCachedLastConnected[ WLAN_SSID_MAXLEN + 1];
 static   BOOL           fOutOfRange = FALSE;
 
-// cache handle of currently used driver so it does 
+// cache handle of currently used driver so it does
 // not accidentally closed by DimQueryDriverTitle
 static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
 
@@ -191,18 +191,18 @@ do
       case WLAN_ENC_WEP64:
          ulKeyLength = 5;
          break;
-   
+
       case WLAN_ENC_WEP128:
          ulKeyLength = 13;
          break;
-   
+
       default:
          ulKeyLength = 0;
          break;
       }
    if (!ulKeyLength)
       break;
-   
+
    // loop all keys
    for (i = 0; i < WLAN_KEY_COUNT; i++)
       {
@@ -211,11 +211,11 @@ do
       pwep->KeyIndex  = i;
       pwep->KeyLength = ulKeyLength;
       memcpy( pwep->KeyMaterial, ped->auchKey[ i], ulKeyLength);
-      
+
       // mark transmit key
       if ((ped->usTransmitKey  - 1) == i)
          pwep->KeyIndex |= 1 << 31;
-      
+
       // set the key
       OIDSET( hfileDriver, OID_802_11_ADD_WEP, bWEPData);
       }
@@ -336,6 +336,23 @@ do
 return usResult;
 }
 
+// --------------------------------------------------------------------------
+
+static USHORT _getQualityFromlevel( LONG lSignalLevel)
+{
+// add 200 to have positive numbers
+// range in:  ------------------
+//            -200           -10
+// range out:                     ---------------------
+//                                0                 190
+lSignalLevel += 200;
+
+// scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
+// range in:    0           95              190
+// range out:   0           30               60
+return lSignalLevel * WLAN_QUAL_MAXLEVEL / 190;
+}
+
 // ##########################################################################
 
 APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
@@ -394,7 +411,7 @@ APIRET _Export APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDri
 
 do
    {
-   // chec parms and initialize target vars
+   // check parms and initialize target vars
    if (!pulDriverCount)
       {
       rc = ERROR_INVALID_PARAMETER;
@@ -664,18 +681,7 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_RSSI, lSignalLevel);
    if (rc != NO_ERROR)
       break;
-
-   // add 200 to have positive numbers
-   // range in:  ------------------
-   //            -200           -10
-   // range out:                     ---------------------
-   //                                0                 190
-   lSignalLevel += 200;
-
-   // scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
-   // range in:    0           95              190
-   // range out:   0           30               60
-   psd->usQuality = lSignalLevel * WLAN_QUAL_MAXLEVEL / 190;
+   psd->usQuality = _getQualityFromlevel( lSignalLevel);
 
    // get link speed
    rc = OIDGET( hfileDriver, OID_GEN_LINK_SPEED, ulLinkSpeed);
@@ -696,7 +702,7 @@ do
       fOutOfRange = FALSE;
       }
    else
-      // we have no signal: detect "out of range" if SSID 
+      // we have no signal: detect "out of range" if SSID
       // did not change from last good signal reception
       fOutOfRange = (strcmp( szSSIDCachedLastConnected, szSSID) == 0);
 
@@ -799,7 +805,7 @@ do
                case WLAN_FILTER_EXCLUDENONE:
                   ulPrivacyFilter = Ndis802_11PrivFilterAcceptAll;
                   break;
-   
+
                case WLAN_FILTER_EXCLUDEUNENC:
                   ulPrivacyFilter = Ndis802_11PrivFilter8021xWEP;
                   break;
@@ -954,5 +960,107 @@ return rc;
 APIRET _Export APIENTRY DimCloseDriver( HFILE hfileDriver)
 {
 return DosClose( hfileDriver);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulMaxInfos;
+         BOOL           fDummy;
+         BYTE           bListData[ 4000];
+
+         PNDIS_802_11_BSSID_LIST_EX pble = (PNDIS_802_11_BSSID_LIST_EX) bListData;
+         PNDIS_WLAN_BSSID_EX        pbe;
+
+         PSCANINFO      psi;
+         ULONG          ulItemsCopied = 0;
+         ULONG          ulSSIDLength;
+         CONNECTIONDATA cd;
+
+do
+   {
+   // check parms and initialize target vars
+   if (!pulInfoCount)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   ulMaxInfos = *pulInfoCount;
+
+   if (!psil)
+      {
+
+#if 0
+      // disconnect for a scan first
+      memset( &cd, 0, sizeof( cd));
+      cd.usConnType = WLAN_STATIONMODE_BSS;
+      rc = DimSetupConnection( hfileDriver, &cd, NULL);
+      if (rc != NO_ERROR)
+         break;
+#endif
+
+      // initiate scan  (parm fDummy used to keep the macro satisfied)
+      rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
+      if (rc != NO_ERROR)
+         break;
+
+      // give up some time
+      DosSleep( 100);
+      }
+
+   // now retrieve the list
+   rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData);
+   if (rc != NO_ERROR)
+      break;
+
+   // if nothing found, bail out
+   if (!pble->NumberOfItems)
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // if only number requested, hand over value
+   if (!psil)
+      {
+      *pulInfoCount = pble->NumberOfItems;
+      break;
+      }
+
+   // now copy as many items as possible
+   for (ulItemsCopied = 0, pbe = pble->Bssid, psi = psil->asi;
+        ((ulItemsCopied < ulMaxInfos) && (ulItemsCopied < pble->NumberOfItems));
+        pbe = (PNDIS_WLAN_BSSID_EX) ((PBYTE) pbe + pbe->Length), psi++)
+      {
+      // copy item
+      ulSSIDLength = MIN( pbe->Ssid.SsidLength,  sizeof( psi->szSSID) - 1);
+      strncpy( psi->szSSID, pbe->Ssid.Ssid, ulSSIDLength);
+      psi->szSSID[ ulSSIDLength] = 0;
+
+      psi-> ulStationType = pbe->InfrastructureMode;
+      psi->ulNetworkType  = pbe->NetworkTypeInUse;
+      psi->fPrivacy       = pbe->Privacy;
+      psi-> ulQuality     = _getQualityFromlevel( pbe->Rssi);
+
+      memcpy( psi->chMacAddress, pbe->MacAddress, sizeof( psi->chMacAddress));
+
+      // count up
+      ulItemsCopied++;
+      }
+
+
+   // hand over number of copied items
+   psil->ulInfoCount = ulItemsCopied;
+   *pulInfoCount = ulItemsCopied;
+
+   // tell if we have more data
+   if (ulItemsCopied < pble->NumberOfItems)
+      rc = ERROR_MORE_DATA;
+
+   } while (FALSE);
+
+return rc;
 }
 

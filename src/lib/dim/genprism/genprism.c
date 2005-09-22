@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.5 2005-09-18 17:37:18 cla Exp $
+* $Id: genprism.c,v 1.6 2005-09-22 18:01:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -452,5 +452,12 @@ return ERROR_INVALID_FUNCTION;
 APIRET _Export APIENTRY DimCloseDriver( HFILE hfileDriver)
 {
 return DosClose( hfileDriver);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount)
+{
+return ERROR_INVALID_FUNCTION;
 }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.25 2005-05-15 19:05:49 cla Exp $
+* $Id: common.rch,v 1.26 2005-09-22 18:01:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,7 @@
 
 #include <status.rch>
 #include <statusbmpcnr.rch>
+#include <scandlg.rch>
 
 
 #define IDICO_XWLAN                    0x1000
@@ -193,7 +194,6 @@
 #define IDTXT_NEWPRFNAME               0x2F01
 #define IDENT_NEWPRFNAME               0x2F02
 
-
 // ---------------- menu ids
 
 #define IDMEN_POPUP                    0x1000
@@ -206,6 +206,7 @@
 #define IDMEN_HOTSPOT_CONNECT          0x1021
 #define IDMEN_HOTSPOT_BROWSER          0x1022
 #define IDMEN_HOTSPOT_COPYPRF          0x1023
+#define IDMEN_HOTSPOT_SCAN             0x1024
 
 #define IDMEN_EDITPROFILE              0x1030
 #define IDMEN_SELECTPROFILE            0x1031

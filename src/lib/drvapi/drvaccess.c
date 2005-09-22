@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.6 2005-09-19 17:47:41 cla Exp $
+* $Id: drvaccess.c,v 1.7 2005-09-22 18:01:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,10 +49,11 @@
 /* DimGetDriverInfo          */ typedef APIRET APIENTRY (FNGDI)   (HFILE hfileDriver, PDRIVERREVDATA pdrd);
 /* DimGetSSIDInfo            */ typedef APIRET APIENTRY (FNGSSIDI)(HFILE hfileDriver, PSSIDDATA psd);
 /* DimGetSNRInfo             */ typedef APIRET APIENTRY (FNGSNRI) (HFILE hfileDriver, PSIGNALDATA psd);
-/* DimSetupConnection        */ typedef APIRET APIENTRY (FNPSC)   (HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
+/* DimSetupConnection        */ typedef APIRET APIENTRY (FNSC)    (HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 /* DimEnableRadio            */ typedef APIRET APIENTRY (FNER)    (HFILE hfileDriver, BOOL fEnable);
 /* DimQueryIpInterface       */ typedef APIRET APIENTRY (FNQII)   (HFILE hfileDriver, PULONG pulInterface);
 /* DimCloseDriver            */ typedef APIRET APIENTRY (FNCD)    (HFILE hfileDriver);
+/* DimScan                   */ typedef APIRET APIENTRY (FNS)     (HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
 
 typedef FNIDS     *PFNIDS;
 typedef FNVV      *PFNVV;
@@ -62,10 +63,11 @@ typedef FNOD      *PFNOD;
 typedef FNGDI     *PFNGDI;
 typedef FNGSSIDI  *PFNGSSIDI;
 typedef FNGSNRI   *PFNGSNRI;
-typedef FNPSC     *PFNSC;
+typedef FNSC      *PFNSC;
 typedef FNER      *PFNER;
 typedef FNQII     *PFNQII;
 typedef FNCD      *PFNCD;
+typedef FNS       *PFNS;
 
 typedef struct _DIM {
   HMODULE        hmod;
@@ -82,6 +84,7 @@ typedef struct _DIM {
   PFNER          pfner;
   PFNQII         pfnqii;
   PFNCD          pfncd;
+  PFNS           pfns;
 } DIM, *PDIM;
 
 // internal macro
@@ -315,6 +318,7 @@ do
       rc += DosQueryProcAddr( *phmod, 0, "DimEnableRadio",            (PFN*)&pdim->pfner);
       rc += DosQueryProcAddr( *phmod, 0, "DimQueryIpInterface",       (PFN*)&pdim->pfnqii);
       rc += DosQueryProcAddr( *phmod, 0, "DimCloseDriver",            (PFN*)&pdim->pfncd);
+      rc += DosQueryProcAddr( *phmod, 0, "DimScan",                   (PFN*)&pdim->pfns);
 
       // verify version number
       if (pdim->pfnvv)
@@ -791,6 +795,32 @@ do
       }
    pdc->hfileDriver = WLAN_NODRIVER;
 
+
+   } while (FALSE);
+
+// cleanup
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET APIENTRY WLanScan(HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+         PDRIVERCONFIG  pdc;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfns( hfileDriver, psil, pulInfoCount);
 
    } while (FALSE);
 

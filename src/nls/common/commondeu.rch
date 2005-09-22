@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.35 2005-05-15 19:06:08 cla Exp $
+* $Id: commondeu.rch,v 1.36 2005-09-22 18:01:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -59,6 +59,7 @@
 #define IDT_IDPBS_CONFIGMORETCPIP           "~Weitere TCP/IP-Optionen..."
 #define IDT_IDPBS_LOADSET                   "~Laden..."
 #define IDT_IDPBS_APPLY                     "An~wenden"
+#define IDT_IDPBS_REFRESH                   "~Aktualisieren"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
@@ -183,6 +184,8 @@
 #define IDT_IDDLG_NEWPROFILE                "Neues Profil aus Verbindung erstellen"
 #define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils"
 
+#define IDT_IDDLG_SCANHOTSPOT               "ôffentliche ZugÑnge suchen"
+
 // ---------------- dialog resource strings for status bitmap dialog
 
 #define IDT_IDDLG_STATUSBMP                 "Statussymbole"
@@ -199,6 +202,7 @@
 #define IDT_IDMEN_HOTSPOT_CONNECT           "~Mit Zugang verbinden"
 #define IDT_IDMEN_HOTSPOT_BROWSER           "Standard-Webbrowser starten"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "~Verbindungsprofil erstellen..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~ôffentliche ZugÑnge suchen..."
 
 #define IDT_IDMEN_EDITPROFILE               "Profil ~erstellen/Ñndern..."
 #define IDT_IDMEN_SELECTPROFILE             "~Profil auswÑhlen"
@@ -308,6 +312,13 @@
 #define IDT_IDSTR_TITLE_DESCRIPTION         "Beschreibung"
 #define IDT_IDSTR_TITLE_RESOURCE            "Quelle"
 #define IDT_IDSTR_DEFAULTSOURCE             "-intern-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_SSID                "Netzwerkname (SSID)"
+#define IDT_IDSTR_TITLE_PROTECTED           "VeschlÅsselt"
+#define IDT_IDSTR_TITLE_SIGNAL              "SignalstÑrke"
+#define IDT_IDSTR_TITLE_LINKSPEED           "Verbindungsgeschwindigkeit"
 
 // ---------------- general notebook strings
 

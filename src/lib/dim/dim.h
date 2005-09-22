@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.5 2005-09-21 17:31:18 cla Exp $
+* $Id: dim.h,v 1.6 2005-09-22 18:01:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,6 +43,8 @@ APIRET APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENC
 APIRET APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable);
 APIRET APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY DimCloseDriver( HFILE hfileDriver);
+APIRET APIENTRY DimScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
+
 
 #endif // DIM_H
 

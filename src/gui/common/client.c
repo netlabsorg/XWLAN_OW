@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.102 2005-09-19 19:25:30 cla Exp $
+* $Id: client.c,v 1.103 2005-09-22 18:01:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -1108,6 +1108,7 @@ do
          WLanGetDriverInfo( pcd->hfileDriver, &drd );
          pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
          pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+         pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
          pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
 
          // keep radio status
@@ -1576,6 +1577,7 @@ do
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
    pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
    pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+   pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
    pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
 
    // update for the first time
@@ -1978,6 +1980,7 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          BOOL           fIpInterfaceUsable;
          BOOL           fHotspotModeActive = (pcd->pd.szProfileName[ 0] == 0);
          BOOL           fHotspotConnected = ((fHotspotModeActive) && (_isConnected( pcd->ulSignal)));
+         BOOL           fScanHotspotSupported = ((fHotspotModeActive) && (_isConnected( pcd->ulSignal)));
 
 // in debug mode, read force flag for enablement of menus from os2.ini
 #ifdef DEBUG
@@ -2017,6 +2020,13 @@ ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_COPYPRF, fHotspotConnected);
 // set checkmarks
 if (fAccessMonitorData)
    {
+   // removing either menu entry "connect to hotspot" or "c
+   // scan for hotspot, depending on the drivers capability
+   DELETEMENUITEM( hwndMenu, 
+                   (pcd->fScanSupported) ?
+                      IDMEN_HOTSPOT_CONNECT :
+                      IDMEN_HOTSPOT_SCAN);
+
    // set checkmark either oh profile or hotspot menu
    // indicating which kind of connection is active
    SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT, fHotspotModeActive);
@@ -2192,6 +2202,32 @@ switch (ulCommandId)
          _activateProfile( pcd, NULL);
          }
 
+      }
+      break;
+
+   case IDMEN_HOTSPOT_SCAN:
+
+      {
+
+               SCANDLGDATA    sdd;
+               PROFILEDATA    pdTmp;
+
+      memset( &sdd, 0, sizeof( sdd));
+      strcpy( sdd.szProfileName, pcd->pd.szProfileName);
+      sdd.hmodResource      = pcd->hmodResource;
+      sdd.pszHelpLibrary    = pcd->szHelpLibrary;
+      sdd.hptrSysIcon       = pcd->hptrSysIcon;
+      sdd.hfileDriver       = pcd->hfileDriver;
+
+      WinDlgBox( HWND_DESKTOP, hwnd, ScanDlgProc, sdd.hmodResource, IDDLG_SCANHOTSPOT, &sdd);
+
+#if 0
+      // reconfigure the current connection
+      // it was disabled by the scan
+      LoadProfile( pcd->pd.szProfileName, &pdTmp);
+      WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
+                          (pcd->fEncryptionSupported) ? &pdTmp.ed : NULL);
+#endif
       }
       break;
 

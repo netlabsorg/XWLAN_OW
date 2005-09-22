@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.12 2005-09-21 17:32:00 cla Exp $
+* $Id: drvaccess.h,v 1.13 2005-09-22 18:01:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -188,6 +188,36 @@ typedef struct _DRIVERLIST {
 
 #define WLAN_DRIVERLIST_SIZE(e) (sizeof( DRIVERLIST) + ((e - 1) * sizeof( DRIVERCONFIG)))
 
+/* ----------------------------------------------- */
+
+typedef struct _SCANINFO {
+  ULONG          ulLength;
+  CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+  ULONG          ulStationType;
+  ULONG          ulNetworkType;
+  BOOL           fPrivacy;
+  ULONG          ulQuality;
+  CHAR           chMacAddress[ 6];
+} SCANINFO, *PSCANINFO;
+
+typedef struct _SCANINFOLIST {
+  ULONG          ulInfoCount;
+  SCANINFO       asi[ 1];
+} SCANINFOLIST, *PSCANINFOLIST;
+
+/* values for SCANINFO.ulStationType */
+#define WLAN_STATIONTYPE_ESS     0
+#define WLAN_STATIONTYPE_IBSS    1
+
+/* values for SCANINFO.ulNetworkType */
+#define WLAN_NETWORKTYPE_80211B  0
+#define WLAN_NETWORKTYPE_80211G  1
+#define WLAN_NETWORKTYPE_80211A  2
+
+#define WLAN_INFOLIST_SIZE(e) (sizeof( SCANINFOLIST) + ((e - 1) * sizeof( SCANINFO)))
+
+/* ----------------------------------------------- */
+
 #pragma pack()
 
 
@@ -209,6 +239,7 @@ APIRET APIENTRY WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PEN
 APIRET APIENTRY WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
 APIRET APIENTRY WLanQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver);
+APIRET APIENTRY WLanScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
 
 #endif // ! DIM_H
 

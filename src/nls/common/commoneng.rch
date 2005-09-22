@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.33 2005-05-15 19:06:09 cla Exp $
+* $Id: commoneng.rch,v 1.34 2005-09-22 18:01:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -59,6 +59,7 @@
 #define IDT_IDPBS_CONFIGMORETCPIP           "~More TCP/IP Options..."
 #define IDT_IDPBS_LOADSET                   "~Load..."
 #define IDT_IDPBS_APPLY                     "~Apply"
+#define IDT_IDPBS_REFRESH                   "~Refresh"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
@@ -181,6 +182,8 @@
 #define IDT_IDDLG_NEWPROFILE                "Create new profile from connection"
 #define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
+#define IDT_IDDLG_SCANHOTSPOT               "Scan for public hotspot"
+
 // ---------------- dialog resource strings for status bitmap dialog
 
 #define IDT_IDDLG_STATUSBMP                 "Status images"
@@ -197,6 +200,7 @@
 #define IDT_IDMEN_HOTSPOT_CONNECT           "~connect to hotspot"
 #define IDT_IDMEN_HOTSPOT_BROWSER           "launch standard web ~browser"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "~create connection profile..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~scan for public hotspot..."
 
 #define IDT_IDMEN_EDITPROFILE               "Add/~Edit Profile..."
 #define IDT_IDMEN_SELECTPROFILE             "Select ~Profile"
@@ -306,6 +310,14 @@
 #define IDT_IDSTR_TITLE_DESCRIPTION         "Description"
 #define IDT_IDSTR_TITLE_RESOURCE            "Source"
 #define IDT_IDSTR_DEFAULTSOURCE             "-internal-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_SSID                "Network Name (SSID)"
+#define IDT_IDSTR_TITLE_PROTECTED           "Protected"
+#define IDT_IDSTR_TITLE_SIGNAL              "Signal Strength"
+#define IDT_IDSTR_TITLE_LINKSPEED           "Link Speed"
+
 
 // ---------------- general notebook strings
 

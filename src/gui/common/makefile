@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.6 2005-01-16 15:56:25 cla Exp $
+# $Id: makefile,v 1.7 2005-09-22 18:01:15 cla Exp $
 #
 # ===========================================================================
 #
@@ -38,6 +38,7 @@ $(BINDIR)\selectdlg.obj \
 $(BINDIR)\keygen.obj \
 $(BINDIR)\nwepgen.obj \
 $(BINDIR)\script.obj \
+$(BINDIR)\scandlg.obj \
 
 # include main definitions
 BASEDIR=..\..\..

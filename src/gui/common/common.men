@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.10 2005-05-15 19:05:48 cla Exp $
+* $Id: common.men,v 1.11 2005-09-22 18:01:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,7 @@ BEGIN
     SUBMENU  IDT_IDMEN_HOTSPOT,       IDMEN_HOTSPOT
     BEGIN
       MENUITEM IDT_IDMEN_HOTSPOT_CONNECT, IDMEN_HOTSPOT_CONNECT
+      MENUITEM IDT_IDMEN_HOTSPOT_SCAN,    IDMEN_HOTSPOT_SCAN
 //    MENUITEM IDT_IDMEN_HOTSPOT_BROWSER, IDMEN_HOTSPOT_BROWSER
       MENUITEM IDT_IDMEN_HOTSPOT_COPYPRF, IDMEN_HOTSPOT_COPYPRF
     END
