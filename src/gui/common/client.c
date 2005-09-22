@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.103 2005-09-22 18:01:11 cla Exp $
+* $Id: client.c,v 1.104 2005-09-22 18:14:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -1980,7 +1980,6 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          BOOL           fIpInterfaceUsable;
          BOOL           fHotspotModeActive = (pcd->pd.szProfileName[ 0] == 0);
          BOOL           fHotspotConnected = ((fHotspotModeActive) && (_isConnected( pcd->ulSignal)));
-         BOOL           fScanHotspotSupported = ((fHotspotModeActive) && (_isConnected( pcd->ulSignal)));
 
 // in debug mode, read force flag for enablement of menus from os2.ini
 #ifdef DEBUG
@@ -2010,7 +2009,7 @@ SETMENUCHECKVALUE( hwndMenu, IDMEN_SCANCONNECTION, ((fAccessMonitorData) && (pcd
 ENABLEMENUITEM( hwndMenu, IDMEN_ENABLERADIO, fRadioSwitchable);
 SETMENUCHECKVALUE( hwndMenu, IDMEN_ENABLERADIO, (CLIENT_RADIOISACTIVE( pcd)));
 
-ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT, fAccessMonitorData);
+ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT, ((fAccessMonitorData) && (CLIENT_RADIOISACTIVE( pcd))));
 ENABLEMENUITEM( hwndMenu, IDMEN_EDITPROFILE, fAccessMonitorData);
 ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfileAvailable)));
 
@@ -3022,4 +3021,4 @@ do
 printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
-
+ 
