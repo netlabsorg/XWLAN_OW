@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.104 2005-09-22 18:14:21 cla Exp $
+* $Id: client.c,v 1.105 2005-09-23 19:36:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -871,7 +871,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName)
+static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName, PSZ pszNewSSID)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -894,6 +894,14 @@ do
    DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pszNewProfileName,  rc));
    if (rc != NO_ERROR)
       break;
+
+   // patch in requested SSID, if given
+   if (pszNewSSID)
+      {
+      // insert system service identifier
+      pdTmp.cd.usNameLength = strlen( pszNewSSID);
+      memcpy( pdTmp.cd.auchNetworkName, pszNewSSID, pdTmp.cd.usNameLength);
+      }
 
    // stop pending scripts
    pcd->fStartScriptPending = FALSE;
@@ -936,6 +944,34 @@ if (!fResult)
    BEEP_ERROR_PROFILE( pcd);
    DPRINTF(( "_activateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
    }
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _connectToHotspot( PCLIENTDATA pcd, PSZ pszNewSSID)
+{
+         BOOL           fResult = FALSE;
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // disable all flags
+   _forceInterfaceConfiguration( pcd);
+
+   // load default profile
+   _activateProfile( pcd, "", pszNewSSID);
+
+   // set flag that the user selected a profile
+   pcd->fProfileSelectedByUser = TRUE;
+
+   // we're done
+   fResult = TRUE;
+
+   } while (FALSE);
 
 return fResult;
 }
@@ -1029,7 +1065,7 @@ do
       }
 
    // update profile
-   fResult = _activateProfile( pcd, szNewProfileName);
+   fResult = _activateProfile( pcd, szNewProfileName, NULL);
 
    } while (FALSE);
 
@@ -1122,7 +1158,7 @@ do
 
          // activate current profile (may be different to last time this driver was in access)
          pcd->szConfiguredProfileName[ 0] = 0;
-         _activateProfile( pcd, NULL);
+         _activateProfile( pcd, NULL, NULL);
          }
       }
 
@@ -1591,7 +1627,7 @@ do
       ClientStartProfilesScan( pcd, 0);
 
    // activate currrent profile
-   _activateProfile( pcd, NULL);
+   _activateProfile( pcd, NULL, NULL);
 
    // en/disable radio
    if (pcd->fRadioControlable)
@@ -2098,7 +2134,7 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
    QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
    // load the selected profile and write it to the card
-   _activateProfile( pcd, szNewProfileName);
+   _activateProfile( pcd, szNewProfileName, NULL);
 
    // set flag that the user selected a profile
    pcd->fProfileSelectedByUser = TRUE;
@@ -2198,7 +2234,7 @@ switch (ulCommandId)
 
          // now reload current profile
          strcpy( pcd->pd.szProfileName, sdd.szProfileName);
-         _activateProfile( pcd, NULL);
+         _activateProfile( pcd, NULL, NULL);
          }
 
       }
@@ -2212,13 +2248,17 @@ switch (ulCommandId)
                PROFILEDATA    pdTmp;
 
       memset( &sdd, 0, sizeof( sdd));
-      strcpy( sdd.szProfileName, pcd->pd.szProfileName);
+      strcpy( sdd.szSSID, pcd->szSSID);
       sdd.hmodResource      = pcd->hmodResource;
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
       sdd.hptrSysIcon       = pcd->hptrSysIcon;
       sdd.hfileDriver       = pcd->hfileDriver;
 
       WinDlgBox( HWND_DESKTOP, hwnd, ScanDlgProc, sdd.hmodResource, IDDLG_SCANHOTSPOT, &sdd);
+
+      // if requested, connect to selected hotspot
+      if (sdd.fConnect)
+         _connectToHotspot( pcd, sdd.szSSID);
 
 #if 0
       // reconfigure the current connection
@@ -2231,18 +2271,7 @@ switch (ulCommandId)
       break;
 
    case IDMEN_HOTSPOT_CONNECT:
-      {
-              BOOL           fHotspotModeActive = (pcd->pd.szProfileName[ 0] == 0);
-
-      // disable all flags
-      _forceInterfaceConfiguration( pcd);
-
-      // load the selected profile and write it to the card
-      _activateProfile( pcd, "");
-
-      // set flag that the user selected a profile
-      pcd->fProfileSelectedByUser = TRUE;
-      }
+      _connectToHotspot( pcd, NULL);
       break;
 
    case IDMEN_HOTSPOT_COPYPRF:
@@ -2273,7 +2302,7 @@ switch (ulCommandId)
             break;
 
          // activate it
-         _activateProfile( pcd, szNewProfileName);
+         _activateProfile( pcd, szNewProfileName, NULL);
          }
       }
       break;

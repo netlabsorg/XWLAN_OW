@@ -1,0 +1,40 @@
+/****************************** Module Header *******************************
+*
+* Module Name: scandl.dlg
+*
+* Wireless LAN Monitor GUI library scan dialog resource include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: scandlg.dlg,v 1.1 2005-09-23 19:37:02 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+*****************************************************************************/
+
+DLGTEMPLATE IDDLG_SCANHOTSPOT LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+  DIALOG  IDT_IDDLG_SCANHOTSPOT, IDDLG_SCANHOTSPOT, 37, 14, 250, 130,
+          WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+  PRESPARAMS PP_FONTNAMESIZE __APPFONT__
+  BEGIN
+
+    CONTAINER                                 IDCNR_SCANLIST,         10,  20, 230, 100, CCS_SINGLESEL | WS_GROUP
+
+    DEFPUSHBUTTON       IDT_IDPBS_REFRESH,    IDPBS_REFRESH,          10,   3,  51,  12, WS_GROUP
+    PUSHBUTTON          IDT_IDPBS_CONNECT,    IDPBS_CONNECT,          64,   3,  51,  12, WS_GROUP
+    PUSHBUTTON          IDT_IDPBS_CANCEL,     IDPBS_CANCEL,          118,   3,  51,  12, NOT WS_TABSTOP
+    PUSHBUTTON          IDT_IDPBS_HELP,       IDPBS_HELP,            172,   3,  51,  12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
+  END
+END
+
+

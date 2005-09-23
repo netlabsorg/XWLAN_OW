@@ -1,0 +1,43 @@
+/****************************** Module Header *******************************
+*
+* Module Name: scandlg.rch
+*
+* Wireless LAN Monitor GUI library scan container resource identifier include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: scandlg.rch,v 1.1 2005-09-23 19:37:03 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef SCANDLG_RCH
+#define SCANDLG_RCH
+
+// ---------------- dialog resource ids for buttons used by this dialog
+//                  more pushbuttons see common.rch
+
+#define IDPBS_REFRESH                       0x1100
+#define IDPBS_CONNECT                       0x1101
+
+/* scan dialog resource IDs */
+#define IDDLG_SCANHOTSPOT                   0x5000
+#define IDCNR_SCANLIST                      0x5001
+
+#define IDSTR_TITLE_SSID                    0x7000
+#define IDSTR_TITLE_PROTECTED               0x7001
+#define IDSTR_TITLE_SIGNAL                  0x7002
+#define IDSTR_TITLE_LINKSPEED               0x7003
+
+#endif // SCANDLG_RCH
+

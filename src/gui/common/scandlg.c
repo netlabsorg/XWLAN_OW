@@ -1,0 +1,470 @@
+/*****************Module Header *******************************
+*
+* Module Name: scandlg.c
+*
+* Wireless LAN Monitor GUI library scan dialog module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: scandlg.c,v 1.1 2005-09-23 19:37:02 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define INCL_ERRORS
+#define INCL_DOS
+#define INCL_WIN
+#include <os2.h>
+
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define INCL_WTK
+#include <wtk.h>
+
+// headers of this dir
+#include <common.h>
+
+#define __MODULE__ __APPNAME__ " Scan"    // macros
+#include "macros.h"
+
+typedef struct _SSIDRECORDCORE
+   {
+         RECORDCORE     rec;
+
+         // pointer area
+         PSZ            pszSSid;
+         PSZ            pszProtected;
+         PSZ            pszSignal;
+         PSZ            pszLinkSpeed;
+
+         // data area
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         CHAR           szProtected[ 16];
+         CHAR           szSignal[ 16];
+         CHAR           szLinkSpeed[ 16];
+
+         // flag area
+         BOOL           fProtected;
+
+   } SSIDRECORDCORE, *PSSIDRECORDCORE;
+
+#define CNR_COLUMNS_COUNT 4
+
+static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
+
+
+// undefined symbol, search pmref for it
+#define CMA_DATAWIDTH 0x200
+#define QUERYCNRCOLWIDTH(i,pcfi)                 \
+ ((LONG) WinSendMsg( WinWindowFromID( hwnd, i),  \
+                     CM_QUERYDETAILFIELDINFO,    \
+                     MPFROMP( pcfi),             \
+                     MPFROMLONG( CMA_DATAWIDTH)) * 1.4);
+
+// --------------------------------------------------------------------------
+
+static VOID _deinitializeContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
+{
+
+         PSSIDRECORDCORE psrec;
+
+// query first record
+psrec = (PSSIDRECORDCORE) WinSendDlgItemMsg( hwnd, ulCnrId,
+                                             CM_QUERYRECORD, 0, 
+                                             MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
+// remove all records from the container
+WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
+
+// remove details field info
+WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVEDETAILFIELDINFO, 0, MPFROM2SHORT( 0, CMA_FREE));
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
+
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc;
+         HWND           hwndCnr = WinWindowFromID( hwnd, ulCnrId);
+         ULONG          i;
+
+         ULONG          ulItems;
+         ULONG          ulBufferSize;
+
+         PSSIDRECORDCORE psrec;
+         PRECORDCORE    prec;
+         RECORDINSERT   recinsert;
+
+         PSCANINFOLIST  psil = NULL;
+         PSCANINFO      psi;
+         ULONG          ulSignalPercent;
+
+do
+   {
+   // check parms
+   if (!hwndCnr)
+      break;
+
+   // remove all items
+   WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
+
+   // determine number of items
+   rc = WLanScan( hfileDriver, NULL, &ulItems);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory
+   ulBufferSize  = WLAN_INFOLIST_SIZE( ulItems);
+   psil = malloc( ulBufferSize);
+   if (!psil)
+      break;
+   memset( psil, 0, ulBufferSize);
+
+   // get item list
+   rc = WLanScan( hfileDriver, psil, &ulItems);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory for container records
+   prec = (PRECORDCORE) WinSendMsg( hwndCnr,
+                                    CM_ALLOCRECORD,
+                                    MPFROMLONG( RECORD_EXTRAMEMORY( SSIDRECORDCORE)),
+                                    MPFROMLONG( ulItems));
+
+   // setup record data
+   for (i = 0, psrec = (PSSIDRECORDCORE) prec, psi = psil->asi;
+        i < ulItems;
+        i++, psrec = (PSSIDRECORDCORE) psrec->rec.preccNextRecord, psi++)
+      {
+      // everything readonly
+      psrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
+
+      ulSignalPercent = psi->ulQuality * 100 / WLAN_QUAL_MAXLEVEL;
+
+      // provide the data
+
+      psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
+      psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
+      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u", ulSignalPercent);
+      psrec->pszLinkSpeed = psrec->szLinkSpeed; sprintf( psrec->szLinkSpeed, "%u", psi->ulNetworkType);
+
+      psrec->fProtected = (psi->fPrivacy != 0);
+
+      } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (PSZ)psbfl; ...
+
+
+   // pass record to container
+   recinsert.cb                 = sizeof( RECORDINSERT);
+   recinsert.pRecordOrder       = (PVOID) CMA_END;
+   recinsert.pRecordParent      = NULL;
+   recinsert.fInvalidateRecord  = TRUE;
+   recinsert.zOrder             = CMA_TOP;
+   recinsert.cRecordsInsert     = ulItems;
+   if (!WinSendMsg( hwndCnr,
+                    CM_INSERTRECORD,
+                    MPFROMP( prec),
+                    MPFROMP( &recinsert)))
+      break;
+
+   } while (FALSE);
+
+// cleanup
+if (psil) free( psil);
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _initializeContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
+
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc;
+         HWND           hwndCnr = WinWindowFromID( hwnd, ulCnrId);
+         HPS            hps     = NULLHANDLE;
+         ULONG          i;
+
+
+         PSZ            pszBitmapFile;
+         PSZ            pszBitmapFileSource;
+
+         PRECORDCORE    prec;
+         PSSIDRECORDCORE psrec;
+
+         RECORDINSERT   recinsert;
+         PFIELDINFO     pfi, pfiFirst, pfiLast;
+         FIELDINFOINSERT fii;
+         CNRINFO        cnri;
+
+do
+   {
+   // check parms
+   if (!hwndCnr)
+      break;
+
+   // avoid flickering
+   ENABLEWINDOWUPDATE( hwnd, ulCnrId, FALSE);
+
+   // remove all items
+   _deinitializeContainer( hwnd, hmodResource, ulCnrId);
+
+   // get presentation space
+   hps = WinGetPS( hwnd);
+   if (!hps)
+      break;
+
+  // load titles
+  for (i = 0; i < CNR_COLUMNS_COUNT; i++)
+     {
+     LOADSTRING( hmodResource, IDSTR_TITLE_SSID + i, aszDetailsTitle[ i]);
+     }
+
+   // confiure details view
+   // get memory
+   if ((pfi = WinSendMsg( hwndCnr,
+                          CM_ALLOCDETAILFIELDINFO,
+                          MPFROMLONG( CNR_COLUMNS_COUNT),
+                          0L)) == NULL)
+      break;
+
+   pfiFirst = pfi;  // keep pointer to first structure
+
+   // SSID
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 0];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSSid);
+   pfi->cxWidth    = 0;
+
+   pfiLast         = pfi;
+
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 1];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszProtected);
+   pfi->cxWidth    = 0;
+
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 2];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSignal);
+   pfi->cxWidth    = 0;
+
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 3];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszLinkSpeed);
+   pfi->cxWidth    = 0;
+
+
+   // send info to container
+   memset (&fii, 0, sizeof (FIELDINFOINSERT));
+   fii.cb                   = sizeof (FIELDINFOINSERT);
+   fii.pFieldInfoOrder      = (PFIELDINFO) CMA_END;
+   fii.cFieldInfoInsert     = (SHORT) CNR_COLUMNS_COUNT;
+   fii.fInvalidateFieldInfo = TRUE;
+
+   if (WinSendMsg( hwndCnr,
+                   CM_INSERTDETAILFIELDINFO,
+                   MPFROMP (pfiFirst),
+                   MPFROMP (&fii)) != (MRESULT) CNR_COLUMNS_COUNT)
+      break;
+
+   // get container info attributes
+   if ((ULONG) WinSendMsg( hwndCnr,
+                           CM_QUERYCNRINFO,
+                           MPFROMP (&cnri),
+                           MPFROMLONG (sizeof( CNRINFO))) != sizeof (CNRINFO))
+      break;
+
+   // set new container info attributes
+   cnri.flWindowAttr      = CA_DETAILSVIEWTITLES | CA_OWNERDRAW | CV_DETAIL;
+   cnri.slBitmapOrIcon.cx = 20;  // maximum size is 20 pels
+   cnri.slBitmapOrIcon.cy = 20;
+// cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +
+//                           PmhGetStringDrawLen( hps, aszDetailsTitle[ 1])) + 45;
+   cnri.pFieldInfoLast    = pfiLast;
+   if (!WinSendMsg( hwndCnr,
+                    CM_SETCNRINFO,
+                    MPFROMP (&cnri),
+                    MPFROMLONG (CMA_FLWINDOWATTR   |
+                                CMA_SLBITMAPORICON |
+                                CMA_XVERTSPLITBAR  |
+                                CMA_PFIELDINFOLAST)))
+      break;
+
+   } while (FALSE);
+
+// reenable window update
+if (hwndCnr)
+   ENABLEWINDOWUPDATE( hwnd, ulCnrId, TRUE);
+
+// cleanup
+if (hps) WinReleasePS( hps);
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+MRESULT EXPENTRY ScanDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         APIRET         rc;
+         BOOL           fResult;
+         PSCANDLGDATA psdd = WinQueryWindowPtr( hwnd, QWL_USER);
+         ULONG          ProfileLength;
+         INT            i;
+
+switch(msg)
+   {
+
+   case WM_INITDLG:
+      {
+//             NAMEDATA       ndTmp;
+               PSZ            pszName;
+               CHAR           szHelpTitle[ 64];
+
+      // save window data ptr
+      psdd = (PSCANDLGDATA) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, psdd);
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
+
+//    // create help instance
+//    if (psdd->pszHelpLibrary)
+//       {
+//       LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+//       WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
+//       }
+
+      // disable connect button
+      ENABLEWINDOW( hwnd, IDPBS_CONNECT, FALSE);
+
+      // initialize container
+      _initializeContainer( hwnd, psdd->hmodResource, IDCNR_SCANLIST);
+
+      // load list
+      WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_REFRESH), 0);
+
+      return (MRESULT) FALSE;
+      }
+      break; // case WM_INITDLG:
+
+   // -------------------------
+
+   case WM_CONTROL:
+  
+      switch( SHORT1FROMMP( mp1))
+         {
+         case IDCNR_SCANLIST:
+            {
+            switch (SHORT2FROMMP( mp1))
+               {
+               case CN_EMPHASIS:
+                  {
+                           PSSIDRECORDCORE psrec;
+
+                  // query selected record
+                  psrec = WinSendDlgItemMsg( hwnd, SHORT1FROMMP( mp1),
+                                             CM_QUERYRECORDEMPHASIS, 
+                                             MPFROMLONG( CMA_FIRST),
+                                             MPFROMLONG( CRA_SELECTED));
+
+                  // enable connect button
+                  if (psrec)
+                     ENABLEWINDOW( hwnd, IDPBS_CONNECT, !psrec->fProtected);
+
+                  }
+                  break;
+               }
+
+            }
+            break;
+         }
+      break; // case WM_CONTROL:
+
+   // -------------------------
+
+   case WM_COMMAND:
+      {
+      switch (LONGFROMMP( mp1))
+         {
+         case IDPBS_OK:
+         case IDPBS_CANCEL:
+            WinDismissDlg( hwnd, LONGFROMMP( mp1));
+            break;
+
+         case IDPBS_CONNECT:
+            {
+
+                     PSSIDRECORDCORE psrec;
+
+            // query selected record and hand over SSID
+            psrec = WinSendDlgItemMsg( hwnd, IDCNR_SCANLIST,
+                                       CM_QUERYRECORDEMPHASIS, 
+                                       MPFROMLONG( CMA_FIRST),
+                                       MPFROMLONG( CRA_SELECTED));
+            if (psrec)
+               {
+               strcpy( psdd->szSSID, psrec->szSSID);
+               psdd->fConnect = TRUE;
+               }
+
+            WinDismissDlg( hwnd, LONGFROMMP( mp1));
+            }
+            break;
+
+         case IDPBS_REFRESH:
+            _refreshContainer( hwnd, psdd->hfileDriver, IDCNR_SCANLIST);
+            break;
+
+         case IDPBS_HELP:
+            WinPostMsg( hwnd, WM_HELP, 0, 0);
+            break;
+
+         } // switch (LONGFROMMP( mp1))
+
+      return (MRESULT)0;
+      }
+      break; // case WM_COMMAND:
+
+   // -------------------------------
+
+   case WM_HELP:
+//    WtkDisplayHelpPanel( hwnd, IDPNL_SCAN);
+      return (MRESULT) 0;
+      break;
+
+   // -------------------------------
+
+   case WM_DESTROY:
+      // destroy help instance
+      if (psdd->pszHelpLibrary)
+         WtkDestroyHelpInstance( hwnd);
+
+      _deinitializeContainer( hwnd, psdd->hmodResource, IDCNR_SCANLIST);
+      break;
+
+   } // switch(msg)
+
+return WinDefDlgProc(hwnd,msg,mp1,mp2);
+}
+     
