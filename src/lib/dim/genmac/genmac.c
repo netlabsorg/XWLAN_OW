@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.20 2005-09-22 18:01:15 cla Exp $
+* $Id: genmac.c,v 1.21 2005-09-23 19:31:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -348,9 +348,9 @@ static USHORT _getQualityFromlevel( LONG lSignalLevel)
 lSignalLevel += 200;
 
 // scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
-// range in:    0           95              190
+// range in:    0           95              180
 // range out:   0           30               60
-return lSignalLevel * WLAN_QUAL_MAXLEVEL / 190;
+return lSignalLevel * WLAN_QUAL_MAXLEVEL / 180;
 }
 
 // ##########################################################################
