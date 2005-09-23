@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.1 2005-09-23 19:37:02 cla Exp $
+* $Id: scandlg.c,v 1.2 2005-09-23 19:56:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -64,6 +64,12 @@ typedef struct _SSIDRECORDCORE
 
 static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
 
+static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_11MBIT */
+                                               "11 MBit 2.4Ghz",   /* WLAN_NETWORKTYPE_80211B_11MBIT */
+                                               "54 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_54MBIT */
+                                               "54 MBit 2.4Ghz ",  /* WLAN_NETWORKTYPE_80211B_54MBIT */
+                                               "<unknown>"};
+#define MAX_NETWORKTYPES (sizeof( apszNetworkTypes) / sizeof( PSZ))
 
 // undefined symbol, search pmref for it
 #define CMA_DATAWIDTH 0x200
@@ -113,6 +119,7 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          PSCANINFOLIST  psil = NULL;
          PSCANINFO      psi;
          ULONG          ulSignalPercent;
+         PSZ            pszNetworkType;
 
 do
    {
@@ -154,14 +161,19 @@ do
       // everything readonly
       psrec->rec.flRecordAttr      = CRA_RECORDREADONLY;
 
+      // calculate signal in percent
       ulSignalPercent = psi->ulQuality * 100 / WLAN_QUAL_MAXLEVEL;
 
-      // provide the data
+      // check for network tye
+      if (psi->ulNetworkType >= MAX_NETWORKTYPES)
+         psi->ulNetworkType = MAX_NETWORKTYPES - 1;
+      pszNetworkType = apszNetworkTypes[ psi->ulNetworkType];
 
+      // provide the data
       psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
       psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
       psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u", ulSignalPercent);
-      psrec->pszLinkSpeed = psrec->szLinkSpeed; sprintf( psrec->szLinkSpeed, "%u", psi->ulNetworkType);
+      psrec->pszLinkSpeed = psrec->szLinkSpeed; strcpy( psrec->szLinkSpeed, pszNetworkType);
 
       psrec->fProtected = (psi->fPrivacy != 0);
 
