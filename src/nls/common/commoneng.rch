@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.35 2005-09-23 19:37:04 cla Exp $
+* $Id: commoneng.rch,v 1.36 2005-09-24 11:06:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -184,6 +184,7 @@
 #define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
 #define IDT_IDDLG_SCANHOTSPOT               "Scan for public hotspot"
+#define IDT_IDTXT_NETSELECT                 "Select network type:"
 
 // ---------------- dialog resource strings for status bitmap dialog
 
@@ -316,9 +317,12 @@
 
 #define IDT_IDSTR_TITLE_SSID                "Network Name (SSID)"
 #define IDT_IDSTR_TITLE_PROTECTED           "Protected"
-#define IDT_IDSTR_TITLE_SIGNAL              "Signal Strength"
-#define IDT_IDSTR_TITLE_LINKSPEED           "Link Speed"
+#define IDT_IDSTR_TITLE_SIGNAL              "Signal"
+#define IDT_IDSTR_TITLE_LINKSPEED           "Type"
 
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "All networks"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Public networks"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Private networks"
 
 // ---------------- general notebook strings
 

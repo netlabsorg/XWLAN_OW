@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.37 2005-09-23 19:37:03 cla Exp $
+* $Id: commondeu.rch,v 1.38 2005-09-24 11:06:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -186,6 +186,7 @@
 #define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils"
 
 #define IDT_IDDLG_SCANHOTSPOT               "ôffentliche ZugÑnge suchen"
+#define IDT_IDTXT_NETSELECT                 "Zugangstyp auswÑhlen:"
 
 // ---------------- dialog resource strings for status bitmap dialog
 
@@ -318,8 +319,12 @@
 
 #define IDT_IDSTR_TITLE_SSID                "Netzwerkname (SSID)"
 #define IDT_IDSTR_TITLE_PROTECTED           "VeschlÅsselt"
-#define IDT_IDSTR_TITLE_SIGNAL              "SignalstÑrke"
-#define IDT_IDSTR_TITLE_LINKSPEED           "Verbindungsgeschwindigkeit"
+#define IDT_IDSTR_TITLE_SIGNAL              "Signal"
+#define IDT_IDSTR_TITLE_LINKSPEED           "Typ"
+
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle Netzwerke"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "ôffentliche Netzwerke"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Private Netzwerke"
 
 // ---------------- general notebook strings
 

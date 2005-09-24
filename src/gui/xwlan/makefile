@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.6 2005-01-23 15:30:29 cla Exp $
+# $Id: makefile,v 1.7 2005-09-24 11:06:37 cla Exp $
 #
 # ===========================================================================
 #
@@ -163,6 +163,7 @@ $(RES): $(STEM).rc \
         ..\common\common.dlg ..\common\common.men ..\common\bmp\*.bmp \
         ..\common\status.rc ..\common\status.rch \
         ..\common\statusbmpcnr.dlg ..\common\statusbmpcnr.rch ..\common\statusbmpcnr.rc \
+        ..\common\scandlg.dlg ..\common\scandlg.rch ..\common\scandlg.rc \
         $(NLSSRCFILE)
    copy $(NLSSRCFILE) $(NLSFILE) >NUL 2>&1
    $(RC) -r $(RC_FLAGS) $(STEM).rc $*.res

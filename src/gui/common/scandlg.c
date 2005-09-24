@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.2 2005-09-23 19:56:44 cla Exp $
+* $Id: scandlg.c,v 1.3 2005-09-24 11:06:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,19 @@
 
 #define __MODULE__ __APPNAME__ " Scan"    // macros
 #include "macros.h"
+
+// #definitions for INI settings
+#define INI_KEYNAME_SCANNETWORKFILTER  "ScanNetworkFilter"
+#define INI_KEYNAME_SCANREFRESH        "ScanRefresh"
+
+// #definitions for refresh timer
+#define REFRESHTIMER_ID             0x400
+#define REFRESHTIMER_DEFAULTTIMEOUT 1
+
+// definitions for the filter combobox
+#define NETWORKFILTER_SHOWALL      0
+#define NETWORKFILTER_SHOWPUBLIC   1
+#define NETWORKFILTER_SHOWPRIVATE  2
 
 typedef struct _SSIDRECORDCORE
    {
@@ -81,6 +94,32 @@ static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWO
 
 // --------------------------------------------------------------------------
 
+static BOOL APIENTRY _filterContainer( PSSIDRECORDCORE psrec, ULONG ulNetworkType)
+{
+         BOOL           fShowItem = FALSE;
+
+switch (ulNetworkType)
+   {
+   default:
+   case NETWORKFILTER_SHOWALL:
+      fShowItem = TRUE;
+      break;
+
+   case NETWORKFILTER_SHOWPUBLIC:
+      fShowItem = !psrec->fProtected;
+      break;
+
+   case NETWORKFILTER_SHOWPRIVATE:
+      fShowItem = psrec->fProtected;
+      break;
+
+   }
+
+return fShowItem;
+}
+
+// --------------------------------------------------------------------------
+
 static VOID _deinitializeContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
 {
 
@@ -111,6 +150,9 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
 
          ULONG          ulItems;
          ULONG          ulBufferSize;
+
+         ULONG          ulNetworkFilter;
+         BOOL           fShowItem;
 
          PSSIDRECORDCORE psrec;
          PRECORDCORE    prec;
@@ -153,6 +195,9 @@ do
                                     MPFROMLONG( RECORD_EXTRAMEMORY( SSIDRECORDCORE)),
                                     MPFROMLONG( ulItems));
 
+   // determine current network filter
+   ulNetworkFilter = QUERYSELECTION( hwnd, IDCBX_NETSELECT, LIT_FIRST);
+
    // setup record data
    for (i = 0, psrec = (PSSIDRECORDCORE) prec, psi = psil->asi;
         i < ulItems;
@@ -172,10 +217,15 @@ do
       // provide the data
       psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
       psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
-      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u", ulSignalPercent);
+      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u %%", ulSignalPercent);
       psrec->pszLinkSpeed = psrec->szLinkSpeed; strcpy( psrec->szLinkSpeed, pszNetworkType);
 
       psrec->fProtected = (psi->fPrivacy != 0);
+
+      // check if item should be shown
+      // if nbot, filter it right away
+      if (!_filterContainer( psrec, ulNetworkFilter))
+         psrec->rec.flRecordAttr |=  CRA_FILTERED;
 
       } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (PSZ)psbfl; ...
 
@@ -203,7 +253,6 @@ return fResult;
 // --------------------------------------------------------------------------
 
 static BOOL _initializeContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnrId)
-
 {
          BOOL           fResult = FALSE;
          APIRET         rc;
@@ -240,11 +289,11 @@ do
    if (!hps)
       break;
 
-  // load titles
-  for (i = 0; i < CNR_COLUMNS_COUNT; i++)
-     {
-     LOADSTRING( hmodResource, IDSTR_TITLE_SSID + i, aszDetailsTitle[ i]);
-     }
+   // load titles
+   for (i = 0; i < CNR_COLUMNS_COUNT; i++)
+      {
+      LOADSTRING( hmodResource, IDSTR_TITLE_SSID + i, aszDetailsTitle[ i]);
+      }
 
    // confiure details view
    // get memory
@@ -333,6 +382,36 @@ if (hwndCnr)
 if (hps) WinReleasePS( hps);
 return fResult;
 }
+// --------------------------------------------------------------------------
+
+static BOOL _initializeComboBox( HWND hwnd, HMODULE hmodResource, ULONG ulBoxId,
+                                 ULONG ulBaseItemId, ULONG ulItemCount)
+{
+         BOOL           fResult = FALSE;
+         ULONG          i;
+         CHAR           szItem[ 256];
+
+         ULONG          ulNetworkFilter;
+do
+   {
+   // add filter items
+   for (i = 0; i < ulItemCount; i++)
+      {
+      LOADSTRING( hmodResource, ulBaseItemId + i, szItem);
+      INSERTITEM( hwnd, ulBoxId, szItem);
+      }
+
+   // determine last filter used and activate it
+   if (!READINITVALUE( INI_KEYNAME_SCANNETWORKFILTER, ulNetworkFilter))
+      ulNetworkFilter = NETWORKFILTER_SHOWPUBLIC;
+   SETSELECTION( hwnd, ulBoxId, ulNetworkFilter);
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
 
 // --------------------------------------------------------------------------
 
@@ -352,6 +431,7 @@ switch(msg)
 //             NAMEDATA       ndTmp;
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
+               ULONG          ulRefreshPeriod;
 
       // save window data ptr
       psdd = (PSCANDLGDATA) mp2;
@@ -370,11 +450,20 @@ switch(msg)
       // disable connect button
       ENABLEWINDOW( hwnd, IDPBS_CONNECT, FALSE);
 
+      // initialize filter combobox
+      _initializeComboBox( hwnd, psdd->hmodResource, IDCBX_NETSELECT,
+                           IDSTR_FILTER_NETTYPE__BASE, IDSTR_FILTER_NETTYPE__MAX);
+
       // initialize container
       _initializeContainer( hwnd, psdd->hmodResource, IDCNR_SCANLIST);
 
-      // load list
+      // now load networks into container
       WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_REFRESH), 0);
+
+      // determine last filter used and activate it
+      if (!READINITVALUE( INI_KEYNAME_SCANREFRESH, ulRefreshPeriod))
+         ulRefreshPeriod = REFRESHTIMER_DEFAULTTIMEOUT;
+      WinStartTimer( CURRENTHAB, hwnd, REFRESHTIMER_ID, ulRefreshPeriod * 1000);
 
       return (MRESULT) FALSE;
       }
@@ -386,6 +475,7 @@ switch(msg)
   
       switch( SHORT1FROMMP( mp1))
          {
+
          case IDCNR_SCANLIST:
             {
             switch (SHORT2FROMMP( mp1))
@@ -407,11 +497,46 @@ switch(msg)
                   }
                   break;
                }
-
             }
-            break;
+            break; // case IDCNR_SCANLIST:
+
+         // ----------------------------
+
+         case IDCBX_NETSELECT:
+            {
+            switch (SHORT2FROMMP( mp1))
+               {
+               case LN_SELECT:
+                  {
+                           ULONG          ulNetworkFilter;
+
+                  // get selection
+                  ulNetworkFilter = QUERYSELECTION( hwnd, SHORT1FROMMP( mp1), LIT_FIRST);
+
+                  // activate filtering
+                  WinSendDlgItemMsg( hwnd, IDCNR_SCANLIST, CM_FILTER,
+                                     MPFROMP( _filterContainer), MPFROMLONG( ulNetworkFilter));
+
+                  // store for next launch of dialog
+                  WRITEINITVALUE( INI_KEYNAME_SCANNETWORKFILTER, ulNetworkFilter);
+                  }
+               }
+            }
+            break; // case IDCBX_NETSELECT:
+
          }
       break; // case WM_CONTROL:
+
+   // -------------------------
+
+   case WM_TIMER:
+      switch (LONGFROMMP( mp1))
+         {
+         case REFRESHTIMER_ID:
+            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_REFRESH), 0);
+            break;
+         }
+      break; // case WM_TIMER:
 
    // -------------------------
 
@@ -445,6 +570,7 @@ switch(msg)
             break;
 
          case IDPBS_REFRESH:
+            // refresh contents
             _refreshContainer( hwnd, psdd->hfileDriver, IDCNR_SCANLIST);
             break;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.rc,v 1.1 2005-09-23 19:37:03 cla Exp $
+* $Id: scandlg.rc,v 1.2 2005-09-24 11:06:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,9 @@ BEGIN
   IDSTR_TITLE_SIGNAL              IDT_IDSTR_TITLE_SIGNAL
   IDSTR_TITLE_LINKSPEED           IDT_IDSTR_TITLE_LINKSPEED
 
+  IDSTR_FILTER_NETTYPE_ALL        IDT_IDSTR_FILTER_NETTYPE_ALL    
+  IDSTR_FILTER_NETTYPE_PUBLIC     IDT_IDSTR_FILTER_NETTYPE_PUBLIC 
+  IDSTR_FILTER_NETTYPE_PRIVATE    IDT_IDSTR_FILTER_NETTYPE_PRIVATE
 END
 
 ACCELTABLE IDDLG_SCANHOTSPOT
