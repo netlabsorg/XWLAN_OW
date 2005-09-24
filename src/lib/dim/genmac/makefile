@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2005-09-07 21:20:08 cla Exp $
+# $Id: makefile,v 1.3 2005-09-24 21:04:22 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,6 +29,7 @@ DEF=$(STEM).def
 DLL=1
 DLLEXT=.dim
 LXLITE=1
+LIBS=$(DIMLIB)
 EXTLIBS=wpstk
 PMPRINTF=1
 
@@ -80,7 +81,7 @@ dep:
 
 # --- build library
 
-$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF) $(PMPRINTF)
+$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF) $(PMPRINTF) $(LIBS)
 
 $(BINDIR)\$(STEM).obj: $(STEM).c
 

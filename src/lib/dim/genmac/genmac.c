@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.22 2005-09-24 19:14:50 cla Exp $
+* $Id: genmac.c,v 1.23 2005-09-24 21:04:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,7 @@
 #include <wtk.h>
 
 #include <dim.h>
+#include <dim.ih>
 #include <macros.h>
 
 #include "ntndis.h"
@@ -1041,7 +1042,7 @@ do
 
       psi-> ulStationType = pbe->InfrastructureMode;
       psi->ulNetworkType  = pbe->NetworkTypeInUse;
-      psi->ulChannel      = 6;
+      psi->ulChannel      = DimHlpGetChannel( pbe->Configuration.DSConfig);
       psi->fPrivacy       = pbe->Privacy;
       psi-> ulQuality     = _getQualityFromlevel( pbe->Rssi);
 
