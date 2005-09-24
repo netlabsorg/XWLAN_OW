@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.23 2005-09-24 21:04:21 cla Exp $
+* $Id: genmac.c,v 1.24 2005-09-24 21:09:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -339,7 +339,7 @@ return usResult;
 
 // --------------------------------------------------------------------------
 
-static USHORT _getQualityFromlevel( LONG lSignalLevel)
+static USHORT _getQualityFromLevel( LONG lSignalLevel)
 {
 // add 200 to have positive numbers
 // range in:  ------------------
@@ -349,6 +349,7 @@ static USHORT _getQualityFromlevel( LONG lSignalLevel)
 lSignalLevel += 200;
 
 // scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
+// don't scale to 190, but only to 180, this seems to be more accurate
 // range in:    0           95              180
 // range out:   0           30               60
 return lSignalLevel * WLAN_QUAL_MAXLEVEL / 180;
@@ -682,7 +683,7 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_RSSI, lSignalLevel);
    if (rc != NO_ERROR)
       break;
-   psd->usQuality = _getQualityFromlevel( lSignalLevel);
+   psd->usQuality = _getQualityFromLevel( lSignalLevel);
 
    // get link speed
    rc = OIDGET( hfileDriver, OID_GEN_LINK_SPEED, ulLinkSpeed);
@@ -1044,7 +1045,7 @@ do
       psi->ulNetworkType  = pbe->NetworkTypeInUse;
       psi->ulChannel      = DimHlpGetChannel( pbe->Configuration.DSConfig);
       psi->fPrivacy       = pbe->Privacy;
-      psi-> ulQuality     = _getQualityFromlevel( pbe->Rssi);
+      psi-> ulQuality     = _getQualityFromLevel( pbe->Rssi);
 
       memcpy( psi->chMacAddress, pbe->MacAddress, sizeof( psi->chMacAddress));
 
