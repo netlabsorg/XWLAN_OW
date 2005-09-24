@@ -323,7 +323,7 @@ typedef struct _NDIS_WLAN_BSSID
     ULONG                               Privacy;            // WEP encryption requirement
     NDIS_802_11_RSSI                    Rssi;               // receive signal
                                                             // strength in dBm
-    NDIS_802_11_NETWORK_TYPE            NetworkTypeInUse;
+    ULONG                               NetworkTypeInUse;
     NDIS_802_11_CONFIGURATION           Configuration;
     NDIS_802_11_NETWORK_INFRASTRUCTURE  InfrastructureMode;
     NDIS_802_11_RATES                   SupportedRates;
@@ -345,7 +345,7 @@ typedef struct _NDIS_WLAN_BSSID_EX
     ULONG                               Privacy;            // WEP encryption requirement
     NDIS_802_11_RSSI                    Rssi;               // receive signal
                                                             // strength in dBm
-    NDIS_802_11_NETWORK_TYPE            NetworkTypeInUse;
+    ULONG                               NetworkTypeInUse;
     NDIS_802_11_CONFIGURATION           Configuration;
     NDIS_802_11_NETWORK_INFRASTRUCTURE  InfrastructureMode;
     NDIS_802_11_RATES_EX                SupportedRates;
