@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.3 2005-09-24 11:06:35 cla Exp $
+* $Id: scandlg.c,v 1.4 2005-09-24 19:14:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,12 +60,14 @@ typedef struct _SSIDRECORDCORE
          PSZ            pszSSid;
          PSZ            pszProtected;
          PSZ            pszSignal;
+         PSZ            pszChannel;
          PSZ            pszLinkSpeed;
 
          // data area
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
          CHAR           szProtected[ 16];
          CHAR           szSignal[ 16];
+         CHAR           szChannel[ 16];
          CHAR           szLinkSpeed[ 16];
 
          // flag area
@@ -73,7 +75,7 @@ typedef struct _SSIDRECORDCORE
 
    } SSIDRECORDCORE, *PSSIDRECORDCORE;
 
-#define CNR_COLUMNS_COUNT 4
+#define CNR_COLUMNS_COUNT 5
 
 static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
 
@@ -217,7 +219,8 @@ do
       // provide the data
       psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
       psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
-      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u %%", ulSignalPercent);
+      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
+      psrec->pszChannel   = psrec->szChannel;   sprintf( psrec->szChannel, "%u", psi->ulChannel);
       psrec->pszLinkSpeed = psrec->szLinkSpeed; strcpy( psrec->szLinkSpeed, pszNetworkType);
 
       psrec->fProtected = (psi->fPrivacy != 0);
@@ -332,6 +335,13 @@ do
    pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 3];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszChannel);
+   pfi->cxWidth    = 0;
+
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 4];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszLinkSpeed);
    pfi->cxWidth    = 0;
 

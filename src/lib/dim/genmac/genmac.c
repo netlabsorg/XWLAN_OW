@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.21 2005-09-23 19:31:31 cla Exp $
+* $Id: genmac.c,v 1.22 2005-09-24 19:14:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -1041,6 +1041,7 @@ do
 
       psi-> ulStationType = pbe->InfrastructureMode;
       psi->ulNetworkType  = pbe->NetworkTypeInUse;
+      psi->ulChannel      = 6;
       psi->fPrivacy       = pbe->Privacy;
       psi-> ulQuality     = _getQualityFromlevel( pbe->Rssi);
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.rch,v 1.2 2005-09-24 11:06:36 cla Exp $
+* $Id: scandlg.rch,v 1.3 2005-09-24 19:14:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,7 +39,8 @@
 #define IDSTR_TITLE_SSID                    0x7000
 #define IDSTR_TITLE_PROTECTED               0x7001
 #define IDSTR_TITLE_SIGNAL                  0x7002
-#define IDSTR_TITLE_LINKSPEED               0x7003
+#define IDSTR_TITLE_CHANNEL                 0x7003
+#define IDSTR_TITLE_LINKSPEED               0x7004
 
 // keep order of these symbols in sync with NETWORKFILTER_* in scandlg.c
 #define IDSTR_FILTER_NETTYPE_ALL            0x7010

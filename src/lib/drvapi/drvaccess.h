@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.14 2005-09-23 19:55:16 cla Exp $
+* $Id: drvaccess.h,v 1.15 2005-09-24 19:14:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -195,6 +195,7 @@ typedef struct _SCANINFO {
   CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
   ULONG          ulStationType;
   ULONG          ulNetworkType;
+  ULONG          ulChannel;
   BOOL           fPrivacy;
   ULONG          ulQuality;
   CHAR           chMacAddress[ 6];

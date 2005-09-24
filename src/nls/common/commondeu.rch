@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.39 2005-09-24 11:08:10 cla Exp $
+* $Id: commondeu.rch,v 1.40 2005-09-24 19:14:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -320,6 +320,7 @@
 #define IDT_IDSTR_TITLE_SSID                "Netzwerkname (SSID)"
 #define IDT_IDSTR_TITLE_PROTECTED           "VeschlÅsselt"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
+#define IDT_IDSTR_TITLE_CHANNEL             "Kanal"
 #define IDT_IDSTR_TITLE_LINKSPEED           "Typ"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle Netzwerke"
