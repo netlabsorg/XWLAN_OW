@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.36 2005-09-24 11:06:38 cla Exp $
+* $Id: commoneng.rch,v 1.37 2005-09-24 11:08:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -202,7 +202,7 @@
 #define IDT_IDMEN_HOTSPOT_CONNECT           "~connect to hotspot"
 #define IDT_IDMEN_HOTSPOT_BROWSER           "launch standard web ~browser"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "~create connection profile..."
-#define IDT_IDMEN_HOTSPOT_SCAN              "~scan for public hotspot..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~scan for hotspots..."
 
 #define IDT_IDMEN_EDITPROFILE               "Add/~Edit Profile..."
 #define IDT_IDMEN_SELECTPROFILE             "Select ~Profile"
