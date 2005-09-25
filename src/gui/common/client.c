@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.105 2005-09-23 19:36:59 cla Exp $
+* $Id: client.c,v 1.106 2005-09-25 14:38:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -408,7 +408,6 @@ static BOOL _getNextProfile( PSZ pszProfileName, ULONG ulBuflen)
          APIRET         rc = NO_ERROR;
          PSZ            pszList = NULL;
          PSZ            pszEntry;
-         ULONG          ulListSize;
 
 do
    {
@@ -416,19 +415,9 @@ do
    if (!pszProfileName)
       break;
 
-   // query size
-   rc = GetProfileList( NULL, &ulListSize);
-   if (rc != NO_ERROR)
-      break;
-
    // get memory
-   pszList = malloc( ulListSize);
+   pszList = ClientGetProfileList();
    if (!pszList)
-      break;
-
-   // read the list
-   rc = GetProfileList( pszList, &ulListSize);
-   if (rc != NO_ERROR)
       break;
 
    // if no profile is specified, return the first one
@@ -495,19 +484,9 @@ do
       break;
    hwndSubMenu = mi.hwndSubMenu;
 
-   // query size
-   rc = GetProfileList( NULL, &ulListSize);
-   if (rc != NO_ERROR)
-      break;
-
-   // get memory
-   pszList = malloc( ulListSize);
+   // get profile list
+   pszList = ClientGetProfileList();
    if (!pszList)
-      break;
-
-   // read the list
-   rc = GetProfileList( pszList, &ulListSize);
-   if (rc != NO_ERROR)
       break;
 
    // empty menu
@@ -983,10 +962,13 @@ static BOOL _activateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
+         PSZ            pszList = NULL;
+
          BOOL           fNewIdFound = FALSE;
          BOOL           fOneInAutoScan = FALSE;
 
          PROFILEDATA    pdTmp;
+         CHAR           szStartingProfileName[  PROFILE_NAME_MAXLEN + 1];
          CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
 
 do
@@ -995,8 +977,28 @@ do
    if (!pcd)
       break;
 
-   // check which other profile is inlcuded in scan
-   strcpy( szNewProfileName, pcd->pd.szProfileName);
+   // check with which profile to start
+   if (strlen( pcd->pd.szProfileName))
+      // start after current profile
+      strcpy( szStartingProfileName, pcd->pd.szProfileName);
+   else
+      {
+      // get the list of all profiles1
+      pszList = ClientGetProfileList();
+      if (!pszList)
+         break;
+
+      // just start after the first existing profile
+      strcpy( szStartingProfileName, pszList);
+
+      // also set the first profile of the scan
+      // because also this is empty
+      strcpy( pcd->szFirstProfileName, pszList);
+      }
+   strcpy( szNewProfileName, szStartingProfileName);
+
+   // now loop through all profile
+   // and check if they are included in the scan
    while (!fNewIdFound)
       {
       // select next profile
@@ -1011,7 +1013,7 @@ do
          fOneInAutoScan  = TRUE;
 
       // bail out, if we reached the current ID again
-      if (!strcmp( pcd->pd.szProfileName, szNewProfileName))
+      if (!strcmp( szStartingProfileName, szNewProfileName))
          {
          if (fAutomaticSelection)
             {
@@ -1823,6 +1825,38 @@ do
    } while (FALSE);
 
 return;
+}
+
+// --------------------------------------------------------------------------
+
+// caller must free returned memory
+
+PSZ ClientGetProfileList( VOID)
+{
+         APIRET         rc;
+         PSZ            pszList = NULL;
+         ULONG          ulListSize;
+
+do
+   {
+   // query size
+   rc = GetProfileList( NULL, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // get memory
+   pszList = malloc( ulListSize);
+   if (!pszList)
+      break;
+
+   // read the list
+   rc = GetProfileList( pszList, &ulListSize);
+   if (rc != NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+return pszList;
 }
 
 // --------------------------------------------------------------------------
@@ -3050,4 +3084,4 @@ do
 printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
- 
+   

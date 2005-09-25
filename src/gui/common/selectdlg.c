@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.13 2005-09-19 18:06:41 cla Exp $
+* $Id: selectdlg.c,v 1.14 2005-09-25 14:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,13 +44,13 @@ static   CHAR           szPromptDelete[ STRING_MAXLEN];
 static   CHAR           szPromptOverwrite[ STRING_MAXLEN];
 static   CHAR           szUnnamedProfile[ STRING_MAXLEN];
 
+
 // --------------------------------------------------------------------------
 
 static VOID _fillProfileListbox( HWND hwnd, PSZ pszCurrentProfile)
 {
          APIRET         rc;
          ULONG          ulListboxId = IDLBX_SELECTPROFILE;
-         ULONG          ulListSize;
          PSZ            pszList = NULL;
          PSZ            pszEntry;
          ULONG          ulItem;
@@ -58,19 +58,9 @@ static VOID _fillProfileListbox( HWND hwnd, PSZ pszCurrentProfile)
 
 do
    {
-   // query size
-   rc = GetProfileList( NULL, &ulListSize);
-   if (rc != NO_ERROR)
-      break;
-
-   // get memory
-   pszList = malloc( ulListSize);
+   // get profile list
+   pszList = ClientGetProfileList();
    if (!pszList)
-      break;
-
-   // read the list
-   rc = GetProfileList( pszList, &ulListSize);
-   if (rc != NO_ERROR)
       break;
 
    pszEntry = pszList;

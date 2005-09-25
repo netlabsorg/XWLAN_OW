@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.37 2005-09-22 18:01:14 cla Exp $
+* $Id: client.h,v 1.38 2005-09-25 14:38:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -159,6 +159,7 @@ APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd);
 VOID ClientSizeStandaloneWidget( HWND hwnd, PCLIENTDATA pcd);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);
 
+PSZ ClientGetProfileList( VOID);
 VOID  ClientStartProfilesScan( PCLIENTDATA pcd, ULONG ulOptions);
 #define CLIENT_PROFILESCAN_STARTATONCE       0x0001
 #define CLIENT_PROFILESCAN_ONREINSERTONLY    0x0002
