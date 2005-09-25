@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.5 2005-09-25 12:54:31 cla Exp $
+* $Id: scandlg.c,v 1.6 2005-09-25 16:33:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -82,7 +82,7 @@ static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
 static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_11MBIT */
                                                "11 MBit 2.4Ghz",   /* WLAN_NETWORKTYPE_80211B_11MBIT */
                                                "54 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_54MBIT */
-                                               "54 MBit 2.4Ghz ",  /* WLAN_NETWORKTYPE_80211B_54MBIT */
+                                               "54 MBit 2.4Ghz ",  /* WLAN_NETWORKTYPE_80211G_54MBIT */
                                                "<unknown>"};
 #define MAX_NETWORKTYPES (sizeof( apszNetworkTypes) / sizeof( PSZ))
 

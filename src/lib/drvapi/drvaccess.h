@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.15 2005-09-24 19:14:51 cla Exp $
+* $Id: drvaccess.h,v 1.16 2005-09-25 16:33:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -214,7 +214,7 @@ typedef struct _SCANINFOLIST {
 #define WLAN_NETWORKTYPE_80211A_11MBIT  0
 #define WLAN_NETWORKTYPE_80211B_11MBIT  1
 #define WLAN_NETWORKTYPE_80211A_54MBIT  2
-#define WLAN_NETWORKTYPE_80211B_54MBIT  3
+#define WLAN_NETWORKTYPE_80211G_54MBIT  3
 
 #define WLAN_INFOLIST_SIZE(e) (sizeof( SCANINFOLIST) + ((e - 1) * sizeof( SCANINFO)))
 
