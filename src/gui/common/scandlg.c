@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.9 2005-09-25 17:30:01 cla Exp $
+* $Id: scandlg.c,v 1.10 2005-09-25 17:59:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -101,6 +101,32 @@ static   HPOINTER       hptr80211g_54mbit = NULLHANDLE;
 
 // --------------------------------------------------------------------------
 
+static BOOL _isSelectedNetworkPublic( HWND hwnd, ULONG ulCnrId)
+{
+         BOOL           fResult = FALSE;
+         PSSIDRECORDCORE psrec;
+do
+   {
+   // query selected record and hand over SSID
+   psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
+                              CM_QUERYRECORDEMPHASIS, 
+                              MPFROMLONG( CMA_FIRST),
+                              MPFROMLONG( CRA_SELECTED));
+   if (!psrec)
+      break;
+
+   // check protection
+   fResult = !psrec->fProtected;
+
+   } while (FALSE);
+
+return fResult;
+
+}
+
+
+// --------------------------------------------------------------------------
+
 static BOOL _getSelectedNetwork( HWND hwnd, ULONG ulCnrId, PSZ pszBuffer, ULONG ulBuflen)
 {
          BOOL           fResult = FALSE;
@@ -114,7 +140,6 @@ do
 
    // initialize
    memset( pszBuffer, 0, ulBuflen);
-
 
    // query selected record and hand over SSID
    psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
@@ -503,11 +528,8 @@ return fResult;
 
 MRESULT EXPENTRY ScanDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
-         APIRET         rc;
-         BOOL           fResult;
-         PSCANDLGDATA psdd = WinQueryWindowPtr( hwnd, QWL_USER);
-         ULONG          ProfileLength;
-         INT            i;
+         PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
+         PSSIDRECORDCORE psrec;
 
 switch(msg)
    {
@@ -566,21 +588,20 @@ switch(msg)
             {
             switch (SHORT2FROMMP( mp1))
                {
+               case CN_ENTER:
+                  // connect to a public network, if doubleclicked
+                  if (_isSelectedNetworkPublic( hwnd, SHORT1FROMMP( mp1)))
+                     WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_CONNECT), 0);
+                  else
+                     WinAlarm( HWND_DESKTOP, WA_ERROR);
+                  break;
+
                case CN_EMPHASIS:
-                  {
-                           PSSIDRECORDCORE psrec;
-
-                  // query selected record
-                  psrec = WinSendDlgItemMsg( hwnd, SHORT1FROMMP( mp1),
-                                             CM_QUERYRECORDEMPHASIS, 
-                                             MPFROMLONG( CMA_FIRST),
-                                             MPFROMLONG( CRA_SELECTED));
-
-                  // enable connect button
-                  if (psrec)
-                     ENABLEWINDOW( hwnd, IDPBS_CONNECT, !psrec->fProtected);
-
-                  }
+                  // maintain active state of connect button
+                  // activate if network is public
+                  ENABLEWINDOW( hwnd, IDPBS_CONNECT,
+                                _isSelectedNetworkPublic( hwnd, 
+                                                          SHORT1FROMMP( mp1)));
                   break;
                }
             }
