@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.38 2005-09-24 19:14:52 cla Exp $
+* $Id: commoneng.rch,v 1.39 2005-09-25 17:05:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -315,11 +315,11 @@
 
 // ---------------- scan dialog container titles
 
+#define IDT_IDSTR_TITLE_TYPE                "Type"
 #define IDT_IDSTR_TITLE_SSID                "Network Name (SSID)"
 #define IDT_IDSTR_TITLE_PROTECTED           "Protected"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
 #define IDT_IDSTR_TITLE_CHANNEL             "Channel"
-#define IDT_IDSTR_TITLE_LINKSPEED           "Type"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "All networks"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Public networks"

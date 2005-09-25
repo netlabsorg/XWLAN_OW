@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.6 2005-09-25 16:33:48 cla Exp $
+* $Id: scandlg.c,v 1.7 2005-09-25 17:05:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -57,18 +57,17 @@ typedef struct _SSIDRECORDCORE
          RECORDCORE     rec;
 
          // pointer area
+         HPOINTER       hptrType;
          PSZ            pszSSid;
          PSZ            pszProtected;
          PSZ            pszSignal;
          PSZ            pszChannel;
-         PSZ            pszLinkSpeed;
 
          // data area
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
          CHAR           szProtected[ 16];
          CHAR           szSignal[ 16];
          CHAR           szChannel[ 16];
-         CHAR           szLinkSpeed[ 16];
 
          // flag area
          BOOL           fProtected;
@@ -84,6 +83,12 @@ static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWO
                                                "54 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_54MBIT */
                                                "54 MBit 2.4Ghz ",  /* WLAN_NETWORKTYPE_80211G_54MBIT */
                                                "<unknown>"};
+
+static   HPOINTER       hptr80211a_11mbit = NULLHANDLE;
+static   HPOINTER       hptr80211b_11mbit = NULLHANDLE;
+static   HPOINTER       hptr80211a_54mbit = NULLHANDLE;
+static   HPOINTER       hptr80211g_54mbit = NULLHANDLE;
+
 #define MAX_NETWORKTYPES (sizeof( apszNetworkTypes) / sizeof( PSZ))
 
 // undefined symbol, search pmref for it
@@ -251,17 +256,19 @@ do
       // calculate signal in percent
       ulSignalPercent = psi->ulQuality * 100 / WLAN_QUAL_MAXLEVEL;
 
-      // check for network tye
-      if (psi->ulNetworkType >= MAX_NETWORKTYPES)
-         psi->ulNetworkType = MAX_NETWORKTYPES - 1;
-      pszNetworkType = apszNetworkTypes[ psi->ulNetworkType];
-
       // provide the data
+      switch ( psi->ulNetworkType)
+         {
+         case WLAN_NETWORKTYPE_80211A_11MBIT: psrec->hptrType = hptr80211a_11mbit; break;
+         case WLAN_NETWORKTYPE_80211B_11MBIT: psrec->hptrType = hptr80211b_11mbit; break;
+         case WLAN_NETWORKTYPE_80211A_54MBIT: psrec->hptrType = hptr80211a_54mbit; break;
+         case WLAN_NETWORKTYPE_80211G_54MBIT: psrec->hptrType = hptr80211g_54mbit; break;
+         }
+
       psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
       psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
       psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
       psrec->pszChannel   = psrec->szChannel;   sprintf( psrec->szChannel, "%u", psi->ulChannel);
-      psrec->pszLinkSpeed = psrec->szLinkSpeed; strcpy( psrec->szLinkSpeed, pszNetworkType);
 
       psrec->fProtected = (psi->fPrivacy != 0);
 
@@ -335,8 +342,14 @@ do
    // load titles
    for (i = 0; i < CNR_COLUMNS_COUNT; i++)
       {
-      LOADSTRING( hmodResource, IDSTR_TITLE_SSID + i, aszDetailsTitle[ i]);
+      LOADSTRING( hmodResource, IDSTR_TITLE_TYPE + i, aszDetailsTitle[ i]);
       }
+
+   // load pointer
+   hptr80211a_11mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211A_11MBIT);
+   hptr80211a_54mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211A_54MBIT);
+   hptr80211b_11mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211B_11MBIT);
+   hptr80211g_54mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211G_54MBIT);
 
    // confiure details view
    // get memory
@@ -348,26 +361,33 @@ do
 
    pfiFirst = pfi;  // keep pointer to first structure
 
-   // SSID
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flData     = CFA_BITMAPORICON | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 0];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, hptrType);
+   pfi->cxWidth    = 0;
+
+   // SSID
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 1];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSSid);
    pfi->cxWidth    = 0;
 
    pfiLast         = pfi;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 1];
+   pfi->pTitleData = aszDetailsTitle[ 2];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszProtected);
    pfi->cxWidth    = 0;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 2];
+   pfi->pTitleData = aszDetailsTitle[ 3];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSignal);
    pfi->cxWidth    = 0;
 
@@ -378,12 +398,6 @@ do
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszChannel);
    pfi->cxWidth    = 0;
 
-   pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 4];
-   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszLinkSpeed);
-   pfi->cxWidth    = 0;
 
 
    // send info to container
@@ -407,11 +421,11 @@ do
       break;
 
    // set new container info attributes
-   cnri.flWindowAttr      = CA_DETAILSVIEWTITLES | CA_OWNERDRAW | CV_DETAIL;
+   cnri.flWindowAttr      = CA_DETAILSVIEWTITLES | CV_DETAIL;
    cnri.slBitmapOrIcon.cx = 20;  // maximum size is 20 pels
    cnri.slBitmapOrIcon.cy = 20;
-// cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +
-//                           PmhGetStringDrawLen( hps, aszDetailsTitle[ 1])) + 45;
+   cnri.xVertSplitbar     = (PmhGetStringDrawLen( hps, aszDetailsTitle[ 0]) +
+                             PmhGetStringDrawLen( hps, aszDetailsTitle[ 1])) + 45;
    cnri.pFieldInfoLast    = pfiLast;
    if (!WinSendMsg( hwndCnr,
                     CM_SETCNRINFO,

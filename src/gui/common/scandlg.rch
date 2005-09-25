@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.rch,v 1.3 2005-09-24 19:14:50 cla Exp $
+* $Id: scandlg.rch,v 1.4 2005-09-25 17:05:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,17 +30,23 @@
 #define IDPBS_REFRESH                       0x1100
 #define IDPBS_CONNECT                       0x1101
 
+
+#define IDPTR_80211A_11MBIT                 0x7000
+#define IDPTR_80211A_54MBIT                 0x7001
+#define IDPTR_80211B_11MBIT                 0x7002
+#define IDPTR_80211G_54MBIT                 0x7003
+
 /* scan dialog resource IDs */
 #define IDDLG_SCANHOTSPOT                   0x5000
 #define IDTXT_NETSELECT                     0x5001
 #define IDCBX_NETSELECT                     0x5002
 #define IDCNR_SCANLIST                      0x5003
 
-#define IDSTR_TITLE_SSID                    0x7000
-#define IDSTR_TITLE_PROTECTED               0x7001
-#define IDSTR_TITLE_SIGNAL                  0x7002
-#define IDSTR_TITLE_CHANNEL                 0x7003
-#define IDSTR_TITLE_LINKSPEED               0x7004
+#define IDSTR_TITLE_TYPE                    0x7000
+#define IDSTR_TITLE_SSID                    0x7001
+#define IDSTR_TITLE_PROTECTED               0x7002
+#define IDSTR_TITLE_SIGNAL                  0x7003
+#define IDSTR_TITLE_CHANNEL                 0x7004
 
 // keep order of these symbols in sync with NETWORKFILTER_* in scandlg.c
 #define IDSTR_FILTER_NETTYPE_ALL            0x7010
