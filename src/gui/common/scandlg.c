@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.4 2005-09-24 19:14:49 cla Exp $
+* $Id: scandlg.c,v 1.5 2005-09-25 12:54:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -93,6 +93,46 @@ static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWO
                      CM_QUERYDETAILFIELDINFO,    \
                      MPFROMP( pcfi),             \
                      MPFROMLONG( CMA_DATAWIDTH)) * 1.4);
+
+// --------------------------------------------------------------------------
+
+static BOOL _getSelectedNetwork( HWND hwnd, ULONG ulCnrId, PSZ pszBuffer, ULONG ulBuflen)
+{
+         BOOL           fResult = FALSE;
+         PSSIDRECORDCORE psrec;
+
+do
+   {
+   // check parms
+   if (!pszBuffer)
+      break;
+
+   // initialize
+   memset( pszBuffer, 0, ulBuflen);
+
+
+   // query selected record and hand over SSID
+   psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
+                              CM_QUERYRECORDEMPHASIS, 
+                              MPFROMLONG( CMA_FIRST),
+                              MPFROMLONG( CRA_SELECTED));
+   if (!psrec)
+      break;
+
+   // check buffer
+   if (strlen( psrec->szSSID) + 1 > ulBuflen)
+      break;
+
+   // hand over result
+   strcpy( pszBuffer, psrec->szSSID);
+
+   // we're done
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
 
 // --------------------------------------------------------------------------
 
@@ -560,23 +600,13 @@ switch(msg)
             break;
 
          case IDPBS_CONNECT:
-            {
+            psdd->fConnect = _getSelectedNetwork( hwnd, IDCNR_SCANLIST,
+                                                  psdd->szSSID, sizeof( psdd->szSSID));
 
-                     PSSIDRECORDCORE psrec;
-
-            // query selected record and hand over SSID
-            psrec = WinSendDlgItemMsg( hwnd, IDCNR_SCANLIST,
-                                       CM_QUERYRECORDEMPHASIS, 
-                                       MPFROMLONG( CMA_FIRST),
-                                       MPFROMLONG( CRA_SELECTED));
-            if (psrec)
-               {
-               strcpy( psdd->szSSID, psrec->szSSID);
-               psdd->fConnect = TRUE;
-               }
-
-            WinDismissDlg( hwnd, LONGFROMMP( mp1));
-            }
+            if (psdd->fConnect)
+               WinDismissDlg( hwnd, LONGFROMMP( mp1));
+            else
+               WinAlarm( HWND_DESKTOP, WA_ERROR);
             break;
 
          case IDPBS_REFRESH:
