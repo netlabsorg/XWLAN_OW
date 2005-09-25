@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.71 2005-09-22 18:18:23 cla Exp $
+.. $Id: xwlaneng.inc,v 1.72 2005-09-25 14:53:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1185,6 +1185,10 @@ _*Fixed:*_
 - when starting the profile selection dialog, the profile being currently 
   active is being preselected
 - the hotspot menu is disabled when radio is deactivated
+- when selecting the menu item *[=IDT_IDMEN_SCANCONNECTION]* after the hotspot mode was
+  activated with *[=IDT_IDMEN_HOTSPOT_CONNECT]*, the [=TITLE] fell into an endless loop
+  using 100% CPU, if no connection profile was activated for the connection scan.
+  This has been fixed.
 
 _*Online Help:*_
 .ul compact

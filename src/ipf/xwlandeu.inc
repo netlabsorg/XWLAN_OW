@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.68 2005-09-22 18:18:22 cla Exp $
+.. $Id: xwlandeu.inc,v 1.69 2005-09-25 14:53:34 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1223,6 +1223,10 @@ _*Behobene Fehler:*_
   vorausgewÑhlt
 - Das MenÅ fÅr Verbindung zu îffentlichen ZugÑngen wird dekativiert, wenn
   der Funk deaktiviert ist
+- Wenn der MenÅeintrag *[=IDT_IDMEN_SCANCONNECTION]* ausgewÑhlt wird, nachdem
+  der Hotspotmodus mit *[=IDT_IDMEN_HOTSPOT_CONNECT]* aktiviert wurde, fiel
+  der [=TITLE] in eine Endlosschleife mit 100% CPU, wenn kein Verbindungsprofil
+  fÅr die Verbindungssuche aktiviert war. Dies wurde behoben.
 
 _*Online-Hilfe:*_
 .ul compact
