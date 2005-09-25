@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.41 2005-09-25 17:05:32 cla Exp $
+* $Id: commondeu.rch,v 1.42 2005-09-25 17:32:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -185,7 +185,7 @@
 #define IDT_IDDLG_NEWPROFILE                "Neues Profil aus Verbindung erstellen"
 #define IDT_IDTXT_NEWPRFNAME                "Name des neuen Verbindungsprofils"
 
-#define IDT_IDDLG_SCANHOTSPOT               "™ffentliche Zug„nge suchen"
+#define IDT_IDDLG_SCANHOTSPOT               "Zug„nge suchen"
 #define IDT_IDTXT_NETSELECT                 "Zugangstyp ausw„hlen:"
 
 // ---------------- dialog resource strings for status bitmap dialog

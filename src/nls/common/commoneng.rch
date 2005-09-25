@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.39 2005-09-25 17:05:33 cla Exp $
+* $Id: commoneng.rch,v 1.40 2005-09-25 17:32:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -183,7 +183,7 @@
 #define IDT_IDDLG_NEWPROFILE                "Create new profile from connection"
 #define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
-#define IDT_IDDLG_SCANHOTSPOT               "Scan for public hotspot"
+#define IDT_IDDLG_SCANHOTSPOT               "Scan for hotspots"
 #define IDT_IDTXT_NETSELECT                 "Select network type:"
 
 // ---------------- dialog resource strings for status bitmap dialog
