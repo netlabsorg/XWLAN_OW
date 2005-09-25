@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.8 2005-09-25 17:16:23 cla Exp $
+* $Id: scandlg.c,v 1.9 2005-09-25 17:30:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -416,7 +416,7 @@ do
    pfi             = pfi->pNextFieldInfo;
    pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 3];
+   pfi->pTitleData = aszDetailsTitle[ 4];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszChannel);
    pfi->cxWidth    = 0;
 
