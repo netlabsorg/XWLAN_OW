@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.24 2005-09-24 21:09:56 cla Exp $
+* $Id: genmac.c,v 1.25 2005-09-25 17:36:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -608,7 +608,7 @@ do
 
    // determine general driver capabilities of genprism type
    pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL    |
-                          WLAN_CAP_ENCRYPTION    |
+                          WLAN_CAP_WEP           |
                           WLAN_CAP_INF_SIGNAL    |
                           WLAN_CAP_INF_CONFIG    |
                           WLAN_CAP_SET_CONFIG    |

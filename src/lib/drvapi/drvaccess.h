@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.16 2005-09-25 16:33:47 cla Exp $
+* $Id: drvaccess.h,v 1.17 2005-09-25 17:36:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,7 +53,7 @@ typedef struct _DRIVERREVDATA {
 
 /* values for DRIVERREVDATA.ulCapabilities */
 #define WLAN_CAP_GET_SIGNAL          0x00000001L
-#define WLAN_CAP_ENCRYPTION          0x00000002L
+#define WLAN_CAP_WEP                 0x00000002L
 #define WLAN_CAP_TALLIES             0x00000004L
 #define WLAN_CAP_INF_SIGNAL          0x00000008L
 #define WLAN_CAP_INF_CONFIG          0x00000010L

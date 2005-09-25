@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.106 2005-09-25 14:38:00 cla Exp $
+* $Id: client.c,v 1.107 2005-09-25 17:36:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -1145,7 +1145,7 @@ do
          // check capabilities of this driver
          WLanGetDriverInfo( pcd->hfileDriver, &drd );
          pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
          pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
          pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
 
@@ -1614,7 +1614,7 @@ do
    // check capabilities
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
    pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_ENCRYPTION) != 0);
+   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
    pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
    pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
 

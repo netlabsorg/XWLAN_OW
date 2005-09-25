@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.37 2005-09-21 17:57:03 cla Exp $
+* $Id: propertiesdlg.c,v 1.38 2005-09-25 17:36:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -444,7 +444,7 @@ switch( SHORT1FROMMP( mp1))
          szText[ 0] = 0;
          if (drd.ulCapabilities & WLAN_CAP_GET_SIGNAL)
             strcat( szText, ", get signal");
-         if (drd.ulCapabilities & WLAN_CAP_ENCRYPTION)
+         if (drd.ulCapabilities & WLAN_CAP_WEP)
             strcat( szText, ", encryption");
          if (drd.ulCapabilities & WLAN_CAP_TALLIES)
             strcat( szText, ", tallies");
