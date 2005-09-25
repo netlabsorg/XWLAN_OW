@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.7 2005-09-25 17:05:31 cla Exp $
+* $Id: scandlg.c,v 1.8 2005-09-25 17:16:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -201,6 +201,10 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          ULONG          ulNetworkFilter;
          BOOL           fShowItem;
 
+         CHAR           szSSIDLastSelected[ WLAN_SSID_MAXLEN + 1];
+         BOOL           fResetSelection = FALSE;
+         PSSIDRECORDCORE psrecSelected;
+
          PSSIDRECORDCORE psrec;
          PRECORDCORE    prec;
          RECORDINSERT   recinsert;
@@ -215,6 +219,10 @@ do
    // check parms
    if (!hwndCnr)
       break;
+
+   // determine last seleced network
+   fResetSelection = _getSelectedNetwork( hwnd, ulCnrId,
+                                          szSSIDLastSelected, sizeof( szSSIDLastSelected));
 
    // remove all items
    WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
@@ -277,6 +285,13 @@ do
       if (!_filterContainer( psrec, ulNetworkFilter))
          psrec->rec.flRecordAttr |=  CRA_FILTERED;
 
+      // check if this was the item last selected
+      if (fResetSelection)
+         {
+         if (!strcmp( psrec->szSSID, szSSIDLastSelected))
+            psrecSelected = psrec;
+         }
+
       } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (PSZ)psbfl; ...
 
 
@@ -292,6 +307,13 @@ do
                     MPFROMP( prec),
                     MPFROMP( &recinsert)))
       break;
+
+   // select item selected before
+   if (fResetSelection)
+      WinSendDlgItemMsg( hwnd, ulCnrId,
+                         CM_SETRECORDEMPHASIS, 
+                         MPFROMP( psrecSelected),
+                         MPFROM2SHORT( TRUE, CRA_SELECTED));
 
    } while (FALSE);
 
