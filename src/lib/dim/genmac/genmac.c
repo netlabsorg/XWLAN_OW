@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.25 2005-09-25 17:36:32 cla Exp $
+* $Id: genmac.c,v 1.26 2005-09-26 20:31:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -485,7 +485,7 @@ do
       }
 
 #if COMPILE_FAKEDRIVERNAME
-   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_DRIVER_VERSION
+   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_WINDRIVER_VERSION
    sprintf( szValue, "GenMac windows driver %s", pszDriverName);
 #else
 
@@ -498,7 +498,7 @@ do
       }
 
    // get title of windows driver
-   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_NAME, szValue);
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_WINDRIVER_NAME, szValue);
    if (rc != NO_ERROR)
       break;
 #endif
@@ -599,7 +599,7 @@ do
    pdrd->usMajorRev = 0;
    pdrd->usMinorRev = 99;
 #else
-   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_DRIVER_VERSION, ulVersion);
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_GENMAC_VERSION, ulVersion);
    if (rc != NO_ERROR)
       break;
    pdrd->usMajorRev = SHORT1FROMMP( ulVersion);
