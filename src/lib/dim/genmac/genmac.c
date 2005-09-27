@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.26 2005-09-26 20:31:29 cla Exp $
+* $Id: genmac.c,v 1.27 2005-09-27 21:21:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,8 +22,8 @@
 ****************************************************************************/
 
 
-#define COMPILE_FAKEDRIVERNAME    1
-#define COMPILE_FAKEDRIVERVERSION 1
+#define COMPILE_FAKEDRIVERNAME    0
+#define COMPILE_FAKEDRIVERVERSION 0
 
 #pragma strings(readonly)
 
@@ -484,11 +484,6 @@ do
       break;
       }
 
-#if COMPILE_FAKEDRIVERNAME
-   // TODO : query name of windows driver with OID_PRIVATE_WRAPPER_WINDRIVER_VERSION
-   sprintf( szValue, "GenMac windows driver %s", pszDriverName);
-#else
-
    // open the driver
    hfileDriver = DimOpenDriver( pszDriverName);
    if (hfileDriver == WLAN_NODRIVER)
@@ -501,7 +496,8 @@ do
    rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_WINDRIVER_NAME, szValue);
    if (rc != NO_ERROR)
       break;
-#endif
+
+   strcat( szValue, " (GenMac)");
 
    // check buffer
    if (strlen( szValue) + 1 > ulBuflen)
@@ -517,12 +513,10 @@ do
 
 // cleanup
 
-#if !COMPILE_FAKEDRIVERNAME
 // close the driver only if it is not the
 // driver handling an open connection
 if (hfileDriverUsed != hfileDriver)
    DimCloseDriver( hfileDriver);
-#endif
 
 return rc;
 }
@@ -595,16 +589,11 @@ do
    memset( pdrd, 0, sizeof( DRIVERREVDATA));
 
    // determine driver version
-#if COMPILE_FAKEDRIVERVERSION
-   pdrd->usMajorRev = 0;
-   pdrd->usMinorRev = 99;
-#else
    rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_GENMAC_VERSION, ulVersion);
    if (rc != NO_ERROR)
       break;
-   pdrd->usMajorRev = SHORT1FROMMP( ulVersion);
-   pdrd->usMinorRev = SHORT2FROMMP( ulVersion);
-#endif
+   pdrd->usMajorRev = SHORT2FROMMP( ulVersion);
+   pdrd->usMinorRev = SHORT1FROMMP( ulVersion);
 
    // determine general driver capabilities of genprism type
    pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL    |
@@ -993,15 +982,6 @@ do
 
    if (!psil)
       {
-
-#if 0
-      // disconnect for a scan first
-      memset( &cd, 0, sizeof( cd));
-      cd.usConnType = WLAN_STATIONMODE_BSS;
-      rc = DimSetupConnection( hfileDriver, &cd, NULL);
-      if (rc != NO_ERROR)
-         break;
-#endif
 
       // initiate scan  (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
