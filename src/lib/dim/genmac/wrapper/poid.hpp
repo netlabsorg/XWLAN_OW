@@ -6,7 +6,7 @@
 *
 * Copyright (c) Willybald Meyer, WLan Project 2005
 *
-* $Id: poid.hpp,v 1.3 2005-09-26 20:31:30 cla Exp $
+* $Id: poid.hpp,v 1.4 2005-09-27 21:09:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,7 @@
 #define OID_PRIVATE_WRAPPER_HALT                0xFFFFFF04
 #define OID_PRIVATE_WRAPPER_REINIT              0xFFFFFF05
 #define OID_PRIVATE_WRAPPER_ARPLIST             0xFFFFFF06
-#define OID_PRIVATE_WRAPPER_DEFAULT             0xFFFFFF07
+#define OID_PRIVATE_WRAPPER_DEFAULT_STATE       0xFFFFFF07
 #define OID_PRIVATE_WRAPPER_WINDRIVER_NAME      0xFFFFFF08
 #define OID_PRIVATE_WRAPPER_GENMAC_VERSION      0xFFFFFF09
 
