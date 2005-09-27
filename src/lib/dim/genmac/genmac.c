@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.27 2005-09-27 21:21:08 cla Exp $
+* $Id: genmac.c,v 1.28 2005-09-27 21:32:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -496,8 +496,6 @@ do
    rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_WINDRIVER_NAME, szValue);
    if (rc != NO_ERROR)
       break;
-
-   strcat( szValue, " (GenMac)");
 
    // check buffer
    if (strlen( szValue) + 1 > ulBuflen)
