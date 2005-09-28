@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.69 2005-09-25 14:53:34 cla Exp $
+.. $Id: xwlandeu.inc,v 1.70 2005-09-28 20:38:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -494,9 +494,28 @@ zeigt Informationen zum Programm an.
 .res 150
 .
 Um îffentliche Wireless LAN-ZugÑnge aufzufinden, wÑhlen Sie den MenÅeintrag
-*[=IDT_IDMEN_HOTSPOT]*. Dies wird Ihrer Wireless LAN-Einheit ermîglichen, 
-zu beliebigen îffentlichen Wireless LANs Verbindung aufzunehmen, die in Reichweite
-sind.
+*[=IDT_IDMEN_HOTSPOT]*. 
+
+AnhÑngig vom Einheitentreier, der fÅr die gegenwÑrtig ausgewÑhlte
+Wireless LAN-Einheit zustÑndig ist, enthÑlt dieses MenÅ einen der folgenden
+EintrÑge:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_HOTSPOT_CONNECT]
+= Der genprism sowie einige andere Treiber bieten keine Suchfunktion
+  fÅr Wireless LANs an, sondern ermîglichen es lediglich, zu einem 
+  beliebigen îffentlichen Wireless LAN Verbindung aufzunehmen, 
+  das in Reichweite sind. 
+.
+  Wenn mehr als ein îffentlicher Zugang in Reichweite ist, kann allerdings
+  kein Einfluss darauf genommen werden, zu welchem Zugang eine Verbindung
+  aufgenommen wird. Es hÑngt von Ihrer Wireless LAN-Einheit ab, welcher 
+  Zugang verwendet wird (abhÑngig entweder von der SignalstÑrke oder 
+  des verwendeten Funkkanals).
+- [=IDT_IDMEN_HOTSPOT_SCAN]
+= Der genmac Treiber ermîglicht es, nach allen îffentlichen Wireless LANs
+  in Reichweite zu suchen. Der [=TITLE] startet einen [.IDPNL_HOTSPOT_SCAN Dialog],
+  der alle îffentlichen und/oder privaten Wireless LANs anzeigt, und es erlaubt, 
+  zu jeden der îffentlichen ZugÑnge Verbindung aufzunehmen.
 
 Um zu erfahren, mit welchem îffentlichen Wireless LAN Sie verbunden sind, bewegen
 Sie den Mauszeiger Åber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
@@ -518,6 +537,53 @@ welches aus der aktuellen Verbindung zu einem îffentlichen
 Wireless LAN-Zugang erstellt wird.
 
 Nach erfolgreicher Erstellung des Profils wird dieses aktiviert.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_SCANHOTSPOT]
+.. ----------------------------------------
+.an IDPNL_HOTSPOT_SCAN
+.res 152
+.
+Dieser Dialog zeigt alle îffentlichen und/oder privaten 
+Wireless LANs an, und erlaubt es, zu jeden der 
+îffentlichen ZugÑnge Verbindung aufzunehmen. Dazu drÅcken Sie
+die SchaltflÑche *[=IDT_IDPBS_CONNECT]*, wenn ein îffentliches
+bzw. ungeschÅtztes Wireless LAN in der Liste ausgewÑhlt ist,
+oder klicken Sie doppelt auf einen Eintrag fÅr ein îffentliches
+Wireless LAN.
+
+Die Liste der Wireless LANs zeigt die folgenden Daten in Spalten 
+an:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_TITLE_TYPE]
+= Diese Spalte zeigt den Typ des Netwerks an:
+.pl break=none tsize=3
+..-
+...bi 80211a11.bmp
+..= 11 MBit Netzwerk auf 5 Ghz gemÑ· dem IEEE 802.11a Standard
+-
+.bi 80211a54.bmp
+= 54 MBit Netzwerk auf 5 Ghz gemÑ· dem IEEE 802.11a Standard
+-
+.bi 80211b11.bmp
+= 11 MBit Netzwerk auf 2.4 Ghz gemÑ· dem IEEE 802.11b Standard
+-
+.bi 80211g54.bmp
+= 54 MBit Netzwerk auf 2.4 Ghz gemÑ· dem IEEE 802.11g Standard
+.el
+- [=IDT_IDSTR_TITLE_SSID]
+= Name des Netzwerks (System Service Identifier/SSID). FÅr geschÅtzte
+  Netzwerke, bei denen die öbertragung der SSID aus SicherheitsgrÅnden
+  ausgeschaltet ist, wird der Name nur dann angezeigt, wenn Ihre
+  Wireless LAN-Einheit gegenwÑrtig mit diesem Netzwerk verbunden ist,
+  sonst ist dieses Feld leer.
+- [=IDT_IDSTR_TITLE_PROTECTED]
+= zeigt eine *1* an, wenn das Netzwerk geschÅtzt und damit privat ist,
+  und ene *0*, wenn das Netzwerk nicht geschÅtzt und damit îffentlich ist.
+- [=IDT_IDSTR_TITLE_SIGNAL]
+= zeigt die SignalstÑrke in Prozent an
+- [=IDT_IDSTR_TITLE_CHANNEL]
+= zeigt den Kanal an, auf em der Zugangspunk des Netzwerks sendet.
 
 .. ----------------------------------------
 .3 ein Verbindungsprofil editieren

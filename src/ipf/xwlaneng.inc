@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.72 2005-09-25 14:53:35 cla Exp $
+.. $Id: xwlaneng.inc,v 1.73 2005-09-28 20:38:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -485,8 +485,24 @@ displays program information.
 .res 150
 .
 In order to detect a public acces point to a Wireless LAN (public hotspot), select
-the menu item *[=IDT_IDMEN_HOTSPOT]*. This will allow your Wireless LAN device to
-connect to any public Wireless LAN available in range.
+the menu item *[=IDT_IDMEN_HOTSPOT]*. 
+
+Depending on the device driver being responsible for your currently selected
+wireless LAN device, this menu contains either of the following menu entries:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_HOTSPOT_CONNECT]
+= the genprism driver and some other drivers being compatible to it
+  do not provide a feature to scan for hotspots, but instead only 
+  to connect to any public Wireless LAN in range.
+.
+  If more than one hotspot is in range, you cannot take influnce on to which
+  hotspot a connection is being build up. it depends on the Wireless LAN device
+  which hotspot is used (either strongest signal or due to the send channel).
+- [=IDT_IDMEN_HOTSPOT_SCAN]
+= the genmac driver supports to scan for all hotspots in range. The [=TITLE]
+  launches a [.IDPNL_HOTSPOT_SCAN Dialog], which displays all public (and 
+  optionally all private) wireless networks in range and allows to connect
+  to any public hotspot in range.
 
 In order to find out to which public Wireless LAN you are currently connected
 with that profile, move the mouse over the [=TITLE]. The *SSID* of the
@@ -507,6 +523,50 @@ This dialog allows to give a name to the profile, which is to be created
 from a current connection to a public Wireless LAN.
 
 The new profile will be activated after having been created successfully.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_SCANHOTSPOT]
+.. ----------------------------------------
+.an IDPNL_HOTSPOT_SCAN
+.res 152
+.
+This dialog displays all all public and/or private
+wireless networks in range and allows to connect to 
+any public hotspot in range. For that press the pushbutton
+*[=IDT_IDPBS_CONNECT]* when a public and thus unprotected
+Wireless LAN is selected, or double-click on a list 
+entry for a public Wireless LAN.
+
+The list of networks provide the following data in columns:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_TITLE_TYPE]
+= This column displays a type identifier for the network:
+.pl break=none tsize=3
+..-
+...bi 80211a11.bmp
+..= 11 MBit network on 5 Ghz according to the IEEE 802.11a standard
+-
+.bi 80211a54.bmp
+= 54 MBit network on 5 Ghz according to the IEEE 802.11a standard
+-
+.bi 80211b11.bmp
+= 11 MBit network on 2.4 Ghz according to the IEEE 802.11b standard
+-
+.bi 80211g54.bmp
+= 54 MBit network on 2.4 Ghz accoding to the IEEE 802.11g standard
+.el
+- [=IDT_IDSTR_TITLE_SSID]
+= Name of the network (System Service Identifier/SSID). For protected
+  networks where the broadcast of the SSID has been disabled for security
+  reasons, the name is displayed only if your Wireless LAN device is
+  currently connected to it, otherwise this field is empty.
+- [=IDT_IDSTR_TITLE_PROTECTED]
+= displays a *1*, if the network is protected and this private, and a *0*,
+  if the network is not protected and public
+- [=IDT_IDSTR_TITLE_SIGNAL]
+= displays the signal strength in percent
+- [=IDT_IDSTR_TITLE_CHANNEL]
+= displays the channel on which the access point of the network sends
 
 .. ----------------------------------------
 .3 Edit a connection profile

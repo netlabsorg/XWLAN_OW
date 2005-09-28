@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.10 2005-09-25 17:59:52 cla Exp $
+* $Id: scandlg.c,v 1.11 2005-09-28 20:38:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -548,12 +548,12 @@ switch(msg)
       // set sysmenu icon
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
 
-//    // create help instance
-//    if (psdd->pszHelpLibrary)
-//       {
-//       LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
-//       WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
-//       }
+      // create help instance
+      if (psdd->pszHelpLibrary)
+         {
+         LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+         WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
+         }
 
       // disable connect button
       ENABLEWINDOW( hwnd, IDPBS_CONNECT, FALSE);
@@ -684,7 +684,7 @@ switch(msg)
    // -------------------------------
 
    case WM_HELP:
-//    WtkDisplayHelpPanel( hwnd, IDPNL_SCAN);
+      WtkDisplayHelpPanel( hwnd, IDPNL_HOTSPOT_SCAN);
       return (MRESULT) 0;
       break;
 
