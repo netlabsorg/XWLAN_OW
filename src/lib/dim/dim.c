@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.c,v 1.1 2005-09-24 21:04:20 cla Exp $
+* $Id: dim.c,v 1.2 2005-09-28 20:33:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,34 +38,56 @@
 #include <dim.ih>
 #include <macros.h>
 
-static  ULONG aulFrequencies[] = { 2412000,  /* 01 */
-                                   2417000,  /* 02 */
-                                   2422000,  /* 03 */
-                                   2427000,  /* 04 */
-                                   2432000,  /* 05 */
-                                   2437000,  /* 06 */
-                                   2442000,  /* 07 */
-                                   2447000,  /* 08 */
-                                   2452000,  /* 09 */
-                                   2457000,  /* 10 */
-                                   2462000,  /* 11 */
-                                   2467000,  /* 12 */
-                                   2472000}; /* 13 */
+typedef struct _CHANNEL {
+   ULONG   ulChannel;
+   ULONG   ulFrequency;
+} CHANNEL, *PCHANNEL;
 
-#define MAX_FREQUENCIES (sizeof( aulFrequencies) / sizeof( ULONG))
+static   CHANNEL        achnList[] = {{  1, 2412000}, // 2.4 Ghz band
+                                      {  2, 2417000},
+                                      {  3, 2422000},
+                                      {  4, 2427000},
+                                      {  5, 2432000},
+                                      {  6, 2437000},
+                                      {  7, 2442000},
+                                      {  8, 2447000},
+                                      {  9, 2452000},
+                                      { 10, 2457000},
+                                      { 11, 2462000},
+                                      { 12, 2467000},
+                                      { 13, 2472000},
+                                      { 34, 5170000}, // 5 Ghz band
+                                      { 36, 5180000}, 
+                                      { 38, 5190000}, 
+                                      { 40, 5200000}, 
+                                      { 42, 5210000}, 
+                                      { 44, 5220000}, 
+                                      { 46, 5230000}, 
+                                      { 48, 5240000}, 
+                                      { 52, 5260000}, 
+                                      { 56, 5280000}, 
+                                      { 60, 5300000}, 
+                                      { 64, 5320000}, 
+                                      {149, 5745000},
+                                      {153, 5765000},
+                                      {157, 5785000},
+                                      {161, 5805000}};
+
+#define MAX_FREQUENCIES (sizeof( achnList) / sizeof( CHANNEL))
 
 // --------------------------------------------------------------------------
 
 ULONG DimHlpGetChannel( ULONG ulFrequency)
 {
          ULONG          ulChannel = 0;
+         PCHANNEL       pchn;
          ULONG          i;
 
-for (i = 0; i < MAX_FREQUENCIES; i++)
+for (i = 0, pchn = achnList; i < MAX_FREQUENCIES; i++, pchn++)
    {
-   if (ulFrequency == aulFrequencies[ i])
+   if (ulFrequency == pchn->ulFrequency)
       {
-      ulChannel = i + 1;
+      ulChannel = pchn->ulChannel;
       break;
       }
    }
