@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.17 2005-09-25 17:36:33 cla Exp $
+* $Id: drvaccess.h,v 1.18 2005-09-29 20:29:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -193,6 +193,7 @@ typedef struct _DRIVERLIST {
 typedef struct _SCANINFO {
   ULONG          ulLength;
   CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+  CHAR           achBSSID[ WLAN_BSSID_MAXLEN];
   ULONG          ulStationType;
   ULONG          ulNetworkType;
   ULONG          ulChannel;
