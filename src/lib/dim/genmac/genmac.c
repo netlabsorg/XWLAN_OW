@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.29 2005-09-29 20:32:12 cla Exp $
+* $Id: genmac.c,v 1.30 2005-09-29 20:59:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -277,7 +277,7 @@ do
    if (rc != NO_ERROR)
       break;
    rc = OIDGET( hfileDriver, OID_802_11_BSSID, psd->achCurrentBSSID);
-   if (rc != NO_ERROR)
+   if ((ulLinkStatus == NDIS_802_11_CONNECTED) && (rc != NO_ERROR))
       break;
 
    // hand over SSID
