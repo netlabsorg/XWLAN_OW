@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.40 2005-09-25 17:32:47 cla Exp $
+* $Id: commoneng.rch,v 1.41 2005-09-29 20:42:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -320,6 +320,8 @@
 #define IDT_IDSTR_TITLE_PROTECTED           "Protected"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
 #define IDT_IDSTR_TITLE_CHANNEL             "Channel"
+#define IDT_IDSTR_TITLE_MACADDRESS          "MAC Address"
+#define IDT_IDSTR_ITEM_HIDDEN               "<hidden>"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "All networks"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Public networks"

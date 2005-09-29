@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.rc,v 1.4 2005-09-25 17:05:31 cla Exp $
+* $Id: scandlg.rc,v 1.5 2005-09-29 20:42:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,8 @@ BEGIN
   IDSTR_TITLE_PROTECTED           IDT_IDSTR_TITLE_PROTECTED
   IDSTR_TITLE_SIGNAL              IDT_IDSTR_TITLE_SIGNAL
   IDSTR_TITLE_CHANNEL             IDT_IDSTR_TITLE_CHANNEL
+  IDSTR_TITLE_MACADDRESS          IDT_IDSTR_TITLE_MACADDRESS
+  IDSTR_ITEM_HIDDEN               IDT_IDSTR_ITEM_HIDDEN
 
   IDSTR_FILTER_NETTYPE_ALL        IDT_IDSTR_FILTER_NETTYPE_ALL
   IDSTR_FILTER_NETTYPE_PUBLIC     IDT_IDSTR_FILTER_NETTYPE_PUBLIC

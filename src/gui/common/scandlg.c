@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.11 2005-09-28 20:38:10 cla Exp $
+* $Id: scandlg.c,v 1.12 2005-09-29 20:42:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,6 +39,13 @@
 #define __MODULE__ __APPNAME__ " Scan"    // macros
 #include "macros.h"
 
+// define max buf for MAC address literal
+#define BUFLEN_MACADDRESS ((2 * WLAN_BSSID_MAXLEN) + 1)
+
+// definitions and vars for special INI access
+#define INI_APPNAME_NETWORKS "Wireless LAN Monitor:Networks"
+static   PSZ            pszIniAppNameNetworks = INI_APPNAME_NETWORKS;
+
 // #definitions for INI settings
 #define INI_KEYNAME_SCANNETWORKFILTER  "ScanNetworkFilter"
 #define INI_KEYNAME_SCANREFRESH        "ScanRefresh"
@@ -62,21 +69,25 @@ typedef struct _SSIDRECORDCORE
          PSZ            pszProtected;
          PSZ            pszSignal;
          PSZ            pszChannel;
+         PSZ            pszMacAddress;
 
          // data area
-         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 6];
          CHAR           szProtected[ 16];
          CHAR           szSignal[ 16];
          CHAR           szChannel[ 16];
+         CHAR           szMacAddress[ BUFLEN_MACADDRESS];
 
          // flag area
          BOOL           fProtected;
+         BOOL           fCurrentNetwork;
 
    } SSIDRECORDCORE, *PSSIDRECORDCORE;
 
-#define CNR_COLUMNS_COUNT 5
+#define CNR_COLUMNS_COUNT 6
 
 static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
+static   CHAR           szItemHiddenNetwork[ 64];
 
 static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_11MBIT */
                                                "11 MBit 2.4Ghz",   /* WLAN_NETWORKTYPE_80211B_11MBIT */
@@ -101,7 +112,47 @@ static   HPOINTER       hptr80211g_54mbit = NULLHANDLE;
 
 // --------------------------------------------------------------------------
 
-static BOOL _isSelectedNetworkPublic( HWND hwnd, ULONG ulCnrId)
+static APIRET _getAscMacAddressLiteral( PCHAR pchMacAddress, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szMacAddress[ BUFLEN_MACADDRESS];
+
+do
+   {
+   // check parms
+   if (!pszBuffer)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // determine mac addess
+   sprintf( szMacAddress, "%02X%02X%02X%02X%02X%02X",
+            *(pchMacAddress + 0),
+            *(pchMacAddress + 1),
+            *(pchMacAddress + 2),
+            *(pchMacAddress + 3),
+            *(pchMacAddress + 4),
+            *(pchMacAddress + 5));
+
+   // check buflen
+   if (strlen( szMacAddress) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szMacAddress);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _isSelectedNetworkConnectable( HWND hwnd, ULONG ulCnrId)
 {
          BOOL           fResult = FALSE;
          PSSIDRECORDCORE psrec;
@@ -116,14 +167,12 @@ do
       break;
 
    // check protection
-   fResult = !psrec->fProtected;
+   fResult = ((!psrec->fProtected) && (!psrec->fCurrentNetwork));
 
    } while (FALSE);
 
 return fResult;
-
 }
-
 
 // --------------------------------------------------------------------------
 
@@ -239,6 +288,10 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          ULONG          ulSignalPercent;
          PSZ            pszNetworkType;
 
+         SSIDDATA       sid;
+         CHAR           szMacAddress[ BUFLEN_MACADDRESS];
+         CHAR           szCachedSSID[ WLAN_SSID_MAXLEN + 1];
+
 do
    {
    // check parms
@@ -254,6 +307,11 @@ do
 
    // determine number of items
    rc = WLanScan( hfileDriver, NULL, &ulItems);
+   if (rc != NO_ERROR)
+      break;
+
+   // get currently connected network
+   rc = WLanGetSSIDInfo( hfileDriver, &sid );
    if (rc != NO_ERROR)
       break;
 
@@ -298,12 +356,39 @@ do
          case WLAN_NETWORKTYPE_80211G_54MBIT: psrec->hptrType = hptr80211g_54mbit; break;
          }
 
-      psrec->pszSSid      = psrec->szSSID;      strcpy( psrec->szSSID, psi->szSSID);
-      psrec->pszProtected = psrec->szProtected; sprintf( psrec->szProtected, "%u", psi->fPrivacy);
-      psrec->pszSignal    = psrec->szSignal;    sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
-      psrec->pszChannel   = psrec->szChannel;   sprintf( psrec->szChannel, "%u", psi->ulChannel);
+      psrec->pszSSid       = psrec->szSSID;       strcpy( psrec->szSSID, psi->szSSID);
+      psrec->pszProtected  = psrec->szProtected;  sprintf( psrec->szProtected, "%u", psi->fPrivacy);
+      psrec->pszSignal     = psrec->szSignal;     sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
+      psrec->pszChannel    = psrec->szChannel;    sprintf( psrec->szChannel, "%u", psi->ulChannel);
+      psrec->pszMacAddress = psrec->szMacAddress;
+      _getAscMacAddressLiteral( psi->achBSSID, psrec->szMacAddress, sizeof( psrec->szMacAddress));
 
       psrec->fProtected = (psi->fPrivacy != 0);
+
+      // mark SSID if we are connected to it
+      psrec->fCurrentNetwork = (!strcmp( psrec->pszSSid, sid.szSSID));
+      if (psrec->fCurrentNetwork)
+         strcat( psrec->pszSSid, "  (*)");
+
+      // check if SSID ist empty
+      if (!strlen( psrec->pszSSid))
+         {
+         // let's check if we once had a connection to
+         // this access point of this network
+
+         // don't use WRITEINITSTRING here, as we need to use 
+         // a different application name
+         if (QueryInitDataSize( pszIniAppNameNetworks, psrec->szMacAddress))
+            {
+            // read cached SSID
+            ReadInitString( pszIniAppNameNetworks, psrec->szMacAddress,
+                            szCachedSSID, sizeof( szCachedSSID));
+            // use it
+            sprintf( psrec->pszSSid, "(%s)", szCachedSSID);
+            }
+         }
+      if (!strlen( psrec->pszSSid))
+         strcpy( psrec->pszSSid, szItemHiddenNetwork);
 
       // check if item should be shown
       // if nbot, filter it right away
@@ -392,6 +477,9 @@ do
       LOADSTRING( hmodResource, IDSTR_TITLE_TYPE + i, aszDetailsTitle[ i]);
       }
 
+   // load text for hidden networks
+   LOADSTRING( hmodResource, IDSTR_ITEM_HIDDEN, szItemHiddenNetwork);
+
    // load pointer
    hptr80211a_11mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211A_11MBIT);
    hptr80211a_54mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211A_54MBIT);
@@ -439,12 +527,18 @@ do
    pfi->cxWidth    = 0;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
    pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 4];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszChannel);
    pfi->cxWidth    = 0;
 
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 5];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszMacAddress);
+   pfi->cxWidth    = 0;
 
 
    // send info to container
@@ -590,7 +684,7 @@ switch(msg)
                {
                case CN_ENTER:
                   // connect to a public network, if doubleclicked
-                  if (_isSelectedNetworkPublic( hwnd, SHORT1FROMMP( mp1)))
+                  if (_isSelectedNetworkConnectable( hwnd, SHORT1FROMMP( mp1)))
                      WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_CONNECT), 0);
                   else
                      WinAlarm( HWND_DESKTOP, WA_ERROR);
@@ -600,8 +694,8 @@ switch(msg)
                   // maintain active state of connect button
                   // activate if network is public
                   ENABLEWINDOW( hwnd, IDPBS_CONNECT,
-                                _isSelectedNetworkPublic( hwnd, 
-                                                          SHORT1FROMMP( mp1)));
+                                _isSelectedNetworkConnectable( hwnd, 
+                                                               SHORT1FROMMP( mp1)));
                   break;
                }
             }
@@ -703,3 +797,42 @@ switch(msg)
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
      
+// --------------------------------------------------------------------------
+
+APIRET ScanStoreNetworkInformation( HFILE hfileDriver)
+{
+         APIRET         rc = NO_ERROR;
+         SSIDDATA       sid;
+         CHAR           szMacAddress[ BUFLEN_MACADDRESS];
+
+do
+   {
+   // give up some timeslices, so that
+   /// the driver can build up the connection
+   DosSleep( 300);
+
+   // get connection info
+   rc = WLanGetSSIDInfo( hfileDriver, &sid );
+   if (rc != NO_ERROR)
+      break;
+
+   // a connection must be established
+   if (sid.usStatus != WLAN_STATUS_CONNECTEDESS)
+      break;
+   if (!strlen( sid.szSSID))
+      break;
+
+   // determine literal of MAC address
+   rc = _getAscMacAddressLiteral( sid.achCurrentBSSID, szMacAddress, sizeof( szMacAddress));
+   if (rc != NO_ERROR)
+      break;
+
+    // don't use WRITEINITSTRING here, as we need to use 
+    // a different application name
+    WriteInitString( pszIniAppNameNetworks, szMacAddress, sid.szSSID);
+
+   } while (FALSE);
+
+return rc;
+}
+

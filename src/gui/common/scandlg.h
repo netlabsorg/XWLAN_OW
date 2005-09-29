@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.h,v 1.1 2005-09-23 19:37:03 cla Exp $
+* $Id: scandlg.h,v 1.2 2005-09-29 20:42:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@ typedef struct _SCANDLGDATA {
 } SCANDLGDATA, *PSCANDLGDATA;
 
 MRESULT EXPENTRY ScanDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2);
+APIRET ScanStoreNetworkInformation( HFILE hfileDriver);
 
 #endif // SCANDLG_H
 

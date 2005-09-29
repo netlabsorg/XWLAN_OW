@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.70 2005-09-28 20:38:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.71 2005-09-29 20:42:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -572,11 +572,13 @@ an:
 = 54 MBit Netzwerk auf 2.4 Ghz gem„á dem IEEE 802.11g Standard
 .el
 - [=IDT_IDSTR_TITLE_SSID]
-= Name des Netzwerks (System Service Identifier/SSID). Fr geschtzte
-  Netzwerke, bei denen die šbertragung der SSID aus Sicherheitsgrnden
-  ausgeschaltet ist, wird der Name nur dann angezeigt, wenn Ihre
-  Wireless LAN-Einheit gegenw„rtig mit diesem Netzwerk verbunden ist,
-  sonst ist dieses Feld leer.
+= Name des Netzwerks (System Service Identifier/SSID).
+  Wenn Ihre Wireless LAN-Einheit gegenw„rtig mit dem Netzwerk verbunden
+  ist, wird die Zeichenkette *(**)* an den Netzwerknamen angeh„ngt.
+  Fr geschtzte Netzwerke, bei denen die šbertragung der SSID aus 
+  Sicherheitsgrnden ausgeschaltet ist, wird der Name in runden Klammern
+  angezeigt, wenn Ihre Wireless LAN-Einheit bereits einmal mit diesem Zugang
+  verbunden war, sonst enth„lt dieses Feld den Wert *[=IDT_IDSTR_ITEM_HIDDEN]*.
 - [=IDT_IDSTR_TITLE_PROTECTED]
 = zeigt eine *1* an, wenn das Netzwerk geschtzt und damit privat ist,
   und ene *0*, wenn das Netzwerk nicht geschtzt und damit ”ffentlich ist.

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.42 2005-09-25 17:32:46 cla Exp $
+* $Id: commondeu.rch,v 1.43 2005-09-29 20:42:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -322,6 +322,8 @@
 #define IDT_IDSTR_TITLE_PROTECTED           "VeschlÅsselt"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
 #define IDT_IDSTR_TITLE_CHANNEL             "Kanal"
+#define IDT_IDSTR_TITLE_MACADDRESS          "MAC-Adresse"
+#define IDT_IDSTR_ITEM_HIDDEN               "<verborgen>"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle Netzwerke"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "ôffentliche Netzwerke"

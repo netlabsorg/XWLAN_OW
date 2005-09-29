@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.107 2005-09-25 17:36:28 cla Exp $
+* $Id: client.c,v 1.108 2005-09-29 20:42:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -892,6 +892,9 @@ do
    DPRINTF_ACTIVATION(( "%s WLanSetupConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
+
+   // save BSSID if connected to an access point
+   ScanStoreNetworkInformation( pcd->hfileDriver);
 
    // store current encryption settings in client data
    if (pcd->fEncryptionSupported)

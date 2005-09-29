@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.73 2005-09-28 20:38:13 cla Exp $
+.. $Id: xwlaneng.inc,v 1.74 2005-09-29 20:42:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -556,10 +556,13 @@ The list of networks provide the following data in columns:
 = 54 MBit network on 2.4 Ghz accoding to the IEEE 802.11g standard
 .el
 - [=IDT_IDSTR_TITLE_SSID]
-= Name of the network (System Service Identifier/SSID). For protected
-  networks where the broadcast of the SSID has been disabled for security
-  reasons, the name is displayed only if your Wireless LAN device is
-  currently connected to it, otherwise this field is empty.
+= Name of the network (System Service Identifier/SSID).
+  If your Wireless LAN device is currently connected to a network,
+  the string *(**)* is appended to the network name.
+  For protected networks where the broadcast of the SSID has been 
+  disabled for security reasons, the name is displayed in round 
+  brackets, if your Wireless LAN device once was connected to it, 
+  otherwise this field contains the string *[=IDT_IDSTR_ITEM_HIDDEN]*
 - [=IDT_IDSTR_TITLE_PROTECTED]
 = displays a *1*, if the network is protected and this private, and a *0*,
   if the network is not protected and public
