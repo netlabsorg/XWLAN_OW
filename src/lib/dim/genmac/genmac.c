@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.28 2005-09-27 21:32:35 cla Exp $
+* $Id: genmac.c,v 1.29 2005-09-29 20:32:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -242,21 +242,15 @@ return;
 
 // --------------------------------------------------------------------------
 
-// _getStatus returns:
-//  USHORT            - current status value (see drvaccess.h for WLAN_STATUS_*)
-//  PSZ    pszBuffer  - current SSID (optional)
-
 // TODO: make use of the following OIDs ?
 // - OID_GEN_HARDWARE_STATUS
 // - OID_GEN_MEDIA_CONNECT_STATUS
 
-static USHORT _getStatus( HFILE hfileDriver, PSZ pszBuffer, ULONG ulBuflen)
+static APIRET _getStatus( HFILE hfileDriver, PSSIDDATA psd)
 {
-         ULONG          usResult = WLAN_STATUS_NOCARDDETECTED;
          APIRET         rc = NO_ERROR;
 
          NDIS_802_11_SSID ssid;
-         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
          ULONG          ulSSIDLength;
 
          ULONG          ulLinkStatus;
@@ -264,6 +258,14 @@ static USHORT _getStatus( HFILE hfileDriver, PSZ pszBuffer, ULONG ulBuflen)
 
 do
    {
+   // check parms
+   if (!psd)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   memset( psd, 0, sizeof( SSIDDATA));
+
    // get information
    rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_LINKSTATUS, ulLinkStatus);
    if (rc != NO_ERROR)
@@ -274,17 +276,13 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_SSID, ssid);
    if (rc != NO_ERROR)
       break;
+   rc = OIDGET( hfileDriver, OID_802_11_BSSID, psd->achCurrentBSSID);
+   if (rc != NO_ERROR)
+      break;
 
    // hand over SSID
-   ulSSIDLength = MIN( ssid.SsidLength,  sizeof( szSSID) - 1);
-   strncpy( szSSID, ssid.Ssid, ulSSIDLength);
-   szSSID[ ulSSIDLength] = 0;
-   if (pszBuffer)
-      {
-      memset( pszBuffer, 0, ulBuflen);
-      if (strlen( szSSID) < ulBuflen)
-         strcpy( pszBuffer, szSSID);
-      }
+   ulSSIDLength = MIN( ssid.SsidLength,  sizeof( psd->szSSID) - 1);
+   strncpy( psd->szSSID, ssid.Ssid, ulSSIDLength);
 
    // adapt  to link status from the genprism interface
    //   WLAN_STATUS_NOCARDDETECTED      0x00 / not needed without PCMCIA
@@ -297,18 +295,14 @@ do
    switch (ulLinkStatus)
       {
       case NDIS_802_11_CONNECTED:
-         rc = OIDGET( hfileDriver, OID_802_11_INFRASTRUCTURE_MODE, ulMode);
-         if (rc != NO_ERROR)
-            break;
-
          switch (ulMode)
             {
             case Ndis802_11Infrastructure:
-               usResult = WLAN_STATUS_CONNECTEDESS;
+               psd->usStatus = WLAN_STATUS_CONNECTEDESS;
                break;
 
             case Ndis802_11IBSS:
-               usResult = WLAN_STATUS_CONNECTEDIBBS;
+               psd->usStatus = WLAN_STATUS_CONNECTEDIBBS;
                break;
             }
 
@@ -318,11 +312,11 @@ do
       case NDIS_802_11_DISCONNECTED:
 
          if (fRadioDisabled)
-            usResult = WLAN_STATUS_DISABLED;
+            psd->usStatus = WLAN_STATUS_DISABLED;
          else if (fOutOfRange)
-            usResult = WLAN_STATUS_OUTOFRANGE;
+            psd->usStatus = WLAN_STATUS_OUTOFRANGE;
          else
-            usResult = WLAN_STATUS_SEARCHING;
+            psd->usStatus = WLAN_STATUS_SEARCHING;
 
          break;
       }
@@ -334,7 +328,7 @@ do
 
    } while (FALSE);
 
-return usResult;
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -634,7 +628,7 @@ do
    memset( psd, 0, sizeof( SSIDDATA));
 
    // get currrent status
-   psd->usStatus = _getStatus( hfileDriver, psd->szSSID, sizeof( psd->szSSID));
+   rc = _getStatus( hfileDriver, psd);
 
    // genprism driver interface fields not used in XWLAN (so we don't fill them)
    // - SSIDDATA.achCurrentBSSID
@@ -652,7 +646,7 @@ APIRET _Export APIENTRY DimGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
          LONG           lSignalLevel; // from Windows driver in dBm
          ULONG          ulLinkSpeed;
 
-         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         SSIDDATA       sd;
 
 do
    {
@@ -679,7 +673,7 @@ do
    psd->usTxRate = (USHORT) (ulLinkSpeed / 10000);
 
    // get currrent status and SSID
-   psd->usStatus = _getStatus( hfileDriver, szSSID, sizeof( szSSID));
+   _getStatus( hfileDriver, &sd);
 
    // ------------------------------------------------------
 
@@ -687,13 +681,13 @@ do
    if (psd->usQuality > 0)
       {
       // we have a signal: cache this connection
-      strcpy( szSSIDCachedLastConnected, szSSID);
+      strcpy( szSSIDCachedLastConnected, sd.szSSID);
       fOutOfRange = FALSE;
       }
    else
       // we have no signal: detect "out of range" if SSID
       // did not change from last good signal reception
-      fOutOfRange = (strcmp( szSSIDCachedLastConnected, szSSID) == 0);
+      fOutOfRange = (strcmp( szSSIDCachedLastConnected, sd.szSSID) == 0);
 
    // ------------------------------------------------------
 
@@ -1018,6 +1012,8 @@ do
       ulSSIDLength = MIN( pbe->Ssid.SsidLength,  sizeof( psi->szSSID) - 1);
       strncpy( psi->szSSID, pbe->Ssid.Ssid, ulSSIDLength);
       psi->szSSID[ ulSSIDLength] = 0;
+
+      memcpy( psi->achBSSID, pbe->MacAddress, sizeof( psi->achBSSID));
 
       psi-> ulStationType = pbe->InfrastructureMode;
       psi->ulNetworkType  = pbe->NetworkTypeInUse;
