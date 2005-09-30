@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.72 2005-09-30 19:35:09 cla Exp $
+.. $Id: xwlandeu.inc,v 1.73 2005-09-30 20:05:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -573,12 +573,25 @@ an:
 .el
 - [=IDT_IDSTR_TITLE_SSID]
 = Name des Netzwerks (System Service Identifier/SSID).
-  Wenn Ihre Wireless LAN-Einheit gegenwÑrtig mit dem Netzwerk verbunden
-  ist, wird die Zeichenkette *(**)* an den Netzwerknamen angehÑngt.
-  FÅr geschÅtzte Netzwerke, bei denen die öbertragung der SSID aus 
-  SicherheitsgrÅnden ausgeschaltet ist, wird der Name in runden Klammern
-  angezeigt, wenn Ihre Wireless LAN-Einheit bereits einmal mit diesem Zugang
-  verbunden war, sonst enthÑlt dieses Feld den Wert *[=IDT_IDSTR_ITEM_HIDDEN]*.
+.
+  Die folgenden Arten von EintrÑge kînnen hier angezeigt werden (der
+  Netzwerkname *MyNetwork* wird hier als Beispiel vewendet):
+.pl [=PARMLIST_PARMS]
+- *MyNetwork*
+= Dies ist ein sichtbares Netzwerk (die SSID wird gesendet).
+  Wenn das Netzwerk nicht geschÅtzt ist, kann eine Verbindung 
+  dazu aufgebaut werden.
+- *MyNetwork (**)*
+= Dies ist der Zugangspunkt, mit dem das System verbunden ist.
+- *[=IDT_IDSTR_ITEM_HIDDEN]*
+= Dieses Netzwerk ist verborgen (die SSID wird nicht gesendet).
+  Da das System niemals mit diesem Zugangspunkt verbunden war,
+  wei· der [=TITLE] den Namen nicht.
+- *(MyNetwork)*
+= Dieses Netzwerk ist verborgen (die SSID wird nicht gesendet).
+  Weil der Name des Netzwerkes wÑhrend der letzten Verbindung 
+  mit diesem Zugangspunkt gespeichert wurde, kann er hier angezeigt werden.
+.el
 - [=IDT_IDSTR_TITLE_PROTECTED]
 = zeigt eine *1* an, wenn das Netzwerk geschÅtzt und damit privat ist,
   und ene *0*, wenn das Netzwerk nicht geschÅtzt und damit îffentlich ist.

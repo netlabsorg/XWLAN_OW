@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.75 2005-09-30 19:35:10 cla Exp $
+.. $Id: xwlaneng.inc,v 1.76 2005-09-30 20:05:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -557,12 +557,24 @@ The list of networks provide the following data in columns:
 .el
 - [=IDT_IDSTR_TITLE_SSID]
 = Name of the network (System Service Identifier/SSID).
-  If your Wireless LAN device is currently connected to a network,
-  the string *(**)* is appended to the network name.
-  For protected networks where the broadcast of the SSID has been 
-  disabled for security reasons, the name is displayed in round 
-  brackets, if your Wireless LAN device once was connected to it, 
-  otherwise this field contains the string *[=IDT_IDSTR_ITEM_HIDDEN]*
+.
+  The following type of entries can be displayed here (using the
+  network name *MyNetwork* as a sample here):
+.pl [=PARMLIST_PARMS]
+- *MyNetwork*
+= This is a visible network (the SSID is broadcasted).
+  If the network is not protected, it can be connected to.
+- *MyNetwork (**)*
+= This is the access point the system is connected to.
+- *[=IDT_IDSTR_ITEM_HIDDEN]*
+= This network is hidden (the SSID is not broadcasted).
+  Since the system never was connected to this access point,
+  the [=TITLE] cannot now the network name.
+- *(MyNetwork)*
+= This network is hidden (the SSID is not broadcasted).
+  Since the name was saved from your last connection to
+  that access point, it can be displayed.
+.el
 - [=IDT_IDSTR_TITLE_PROTECTED]
 = displays a *1*, if the network is protected and this private, and a *0*,
   if the network is not protected and public
