@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.71 2005-09-29 20:42:17 cla Exp $
+.. $Id: xwlandeu.inc,v 1.72 2005-09-30 19:35:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -586,6 +586,8 @@ an:
 = zeigt die Signalst„rke in Prozent an
 - [=IDT_IDSTR_TITLE_CHANNEL]
 = zeigt den Kanal an, auf em der Zugangspunk des Netzwerks sendet.
+- [=IDT_IDSTR_TITLE_MACADDRESS]
+= zeigt die MAC-Adresse des Zugangspunktes an
 
 .. ----------------------------------------
 .3 ein Verbindungsprofil editieren

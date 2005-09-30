@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.74 2005-09-29 20:42:18 cla Exp $
+.. $Id: xwlaneng.inc,v 1.75 2005-09-30 19:35:10 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -570,6 +570,8 @@ The list of networks provide the following data in columns:
 = displays the signal strength in percent
 - [=IDT_IDSTR_TITLE_CHANNEL]
 = displays the channel on which the access point of the network sends
+- [=IDT_IDSTR_TITLE_MACADDRESS]
+= displays the MAC address of the access point
 
 .. ----------------------------------------
 .3 Edit a connection profile
