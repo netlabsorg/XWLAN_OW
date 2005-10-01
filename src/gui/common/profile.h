@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.10 2004-11-08 21:51:42 cla Exp $
+* $Id: profile.h,v 1.11 2005-10-01 21:16:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,11 +31,11 @@
 #define VERSION_PROFILEDATA   0x1000
 typedef struct _PROFILEDATA {
          ULONG          ulVersion;
-         NAMEDATA       nd;
-         CONNECTIONDATA cd;
-         ENCRYPTIONDATA ed;
-         CONFIGDATA     cfgd;
-         TCPCFGDATA     tcd;
+         NAMEDATA       nd;         /* legacyprf.h */
+         CONNECTIONDATA cd;         /* drvaccess.h */
+         ENCRYPTIONDATA ed;         /* drvaccess.h */
+         CONFIGDATA     cfgd;       /* legacyprf.h */
+         TCPCFGDATA     tcd;        /*  drvtcp.h   */
 } PROFILEDATA, *PPROFILEDATA;
 
 // prototypes
