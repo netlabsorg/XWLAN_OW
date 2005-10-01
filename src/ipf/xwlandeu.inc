@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.73 2005-09-30 20:05:37 cla Exp $
+.. $Id: xwlandeu.inc,v 1.74 2005-10-01 15:54:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -704,8 +704,8 @@ legt die Sicherheitseigenschaften fest:
 - [=IDT_IDTXT_WEPCAPTION]
 = diese Eingenschaft legt die VerschlÅsselungsstufe fest, mit
   dem die Wireless LAN-Einheit Verbindung mit einem Partner
-  aufnehmen soll. Der Partner, entweder ein Access Point oder ein weiterer PC mit
-  Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
+  aufnehmen soll. Der Partner, entweder ein richtiger Zugangspunkt oder 
+  ein weiterer PC mit Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
   Es wird empfohlen, die [.IDPNL_SECURITY WEP-VerschlÅsselung] einzusetzen,
   wo immer dies mîglich ist.
 .. -----------------
@@ -1032,8 +1032,8 @@ CMD Skriptvariable: WLAN__SSID
 .
 REXX Skriptvariable: WLan.__SSID
 
-Diese Variable gibt den [=IDT_IDTXT_SSIDCAPTION] des Access Points an,
-zu dem eine Verbindun besteht.
+Diese Variable gibt den [=IDT_IDTXT_SSIDCAPTION] des Zugangspunktes an,
+zu dem eine Verbindung besteht.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -1148,10 +1148,10 @@ werden die folgenden Aktionen empfohlen:
 _*Teilnahme in einem îffentlichen Wireless LAN*_
 .
 Auf ôffentliche Wireless LANs wird Åber sogenannte HotSpots zugegriffen, die nichts
-anderes sind als îffentliche und damit ungesicherte Access Points. Bei einem Zugriff auf
-einen Hotspot macht es offnsichtlich keinen Sinn, DatenverschlÅsselung zu verwenden, da
-dann jeglicher SchlÅssel hierfÅr wieder ohnehin îffentlich zugÑnglich gemacht werden
-wÅrde.
+anderes sind als îffentliche und damit ungesicherte Zugangspunkte. Bei einem Zugriff
+auf einen Hotspot macht es offnsichtlich keinen Sinn, DatenverschlÅsselung zu 
+verwenden, da dann jeglicher SchlÅssel hierfÅr wieder ohnehin îffentlich zugÑnglich 
+gemacht werden wÅrde.
 .
 In diesem Fall wird es dringend empfohlen, wenigstens eine Firewall-Software auf dem
 System laufen zu lassen, die darauf konfiguriert ist, folgende Zugriffe abzuwehren:
@@ -1163,8 +1163,8 @@ System laufen zu lassen, die darauf konfiguriert ist, folgende Zugriffe abzuwehr
 
 _*Teilnahme in einem privaten Wireless LAN*_
 .
-Wenn ein privates Wireless LAN etabliert wird, gleichgÅltig ob ein Access Point verwendet
-oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Access Point handelt, wird dringend
+Wenn ein privates Wireless LAN etabliert wird, gleichgÅltig ob ein Zugangspunkt verwendet
+oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Zugangspunkt handelt, wird dringend
 empfohlen, die hîchste VerschlÅsselungsstufe einzustellen, die alle am Wireless LAN
 teilnehmenden Systeme unterstÅtzen. Dies ist wichig, da
 .ul compact
