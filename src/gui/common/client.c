@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.108 2005-09-29 20:42:14 cla Exp $
+* $Id: client.c,v 1.109 2005-10-01 15:52:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,6 +90,72 @@ static   CHAR           szHotspotPrfName[ 32];
 
 // WEP mode
 static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+// removing either menu entry "connect to hotspot" or
+// "scan for hotspot", depending on the drivers capability
+// NOTE: in widget mode, we must readd the other item 
+//       as the menu is not reloaded every time !
+
+#define MAX_ITEMTEXT 256
+
+static VOID _modifyHotspotMenu( HWND hwndMenu, BOOL fScanSupported)
+{
+         ULONG          ulMenuIdDelete;
+         ULONG          ulMenuIdAdd;
+         BOOL           fMenuItemAvailable;
+   
+         PSZ            pszMenuItemAdd;
+         PSZ            pszMenuItemDelete;
+
+         MENUITEM       mi;
+         HWND           hwndSubmenu;
+         ULONG          ulItem;
+
+static   CHAR           szMenuItemConnect[ MAX_ITEMTEXT];
+static   CHAR           szMenuItemScan[ MAX_ITEMTEXT];
+
+if (fScanSupported)
+   {
+   ulMenuIdDelete     = IDMEN_HOTSPOT_CONNECT;
+   ulMenuIdAdd        = IDMEN_HOTSPOT_SCAN;
+   pszMenuItemAdd     = szMenuItemConnect;
+   pszMenuItemDelete  = szMenuItemScan;
+   }
+else
+   {
+   ulMenuIdDelete     = IDMEN_HOTSPOT_SCAN;
+   ulMenuIdAdd        = IDMEN_HOTSPOT_CONNECT;
+   pszMenuItemAdd     = szMenuItemScan;
+   pszMenuItemDelete  = szMenuItemConnect;
+   }
+
+// first, handle item of unsupported operation
+// save item text and delete it
+WinSendMsg( hwndMenu, MM_QUERYITEMTEXT, 
+            MPFROM2SHORT( ulMenuIdDelete, MAX_ITEMTEXT),
+            MPFROMP( pszMenuItemDelete));
+DELETEMENUITEM( hwndMenu, ulMenuIdDelete);
+
+// if menu item for supported operation is not available
+// (in widget mode !) we have to readdded
+fMenuItemAvailable = (BOOL) WinSendMsg( hwndMenu, MM_QUERYITEM, 
+                                        MPFROM2SHORT( ulMenuIdAdd, TRUE),
+                                        MPFROMP( &mi));
+if ((!fMenuItemAvailable) &&
+    (WinSendMsg( hwndMenu, MM_QUERYITEM, MPFROM2SHORT( IDMEN_HOTSPOT, TRUE), MPFROMP( &mi))))
+   {
+   hwndSubmenu = mi.hwndSubMenu;
+   memset( &mi, 0, sizeof( mi));
+   mi.iPosition  = 0;
+   mi.afStyle    = MIS_TEXT;
+   mi.id         = ulMenuIdAdd;
+   ulItem = (ULONG) INSERTMENUITEM( hwndSubmenu, &mi, pszMenuItemAdd);
+   }
+
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -2089,21 +2155,17 @@ ENABLEMENUITEM( hwndMenu, IDMEN_SELECTPROFILE, ((fAccessMonitorData) && (fProfil
 ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_BROWSER, fHotspotConnected);
 ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_COPYPRF, fHotspotConnected);
 
-// set checkmarks
+// update hotspot menu
 if (fAccessMonitorData)
    {
-   // removing either menu entry "connect to hotspot" or "c
-   // scan for hotspot, depending on the drivers capability
-   DELETEMENUITEM( hwndMenu, 
-                   (pcd->fScanSupported) ?
-                      IDMEN_HOTSPOT_CONNECT :
-                      IDMEN_HOTSPOT_SCAN);
+   // add/remove connect/scan menu items
+   _modifyHotspotMenu( hwndMenu, pcd->fScanSupported);
 
    // set checkmark either oh profile or hotspot menu
    // indicating which kind of connection is active
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT, fHotspotModeActive);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT,         fHotspotModeActive);
    SETMENUCHECKVALUE( hwndMenu, IDMEN_HOTSPOT_CONNECT, fHotspotModeActive);
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE, !fHotspotModeActive);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE,   !fHotspotModeActive);
    }
 
 // allow access TCP/IP interface menu items
