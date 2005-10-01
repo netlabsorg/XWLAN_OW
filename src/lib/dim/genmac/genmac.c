@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.30 2005-09-29 20:59:15 cla Exp $
+* $Id: genmac.c,v 1.31 2005-10-01 16:49:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -567,9 +567,13 @@ return hfile;
 APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
 {
          APIRET         rc = NO_ERROR;
+         ULONG          i;
          ULONG          ulVersion;
          ULONG          ulPowerMode;
 
+         ULONG          aulNetworkTypeData[ 20];
+         PNDIS_802_11_NETWORK_TYPE_LIST pntl;
+         ULONG          ulNetworkTypeFlag;
 do
    {
    // check parms
@@ -605,6 +609,33 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_POWER_MODE, ulPowerMode);
    if (rc == NO_ERROR)
       pdrd->ulCapabilities |= WLAN_CAP_POWERMODE;
+
+   // get information
+   rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPES_SUPPORTED, aulNetworkTypeData);
+   if (rc != NO_ERROR)
+      break;
+
+   // determine supported type of networks
+   pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
+   for (i = 0; i < pntl->NumberOfItems; i++)
+      {
+      switch (pntl->NetworkType[ i])
+         {
+         case Ndis802_11FH:     // 802.11a - 11 MBit (outdated standard)
+         case Ndis802_11DS:     // 802.11b - 11 MBit (is default anyway)
+            break;
+      
+         case Ndis802_11OFDM5:  // 802.11a - 54 MBit
+            pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211A;
+            break;
+      
+         case Ndis802_11OFDM24: // 802.11g - 54 MBit
+            pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211G;
+            break;
+
+         } //switch
+
+      } // for
 
    } while (FALSE);
 
