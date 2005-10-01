@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.76 2005-09-30 20:05:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.77 2005-10-01 20:16:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1255,6 +1255,7 @@ _*New:*_
 .ul
 - Implementation of the driver access with the new Driver Interface
   Modules (DIM), with integration of the GenMac driver of Willibald Meyer.
+- on disconnect the route to the default gateways is deleted
 
 _*Fixed:*_
 .ul

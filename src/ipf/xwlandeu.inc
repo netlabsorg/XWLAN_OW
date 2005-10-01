@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.74 2005-10-01 15:54:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.75 2005-10-01 20:16:14 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1298,6 +1298,7 @@ _*Neu:*_
 .ul
 - Implementation der Treiberanbindung mit Driver Interface Modules (DIM),
   damit Integration des GenMac-Treibers von Willibald Meyer
+- bei Verbindungsabbau wird nunmehr der Standardleitweg gel”scht
 
 _*Behobene Fehler:*_
 .ul

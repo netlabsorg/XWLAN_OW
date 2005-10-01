@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.26 2005-09-17 14:39:29 cla Exp $
+* $Id: drvtcp.c,v 1.27 2005-10-01 20:16:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -334,6 +334,9 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface)
 
 do
    {
+   // first delete default route
+   _executeCommand( "route delete default");
+
    // delete interface
    _executeCommand( "ifconfig lan%u delete", ulInterface);
 
@@ -440,6 +443,9 @@ do
    // set default route
    if (ptcd->fCfgGateway)
       {
+      // first delete any other default route
+      _executeCommand( "route delete default");
+
       strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
       _executeCommand( "route add default %s", szIpAddress);
       }
