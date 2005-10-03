@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.7 2005-09-22 18:01:15 cla Exp $
+# $Id: makefile,v 1.8 2005-10-03 22:44:17 cla Exp $
 #
 # ===========================================================================
 #
@@ -24,6 +24,7 @@
 MT=1
 STEM=common
 OBJS=$(BINDIR)\$(STEM).obj \
+$(BINDIR)\bindings.obj \
 $(BINDIR)\client.obj \
 $(BINDIR)\init.obj \
 $(BINDIR)\pmhelper.obj \

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlbind.c,v 1.4 2005-10-03 15:22:45 cla Exp $
+* $Id: xwlbind.c,v 1.5 2005-10-03 22:44:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -209,41 +209,6 @@ return;
 
 // --------------------------------------------------------------------------
 
-static VOID _determineBindings( VOID)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         PNIFDRIVERLIST pndl = NULL;
-         PNIFDRIVERDATA pndd;
-
-do
-   {
-
-   // get bindings
-   rc = WLanGetLanIpBindings( &pndl);
-   if (rc != NO_ERROR)
-      {
-      DPRINTF(( "XWLBIND: error: cannot retrieve bindings, rc=%u\n", rc));
-      break;
-      }
-
-   // delete old bindings data
-   DELETEINITAPP();
-
-   // write current bindings
-   for (i = 0, pndd = pndl->andd; i < pndl->ulInterfaces; i++, pndd++)
-      {
-      DPRINTF(( "lan%u (%s): %s\n", pndd->ulInterface, pndd->szDriverName, pndd->szDriverTitle));
-      WRITEINITVALUE( pndd->szDriverName, pndd->ulInterface);
-      }
-
-   } while (FALSE);
-
-return;
-}
-
-// --------------------------------------------------------------------------
-
 #define DLLINIT 0
 #define DLLEXIT 1
 
@@ -263,7 +228,7 @@ do
    fCrtInitialized = TRUE;
 
    // determine and store TCP/IP bindings
-   _determineBindings();
+   DetermineBindings();
 
    // register our DLL to PM startup
    _registerSysDll( hmodule);

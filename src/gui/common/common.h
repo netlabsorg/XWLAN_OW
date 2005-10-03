@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.6 2005-09-22 18:01:14 cla Exp $
+* $Id: common.h,v 1.7 2005-10-03 22:44:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,6 +29,7 @@
 
 #include <project.h>
 
+#include <bindings.h>
 #include <client.h>
 #include <init.h>
 #include <pmhelper.h>

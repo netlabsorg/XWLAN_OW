@@ -1,0 +1,99 @@
+/****************************** Module Header *******************************
+*
+* Module Name: bindings.h
+*
+* Wireless LAN Monitor GUI bindings module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: bindings.c,v 1.1 2005-10-03 22:44:18 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define INCL_ERRORS
+#define INCL_WIN
+#include <os2.h>
+
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+
+// define INI application used by this module
+#define INI_APPNAME "Wireless LAN Monitor:Bindings"
+
+#include "common.h"                     // common lib
+#include <drvbindings.h>
+
+#define __MODULE__ __APPNAME__ " Bindings"   // macros
+
+// --------------------------------------------------------------------------
+
+ULONG QueryBinding( PSZ pszDriverName)
+{
+         ULONG          ulInterface;
+
+do
+   {
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // read interface stored on system startup
+   if (!READINITVALUE( pszDriverName, ulInterface))
+      ulInterface = WLAN_UNKNOWNIPINTERFACE;
+
+   } while (FALSE);
+
+return ulInterface;
+}
+
+// --------------------------------------------------------------------------
+
+// NOTE: call only on system startup !!!
+
+APIRET DetermineBindings( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PNIFDRIVERLIST pndl = NULL;
+         PNIFDRIVERDATA pndd;
+
+do
+   {
+
+   // get bindings
+   rc = WLanGetLanIpBindings( &pndl);
+   if (rc != NO_ERROR)
+      {
+      DPRINTF(( "XWLBIND: error: cannot retrieve bindings, rc=%u\n", rc));
+      break;
+      }
+
+   // delete old bindings data
+   DELETEINITAPP();
+
+   // write current bindings
+   for (i = 0, pndd = pndl->andd; i < pndl->ulInterfaces; i++, pndd++)
+      {
+      DPRINTF(( "lan%u (%s): %s\n", pndd->ulInterface, pndd->szDriverName, pndd->szDriverTitle));
+      WRITEINITVALUE( pndd->szDriverName, pndd->ulInterface);
+      }
+
+   } while (FALSE);
+
+return rc;
+}
+
