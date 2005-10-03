@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.38 2005-09-25 17:36:31 cla Exp $
+* $Id: propertiesdlg.c,v 1.39 2005-10-03 23:05:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_INSERTTCPIPPAGE 0
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -706,7 +708,9 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
+#if COMPILE_INSERTTCPIPPAGE
                                         IDDLG_PROPERTIES_PAGETCPIP,
+#endif
                                         IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
@@ -717,7 +721,9 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
+#if COMPILE_INSERTTCPIPPAGE
                                         IDPNL_PROPERTIES_PAGETCPIP,
+#endif
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
@@ -739,6 +745,7 @@ do
    if (!psdd)
       break;
 
+#if COMPILE_INSERTTCPIPPAGE
    if (psdd->pdl)
       {
       // check all drivers, if any does not provide the IP interface
@@ -759,6 +766,7 @@ do
       _deleteUlongFromList( IDPNL_PROPERTIES_PAGETCPIP, aulHelpId, ulNotebookPageCount);
       ulNotebookPageCount--;
       }
+#endif
 
    // load page status string mask
    // and setup page status strings required

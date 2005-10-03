@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.77 2005-10-01 20:16:16 cla Exp $
+.. $Id: xwlaneng.inc,v 1.78 2005-10-03 23:05:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -216,7 +216,7 @@ can be moved with mouse button one.
 .
 The properties notebook of the [=TITLE]
 contains the following pages:
-.su 1
+.su 1 H50
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGERADIO]
@@ -285,46 +285,46 @@ well as capabilities of the driver:
 = select among the installed device drivers that manage
   the Wireless LAN devices in the system
 
-.. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
-.. ----------------------------------------
-.an IDPNL_PROPERTIES_PAGETCPIP
-.res 103
-.
-This page of the [=TITLE] properties notebook
-determines the TCP/IP interface to be used
-with the Wireless LAN device.
-.at fc=red
-It will only be inserted, if at least one 
-Wireless LAN device driver is used that is not capable
-of reporting to the [=TITLE], which TCP/IP interface is attached to the
-Wireless LAN device.
-.at
-
-If the page is inserted, but the selection of the TCP/IP interface
-is not necessary for a given device driver,
-.ul compact
-- the correct interface is being automatically selected
-- all controls on this page are deactivated
-
-In all other cases you must determine the TCP/IP interface 
-corresponding to the currently selected device.
-
-[=NOTE]
-.ul compact
-- The [=TITLE] can configure this TCP/IP interface only, if a connection
-  could be established for a given connection profile. For that
-  the configuration must be activated on the page for the
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
-  within the properties notebook for this connection profile.
-.at fc=red
-- Take caution when selecting the TCP/IP interface manually. If you
-  select the wrong interface, letting the [=TITLE] configure it
-  may lead to non-functional TCP/IP connections on other
-  TCP/IP interfaces than the one attached to the Wireless LAN device.
-.at
-- For security the TCP/IP interface with the highest number available in the system
-  is configured as default, in order to not misconfigure an existing interface.
+.... ----------------------------------------
+...4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.... ----------------------------------------
+...an IDPNL_PROPERTIES_PAGETCPIP
+...res 103
+...
+..This page of the [=TITLE] properties notebook
+..determines the TCP/IP interface to be used
+..with the Wireless LAN device.
+...at fc=red
+..It will only be inserted, if at least one 
+..Wireless LAN device driver is used that is not capable
+..of reporting to the [=TITLE], which TCP/IP interface is attached to the
+..Wireless LAN device.
+...at
+..
+..If the page is inserted, but the selection of the TCP/IP interface
+..is not necessary for a given device driver,
+...ul compact
+..- the correct interface is being automatically selected
+..- all controls on this page are deactivated
+..
+..In all other cases you must determine the TCP/IP interface 
+..corresponding to the currently selected device.
+..
+..[=NOTE]
+...ul compact
+..- The [=TITLE] can configure this TCP/IP interface only, if a connection
+..  could be established for a given connection profile. For that
+..  the configuration must be activated on the page for the
+..  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration properties]
+..  within the properties notebook for this connection profile.
+...at fc=red
+..- Take caution when selecting the TCP/IP interface manually. If you
+..  select the wrong interface, letting the [=TITLE] configure it
+..  may lead to non-functional TCP/IP connections on other
+..  TCP/IP interfaces than the one attached to the Wireless LAN device.
+...at
+..- For security the TCP/IP interface with the highest number available in the system
+..  is configured as default, in order to not misconfigure an existing interface.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -751,10 +751,14 @@ determines the TCP/IP configuration properties:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDRBT_CONFIGNONE]
 = select this option to let the [=TITLE] not configure the
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN device
+.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  of your Wireless LAN device
 - [=IDT_IDRBT_CONFIGDHCP]
 = select this option to let the [=TITLE] configure the
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN
+.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  of your Wireless LAN
   device automatically using DHCP.
   For that a DHCP server has to be reachable via the Wireless LAN.
 .
@@ -764,13 +768,19 @@ determines the TCP/IP configuration properties:
   on the command line for the respective TCP/IP interface before selecting the
   connection profile set to DHCP configuration.
 - [=IDT_IDRBT_CONFIGMANUALLY]
-= select this option to determine the TCP/IP address and network mask
-  for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] of your Wireless LAN device manually
+= select this option to determine the TCP/IP address and network mask for the
+.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  of your Wireless LAN device manually
 - [=IDT_IDTXT_TCPIPADDRESS]
-= specifies the address for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+= specifies the address for the
+.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
   of your Wireless LAN device, if configured manually
 - [=IDT_IDTXT_NETMASK]
-= specifies the network mask for the [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+= specifies the network mask for the
+.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
+  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
   of your Wireless LAN device, if configured manually
   If no value is specified, the standard netmask for the specified TCP/IP address
   is used.
@@ -1226,21 +1236,21 @@ version of [=TITLE] as follows:
 - launch the current version of the [=TITLE] and import from all previously exported
   connection profiles.
 
-.. ----------------------------------------
-.2 Limitations
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-The current version of [=TITLE] has the following limitations:
-.ul
-- the [=TITLE] currently cannot automatically determine the
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred
-  Wireless LAN device driver. Therefore this information at this time must be configured
-  by the user.
-.
-.
-  In forthcoming versions the [=TITLE] is to detect the correct interface on its own, herfore
-  an extension to the device driver is yet required.
+.. .. ----------------------------------------
+.. .2 Limitations
+.. .. ----------------------------------------
+.. .an IDPNL_LIMITATIONS
+.. .
+.. The current version of [=TITLE] has the following limitations:
+.. .ul
+.. - the [=TITLE] currently cannot automatically determine the
+..   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred
+..   Wireless LAN device driver. Therefore this information at this time must be configured
+..   by the user.
+.. .
+.. .
+..   In forthcoming versions the [=TITLE] is to detect the correct interface on its own, herfore
+..   an extension to the device driver is yet required.
 
 .. ################
 .include history.eng
@@ -1256,6 +1266,7 @@ _*New:*_
 - Implementation of the driver access with the new Driver Interface
   Modules (DIM), with integration of the GenMac driver of Willibald Meyer.
 - on disconnect the route to the default gateways is deleted
+- configuration of the TCP/IP interface per driver is not longer required
 
 _*Fixed:*_
 .ul
