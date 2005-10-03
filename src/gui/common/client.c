@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.109 2005-10-01 15:52:58 cla Exp $
+* $Id: client.c,v 1.110 2005-10-03 22:45:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -892,6 +892,52 @@ _releaseExclusiveDriverAccess( hevDriverAccess);
 
 // --------------------------------------------------------------------------
 
+static ULONG _queryAvailableDrivers( PCLIENTDATA pcd)
+{
+         ULONG          ulDriverCount = 0;
+
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         ULONG          ulListSize;
+         PDRIVERCONFIG  pdc;
+
+do
+   {
+
+   // query amount of available drivers
+   rc = WLanQueryAvailableDrivers( NULL, &ulDriverCount);
+   if ((rc == NO_ERROR) && (ulDriverCount))
+      {
+      ulListSize = WLAN_DRIVERLIST_SIZE( ulDriverCount);
+      pcd->pdl =  malloc( ulListSize);
+      if (pcd->pdl)
+         rc = WLanQueryAvailableDrivers( pcd->pdl, &ulDriverCount);
+      }
+
+   // get IP binding where ot available from driver
+   if (pcd->pdl)
+      for (i = 0, pdc = pcd->pdl->adc; i < pcd->pdl->ulDriverCount; i++, pdc++)
+         {
+         // query bindings from OS2.INI
+         if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
+            pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+
+         // not there, so determine them now
+         if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
+            {
+            DetermineBindings();
+            pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+            }
+         }
+
+   } while (FALSE);
+
+return ulDriverCount;
+}
+
+// --------------------------------------------------------------------------
+
 static VOID _forceInterfaceConfiguration( PCLIENTDATA pcd)
 {
 
@@ -1495,7 +1541,6 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
 
          PSZ            pszDriverName;
          ULONG          ulDriverCount;
-         ULONG          ulListSize;
 
          PDRIVERCONFIG  pdc;
 
@@ -1579,16 +1624,8 @@ do
    LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, FALSE);
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
-   // query amount of available drivers
-   ulDriverCount = 0;
-   rc = WLanQueryAvailableDrivers( NULL, &ulDriverCount);
-   if ((rc == NO_ERROR) && (ulDriverCount))
-      {
-      ulListSize = WLAN_DRIVERLIST_SIZE( ulDriverCount);
-      pcd->pdl =  malloc( ulListSize);
-      if (pcd->pdl)
-         rc = WLanQueryAvailableDrivers( pcd->pdl, &ulDriverCount);
-      }
+   // query available drivers
+   ulDriverCount = _queryAvailableDrivers( pcd);
 
    // get exclusive access to profiles
    // do that before exiting on "no driver" error
