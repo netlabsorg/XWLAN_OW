@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlbind.c,v 1.1 2005-10-03 12:41:17 cla Exp $
+* $Id: xwlbind.c,v 1.2 2005-10-03 13:38:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,7 @@
 #include "common.h"                     // common lib
 #include <drvbindings.h>
 
+
 // define CRT start and stop functions, since these
 // prototypes not provided by headers of compiler
 int _CRT_init(void);
@@ -51,37 +52,22 @@ void _CRT_term(void);
 
 // --------------------------------------------------------------------------
 
-#define DLLINIT 0
-#define DLLEXIT 1
-
-BOOL _System _DLL_InitTerm( HMODULE hmodule, ULONG ulFlag)
+static VOID _determineBindings( VOID)
 {
-         BOOL           fCrtInitialized = FALSE;
          HAB            hab = NULLHANDLE;
-
          APIRET         rc = NO_ERROR;
          ULONG          i;
          PNIFDRIVERLIST pndl = NULL;
          PNIFDRIVERDATA pndd;
 
-
+DosBeep( 400,100);
 do
    {
-   // act on initialization only
-   if (ulFlag != DLLINIT)
-      break;
-
-   // we need the C runtime
-   if (_CRT_init() == -1)
-     break;
-   fCrtInitialized = TRUE;
 
    // get PM resources
-   hab = WinInitialize(0);
+   hab = WinInitialize( 0);
    if (!hab)
       break;
-
-   // -----------------------------
 
    // get bindings
    rc = WLanGetLanIpBindings( &pndl);
@@ -105,6 +91,33 @@ do
 
 // cleanup
 if (hab) WinTerminate( hab);
+return;
+}
+
+// --------------------------------------------------------------------------
+
+#define DLLINIT 0
+#define DLLEXIT 1
+
+BOOL _System _DLL_InitTerm( HMODULE hmodule, ULONG ulFlag)
+{
+         BOOL           fCrtInitialized = FALSE;
+
+do
+   {
+   // act on initialization only
+   if (ulFlag != DLLINIT)
+      break;
+
+   // we need the C runtime
+   if (_CRT_init() == -1)
+     break;
+   fCrtInitialized = TRUE;
+
+   // determine and store TCP/IP bindings
+   _determineBindings();
+
+   } while (FALSE);
 
 // always end C runtime and return an error,
 // since we don't want to keep DLL in memory !
