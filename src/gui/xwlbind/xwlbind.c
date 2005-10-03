@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlbind.c,v 1.2 2005-10-03 13:38:23 cla Exp $
+* $Id: xwlbind.c,v 1.3 2005-10-03 13:47:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,20 +54,13 @@ void _CRT_term(void);
 
 static VOID _determineBindings( VOID)
 {
-         HAB            hab = NULLHANDLE;
          APIRET         rc = NO_ERROR;
          ULONG          i;
          PNIFDRIVERLIST pndl = NULL;
          PNIFDRIVERDATA pndd;
 
-DosBeep( 400,100);
 do
    {
-
-   // get PM resources
-   hab = WinInitialize( 0);
-   if (!hab)
-      break;
 
    // get bindings
    rc = WLanGetLanIpBindings( &pndl);
@@ -89,8 +82,6 @@ do
 
    } while (FALSE);
 
-// cleanup
-if (hab) WinTerminate( hab);
 return;
 }
 
