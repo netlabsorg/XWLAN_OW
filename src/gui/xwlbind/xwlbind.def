@@ -1,0 +1,13 @@
+;****************************** Module Header *******************************
+;
+; Module Name: xwlbind.def
+;
+; Wireless LAN Monitor Module for determining TCP/IP Bindings
+;
+; Copyright (c) WLan Project 2003
+;
+; $Id: xwlbind.def,v 1.1 2005-10-03 12:41:17 cla Exp $
+;
+;****************************************************************************
+LIBRARY XWLBIND
+DESCRIPTION '@#NETLABS:1.99.011#@XWLBIND - Wireless LAN Monitor Module for determining TCP/IP Bindings - Copyright WLan Project 2003-2005'
