@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.c,v 1.3 2005-09-02 19:46:58 cla Exp $
+* $Id: wlanstat.c,v 1.4 2005-10-03 12:39:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,8 +49,8 @@ INT main( INT argc, CHAR *argv[])
          APIRET         rc = NO_ERROR;
          ULONG          i;
 
-         HAB            hab;
-         HMQ            hmq;
+         HAB            hab = NULLHANDLE;
+         HMQ            hmq = NULLHANDLE;
 
          CHAR           szMessage[ 100];
          PSZ            pszDriverName;
