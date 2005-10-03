@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.c,v 1.1 2004-10-20 12:33:12 cla Exp $
+* $Id: drvbindings.c,v 1.2 2005-10-03 12:35:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,15 @@
 
 static   PSZ            pszExecutable = "MPTS.EXE";
 
+
+typedef struct _INDBINDING {
+  PSZ            pszMacNifName;
+  PSZ            pszProtocolNifName;
+} INDBINDING, *PINDBINDING;
+
+static    INDBINDING aib[] = { {"VSWITCH_nif", "vproto_nif"} };
+#define MAX_INDBINGINGS (sizeof( aib) / sizeof( INDBINDING))
+
 #define MAX_LANINTERFACES 9
 
 // --------------------------------------------------------------------------
@@ -66,6 +75,90 @@ return pszString;
 
 // --------------------------------------------------------------------------
 
+static PSZ _getProtocolNifName( PSZ pszNifName)
+{
+         PSZ            pszResult  = NULL;
+         ULONG          i;
+         PINDBINDING    pib;
+
+do
+   {
+   // check parms
+   if ((!pszNifName) ||
+       (!*pszNifName))
+      break;
+
+   for (i = 0, pib = aib; i < MAX_INDBINGINGS; i++, pib++)
+      {
+      if (!stricmp( pszNifName, pib->pszMacNifName))
+         {
+         pszResult = pib->pszProtocolNifName;
+         break;
+         }
+      }
+
+   } while (FALSE);
+
+return pszResult;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _resolveIndirectBinding( HINIT hinitProtman, PSZ pszNifSectionName, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         PINDBINDING    pib;
+         PSZ            pszProtocolNifName;
+         CHAR           szNewNifSectionName[ 128];
+         ULONG          ulResult = 0;
+
+do
+   {
+   // check parms
+   if ((!hinitProtman)       ||
+       (!pszNifSectionName)  ||
+       (!*pszNifSectionName) ||
+       (!pszBuffer))
+      break;
+
+   // determine if this is an indirect binding
+   pszProtocolNifName = _getProtocolNifName( pszNifSectionName);
+   if (!pszProtocolNifName)
+      // no indirection, just use given NIF name
+      strcpy( szNewNifSectionName, pszNifSectionName);
+   else
+      {
+      // get the binding from the protocol driver
+      // query bindings
+      ulResult = WtkQueryInitProfileString( hinitProtman, pszProtocolNifName, 
+                                            "Bindings", NULL, szNewNifSectionName,
+                                            sizeof( szNewNifSectionName));
+      if (!ulResult)
+         {
+         rc = ERROR_FILE_NOT_FOUND;
+         break;
+         }
+
+      _stripQuotesAndBlanks( szNewNifSectionName);
+      }
+
+   // check buflen
+   if (strlen( szNewNifSectionName) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szNewNifSectionName);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
 APIRET WLanGetLanIpBindings( PNIFDRIVERLIST *ppandl)
 {
          APIRET         rc = NO_ERROR;
@@ -88,9 +181,10 @@ APIRET WLanGetLanIpBindings( PNIFDRIVERLIST *ppandl)
 
          CHAR           szBindings[ 256];
          PSZ            pszDriverSection;
+         CHAR           szNifSectionName[ 32];
 
          CHAR           szDriverName[ 20];
-         CHAR           szNifName[ 20];
+         CHAR           szNifFileName[ 20];
 
          CHAR           szNames[ 512];
          CHAR           szDriverTitle[ 512];
@@ -106,7 +200,8 @@ do
       }
 
    // get memory for maximum count of entries
-   ulDataSize = sizeof( NIFDRIVERLIST) + (sizeof( NIFDRIVERDATA) * (MAX_LANINTERFACES - 1));
+   ulDataSize = sizeof( NIFDRIVERLIST) +
+               (sizeof( NIFDRIVERDATA) * (MAX_LANINTERFACES - 1));
    pandl = malloc( ulDataSize);
    if (!pandl)
       {
@@ -130,12 +225,16 @@ do
 
    // --- first open protocol.ini
    rc = WtkOpenInitProfile( szProtocolFile, &hinitProtman,
-                            WTK_INIT_OPEN_READWRITE | WTK_INIT_OPEN_ALLOWERRORS, 0, NULL);
+                            WTK_INIT_OPEN_READWRITE |
+                            WTK_INIT_OPEN_ALLOWERRORS,
+                            0, NULL);
    if (rc != NO_ERROR)
       break;
 
    // query bindings
-   ulResult = WtkQueryInitProfileString( hinitProtman, "TCPIP_NIF", "Bindings", NULL, szBindings, sizeof( szBindings));
+   ulResult = WtkQueryInitProfileString( hinitProtman, "TCPIP_NIF", 
+                                         "Bindings", NULL, szBindings,
+                                         sizeof( szBindings));
    if (!ulResult)
       break;
 
@@ -148,10 +247,15 @@ do
          {
          // skip if no entry here
          if (!*pszDriverSection)
-            break;
+            continue;
+
+         // check for indirection by a virtual switch
+         _resolveIndirectBinding( hinitProtman, pszDriverSection, szNifSectionName, sizeof( szNifSectionName));
 
          // get driver name
-         ulResult = WtkQueryInitProfileString( hinitProtman, pszDriverSection, "DriverName", NULL, szDriverName, sizeof( szDriverName));
+         ulResult = WtkQueryInitProfileString( hinitProtman, szNifSectionName,
+                                               "DriverName", NULL, 
+                                               szDriverName, sizeof( szDriverName));
          if (!ulResult)
             {
             rc = ERROR_INVALID_DATA;
@@ -159,7 +263,9 @@ do
             }
 
          // get nif name
-         ulResult = WtkQueryInitProfileString( hinitProtman, "IBMLXCFG", pszDriverSection, NULL, szNifName, sizeof( szNifName));
+         ulResult = WtkQueryInitProfileString( hinitProtman, "IBMLXCFG",
+                                               szNifSectionName, NULL,
+                                               szNifFileName, sizeof( szNifFileName));
          if (!ulResult)
             {
             rc = ERROR_INVALID_DATA;
@@ -167,11 +273,13 @@ do
             }
 
          // get driver title from NIF file
-         sprintf( szNifFile, "%s\\macs\\%s", szBasePath, szNifName);
+         sprintf( szNifFile, "%s\\macs\\%s", szBasePath, szNifFileName);
          if (hinitNif)
             WtkCloseInitProfile( hinitNif, FALSE);
          rc = WtkOpenInitProfile( szNifFile, &hinitNif,
-                                  WTK_INIT_OPEN_READWRITE | WTK_INIT_OPEN_ALLOWERRORS, 0, NULL);
+                                  WTK_INIT_OPEN_READWRITE |
+                                  WTK_INIT_OPEN_ALLOWERRORS,
+                                  0, NULL);
          if (rc != NO_ERROR)
             {
             rc = ERROR_INVALID_DATA;
@@ -180,7 +288,9 @@ do
 
          // get driver title
          WtkQueryInitProfileString( hinitNif, NULL, NULL, NULL, szNames, sizeof( szNames));
-         ulResult = WtkQueryInitProfileString( hinitNif, szNames, "Title", NULL, szDriverTitle, sizeof( szDriverTitle));
+         ulResult = WtkQueryInitProfileString( hinitNif, szNames,
+                                               "Title", NULL, 
+                                               szDriverTitle, sizeof( szDriverTitle));
          if (!ulResult)
             {
             rc = ERROR_INVALID_DATA;
@@ -189,8 +299,10 @@ do
          _stripQuotesAndBlanks( szDriverTitle);
 
          // make string limit checks
-         if (strlen( szDriverName)  + 1 > sizeof( pndd->szDriverName))  rc = ERROR_INVALID_DATA;
-         if (strlen( szDriverTitle) + 1 > sizeof( pndd->szDriverTitle)) rc = ERROR_INVALID_DATA;
+         if (strlen( szDriverName)  + 1 > sizeof( pndd->szDriverName)) 
+            rc = ERROR_INVALID_DATA;
+         if (strlen( szDriverTitle) + 1 > sizeof( pndd->szDriverTitle))
+            rc = ERROR_INVALID_DATA;
          if (rc != NO_ERROR)
             break;
 
@@ -214,7 +326,8 @@ do
       break;
 
    // resize memory while handing ofer to caller
-   ulDataSize = sizeof( NIFDRIVERLIST) + (sizeof( NIFDRIVERDATA) * (pandl->ulInterfaces));
+   ulDataSize = sizeof( NIFDRIVERLIST) + 
+                (sizeof( NIFDRIVERDATA) * (pandl->ulInterfaces));
    *ppandl = realloc( pandl, ulDataSize);
    if (!*ppandl)
       // on error use original
@@ -228,4 +341,4 @@ if (hinitNif)     WtkCloseInitProfile( hinitNif, FALSE);
 return rc;
 }
 
-     
+       
