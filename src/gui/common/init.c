@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.c,v 1.6 2004-12-01 20:57:26 cla Exp $
+* $Id: init.c,v 1.7 2005-10-03 12:33:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -108,6 +108,13 @@ if (!pszKey)
    return FALSE;
 
 return WriteInitData( pszApp, pszKey, NULL, 0);
+}
+
+// --------------------------------------------------------------------------
+
+BOOL DeleteInitApp( PSZ pszApp)
+{
+return WriteInitData( pszApp, NULL, NULL, 0);
 }
 
 // --------------------------------------------------------------------------

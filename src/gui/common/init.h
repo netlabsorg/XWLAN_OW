@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: init.h,v 1.6 2004-12-01 20:57:26 cla Exp $
+* $Id: init.h,v 1.7 2005-10-03 12:33:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,6 +45,7 @@
 
 #define DELETEINITDATA(k,d)          DeleteInitData( a, k)
 #define DELETEINDEXEDINITDATA(k,i,d) DeleteIndexedInitData( a, k, i)
+#define DELETEINITAPP()              DeleteInitApp( a)
 
 #define READEXTINITDATA(h,k,d)       ReadExtInitData( h, a, k, &d, sizeof( d), TRUE)
 #define READEXTINITDATAP(h,k,p,s)    ReadExtInitData( h, a, k, p, s, FALSE)
@@ -76,6 +77,7 @@ ULONG QueryInitDataSize( PSZ pszApp, PSZ pszKey);
 
 BOOL DeleteInitData( PSZ pszApp, PSZ pszKey);
 BOOL DeleteIndexedInitData( PSZ pszApp, PSZ pszKey, ULONG ulIndex);
+BOOL DeleteInitApp( PSZ pszApp);
 
 
 BOOL ReadExtInitData( HINI hini, PSZ pszApp, PSZ pszKey, PVOID pvData, ULONG ulBuflen, BOOL fCheckSize);
