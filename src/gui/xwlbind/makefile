@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2005-10-03 12:41:17 cla Exp $
+# $Id: makefile,v 1.2 2005-10-03 13:37:47 cla Exp $
 #
 # ===========================================================================
 #
@@ -41,7 +41,7 @@ BASEDIR=..\..\..
 PRJINC=$(BASEDIR)\config\project.in
 !include $(BASEDIR)\config\rules.in
 
-DESCRIPTION=Wireless LAN Monitor Module  for determining TCP/IP Bindings
+DESCRIPTION=Wireless LAN Monitor Module for determining TCP/IP Bindings
 !ifndef CALLED
 !if [@echo $(STARTMSG)]
 !endif
@@ -80,7 +80,7 @@ clean:
 dll: $(BINDIR)\$(STEM).dll
 
 rel:
-   @$(MAKE) /nologo NDEBUG=1 MAKELEVEL=1
+   @$(MAKE) /nologo NDEBUG=1 MAKELEVEL=1 CALLED=1
 
 dep:
    $(BASEDIR)\bin\makedep $(BINDIR) $(DEPENDFILE)
