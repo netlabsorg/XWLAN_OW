@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlbind.c,v 1.3 2005-10-03 13:47:43 cla Exp $
+* $Id: xwlbind.c,v 1.4 2005-10-03 15:22:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,6 +49,163 @@
 // prototypes not provided by headers of compiler
 int _CRT_init(void);
 void _CRT_term(void);
+
+// --------------------------------------------------------------------------
+
+static APIRET _getSystemDllDir( PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fDirFound = FALSE;
+         PSZ           *ppszThisDir;
+         CHAR           szThisDir[ _MAX_PATH];
+
+static   PSZ            apszSystemDirMasks[] = { "?:\\ECS\\DLL",
+                                                 "?:\\OS2\\DLL",
+                                                 NULL};
+
+do
+   {
+   // check parms
+   if (!pszBuffer)
+      {
+      rc= ERROR_INVALID_PARAMETER;
+      break;
+      }
+   memset( pszBuffer, 0, ulBuflen);
+
+
+   for ( ppszThisDir = apszSystemDirMasks;
+         *ppszThisDir != NULL;
+         ppszThisDir++)
+      {
+      // determine full dir name
+      rc = WtkQueryFullname( *ppszThisDir,
+                             szThisDir, sizeof( szThisDir));
+      if (rc != NO_ERROR)
+         continue;
+
+      // check if directory exists
+      if (!WtkDirExists( szThisDir))
+         continue;
+
+      // found !
+      fDirFound = TRUE;
+      break;
+      }
+
+   // did we find it ?
+   if (!fDirFound)
+      {
+      rc = ERROR_PATH_NOT_FOUND;
+      break;
+      }
+
+   // check buffer
+   if (strlen( szThisDir) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szThisDir);
+
+   } while (FALSE);
+
+return rc;
+}
+// --------------------------------------------------------------------------
+
+static VOID _registerSysDll( HMODULE hmodule)
+{
+         APIRET         rc = NO_ERROR;
+
+
+         CHAR           szDllSystemDir[ _MAX_PATH];
+
+         CHAR           szModuleName[ _MAX_PATH];
+         CHAR           szModuleBaseName[ _MAX_PATH];
+         PSZ            p;
+
+static   PSZ            pszAppNameSysDll  = "SYS_DLLS";
+static   PSZ            pszKeyNameRunOnce = "LoadOneTime";
+
+         PSZ            pszDllList = NULL;
+         ULONG          ulListSize;
+
+do
+   {
+   // determine system DLL directory
+   rc = _getSystemDllDir( szDllSystemDir, sizeof( szDllSystemDir));
+   if (rc != NO_ERROR)
+      break;
+
+   // query module name
+   rc = DosQueryModuleName( hmodule, sizeof( szModuleName), szModuleName);
+   if (rc != NO_ERROR)
+      break;
+   strcpy( szModuleBaseName, szModuleName);
+
+   // cut off path
+   p = strrchr( szModuleBaseName, '\\');
+   if (p)
+      strcpy( szModuleBaseName, p + 1);
+
+   // copy full basename  to new target path
+   strcat( szDllSystemDir, "\\");
+   strcat( szDllSystemDir, szModuleBaseName);
+
+   // cut off extension to have basename only for the list
+   p = strchr( szModuleBaseName, '.');
+   if (p)
+      *p = 0;
+   strupr( szModuleBaseName);
+
+   // --- extend system DLL list
+
+   // load current DLL list
+   ulListSize = QueryInitDataSize( pszAppNameSysDll, pszKeyNameRunOnce);
+
+   if (!ulListSize)
+      {
+      // write only element of the list
+      WriteInitString( pszAppNameSysDll, pszKeyNameRunOnce, szModuleBaseName);
+      }
+   else
+      {
+      // get memory
+      ulListSize += strlen( szModuleBaseName) + 1;
+      pszDllList = malloc( ulListSize);
+      if (!pszDllList)
+         break;
+
+      // read current list
+      if (!ReadInitString( pszAppNameSysDll, pszKeyNameRunOnce,
+                           pszDllList, ulListSize))
+         break;
+
+      // add to list only if not already in the list
+      if (!strstr( pszDllList, szModuleBaseName))
+         {
+         // add this module to list and write back
+         strcat( pszDllList, " ");
+         strcat( pszDllList, szModuleBaseName);
+         WriteInitString( pszAppNameSysDll, pszKeyNameRunOnce, pszDllList);
+         }
+      }
+
+   // --- copy DLL to ?:\OS2\DLL
+
+   // copy file if not already installed
+   if (!WtkFileExists( szDllSystemDir))
+      rc = DosCopy( szModuleName, szDllSystemDir, DCPY_EXISTING);
+
+   } while (FALSE);
+
+// cleanup
+if (pszDllList) free( pszDllList);
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -107,6 +264,9 @@ do
 
    // determine and store TCP/IP bindings
    _determineBindings();
+
+   // register our DLL to PM startup
+   _registerSysDll( hmodule);
 
    } while (FALSE);
 
