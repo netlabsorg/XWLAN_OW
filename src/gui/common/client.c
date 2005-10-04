@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.110 2005-10-03 22:45:03 cla Exp $
+* $Id: client.c,v 1.111 2005-10-04 16:41:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -926,7 +926,13 @@ do
          // not there, so determine them now
          if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
             {
-            DetermineBindings();
+            // install the PM system DLL
+            rc = InstallBindingsModule();
+            if (rc != NO_ERROR)
+               // if that fails, at least get the bindings
+               DetermineBindings();
+
+            // now redetermine the IP interface
             pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
             }
          }

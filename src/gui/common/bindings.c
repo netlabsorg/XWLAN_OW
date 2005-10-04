@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.c,v 1.1 2005-10-03 22:44:18 cla Exp $
+* $Id: bindings.c,v 1.2 2005-10-04 16:41:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,8 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+#define INCL_WTK
+#include <wtk.h>
 
 // define INI application used by this module
 #define INI_APPNAME "Wireless LAN Monitor:Bindings"
@@ -93,6 +95,25 @@ do
       }
 
    } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET InstallBindingsModule( VOID)
+{
+
+         APIRET         rc = NO_ERROR;
+         HMODULE        hmodule;
+         ULONG          ulModuleCount;
+
+// load DLL directly from installation package
+// this will run the initialization routine, which will
+// determine bindings, install itself as a PM System DLL,
+// and report an error in order not to keep the DLL in memory
+ulModuleCount = 1;
+rc = WtkLoadModModules( (PFN)InstallBindingsModule, &hmodule, &ulModuleCount, "xwlbind.dll;xwlan\\xwlbind.dll");
 
 return rc;
 }
