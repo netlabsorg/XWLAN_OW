@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlbind.c,v 1.5 2005-10-03 22:44:17 cla Exp $
+* $Id: xwlbind.c,v 1.6 2005-10-04 16:58:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -133,6 +133,10 @@ static   PSZ            pszKeyNameRunOnce = "LoadOneTime";
          PSZ            pszDllList = NULL;
          ULONG          ulListSize;
 
+         BOOL           fCopyDll = FALSE;
+         FILESTATUS3    fs3Installed;
+         FILESTATUS3    fs3New;
+
 do
    {
    // determine system DLL directory
@@ -196,8 +200,24 @@ do
 
    // --- copy DLL to ?:\OS2\DLL
 
-   // copy file if not already installed
+   // copy file if ...
    if (!WtkFileExists( szDllSystemDir))
+      // ... not already installed ...
+      fCopyDll = TRUE;
+   else
+      {
+      // ... or timestamp different
+      DosQueryPathInfo( szDllSystemDir, FIL_STANDARD,
+                        &fs3Installed, sizeof( fs3Installed));
+      DosQueryPathInfo( szModuleName, FIL_STANDARD,
+                        &fs3New, sizeof( fs3New));
+
+      fCopyDll = (BOOL)memcmp( &fs3Installed.fdateLastWrite,
+                               &fs3New.fdateLastWrite,
+                               sizeof( FDATE) + sizeof( FTIME));
+      }
+
+   if (fCopyDll)
       rc = DosCopy( szModuleName, szDllSystemDir, DCPY_EXISTING);
 
    } while (FALSE);
