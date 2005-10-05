@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.12 2005-09-29 20:42:15 cla Exp $
+* $Id: scandlg.c,v 1.13 2005-10-05 20:45:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -630,7 +630,6 @@ switch(msg)
 
    case WM_INITDLG:
       {
-//             NAMEDATA       ndTmp;
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
                ULONG          ulRefreshPeriod;

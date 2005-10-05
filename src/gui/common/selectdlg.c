@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.14 2005-09-25 14:38:03 cla Exp $
+* $Id: selectdlg.c,v 1.15 2005-10-05 20:44:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -117,7 +117,6 @@ switch(msg)
 
    case WM_INITDLG:
       {
-//             NAMEDATA       ndTmp;
                CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
@@ -252,7 +251,6 @@ switch(msg)
             {
                      ULONG           ulResult;
                      PROFILEDLGDATA  pdd;
-                     NAMEDATA        nd;
                      ULONG           ulItem;
   
             // create profile here
@@ -288,7 +286,6 @@ switch(msg)
                      ULONG           ulResult;
                      CHAR            szProfileName[ PROFILE_NAME_MAXLEN + 1];
                      PROFILEDLGDATA  pdd;
-                     NAMEDATA        nd;
                      ULONG           ulItem;
 
             // edit profile here
@@ -320,7 +317,6 @@ switch(msg)
                      ULONG           ulResult;
                      CHAR            szProfileName[ PROFILE_NAME_MAXLEN + 1];
                      PROFILEDLGDATA  pdd;
-                     NAMEDATA        nd;
                      ULONG           ulItem;
                      BOOL            fIsCurrentProfile = FALSE;
 
