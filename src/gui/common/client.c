@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.112 2005-10-06 18:37:08 cla Exp $
+* $Id: client.c,v 1.113 2005-10-06 18:53:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -68,7 +68,6 @@
 // #definitions for INI settings
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
 #define INI_KEYNAMEMASK_IPLABEL            "LastDhcpIpLabel_%s"
-#define INI_KEYNAMEMASK_IPINTERFACE        "IPInterface_%s"
 
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
@@ -915,7 +914,7 @@ do
          rc = WLanQueryAvailableDrivers( pcd->pdl, &ulDriverCount);
       }
 
-   // get IP binding where ot available from driver
+   // get IP binding where not available from driver
    if (pcd->pdl)
       for (i = 0, pdc = pcd->pdl->adc; i < pcd->pdl->ulDriverCount; i++, pdc++)
          {
@@ -1631,6 +1630,9 @@ do
    LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
 
    // query available drivers
+   // this will use the XWLBIND module for
+   // determining IP Bindings when at least one
+   // driver coes not provide the binding information
    ulDriverCount = _queryAvailableDrivers( pcd);
 
    // get exclusive access to profiles
@@ -1914,11 +1916,6 @@ do
 
    // write back current properties
    WriteProperties( &pcd->pd);
-
-   // store IP interface per driver
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pcd->pd.szDriverName);
-   _ltoa( pcd->pd.ulIpInterface, szIniValue, 10);
-   WRITEINITSTRING( szIniKey, szIniValue);
 
    // if TCP/IP related config changed, we need a reconfiguration
    if (pdd.fTcpCfgChanged)
@@ -3022,23 +3019,14 @@ do
        (!*pszDriverName))
       break;
 
-   // initialize
+   // we get bindings from os2.ini since V2.0
+   // so always pretend we got the binding from the driver
+   //    see also _queryAvailableDrivers()
    if (pfFromDriver)
-      *pfFromDriver = FALSE;
+      *pfFromDriver = TRUE;
 
-   // try to get the interface from driver
-   rc = WLanQueryIpInterface( hfileDriver, &ulIpInterface);
-   if (rc == NO_ERROR)
-      {
-      if (pfFromDriver)
-         *pfFromDriver = TRUE;
-      break;
-      }
-
-   // retrieve IP interface for new driver, if already stored
-   sprintf( szIniKey, INI_KEYNAMEMASK_IPINTERFACE, pszDriverName);
-   if (READINITSTRING( szIniKey, szIniValue))
-      ulIpInterface = atol( szIniValue);
+   // q1uery binding from that repository
+   ulIpInterface = QueryBinding( pszDriverName);
 
    } while (FALSE);
 
