@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.111 2005-10-04 16:41:43 cla Exp $
+* $Id: client.c,v 1.112 2005-10-06 18:37:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -1655,14 +1655,16 @@ do
       break;
       }
 
-   // try to access specific driver
-   if (strlen( pcd->pd.szDriverName))
-      {
-      pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName);
-      pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
-      if (pcd->fDriverInstalled)
-         pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
-      }
+   // if we start for the first time, just use the
+   // first driver of the list as default
+   if (!strlen( pcd->pd.szDriverName))
+      strcpy( pcd->pd.szDriverName, pcd->pdl->adc[ 0].szDriverName);
+
+   // try to open last used/first driver
+   pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName);
+   pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
+   if (pcd->fDriverInstalled)
+      pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
 
    if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
       {
@@ -1703,6 +1705,7 @@ do
          // we have gained exclusive access, store name and status
          strcpy( pcd->pd.szDriverName, pdc->szDriverName);
          pcd->fDriverInstalled = TRUE;
+         break;
 
          } // for (...)
 
@@ -3192,4 +3195,4 @@ do
 printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
-   
+    
