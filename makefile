@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.5 2005-10-03 15:33:38 cla Exp $
+# $Id: makefile,v 1.6 2005-10-07 21:49:43 cla Exp $
 #
 # ===========================================================================
 #
@@ -36,6 +36,7 @@ BASEDIR=.
 DIMMODULELIST=lib\dim
 LIBMODULELIST=lib\drvapi
 GUIMODULELIST=gui\common gui\xwlan gui\wlanstat gui\xwlbind
+VIOMODULELIST=vio\dimtest
 DOCMODULELIST=ipf
 
 INSTALLMODULELIST=$(GUIMODULELIST) $(DOCMODULELIST)
@@ -66,7 +67,7 @@ DEFAULT: HELP
 
 # NOTE: DOC must be build before GUI, as it generates header files
 
-ALL: DOC GUI
+ALL: DOC GUI VIO
 
 RUN:
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=RUN
@@ -84,8 +85,14 @@ INSTREL: RELDIM
 GUI: DOC DIM
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
+VIO: DIM
+  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+
 RELGUI: DOC RELDIM
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+
+RELVIO: RELDIM
+  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 DIM: LIB
   @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
