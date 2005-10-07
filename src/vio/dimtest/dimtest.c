@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dimtest.c,v 1.1 2005-10-07 21:46:23 cla Exp $
+* $Id: dimtest.c,v 1.2 2005-10-07 22:08:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,7 +72,11 @@ do
    printf( "- initializing WLan driver access ... ");
    rc = WLanDriverAccessInitialize();
    if (_printresult( rc) != NO_ERROR)
+      {
+      if (rc == ERROR_NO_MORE_FILES)
+         printf( "  No DIM modules could be found!\n");
       break;
+      }
    fInitialized = TRUE;
 
    // query amount of available drivers
