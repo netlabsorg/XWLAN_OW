@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.78 2005-10-03 23:05:41 cla Exp $
+.. $Id: xwlaneng.inc,v 1.79 2005-10-08 17:45:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -569,7 +569,7 @@ The list of networks provide the following data in columns:
 - *[=IDT_IDSTR_ITEM_HIDDEN]*
 = This network is hidden (the SSID is not broadcasted).
   Since the system never was connected to this access point,
-  the [=TITLE] cannot now the network name.
+  the [=TITLE] cannot know the network name.
 - *(MyNetwork)*
 = This network is hidden (the SSID is not broadcasted).
   Since the name was saved from your last connection to
