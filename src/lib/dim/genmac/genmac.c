@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.31 2005-10-01 16:49:59 cla Exp $
+* $Id: genmac.c,v 1.32 2005-10-10 22:21:05 cla Exp $
 *
 * ===========================================================================
 *
@@ -705,6 +705,7 @@ do
 
    // get currrent status and SSID
    _getStatus( hfileDriver, &sd);
+   psd->usStatus = sd.usStatus;
 
    // ------------------------------------------------------
 
