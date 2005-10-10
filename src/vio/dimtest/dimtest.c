@@ -2,11 +2,11 @@
 *
 * Module Name: dimtest.c
 *
-* Wireless LAN Monitor DIM test utility makefile
+* Wireless LAN Monitor DIM test utility
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dimtest.c,v 1.2 2005-10-07 22:08:43 cla Exp $
+* $Id: dimtest.c,v 1.3 2005-10-10 20:57:35 cla Exp $
 *
 * ===========================================================================
 *
