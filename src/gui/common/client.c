@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.113 2005-10-06 18:53:23 cla Exp $
+* $Id: client.c,v 1.114 2005-10-11 19:34:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -668,40 +668,6 @@ return;
 
 // --------------------------------------------------------------------------
 
-static HEV _getExclusiveProfilesAccess( VOID)
-{
-         HEV            hev = NULLHANDLE;
-         APIRET         rc = NO_ERROR;
-         CHAR           szSemName[ _MAX_PATH];
-
-do
-   {
-   // assemble sem name and try to create it
-   sprintf( szSemName, pszSemNameMask, "WLAN_MONITOR_DATA");
-   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
-   if (rc != NO_ERROR)
-      hev = NULLHANDLE;
-
-// printf( "_getExclusiveProfilesAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
-
-   } while (FALSE);
-
-return hev;
-}
-
-
-static VOID _releaseExclusiveAccess( HEV hev)
-{
-         APIRET         rc = NO_ERROR;
-
-if (hev)
-   rc = DosCloseEventSem( hev);
-
-// printf( "_releaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
-}
-
-// --------------------------------------------------------------------------
-
 static BOOL _isIpConfigurationRequired( PCLIENTDATA pcd, PTCPCFGDATA ptcd)
 {
          BOOL           fResult = TRUE;
@@ -844,49 +810,6 @@ if (rc == NO_ERROR)
    }
 
 return rc;
-}
-
-// --------------------------------------------------------------------------
-
-static HEV _getExclusiveDriverAccess( PSZ pszDriverName)
-{
-         HEV            hev = NULLHANDLE;
-         APIRET         rc = NO_ERROR;
-         CHAR           szSemName[ _MAX_PATH];
-
-do
-   {
-   // check parms
-   if ((!pszDriverName) ||
-       (!*pszDriverName))
-      break;
-
-   // assemble sem name and try to create it
-   sprintf( szSemName, pszSemNameMask, pszDriverName);
-   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
-   if (rc != NO_ERROR)
-      hev = NULLHANDLE;
-
-   // printf( "_getExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
-
-   } while (FALSE);
-
-return hev;
-}
-
-// --------------------------------------------------------------------------
-
-static VOID _releaseExclusiveDriverAccess( HEV hev)
-{
-_releaseExclusiveAccess( hev);
-}
-
-// --------------------------------------------------------------------------
-
-static VOID _releaseDriver( HFILE hfileDriver, HEV hevDriverAccess)
-{
-WLanCloseDriver( hfileDriver);
-_releaseExclusiveDriverAccess( hevDriverAccess);
 }
 
 // --------------------------------------------------------------------------
@@ -1225,7 +1148,7 @@ do
       break;
 
    // try to get exclusive driver access to keep that driver open
-   hevNewDriverAccess = _getExclusiveDriverAccess( pszDriverName);
+   hevNewDriverAccess = ClientGetExclusiveDriverAccess( pszDriverName);
    if (hevNewDriverAccess)
       {
       // open new driver
@@ -1233,7 +1156,7 @@ do
       if (hfileNewDriver == WLAN_NODRIVER)
          {
          // make sure to release access here
-         _releaseExclusiveDriverAccess( hevNewDriverAccess);
+         ClientReleaseExclusiveAccess( hevNewDriverAccess);
          hevNewDriverAccess = NULLHANDLE;
          rc = ERROR_FILE_NOT_FOUND;
          break;
@@ -1252,7 +1175,8 @@ do
             _unconfigureWifiInterface( pcd, FALSE, TRUE);
 
          // give up old driver
-         _releaseDriver( pcd->hfileDriver, pcd->hevDriverAccess);
+         WLanCloseDriver( pcd->hfileDriver);
+         ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
 
          // switch status to new driver here
          pcd->hfileDriver = hfileNewDriver;
@@ -1639,8 +1563,7 @@ do
    // do that before exiting on "no driver" error
    // so that also here the user is aware of having
    // multiple instances running
-   pcd->hevProfilesAccess = _getExclusiveProfilesAccess();
-
+   pcd->hevProfilesAccess = ClientGetExclusiveProfilesAccess();
 
    // don't initialize further, if no exclusive access
    if (!pcd->hevProfilesAccess)
@@ -1666,13 +1589,13 @@ do
    pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName);
    pcd->fDriverInstalled = (pcd->hfileDriver != WLAN_NODRIVER);
    if (pcd->fDriverInstalled)
-      pcd->hevDriverAccess   = _getExclusiveDriverAccess( pcd->pd.szDriverName);
+      pcd->hevDriverAccess   = ClientGetExclusiveDriverAccess( pcd->pd.szDriverName);
 
    if ((!pcd->fDriverInstalled) || (!pcd->hevDriverAccess))
       {
       // close exclusive driver access
       if (pcd->hevDriverAccess)
-         _releaseExclusiveAccess( pcd->hevDriverAccess);
+         ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
 
       // close driver, if opened
       if (pcd->fDriverInstalled)
@@ -1697,7 +1620,7 @@ do
             continue;
 
          // try exclusive access
-         pcd->hevDriverAccess = _getExclusiveDriverAccess( pdc->szDriverName);
+         pcd->hevDriverAccess = ClientGetExclusiveDriverAccess( pdc->szDriverName);
          if (!pcd->hevDriverAccess)
             {
             WLanCloseDriver( pcd->hfileDriver);
@@ -1716,8 +1639,8 @@ do
    // if no driver installed, stop init
    if (!pcd->fDriverInstalled)
       {
-      _releaseExclusiveAccess( pcd->hevDriverAccess);
-      _releaseExclusiveAccess( pcd->hevProfilesAccess);
+      ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
+      ClientReleaseExclusiveAccess( pcd->hevProfilesAccess);
       break;
       }
 
@@ -1779,6 +1702,69 @@ do
 // to obtain correct bitmap
 _checkWLanStatus( pcd);
 return;
+}
+
+// --------------------------------------------------------------------------
+
+HEV ClientGetExclusiveProfilesAccess( VOID)
+{
+         HEV            hev = NULLHANDLE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szSemName[ _MAX_PATH];
+
+do
+   {
+   // assemble sem name and try to create it
+   sprintf( szSemName, pszSemNameMask, "WLAN_MONITOR_DATA");
+   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
+   if (rc != NO_ERROR)
+      hev = NULLHANDLE;
+
+// printf( "ClientGetExclusiveProfilesAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+
+   } while (FALSE);
+
+return hev;
+}
+
+// --------------------------------------------------------------------------
+
+HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName)
+{
+         HEV            hev = NULLHANDLE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szSemName[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if ((!pszDriverName) ||
+       (!*pszDriverName))
+      break;
+
+   // assemble sem name and try to create it
+   sprintf( szSemName, pszSemNameMask, pszDriverName);
+   rc = DosCreateEventSem( szSemName, &hev, DC_SEM_SHARED, 0);
+   if (rc != NO_ERROR)
+      hev = NULLHANDLE;
+
+   // printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+
+   } while (FALSE);
+
+return hev;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientReleaseExclusiveAccess( HEV hev)
+{
+         APIRET         rc = NO_ERROR;
+
+if (hev)
+   rc = DosCloseEventSem( hev);
+
+// printf( "ClientReleaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
 }
 
 // --------------------------------------------------------------------------
@@ -2768,8 +2754,8 @@ if (pcd)
    rc = WLanCloseDriver( pcd->hfileDriver);
 
    // release exclusive access
-   _releaseExclusiveAccess( pcd->hevDriverAccess);
-   _releaseExclusiveAccess( pcd->hevProfilesAccess);
+   ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
+   ClientReleaseExclusiveAccess( pcd->hevProfilesAccess);
    }
 
 return TRUE;

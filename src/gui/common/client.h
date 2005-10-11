@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.38 2005-09-25 14:38:02 cla Exp $
+* $Id: client.h,v 1.39 2005-10-11 19:34:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -155,6 +155,10 @@ typedef struct _WIDGETDIMENSIONS {
 
 // prototypes
 VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
+HEV ClientGetExclusiveProfilesAccess( VOID);
+HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName);
+VOID ClientReleaseExclusiveAccess( HEV hev);
+
 APIRET ClientDetermineWidgetDimensions( PCLIENTDATA pcd, PWIDGETDIMENSIONS pwd);
 VOID ClientSizeStandaloneWidget( HWND hwnd, PCLIENTDATA pcd);
 VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd);
