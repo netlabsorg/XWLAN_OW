@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.3 2005-10-11 19:46:28 cla Exp $
+* $Id: xwlprf.c,v 1.4 2005-10-11 19:57:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -219,6 +219,10 @@ do
                                 NULL);
    if (rc != NO_ERROR)
       break;
+
+   // write back new profile name with properties
+   strcpy( pd.szProfileName, pszProfileName);
+   WriteProperties( &pd);
 
    // setup data for callback functions
    cb.hfileDriver   = hfileDriver;
