@@ -1,0 +1,15 @@
+;****************************** Module Header *******************************
+;
+; Module Name: xwlprf.def
+;
+; Wireless LAN Monitor profile utility module definition file
+;
+; Copyright (c) WLan Project 2003
+;
+; $Id: xwlprf.def,v 1.1 2005-10-11 19:40:52 cla Exp $
+;
+;****************************************************************************
+NAME XWLPRF WINDOWCOMPAT
+DESCRIPTION '@#NETLABS:1.99.011#@XWLPRF - Wireless LAN Monitor Profile utility - Copyright WLan Project 2003-2005'
+PROTMODE
+STACKSIZE  65535

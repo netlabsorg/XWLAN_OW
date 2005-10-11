@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.7 2005-10-07 21:51:41 cla Exp $
+# $Id: makefile,v 1.8 2005-10-11 19:40:51 cla Exp $
 #
 # ===========================================================================
 #
@@ -36,7 +36,7 @@ BASEDIR=.
 DIMMODULELIST=lib\dim
 LIBMODULELIST=lib\drvapi
 GUIMODULELIST=gui\common gui\xwlan gui\wlanstat gui\xwlbind
-VIOMODULELIST=vio\dimtest
+VIOMODULELIST=vio\dimtest vio\xwlprf
 DOCMODULELIST=ipf
 
 INSTALLMODULELIST=$(GUIMODULELIST) $(DOCMODULELIST)
