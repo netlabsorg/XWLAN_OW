@@ -6,7 +6,7 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: genprism.def,v 1.3 2005-10-10 20:42:10 cla Exp $
+; $Id: genprism.def,v 1.4 2005-10-11 19:38:49 cla Exp $
 ;
 ; ===========================================================================
 ;
@@ -14,7 +14,9 @@
 ;
 ;  1.00 1.00.1000
 ;
-LIBRARY GENPRISM
+LIBRARY GENPRISM INITINSTANCE TERMINSTANCE
+DATA MULTIPLE NONSHARED
+
 DESCRIPTION '@#NETLABS:1.99.011#@GENPRISM - Wireless LAN Monitor genprism driver interface module - Copyright WLan Project 2003-2005'
 
 PROTMODE
