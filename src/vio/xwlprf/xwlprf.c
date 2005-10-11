@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.5 2005-10-11 21:23:22 cla Exp $
+* $Id: xwlprf.c,v 1.6 2005-10-11 21:29:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -378,7 +378,12 @@ do
    if (fHelp)
       {
       printf( "Syntax: xwlprf <profilename>\n"
-              "               [/List] [/?|/Help]\n");
+              "               [/List] [/Query] [/?|/Help]\n"
+              "\n"
+              "  profilename - name of the profile to be activated\n"
+              "                Enclose in double quotes if blanks included.\n"
+              "  /List       - list available profiles\n"
+              "  /Query      - query current profile\n");
       break;
       }
 
