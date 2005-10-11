@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.2 2005-10-11 19:44:29 cla Exp $
+* $Id: xwlprf.c,v 1.3 2005-10-11 19:46:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -163,6 +163,15 @@ do
       break;
       }
 
+   // get exclusive access
+   hevDriverAccess   = ClientGetExclusiveDriverAccess( pd.szDriverName);
+   hevProfilesAccess = ClientGetExclusiveProfilesAccess();
+   if ((!hevDriverAccess) || (!hevProfilesAccess))
+      {
+      rc = ERROR_ACCESS_DENIED;
+      break;
+      }
+
    // open driver
    hfileDriver = WLanOpenDriver( pd.szDriverName);
    if (hfileDriver == WLAN_NODRIVER)
@@ -175,15 +184,6 @@ do
    rc = WLanQueryDriverTitle( pd.szDriverName, szDriverTitle, sizeof( szDriverTitle));
    if (rc == NO_ERROR)
       printf( "- open driver \"%s\"\n", szDriverTitle);
-
-   // get exclusive access
-   hevDriverAccess   = ClientGetExclusiveDriverAccess( pd.szDriverName);
-   hevProfilesAccess = ClientGetExclusiveProfilesAccess();
-   if ((!hevDriverAccess) || (!hevProfilesAccess))
-      {
-      rc = ERROR_ACCESS_DENIED;
-      break;
-      }
 
    // get properties
    WLanGetDriverInfo( hfileDriver, &drd );
