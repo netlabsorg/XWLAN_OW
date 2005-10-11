@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.4 2005-10-11 19:57:13 cla Exp $
+* $Id: xwlprf.c,v 1.5 2005-10-11 21:23:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -259,10 +259,84 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+static BOOL _listProfiles( VOID)
+{
+         BOOL           fResult = FALSE;
+         PSZ            pszList = NULL;
+
+do
+   {
+   // get list
+   pszList = ClientGetProfileList();
+   if (!pszList)
+      break;
+
+   printf( "\n"
+           "available profiles\n"
+           "------------------\n");
+   while (*pszList)
+      {
+      printf( "%s\n", pszList);
+      pszList += strlen( pszList) + 1;
+      }
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _queryProfile( VOID)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         PROPERTIESDATA pd;
+
+do
+   {
+   // read current properties
+   fResult = ReadProperties( &pd);
+   if ((!fResult) || (!pd.szProfileName[0]))
+      {
+      rc = ERROR_INVALID_DATA;
+      break;
+      }
+
+   printf( "\n"
+           "current profile\n"
+           "---------------\n"
+           "%s\n",
+           pd.szProfileName);
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
 INT main( INT argc, CHAR *argv[])
 {
          APIRET         rc = NO_ERROR;
-         PSZ            pszMsg;
+
+         ULONG          i;
+         PSZ           *ppszParm;
+
+static   PSZ            pszParmList  = "/LIST";
+static   PSZ            pszParmQuery = "/QUERY";
+static   PSZ            pszParmHelp1 = "/HELP";
+static   PSZ            pszParmHelp2 = "/?";
+
+         BOOL           fList  = FALSE;
+         BOOL           fQuery = FALSE;
+         BOOL           fHelp  = FALSE;
+
+         PSZ            pszMsg = NULL;
          PSZ            pszProfileName = NULL;
          PSZ            pszErrorMsg;
 
@@ -284,6 +358,51 @@ do
          }
       break;
       }
+
+   // check for flag parms
+   for (i = 1, ppszParm = &argv[ 1]; i < argc; i++, ppszParm++)
+      {
+      // skip other parms
+      if (**ppszParm != '/')
+         continue;
+      strupr( *ppszParm);
+      if (strstr( pszParmList, *ppszParm) == pszParmList)
+         fList = TRUE;
+      else if (strstr( pszParmQuery, *ppszParm) == pszParmQuery)
+         fQuery = TRUE;
+      else if (strstr( pszParmHelp1, *ppszParm) == pszParmHelp1)
+         fHelp = TRUE;
+      else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
+         fHelp = TRUE;
+      }
+   if (fHelp)
+      {
+      printf( "Syntax: xwlprf <profilename>\n"
+              "               [/List] [/?|/Help]\n");
+      break;
+      }
+
+   if (fList)
+      {
+      if (!_listProfiles())
+         {
+         pszMsg = "Cannot find any profile.\n";
+         rc = ERROR_FILE_NOT_FOUND;
+         }
+      break;
+      }
+
+   if (fQuery)
+      {
+      if (!_queryProfile())
+         {
+         pszMsg = "Cannot find profile information.\n";
+         rc = ERROR_INVALID_DATA;
+         }
+      break;
+      }
+
+   // --- default case ------------------------------------
 
    // check parms
    if (argc > 1) pszProfileName = argv[ 1];
@@ -323,19 +442,18 @@ do
          break;
 
       case ERROR_INVALID_DRIVE:
-         pszMsg = "Canot determine TCP/IP interface for the Wireless LAN driver.";
+         pszMsg = "Cannot determine TCP/IP interface for the Wireless LAN driver.";
          break;
       }
-
 
    } while (FALSE);
 
 // cleanup
-// print message
-if (rc == NO_ERROR)
-   printf( "%s\n", pszMsg);
-else
-   printf( "error: %s\n", pszMsg);
+if (pszMsg)
+   if (rc == NO_ERROR)
+      printf( "%s\n", pszMsg);
+   else
+      printf( "error: %s\n", pszMsg);
 
 WLanDriverTerminate();
 return rc;
