@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.1 2005-10-11 19:40:52 cla Exp $
+* $Id: xwlprf.c,v 1.2 2005-10-11 19:44:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -176,7 +176,6 @@ do
    if (rc == NO_ERROR)
       printf( "- open driver \"%s\"\n", szDriverTitle);
 
-#if 0
    // get exclusive access
    hevDriverAccess   = ClientGetExclusiveDriverAccess( pd.szDriverName);
    hevProfilesAccess = ClientGetExclusiveProfilesAccess();
@@ -185,7 +184,6 @@ do
       rc = ERROR_ACCESS_DENIED;
       break;
       }
-#endif
 
    // get properties
    WLanGetDriverInfo( hfileDriver, &drd );
