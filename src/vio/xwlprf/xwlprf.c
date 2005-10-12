@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.6 2005-10-11 21:29:51 cla Exp $
+* $Id: xwlprf.c,v 1.7 2005-10-12 18:49:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -145,6 +145,9 @@ static APIRET _activateProfile( PSZ pszProfileName)
          ULONG          ulIpInterface = WLAN_UNKNOWNIPINTERFACE;
          CALLBACKDATA   cb;
 
+         CHAR           szIpLabel[ 32];
+         CHAR           szNetMask[ 32];
+
 do
    {
    // check parm
@@ -172,6 +175,8 @@ do
       break;
       }
 
+   printf( "activating profile \"%s\"\n", pszProfileName);
+
    // open driver
    hfileDriver = WLanOpenDriver( pd.szDriverName);
    if (hfileDriver == WLAN_NODRIVER)
@@ -190,7 +195,7 @@ do
    fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
 
    // load the profile
-   printf( "- loading profile \"%s\"\n", pszProfileName);
+   printf( "- loading profile\n");
    rc = LoadProfile( pszProfileName, &pdTmp);
    if (rc != NO_ERROR)
       {
@@ -229,7 +234,7 @@ do
    cb.ulIpInterface = ulIpInterface;
 
    // wait for connection
-   if (!_waitForEvent( _isConnected, &cb, "wait for connection " ))
+   if (!_waitForEvent( _isConnected, &cb, "wait for connection"))
       {
       rc = ERROR_PATH_NOT_FOUND;
       break;
@@ -246,6 +251,11 @@ do
       rc = ERROR_PATH_NOT_FOUND;
       break;
       }
+
+   // show configuration
+   WLanGetInterfaceIpLabel( ulIpInterface, szIpLabel, sizeof( szIpLabel));
+   WLanGetInterfaceIpNetmask( ulIpInterface, szNetMask, sizeof( szNetMask));
+   printf( "- lan%u configured to %s netmask %s\n", ulIpInterface, szIpLabel, szNetMask);
 
    } while (FALSE);
 
@@ -342,6 +352,10 @@ static   PSZ            pszParmHelp2 = "/?";
 
 do
    {
+   // introduction
+   printf( "\n" __PROGNAME__ " " __VERSION__ " - " __PROJECT__ " " __YEARS__ "\n"
+           "\n");
+
    // initialize dynamically linked IP interface for our driver lib
    rc = WLanDriverInitialize();
    if (rc != NO_ERROR)
