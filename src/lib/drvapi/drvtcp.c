@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.27 2005-10-01 20:16:17 cla Exp $
+* $Id: drvtcp.c,v 1.28 2005-10-12 18:48:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -186,7 +186,10 @@ return fIsInitialized;
 
 // --------------------------------------------------------------------------
 
-static APIRET _executeCommand( PSZ pszCommand, ...)
+#define EXECUTE_PMTYPE_VIO 0
+#define EXECUTE_PMTYPE_PM  1
+
+static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szCommand[ _MAX_PATH];
@@ -204,6 +207,15 @@ do
    // execute command
    // enclose in bracketsso that we can use output redirection
    strcpy( szCommand, "(");
+   switch (ulProgType)
+      {
+      case EXECUTE_PMTYPE_VIO:
+         break;
+
+      case EXECUTE_PMTYPE_PM:
+         strcpy( szCommand, " start ");
+         break;
+      }
    va_start (arg_ptr, pszCommand);
    vsprintf( &szCommand[ strlen( szCommand)], pszCommand, arg_ptr);
    va_end (arg_ptr);
@@ -213,6 +225,10 @@ do
       rc = _doserrno;
 
    DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand, rc));
+
+   // wait some time for PM calls
+   if (ulProgType == EXECUTE_PMTYPE_PM)
+      DosSleep( 200);
 
    } while (FALSE);
 
@@ -335,13 +351,13 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface)
 do
    {
    // first delete default route
-   _executeCommand( "route delete default");
+   _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
 
    // delete interface
-   _executeCommand( "ifconfig lan%u delete", ulInterface);
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
 
    // remove arp entries
-   _executeCommand( "arp -f");
+   _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
 
    // interface configured
    fResult = TRUE;
@@ -362,10 +378,10 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
 do
    {
    // delete interface
-   _executeCommand( "ifconfig lan%u down", ulInterface);
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u down", ulInterface);
 
    // remove arp entries
-   _executeCommand( "arp -f");
+   _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
 
    // interface configured
    fResult = TRUE;
@@ -386,7 +402,7 @@ BOOL WLanResumeStaticIpInterface( ULONG ulInterface)
 do
    {
    // delete interface
-   _executeCommand( "ifconfig lan%u up", ulInterface);
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u up", ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -437,17 +453,17 @@ do
    WLanUnconfigureStaticIpInterface( ulInterface);
 
    // set interface address
-   _executeCommand( "ifconfig lan%u %s netmask %s",
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s",
                     ulInterface, szIpAddress, szNetmask);
 
    // set default route
    if (ptcd->fCfgGateway)
       {
       // first delete any other default route
-      _executeCommand( "route delete default");
+      _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
 
       strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
-      _executeCommand( "route add default %s", szIpAddress);
+      _executeCommand( EXECUTE_PMTYPE_VIO, "route add default %s", szIpAddress);
       }
 
    // configure naming service
@@ -493,12 +509,12 @@ static BOOL _releaseDhcpLease( ULONG ulInterface)
 do
    {
    // give up current lease
-   _executeCommand( "dhcpmon /l");
+   _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /l");
 
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 
    // terminate DHCP client
-   _executeCommand( "dhcpmon /t");
+   _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /t");
 
    // completely disable interface
    WLanUnconfigureStaticIpInterface( ulInterface);
@@ -535,10 +551,7 @@ do
       {
       rc = WtkQueryProcess( hp, "DHCPCD.EXE", 0, &pi);
       if (rc == NO_ERROR)
-         {
-         printf(" killing DHCPCD.EXE\n");
          DosKillProcess( DKP_PROCESS, pi.pid);
-         }
      WtkTerminateProcessStatus( hp);
 
      // also here give up some time
@@ -547,14 +560,14 @@ do
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
-   _executeCommand( "detach dhcpcd");
+   _executeCommand( EXECUTE_PMTYPE_PM, "detach dhcpcd");
 
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 #endif
 
    // request DHCP lease
-   _executeCommand( "dhcpstrt -i lan%u -d 0", ulInterface);
+   _executeCommand( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
 
    fResult = TRUE;
 
@@ -1106,10 +1119,10 @@ do
          // configure the interface and delete it
 
          // configure interface
-         _executeCommand( "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255", i);
+         _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255", i);
 
          // delete interface
-         _executeCommand( "ifconfig lan%u delete", i);
+         _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", i);
          }
       }
 
