@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.28 2005-10-12 18:48:25 cla Exp $
+* $Id: drvtcp.c,v 1.29 2005-10-14 19:53:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,6 @@
  *   -qQUEUENAME = send notifications to \QUEUES\QUEUENAME
  */
 
-#define COMPILE_PRINTCOMMANDS      0
 #define COMPILE_DETACHCLIENTDAEMON 0
 
 #define INCL_DOS
@@ -74,6 +73,9 @@
          IFF_RUNNING | IFF_NOTRAILERS |        /* 0x0060 */ \
          IFF_BROADCAST)                        /* 0x000a */ \
 
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
+#include <init.h>
+
 #include <drvapi.h>
 
 #define INCL_WTK
@@ -81,14 +83,6 @@
 
 // time to giv up when startin/stopping the DHCP client daemon
 #define WAIT_DHCPCD_STARTSTOP     50
-
-// ----------------------------------------------------------------------
-
-#if COMPILE_PRINTCOMMANDS
-#define DPRINTF_IPCONFIG(p) printf p
-#else
-#define DPRINTF_IPCONFIG(p)
-#endif
 
 // ----------------------------------------------------------------------
 
@@ -192,8 +186,12 @@ return fIsInitialized;
 static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
 {
          APIRET         rc = NO_ERROR;
+         CHAR           szOrgCommand[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH];
          va_list        arg_ptr;
+
+static   BOOL           fDebugSettingsRead = FALSE;
+static   BOOL           fDebugShowCommands = FALSE;
 
 do
    {
@@ -203,6 +201,18 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
+
+   // check if we need debug output
+   if (!fDebugSettingsRead)
+      {
+      READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands); 
+      fDebugSettingsRead = TRUE;
+      }
+
+
+   va_start (arg_ptr, pszCommand);
+   vsprintf( &szOrgCommand, pszCommand, arg_ptr);
+   va_end (arg_ptr);
 
    // execute command
    // enclose in bracketsso that we can use output redirection
@@ -216,15 +226,14 @@ do
          strcpy( szCommand, " start ");
          break;
       }
-   va_start (arg_ptr, pszCommand);
-   vsprintf( &szCommand[ strlen( szCommand)], pszCommand, arg_ptr);
-   va_end (arg_ptr);
+   strcat( szCommand, szOrgCommand);
    strcat( szCommand, " >NUL 2>&1)");
 
    if (system( szCommand) == EOS2ERR)
       rc = _doserrno;
 
-   DPRINTF_IPCONFIG(( "-- executed command: %s (rc=%u)\n", szCommand, rc));
+   if (fDebugShowCommands)
+      printf( "XWLAN: %3u: %s\n", rc, szOrgCommand);
 
    // wait some time for PM calls
    if (ulProgType == EXECUTE_PMTYPE_PM)
