@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.7 2005-10-12 18:49:01 cla Exp $
+* $Id: xwlprf.c,v 1.8 2005-10-15 13:09:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,6 +53,42 @@ typedef struct _CALLBACKDATA {
 
 typedef BOOL (FNCB)(PCALLBACKDATA pcd);
 typedef FNCB *PFNCB;
+
+// --------------------------------------------------------------------------
+
+static BOOL _isProfileApiAvailable( VOID)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         PSZ            pszIniName = getenv( "USER_INI");
+         HFILE          hfile = -1;
+         ULONG          ulAction;
+
+do
+   {
+   if (!pszIniName)
+      break;
+
+
+   // open the file and read it
+   rc = DosOpen( pszIniName,
+                 &hfile,
+                 &ulAction,
+                 0,
+                 FILE_NORMAL,
+                 OPEN_ACTION_FAIL_IF_NEW | OPEN_ACTION_OPEN_IF_EXISTS,
+                 OPEN_ACCESS_READWRITE | OPEN_SHARE_DENYREADWRITE,
+                 (PEAOP2)NULL);
+   fResult = ((rc == ERROR_ACCESS_DENIED) ||
+              (rc == ERROR_SHARING_VIOLATION));
+
+   } while (FALSE);
+
+// cleanup
+DosClose( hfile);
+return fResult;
+}
+
 
 // --------------------------------------------------------------------------
 
@@ -281,8 +317,7 @@ do
    if (!pszList)
       break;
 
-   printf( "\n"
-           "available profiles\n"
+   printf( "available profiles\n"
            "------------------\n");
    while (*pszList)
       {
@@ -315,8 +350,7 @@ do
       break;
       }
 
-   printf( "\n"
-           "current profile\n"
+   printf( "current profile\n"
            "---------------\n"
            "%s\n",
            pd.szProfileName);
@@ -356,6 +390,15 @@ do
    printf( "\n" __PROGNAME__ " " __VERSION__ " - " __PROJECT__ " " __YEARS__ "\n"
            "\n");
 
+   // check if Prf API is available
+   // this is not the case if PM is not up
+   if (!_isProfileApiAvailable())
+      {
+      pszMsg = "Presentation Manager API is not yet available (PM not loaded).";
+      rc  = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
    // initialize dynamically linked IP interface for our driver lib
    rc = WLanDriverInitialize();
    if (rc != NO_ERROR)
@@ -363,11 +406,11 @@ do
       switch (rc)
          {
          case ERROR_NO_MORE_FILES:
-            pszMsg =  "no Driver Interface Modules (*.DIM) could be found.";
+            pszMsg = "no Driver Interface Modules (*.DIM) could be found.";
             break;
 
          default:
-            pszMsg =  "the Driver Interface Module could not be initialized.";
+            pszMsg = "the Driver Interface Module could not be initialized.";
             break;
          }
       break;
