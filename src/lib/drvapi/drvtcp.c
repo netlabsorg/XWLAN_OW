@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.29 2005-10-14 19:53:53 cla Exp $
+* $Id: drvtcp.c,v 1.30 2005-10-16 20:18:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -190,8 +190,7 @@ static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
          CHAR           szCommand[ _MAX_PATH];
          va_list        arg_ptr;
 
-static   BOOL           fDebugSettingsRead = FALSE;
-static   BOOL           fDebugShowCommands = FALSE;
+         BOOL           fDebugShowCommands = FALSE;
 
 do
    {
@@ -201,14 +200,6 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-
-   // check if we need debug output
-   if (!fDebugSettingsRead)
-      {
-      READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands); 
-      fDebugSettingsRead = TRUE;
-      }
-
 
    va_start (arg_ptr, pszCommand);
    vsprintf( &szOrgCommand, pszCommand, arg_ptr);
@@ -232,6 +223,8 @@ do
    if (system( szCommand) == EOS2ERR)
       rc = _doserrno;
 
+   // check if we need debug output
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands); 
    if (fDebugShowCommands)
       printf( "XWLAN: %3u: %s\n", rc, szOrgCommand);
 
