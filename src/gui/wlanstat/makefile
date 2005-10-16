@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.9 2005-09-25 17:04:33 cla Exp $
+# $Id: makefile,v 1.10 2005-10-16 20:19:54 cla Exp $
 #
 # ===========================================================================
 #
@@ -38,12 +38,12 @@ DEF=$(STEM)res.def
 
 !else
 
-# - create wlanstat program
+# - create wlanstat program - include printf.obj for log function via PMPRINTF
 MT=1
 OBJS=$(BINDIR)\wlanstat.obj \
 $(BINDIR)\wlclient.obj \
-$(BINDIR)\wlframe.obj
-
+$(BINDIR)\wlframe.obj \
+$(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def
@@ -52,7 +52,7 @@ LIBS=$(DRVLIB) $(COMMONLIB)
 
 
 LXLITE=1
-PMPRINTF=1
+#PMPRINTF=1
 
 LIBS=$(COMMONLIB) $(DRVLIB)
 EXTLIBS=wpstk

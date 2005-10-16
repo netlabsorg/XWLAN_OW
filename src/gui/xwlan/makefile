@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.8 2005-09-25 17:04:34 cla Exp $
+# $Id: makefile,v 1.9 2005-10-16 20:19:54 cla Exp $
 #
 # ===========================================================================
 #
@@ -38,10 +38,11 @@ DEF=$(STEM)res.def
 
 !else
 
-# - create xwlan widget
+# - create xwlan widget - include printf.obj for log function via PMPRINTF
 MT=1
 OBJS=$(BINDIR)\$(STEM).obj \
-$(BINDIR)\xwlproperties.obj
+$(BINDIR)\xwlproperties.obj \
+$(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def
@@ -50,7 +51,7 @@ LIBS=$(DRVLIB) $(COMMONLIB)
 !endif
 
 DLL=1
-PMPRINTF=1
+#PMPRINTF=1
 LXLITE=1
 
 EXTLIBS=wpstk
