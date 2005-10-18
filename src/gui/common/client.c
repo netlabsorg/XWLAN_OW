@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.114 2005-10-11 19:34:29 cla Exp $
+* $Id: client.c,v 1.115 2005-10-18 21:42:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -702,10 +702,16 @@ do
          break;
 
       case WLAN_TCPCFG_DHCP:
-         // compare with last DHCP label used
-         sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
-         if (!READINITSTRING( szIniKey, szLastIpLabel))
+         // always reconfigure, if no SSID set
+         if (!strlen( pcd->szSSID))
             fForceConfig = TRUE;
+         else
+            {
+            // compare with last DHCP label used
+            sprintf( szIniKey, INI_KEYNAMEMASK_IPLABEL, pcd->szSSID);
+            if (!READINITSTRING( szIniKey, szLastIpLabel))
+               fForceConfig = TRUE;
+            }
 
          break;
       }
@@ -742,6 +748,10 @@ do
    {
    // check parms
    if (!pcd)
+      break;
+
+   // don't store if no SSID given
+   if (!strlen( pcd->szSSID))
       break;
 
    // load the profile
