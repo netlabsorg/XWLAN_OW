@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.7 2005-09-22 18:01:17 cla Exp $
+* $Id: drvaccess.c,v 1.8 2005-10-23 16:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,6 +43,7 @@
 // function pointer definitions
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
 /* DimVerifyVersion          */ typedef APIRET APIENTRY (FNVV)    (ULONG ulVersion);
+/* DimQueryModuleIdentifier  */ typedef ULONG  APIENTRY (FNQMI)   (VOID);
 /* DimQueryAvailableDrivers  */ typedef HFILE  APIENTRY (FNQAD)   (PDRIVERLIST pdl, PULONG pulDriverCount);
 /* DimQueryDriverTitle       */ typedef APIRET APIENTRY (FNQDT)   (PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen);
 /* DimOpenDriver             */ typedef HFILE  APIENTRY (FNOD)    (PSZ pszDriverName);
@@ -57,6 +58,7 @@
 
 typedef FNIDS     *PFNIDS;
 typedef FNVV      *PFNVV;
+typedef FNQMI     *PFNQMI;
 typedef FNQAD     *PFNQAD;
 typedef FNQDT     *PFNQDT;
 typedef FNOD      *PFNOD;
@@ -71,9 +73,11 @@ typedef FNS       *PFNS;
 
 typedef struct _DIM {
   HMODULE        hmod;
+  ULONG          ulModuleId;
   ULONG          ulDriverCount;
   PFNIDS         pfnids;
   PFNVV          pfnvv;
+  PFNQMI         pfnqmi;
   PFNQAD         pfnqad;
   PFNQDT         pfnqdt;
   PFNOD          pfnod;
@@ -261,6 +265,7 @@ APIRET WLanDriverAccessInitialize( VOID)
          ULONG          ulDriverCount = 0;
 
          PDIM           pdim;
+         PDIM           pdimCheckId;
          PDRIVERLIST    pdl = NULL;
 
          PDRIVERCONFIG  pdcGlobal;
@@ -308,6 +313,7 @@ do
       rc = NO_ERROR;
       rc += DosQueryProcAddr( *phmod, 0, "DimIsDriverSupported",      (PFN*)&pdim->pfnids);
       rc += DosQueryProcAddr( *phmod, 0, "DimVerifyVersion",          (PFN*)&pdim->pfnvv);
+      rc += DosQueryProcAddr( *phmod, 0, "DimQueryModuleIdentifier",  (PFN*)&pdim->pfnqmi);
       rc += DosQueryProcAddr( *phmod, 0, "DimQueryAvailableDrivers",  (PFN*)&pdim->pfnqad);
       rc += DosQueryProcAddr( *phmod, 0, "DimQueryDriverTitle",       (PFN*)&pdim->pfnqdt);
       rc += DosQueryProcAddr( *phmod, 0, "DimOpenDriver",             (PFN*)&pdim->pfnod);
@@ -331,6 +337,18 @@ do
 #else
          pdim->pfnqad( NULL, &pdim->ulDriverCount);
 #endif
+
+      // check module identifier - prevent from 
+      // loading same module twice
+      pdim->ulModuleId = pdim->pfnqmi();
+      for (pdimCheckId = padim; pdimCheckId < pdim; pdimCheckId++)
+         {
+         if (pdim->ulModuleId == pdimCheckId->ulModuleId)
+            {
+            rc = ERROR_DUPLICATE_NAME;
+            break;
+            }
+         }
 
       // handle errors - remove module entry
       if (rc != NO_ERROR)

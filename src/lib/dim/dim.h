@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.6 2005-09-22 18:01:15 cla Exp $
+* $Id: dim.h,v 1.7 2005-10-23 16:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,8 +28,12 @@
 
 #define DIM_MODULEVERSION 0x1001
 
+#define DIM_MODULEID_GENPRISM 0x1000
+#define DIM_MODULEID_GENMAC   0x1001
+
 /* prototypes */
 APIRET APIENTRY DimVerifyVersion( ULONG ulVersion);
+ULONG APIENTRY DimQueryModuleIdentifier( VOID);
 
 BOOL APIENTRY DimIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY DimQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);

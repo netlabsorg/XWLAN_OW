@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.6 2005-09-22 18:01:16 cla Exp $
+* $Id: genprism.c,v 1.7 2005-10-23 16:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -116,6 +116,13 @@ APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
 return ( ulVersion == DIM_MODULEVERSION) ?
           NO_ERROR :
           ERROR_INVALID_FUNCTION;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG _Export DimQueryModuleIdentifier( VOID)
+{
+return DIM_MODULEID_GENPRISM;
 }
 
 // --------------------------------------------------------------------------

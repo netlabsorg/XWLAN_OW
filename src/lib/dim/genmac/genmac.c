@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.32 2005-10-10 22:21:05 cla Exp $
+* $Id: genmac.c,v 1.33 2005-10-23 16:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -356,6 +356,13 @@ APIRET _Export APIENTRY DimVerifyVersion( ULONG ulVersion)
 return ( ulVersion == DIM_MODULEVERSION) ?
           NO_ERROR :
           ERROR_INVALID_FUNCTION;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG _Export DimQueryModuleIdentifier( VOID)
+{
+return DIM_MODULEID_GENMAC;
 }
 
 // --------------------------------------------------------------------------
