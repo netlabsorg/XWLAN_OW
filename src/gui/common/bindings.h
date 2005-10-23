@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.h,v 1.2 2005-10-04 16:41:43 cla Exp $
+* $Id: bindings.h,v 1.3 2005-10-23 22:00:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,7 +24,7 @@
 #ifndef BINDINGS_H
 #define BINDINGS_H
 
-ULONG QueryBinding( PSZ pszDriverName);
+ULONG QueryBinding( PSZ pszDriverName, HFILE hfileDriver);
 APIRET DetermineBindings( VOID);
 APIRET InstallBindingsModule( VOID);
 

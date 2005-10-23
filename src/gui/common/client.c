@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.116 2005-10-23 18:57:16 cla Exp $
+* $Id: client.c,v 1.117 2005-10-23 22:00:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -853,7 +853,7 @@ do
          {
          // query bindings from OS2.INI
          if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
-            pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+            pdc->ulIpInterface = QueryBinding( pdc->szDriverName, pdc->hfileDriver);
 
          // not there, so determine them now
          if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
@@ -865,7 +865,7 @@ do
                DetermineBindings();
 
             // now redetermine the IP interface
-            pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+            pdc->ulIpInterface = QueryBinding( pdc->szDriverName, pdc->hfileDriver);
             }
          }
 
@@ -3021,8 +3021,8 @@ do
    if (pfFromDriver)
       *pfFromDriver = TRUE;
 
-   // q1uery binding from that repository
-   ulIpInterface = QueryBinding( pszDriverName);
+   // query binding from that repository
+   ulIpInterface = QueryBinding( pszDriverName, hfileDriver);
 
    } while (FALSE);
 

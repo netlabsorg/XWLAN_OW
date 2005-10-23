@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.8 2005-10-15 13:09:57 cla Exp $
+* $Id: xwlprf.c,v 1.9 2005-10-23 22:00:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -244,7 +244,7 @@ do
    if (rc != NO_ERROR)
       {
       rc = NO_ERROR;
-      ulIpInterface = QueryBinding( pd.szDriverName);
+      ulIpInterface = QueryBinding( pd.szDriverName, hfileDriver);
       }
    if (ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
       {

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.c,v 1.3 2005-10-23 18:57:15 cla Exp $
+* $Id: bindings.c,v 1.4 2005-10-23 22:00:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,15 +43,26 @@
 
 // --------------------------------------------------------------------------
 
-ULONG QueryBinding( PSZ pszDriverName)
+ULONG QueryBinding( PSZ pszDriverName, HFILE hfileDriver)
 {
-         ULONG          ulInterface;
+         ULONG          ulInterface = WLAN_UNKNOWNIPINTERFACE;
+         APIRET         rc = NO_ERROR;
 
 do
    {
    if ((!pszDriverName) ||
        (!*pszDriverName))
       break;
+
+   if (hfileDriver)
+      {
+      // first ask driver
+      rc = WLanQueryIpInterface( hfileDriver, &ulInterface);
+      if (rc != NO_ERROR)
+         break;
+      if (ulInterface != WLAN_UNKNOWNIPINTERFACE)
+         break;
+      }
 
    // read interface stored on system startup
    if (!READINITVALUE( pszDriverName, ulInterface))

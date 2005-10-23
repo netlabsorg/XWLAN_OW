@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dimtest.c,v 1.3 2005-10-10 20:57:35 cla Exp $
+* $Id: dimtest.c,v 1.4 2005-10-23 22:00:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -114,7 +114,7 @@ do
 
       // query binding
       if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
-         pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+         pdc->ulIpInterface = QueryBinding( pdc->szDriverName, pdc->hfileDriver);
 
       // not there, so determine them now
       if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
@@ -126,7 +126,7 @@ do
             DetermineBindings();
 
          // now redetermine the IP interface
-         pdc->ulIpInterface = QueryBinding( pdc->szDriverName);
+         pdc->ulIpInterface = QueryBinding( pdc->szDriverName, pdc->hfileDriver);
          }
 
       printf( "\n"
