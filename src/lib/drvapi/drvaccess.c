@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.8 2005-10-23 16:38:04 cla Exp $
+* $Id: drvaccess.c,v 1.9 2005-10-23 18:57:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,7 +285,7 @@ do
 
    // load modules
    ulModuleCount = MAX_MODULES;
-   rc = WtkLoadModModules( (PFN) &WLanDriverAccessInitialize, ahmod, &ulModuleCount, "*.dim;xwlan\\*.dim");
+   rc = WtkLoadModules( (PFN)__FUNCTION__, ahmod, &ulModuleCount, "*.dim;xwlan\\*.dim");
    if (rc != NO_ERROR)
       break;
 

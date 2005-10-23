@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.c,v 1.2 2005-10-04 16:41:42 cla Exp $
+* $Id: bindings.c,v 1.3 2005-10-23 18:57:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -113,7 +113,7 @@ APIRET InstallBindingsModule( VOID)
 // determine bindings, install itself as a PM System DLL,
 // and report an error in order not to keep the DLL in memory
 ulModuleCount = 1;
-rc = WtkLoadModModules( (PFN)InstallBindingsModule, &hmodule, &ulModuleCount, "xwlbind.dll;xwlan\\xwlbind.dll");
+rc = WtkLoadModules( (PFN)__FUNCTION__, &hmodule, &ulModuleCount, "xwlbind.dll;xwlan\\xwlbind.dll");
 
 return rc;
 }

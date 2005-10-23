@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.115 2005-10-18 21:42:03 cla Exp $
+* $Id: client.c,v 1.116 2005-10-23 18:57:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -1511,14 +1511,14 @@ do
       // check for help file
       _patchMask( szHlpMask, pszNlsHlpPath, "%s.hlp", szForcedLanguage);
       memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
-      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
-                                        szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
+      rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                     szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
 
       // check for inf file
       _patchMask( szHlpMask, pszNlsHlpPath, "%s.inf", szForcedLanguage);
       memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
-      rc = WtkGetModNlsPackageFilename( (PFN)ClientInitialize, pszDefaultLanguage, NULL,
-                                        szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
+      rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                     szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
       }
 
    if ((pszNlsResPath) && (*pszNlsResPath))
@@ -1526,8 +1526,8 @@ do
       _patchMask( szResMask, pszNlsResPath, "%s.nls", szForcedLanguage);
 
       // check for other language resource dll
-      rc = WtkLoadModNlsResourceModule( (PFN)ClientInitialize, &hmodNls,
-                                        pszDefaultLanguage, NULL, szResMask);
+      rc = WtkLoadNlsResourceModule( (PFN)__FUNCTION__, &hmodNls,
+                                     pszDefaultLanguage, NULL, szResMask);
       if (rc == NO_ERROR)
          {
          if (pcd->hmodResource == hmodNls)
