@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.76 2005-10-03 23:05:40 cla Exp $
+.. $Id: xwlandeu.inc,v 1.77 2005-10-26 19:22:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -812,7 +812,7 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
   Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
   passende Standard-Netzwerkmaske verwendet.
-- [=IDPBS_CONFIGMORETCPIP]
+- [=IDT_IDPBS_CONFIGMORETCPIP]
 = erlaubt die [.IDPNL_CONFIGMORETCPIP]
 
 .. ----------------------------------------

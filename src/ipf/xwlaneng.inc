@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.79 2005-10-08 17:45:18 cla Exp $
+.. $Id: xwlaneng.inc,v 1.80 2005-10-26 19:22:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -752,12 +752,12 @@ determines the TCP/IP configuration properties:
 - [=IDT_IDRBT_CONFIGNONE]
 = select this option to let the [=TITLE] not configure the
 .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
-  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  TCP/IP interface
   of your Wireless LAN device
 - [=IDT_IDRBT_CONFIGDHCP]
 = select this option to let the [=TITLE] configure the
 .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
-  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  TCP/IP interface
   of your Wireless LAN
   device automatically using DHCP.
   For that a DHCP server has to be reachable via the Wireless LAN.
@@ -770,21 +770,21 @@ determines the TCP/IP configuration properties:
 - [=IDT_IDRBT_CONFIGMANUALLY]
 = select this option to determine the TCP/IP address and network mask for the
 .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
-  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  TCP/IP interface
   of your Wireless LAN device manually
 - [=IDT_IDTXT_TCPIPADDRESS]
 = specifies the address for the
 .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
-  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  TCP/IP interface
   of your Wireless LAN device, if configured manually
 - [=IDT_IDTXT_NETMASK]
 = specifies the network mask for the
 .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface]
-  IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface
+  TCP/IP interface
   of your Wireless LAN device, if configured manually
   If no value is specified, the standard netmask for the specified TCP/IP address
   is used.
-- [=IDPBS_CONFIGMORETCPIP]
+- [=IDT_IDPBS_CONFIGMORETCPIP]
 = allows the [.IDPNL_CONFIGMORETCPIP]
 
 .. ----------------------------------------
