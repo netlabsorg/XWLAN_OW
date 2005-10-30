@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.33 2005-10-23 16:38:03 cla Exp $
+* $Id: genmac.c,v 1.34 2005-10-30 19:20:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,17 +46,6 @@
 #include "ntndis.h"
 #include "poid.hpp"
 #include "ioctl.hpp"
-
-// --------------------------------------------------
-
-#define DEBUG_OIDCALLS 0
-
-
-#if DEBUG_OIDCALLS
-#define DPRINTF_OIDCALLS DPRINTF
-#else
-#define DPRINTF_OIDCALLS(p)
-#endif
 
 // --------------------------------------------------
 
@@ -109,14 +98,16 @@ do
    rc = DosDevIOCtl( hfileDriver, GENMAC_CATEGORY,GENMAC_WRAPPER_OID_GET,
                      aulParms, ulParmLen, &ulParmLen,
                      pvData, ulDataLen, &ulDataLen);
-   DPRINTF_OIDCALLS(( "OIDGET : rc %u - 0x%08x - %d %d 0x%08x\n",
-                      rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
    if (rc != NO_ERROR)
       break;
 
    // return error if no data returned
    if (!aulParms[ 2])
       rc = ERROR_INVALID_FUNCTION;
+
+   if (rc != NO_ERROR)
+      DPRINTF(( "OIDGET : rc %u - 0x%08x - %d %d 0x%08x\n",
+                rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
 
    } while (FALSE);
 
@@ -155,14 +146,16 @@ do
    rc = DosDevIOCtl( hfileDriver, GENMAC_CATEGORY, GENMAC_WRAPPER_OID_SET,
                      aulParms, ulParmLen, &ulParmLen,
                      pvData, ulDataLen, &ulDataLen);
-   DPRINTF_OIDCALLS(( "OIDSET : rc %u - 0x%08x - %d %d 0x%08x [0x%08x]\n",
-                       rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
    if (rc != NO_ERROR)
       break;
 
    // return error if no data returned
    if (!aulParms[ 2])
       rc = ERROR_INVALID_FUNCTION;
+
+   if (rc != NO_ERROR)
+      DPRINTF(( "OIDSET : rc %u - 0x%08x - %d %d 0x%08x [0x%08x]\n",
+                rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
 
    } while (FALSE);
 
@@ -276,9 +269,13 @@ do
    rc = OIDGET( hfileDriver, OID_802_11_SSID, ssid);
    if (rc != NO_ERROR)
       break;
+
    rc = OIDGET( hfileDriver, OID_802_11_BSSID, psd->achCurrentBSSID);
-   if ((ulLinkStatus == NDIS_802_11_CONNECTED) && (rc != NO_ERROR))
-      break;
+   if (rc != NO_ERROR)
+      {
+      memset( psd->achCurrentBSSID, 0, sizeof( psd->achCurrentBSSID));
+      rc = NO_ERROR;
+      }
 
    // hand over SSID
    ulSSIDLength = MIN( ssid.SsidLength,  sizeof( psd->szSSID) - 1);
@@ -1013,18 +1010,19 @@ do
 
    if (!psil)
       {
-
       // initiate scan  (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
+      DPRINTF(( ">>> initiating scan, rc=%u\n", rc));
       if (rc != NO_ERROR)
          break;
 
       // give up some time
-      DosSleep( 100);
+      DosSleep( 200);
       }
 
    // now retrieve the list
    rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData);
+   DPRINTF(( ">>> reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
    if (rc != NO_ERROR)
       break;
 
