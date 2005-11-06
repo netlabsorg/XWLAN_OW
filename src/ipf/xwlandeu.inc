@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.77 2005-10-26 19:22:48 cla Exp $
+.. $Id: xwlandeu.inc,v 1.78 2005-11-06 19:04:36 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1298,10 +1298,14 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 .include history.deu
 .. ################
 
+.. .. ----------------------------------------
+.. .3 Unverîffentlichte Version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 2.00
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_200
 .
 _*Neu:*_
 .ul

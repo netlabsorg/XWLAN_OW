@@ -6,10 +6,10 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: dimtest.def,v 1.2 2005-10-10 20:42:10 cla Exp $
+; $Id: dimtest.def,v 1.3 2005-11-06 19:04:41 cla Exp $
 ;
 ;****************************************************************************
 NAME DIMTEST WINDOWCOMPAT
-DESCRIPTION '@#NETLABS:1.99.011#@DIMLIST - Wireless LAN Monitor DIM test utility - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:2.00.012#@DIMLIST - Wireless LAN Monitor DIM test utility - Copyright WLan Project 2003-2005'
 PROTMODE
 STACKSIZE  65535

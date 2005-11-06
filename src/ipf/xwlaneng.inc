@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.80 2005-10-26 19:22:50 cla Exp $
+.. $Id: xwlaneng.inc,v 1.81 2005-11-06 19:04:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1256,10 +1256,14 @@ version of [=TITLE] as follows:
 .include history.eng
 .. ################
 
+.. .. ----------------------------------------
+.. .3 Unreleased version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 2.00
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_200
 .
 _*New:*_
 .ul
