@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.34 2005-10-30 19:20:19 cla Exp $
+* $Id: genmac.c,v 1.35 2005-11-06 18:57:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,6 +70,30 @@ static   BOOL           fOutOfRange = FALSE;
 static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
 
 // ##########################################################################
+
+static PSZ _stripQuotesAndBlanks( PSZ pszString)
+{
+         PSZ            p;
+
+
+if (p)
+   {
+   p = pszString;
+   while (*p) { if (*p == '"') *p = ' '; p++;}
+
+   p = pszString;
+   while ((*p) && (*p == ' ')) { strcpy( p, p + 1);}
+
+   if (strlen( p))
+      {
+      p = pszString + strlen( p) - 1;
+      while ((p > pszString) && (*p == ' ')) {*p = 0; p--;}
+      }
+   }
+return pszString;
+}
+
+// --------------------------------------------------------------------------
 
 #define OIDGET(h,i,d) _oidGet( h, i, &d, sizeof( d))
 static APIRET _oidGet( HFILE hfileDriver, ULONG ulOid, PVOID pvData, ULONG ulDataLen)
@@ -472,6 +496,15 @@ APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, U
          CHAR           szValue[ 1024];
          HFILE          hfileDriver = WLAN_NODRIVER;
 
+static   PSZ            pszExecutable = "MPTS.EXE";
+         CHAR           szNifName[ 32];
+         CHAR           szNifFile[ _MAX_PATH];
+
+         HINIT          hinit;
+         CHAR           szSection[ 256];
+         ULONG          ulValuelen;
+         BOOL           fTitleFound = FALSE;
+
 do
    {
    // check parms
@@ -491,9 +524,49 @@ do
       }
 
    // get title of windows driver
-   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_WINDRIVER_NAME, szValue);
+   rc = OIDGET( hfileDriver, OID_PRIVATE_WRAPPER_WINDRIVER_NIFNAME, szNifName);
    if (rc != NO_ERROR)
       break;
+
+   // determine base path of LAPS code
+   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
+                       "PATH",
+                       pszExecutable,
+                       szNifFile,
+                       sizeof( szNifFile));
+   if (rc != NO_ERROR)
+      break;
+   strcpy( strrchr( szNifFile, '\\'), "\\macs\\");
+   strcat( szNifFile, szNifName);
+
+   // open nif file
+   rc = WtkOpenInitProfile( szNifFile, &hinit,
+                            WTK_INIT_OPEN_READONLY | WTK_INIT_OPEN_ALLOWERRORS,
+                            0, NULL);
+
+   if (rc == NO_ERROR)
+      {
+      // determine section list
+      ulValuelen = WtkQueryInitProfileString( hinit, NULL, NULL, NULL, szSection, sizeof( szSection));
+      if (ulValuelen)
+         {
+         ulValuelen = WtkQueryInitProfileString( hinit, szSection, "Drivername", "", szValue, sizeof( szValue));
+         if ((ulValuelen) && (!strcmp( szValue, pszDriverName)))
+            {
+            WtkQueryInitProfileString( hinit, szSection, "Title", "", szValue, sizeof( szValue));
+            fTitleFound = TRUE;
+            }
+         }
+
+      // close file
+      WtkCloseInitProfile( hinit, FALSE);
+
+      }
+   else
+      break;
+
+   // cut of double quotes
+   _stripQuotesAndBlanks( szValue);
 
    // check buffer
    if (strlen( szValue) + 1 > ulBuflen)
