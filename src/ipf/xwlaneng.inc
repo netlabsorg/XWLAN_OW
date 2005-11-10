@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.81 2005-11-06 19:04:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.82 2005-11-10 20:42:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -340,12 +340,13 @@ determines the scripting properties for the widget:
   a [.IDPNL_SCRIPT_CMD CMD] or
   [.IDPNL_SCRIPT_REXX REXX] style script
   on connect and disconnect events (after configuration
-  or unconfiguration of the TCP/IP interface)
+  or unconfiguration of the TCP/IP interface).
+  The script must be named [.IDPNL_SCRIPT_FILES xwlan.cmd].
 - [=IDT_IDTXT_SCRIPTPATH]
-= specify the path of the script file(s). The existance
-  of the specified directory is not checked.
+= specify the path of the [.IDPNL_SCRIPT_FILES script, input and logfile(s)].
+  The existance of the specified directory is not checked, but it must exist.
 - [=IDT_IDPBS_BROWSE]
-= allows selection of a directory
+= allows selection of the directory
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = select this option to let [=TITLE] execute the script,
   waiting for it to end. It is highly recommended to deselect this
@@ -1256,10 +1257,15 @@ version of [=TITLE] as follows:
 .include history.eng
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unreleased version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added link to [.IDPNL_SCRIPT_FILES]
+
 .. ----------------------------------------
 .3 Version 2.00
 .. ----------------------------------------

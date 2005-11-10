@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.78 2005-11-06 19:04:36 cla Exp $
+.. $Id: xwlandeu.inc,v 1.79 2005-11-10 20:42:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -345,12 +345,13 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
   und Verbindungsabbau ein [.IDPNL_SCRIPT_CMD CMD] oder
   [.IDPNL_SCRIPT_REXX REXX] Skript ausfÅhrt
   (nach der Konfiguration oder Dekonfiguration der
-  TCP/IP-Schnittstelle)
+  TCP/IP-Schnittstelle).
+  Das Script muss [.IDPNL_SCRIPT_FILES xwlan.cmd] heissen.
 - [=IDT_IDTXT_SCRIPTPATH]
-= gibt den Pfad fÅr Scriptdateien an. Die Existenz des
-  angegebenen Verzeichnisses wird nicht ÅberprÅft.
+= gibt den Pfad fÅr [.IDPNL_SCRIPT_FILES Script-, Eingabe- und Logdateien] an.
+  Die Existenz des angegebenen Verzeichnisses wird nicht ÅberprÅft, es muss aber existieren.
 - [=IDT_IDPBS_BROWSE]
-= erlaubt die Auswahl eines Verzeichnisses
+= erlaubt die Auswahl des Verzeichnisses
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] auf die Bendigung von Skripts wartet.
   Es wird dringend empfohlen, dieseOption nur unter
@@ -866,7 +867,6 @@ sie im
   [.IDPNL_SCRIPT_REDIRINPUT Tastatureingabe-Umleitung]
   enthalten
 
-
 Die folgenden Dateien werden von [=TITLE] im
 [.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis] geschrieben:
 .pl [=PARMLIST_PARMS]
@@ -1256,7 +1256,7 @@ ZusÑzlich kann das Fenster des alleinstehenden Programms
 mit Mausknopf Eins verschoben werden.
 
 .. ----------------------------------------
-.3 KonmpatibilitÑt mit WifiState
+.3 KompatibilitÑt mit WifiState
 .. ----------------------------------------
 .an IDPNL_WIFISTATE
 .
@@ -1298,10 +1298,15 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 .include history.deu
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unverîffentlichte Version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: VerknÅpfung zu [.IDPNL_SCRIPT_FILES] hinzugefÅgt.
+
 .. ----------------------------------------
 .3 Version 2.00
 .. ----------------------------------------
