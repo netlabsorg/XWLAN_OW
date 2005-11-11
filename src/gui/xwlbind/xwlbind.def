@@ -6,10 +6,10 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: xwlbind.def,v 1.3 2005-11-06 19:04:35 cla Exp $
+; $Id: xwlbind.def,v 1.4 2005-11-11 22:15:10 cla Exp $
 ;
 ;****************************************************************************
 LIBRARY XWLBIND INITINSTANCE TERMINSTANCE
 DATA MULTIPLE NONSHARED
 
-DESCRIPTION '@#NETLABS:2.00.012#@XWLBIND - Wireless LAN Monitor Module for determining TCP/IP Bindings - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:2.00.013#@XWLBIND - Wireless LAN Monitor Module for determining TCP/IP Bindings - Copyright WLan Project 2003-2005'
