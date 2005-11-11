@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.35 2005-11-06 18:57:57 cla Exp $
+* $Id: genmac.c,v 1.36 2005-11-11 21:42:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -125,12 +125,12 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // return error if no data returned
-   if (!aulParms[ 2])
+   // check for OID error
+   if (aulParms[ 3])
       rc = ERROR_INVALID_FUNCTION;
 
    if (rc != NO_ERROR)
-      DPRINTF(( "OIDGET : rc %u - 0x%08x - %d %d 0x%08x\n",
+      DPRINTF(( "OIDGET : rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x\n",
                 rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
 
    } while (FALSE);
@@ -173,12 +173,12 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // return error if no data returned
-   if (!aulParms[ 2])
+   // check for OID error
+   if (aulParms[ 3])
       rc = ERROR_INVALID_FUNCTION;
 
    if (rc != NO_ERROR)
-      DPRINTF(( "OIDSET : rc %u - 0x%08x - %d %d 0x%08x [0x%08x]\n",
+      DPRINTF(( "OIDSET : rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x\n",
                 rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
 
    } while (FALSE);
@@ -931,7 +931,16 @@ do
    // activate new mode and security settings
    rc = OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulAuthenticationMode);
    if (rc != NO_ERROR)
-      break;
+      {
+      if (WLAN_AUTHMODE_ANY == ulAuthenticationMode)
+         {
+         ulAuthenticationMode = Ndis802_11AuthModeOpen;
+         rc = OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulAuthenticationMode);
+         }
+      if (rc != NO_ERROR)
+         break;
+      }
+
    rc = OIDSET( hfileDriver, OID_802_11_ENCRYPTION_STATUS, ulEncryptionMode);
    if (rc != NO_ERROR)
       break;

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.82 2005-11-10 20:42:58 cla Exp $
+.. $Id: xwlaneng.inc,v 1.83 2005-11-11 21:42:36 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -500,7 +500,7 @@ wireless LAN device, this menu contains either of the following menu entries:
   hotspot a connection is being build up. it depends on the Wireless LAN device
   which hotspot is used (either strongest signal or due to the send channel).
 - [=IDT_IDMEN_HOTSPOT_SCAN]
-= the genmac driver supports to scan for all hotspots in range. The [=TITLE]
+= the GenMac driver supports to scan for all hotspots in range. The [=TITLE]
   launches a [.IDPNL_HOTSPOT_SCAN Dialog], which displays all public (and 
   optionally all private) wireless networks in range and allows to connect
   to any public hotspot in range.
@@ -1262,6 +1262,11 @@ version of [=TITLE] as follows:
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*Fixed:*_
+.ul
+- corrected error handling in GenMac Driver Interface Module, so that
+  Intel cards can be used
+
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: added link to [.IDPNL_SCRIPT_FILES]

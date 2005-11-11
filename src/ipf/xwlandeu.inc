@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.79 2005-11-10 20:42:56 cla Exp $
+.. $Id: xwlandeu.inc,v 1.80 2005-11-11 21:42:34 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -513,7 +513,7 @@ EintrÑge:
   Zugang verwendet wird (abhÑngig entweder von der SignalstÑrke oder 
   des verwendeten Funkkanals).
 - [=IDT_IDMEN_HOTSPOT_SCAN]
-= Der genmac Treiber ermîglicht es, nach allen îffentlichen Wireless LANs
+= Der GenMac Treiber ermîglicht es, nach allen îffentlichen Wireless LANs
   in Reichweite zu suchen. Der [=TITLE] startet einen [.IDPNL_HOTSPOT_SCAN Dialog],
   der alle îffentlichen und/oder privaten Wireless LANs anzeigt, und es erlaubt, 
   zu jeden der îffentlichen ZugÑnge Verbindung aufzunehmen.
@@ -1303,6 +1303,11 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*Behobene Fehler:*_
+.ul
+- Fehlerbehandlung in GenMac Driver Interface Modul korrigiert, 
+  sodass Intel-Karten angesprochen werden kînnen
+
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: VerknÅpfung zu [.IDPNL_SCRIPT_FILES] hinzugefÅgt.

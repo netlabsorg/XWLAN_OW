@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.13 2005-11-06 19:04:31 cla Exp $
+: $Id: setdef.cmd,v 1.14 2005-11-11 21:42:33 cla Exp $
 :
 : ===========================================================================
 :
@@ -33,6 +33,7 @@
 : NETLABS:1.20.010 - 20050515 V1.20 release
 : NETLABS:1.99.011 - 20050918 V1.99 beta release
 : NETLABS:2.00.012 - 20051106 V2.00 release
+: NETLABS:2.00.013 - 20051111 V2.00 GenMac DIM fix
 
  checkdef.cmd NETLABS:2.00.012 S %TOOLENV_PRJDIR%\work\src
 
