@@ -8,7 +8,7 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: xwlanres.def,v 1.13 2005-11-11 22:15:09 cla Exp $
+; $Id: xwlanres.def,v 1.14 2005-11-21 19:43:17 cla Exp $
 ;
 ; ===========================================================================
 ;
@@ -24,4 +24,4 @@
 ;***************************************************************************
 ;
 LIBRARY
-DESCRIPTION '@#NETLABS:2.00.013#@XWLAN - Wireless LAN Monitor XCenter Widget NLS module - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:2.00.014#@XWLAN - Wireless LAN Monitor XCenter Widget NLS module - Copyright WLan Project 2003-2005'
