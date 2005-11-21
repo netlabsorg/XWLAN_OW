@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.c,v 1.2 2005-10-03 12:35:48 cla Exp $
+* $Id: drvbindings.c,v 1.3 2005-11-21 20:51:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,12 +53,11 @@ static    INDBINDING aib[] = { {"VSWITCH_nif", "vproto_nif"} };
 
 static PSZ _stripQuotesAndBlanks( PSZ pszString)
 {
-         PSZ            p;
+         PSZ            p = pszString;
 
 
 if (p)
    {
-   p = pszString;
    while (*p) { if (*p == '"') *p = ' '; p++;}
 
    p = pszString;
