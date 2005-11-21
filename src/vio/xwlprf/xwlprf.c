@@ -1,12 +1,12 @@
 /*****************Module Header *******************************
 *
-* Module Name: dimtest.c
+* Module Name: xwlprf.c
 *
 * Wireless LAN Monitor profile utility
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.9 2005-10-23 22:00:43 cla Exp $
+* $Id: xwlprf.c,v 1.10 2005-11-21 20:43:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,12 +35,15 @@
 
 #include <project.h>
 
-#include <drvaccess.h>
+// define INI application used by this module
+#define INI_APPNAME "Wireless LAN Monitor:Bindings"
 
+#include <drvaccess.h>
 #include <client.h>
 #include <bindings.h>
 #include <profile.h>
 #include <properties.h>
+#include <init.h>
 
 #define EVENT_WAITTIMEOUT  500
 #define EVENT_WAITMAXCOUNT 60
@@ -53,6 +56,78 @@ typedef struct _CALLBACKDATA {
 
 typedef BOOL (FNCB)(PCALLBACKDATA pcd);
 typedef FNCB *PFNCB;
+
+
+// --------------------------------------------------------------------------
+
+APIRET _checkBindings( BOOL fShow)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PNIFDRIVERLIST pndl = NULL;
+         PNIFDRIVERDATA pndd;
+
+         ULONG          ulInterface;
+
+         BOOL           fMismatchFound = FALSE;
+         BOOL           fInformationFound = FALSE;
+         PSZ            pszStatus;
+
+do
+   {
+   printf( "Checking current TCP/IP bindings with stored information...\n");
+
+   // get bindings
+   rc = WLanGetLanIpBindings( &pndl);
+   if (rc != NO_ERROR)
+      {
+      printf( "- current TCP/IP bindings could not be determined!\n");
+      break;
+      }
+
+   // check current bindings
+   for (i = 0, pndd = pndl->andd; i < pndl->ulInterfaces; i++, pndd++)
+      {
+
+      // can cached value be found ?
+      if (!READINITVALUE( pndd->szDriverName, ulInterface))
+         {
+         pszStatus = "not stored";
+         fMismatchFound = TRUE;
+         }
+      else
+         {
+         fInformationFound = TRUE;
+         pszStatus = "matching";
+
+         // does it match ?
+         if (pndd->ulInterface != ulInterface)
+            {
+            pszStatus = "mismatch";
+            fMismatchFound = TRUE;
+            }
+         }
+
+      if (fShow)
+         printf( "%10s - lan%u (%s): %s\n", pszStatus, pndd->ulInterface, pndd->szDriverName, pndd->szDriverTitle);
+      }
+
+   // report error
+   rc = ERROR_INVALID_FUNCTION;
+   if (!fInformationFound)
+      printf( "- no TCP/IP binding information found\n");
+   else if (fMismatchFound)
+      printf( "- current TCP/IP bindings do not match the stored binding information!\n");
+   else
+      {
+      rc = NO_ERROR;
+      printf( "- current TCP/IP binding information maches\n");
+      }
+
+   } while (FALSE);
+
+return rc;
+}
 
 // --------------------------------------------------------------------------
 
@@ -371,14 +446,18 @@ INT main( INT argc, CHAR *argv[])
          ULONG          i;
          PSZ           *ppszParm;
 
-static   PSZ            pszParmList  = "/LIST";
-static   PSZ            pszParmQuery = "/QUERY";
-static   PSZ            pszParmHelp1 = "/HELP";
-static   PSZ            pszParmHelp2 = "/?";
+static   PSZ            pszParmList          = "/LIST";
+static   PSZ            pszParmQuery         = "/QUERY";
+static   PSZ            pszParmCheckBindings = "/CHECK";
+static   PSZ            pszParmVerbose       = "/VERBOSE";
+static   PSZ            pszParmHelp1         = "/HELP";
+static   PSZ            pszParmHelp2         = "/?";
 
-         BOOL           fList  = FALSE;
-         BOOL           fQuery = FALSE;
-         BOOL           fHelp  = FALSE;
+         BOOL           fList          = FALSE;
+         BOOL           fQuery         = FALSE;
+         BOOL           fCheckBindings = FALSE;
+         BOOL           fVerbose       = FALSE;
+         BOOL           fHelp          = FALSE;
 
          PSZ            pszMsg = NULL;
          PSZ            pszProfileName = NULL;
@@ -427,6 +506,10 @@ do
          fList = TRUE;
       else if (strstr( pszParmQuery, *ppszParm) == pszParmQuery)
          fQuery = TRUE;
+      else if (strstr( pszParmCheckBindings, *ppszParm) == pszParmCheckBindings)
+         fCheckBindings = TRUE;
+      else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
+         fVerbose = TRUE;
       else if (strstr( pszParmHelp1, *ppszParm) == pszParmHelp1)
          fHelp = TRUE;
       else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
@@ -437,10 +520,13 @@ do
       printf( "Syntax: xwlprf <profilename>\n"
               "               [/List] [/Query] [/?|/Help]\n"
               "\n"
-              "  profilename - name of the profile to be activated\n"
-              "                Enclose in double quotes if blanks included.\n"
-              "  /List       - list available profiles\n"
-              "  /Query      - query current profile\n");
+              "  profilename    - name of the profile to be activated\n"
+              "                   Enclose in double quotes if blanks included.\n"
+              "  /List          - list available profiles\n"
+              "  /Query         - query current profile\n"
+              "  /CheckBindings - check TCP/IP binding information for GenPrism style drivers\n"
+              "                   (ignored when such drivers are not used on this system\n"
+              "  /Verbose       - display output in verbose mode\n");
       break;
       }
 
@@ -454,6 +540,8 @@ do
       break;
       }
 
+   // --- special features --------------------------------
+
    if (fQuery)
       {
       if (!_queryProfile())
@@ -461,6 +549,12 @@ do
          pszMsg = "Cannot find profile information.\n";
          rc = ERROR_INVALID_DATA;
          }
+      break;
+      }
+
+   if (fCheckBindings)
+      {
+      rc = _checkBindings( fVerbose);
       break;
       }
 
