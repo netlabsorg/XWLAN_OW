@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.87 2005-11-21 20:34:58 cla Exp $
+.. $Id: xwlaneng.inc,v 1.88 2005-11-21 21:01:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1263,6 +1263,16 @@ The current version of [=TITLE] has the following limitations:
 .... ----------------------------------------
 ...an IDPNL_REVISION_UNRELEASED
 ...
+.. ----------------------------------------
+.3 Version 2.02
+.. ----------------------------------------
+.an IDPNL_REVISION_202
+.
+_*New:*_
+.ul
+- extended installation programms *instwgt.cmd* and *instexe.cmd*, so that 
+  TCP/IP binding information is checked that may have been previously stored 
+
 .. ----------------------------------------
 .3 Version 2.01
 .. ----------------------------------------

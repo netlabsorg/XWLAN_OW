@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.84 2005-11-21 20:34:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.85 2005-11-21 21:01:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1303,6 +1303,17 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .... ----------------------------------------
 ...an IDPNL_REVISION_UNRELEASED
 ...
+.. ----------------------------------------
+.3 Version 2.02
+.. ----------------------------------------
+.an IDPNL_REVISION_202
+.
+_*Neu:*_
+.ul
+- Installationsprogramme *instwgt.cmd* und *instexe.cmd* erweitert, sodass
+  bei Installation geprÅft wird, on ggfs. vorhandene Informationen zu TCP/IP
+  Bindungen veraltet sind
+
 .. ----------------------------------------
 .3 Version 2.01
 .. ----------------------------------------
