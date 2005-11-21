@@ -28,7 +28,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: checkdef.cmd,v 1.1 2004-06-21 20:39:14 warped Exp $
+* $Id: checkdef.cmd,v 1.2 2005-11-21 20:09:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -280,6 +280,7 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
           SAY '- error: cannot write' File;
           EXIT( 99);
        END;
+       rcx = SysFileDelete( TmpFile);
 
     END;
 
