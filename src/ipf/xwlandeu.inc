@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.80 2005-11-11 21:42:34 cla Exp $
+.. $Id: xwlandeu.inc,v 1.81 2005-11-21 19:18:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1303,6 +1303,11 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*Neu:*_
+.ul
+- Eintrag *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* zum MenÅ *[=IDT_IDMEN_HOTSPOT]*
+  hinzugefÅgt.
+
 _*Behobene Fehler:*_
 .ul
 - Fehlerbehandlung in GenMac Driver Interface Modul korrigiert, 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.117 2005-10-23 22:00:40 cla Exp $
+* $Id: client.c,v 1.118 2005-11-21 19:18:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -2207,6 +2207,9 @@ if (fAccessMonitorData)
    SETMENUCHECKVALUE( hwndMenu, IDMEN_SELECTPROFILE,   !fHotspotModeActive);
    }
 
+// check if browser is available
+ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_LAUNCHBROWSER, IsDefaultBrowserConfigured());
+
 // allow access TCP/IP interface menu items
 switch (pcd->ulStatus)
    {
@@ -2242,6 +2245,7 @@ SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE0,   (pcd->pd.ulBitmapRotation == BITMA
 SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE90,  (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_90));
 SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE180, (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_180));
 SETMENUCHECKVALUE( hwndMenu, IDMEN_ROTATE270, (pcd->pd.ulBitmapRotation == BITMAPSTYLE_ROTATION_270));
+
 
 return TRUE;
 }
@@ -2443,6 +2447,10 @@ switch (ulCommandId)
          _activateProfile( pcd, szNewProfileName, NULL);
          }
       }
+      break;
+
+   case IDMEN_HOTSPOT_LAUNCHBROWSER:
+      LaunchDefaultBrowser( NULL);
       break;
 
    case IDMEN_IPCFG_CONFIG:

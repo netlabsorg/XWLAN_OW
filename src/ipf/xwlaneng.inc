@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.83 2005-11-11 21:42:36 cla Exp $
+.. $Id: xwlaneng.inc,v 1.84 2005-11-21 19:18:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1262,6 +1262,10 @@ version of [=TITLE] as follows:
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*New:*_
+.ul
+- added item *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* to menu *[=IDT_IDMEN_HOTSPOT]*
+
 _*Fixed:*_
 .ul
 - corrected error handling in GenMac Driver Interface Module, so that

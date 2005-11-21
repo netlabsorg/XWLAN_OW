@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.43 2005-09-29 20:42:19 cla Exp $
+* $Id: commondeu.rch,v 1.44 2005-11-21 19:18:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -205,6 +205,7 @@
 #define IDT_IDMEN_HOTSPOT_BROWSER           "Standard-Webbrowser starten"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "~Verbindungsprofil erstellen..."
 #define IDT_IDMEN_HOTSPOT_SCAN              "~Zug„nge suchen..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Web Browser starten"
 
 #define IDT_IDMEN_EDITPROFILE               "Profil ~erstellen/„ndern..."
 #define IDT_IDMEN_SELECTPROFILE             "~Profil ausw„hlen"

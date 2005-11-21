@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.26 2005-09-22 18:01:14 cla Exp $
+* $Id: common.rch,v 1.27 2005-11-21 19:18:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -207,6 +207,7 @@
 #define IDMEN_HOTSPOT_BROWSER          0x1022
 #define IDMEN_HOTSPOT_COPYPRF          0x1023
 #define IDMEN_HOTSPOT_SCAN             0x1024
+#define IDMEN_HOTSPOT_LAUNCHBROWSER    0x1025
 
 #define IDMEN_EDITPROFILE              0x1030
 #define IDMEN_SELECTPROFILE            0x1031
