@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.10 2005-11-21 20:43:43 cla Exp $
+* $Id: xwlprf.c,v 1.11 2005-11-21 20:55:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -115,7 +115,13 @@ do
    // report error
    rc = ERROR_INVALID_FUNCTION;
    if (!fInformationFound)
+      {
       printf( "- no TCP/IP binding information found\n");
+
+      // don't report error, as XWLAN will recreate the 
+      // complete infomation anyway, if required
+      rc = NO_ERROR;
+      }
    else if (fMismatchFound)
       printf( "- current TCP/IP bindings do not match the stored binding information!\n");
    else
@@ -450,6 +456,7 @@ static   PSZ            pszParmList          = "/LIST";
 static   PSZ            pszParmQuery         = "/QUERY";
 static   PSZ            pszParmCheckBindings = "/CHECK";
 static   PSZ            pszParmVerbose       = "/VERBOSE";
+static   PSZ            pszParmNoLogo        = "/NOLOGO";
 static   PSZ            pszParmHelp1         = "/HELP";
 static   PSZ            pszParmHelp2         = "/?";
 
@@ -457,6 +464,7 @@ static   PSZ            pszParmHelp2         = "/?";
          BOOL           fQuery         = FALSE;
          BOOL           fCheckBindings = FALSE;
          BOOL           fVerbose       = FALSE;
+         BOOL           fNoLogo        = FALSE;
          BOOL           fHelp          = FALSE;
 
          PSZ            pszMsg = NULL;
@@ -465,9 +473,33 @@ static   PSZ            pszParmHelp2         = "/?";
 
 do
    {
+   // check for parmameters
+   for (i = 1, ppszParm = &argv[ 1]; i < argc; i++, ppszParm++)
+      {
+      // skip other parms
+      if (**ppszParm != '/')
+         continue;
+      strupr( *ppszParm);
+      if (strstr( pszParmList, *ppszParm) == pszParmList)
+         fList = TRUE;
+      else if (strstr( pszParmQuery, *ppszParm) == pszParmQuery)
+         fQuery = TRUE;
+      else if (strstr( pszParmCheckBindings, *ppszParm) == pszParmCheckBindings)
+         fCheckBindings = TRUE;
+      else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
+         fVerbose = TRUE;
+      else if (strstr( pszParmNoLogo, *ppszParm) == pszParmNoLogo)
+         fNoLogo = TRUE;
+      else if (strstr( pszParmHelp1, *ppszParm) == pszParmHelp1)
+         fHelp = TRUE;
+      else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
+         fHelp = TRUE;
+      }
+
    // introduction
-   printf( "\n" __PROGNAME__ " " __VERSION__ " - " __PROJECT__ " " __YEARS__ "\n"
-           "\n");
+   if (!fNoLogo)
+      printf( "\n" __PROGNAME__ " " __VERSION__ " - " __PROJECT__ " " __YEARS__ "\n"
+              "\n");
 
    // check if Prf API is available
    // this is not the case if PM is not up
@@ -495,26 +527,8 @@ do
       break;
       }
 
-   // check for flag parms
-   for (i = 1, ppszParm = &argv[ 1]; i < argc; i++, ppszParm++)
-      {
-      // skip other parms
-      if (**ppszParm != '/')
-         continue;
-      strupr( *ppszParm);
-      if (strstr( pszParmList, *ppszParm) == pszParmList)
-         fList = TRUE;
-      else if (strstr( pszParmQuery, *ppszParm) == pszParmQuery)
-         fQuery = TRUE;
-      else if (strstr( pszParmCheckBindings, *ppszParm) == pszParmCheckBindings)
-         fCheckBindings = TRUE;
-      else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
-         fVerbose = TRUE;
-      else if (strstr( pszParmHelp1, *ppszParm) == pszParmHelp1)
-         fHelp = TRUE;
-      else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
-         fHelp = TRUE;
-      }
+   // --- special features --------------------------------
+
    if (fHelp)
       {
       printf( "Syntax: xwlprf <profilename>\n"
@@ -539,8 +553,6 @@ do
          }
       break;
       }
-
-   // --- special features --------------------------------
 
    if (fQuery)
       {
