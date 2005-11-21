@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.7 2005-05-16 12:03:04 cla Exp $
+* $Id: instexe.cmd,v 1.8 2005-11-21 20:55:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -93,8 +93,14 @@
     SAY;
 
     /* install standalone version */
-    rc = InstallExec( );
+    rc = InstallExec();
+    IF (rc \= ERROR.NO_ERROR) THEN
+       LEAVE;
 
+    /* check cached TCP/IP binding information */
+    rc = CheckBindings();
+    IF (rc \= ERROR.NO_ERROR) THEN
+       LEAVE;
  END;
 
  EXIT( rc);
@@ -226,30 +232,59 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
     END;
 
     CALL CHAROUT, '- installing Workplace Shell folder ... ';
-    rc = SysCreateObject( 'WPFolder', AppName, '<WP_DESKTOP>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=15 40 40 20;OBJECTID=<WLAN_FOLDER>;', 'U');
-    rc = SysCreateObject( 'WPProgram', AppName, '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME='ExeName';STARTUPDIR='ExeDir';OBJECTID=<WLAN_EXEC>;', 'U');
-    rc = SysCreateObject( 'WPProgram', AppName 'Help', '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile DefPanel';OBJECTID=<WLAN_HELP>;', 'U');
+    rcx = SysCreateObject( 'WPFolder', AppName, '<WP_DESKTOP>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=15 40 40 20;OBJECTID=<WLAN_FOLDER>;', 'U');
+    rcx = SysCreateObject( 'WPProgram', AppName, '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME='ExeName';STARTUPDIR='ExeDir';OBJECTID=<WLAN_EXEC>;', 'U');
+    rcx = SysCreateObject( 'WPProgram', AppName 'Help', '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile DefPanel';OBJECTID=<WLAN_HELP>;', 'U');
 
     rcx = SysFileTree( BitmapDir'\*', 'Folder.', 'DO');
     IF ((rcx = 0) & (Folder.0 > 0)) THEN
     DO
-       rc = SysCreateObject( 'WPFolder', 'Bitmaps', '<WLAN_FOLDER>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=35 20 40 20;OBJECTID=<WLAN_BITMAP_FOLDER>;', 'U');
-    rc = SysCreateObject( 'WPProgram', 'Help on changing^status sybmols', '<WLAN_BITMAP_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile BmpPanel';OBJECTID=<WLAN_BITMAP_HELP>;', 'U');
+       rcx = SysCreateObject( 'WPFolder', 'Bitmaps', '<WLAN_FOLDER>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=35 20 40 20;OBJECTID=<WLAN_BITMAP_FOLDER>;', 'U');
+       rcx = SysCreateObject( 'WPProgram', 'Help on changing^status sybmols', '<WLAN_BITMAP_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile BmpPanel';OBJECTID=<WLAN_BITMAP_HELP>;', 'U');
        DO i = 1 TO Folder.0
 
           FolderName = FILESPEC( 'N', Folder.i);
           FolderId = TRANSLATE( FolderName);
-          rc = SysCreateObject( 'WPShadow', FolderName, '<WLAN_BITMAP_FOLDER>', 'SHADOWID='Folder.i';OBJECTID=<WLAN_BITMAP_'FolderId'>;', 'U');
+          rcx = SysCreateObject( 'WPShadow', FolderName, '<WLAN_BITMAP_FOLDER>', 'SHADOWID='Folder.i';OBJECTID=<WLAN_BITMAP_'FolderId'>;', 'U');
        END;
     END;
 
     SAY 'Ok.';
 
     DO 2
-       rc = SysSetObjectData( '<WLAN_FOLDER>', 'OPEN=DEFAULT;');
+       rcx = SysSetObjectData( '<WLAN_FOLDER>', 'OPEN=DEFAULT;');
     END;
  END;
 
  RETURN( rc);
 
+/* ========================================================================= */
+CheckBindings: PROCEDURE EXPOSE (GlobalVars)
+
+ rc = ERROR.NO_ERROR;
+
+ XwlCheckExec = CallDir'\xcenter\xwlprf.exe';
+ XwlCheckOpts = '/C /V /N';
+
+ DO 1
+    /* check for executable */
+    IF (\FileExist( XwlCheckExec)) THEN
+       LEAVE;
+
+    'CALL' XwlCheckExec XwlCheckOpts Redirection;
+    IF (rc \= ERROR.NO_ERROR) THEN
+    DO
+       SAY;
+       SAY 'Warning:';
+       SAY 'The TCP/IP binding information previously stored by Wireless LAN Monitor'
+       SAY 'and used for GenPrism style drivers on your system may be outdated. In case'
+       SAY 'that the Wireless LAN Monitor is unable to configure the TCP/IP interface'
+       SAY 'corresponding to the active Wireless LAN device, please restart your system !!!'
+       SAY;
+       'CALL' XwlCheckExec XwlCheckOpts;
+    END;
+
+ END;
+
+ RETURN( rc);
 

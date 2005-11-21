@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.4 2005-01-20 21:57:23 cla Exp $
+* $Id: instwgt.cmd,v 1.5 2005-11-21 20:55:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -102,9 +102,15 @@
        XwpPluginPath = XwpPath'\plugins\xcenter';
        SAY 'Ok.';
 
-       /* install XWorkplace */
+       /* install XWorkplace xCenter widget */
        rc = InstallWidget( XwpPluginPath);
-       LEAVE;
+       IF (rc \= ERROR.NO_ERROR) THEN
+          LEAVE;
+
+       /* check cached TCP/IP binding information */
+       rc = CheckBindings();
+       IF (rc \= ERROR.NO_ERROR) THEN
+          LEAVE;
     END;
 
  END;
@@ -328,6 +334,36 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
 
        OTHERWISE
           SAY Indent CmdName': unknown error rc='rc;
+    END;
+
+ END;
+
+ RETURN( rc);
+
+/* ========================================================================= */
+CheckBindings: PROCEDURE EXPOSE (GlobalVars)
+
+ rc = ERROR.NO_ERROR;
+
+ XwlCheckExec = CallDir'\xcenter\xwlprf.exe';
+ XwlCheckOpts = '/C /V /N';
+
+ DO 1
+    /* check for executable */
+    IF (\FileExist( XwlCheckExec)) THEN
+       LEAVE;
+
+    'CALL' XwlCheckExec XwlCheckOpts Redirection;
+    IF (rc \= ERROR.NO_ERROR) THEN
+    DO
+       SAY;
+       SAY 'Warning:';
+       SAY 'The TCP/IP binding information previously stored by Wireless LAN Monitor'
+       SAY 'and used for GenPrism style drivers on your system may be outdated. In case'
+       SAY 'that the Wireless LAN Monitor is unable to configure the TCP/IP interface'
+       SAY 'corresponding to the active Wireless LAN device, please restart your system !!!'
+       SAY;
+       'CALL' XwlCheckExec XwlCheckOpts;
     END;
 
  END;
