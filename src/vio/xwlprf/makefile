@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2005-10-11 19:40:52 cla Exp $
+# $Id: makefile,v 1.2 2005-11-21 20:43:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -100,5 +100,5 @@ dep:
 
 
 # --- create executable
-$(BINDIR)\$(STEM).exe: $(LIBS) $(OBJS) $(DEF) $(PMPRINTF)
+$(BINDIR)\$(STEM).exe: $(LIBS) $(OBJS) $(DEF) $(PMPRINTF) $(COMMONLIB)
 
