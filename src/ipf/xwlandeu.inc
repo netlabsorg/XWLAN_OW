@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.83 2005-11-21 20:24:59 cla Exp $
+.. $Id: xwlandeu.inc,v 1.84 2005-11-21 20:34:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -552,6 +552,10 @@ die SchaltflÑche *[=IDT_IDPBS_CONNECT]*, wenn ein îffentliches
 bzw. ungeschÅtztes Wireless LAN in der Liste ausgewÑhlt ist,
 oder klicken Sie doppelt auf einen Eintrag fÅr ein îffentliches
 Wireless LAN.
+.
+Wenn Sie einen Zugangspunkt ausgewÑhlt ist, zu dem Ihr System 
+bereits verbunden ist bzw. zu dessen Netzwerk (SSID), ist die 
+SchaltflÑche *[=IDT_IDPBS_CONNECT]* deaktiviert.
 
 Die Liste der Wireless LANs zeigt die folgenden Daten in Spalten 
 an:
@@ -584,6 +588,9 @@ an:
   dazu aufgebaut werden.
 - *MyNetwork (**)*
 = Dies ist der Zugangspunkt, mit dem das System verbunden ist.
+- *MyNetwork <**>*
+= Dies ist ein Zugangspunkt, der die gleiche SSID wie der Zugangspunkt verwendet,
+  mit dem das System verbunden ist.
 - *[=IDT_IDSTR_ITEM_HIDDEN]*
 = Dieses Netzwerk ist verborgen (die SSID wird nicht gesendet).
   Da das System niemals mit diesem Zugangspunkt verbunden war,
@@ -1305,6 +1312,8 @@ _*Neu:*_
 .ul
 - Eintrag *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* zum MenÅ *[=IDT_IDMEN_HOTSPOT]*
   hinzugefÅgt.
+- [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert, um alle SSIDs,
+  die dem verbundenen Netzwerk angehîren, mit einem Zusatz anzuzeigen
 
 _*Behobene Fehler:*_
 .ul
@@ -1316,6 +1325,7 @@ _*Behobene Fehler:*_
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: VerknÅpfung zu [.IDPNL_SCRIPT_FILES] hinzugefÅgt.
+- [.IDPNL_HOTSPOT_SCAN]: énderungen bzgl. Scan-Dialog hinzugefÅgt.
 
 .. ----------------------------------------
 .3 Version 2.00

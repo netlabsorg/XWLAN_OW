@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.86 2005-11-21 20:25:01 cla Exp $
+.. $Id: xwlaneng.inc,v 1.87 2005-11-21 20:34:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -533,10 +533,14 @@ The new profile will be activated after having been created successfully.
 .
 This dialog displays all all public and/or private
 wireless networks in range and allows to connect to 
-any public hotspot in range. For that press the pushbutton
+any public hotspot in range. For that, press the pushbutton
 *[=IDT_IDPBS_CONNECT]* when a public and thus unprotected
 Wireless LAN is selected, or double-click on a list 
 entry for a public Wireless LAN.
+.
+If you select an access point that your system is already connected to, 
+or to an access point of the same network (same SSID), the pushbutton
+*[=IDT_IDPBS_CONNECT]* is greyed out.
 
 The list of networks provide the following data in columns:
 .pl [=PARMLIST_PARMS]
@@ -567,6 +571,8 @@ The list of networks provide the following data in columns:
   If the network is not protected, it can be connected to.
 - *MyNetwork (**)*
 = This is the access point the system is connected to.
+- *MyNetwork <**>*
+= This is an access point using the same SSID as the access point the system is connected to.
 - *[=IDT_IDSTR_ITEM_HIDDEN]*
 = This network is hidden (the SSID is not broadcasted).
   Since the system never was connected to this access point,
@@ -1265,6 +1271,8 @@ The current version of [=TITLE] has the following limitations:
 _*New:*_
 .ul
 - added item *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* to menu *[=IDT_IDMEN_HOTSPOT]*
+- modified the [.IDPNL_HOTSPOT_SCAN scan dialog] to display
+  all SSIDs of the network connected to with a tag
 
 _*Fixed:*_
 .ul
@@ -1276,6 +1284,7 @@ _*Fixed:*_
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: added link to [.IDPNL_SCRIPT_FILES]
+- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
 
 .. ----------------------------------------
 .3 Version 2.00

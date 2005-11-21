@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.14 2005-11-21 19:32:43 cla Exp $
+* $Id: scandlg.c,v 1.15 2005-11-21 20:34:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -314,6 +314,7 @@ do
    rc = WLanGetSSIDInfo( hfileDriver, &sid );
    if (rc != NO_ERROR)
       break;
+   _getAscMacAddressLiteral( sid.achCurrentBSSID, szMacAddress, sizeof( szMacAddress));
 
    // get memory
    ulBufferSize  = WLAN_INFOLIST_SIZE( ulItems);
@@ -361,6 +362,7 @@ do
       psrec->pszSignal     = psrec->szSignal;     sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
       psrec->pszChannel    = psrec->szChannel;    sprintf( psrec->szChannel, "%u", psi->ulChannel);
       psrec->pszMacAddress = psrec->szMacAddress;
+
       _getAscMacAddressLiteral( psi->achBSSID, psrec->szMacAddress, sizeof( psrec->szMacAddress));
 
       psrec->fProtected = (psi->fPrivacy != 0);
@@ -368,7 +370,12 @@ do
       // mark SSID if we are connected to it
       psrec->fCurrentNetwork = ((sid.szSSID[ 0]) && (!strcmp( psrec->pszSSid, sid.szSSID)));
       if (psrec->fCurrentNetwork)
-         strcat( psrec->pszSSid, "  (*)");
+         {
+         if (!strcmp( psrec->pszMacAddress, szMacAddress))
+            strcat( psrec->pszSSid, "  (*)");
+         else
+            strcat( psrec->pszSSid, "  <*>");
+         }
 
       // check if SSID ist empty
       if (!strlen( psrec->pszSSid))
@@ -750,6 +757,7 @@ switch(msg)
             break;
 
          case IDPBS_CONNECT:
+            // request SSID of selected entry
             psdd->fConnect = _getSelectedNetwork( hwnd, IDCNR_SCANLIST,
                                                   psdd->szSSID, sizeof( psdd->szSSID));
 

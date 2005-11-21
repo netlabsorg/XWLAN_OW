@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.118 2005-11-21 19:18:43 cla Exp $
+* $Id: client.c,v 1.119 2005-11-21 20:33:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,7 +21,8 @@
 *
 ****************************************************************************/
 
-#define COMPILE_DRIVERFIXES 1 
+#define COMPILE_HOTSPOT_KEEP_CONNECTITEM 1
+#define COMPILE_DRIVERFIXES              1 
 #define COMPILE_DEBUG_ALLOWMONITORACCESS 0
 
 #define INCL_ERRORS
@@ -115,6 +116,8 @@ static VOID _modifyHotspotMenu( HWND hwndMenu, BOOL fScanSupported)
 static   CHAR           szMenuItemConnect[ MAX_ITEMTEXT];
 static   CHAR           szMenuItemScan[ MAX_ITEMTEXT];
 
+         BOOL           fDeleteItem;
+
 if (fScanSupported)
    {
    ulMenuIdDelete     = IDMEN_HOTSPOT_CONNECT;
@@ -130,12 +133,21 @@ else
    pszMenuItemDelete  = szMenuItemConnect;
    }
 
-// first, handle item of unsupported operation
-// save item text and delete it
-WinSendMsg( hwndMenu, MM_QUERYITEMTEXT, 
-            MPFROM2SHORT( ulMenuIdDelete, MAX_ITEMTEXT),
-            MPFROMP( pszMenuItemDelete));
-DELETEMENUITEM( hwndMenu, ulMenuIdDelete);
+#if COMPILE_HOTSPOT_KEEP_CONNECTITEM
+   fDeleteItem = (ulMenuIdDelete != IDMEN_HOTSPOT_CONNECT);
+#else
+   fDeleteItem = TRUE;
+#endif
+
+if (fDeleteItem)
+   {
+   // first, handle item of unsupported operation
+   // save item text and delete it
+   WinSendMsg( hwndMenu, MM_QUERYITEMTEXT, 
+               MPFROM2SHORT( ulMenuIdDelete, MAX_ITEMTEXT),
+               MPFROMP( pszMenuItemDelete));
+   DELETEMENUITEM( hwndMenu, ulMenuIdDelete);
+   }
 
 // if menu item for supported operation is not available
 // (in widget mode !) we have to readdded
