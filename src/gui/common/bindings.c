@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.c,v 1.4 2005-10-23 22:00:40 cla Exp $
+* $Id: bindings.c,v 1.5 2005-11-21 20:13:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,9 +58,7 @@ do
       {
       // first ask driver
       rc = WLanQueryIpInterface( hfileDriver, &ulInterface);
-      if (rc != NO_ERROR)
-         break;
-      if (ulInterface != WLAN_UNKNOWNIPINTERFACE)
+      if (rc == NO_ERROR)
          break;
       }
 
