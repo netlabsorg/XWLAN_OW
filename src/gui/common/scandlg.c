@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.13 2005-10-05 20:45:30 cla Exp $
+* $Id: scandlg.c,v 1.14 2005-11-21 19:32:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -366,7 +366,7 @@ do
       psrec->fProtected = (psi->fPrivacy != 0);
 
       // mark SSID if we are connected to it
-      psrec->fCurrentNetwork = (!strcmp( psrec->pszSSid, sid.szSSID));
+      psrec->fCurrentNetwork = ((sid.szSSID[ 0]) && (!strcmp( psrec->pszSSid, sid.szSSID)));
       if (psrec->fCurrentNetwork)
          strcat( psrec->pszSSid, "  (*)");
 
