@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.16 2005-11-21 19:43:15 cla Exp $
+: $Id: setdef.cmd,v 1.17 2005-11-21 20:24:57 cla Exp $
 :
 : ===========================================================================
 :
@@ -35,6 +35,7 @@
 : NETLABS:2.00.012 - 20051106 V2.00 release
 : NETLABS:2.00.013 - 20051111 V2.00 GenMac DIM fix
 : NETLABS:2.00.014 - 20051119 V2.00 General DIM fix (driver handle init)
+: NETLABS:2.00.015 - 20051119 V2.00 QueryBinding fix
 
- checkdef.cmd NETLABS:2.00.014 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:2.00.015 S %TOOLENV_PRJDIR%\work\src
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.85 2005-11-21 19:40:35 cla Exp $
+.. $Id: xwlaneng.inc,v 1.86 2005-11-21 20:25:01 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1237,30 +1237,30 @@ version of [=TITLE] as follows:
 - launch the current version of the [=TITLE] and import from all previously exported
   connection profiles.
 
-.. .. ----------------------------------------
-.. .2 Limitations
-.. .. ----------------------------------------
-.. .an IDPNL_LIMITATIONS
-.. .
-.. The current version of [=TITLE] has the following limitations:
-.. .ul
-.. - the [=TITLE] currently cannot automatically determine the
-..   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP interface] being used by the referred
-..   Wireless LAN device driver. Therefore this information at this time must be configured
-..   by the user.
-.. .
-.. .
-..   In forthcoming versions the [=TITLE] is to detect the correct interface on its own, herfore
-..   an extension to the device driver is yet required.
+.. ----------------------------------------
+.2 Limitations
+.. ----------------------------------------
+.an IDPNL_LIMITATIONS
+.
+The current version of [=TITLE] has the following limitations:
+.ul
+- for usage of WPA encryption the GenMac driver must be extended.
+  Until then the [=TITLE] in turn cannot be extended to allow configuration for
+  WPA encryption.
 
 .. ################
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 2.01
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_201
 .
 _*New:*_
 .ul

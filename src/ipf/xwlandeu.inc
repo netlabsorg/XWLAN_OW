@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.82 2005-11-21 19:40:32 cla Exp $
+.. $Id: xwlandeu.inc,v 1.83 2005-11-21 20:24:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1276,32 +1276,30 @@ von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden
 - starten Sie die aktuelle Version des [=TITLE] und importieren Sie alle zuvor exportierten
   Verbindungsprofile.
 
-.. .. ----------------------------------------
-.. .2 EinschÑnkungen
-.. .. ----------------------------------------
-.. .an IDPNL_LIMITATIONS
-.. .
-.. Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
-.. .ul
-.. - der [=TITLE] kann gegenwÑrtig nicht automatisch die
-.. .. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-..   TCP/IP-Schnittstelle
-..   ermitteln, die vom angesprochenen
-..   Wireless LAN-Einheitentreiber verwendet wird. Daher muss diese Information gegenwÑrtig noch
-..   vom Benutzer konfiguriert werden.
-.. .
-.. .
-..   In zukÅnfigen Versionen soll der [=TITLE] die richtige Schnittstelle selbst ermitteln, hierzu
-..   ist aber noch eine Erweiterung des Einheitentreibers notwendig.
+.. ----------------------------------------
+.2 EinschÑnkungen
+.. ----------------------------------------
+.an IDPNL_LIMITATIONS
+.
+Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
+.ul
+- fÅr die Verwendung von WPA-VerschlÅsselung muss der GenMac-Treiber erweitert werden.
+  Bis dies der Fall ist, kann [=TITLE] nicht fÅr die Konfiguration der
+  WPA-VerschlÅsselung erweitert werden.
 
 .. ################
 .include history.deu
 .. ################
 
+.... ----------------------------------------
+...3 Unverîffentlichte Version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 2.01
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_201
 .
 _*Neu:*_
 .ul
