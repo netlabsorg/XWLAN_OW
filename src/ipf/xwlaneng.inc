@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.84 2005-11-21 19:18:50 cla Exp $
+.. $Id: xwlaneng.inc,v 1.85 2005-11-21 19:40:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1270,6 +1270,8 @@ _*Fixed:*_
 .ul
 - corrected error handling in GenMac Driver Interface Module, so that
   Intel cards can be used
+- fixed error in main module and DIM modules, preventing from configuring
+  the TCP/IP interface
 
 _*Online Help:*_
 .ul compact

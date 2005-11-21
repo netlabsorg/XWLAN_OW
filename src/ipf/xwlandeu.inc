@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.81 2005-11-21 19:18:48 cla Exp $
+.. $Id: xwlandeu.inc,v 1.82 2005-11-21 19:40:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1312,6 +1312,8 @@ _*Behobene Fehler:*_
 .ul
 - Fehlerbehandlung in GenMac Driver Interface Modul korrigiert, 
   sodass Intel-Karten angesprochen werden k”nnen
+- Fehler im Hauptmodule und in DIM-Modulen behoben, der die Konfiguration
+  der TCPI/IP -Schnittstelle verhindert hat
 
 _*Online-Hilfe:*_
 .ul compact

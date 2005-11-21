@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.7 2005-10-23 16:38:04 cla Exp $
+* $Id: genprism.c,v 1.8 2005-11-21 19:40:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -202,6 +202,11 @@ do
          if (pdl)
             {
             pdc = &pdl->adc[ pdl->ulDriverCount];
+
+            // important: initialize driver handle to -1,as zero
+            // is a valid handle for PM processes
+            pdc->hfileDriver = -1;
+
             strncpy( pdc->szDriverName, *ppszDriver, MIN( WLAN_DRVNAME_MAXLEN, strlen( *ppszDriver)));
             DimQueryDriverTitle( *ppszDriver, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
 
