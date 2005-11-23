@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.89 2005-11-23 21:03:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.90 2005-11-23 21:29:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -488,22 +488,25 @@ displays program information.
 In order to detect a public acces point to a Wireless LAN (public hotspot), select
 the menu item *[=IDT_IDMEN_HOTSPOT]*. 
 
-Depending on the device driver being responsible for your currently selected
-wireless LAN device, this menu contains either of the following menu entries:
+Depending on the type of the device driver (either GenPrism or GenMac) handling
+your currently selected Wireless LAN device, this menu contains either one 
+or both of the following menu entries:
 .pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_HOTSPOT_SCAN]
+= the GenMac driver supports to scan for all hotspots in range. The [=TITLE]
+  launches a [.IDPNL_HOTSPOT_SCAN Dialog], which displays all public (and 
+  optionally all private) wireless networks in range and allows to connect
+  to any public hotspot in range. This menu entry is not available for GenPrism
+  style drivers.
 - [=IDT_IDMEN_HOTSPOT_CONNECT]
-= the genprism driver and some other drivers being compatible to it
+= the GenPrism driver and some other drivers being compatible to it
   do not provide a feature to scan for hotspots, but instead only 
   to connect to any public Wireless LAN in range.
 .
   If more than one hotspot is in range, you cannot take influnce on to which
   hotspot a connection is being build up. it depends on the Wireless LAN device
   which hotspot is used (either strongest signal or due to the send channel).
-- [=IDT_IDMEN_HOTSPOT_SCAN]
-= the GenMac driver supports to scan for all hotspots in range. The [=TITLE]
-  launches a [.IDPNL_HOTSPOT_SCAN Dialog], which displays all public (and 
-  optionally all private) wireless networks in range and allows to connect
-  to any public hotspot in range.
+  This menu entry is available for both driver types.
 
 In order to find out to which public Wireless LAN you are currently connected
 with that profile, move the mouse over the [=TITLE]. The *SSID* of the
@@ -1303,6 +1306,7 @@ _*New:*_
     with its SSID and access type, this profile is activated. 
     If more than one matching connection profile 
     exists, a dialog comes up to select the profile to use
+- readded menu item *[=IDT_IDMEN_HOTSPOT_CONNECT]* for GenMac driver
 
 _*Fixed:*_
 .ul
@@ -1311,6 +1315,7 @@ _*Fixed:*_
 _*Online Help:*_
 .ul compact
 - [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
+- [.IDPNL_HOTSPOT]: added information about readded meu item *[=IDT_IDMEN_HOTSPOT_CONNECT]*
 
 .. ----------------------------------------
 .3 Version 2.01

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.86 2005-11-23 21:03:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.87 2005-11-23 21:29:26 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -497,26 +497,28 @@ zeigt Informationen zum Programm an.
 Um ”ffentliche Wireless LAN-Zug„nge aufzufinden, w„hlen Sie den Meneintrag
 *[=IDT_IDMEN_HOTSPOT]*. 
 
-Anh„ngig vom Einheitentreier, der fr die gegenw„rtig ausgew„hlte
-Wireless LAN-Einheit zust„ndig ist, enth„lt dieses Men einen der folgenden
-Eintr„ge:
+Anh„ngig vom Typ des Einheitentreibers (GenPrism oder GenMac), der die gegenw„rtig ausgew„hlte
+Wireless LAN-Einheit steuert, enth„lt dieses Men einen oder beide
+der folgenden Eintr„ge:
 .pl [=PARMLIST_PARMS]
+- [=IDT_IDMEN_HOTSPOT_SCAN]
+= Der GenMac Treiber erm”glicht es, nach allen ”ffentlichen Wireless LANs
+  in Reichweite zu suchen. Der [=TITLE] startet einen [.IDPNL_HOTSPOT_SCAN Dialog],
+  der alle ”ffentlichen und/oder privaten Wireless LANs anzeigt, und es erlaubt, 
+  zu jeden der ”ffentlichen Zug„nge Verbindung aufzunehmen. Dieser Meneintrag
+  ist nicht fr GenPrism-kompaible Treiber verfgbar.
 - [=IDT_IDMEN_HOTSPOT_CONNECT]
-= Der genprism sowie einige andere Treiber bieten keine Suchfunktion
-  fr Wireless LANs an, sondern erm”glichen es lediglich, zu einem 
-  beliebigen ”ffentlichen Wireless LAN Verbindung aufzunehmen, 
+= Der GenPrism sowie einige andere dazu kompatible Treiber bieten keine
+  Suchfunktion fr Wireless LANs an, sondern erm”glichen es lediglich,
+  zu einem beliebigen ”ffentlichen Wireless LAN Verbindung aufzunehmen, 
   das in Reichweite sind. 
 .
   Wenn mehr als ein ”ffentlicher Zugang in Reichweite ist, kann allerdings
   kein Einfluss darauf genommen werden, zu welchem Zugang eine Verbindung
   aufgenommen wird. Es h„ngt von Ihrer Wireless LAN-Einheit ab, welcher 
   Zugang verwendet wird (abh„ngig entweder von der Signalst„rke oder 
-  des verwendeten Funkkanals).
-- [=IDT_IDMEN_HOTSPOT_SCAN]
-= Der GenMac Treiber erm”glicht es, nach allen ”ffentlichen Wireless LANs
-  in Reichweite zu suchen. Der [=TITLE] startet einen [.IDPNL_HOTSPOT_SCAN Dialog],
-  der alle ”ffentlichen und/oder privaten Wireless LANs anzeigt, und es erlaubt, 
-  zu jeden der ”ffentlichen Zug„nge Verbindung aufzunehmen.
+  des verwendeten Funkkanals). Dieser Meneintrag ist fr beide Treibertypen
+  verfgbar.
 
 Um zu erfahren, mit welchem ”ffentlichen Wireless LAN Sie verbunden sind, bewegen
 Sie den Mauszeiger ber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
@@ -1345,6 +1347,7 @@ _*Neu:*_
     bezgl. SSID und Zugangstyp existiert, wird dieses Profil ausgew„hlt.
     Wenn mehrere passende Profile, existieren, erscheint ein Dialog, in 
     dem das gewnsche Profil ausgew„hlt werden kann.
+- Meneintrag *[=IDT_IDMEN_HOTSPOT_CONNECT]* fr GenMac-Treiber wieder hinzugefgt
 
 _*Behobene Fehler:*_
 .ul
@@ -1352,7 +1355,8 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
-- [.IDPNL_HOTSPOT_SCAN]: nderungen bzgl. Scan-Dialog hinzugefgt.
+- [.IDPNL_HOTSPOT_SCAN]: nderungen bzgl. Scan-Dialog hinzugefgt
+- [.IDPNL_HOTSPOT]: nderungen bzgl. Meneintrag *[=IDT_IDMEN_HOTSPOT_CONNECT]* hinzugefgt
 
 .. ----------------------------------------
 .3 Version 2.01
