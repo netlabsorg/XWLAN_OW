@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.30 2005-10-16 20:18:28 cla Exp $
+* $Id: drvtcp.c,v 1.31 2005-11-23 20:59:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -202,7 +202,7 @@ do
       }
 
    va_start (arg_ptr, pszCommand);
-   vsprintf( &szOrgCommand, pszCommand, arg_ptr);
+   vsprintf( szOrgCommand, pszCommand, arg_ptr);
    va_end (arg_ptr);
 
    // execute command
