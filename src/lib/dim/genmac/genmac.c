@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.37 2005-11-21 19:40:37 cla Exp $
+* $Id: genmac.c,v 1.38 2005-11-23 20:59:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -1099,7 +1099,7 @@ do
       {
       // initiate scan  (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
-      DPRINTF(( ">>> initiating scan, rc=%u\n", rc));
+      // DPRINTF(( ">>> initiating scan, rc=%u\n", rc));
       if (rc != NO_ERROR)
          break;
 
@@ -1109,7 +1109,7 @@ do
 
    // now retrieve the list
    rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData);
-   DPRINTF(( ">>> reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
+   // DPRINTF(( ">>> reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
    if (rc != NO_ERROR)
       break;
 
@@ -1143,7 +1143,7 @@ do
       psi->ulNetworkType  = pbe->NetworkTypeInUse;
       psi->ulChannel      = DimHlpGetChannel( pbe->Configuration.DSConfig);
       psi->fPrivacy       = pbe->Privacy;
-      psi-> ulQuality     = _getQualityFromLevel( pbe->Rssi);
+      psi->ulQuality     = _getQualityFromLevel( pbe->Rssi);
 
       memcpy( psi->chMacAddress, pbe->MacAddress, sizeof( psi->chMacAddress));
 
