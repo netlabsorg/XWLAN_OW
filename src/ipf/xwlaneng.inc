@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.90 2005-11-23 21:29:28 cla Exp $
+.. $Id: xwlaneng.inc,v 1.91 2005-11-23 21:47:01 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -516,6 +516,11 @@ If [=TITLE] established a connection to a public hotspot, a new
 [.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from
 this connection by selecting the menu item
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
+
+In order to ease opening a web browser that may be required for registration
+at a public hotspot that is charged for, this menu contains the item
+*[=IDT_IDMEN_HOTSPOT_BROWSER]*. It starts the standard web browser configured 
+for your system.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_NEWPROFILE]
@@ -1298,15 +1303,15 @@ _*New:*_
   TCP/IP binding information is checked that may have been previously stored 
 - extended [.IDPNL_HOTSPOT_SCAN scan dialog]
 .ul compact 
-  - changed column *Protected*
-    - title to *Access type*
-    - items from *0* or *1* to *private* and *public*
+  - column *Protected*
+    - changed title to *Access type*
+    - changed items from *0* or *1* to *private* and *public*
   - added column for *Matching Profiles*
   - if a network is selected, which matches an existing connection profile
     with its SSID and access type, this profile is activated. 
     If more than one matching connection profile 
     exists, a dialog comes up to select the profile to use
-- readded menu item *[=IDT_IDMEN_HOTSPOT_CONNECT]* for GenMac driver
+- for GenMac driver readded item *[=IDT_IDMEN_HOTSPOT_CONNECT]* to menu *[=IDT_IDMEN_HOTSPOT]*
 
 _*Fixed:*_
 .ul
@@ -1315,7 +1320,8 @@ _*Fixed:*_
 _*Online Help:*_
 .ul compact
 - [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
-- [.IDPNL_HOTSPOT]: added information about readded meu item *[=IDT_IDMEN_HOTSPOT_CONNECT]*
+- [.IDPNL_HOTSPOT]: added information about readded menu item *[=IDT_IDMEN_HOTSPOT_CONNECT]*
+- [.IDPNL_HOTSPOT]: added information about menu item *[=IDT_IDMEN_HOTSPOT_BROWSER]* added in V2.01
 
 .. ----------------------------------------
 .3 Version 2.01

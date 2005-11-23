@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.87 2005-11-23 21:29:26 cla Exp $
+.. $Id: xwlandeu.inc,v 1.88 2005-11-23 21:46:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -528,6 +528,11 @@ Wenn der [=TITLE] eine Verbindung zu einem îffentlichen Zugang aufgebaut hat,
 kann aus dieser Verbindung Åber den MenÅeintrag
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*
 ein [.IDPNL_HOTSPOT_NEWPROFILE neues Verbindungsprofil erstellt] werden. 
+
+Um das ôffnen des Web-Browsers zu erleichtern, der gffs. beim Zugriff eines
+kostenpflichtigen îffentlichen Wireless LANs zur Registrierung notwendig sein
+kann, enthÑlt das MenÅ ausserdem den Eintrag *[=IDT_IDMEN_HOTSPOT_BROWSER]*.
+Dieser Eintrag startet den fÅr Ihr System konfiguierten Standard-Web-Browser.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_NEWPROFILE]
@@ -1335,19 +1340,20 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 _*Neu:*_
 .ul
 - Installationsprogramme *instwgt.cmd* und *instexe.cmd* erweitert, sodass
-  bei Installation geprÅft wird, on ggfs. vorhandene Informationen zu TCP/IP
+  bei Installation geprÅft wird, ob ggfs. vorhandene Informationen zu TCP/IP
   Bindungen veraltet sind
 - [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert
 .ul compact 
-  - Spalte *VeschlÅsselt* geÑndert
-    - Titel in *Zugangstyp*
-    - Werte von *0* oder *1* zu *privat* oder *îffentlich*
+  - Spalte *VeschlÅsselt*
+    - Titel in *Zugangstyp* geÑndert
+    - Werte von *0* oder *1* zu *privat* oder *îffentlich* geÑndert
   - Spalte *Passende Profile*
   - wenn ein Netzwerk ausgewÑhlt wird, zu dem ein passendes Verbindungsprofil
     bezgl. SSID und Zugangstyp existiert, wird dieses Profil ausgewÑhlt.
     Wenn mehrere passende Profile, existieren, erscheint ein Dialog, in 
     dem das gewÅnsche Profil ausgewÑhlt werden kann.
-- MenÅeintrag *[=IDT_IDMEN_HOTSPOT_CONNECT]* fÅr GenMac-Treiber wieder hinzugefÅgt
+- fÅr GenMac-Treiber Eintrag *[=IDT_IDMEN_HOTSPOT_CONNECT]* wieder zu MenÅ
+  *[=IDT_IDMEN_HOTSPOT]* hinzugefÅgt
 
 _*Behobene Fehler:*_
 .ul
@@ -1356,7 +1362,9 @@ _*Behobene Fehler:*_
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_HOTSPOT_SCAN]: énderungen bzgl. Scan-Dialog hinzugefÅgt
-- [.IDPNL_HOTSPOT]: énderungen bzgl. MenÅeintrag *[=IDT_IDMEN_HOTSPOT_CONNECT]* hinzugefÅgt
+- [.IDPNL_HOTSPOT]: énderungen bzgl. MenÅeintrÑge *[=IDT_IDMEN_HOTSPOT_CONNECT]* hinzugefÅgt
+- [.IDPNL_HOTSPOT]: énderungen bzgl. MenÅeintrag *[=IDT_IDMEN_HOTSPOT_BROWSER]* hinzugefÅgt
+  (hinzugefÅgt in V2.01)
 
 .. ----------------------------------------
 .3 Version 2.01
@@ -1375,7 +1383,7 @@ _*Behobene Fehler:*_
 - Fehlerbehandlung in GenMac Driver Interface Modul korrigiert, 
   sodass Intel-Karten angesprochen werden kînnen
 - Fehler im Hauptmodule und in DIM-Modulen behoben, der die Konfiguration
-  der TCPI/IP -Schnittstelle verhindert hat
+  der TCP/IP -Schnittstelle verhindert hat
 
 _*Online-Hilfe:*_
 .ul compact
