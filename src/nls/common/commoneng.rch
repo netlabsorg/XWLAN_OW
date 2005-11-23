@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.42 2005-11-21 19:18:53 cla Exp $
+* $Id: commoneng.rch,v 1.43 2005-11-23 21:03:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -184,7 +184,10 @@
 #define IDT_IDTXT_NEWPRFNAME                "Enter name of the new connection profile"
 
 #define IDT_IDDLG_SCANHOTSPOT               "Scan for hotspots"
-#define IDT_IDTXT_NETSELECT                 "Select network type:"
+#define IDT_IDTXT_NETSELECT                 "Select network access type:"
+
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Profile selection"
+#define IDT_IDTXT_SELPROFILE                "Select profile for network:"
 
 // ---------------- dialog resource strings for status bitmap dialog
 
@@ -318,11 +321,15 @@
 
 #define IDT_IDSTR_TITLE_TYPE                "Type"
 #define IDT_IDSTR_TITLE_SSID                "Network Name (SSID)"
-#define IDT_IDSTR_TITLE_PROTECTED           "Protected"
+#define IDT_IDSTR_TITLE_PROFILES            "Matching Profiles"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Access type"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
 #define IDT_IDSTR_TITLE_CHANNEL             "Channel"
 #define IDT_IDSTR_TITLE_MACADDRESS          "MAC Address"
+
 #define IDT_IDSTR_ITEM_HIDDEN               "<hidden>"
+#define IDT_IDSTR_ITEM_PUBLIC               "public"
+#define IDT_IDSTR_ITEM_PRIVATE              "private"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "All networks"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Public networks"

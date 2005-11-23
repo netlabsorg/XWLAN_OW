@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.15 2005-11-21 20:34:50 cla Exp $
+* $Id: scandlg.c,v 1.16 2005-11-23 21:03:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,6 +42,9 @@
 // define max buf for MAC address literal
 #define BUFLEN_MACADDRESS ((2 * WLAN_BSSID_MAXLEN) + 1)
 
+// limit for list of profiles for one network
+#define MAXLEN_PROFILELIST 128
+
 // definitions and vars for special INI access
 #define INI_APPNAME_NETWORKS "Wireless LAN Monitor:Networks"
 static   PSZ            pszIniAppNameNetworks = INI_APPNAME_NETWORKS;
@@ -53,6 +56,8 @@ static   PSZ            pszIniAppNameNetworks = INI_APPNAME_NETWORKS;
 // #definitions for refresh timer
 #define REFRESHTIMER_ID             0x400
 #define REFRESHTIMER_DEFAULTTIMEOUT 1
+#define START_REFRESHTIMER WinStartTimer( CURRENTHAB, hwnd, REFRESHTIMER_ID, ulRefreshPeriod * 1000)
+#define STOP_REFRESHTIMER WinStopTimer( CURRENTHAB, hwnd, REFRESHTIMER_ID)
 
 // definitions for the filter combobox
 #define NETWORKFILTER_SHOWALL      0
@@ -65,29 +70,37 @@ typedef struct _SSIDRECORDCORE
 
          // pointer area
          HPOINTER       hptrType;
-         PSZ            pszSSid;
+         PSZ            pszDisplaySSID;
+         PSZ            pszProfileList;
          PSZ            pszProtected;
          PSZ            pszSignal;
          PSZ            pszChannel;
          PSZ            pszMacAddress;
 
          // data area
-         CHAR           szSSID[ WLAN_SSID_MAXLEN + 6];
-         CHAR           szProtected[ 16];
+         CHAR           szDisplaySSID[ WLAN_SSID_MAXLEN + 32];
+         CHAR           szProtected[ 64];
          CHAR           szSignal[ 16];
          CHAR           szChannel[ 16];
          CHAR           szMacAddress[ BUFLEN_MACADDRESS];
+         CHAR           szProfileList[ MAXLEN_PROFILELIST];
+         ULONG          ulProfileCount;
 
-         // flag area
+         // data area
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 6];
          BOOL           fProtected;
          BOOL           fCurrentNetwork;
+         BOOL           fProfileAvailable;
 
    } SSIDRECORDCORE, *PSSIDRECORDCORE;
 
-#define CNR_COLUMNS_COUNT 6
+#define CNR_COLUMNS_COUNT 7
 
+// container related vars
 static   CHAR           aszDetailsTitle[ CNR_COLUMNS_COUNT][ 256];
 static   CHAR           szItemHiddenNetwork[ 64];
+static   CHAR           szItemPublicNetwork[ 64];
+static   CHAR           szItemPrivateNetwork[ 64];
 
 static   PSZ            apszNetworkTypes[] = { "11 MBit 5Ghz",     /* WLAN_NETWORKTYPE_80211A_11MBIT */
                                                "11 MBit 2.4Ghz",   /* WLAN_NETWORKTYPE_80211B_11MBIT */
@@ -102,13 +115,39 @@ static   HPOINTER       hptr80211g_54mbit = NULLHANDLE;
 
 #define MAX_NETWORKTYPES (sizeof( apszNetworkTypes) / sizeof( PSZ))
 
-// undefined symbol, search pmref for it
-#define CMA_DATAWIDTH 0x200
-#define QUERYCNRCOLWIDTH(i,pcfi)                 \
- ((LONG) WinSendMsg( WinWindowFromID( hwnd, i),  \
-                     CM_QUERYDETAILFIELDINFO,    \
-                     MPFROMP( pcfi),             \
-                     MPFROMLONG( CMA_DATAWIDTH)) * 1.4);
+// global var for timeout
+static   ULONG          ulRefreshPeriod = REFRESHTIMER_DEFAULTTIMEOUT;
+
+// --------------------------------------------------------------------------
+
+static VOID _setupProfileListbox( HWND hwnd, ULONG ulListboxId, PSCANDLGDATA psdd)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PSCANPRFITEM   pspi;
+
+do
+   {
+   if ((!psdd) ||
+       (!psdd->paspi))
+      break;
+
+   // select profiles matching the SSID
+   for (i = 0, pspi = psdd->paspi;
+        i < psdd->ulProfileItemCount;
+        i++, pspi++)
+      {
+      if ((!strcmp( psdd->szSSID, pspi->szSSID)) &&
+          (psdd->fProtected == pspi->fProtected))
+         INSERTITEM( hwnd, ulListboxId, pspi->szProfileName);
+      }
+
+   } while (FALSE);
+
+// select top item
+SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -160,14 +199,19 @@ do
    {
    // query selected record and hand over SSID
    psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
-                              CM_QUERYRECORDEMPHASIS, 
+                              CM_QUERYRECORDEMPHASIS,
                               MPFROMLONG( CMA_FIRST),
                               MPFROMLONG( CRA_SELECTED));
    if (!psrec)
       break;
 
    // check protection
-   fResult = ((!psrec->fProtected) && (!psrec->fCurrentNetwork));
+   if (psrec->fCurrentNetwork)
+      break;
+
+   // selectable only if a profile is available
+   if (psrec->fProtected)
+      fResult = psrec->fProfileAvailable;
 
    } while (FALSE);
 
@@ -176,10 +220,10 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _getSelectedNetwork( HWND hwnd, ULONG ulCnrId, PSZ pszBuffer, ULONG ulBuflen)
+static PSSIDRECORDCORE _getSelectedNetwork( HWND hwnd, ULONG ulCnrId,
+                                 PULONG pulAction, PSZ pszBuffer, ULONG ulBuflen)
 {
-         BOOL           fResult = FALSE;
-         PSSIDRECORDCORE psrec;
+         PSSIDRECORDCORE psrec = NULL;
 
 do
    {
@@ -192,7 +236,7 @@ do
 
    // query selected record and hand over SSID
    psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
-                              CM_QUERYRECORDEMPHASIS, 
+                              CM_QUERYRECORDEMPHASIS,
                               MPFROMLONG( CMA_FIRST),
                               MPFROMLONG( CRA_SELECTED));
    if (!psrec)
@@ -205,12 +249,18 @@ do
    // hand over result
    strcpy( pszBuffer, psrec->szSSID);
 
-   // we're done
-   fResult = TRUE;
+   // check if a network or profile has to be selected
+   if (pulAction)
+      {
+      if (psrec->fProfileAvailable)
+         *pulAction = SCAN_ACTION_CONNECT_PROFILE;
+      else
+         *pulAction = SCAN_ACTION_CONNECT_HOTSPOT;
+      }
 
    } while (FALSE);
 
-return fResult;
+return psrec;
 }
 
 // --------------------------------------------------------------------------
@@ -248,7 +298,7 @@ static VOID _deinitializeContainer( HWND hwnd, HMODULE hmodResource, ULONG ulCnr
 
 // query first record
 psrec = (PSSIDRECORDCORE) WinSendDlgItemMsg( hwnd, ulCnrId,
-                                             CM_QUERYRECORD, 0, 
+                                             CM_QUERYRECORD, 0,
                                              MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
 // remove all records from the container
 WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
@@ -264,10 +314,12 @@ return;
 static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
 
 {
+         PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
+
          BOOL           fResult = FALSE;
          APIRET         rc;
          HWND           hwndCnr = WinWindowFromID( hwnd, ulCnrId);
-         ULONG          i;
+         ULONG          i,j;
 
          ULONG          ulItems;
          ULONG          ulBufferSize;
@@ -276,8 +328,9 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          BOOL           fShowItem;
 
          CHAR           szSSIDLastSelected[ WLAN_SSID_MAXLEN + 1];
+         ULONG          ulAction;
          BOOL           fResetSelection = FALSE;
-         PSSIDRECORDCORE psrecSelected;
+         PSSIDRECORDCORE psrecSelected = NULL;
 
          PSSIDRECORDCORE psrec;
          PRECORDCORE    prec;
@@ -290,7 +343,11 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
 
          SSIDDATA       sid;
          CHAR           szMacAddress[ BUFLEN_MACADDRESS];
-         CHAR           szCachedSSID[ WLAN_SSID_MAXLEN + 1];
+
+         PSCANPRFITEM   pspi;
+
+         ULONG          ulProfileCount;
+         ULONG          ulProfileListLen;
 
 do
    {
@@ -299,9 +356,8 @@ do
       break;
 
    // determine last seleced network
-   fResetSelection = _getSelectedNetwork( hwnd, ulCnrId,
-                                          szSSIDLastSelected, sizeof( szSSIDLastSelected));
-
+   fResetSelection = (_getSelectedNetwork( hwnd, ulCnrId, &ulAction,
+                                          szSSIDLastSelected, sizeof( szSSIDLastSelected)) != NULL);
    // remove all items
    WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
 
@@ -357,45 +413,82 @@ do
          case WLAN_NETWORKTYPE_80211G_54MBIT: psrec->hptrType = hptr80211g_54mbit; break;
          }
 
-      psrec->pszSSid       = psrec->szSSID;       strcpy( psrec->szSSID, psi->szSSID);
-      psrec->pszProtected  = psrec->szProtected;  sprintf( psrec->szProtected, "%u", psi->fPrivacy);
-      psrec->pszSignal     = psrec->szSignal;     sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
-      psrec->pszChannel    = psrec->szChannel;    sprintf( psrec->szChannel, "%u", psi->ulChannel);
-      psrec->pszMacAddress = psrec->szMacAddress;
-
+      // fill display fields
+      psrec->pszDisplaySSID  = psrec->szDisplaySSID; strcpy( psrec->szDisplaySSID, psi->szSSID);
+      psrec->pszProtected    = psrec->szProtected;   strcpy( psrec->szProtected, (psi->fPrivacy) ?
+                                                             szItemPrivateNetwork : szItemPublicNetwork);
+      psrec->pszSignal       = psrec->szSignal;      sprintf( psrec->szSignal, "%u%%", ulSignalPercent);
+      psrec->pszChannel      = psrec->szChannel;     sprintf( psrec->szChannel, "%u", psi->ulChannel);
+      psrec->pszProfileList  = psrec->szProfileList;
+      psrec->pszMacAddress   = psrec->szMacAddress;
       _getAscMacAddressLiteral( psi->achBSSID, psrec->szMacAddress, sizeof( psrec->szMacAddress));
 
+      // get data fields
+      strcpy( psrec->szSSID, psi->szSSID);
       psrec->fProtected = (psi->fPrivacy != 0);
+      psrec->fCurrentNetwork = ((sid.szSSID[ 0]) && (!strcmp( psrec->szSSID, sid.szSSID)));
 
-      // mark SSID if we are connected to it
-      psrec->fCurrentNetwork = ((sid.szSSID[ 0]) && (!strcmp( psrec->pszSSid, sid.szSSID)));
-      if (psrec->fCurrentNetwork)
-         {
-         if (!strcmp( psrec->pszMacAddress, szMacAddress))
-            strcat( psrec->pszSSid, "  (*)");
-         else
-            strcat( psrec->pszSSid, "  <*>");
-         }
-
-      // check if SSID ist empty
-      if (!strlen( psrec->pszSSid))
+      // if none is given check if there is a cached network name
+      if (!strlen( psrec->szSSID))
          {
          // let's check if we once had a connection to
          // this access point of this network
 
-         // don't use WRITEINITSTRING here, as we need to use 
+         // don't use READINITSTRING here, as we need to use
          // a different application name
          if (QueryInitDataSize( pszIniAppNameNetworks, psrec->szMacAddress))
             {
             // read cached SSID
             ReadInitString( pszIniAppNameNetworks, psrec->szMacAddress,
-                            szCachedSSID, sizeof( szCachedSSID));
-            // use it
-            sprintf( psrec->pszSSid, "(%s)", szCachedSSID);
+                            psrec->szSSID, sizeof( psrec->szSSID));
             }
          }
-      if (!strlen( psrec->pszSSid))
-         strcpy( psrec->pszSSid, szItemHiddenNetwork);
+
+      // check if a profile is available for this network
+      if (strlen( psrec->szSSID))
+         {
+         psrec->fProfileAvailable = FALSE;
+         for (j = 0, pspi = psdd->paspi, ulProfileCount = 0;
+              j < psdd->ulProfileItemCount;
+              j++, pspi++)
+            {
+            if ((!strcmp( psrec->szSSID, pspi->szSSID)) &&
+                (psrec->fProtected == pspi->fProtected))
+               {
+               psrec->fProfileAvailable = TRUE;
+               ulProfileListLen = strlen( psrec->szProfileList);
+               if (ulProfileListLen + strlen( pspi->szProfileName) + 3 <= sizeof( psrec->szProfileList))
+                  {
+                  sprintf( &psrec->szProfileList[ ulProfileListLen],
+                           "\r\n%s", pspi->szProfileName);
+                  }
+               ulProfileCount++;
+               }
+            }
+
+         // remove first CRLF
+         if (psrec->szProfileList[ 0] < 0x32)
+            strcpy( &psrec->szProfileList[ 0 ], &psrec->szProfileList[ 2]);
+         else
+            strcpy( psrec->szProfileList, "-");
+         }
+
+      // mark SSID if we are connected to it
+      if (psrec->fCurrentNetwork)
+         {
+         if (!strcmp( psrec->pszMacAddress, szMacAddress))
+            strcat( psrec->pszDisplaySSID, "  (*)");
+         else
+            strcat( psrec->pszDisplaySSID, "  <*>");
+         }
+
+      // use cached SSID if found
+      if ((!strlen( psrec->szDisplaySSID)) && (strlen( psrec->szSSID)))
+         sprintf( psrec->pszDisplaySSID, "(%s)", psrec->szSSID);
+
+      // if everything fails, say it is hidden
+      if (!strlen( psrec->pszDisplaySSID))
+         strcpy( psrec->pszDisplaySSID, szItemHiddenNetwork);
 
       // check if item should be shown
       // if nbot, filter it right away
@@ -405,12 +498,11 @@ do
       // check if this was the item last selected
       if (fResetSelection)
          {
-         if (!strcmp( psrec->szSSID, szSSIDLastSelected))
+         if (!strcmp( psrec->szDisplaySSID, szSSIDLastSelected))
             psrecSelected = psrec;
          }
 
       } // for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (PSZ)psbfl; ...
-
 
    // pass record to container
    recinsert.cb                 = sizeof( RECORDINSERT);
@@ -426,9 +518,9 @@ do
       break;
 
    // select item selected before
-   if (fResetSelection)
+   if ((fResetSelection) && (psrecSelected))
       WinSendDlgItemMsg( hwnd, ulCnrId,
-                         CM_SETRECORDEMPHASIS, 
+                         CM_SETRECORDEMPHASIS,
                          MPFROMP( psrecSelected),
                          MPFROM2SHORT( TRUE, CRA_SELECTED));
 
@@ -485,7 +577,9 @@ do
       }
 
    // load text for hidden networks
-   LOADSTRING( hmodResource, IDSTR_ITEM_HIDDEN, szItemHiddenNetwork);
+   LOADSTRING( hmodResource, IDSTR_ITEM_HIDDEN,  szItemHiddenNetwork);
+   LOADSTRING( hmodResource, IDSTR_ITEM_PUBLIC,  szItemPublicNetwork);
+   LOADSTRING( hmodResource, IDSTR_ITEM_PRIVATE, szItemPrivateNetwork);
 
    // load pointer
    hptr80211a_11mbit = WinLoadPointer( HWND_DESKTOP, hmodResource, IDPTR_80211A_11MBIT);
@@ -503,47 +597,54 @@ do
 
    pfiFirst = pfi;  // keep pointer to first structure
 
-   pfi->flData     = CFA_BITMAPORICON | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->flData     = CFA_BITMAPORICON | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 0];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, hptrType);
    pfi->cxWidth    = 0;
 
    // SSID
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 1];
-   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSSid);
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszDisplaySSID);
    pfi->cxWidth    = 0;
 
    pfiLast         = pfi;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
    pfi->pTitleData = aszDetailsTitle[ 2];
+   pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszProfileList);
+   pfi->cxWidth    = 0;
+
+   pfi             = pfi->pNextFieldInfo;
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 3];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszProtected);
    pfi->cxWidth    = 0;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 3];
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 4];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszSignal);
    pfi->cxWidth    = 0;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 4];
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_VCENTER | CFA_HORZSEPARATOR | CFA_SEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 5];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszChannel);
    pfi->cxWidth    = 0;
 
    pfi             = pfi->pNextFieldInfo;
-   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_HORZSEPARATOR;
-   pfi->flTitle    = CFA_CENTER | CFA_FITITLEREADONLY;
-   pfi->pTitleData = aszDetailsTitle[ 5];
+   pfi->flData     = CFA_STRING | CFA_CENTER | CFA_BOTTOM | CFA_HORZSEPARATOR;
+   pfi->flTitle    = CFA_CENTER | CFA_BOTTOM | CFA_FITITLEREADONLY;
+   pfi->pTitleData = aszDetailsTitle[ 6];
    pfi->offStruct  = FIELDOFFSET( SSIDRECORDCORE, pszMacAddress);
    pfi->cxWidth    = 0;
 
@@ -627,10 +728,108 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+static MRESULT EXPENTRY _SelectProfileDlgPageProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         BOOL           fResult;
+         APIRET         rc;
+
+         PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
+
+switch (msg)
+   {
+
+   case WM_INITDLG:
+      {
+               PSZ            pszName;
+               CHAR           szHelpTitle[ 64];
+               CHAR           szTextTitle[ 256];
+
+      // save window data ptr
+      psdd = (PSCANDLGDATA) mp2;
+      WinSetWindowPtr( hwnd, QWL_USER, psdd);
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
+
+      // create help instance
+      if (psdd->pszHelpLibrary)
+         {
+         LOADSTRING( psdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
+         WtkCreateHelpInstance( hwnd, szHelpTitle, psdd->pszHelpLibrary);
+         }
+
+      // add SSID to text over listbox
+      QUERYTEXTVALUE( hwnd, IDTXT_SELPROFILE, szTextTitle);
+      sprintf( EOS( szTextTitle), " %s", psdd->szSSID);
+      SETTEXTVALUE( hwnd, IDTXT_SELPROFILE, szTextTitle);
+
+      // fill listbox
+      _setupProfileListbox( hwnd, IDLBX_SELPROFILE, psdd);
+
+      return (MRESULT) FALSE;
+      }
+      break; // case WM_INITDLG:
+
+
+   // -------------------------------
+
+   case WM_COMMAND:
+      if (!psdd)
+         break;
+
+      switch (LONGFROMMP( mp1))
+         {
+         case IDPBS_OK:
+            {
+                     ULONG          ulItem;
+
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELPROFILE, ulItem, psdd->szProfileName);
+            WinDismissDlg( hwnd, DID_OK);
+            }
+            break;
+
+         case DID_CANCEL:
+         case IDPBS_CANCEL:
+            WinDismissDlg( hwnd, DID_CANCEL);
+            break;
+
+         case IDPBS_HELP:
+            WinPostMsg( hwnd, WM_HELP, 0, 0);
+            break;
+
+         }
+      return (MRESULT)0;
+
+      break; // case WM_COMMAND:
+
+   // -------------------------------
+
+   case WM_CONTROL:
+      if ((SHORT1FROMMP( mp1) == IDLBX_SELPROFILE) &&
+          (SHORT2FROMMP( mp1) == LN_ENTER))
+        WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_OK), 0L);
+      break; // case WM_CONTROL:
+
+   // -------------------------------
+
+   case WM_HELP:
+      WtkDisplayHelpPanel( hwnd, IDPNL_HOSTPOT_SELPROFILE);
+      return (MRESULT) 0;
+      break;
+
+   } //switch (msg)
+
+return WinDefDlgProc(hwnd,msg,mp1,mp2);
+}
+
+// --------------------------------------------------------------------------
+
 MRESULT EXPENTRY ScanDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
          PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
          PSSIDRECORDCORE psrec;
+
 
 switch(msg)
    {
@@ -671,7 +870,7 @@ switch(msg)
       // determine last filter used and activate it
       if (!READINITVALUE( INI_KEYNAME_SCANREFRESH, ulRefreshPeriod))
          ulRefreshPeriod = REFRESHTIMER_DEFAULTTIMEOUT;
-      WinStartTimer( CURRENTHAB, hwnd, REFRESHTIMER_ID, ulRefreshPeriod * 1000);
+      START_REFRESHTIMER;
 
       return (MRESULT) FALSE;
       }
@@ -680,7 +879,7 @@ switch(msg)
    // -------------------------
 
    case WM_CONTROL:
-  
+
       switch( SHORT1FROMMP( mp1))
          {
 
@@ -700,7 +899,7 @@ switch(msg)
                   // maintain active state of connect button
                   // activate if network is public
                   ENABLEWINDOW( hwnd, IDPBS_CONNECT,
-                                _isSelectedNetworkConnectable( hwnd, 
+                                _isSelectedNetworkConnectable( hwnd,
                                                                SHORT1FROMMP( mp1)));
                   break;
                }
@@ -757,14 +956,72 @@ switch(msg)
             break;
 
          case IDPBS_CONNECT:
-            // request SSID of selected entry
-            psdd->fConnect = _getSelectedNetwork( hwnd, IDCNR_SCANLIST,
-                                                  psdd->szSSID, sizeof( psdd->szSSID));
+            {
+                     PSSIDRECORDCORE psrec;
+                     ULONG          i;
+                     BOOL           fConnect = FALSE;
+                     BOOL           fError   = FALSE;
+                     PSCANPRFITEM   pspi;
 
-            if (psdd->fConnect)
-               WinDismissDlg( hwnd, LONGFROMMP( mp1));
-            else
+
+            // stop timer for refreshing the network list
+            STOP_REFRESHTIMER;
+
+            // request SSID of selected entry
+            psdd->ulAction = SCAN_ACTION_CONNECT_NONE;
+
+            do
+               {
+               // determine selected item
+               psrec = _getSelectedNetwork( hwnd, IDCNR_SCANLIST, &psdd->ulAction,
+                                            psdd->szSSID, sizeof( psdd->szSSID));
+               if (!psrec)
+                  {
+                  fError = TRUE;
+                  break;
+                  }
+
+               switch (psdd->ulAction)
+                  {
+                  default:
+                  case SCAN_ACTION_CONNECT_NONE:
+                     fError = TRUE;
+                     break;
+
+                  case SCAN_ACTION_CONNECT_PROFILE:
+                     if (psrec->ulProfileCount)
+                        {
+                        strcpy( psdd->szProfileName, psrec->szProfileList);
+                        fConnect = TRUE;
+                        }
+                     else
+                        {
+                        // let user select
+                        psdd->fProtected = psrec->fProtected;
+                        fConnect = (WinDlgBox( HWND_DESKTOP, hwnd, _SelectProfileDlgPageProc,
+                                               psdd->hmodResource, IDDLG_SELECTHOTSPOTPROFILE, psdd) == MBID_OK);
+                        }
+                     break;
+
+                  case SCAN_ACTION_CONNECT_HOTSPOT:
+                     // SSID is sufficient for this case
+                     fConnect = FALSE;
+                     break;
+                  }
+
+               } while (FALSE);
+
+            // handle errors
+            if (fError)
                WinAlarm( HWND_DESKTOP, WA_ERROR);
+
+            // let's connect
+            if (fConnect)
+               WinDismissDlg( hwnd, LONGFROMMP( mp1));
+
+            // restart timer for refreshing the network list
+            START_REFRESHTIMER;
+            }
             break;
 
          case IDPBS_REFRESH:
@@ -803,7 +1060,7 @@ switch(msg)
 
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
-     
+
 // --------------------------------------------------------------------------
 
 APIRET ScanStoreNetworkInformation( HFILE hfileDriver)
@@ -834,7 +1091,7 @@ do
    if (rc != NO_ERROR)
       break;
 
-    // don't use WRITEINITSTRING here, as we need to use 
+    // don't use WRITEINITSTRING here, as we need to use
     // a different application name
     WriteInitString( pszIniAppNameNetworks, szMacAddress, sid.szSSID);
 

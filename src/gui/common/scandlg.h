@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.h,v 1.2 2005-09-29 20:42:16 cla Exp $
+* $Id: scandlg.h,v 1.3 2005-11-23 21:03:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,15 +25,37 @@
 #define SCANDLG_H
 
 #include <profile.h>
+#include <legacyprf.h>
 
+/* structure to pass available profiles to scan dialog */
+typedef struct _SCANPRFITEM {
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         BOOL           fProtected;
+} SCANPRFITEM, *PSCANPRFITEM;
+
+/* structure to control the scan dialog */
 typedef struct _SCANDLGDATA {
          HPOINTER       hptrSysIcon;
          HMODULE        hmodResource;
-         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
-         BOOL           fConnect;
          PSZ            pszHelpLibrary;
          HFILE          hfileDriver;
+
+         ULONG          ulAction;
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         BOOL           fProtected;
+
+         ULONG          ulProfileItemCount;
+         PSCANPRFITEM   paspi;
 } SCANDLGDATA, *PSCANDLGDATA;
+
+
+/* values for SCANDLGDATA.ulAction */
+#define SCAN_ACTION_CONNECT_NONE    0x0000
+#define SCAN_ACTION_CONNECT_PROFILE 0x0001
+#define SCAN_ACTION_CONNECT_HOTSPOT 0x0002
+
 
 MRESULT EXPENTRY ScanDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2);
 APIRET ScanStoreNetworkInformation( HFILE hfileDriver);

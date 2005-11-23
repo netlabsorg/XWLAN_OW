@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.119 2005-11-21 20:33:31 cla Exp $
+* $Id: client.c,v 1.120 2005-11-23 21:03:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -1022,6 +1022,75 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+static ULONG _getProfileItemList( PSCANPRFITEM *ppaspi)
+{
+         ULONG          ulItemCount = 0;
+         PSCANPRFITEM   paspi = NULL;
+
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         PSZ            pszProfileList = NULL;
+         PSZ            pszEntry;
+         ULONG          ulListLen;
+         PSCANPRFITEM   pspi;
+         PROFILEDATA    pdTmp;
+
+do
+   {
+   // check parms
+   if (!ppaspi)
+      break;
+
+   // get list of profile
+   pszProfileList = ClientGetProfileList();
+   if (!pszProfileList)
+      break;
+
+   // get count of profiles
+   pszEntry = pszProfileList;
+   while (*pszEntry)
+      {
+      ulItemCount++;
+      pszEntry = NEXTSTR( pszEntry);
+      }
+
+   // get memory for items
+   ulListLen = ulItemCount * sizeof( SCANPRFITEM);
+   paspi = malloc( ulListLen);
+   if (!paspi)
+      break;
+   memset( paspi, 0, ulListLen);
+
+   // fill all entries
+   for (i = 0, pszEntry = pszProfileList, pspi = paspi;
+        i < ulItemCount;
+        i++, pszEntry = NEXTSTR( pszEntry), pspi++)
+      {
+      // load the profile
+      rc = LoadProfile( pszEntry, &pdTmp);
+      if (rc == NO_ERROR)
+         {
+         strcpy( pspi->szProfileName, pszEntry);
+         memset( pspi->szSSID, 0, sizeof( pspi->szSSID));
+         strncpy( pspi->szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+         pspi->fProtected = (pdTmp.ed.usEncType != WLAN_ENC_DISABLED);
+         }
+      }
+
+   // hand over result
+   *ppaspi = paspi;
+
+   } while (FALSE);
+
+// cleanup
+if (pszProfileList) free( pszProfileList);
+
+return ulItemCount;
+}
+
+// --------------------------------------------------------------------------
+
 static BOOL _activateNextProfile( PCLIENTDATA pcd, BOOL fAutomaticSelection)
 {
          BOOL           fResult = FALSE;
@@ -1048,7 +1117,7 @@ do
       strcpy( szStartingProfileName, pcd->pd.szProfileName);
    else
       {
-      // get the list of all profiles1
+      // get the list of all profiles
       pszList = ClientGetProfileList();
       if (!pszList)
          break;
@@ -2403,16 +2472,25 @@ switch (ulCommandId)
 
       memset( &sdd, 0, sizeof( sdd));
       strcpy( sdd.szSSID, pcd->szSSID);
-      sdd.hmodResource      = pcd->hmodResource;
-      sdd.pszHelpLibrary    = pcd->szHelpLibrary;
-      sdd.hptrSysIcon       = pcd->hptrSysIcon;
-      sdd.hfileDriver       = pcd->hfileDriver;
+      sdd.hmodResource       = pcd->hmodResource;
+      sdd.pszHelpLibrary     = pcd->szHelpLibrary;
+      sdd.hptrSysIcon        = pcd->hptrSysIcon;
+      sdd.hfileDriver        = pcd->hfileDriver;
+      sdd.ulProfileItemCount = _getProfileItemList( &sdd.paspi);
 
       WinDlgBox( HWND_DESKTOP, hwnd, ScanDlgProc, sdd.hmodResource, IDDLG_SCANHOTSPOT, &sdd);
 
       // if requested, connect to selected hotspot
-      if (sdd.fConnect)
-         _connectToHotspot( pcd, sdd.szSSID);
+      switch (sdd.ulAction)
+         {
+         case SCAN_ACTION_CONNECT_PROFILE:
+            _activateProfile( pcd, sdd.szProfileName, NULL);
+            break;
+
+         case SCAN_ACTION_CONNECT_HOTSPOT:
+            _connectToHotspot( pcd, sdd.szSSID);
+            break;
+         }
 
 #if 0
       // reconfigure the current connection

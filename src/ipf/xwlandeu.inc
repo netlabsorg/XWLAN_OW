@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.85 2005-11-21 21:01:16 cla Exp $
+.. $Id: xwlandeu.inc,v 1.86 2005-11-23 21:03:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -545,17 +545,27 @@ Nach erfolgreicher Erstellung des Profils wird dieses aktiviert.
 .an IDPNL_HOTSPOT_SCAN
 .res 152
 .
-Dieser Dialog zeigt alle îffentlichen und/oder privaten 
-Wireless LANs an, und erlaubt es, zu jeden der 
-îffentlichen ZugÑnge Verbindung aufzunehmen. Dazu drÅcken Sie
-die SchaltflÑche *[=IDT_IDPBS_CONNECT]*, wenn ein îffentliches
-bzw. ungeschÅtztes Wireless LAN in der Liste ausgewÑhlt ist,
-oder klicken Sie doppelt auf einen Eintrag fÅr ein îffentliches
-Wireless LAN.
-.
-Wenn Sie einen Zugangspunkt ausgewÑhlt ist, zu dem Ihr System 
-bereits verbunden ist bzw. zu dessen Netzwerk (SSID), ist die 
-SchaltflÑche *[=IDT_IDPBS_CONNECT]* deaktiviert.
+Dieser Dialog zeigt ZugÑnge zu îffentlichen und/oder privaten 
+Wireless LANs an, die sich in Reichweite befinden,
+und erlaubt es, zu îffentlichen Zugangspunkten (auch hostpots genannt)
+oder zu bekannten privaten Zugangspunkten Verbindung aufzunehmen.
+Hierbei kînnen fÅr ein Netzwerk auch mehrere Zugangspunkte angezeigt werden.
+
+Um Verbindung aufzunehmen, wÑhlen Sie ein Netzwerk bzw. Zugangspunkt
+in der Liste aus und drÅcken 
+Sie die SchaltflÑche *[=IDT_IDPBS_CONNECT]*
+oder klicken Sie doppelt auf einen Eintrag, wenn es sich um 
+.ul compact
+- ein îffentliches bzw. ungeschÅtztes Netzwerk handelt
+- ein privates Netzwerk handelt und eins oder mehrere
+  passende Verbindungsprofile existieren
+
+Die SchaltflÑche *[=IDT_IDPBS_CONNECT]* ist deaktiviert, wenn
+Sie ein Netzwerk auswÑhlen
+.ul compact
+- zu dem Ihr System bereits verbunden ist, inklusive aller EintrÑge 
+  mit dem gleichen Netzwerknamen (gleiche SSID)
+- welches verborgen ist
 
 Die Liste der Wireless LANs zeigt die folgenden Daten in Spalten 
 an:
@@ -600,15 +610,27 @@ an:
   Weil der Name des Netzwerkes wÑhrend der letzten Verbindung 
   mit diesem Zugangspunkt gespeichert wurde, kann er hier angezeigt werden.
 .el
-- [=IDT_IDSTR_TITLE_PROTECTED]
-= zeigt eine *1* an, wenn das Netzwerk geschÅtzt und damit privat ist,
-  und ene *0*, wenn das Netzwerk nicht geschÅtzt und damit îffentlich ist.
+- [=IDT_IDSTR_TITLE_PROFILES]
+= zeigt alle Verbindungsprofile an, die dem SSID und der Schutzeinstellung
+  des Netzwerks entsprechen
+- [=IDT_IDSTR_TITLE_ACCESSTYPE]
+= zeigt den Zugangstyp des Netzwerkes an, entweder
+  *[=IDT_IDSTR_ITEM_PUBLIC]* oder *[=IDT_IDSTR_ITEM_PRIVATE]*
 - [=IDT_IDSTR_TITLE_SIGNAL]
 = zeigt die SignalstÑrke in Prozent an
 - [=IDT_IDSTR_TITLE_CHANNEL]
 = zeigt den Kanal an, auf em der Zugangspunk des Netzwerks sendet.
 - [=IDT_IDSTR_TITLE_MACADDRESS]
 = zeigt die MAC-Adresse des Zugangspunktes an
+
+.. ----------------------------------------
+.5 Profil-Auswahl
+.. ----------------------------------------
+.an IDPNL_HOSTPOT_SELPROFILE
+.res 153
+.
+Dieser Dialog ermîglicht es, eines der Verbindungsprofile auszuwÑhlen, welche
+fÅr das ausgewÑhlte Netzwerk im [.IDPNL_HOTSPOT_SCAN Scan-Dialog] existieren
 
 .. ----------------------------------------
 .3 ein Verbindungsprofil editieren
@@ -1313,6 +1335,24 @@ _*Neu:*_
 - Installationsprogramme *instwgt.cmd* und *instexe.cmd* erweitert, sodass
   bei Installation geprÅft wird, on ggfs. vorhandene Informationen zu TCP/IP
   Bindungen veraltet sind
+- [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert
+.ul compact 
+  - Spalte *VeschlÅsselt* geÑndert
+    - Titel in *Zugangstyp*
+    - Werte von *0* oder *1* zu *privat* oder *îffentlich*
+  - Spalte *Passende Profile*
+  - wenn ein Netzwerk ausgewÑhlt wird, zu dem ein passendes Verbindungsprofil
+    bezgl. SSID und Zugangstyp existiert, wird dieses Profil ausgewÑhlt.
+    Wenn mehrere passende Profile, existieren, erscheint ein Dialog, in 
+    dem das gewÅnsche Profil ausgewÑhlt werden kann.
+
+_*Behobene Fehler:*_
+.ul
+- Absturz in [.IDPNL_HOTSPOT_SCAN Scan-Dialog] behoben
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_HOTSPOT_SCAN]: énderungen bzgl. Scan-Dialog hinzugefÅgt.
 
 .. ----------------------------------------
 .3 Version 2.01

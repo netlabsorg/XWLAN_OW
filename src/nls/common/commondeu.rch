@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.44 2005-11-21 19:18:52 cla Exp $
+* $Id: commondeu.rch,v 1.45 2005-11-23 21:03:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -188,6 +188,9 @@
 #define IDT_IDDLG_SCANHOTSPOT               "ZugÑnge suchen"
 #define IDT_IDTXT_NETSELECT                 "Zugangstyp auswÑhlen:"
 
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Profilauswahl"
+#define IDT_IDTXT_SELPROFILE                "Profil auswÑhlen fÅr Netzwerk:"
+
 // ---------------- dialog resource strings for status bitmap dialog
 
 #define IDT_IDDLG_STATUSBMP                 "Statussymbole"
@@ -320,11 +323,15 @@
 
 #define IDT_IDSTR_TITLE_TYPE                "Typ"
 #define IDT_IDSTR_TITLE_SSID                "Netzwerkname (SSID)"
-#define IDT_IDSTR_TITLE_PROTECTED           "VeschlÅsselt"
+#define IDT_IDSTR_TITLE_PROFILES            "Passende Profile"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Zugriffstyp"
 #define IDT_IDSTR_TITLE_SIGNAL              "Signal"
 #define IDT_IDSTR_TITLE_CHANNEL             "Kanal"
 #define IDT_IDSTR_TITLE_MACADDRESS          "MAC-Adresse"
+
 #define IDT_IDSTR_ITEM_HIDDEN               "<verborgen>"
+#define IDT_IDSTR_ITEM_PUBLIC               "îffentlich"
+#define IDT_IDSTR_ITEM_PRIVATE              "privat"
 
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle Netzwerke"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "ôffentliche Netzwerke"

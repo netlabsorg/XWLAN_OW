@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.88 2005-11-21 21:01:18 cla Exp $
+.. $Id: xwlaneng.inc,v 1.89 2005-11-23 21:03:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -531,16 +531,26 @@ The new profile will be activated after having been created successfully.
 .an IDPNL_HOTSPOT_SCAN
 .res 152
 .
-This dialog displays all all public and/or private
-wireless networks in range and allows to connect to 
-any public hotspot in range. For that, press the pushbutton
-*[=IDT_IDPBS_CONNECT]* when a public and thus unprotected
-Wireless LAN is selected, or double-click on a list 
-entry for a public Wireless LAN.
-.
-If you select an access point that your system is already connected to, 
-or to an access point of the same network (same SSID), the pushbutton
-*[=IDT_IDPBS_CONNECT]* is greyed out.
+This dialog displays all public and/or private access points
+of Wireless LANs in range and allows to connect to 
+either public access points (also called hotspots)
+or known private access points. For a network more than 
+one access point may exist.
+
+In order to connect, select a network/an access point in 
+the list and press the pushbutton *[=IDT_IDPBS_CONNECT]* or double-click on
+a network, if it is
+.ul compact
+- a public and thus unprotected network
+- a private and thus protected network for which one or more
+  matching connection profiles exist
+
+The pushbutton *[=IDT_IDPBS_CONNECT]* is deactivated if
+you select a network
+.ul compact
+- that your system is already connected to, including all entries
+  with the same network name (same SSID)
+- which is hidden
 
 The list of networks provide the following data in columns:
 .pl [=PARMLIST_PARMS]
@@ -582,15 +592,26 @@ The list of networks provide the following data in columns:
   Since the name was saved from your last connection to
   that access point, it can be displayed.
 .el
-- [=IDT_IDSTR_TITLE_PROTECTED]
-= displays a *1*, if the network is protected and this private, and a *0*,
-  if the network is not protected and public
+- [=IDT_IDSTR_TITLE_PROFILES]
+= displays all connection profiles matching the SSID and the privacy setting of the network
+- [=IDT_IDSTR_TITLE_ACCESSTYPE]
+= displays the access type of the network, either
+  *[=IDT_IDSTR_ITEM_PUBLIC]* or *[=IDT_IDSTR_ITEM_PRIVATE]*
 - [=IDT_IDSTR_TITLE_SIGNAL]
 = displays the signal strength in percent
 - [=IDT_IDSTR_TITLE_CHANNEL]
 = displays the channel on which the access point of the network sends
 - [=IDT_IDSTR_TITLE_MACADDRESS]
 = displays the MAC address of the access point
+
+.. ----------------------------------------
+.5 Profile selection
+.. ----------------------------------------
+.an IDPNL_HOSTPOT_SELPROFILE
+.res 153
+.
+This dialog allows you to select among the conection profiles, which exist
+for the wireless network being selected in the [.IDPNL_HOTSPOT_SCAN scan dialog].
 
 .. ----------------------------------------
 .3 Edit a connection profile
@@ -1272,6 +1293,24 @@ _*New:*_
 .ul
 - extended installation programms *instwgt.cmd* and *instexe.cmd*, so that 
   TCP/IP binding information is checked that may have been previously stored 
+- extended [.IDPNL_HOTSPOT_SCAN scan dialog]
+.ul compact 
+  - changed column *Protected*
+    - title to *Access type*
+    - items from *0* or *1* to *private* and *public*
+  - added column for *Matching Profiles*
+  - if a network is selected, which matches an existing connection profile
+    with its SSID and access type, this profile is activated. 
+    If more than one matching connection profile 
+    exists, a dialog comes up to select the profile to use
+
+_*Fixed:*_
+.ul
+- fixed trap in [.IDPNL_HOTSPOT_SCAN scan dialog]
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
 
 .. ----------------------------------------
 .3 Version 2.01
