@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.89 2005-11-24 23:33:21 cla Exp $
+.. $Id: xwlandeu.inc,v 1.90 2005-11-24 23:39:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -384,9 +384,9 @@ legt die Mausaktionen fÅr das Widget fest:
 = aktiviert oder deaktiviert den Funk
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
 = deaktiviert oder aktiviert die TCP/IP-Schnittstelle
-.
-  Dies ist hilfreich, wenn Sie zwischen der kabellosen und einer
-  kabelgebundenen Netzwerkschnittstelle umschalten mîchten.
+...
+..  Dies ist hilfreich, wenn Sie zwischen der kabellosen und einer
+..  kabelgebundenen Netzwerkschnittstelle umschalten mîchten.
 .el
 .. -----------------
 

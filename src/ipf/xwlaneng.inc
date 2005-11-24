@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.92 2005-11-24 23:33:23 cla Exp $
+.. $Id: xwlaneng.inc,v 1.93 2005-11-24 23:39:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -379,9 +379,9 @@ determines the mouse actions for the widget:
 = enable or disable the radio
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
 = disable or enable the TCP/IP interface
-.
-  This is useful when you want to switch between the wireless and 
-  a cabled network interface.
+...
+..  This is useful when you want to switch between the wireless and 
+..  a cabled network interface.
 .el
 .. -----------------
 
