@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.120 2005-11-23 21:03:21 cla Exp $
+* $Id: client.c,v 1.121 2005-11-24 23:33:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -2783,6 +2783,7 @@ return TRUE;
 BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
 {
          BOOL           fExit = FALSE;
+         ULONG          ulPostMsg;
 
 
 switch (ulCommandId)
@@ -2824,6 +2825,14 @@ switch (ulCommandId)
 
          case CLIENT_MB1DBL_ENABLERADIO:
             WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
+            break;
+
+         case CLIENT_MB1DBL_DISABLETCPIP:
+            if (pcd->fIpInterfaceConfigured)
+               ulPostMsg = IDMEN_IPCFG_UNCONFIG;
+            else
+               ulPostMsg = IDMEN_IPCFG_CONFIG;
+            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( ulPostMsg), 0);
             break;
 
          } // switch (pcd->pd.ulActionMB1DBL)

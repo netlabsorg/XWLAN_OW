@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.43 2005-11-23 21:03:32 cla Exp $
+* $Id: commoneng.rch,v 1.44 2005-11-24 23:33:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -262,6 +262,7 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Switch to next profile or start connection scan"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Switch to next profile"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Enable/disable radio"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Disable/enable TCP/IP interface"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Public hotspot>"
 

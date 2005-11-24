@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.27 2005-11-21 19:18:47 cla Exp $
+* $Id: common.rch,v 1.28 2005-11-24 23:33:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -266,6 +266,7 @@
 #define IDSTR_MB1DBL_NEXTPRFSCAN       0x4200
 #define IDSTR_MB1DBL_NEXTPRF           0x4201
 #define IDSTR_MB1DBL_ENABLERADIO       0x4202
+#define IDSTR_MB1DBL_DISABLETCPIP      0x4203
 
 #define IDSTR_HOTSPOT_PRFNAME          0x4300
 

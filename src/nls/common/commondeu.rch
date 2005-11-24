@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.45 2005-11-23 21:03:31 cla Exp $
+* $Id: commondeu.rch,v 1.46 2005-11-24 23:33:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -264,6 +264,7 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "N„chstes Profil w„hlen oder Verbindung suchen"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "N„chstes Profil w„hlen"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Funk aktivieren/deaktivieren"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "TCP/IP Schnittstelle deaktivieren/aktivieren"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<™ffentlicher Zugang>"
 

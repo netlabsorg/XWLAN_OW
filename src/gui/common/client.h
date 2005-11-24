@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.39 2005-10-11 19:34:31 cla Exp $
+* $Id: client.h,v 1.40 2005-11-24 23:33:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,7 +43,8 @@
 #define CLIENT_MB1DBL_NEXTPRFSCAN      0
 #define CLIENT_MB1DBL_NEXTPRF          1
 #define CLIENT_MB1DBL_ENABLERADIO      2
-#define CLIENT__MAX_MB1DBL CLIENT_MB1DBL_ENABLERADIO + 1
+#define CLIENT_MB1DBL_DISABLETCPIP     3
+#define CLIENT__MAX_MB1DBL CLIENT_MB1DBL_DISABLETCPIP + 1
 
 // ranges for spinbuttons
 #define RANGE_MIN_SCANINTERVAL  2

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.88 2005-11-23 21:46:58 cla Exp $
+.. $Id: xwlandeu.inc,v 1.89 2005-11-24 23:33:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -382,6 +382,11 @@ legt die Mausaktionen fÅr das Widget fest:
 = wechselt zum nÑchsten Verbindungsprofil
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
 = aktiviert oder deaktiviert den Funk
+- [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
+= deaktiviert oder aktiviert die TCP/IP-Schnittstelle
+.
+  Dies ist hilfreich, wenn Sie zwischen der kabellosen und einer
+  kabelgebundenen Netzwerkschnittstelle umschalten mîchten.
 .el
 .. -----------------
 
@@ -1327,11 +1332,21 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.... ----------------------------------------
-...3 Unverîffentlichte Version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Neu:*_
+.ul
+- neue [.IDPNL_PROPERTIES_PAGEMOUSE Aktion] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+  fÅr Maus-Doppelklick hinzugefÅgt
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: énderung bezgl. neuer Aktion
+  *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]* fÅr Maus-Doppelklick
+
 .. ----------------------------------------
 .3 Version 2.02
 .. ----------------------------------------

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.91 2005-11-23 21:47:01 cla Exp $
+.. $Id: xwlaneng.inc,v 1.92 2005-11-24 23:33:23 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -377,6 +377,11 @@ determines the mouse actions for the widget:
 = switch to the next connection profile.
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
 = enable or disable the radio
+- [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
+= disable or enable the TCP/IP interface
+.
+  This is useful when you want to switch between the wireless and 
+  a cabled network interface.
 .el
 .. -----------------
 
@@ -1287,11 +1292,21 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- new [.IDPNL_PROPERTIES_PAGEMOUSE action] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+  added for mouse double-click
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new action *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+  for mouse double-click
+
 .. ----------------------------------------
 .3 Version 2.02
 .. ----------------------------------------
