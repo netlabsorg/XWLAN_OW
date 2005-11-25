@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.dlg,v 1.26 2005-11-24 23:33:19 cla Exp $
+* $Id: common.dlg,v 1.27 2005-11-25 20:43:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,7 +79,7 @@
 DLGTEMPLATE IDDLG_SELECTPRF
 BEGIN
   DIALOG IDT_IDDLG_SELECTPRF, IDDLG_SELECTPRF, 0, 0, (165 + EXTRAWIDTH_SELECTPRF), 97,
-          FS_MOUSEALIGN | WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+          FS_MOUSEALIGN | WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR | FCF_CLOSEBUTTON
   PRESPARAMS PP_FONTNAMESIZE __APPFONT__
   BEGIN
     GROUPBOX            IDT_IDGRP_SELECTPRF,     IDGRP_SELECTPRF,         2,   5, 115, 91
