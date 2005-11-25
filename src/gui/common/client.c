@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.121 2005-11-24 23:33:15 cla Exp $
+* $Id: client.c,v 1.122 2005-11-25 20:26:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -908,6 +908,39 @@ do
    } while (FALSE);
 
 return;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _isIpInterfaceUsable( PCLIENTDATA pcd)
+{
+
+         BOOL           fResult = FALSE;
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+
+   switch (pcd->ulStatus)
+      {
+      default:
+         fResult = FALSE;
+         break;
+   
+      case WLAN_STATUS_CONNECTEDIBBS:
+      case WLAN_STATUS_CONNECTEDESS:
+      case WLAN_STATUS_CONNECTEDWDS:
+      case WLAN_STATUS_CONFIGURING:
+      case WLAN_STATUS_IPDISABLED:
+         fResult = TRUE;
+         break;
+      }
+
+   } while (FALSE);
+
+return fResult;
 }
 
 // --------------------------------------------------------------------------
@@ -2291,23 +2324,12 @@ if (fAccessMonitorData)
 // check if browser is available
 ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_LAUNCHBROWSER, IsDefaultBrowserConfigured());
 
-// allow access TCP/IP interface menu items
-switch (pcd->ulStatus)
-   {
-   default:
-      fIpInterfaceUsable = FALSE;
-      break;
+// allow access to TCP/IP interface menu items
+fIpInterfaceUsable = _isIpInterfaceUsable( pcd);
+if (fIpInterfaceUsable) 
+   fIpInterfaceUsable = fAccessMonitorData;
 
-   case WLAN_STATUS_CONNECTEDIBBS:
-   case WLAN_STATUS_CONNECTEDESS:
-   case WLAN_STATUS_CONNECTEDWDS:
-   case WLAN_STATUS_CONFIGURING:
-   case WLAN_STATUS_IPDISABLED:
-      fIpInterfaceUsable = fAccessMonitorData;
-      break;
-   }
-
-// turn on/off items o menu for TCP/IP interface
+// turn on/off items of menu for TCP/IP interface
 if (fIpInterfaceUsable)
    {
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, TRUE);
@@ -2828,6 +2850,11 @@ switch (ulCommandId)
             break;
 
          case CLIENT_MB1DBL_DISABLETCPIP:
+            if (!_isIpInterfaceUsable( pcd))
+               {
+               WinAlarm( HWND_DESKTOP, WA_ERROR);
+               break;
+               }
             if (pcd->fIpInterfaceConfigured)
                ulPostMsg = IDMEN_IPCFG_UNCONFIG;
             else
