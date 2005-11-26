@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.90 2005-11-24 23:39:29 cla Exp $
+.. $Id: xwlandeu.inc,v 1.91 2005-11-26 19:24:26 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1297,27 +1297,6 @@ ZusÑzlich kann das Fenster des alleinstehenden Programms
 mit Mausknopf Eins verschoben werden.
 
 .. ----------------------------------------
-.3 KompatibilitÑt mit WifiState
-.. ----------------------------------------
-.an IDPNL_WIFISTATE
-.
-Mit der aktuellen Version des [=TITLE]s werden Verbindungsprofile nicht mehr auf die gleiche Art
-und Weise gespeichert, wie das die Ñltere Anwendung *WifiState* macht.
-
-Auf der anderen Seite kînnen Verbindungsprofile, die von der Version 1.02 des [=TITLE]
-exportiert wurden, von der aktuellen Version importiert werden. Daher kînnen Verbindungsprofile
-von *WifiState* in die akutelle Version des [=TITLE] wie folgt Åbertragen werden:
-.ol
-- exportieren Sie alle benîtigten Verbindungsprofile mit dem[=TITLE] V1.02, entweder mit
-  der *XCenter* Widget Version oder dem alleinstehenden Programm, wobei Sie jedes der
-  Verbindungsprofile in eine eigene Datei namens ***.wlp* speichern.
-.
-  Stellen Sie sicher, dass zu diesem Zeitpunkt weder eine Instanz von *WifiState* noch 
-  eine Instanz des [=TITLE] aktiv ist.
-- starten Sie die aktuelle Version des [=TITLE] und importieren Sie alle zuvor exportierten
-  Verbindungsprofile.
-
-.. ----------------------------------------
 .2 EinschÑnkungen
 .. ----------------------------------------
 .an IDPNL_LIMITATIONS
@@ -1341,6 +1320,8 @@ _*Neu:*_
 .ul
 - neue [.IDPNL_PROPERTIES_PAGEMOUSE Aktion] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
   fÅr Maus-Doppelklick hinzugefÅgt
+- Code entfernt, um Verbindungsprofile alten Formats importieren zu kînnen, die von
+  [=TITLE] V1.02 exportiert wurden.
 
 _*Online-Hilfe:*_
 .ul compact
@@ -1630,7 +1611,7 @@ _*Neu:*_
 - der [=TITLE] kann nun mehr als vier Verbindungsprofile speichern.
 .at fc=red
   Die von [=TITLE] gelesenen und gespeicherten Verbindungsprofile sind damit nicht mehr
-  [.IDPNL_WIFISTATE abwÑrtskompatibel] zu denen der Ñlteren Anwendung *WifiState*, 
+  abwÑrtskompatibel zu denen der Ñlteren Anwendung *WifiState*, 
   das Teil von einigen Einheitentreiberpaketen fÅr Wireless LAN ist.
 .at
 - der [=TITLE] fÅhrt DHCP-Konfigurationen nur dann aus, wenn die TCP/IP-Schnittstelle

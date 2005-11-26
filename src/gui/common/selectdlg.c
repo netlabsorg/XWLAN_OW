@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.15 2005-10-05 20:44:20 cla Exp $
+* $Id: selectdlg.c,v 1.16 2005-11-26 19:24:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -450,8 +450,6 @@ switch(msg)
                      FILEDLG        fd;
                      CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
                      ULONG          ulItem;
-                     BOOL           fIsLegacyProfile = FALSE;
-                     LEGACYPRFDATA  lpd;
                      PROFILEDATA    pd;
 
             // launch dialog
@@ -471,23 +469,9 @@ switch(msg)
                strcpy( psdd->szProfilePath, fd.szFullFile);
                strcpy( strrchr( psdd->szProfilePath, '\\'), "");
 
-               // load profile
-               fIsLegacyProfile = IsLegacyProfileFile( fd.szFullFile);
-               if (fIsLegacyProfile)
-                  rc = LoadExtLegacyProfile( fd.szFullFile, &lpd);
-               else
-                  rc = ImportProfile( fd.szFullFile, szProfileName, sizeof( szProfileName));
+               rc = ImportProfile( fd.szFullFile, szProfileName, sizeof( szProfileName));
                if (rc == NO_ERROR)
                   {
-                  // store legacy profile
-                  if (fIsLegacyProfile)
-                     {
-                     ConvertLegacyProfile( &pd, &lpd);
-                     strcpy( szProfileName, pd.nd.szProfileName);
-                     GetUniqueProfileName( &pd);
-                     SaveProfile( szProfileName, &pd);
-                     }
-
                   // add new item and select it
                   ulItem = INSERTITEM_S( hwnd, IDLBX_SELECTPROFILE, szProfileName);
                   SETSELECTION(hwnd, IDLBX_SELECTPROFILE, ulItem);

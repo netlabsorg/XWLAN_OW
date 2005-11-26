@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.8 2005-11-21 19:18:46 cla Exp $
+* $Id: common.h,v 1.9 2005-11-26 19:24:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,7 +34,6 @@
 #include <init.h>
 #include <pmhelper.h>
 #include <profile.h>
-#include <legacyprf.h>
 #include <selectdlg.h>
 #include <profiledlg.h>
 #include <propertiesdlg.h>

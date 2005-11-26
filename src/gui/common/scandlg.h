@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.h,v 1.3 2005-11-23 21:03:26 cla Exp $
+* $Id: scandlg.h,v 1.4 2005-11-26 19:24:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,7 +25,6 @@
 #define SCANDLG_H
 
 #include <profile.h>
-#include <legacyprf.h>
 
 /* structure to pass available profiles to scan dialog */
 typedef struct _SCANPRFITEM {

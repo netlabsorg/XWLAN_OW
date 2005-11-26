@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.14 2005-09-07 20:37:10 cla Exp $
+* $Id: profile.c,v 1.15 2005-11-26 19:24:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -449,39 +449,6 @@ do
 
    // hand over new name
    strcpy( ppd->nd.szProfileName, szProfileName);
-
-   } while (FALSE);
-
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET ConvertLegacyProfile( PPROFILEDATA ppd, PLEGACYPRFDATA plpd)
-{
-         APIRET         rc = NO_ERROR;
-
-do
-   {
-   // check parms
-   if ((!ppd) ||
-       (!plpd))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // init all vars to defaults
-   memset( ppd, 0, sizeof( PROFILEDATA));
-   ppd->ulVersion        = VERSION_PROFILEDATA;
-
-#define DATACOPY(data) memcpy( &ppd->data, &plpd->data, sizeof( plpd->data))
-
-   DATACOPY( nd);
-   DATACOPY( ed);
-   DATACOPY( cd);
-   DATACOPY( cfgd);
-   DATACOPY( tcd);
 
    } while (FALSE);
 

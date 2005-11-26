@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.11 2005-10-01 21:16:57 cla Exp $
+* $Id: profile.h,v 1.12 2005-11-26 19:24:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,16 +25,28 @@
 #define PROFILE_H
 
 #include <drvapi.h>
-#include <legacyprf.h>
+
+/* profile data structure */
+#define PROFILE_NAME_MAXLEN 31
+typedef struct _NAMEDATA {
+         USHORT         usProfileNo;
+         CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+} NAMEDATA, *PNAMEDATA;
+
+/* additional GUI control data */
+typedef struct _CONFIGDATA {
+         BOOL           fIncludeInAutoScan;
+         ULONG          ulKeyGenerator;
+} CONFIGDATA, *PCONFIGDATA;
 
 /* structure to combine all profile data */
 #define VERSION_PROFILEDATA   0x1000
 typedef struct _PROFILEDATA {
          ULONG          ulVersion;
-         NAMEDATA       nd;         /* legacyprf.h */
+         NAMEDATA       nd;         /* this header */
          CONNECTIONDATA cd;         /* drvaccess.h */
          ENCRYPTIONDATA ed;         /* drvaccess.h */
-         CONFIGDATA     cfgd;       /* legacyprf.h */
+         CONFIGDATA     cfgd;       /* this header */
          TCPCFGDATA     tcd;        /*  drvtcp.h   */
 } PROFILEDATA, *PPROFILEDATA;
 
@@ -52,7 +64,6 @@ APIRET ExportProfile( PSZ pszProfileName, PSZ pszFilename);
 APIRET ImportProfile( PSZ pszFilename, PSZ pszBuffer, ULONG ulBufLen);
 
 APIRET GetUniqueProfileName( PPROFILEDATA ppd);
-APIRET ConvertLegacyProfile( PPROFILEDATA ppd, PLEGACYPRFDATA plpd);
 
 ULONG CopyProfileDialog( HWND hwndOwner, HWND hwndParent, HMODULE hmodResource,
                          PSZ pszHelpLibrary, HPOINTER hptrSysIcon,

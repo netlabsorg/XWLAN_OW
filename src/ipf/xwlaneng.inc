@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.93 2005-11-24 23:39:31 cla Exp $
+.. $Id: xwlaneng.inc,v 1.94 2005-11-26 19:24:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1257,27 +1257,6 @@ In addition to that the window of the standalone program
 can be moved with mouse button one.
 
 .. ----------------------------------------
-.3 Compatibility with WifiState
-.. ----------------------------------------
-.an IDPNL_WIFISTATE
-.
-With the current version of the [=TITLE], connection profiles are not anylonger read and stored
-the way as the older application *WifiState* did.
-
-On the other hand connection profiles exported by the version 1.02 of the [=TITLE] can be imported
-by the current version. As a result the connection profiles of *WifiState* can be moved to the current
-version of [=TITLE] as follows:
-.ol
-- export all required connection profiles by the [=TITLE] V1.02, either by the *XCenter* widget
-  version or the standalone executable, where you store each connection profile into
-  a different file named ***.wlp*.
-.
-  Make sure that neither any instance of *WifiState* nor any other
-  instance of the [=TITLE] is active at that time.
-- launch the current version of the [=TITLE] and import from all previously exported
-  connection profiles.
-
-.. ----------------------------------------
 .2 Limitations
 .. ----------------------------------------
 .an IDPNL_LIMITATIONS
@@ -1301,6 +1280,8 @@ _*New:*_
 .ul
 - new [.IDPNL_PROPERTIES_PAGEMOUSE action] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
   added for mouse double-click
+- removed code to import connection profiles of an old format, previously exported
+  by [=TITLE] V1.02.
 
 _*Online Help:*_
 .ul compact
@@ -1572,7 +1553,7 @@ _*New:*_
 - the [=TITLE] now can handle more than four connection profiles.
 .at fc=red
   Connection profiles read and stored with the [=TITLE] therefore are not anylonger
-  [.IDPNL_WIFISTATE downwards compatible] to those of the older application *WifiState*,
+  downwards compatible to those of the older application *WifiState*,
   being part of some Wireless LAN driver packages.
 .at
 - the [=TITLE] executes DHCP configuration only if the TCP/IP interface does
