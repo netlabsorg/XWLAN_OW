@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.15 2005-11-26 19:24:23 cla Exp $
+* $Id: profile.c,v 1.16 2005-11-27 01:44:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,10 +36,11 @@
 #include <drvapi.h>
 
 // define INI application used by this module
-#define INI_APPNAME "Wireless LAN Monitor:Profiles"
+#define INI_APPNAME "Wireless LAN Monitor:StreamProfiles"
 
 // headers of GUI lib
 #include <common.h>
+#include <profile1000.h>
 
 #define __MODULE__ __APPNAME__ " Profile"            // macros
 #include "macros.h"
@@ -51,74 +52,333 @@ typedef struct _COPYPRFDLG {
    CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } COPYPRFDLG, *PCOPYPRFDLG;
 
+
+/* stream profile definitions */
+#define SIG_STREAMPROFILE   0x4E414C57
+
+typedef struct _VALUE {
+   ULONG          ulValueId;
+   ULONG          ulValueLen;
+   ULONG          ulValue;   /* this member can also be start of string, binary data etc */
+} VALUE, *PVALUE;
+
+typedef struct _STREAMPROFILE {
+   ULONG          ulSize;
+   ULONG          ulSig;
+   VALUE          av[1];
+} STREAMPROFILE, *PSTREAMPROFILE;
+
+#define PNEXTVALUE(pv)  ((PVALUE) ((PBYTE)pv + FIELDOFFSET( VALUE, ulValue) + pv->ulValueLen))
+#define PEXITVALUE(psp) ((PVALUE) ((PBYTE)psp + psp->ulSize))
+
+/* stream profile value identifiers */
+#define SPID_GLOBAL_CRC1000PROFILE                    0x01000
+
+#define SPID_NAMEDATA_PROFILENAME                     0x01100
+
+#define SPID_CONNECTIONDATA_CONNECTIONTYPE            0x01201
+#define SPID_CONNECTIONDATA_CREATENETWORK             0x01202
+#define SPID_CONNECTIONDATA_SSID                      0x01203
+
+#define SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE            0x01300
+#define SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED        0x01301
+#define SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE         0x01302
+#define SPID_ENCRYPTIONDATA_TRANSMITKEY               0x01303
+#define SPID_ENCRYPTIONDATA_KEYDATA                   0x01304
+#define SPID_ENCRYPTIONDATA_KEYTYPE                   0x01305
+
+#define SPID_CONFIGDATA_AUTOSCAN                      0x01400
+#define SPID_CONFIGDATA_KEYGENERATOR                  0x01401
+
+#define SPID_TCPCFGDATA_CFGTYPE                       0x01500
+#define SPID_TCPCFGDATA_IPADDRESS                     0x01501
+#define SPID_TCPCFGDATA_NETMASK                       0x01502
+#define SPID_TCPCFGDATA_USEGATEWAY                    0x01503
+#define SPID_TCPCFGDATA_GATEWAYADDRESS                0x01504
+#define SPID_TCPCFGDATA_USE_NAMESERVER                0x01505
+#define SPID_TCPCFGDATA_NAMESERVERADDRESS             0x01506
+#define SPID_TCPCFGDATA_DOMAIN                        0x01507
+
+
+
+//  // --------------------------------------------------------------------------
+//  
+//  static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen, 
+//                                   PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
+//  {
+//  memset( pszBuffer, 0, ulBuflen);
+//  WLanDecodeWepKey( pszBuffer, ulBuflen, pbKey, usEncType, usKeyType);
+//  }
+//  
+//  // -----------------------------------
+//  
+//  static VOID _dumpBinProfile( PSZ pszTitle, ULONG ulCrc, PPROFILEDATA_1000 ppd1000)
+//  {
+//           ULONG          i;
+//           CHAR           szKey[WLAN_KEY_COUNT][ WLAN_KEYSTRING_MAXLEN + 1];
+//  
+//  if (ppd1000)
+//     {
+//  
+//     // determine
+//     for (i = 0; i < WLAN_KEY_COUNT; i++)
+//        {
+//        if (ppd1000->ed1000.usEncType)
+//           _decodeAndSetWepKey( szKey[ i], sizeof( szKey[ i]),
+//                                ppd1000->ed1000.auchKey[ i],
+//                                ppd1000->ed1000.usEncType,
+//                                ppd1000->ed1000.auchKeyType[ i]);
+//        else
+//           strcpy(  szKey[ i], "<not set>");
+//        }
+//  
+//     printf( "=========================================================== \n"
+//             "%s \n"
+//             "crc: 0x%08x \n"
+//             "ulVersion 0x%08x \n"
+//             "nd1000.usProfileNo %u \n"
+//             "nd1000.szProfileName %s \n"
+//             "cd1000.usConnType %u \n"
+//             "cd1000.usCreateNetwork %u \n"
+//             "cd1000.auchNetworkName %s \n"
+//             "cd1000.usNameLength %u   \n"
+//             "ed1000.usEncType %u          \n"
+//             "ed1000.usExcludeUnencrypted %u \n"
+//             "ed1000.usAuthType %u \n"
+//             "ed1000.usTransmitKey %u      \n"
+//             "ed1000.auchKey 0 %s \n"
+//             "ed1000.auchKey 2 %s \n"
+//             "ed1000.auchKey 3 %s \n"
+//             "ed1000.auchKey 4 %s \n"
+//             "ed1000.auchKeyType 0 %u \n"
+//             "ed1000.auchKeyType 1 %u \n"
+//             "ed1000.auchKeyType 2 %u \n"
+//             "ed1000.auchKeyType 3 %u \n"
+//             "cfgd1000.fIncludeInAutoScan %u \n"
+//             "cfgd1000.ulKeyGenerator %u \n"
+//             "tcd1000.ulCfgType %u \n"
+//             "tcd1000.ulIpAddress 0x%08x \n"
+//             "tcd1000.ulNetmask 0x%08x \n"
+//             "tcd1000.fCfgGateway %u \n"
+//             "tcd1000.ulGatewayAddress 0x%08x \n"
+//             "tcd1000.fCfgNameserver %u  \n"
+//             "tcd1000.ulNameserverAddress 0x%08x \n"
+//             "tcd1000.szDomainName %s \n",
+//             pszTitle,
+//             ulCrc,
+//             ppd1000->ulVersion,
+//             ppd1000->nd1000.usProfileNo,
+//             ppd1000->nd1000.szProfileName,
+//             ppd1000->cd1000.usConnType,
+//             ppd1000->cd1000.usCreateNetwork,
+//             ppd1000->cd1000.auchNetworkName,
+//             ppd1000->cd1000.usNameLength,
+//             ppd1000->ed1000.usEncType,
+//             ppd1000->ed1000.usExcludeUnencrypted,
+//             ppd1000->ed1000.usAuthType,
+//             ppd1000->ed1000.usTransmitKey,
+//             szKey[ 0],
+//             szKey[ 1],
+//             szKey[ 2],
+//             szKey[ 3],
+//             ppd1000->ed1000.auchKeyType [0],
+//             ppd1000->ed1000.auchKeyType [1],
+//             ppd1000->ed1000.auchKeyType [2],
+//             ppd1000->ed1000.auchKeyType [3],
+//             ppd1000->cfgd1000.fIncludeInAutoScan,
+//             ppd1000->cfgd1000.ulKeyGenerator,
+//             ppd1000->tcd1000.ulCfgType,
+//             ppd1000->tcd1000.ulIpAddress,
+//             ppd1000->tcd1000.ulNetmask,
+//             ppd1000->tcd1000.fCfgGateway,
+//             ppd1000->tcd1000.ulGatewayAddress,
+//             ppd1000->tcd1000.fCfgNameserver,
+//             ppd1000->tcd1000.ulNameserverAddress,
+//             ppd1000->tcd1000.szDomainName);
+//     }
+//  
+//  return;
+//  }
+//  
+
 // --------------------------------------------------------------------------
 
-APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          ulVersionNumber;
+#define PEEKSTR(pv,v) _peekValue( pv, &v, sizeof( v), FALSE)
+#define PEEKVAL(pv,v) _peekValue( pv, &v, sizeof( v), TRUE)
+#define PEEKBIN(pv,v) _peekValue( pv, &v, sizeof( v), TRUE)
 
+static BOOL _peekValue( PVALUE pv, PVOID pvValue, ULONG ulValueMaxLen, BOOL fForceLen)
+{
+         BOOL           fResult = FALSE;
+         BOOL           fValueLenValid;
 do
    {
    // check parms
-   if (!ppd)
-      {
-      rc = ERROR_INVALID_PARAMETER;
+   if ((!pv)  ||
+       (!pvValue) ||
+       (!ulValueMaxLen))
       break;
-      }
 
-   // init all vars to defaults
-   memset( ppd, 0, sizeof( PROFILEDATA));
-   ppd->ulVersion        = VERSION_PROFILEDATA;
-   ppd->ed.usEncType     = WLAN_ENC_DISABLED;
-   ppd->ed.usTransmitKey = 1;
-   ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
-
-   // if no profilename given, return "built-in" profile
-   // to detect a hospot with DHCP
-   if ((!pszProfileName) ||
-       (!*pszProfileName))
-      {
-      memset( &ppd->tcd, 0, sizeof( ppd->tcd));
-      ppd->tcd.ulCfgType = WLAN_TCPCFG_DHCP;
+   // check size
+   fValueLenValid = (fForceLen) ?
+                       (ulValueMaxLen == pv->ulValueLen) :
+                       (ulValueMaxLen >= pv->ulValueLen);
+   if (!fValueLenValid)
       break;
-      }
 
-   // check version number
-   if (!READINITDATA( pszProfileName, ulVersionNumber))
-      {
-      rc = ERROR_FILE_NOT_FOUND;
-      break;
-      }
-   // load data if version number matches
-   if (VERSION_PROFILEDATA == ulVersionNumber);
-      {
-      // load
-      if (!READINITDATAPV( pszProfileName, ppd, sizeof( PROFILEDATA)))
-         {
-         rc = ERROR_FILE_NOT_FOUND;
-         break;
-         }
-      }
+   // hand over value
+   if (!fForceLen)
+      memset( pvValue, 0, ulValueMaxLen);
+   memcpy( pvValue, &pv->ulValue, pv->ulValueLen);
 
+   // done
+   fResult = TRUE;
 
    } while (FALSE);
 
-
-if (ppd)
-   {
-   // overwrite some values (currently not yet used by genprism)
-   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
-   }
-return rc;
+return fResult;
 }
 
 // --------------------------------------------------------------------------
 
-APIRET SaveProfile( PSZ pszProfileName, PPROFILEDATA ppd)
+#define ADDSTR(pv,i,v) _addValue( pv, i, &v, strlen( v) + 1)
+#define ADDVAL(pv,i,v) _addValue( pv, i, &v, sizeof( v))
+#define ADDBIN(pv,i,v) _addValue( pv, i, &v, sizeof( v))
+
+static PVALUE _addValue( PVALUE pv, ULONG ulValueId, PVOID pvValue, ULONG ulValueLen)
+{
+         PVALUE         pvResult = pv;
+
+do
+   {
+   // check parms
+   if ((!pv)  ||
+       (!pvValue))
+      break;
+
+   // add value
+   pv->ulValueId = ulValueId;
+   pv->ulValueLen = ulValueLen;
+   memcpy( &pv->ulValue, pvValue, pv->ulValueLen);
+
+   // return pointer to next value item
+   pvResult = PNEXTVALUE( pv);
+
+   } while (FALSE);
+
+return pvResult;
+}
+
+// --------------------------------------------------------------------------
+
+static PSTREAMPROFILE _readBinaryData( HINI hini, PSZ pszProfileName)
+{
+         PSTREAMPROFILE psp = NULL;
+         BOOL           fError = FALSE;
+         ULONG          ulSize = 0;
+
+do
+   {
+   // check parm
+   if ((!pszProfileName) ||
+       (!*pszProfileName))
+      break;
+
+   // get size of list
+   ulSize = QueryExtInitDataSize( hini, INI_APPNAME, pszProfileName);
+   if (!ulSize)
+      break;
+
+   // get memory
+   psp = malloc( ulSize);
+   if (!psp)
+      break;
+
+   // read data
+   fError = (!ReadExtInitData( hini, INI_APPNAME, pszProfileName, psp, ulSize, FALSE));
+   if (fError)
+      break;
+
+   // check size
+   if (psp->ulSize != ulSize)
+      {
+      fError = TRUE;
+      break;
+      }
+
+   // check signature
+   if (psp->ulSig != SIG_STREAMPROFILE)
+      {
+      fError = TRUE;
+      break;
+      }
+
+   } while (FALSE);
+
+if (fError)
+   {
+   free( psp);
+   psp = NULL;
+   }
+return psp;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _convertToBinProfile( PPROFILEDATA_1000 ppd1000, PPROFILEDATA ppd)
+{
+
+do
+   {
+   if ((!ppd1000) ||
+       (!ppd))
+      break;
+
+   // prepare binary block profile
+   memset( ppd1000, 0, sizeof( PROFILEDATA_1000));
+
+   // handle NAMEDATA
+   strcpy( ppd1000->nd1000.szProfileName, ppd->nd.szProfileName);
+
+   // handle CONNECTIONDATA - will not change, so copy blockwise
+   memcpy( &ppd1000->cd1000, &ppd->cd, sizeof( ppd1000->cd1000));
+
+   // handle ENCRYPTIONDATA - will not change, so copy blockwise
+   memcpy( &ppd1000->ed1000, &ppd->ed, sizeof( ppd1000->ed1000));
+
+   // handle CONFIGDATA
+   ppd1000->cfgd1000.fIncludeInAutoScan  = ppd->cfgd.fIncludeInAutoScan;
+   ppd1000->cfgd1000.ulKeyGenerator      = ppd->cfgd.ulKeyGenerator;
+
+   // handle TCPCFGDATA
+   ppd1000->tcd1000.ulCfgType            = ppd->tcd.ulCfgType;
+   ppd1000->tcd1000.ulIpAddress          = ppd->tcd.ulIpAddress;
+   ppd1000->tcd1000.ulNetmask            = ppd->tcd.ulNetmask;
+   ppd1000->tcd1000.fCfgGateway          = ppd->tcd.fCfgGateway;
+   ppd1000->tcd1000.ulGatewayAddress     = ppd->tcd.ulGatewayAddress;
+   ppd1000->tcd1000.fCfgNameserver       = ppd->tcd.fCfgNameserver;
+   ppd1000->tcd1000.ulNameserverAddress  = ppd->tcd.ulNameserverAddress;
+   strcpy( ppd1000->tcd1000.szDomainName, ppd->tcd.szDomainName);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _writeProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd)
 {
          APIRET         rc = NO_ERROR;
+
+         PROFILEDATA_1000 pd1000;
+         ULONG          ulOldProfileCrc = -1;
+
+         PSTREAMPROFILE psp = NULL;
+         ULONG          ulMaxProfileSize;
+         PVALUE         pv;
+
+         CHAR           szSSID[ WLAN_NETNAME_MAXLEN + 1];
 
 do
    {
@@ -131,15 +391,73 @@ do
       break;
       }
 
-   // patch number (for new profiles)
-   ppd->ulVersion = VERSION_PROFILEDATA;
+   // get memory for stream profile - just overdo the size a bit for safety
+   ulMaxProfileSize = 2 * sizeof( PROFILEDATA);
+   psp = malloc( ulMaxProfileSize);
+   if (!psp)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( psp, 0, ulMaxProfileSize);
 
    // overwrite some values (currently not yet used by genprism)
    ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
    ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
 
+   // -------------------- write binary block profile
+
+   // write data
+   _convertToBinProfile( &pd1000, ppd);
+   rc = SaveProfile1000( pszProfileName, &pd1000);
+
+   // calculate CRC - after saving it (version nmber gets set!)
+   WtkCalcMemCRC32( &pd1000, sizeof( PROFILEDATA_1000), &ulOldProfileCrc);
+
+// _dumpBinProfile( "saved bin profile", ulOldProfileCrc, &pd1000);
+
+   // -------------------- write stream profile
+
+   // prepare some data
+   memset( szSSID, 0, sizeof( szSSID));
+   memcpy( szSSID, ppd->cd.auchNetworkName, ppd->cd.usNameLength);
+
+   // start at root and add all values
+   pv = psp->av;
+
+   pv = ADDVAL( pv,  SPID_GLOBAL_CRC1000PROFILE,             ulOldProfileCrc);
+
+   pv = ADDSTR( pv,  SPID_NAMEDATA_PROFILENAME,              ppd->nd.szProfileName);
+
+   pv = ADDVAL( pv,  SPID_CONNECTIONDATA_CONNECTIONTYPE,     ppd->cd.usConnType);
+   pv = ADDVAL( pv,  SPID_CONNECTIONDATA_CREATENETWORK,      ppd->cd.usCreateNetwork);
+   pv = ADDSTR( pv,  SPID_CONNECTIONDATA_SSID,               szSSID);
+
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE,     ppd->ed.usEncType);
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED, ppd->ed.usExcludeUnencrypted);
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE,  ppd->ed.usAuthType);
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_TRANSMITKEY,        ppd->ed.usTransmitKey);
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_KEYDATA,            ppd->ed.auchKey);
+   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_KEYTYPE,            ppd->ed.auchKeyType);
+
+   pv = ADDVAL( pv,  SPID_CONFIGDATA_AUTOSCAN,               ppd->cfgd.fIncludeInAutoScan);
+   pv = ADDVAL( pv,  SPID_CONFIGDATA_KEYGENERATOR,           ppd->cfgd.ulKeyGenerator);
+
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_CFGTYPE,                ppd->tcd.ulCfgType);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_IPADDRESS,              ppd->tcd.ulIpAddress);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_NETMASK,                ppd->tcd.ulNetmask);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_USEGATEWAY,             ppd->tcd.fCfgGateway);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_GATEWAYADDRESS,         ppd->tcd.ulGatewayAddress);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_USE_NAMESERVER,         ppd->tcd.fCfgNameserver);
+   pv = ADDVAL( pv,  SPID_TCPCFGDATA_NAMESERVERADDRESS,      ppd->tcd.ulNameserverAddress);
+   pv = ADDSTR( pv,  SPID_TCPCFGDATA_DOMAIN,                 ppd->tcd.szDomainName);
+
+   // write stream profile
+   psp->ulSize = (PBYTE) pv - (PBYTE) psp;
+   psp->ulSig  = SIG_STREAMPROFILE;
+
    // save data
-   if (!WRITEINITDATAP( pszProfileName, ppd, sizeof( PROFILEDATA)))
+   if (!WriteExtInitData( hini, INI_APPNAME, pszProfileName, psp, psp->ulSize))
       {
       rc = LASTERROR;
       break;
@@ -147,7 +465,268 @@ do
 
    } while (FALSE);
 
+// cleanup
+if (psp) free( psp);
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _readProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fProfileAvailable = FALSE;
+
+         PROFILEDATA_1000 pd1000;
+         ULONG          ulOldProfileCrc = -1;
+         ULONG          ulOldProfileCrcCheck = -1;
+
+         PSTREAMPROFILE psp;
+         PVALUE         pv;
+         PVALUE         pvRoot;
+         PVALUE         pvExit;
+         BOOL           fValueValid;
+         CHAR           szSSID[ WLAN_NETNAME_MAXLEN + 1];
+
+do
+   {
+   // check parms
+   if (!ppd)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // init all vars to defaults
+   memset( ppd, 0, sizeof( PROFILEDATA));
+
+   // if no profilename given, return "built-in" profile
+   // to detect a hospot with DHCP
+   if ((!pszProfileName) ||
+       (!*pszProfileName))
+      {
+      memset( &ppd->tcd, 0, sizeof( ppd->tcd));
+      ppd->tcd.ulCfgType = WLAN_TCPCFG_DHCP;
+      fProfileAvailable  = TRUE;
+      break;
+      }
+
+   // set some defaults
+   ppd->ed.usEncType     = WLAN_ENC_DISABLED;
+   ppd->ed.usTransmitKey = 1;
+   ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+
+   // --------------------
+
+   // first read
+   psp = _readBinaryData( hini, pszProfileName);
+   if (psp)
+      {
+
+      // loop all vars
+      pvRoot = psp->av;
+      pv     = pvRoot;
+      pvExit = PEXITVALUE( psp);
+
+      while ((pv >= pvRoot) && (pv <= pvExit))
+         {
+
+         fValueValid = TRUE;
+
+         switch (pv->ulValueId)
+            {
+            /* ==== global values ==== */
+
+            case SPID_GLOBAL_CRC1000PROFILE:
+               fValueValid  = PEEKVAL( pv, ulOldProfileCrcCheck);
+               break;
+
+            /* ==== NAMEDATA values ==== */
+
+            case SPID_NAMEDATA_PROFILENAME:
+               fValueValid  = PEEKSTR( pv, ppd->nd.szProfileName);
+               break;
+
+            /* ==== CONNECTIONDATA values ==== */
+
+            case SPID_CONNECTIONDATA_CONNECTIONTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->cd.usConnType);
+               break;
+
+            case SPID_CONNECTIONDATA_CREATENETWORK:
+               fValueValid  = PEEKVAL( pv, ppd->cd.usCreateNetwork);
+               break;
+
+            case SPID_CONNECTIONDATA_SSID:
+               fValueValid = PEEKSTR( pv, szSSID);
+               memset( ppd->cd.auchNetworkName, 0, sizeof( ppd->cd.auchNetworkName));
+               ppd->cd.usNameLength = strlen( szSSID);
+               memcpy( ppd->cd.auchNetworkName, szSSID, ppd->cd.usNameLength);
+               break;
+
+            /* ==== ENCRYPTIONDATA values ==== */
+
+            case SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->ed.usEncType);
+               break;
+
+            case SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED:
+               fValueValid  = PEEKVAL( pv, ppd->ed.usExcludeUnencrypted);
+               break;
+
+            case SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->ed.usAuthType);
+               break;
+
+            case SPID_ENCRYPTIONDATA_TRANSMITKEY:
+               fValueValid  = PEEKVAL( pv, ppd->ed.usTransmitKey);
+               break;
+
+            case SPID_ENCRYPTIONDATA_KEYDATA:
+               fValueValid  = PEEKVAL( pv, ppd->ed.auchKey);
+               break;
+
+            case SPID_ENCRYPTIONDATA_KEYTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->ed.auchKeyType);
+               break;
+
+            /* ==== CONFIGDATA values ==== */
+
+            case SPID_CONFIGDATA_AUTOSCAN:
+               fValueValid  = PEEKVAL( pv, ppd->cfgd.fIncludeInAutoScan);
+               break;
+
+            case SPID_CONFIGDATA_KEYGENERATOR:
+               fValueValid  = PEEKVAL( pv, ppd->cfgd.ulKeyGenerator);
+               break;
+
+            /* ==== TCPCFGDATA values ==== */
+
+            case SPID_TCPCFGDATA_CFGTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.ulCfgType);
+               break;
+
+            case SPID_TCPCFGDATA_IPADDRESS:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.ulIpAddress);
+               break;
+
+            case SPID_TCPCFGDATA_NETMASK:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.ulNetmask);
+               break;
+
+            case SPID_TCPCFGDATA_USEGATEWAY:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.fCfgGateway);
+               break;
+
+            case SPID_TCPCFGDATA_GATEWAYADDRESS:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.ulGatewayAddress);
+               break;
+
+            case SPID_TCPCFGDATA_USE_NAMESERVER:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.fCfgNameserver);
+               break;
+
+            case SPID_TCPCFGDATA_NAMESERVERADDRESS:
+               fValueValid  = PEEKVAL( pv, ppd->tcd.ulNameserverAddress);
+               break;
+
+            case SPID_TCPCFGDATA_DOMAIN:
+               fValueValid  = PEEKSTR( pv, ppd->tcd.szDomainName);
+               break;
+
+            /* ==== unknown values ==== */
+
+            default:
+               // unsupported ID, may be of future version
+               break;
+            }
+
+         // next value
+         pv = PNEXTVALUE( pv);
+         }
+
+      // stream profile read
+      fProfileAvailable = TRUE;
+      }
+
+   // --------------------
+
+   // load profile in binary block format
+   rc = LoadProfile1000( pszProfileName, &pd1000);
+   if (rc == NO_ERROR)
+      {
+      // calculate CRC
+      rc = WtkCalcMemCRC32( &pd1000, sizeof( PROFILEDATA_1000), &ulOldProfileCrc);
+      if (rc != NO_ERROR)
+         {
+         rc = NO_ERROR;
+         break;
+         }
+
+// _dumpBinProfile( "loaded bin profile", ulOldProfileCrc, &pd1000);
+
+      // don't use binary block profile if
+      if (fProfileAvailable)
+         {
+         // - if checksum was not included in stream profile
+         if (ulOldProfileCrcCheck == -1)
+            break;
+         // - checksum is equal
+         if (ulOldProfileCrc == ulOldProfileCrcCheck)
+            break;
+         }
+
+      // handle NAMEDATA
+      strcpy( ppd->nd.szProfileName, pd1000.nd1000.szProfileName);
+
+      // handle CONNECTIONDATA - will not change, so copy blockwise
+      memcpy( &ppd->cd, &pd1000.cd1000, sizeof( pd1000.cd1000));
+
+      // handle ENCRYPTIONDATA - will not change, so copy blockwise
+      memcpy( &ppd->ed, &pd1000.ed1000, sizeof( pd1000.ed1000));
+
+      // handle CONFIGDATA
+      ppd->cfgd.fIncludeInAutoScan  = pd1000.cfgd1000.fIncludeInAutoScan;
+      ppd->cfgd.ulKeyGenerator      = pd1000.cfgd1000.ulKeyGenerator;
+
+      // handle TCPCFGDATA
+      ppd->tcd.ulCfgType            = pd1000.tcd1000.ulCfgType;
+      ppd->tcd.ulIpAddress          = pd1000.tcd1000.ulIpAddress;
+      ppd->tcd.ulNetmask            = pd1000.tcd1000.ulNetmask;
+      ppd->tcd.fCfgGateway          = pd1000.tcd1000.fCfgGateway;
+      ppd->tcd.ulGatewayAddress     = pd1000.tcd1000.ulGatewayAddress;
+      ppd->tcd.fCfgNameserver       = pd1000.tcd1000.fCfgNameserver;
+      ppd->tcd.ulNameserverAddress  = pd1000.tcd1000.ulNameserverAddress;
+      strcpy( ppd->tcd.szDomainName, pd1000.tcd1000.szDomainName);
+      }
+
+   } while (FALSE);
+
+if (ppd)
+   {
+   // overwrite some values (currently not yet used by genprism)
+   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
+   }
+
+// cleanup
+if (psp) free( psp);
+return rc;
+}
+
+
+// ==========================================================================
+
+APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
+{
+return _readProfileData( HINI_USERPROFILE, pszProfileName, ppd);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET SaveProfile( PSZ pszProfileName, PPROFILEDATA ppd)
+{
+return _writeProfileData( HINI_USERPROFILE, pszProfileName, ppd);
 }
 
 // --------------------------------------------------------------------------
@@ -166,7 +745,10 @@ do
       break;
       }
 
-   // delete all data
+   // delete old profile
+   DeleteProfile1000(  pszProfileName);
+
+   // delete profile
    DELETEINITDATA( pszProfileName, NULL);
 
    } while (FALSE);
@@ -180,7 +762,9 @@ BOOL IsProfileAvailable( PSZ pszProfileName)
 {
          BOOL           fResult = FALSE;
 
-return (INITDATASIZE( pszProfileName) > 0);
+// check existance
+
+return ( fResult);
 }
 
 // --------------------------------------------------------------------------
@@ -195,9 +779,12 @@ APIRET GetProfileList( PSZ pszBuffer, PULONG pulBuflen)
          APIRET         rc = NO_ERROR;
          ULONG          i;
          ULONG          ulSize;
+         ULONG          ulSize1000;
+         PSZ            pszBuffer1000;
 
          PSZ            pszItem;
          PSZ            pszSortItem;
+         PSZ            pszNextItem;
 
          ULONG          ulItemCount = 0;
          ULONG          ulItemMaxSize = 0;
@@ -214,24 +801,33 @@ do
       }
 
    // get size of list
-   ulSize = INITDATASIZE( NULL);
+   ulSize     = INITDATASIZE( NULL);
+   ulSize1000 = QueryInitDataSize( INI_APPNAME_1000, NULL);
 
    // we are done if only size requested
    if (!pszBuffer)
       {
-      *pulBuflen = ulSize;
+      *pulBuflen = ulSize + ulSize1000;
       break;
       }
 
    // check buffer size
-   if (ulSize > *pulBuflen)
+   if (ulSize + ulSize1000 > *pulBuflen)
       {
       rc = ERROR_MORE_DATA;
       break;
       }
 
    // read the data
-   if (!READINITDATAP( NULL, pszBuffer, *pulBuflen))
+   if (ulSize)
+      rc += (!READINITDATAP( NULL, pszBuffer, ulSize));
+   if (ulSize1000)
+      {
+      pszBuffer1000 = (ulSize) ? pszBuffer + ulSize - 1 : pszBuffer;
+      rc += (!ReadInitData( INI_APPNAME_1000, NULL, pszBuffer1000, ulSize1000));
+      }
+
+   if (rc != NO_ERROR)
       {
       rc = LASTERROR;
       break;
@@ -270,13 +866,17 @@ do
    qsort( (PSZ) pvList, (UINT) ulItemCount, (UINT) ulItemMaxSize, _comparevalues);
 
    // copy items back to buffer
+   memset( pszBuffer, 0, *pulBuflen);
    pszSortItem = pvList;
    pszItem = pszBuffer;
    for (i = 0; i < ulItemCount; i++)
       {
       strcpy( pszItem, pszSortItem);
       pszSortItem += ulItemMaxSize;
-      pszItem = NEXTSTR( pszItem);
+
+      // skip to next item, if not equal to next sort item
+      if (strcmp( pszItem, pszSortItem))
+         pszItem = NEXTSTR( pszItem);
       }
 
    } while (FALSE);
@@ -307,6 +907,9 @@ do
       break;
       }
 
+   // export binary format first
+   rc = ExportProfile1000( pszProfileName, pszFilename);
+
    // open specified file
    strcpy( szTempName, pszFilename);
    hini = PrfOpenProfile( CURRENTHAB, szTempName);
@@ -319,12 +922,15 @@ do
    // make sure to delete all previously exported profiles within this file
    WRITEEXTINITDATA( hini, NULL, pd);
 
-   // export all data
-   if (!EXPORTINITDATA( hini, pszProfileName, pd))
-      {
-      rc = LASTERROR;
+   // load profile
+   rc = LoadProfile( pszProfileName, &pd);
+   if (rc != NO_ERROR)
       break;
-      }
+
+   // write profile data
+   rc = _writeProfileData( hini, pszProfileName, &pd);
+   if (rc != NO_ERROR)
+      break;
 
    } while (FALSE);
 
@@ -374,14 +980,8 @@ do
       break;
       }
 
-   // check version number
-   if (!READEXTINITDATA( hini, szProfileName, ulVersionNumber))
-      {
-      rc = ERROR_INVALID_DATA;
-      break;
-      }
-
-   if (!READEXTINITDATA( hini, szProfileName, pd))
+   // read profile
+   if (!_readProfileData( hini, szProfileName, &pd))
       {
       rc = LASTERROR;
       break;
@@ -398,11 +998,8 @@ do
       }
    strcpy( pszBuffer, pd.nd.szProfileName);
 
-   if (!WRITEINITDATA( pd.nd.szProfileName, pd))
-      {
-      rc = LASTERROR;
-      break;
-      }
+   // write new profile
+   rc = SaveProfile( pd.nd.szProfileName, &pd);
 
    } while (FALSE);
 

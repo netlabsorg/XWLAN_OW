@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.91 2005-11-26 19:24:26 cla Exp $
+.. $Id: xwlandeu.inc,v 1.92 2005-11-27 01:44:43 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1322,6 +1322,14 @@ _*Neu:*_
   fr Maus-Doppelklick hinzugefgt
 - Code entfernt, um Verbindungsprofile alten Formats importieren zu k”nnen, die von
   [=TITLE] V1.02 exportiert wurden.
+- neues Stream-Format zum Speichern von Verbindungsprofilen eingefhrt,
+  welches in Zukunft beliebig mit weiteren Profil-Eigenschaften erweitert werden kann,
+  w„hrend ein gespeichertes Stream-Profil abw„rtskompatibel bleibt.
+.
+  Das bisherige Format wird noch fr die n„chsten Versionen zus„tzlich
+  untersttzt und Profile auch in diesem Format geschrieben, sodass „ltere 
+  Versionen solange weiterhin die Profile lesen k”nnen, die von dieser oder 
+  neueren Versionen geschrieben werden.
 
 _*Online-Hilfe:*_
 .ul compact

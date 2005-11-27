@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.12 2005-11-26 19:24:24 cla Exp $
+* $Id: profile.h,v 1.13 2005-11-27 01:44:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,9 +40,7 @@ typedef struct _CONFIGDATA {
 } CONFIGDATA, *PCONFIGDATA;
 
 /* structure to combine all profile data */
-#define VERSION_PROFILEDATA   0x1000
 typedef struct _PROFILEDATA {
-         ULONG          ulVersion;
          NAMEDATA       nd;         /* this header */
          CONNECTIONDATA cd;         /* drvaccess.h */
          ENCRYPTIONDATA ed;         /* drvaccess.h */

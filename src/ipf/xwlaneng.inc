@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.94 2005-11-26 19:24:28 cla Exp $
+.. $Id: xwlaneng.inc,v 1.95 2005-11-27 01:44:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1282,6 +1282,13 @@ _*New:*_
   added for mouse double-click
 - removed code to import connection profiles of an old format, previously exported
   by [=TITLE] V1.02.
+- added additional stream format for storage of connection profiles
+  that can be extended by more profile properties in the future, while such
+  a stored stream profile remains downwards compatible.
+.
+  The previous format will stll be supported for the next versions and profiles will
+  additionally be stored in that format as well, so that older versions
+  can still read profiles stored by this or newer versions.
 
 _*Online Help:*_
 .ul compact
