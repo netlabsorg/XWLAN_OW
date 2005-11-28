@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.16 2005-11-27 01:44:41 cla Exp $
+* $Id: profile.c,v 1.17 2005-11-28 21:06:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,11 +65,12 @@ typedef struct _VALUE {
 typedef struct _STREAMPROFILE {
    ULONG          ulSize;
    ULONG          ulSig;
+   ULONG          ulValueCount;
    VALUE          av[1];
 } STREAMPROFILE, *PSTREAMPROFILE;
 
-#define PNEXTVALUE(pv)  ((PVALUE) ((PBYTE)pv + FIELDOFFSET( VALUE, ulValue) + pv->ulValueLen))
-#define PEXITVALUE(psp) ((PVALUE) ((PBYTE)psp + psp->ulSize))
+#define VALUESIZE(pv)   ((ULONG)(FIELDOFFSET( VALUE, ulValue) + pv->ulValueLen))
+#define PNEXTVALUE(pv)  ((PVALUE) ((PBYTE)pv + VALUESIZE(pv)))
 
 /* stream profile value identifiers */
 #define SPID_GLOBAL_CRC1000PROFILE                    0x01000
@@ -241,11 +242,11 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-#define ADDSTR(pv,i,v) _addValue( pv, i, &v, strlen( v) + 1)
-#define ADDVAL(pv,i,v) _addValue( pv, i, &v, sizeof( v))
-#define ADDBIN(pv,i,v) _addValue( pv, i, &v, sizeof( v))
+#define ADDSTR(pv,c,i,v) _addValue( pv, &c, i, &v, strlen( v) + 1)
+#define ADDVAL(pv,c,i,v) _addValue( pv, &c, i, &v, sizeof( v))
+#define ADDBIN(pv,c,i,v) _addValue( pv, &c, i, &v, sizeof( v))
 
-static PVALUE _addValue( PVALUE pv, ULONG ulValueId, PVOID pvValue, ULONG ulValueLen)
+static PVALUE _addValue( PVALUE pv, PULONG pulValueCount, ULONG ulValueId, PVOID pvValue, ULONG ulValueLen)
 {
          PVALUE         pvResult = pv;
 
@@ -256,10 +257,12 @@ do
        (!pvValue))
       break;
 
-   // add value
+   // add value and increase counter
    pv->ulValueId = ulValueId;
    pv->ulValueLen = ulValueLen;
    memcpy( &pv->ulValue, pvValue, pv->ulValueLen);
+   if (pulValueCount)
+       (*pulValueCount)++;
 
    // return pointer to next value item
    pvResult = PNEXTVALUE( pv);
@@ -271,10 +274,10 @@ return pvResult;
 
 // --------------------------------------------------------------------------
 
-static PSTREAMPROFILE _readBinaryData( HINI hini, PSZ pszProfileName)
+static APIRET _readBinaryData( HINI hini, PSZ pszProfileName, PSTREAMPROFILE *ppsp)
 {
+         APIRET         rc = NO_ERROR;
          PSTREAMPROFILE psp = NULL;
-         BOOL           fError = FALSE;
          ULONG          ulSize = 0;
 
 do
@@ -282,45 +285,59 @@ do
    // check parm
    if ((!pszProfileName) ||
        (!*pszProfileName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
       break;
+      }
 
    // get size of list
    ulSize = QueryExtInitDataSize( hini, INI_APPNAME, pszProfileName);
    if (!ulSize)
+      {
+      rc = LASTERROR;
       break;
+      }
 
    // get memory
    psp = malloc( ulSize);
    if (!psp)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
       break;
+      }
 
    // read data
-   fError = (!ReadExtInitData( hini, INI_APPNAME, pszProfileName, psp, ulSize, FALSE));
-   if (fError)
+   if (!ReadExtInitData( hini, INI_APPNAME, pszProfileName, psp, ulSize, FALSE))
+      {
+      rc = LASTERROR;
       break;
+      }
 
    // check size
    if (psp->ulSize != ulSize)
       {
-      fError = TRUE;
+      rc = ERROR_INVALID_DATA;
       break;
       }
 
    // check signature
    if (psp->ulSig != SIG_STREAMPROFILE)
       {
-      fError = TRUE;
+      rc = ERROR_INVALID_DATA;
       break;
       }
 
+   // hand over pointer
+   *ppsp = psp;
+
    } while (FALSE);
 
-if (fError)
+if (rc != NO_ERROR)
    {
    free( psp);
    psp = NULL;
    }
-return psp;
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -367,139 +384,34 @@ return;
 
 // --------------------------------------------------------------------------
 
-static APIRET _writeProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd)
+static APIRET _readProfileData( HINI hini, PSZ pszProfileName,
+                                PPROFILEDATA ppd, PSTREAMPROFILE *ppspNewValues)
 {
          APIRET         rc = NO_ERROR;
-
-         PROFILEDATA_1000 pd1000;
-         ULONG          ulOldProfileCrc = -1;
-
-         PSTREAMPROFILE psp = NULL;
-         ULONG          ulMaxProfileSize;
-         PVALUE         pv;
-
-         CHAR           szSSID[ WLAN_NETNAME_MAXLEN + 1];
-
-do
-   {
-   // check parms
-   if ((!pszProfileName)  ||
-       (!*pszProfileName) ||
-       (!ppd))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // get memory for stream profile - just overdo the size a bit for safety
-   ulMaxProfileSize = 2 * sizeof( PROFILEDATA);
-   psp = malloc( ulMaxProfileSize);
-   if (!psp)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-   memset( psp, 0, ulMaxProfileSize);
-
-   // overwrite some values (currently not yet used by genprism)
-   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
-
-   // -------------------- write binary block profile
-
-   // write data
-   _convertToBinProfile( &pd1000, ppd);
-   rc = SaveProfile1000( pszProfileName, &pd1000);
-
-   // calculate CRC - after saving it (version nmber gets set!)
-   WtkCalcMemCRC32( &pd1000, sizeof( PROFILEDATA_1000), &ulOldProfileCrc);
-
-// _dumpBinProfile( "saved bin profile", ulOldProfileCrc, &pd1000);
-
-   // -------------------- write stream profile
-
-   // prepare some data
-   memset( szSSID, 0, sizeof( szSSID));
-   memcpy( szSSID, ppd->cd.auchNetworkName, ppd->cd.usNameLength);
-
-   // start at root and add all values
-   pv = psp->av;
-
-   pv = ADDVAL( pv,  SPID_GLOBAL_CRC1000PROFILE,             ulOldProfileCrc);
-
-   pv = ADDSTR( pv,  SPID_NAMEDATA_PROFILENAME,              ppd->nd.szProfileName);
-
-   pv = ADDVAL( pv,  SPID_CONNECTIONDATA_CONNECTIONTYPE,     ppd->cd.usConnType);
-   pv = ADDVAL( pv,  SPID_CONNECTIONDATA_CREATENETWORK,      ppd->cd.usCreateNetwork);
-   pv = ADDSTR( pv,  SPID_CONNECTIONDATA_SSID,               szSSID);
-
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE,     ppd->ed.usEncType);
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED, ppd->ed.usExcludeUnencrypted);
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE,  ppd->ed.usAuthType);
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_TRANSMITKEY,        ppd->ed.usTransmitKey);
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_KEYDATA,            ppd->ed.auchKey);
-   pv = ADDVAL( pv,  SPID_ENCRYPTIONDATA_KEYTYPE,            ppd->ed.auchKeyType);
-
-   pv = ADDVAL( pv,  SPID_CONFIGDATA_AUTOSCAN,               ppd->cfgd.fIncludeInAutoScan);
-   pv = ADDVAL( pv,  SPID_CONFIGDATA_KEYGENERATOR,           ppd->cfgd.ulKeyGenerator);
-
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_CFGTYPE,                ppd->tcd.ulCfgType);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_IPADDRESS,              ppd->tcd.ulIpAddress);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_NETMASK,                ppd->tcd.ulNetmask);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_USEGATEWAY,             ppd->tcd.fCfgGateway);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_GATEWAYADDRESS,         ppd->tcd.ulGatewayAddress);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_USE_NAMESERVER,         ppd->tcd.fCfgNameserver);
-   pv = ADDVAL( pv,  SPID_TCPCFGDATA_NAMESERVERADDRESS,      ppd->tcd.ulNameserverAddress);
-   pv = ADDSTR( pv,  SPID_TCPCFGDATA_DOMAIN,                 ppd->tcd.szDomainName);
-
-   // write stream profile
-   psp->ulSize = (PBYTE) pv - (PBYTE) psp;
-   psp->ulSig  = SIG_STREAMPROFILE;
-
-   // save data
-   if (!WriteExtInitData( hini, INI_APPNAME, pszProfileName, psp, psp->ulSize))
-      {
-      rc = LASTERROR;
-      break;
-      }
-
-   } while (FALSE);
-
-// cleanup
-if (psp) free( psp);
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-static APIRET _readProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd)
-{
-         APIRET         rc = NO_ERROR;
+         ULONG          i;
          BOOL           fProfileAvailable = FALSE;
+         PROFILEDATA    pdTmp;
 
          PROFILEDATA_1000 pd1000;
          ULONG          ulOldProfileCrc = -1;
          ULONG          ulOldProfileCrcCheck = -1;
 
-         PSTREAMPROFILE psp;
+         PSTREAMPROFILE psp = NULL;
+
          PVALUE         pv;
-         PVALUE         pvRoot;
          PVALUE         pvExit;
          BOOL           fValueValid;
          CHAR           szSSID[ WLAN_NETNAME_MAXLEN + 1];
+         PVALUE         pvNewValue;
 
 do
    {
-   // check parms
+   // if no profile data struct given, use temporary one
    if (!ppd)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
+      ppd = &pdTmp;
 
    // init all vars to defaults
    memset( ppd, 0, sizeof( PROFILEDATA));
-
    // if no profilename given, return "built-in" profile
    // to detect a hospot with DHCP
    if ((!pszProfileName) ||
@@ -519,16 +431,26 @@ do
    // --------------------
 
    // first read
-   psp = _readBinaryData( hini, pszProfileName);
-   if (psp)
+   rc = _readBinaryData( hini, pszProfileName, &psp);
+   if (rc == NO_ERROR)
       {
+      // get memory for unsupported values and initialize
+      if (ppspNewValues)
+         {
+         *ppspNewValues = malloc( psp->ulSize);
+         if (!*ppspNewValues)
+            {
+            rc = ERROR_NOT_ENOUGH_MEMORY;
+            break;
+            }
+         memset( *ppspNewValues, 0, psp->ulSize); 
+         (*ppspNewValues)->ulSig = SIG_STREAMPROFILE;
+         (*ppspNewValues)->ulSize = sizeof( STREAMPROFILE) - sizeof( VALUE);
+         pvNewValue = (*ppspNewValues)->av;
+         }
 
       // loop all vars
-      pvRoot = psp->av;
-      pv     = pvRoot;
-      pvExit = PEXITVALUE( psp);
-
-      while ((pv >= pvRoot) && (pv <= pvExit))
+      for (i = 0, pv = psp->av; i < psp->ulValueCount; i++, pv = PNEXTVALUE( pv))
          {
 
          fValueValid = TRUE;
@@ -638,12 +560,18 @@ do
 
             default:
                // unsupported ID, may be of future version
+               // store it if requested
+               if ((ppspNewValues) && (pvNewValue))
+                  {
+                  memcpy( pvNewValue, pv, VALUESIZE( pv));
+                  (*ppspNewValues)->ulSize += VALUESIZE( pv);
+                  (*ppspNewValues)->ulValueCount++;
+                  }
                break;
-            }
 
-         // next value
-         pv = PNEXTVALUE( pv);
-         }
+            } // switch (pv->ulValueId)
+
+         } // for (i = 0, pv = psp->av; ...
 
       // stream profile read
       fProfileAvailable = TRUE;
@@ -711,22 +639,163 @@ if (ppd)
 
 // cleanup
 if (psp) free( psp);
+if (rc != NO_ERROR)
+   {
+   if ((ppspNewValues) && (*ppspNewValues))
+      {
+      free( *ppspNewValues);
+      ppspNewValues = NULL;
+      }
+   }
+
 return rc;
 }
 
+// --------------------------------------------------------------------------
+
+static APIRET _writeProfileData( HINI hini, PSZ pszProfileName,
+                                 PPROFILEDATA ppd, BOOL fMergeNewValues)
+{
+         APIRET         rc = NO_ERROR;
+
+         PROFILEDATA_1000 pd1000;
+         ULONG          ulOldProfileCrc = -1;
+
+         PSTREAMPROFILE psp = NULL;
+         PSTREAMPROFILE pspNewValues = NULL;
+         ULONG          ulNewValueSize = 0;
+
+         ULONG          ulMaxProfileSize;
+         PVALUE         pv;
+
+         CHAR           szSSID[ WLAN_NETNAME_MAXLEN + 1];
+
+do
+   {
+   // check parms
+   if ((!pszProfileName)  ||
+       (!*pszProfileName) ||
+       (!ppd))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get items of current stream profile
+   // being written by newer versions,
+   // providing upwards compatibility
+   if (fMergeNewValues)
+      {
+      // read current 
+      rc = _readProfileData( hini, pszProfileName, NULL, &pspNewValues);
+      if ((rc != NO_ERROR) && (rc != ERROR_FILE_NOT_FOUND))
+         break;
+      if ((pspNewValues) && (pspNewValues->ulValueCount))
+         ulNewValueSize = pspNewValues->ulValueCount * sizeof( VALUE);
+      }
+
+   // get memory for stream profile - just overdo the size for safety
+   ulMaxProfileSize = (4 * sizeof( PROFILEDATA)) + ulNewValueSize;
+   psp = malloc( ulMaxProfileSize);
+   if (!psp)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( psp, 0, ulMaxProfileSize);
+
+   // overwrite some values (currently not yet used by genprism)
+   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
+
+   // -------------------- write binary block profile
+
+   // write data
+   _convertToBinProfile( &pd1000, ppd);
+   rc = SaveProfile1000( pszProfileName, &pd1000);
+
+   // calculate CRC - after saving it (version nmber gets set!)
+   WtkCalcMemCRC32( &pd1000, sizeof( PROFILEDATA_1000), &ulOldProfileCrc);
+
+// _dumpBinProfile( "saved bin profile", ulOldProfileCrc, &pd1000);
+
+   // -------------------- write stream profile
+
+   // prepare some data
+   memset( szSSID, 0, sizeof( szSSID));
+   memcpy( szSSID, ppd->cd.auchNetworkName, ppd->cd.usNameLength);
+
+   // start at root and add all values
+   pv = psp->av;
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_GLOBAL_CRC1000PROFILE,             ulOldProfileCrc);
+
+   pv = ADDSTR( pv, psp->ulValueCount, SPID_NAMEDATA_PROFILENAME,              ppd->nd.szProfileName);
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONNECTIONDATA_CONNECTIONTYPE,     ppd->cd.usConnType);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONNECTIONDATA_CREATENETWORK,      ppd->cd.usCreateNetwork);
+   pv = ADDSTR( pv, psp->ulValueCount, SPID_CONNECTIONDATA_SSID,               szSSID);
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE,     ppd->ed.usEncType);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED, ppd->ed.usExcludeUnencrypted);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE,  ppd->ed.usAuthType);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_TRANSMITKEY,        ppd->ed.usTransmitKey);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_KEYDATA,            ppd->ed.auchKey);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_KEYTYPE,            ppd->ed.auchKeyType);
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_AUTOSCAN,               ppd->cfgd.fIncludeInAutoScan);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_KEYGENERATOR,           ppd->cfgd.ulKeyGenerator);
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_CFGTYPE,                ppd->tcd.ulCfgType);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_IPADDRESS,              ppd->tcd.ulIpAddress);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_NETMASK,                ppd->tcd.ulNetmask);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_USEGATEWAY,             ppd->tcd.fCfgGateway);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_GATEWAYADDRESS,         ppd->tcd.ulGatewayAddress);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_USE_NAMESERVER,         ppd->tcd.fCfgNameserver);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_NAMESERVERADDRESS,      ppd->tcd.ulNameserverAddress);
+   pv = ADDSTR( pv, psp->ulValueCount, SPID_TCPCFGDATA_DOMAIN,                 ppd->tcd.szDomainName);
+
+   // add newer values
+   if ((fMergeNewValues) && 
+       (pspNewValues)   && 
+       (pspNewValues->ulValueCount))
+      {
+      memcpy( pv, pspNewValues->av, ulNewValueSize);
+      psp->ulValueCount += pspNewValues->ulValueCount;
+      pv = (PBYTE)pv + ulNewValueSize;
+      }
+
+   // write stream profile
+   psp->ulSize = (PBYTE) pv - (PBYTE) psp;
+   psp->ulSig  = SIG_STREAMPROFILE;
+
+   // save data
+   if (!WriteExtInitData( hini, INI_APPNAME, pszProfileName, psp, psp->ulSize))
+      {
+      rc = LASTERROR;
+      break;
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (psp)          free( psp);
+if (pspNewValues) free( pspNewValues);
+return rc;
+}
 
 // ==========================================================================
 
 APIRET LoadProfile( PSZ pszProfileName, PPROFILEDATA ppd)
 {
-return _readProfileData( HINI_USERPROFILE, pszProfileName, ppd);
+return _readProfileData( HINI_USERPROFILE, pszProfileName, ppd, NULL);
 }
 
 // --------------------------------------------------------------------------
 
 APIRET SaveProfile( PSZ pszProfileName, PPROFILEDATA ppd)
 {
-return _writeProfileData( HINI_USERPROFILE, pszProfileName, ppd);
+return _writeProfileData( HINI_USERPROFILE, pszProfileName, ppd, TRUE);
 }
 
 // --------------------------------------------------------------------------
@@ -928,7 +997,7 @@ do
       break;
 
    // write profile data
-   rc = _writeProfileData( hini, pszProfileName, &pd);
+   rc = _writeProfileData( hini, pszProfileName, &pd, FALSE);
    if (rc != NO_ERROR)
       break;
 
@@ -981,7 +1050,7 @@ do
       }
 
    // read profile
-   if (!_readProfileData( hini, szProfileName, &pd))
+   if (!_readProfileData( hini, szProfileName, &pd, NULL))
       {
       rc = LASTERROR;
       break;
