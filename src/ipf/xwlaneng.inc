@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.95 2005-11-27 01:44:45 cla Exp $
+.. $Id: xwlaneng.inc,v 1.96 2005-11-28 22:54:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -839,6 +839,9 @@ for a connection profile:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_GATEWAY]
 = specifies the TCP/IP address of the default gateway
+.
+  If no default gateway address is specified, an existing default
+  route is not deleted.
 - [=IDT_IDCHB_CONFIGDNS]
 = select this option to let [=TITLE] configure the
   Domain Name Service for the Wireless LAN
@@ -1289,11 +1292,20 @@ _*New:*_
   The previous format will stll be supported for the next versions and profiles will
   additionally be stored in that format as well, so that older versions
   can still read profiles stored by this or newer versions.
+- Modification of TCP/IP configuration so that with static configuration of the TCP/IP
+  interface an existing default route is not deleted when within the dialog
+  [.IDPNL_CONFIGMORETCPIP] no default gateway address is specified.
+
+_*Fixed:*_
+.ul
+- when deactivating a connection profile with manual TCP/IP configuration the
+  TCP/IP interface will be unconfigured before e.g. another profile gets activated
 
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new action *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
   for mouse double-click
+- [.IDPNL_CONFIGMORETCPIP]: added information on not deleting default gateway
 
 .. ----------------------------------------
 .3 Version 2.02

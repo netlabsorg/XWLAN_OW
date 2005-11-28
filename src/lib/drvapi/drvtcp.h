@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.7 2005-05-14 19:18:23 cla Exp $
+* $Id: drvtcp.h,v 1.8 2005-11-28 22:54:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,7 +53,7 @@ typedef struct _TCPCFGDATA {
 APIRET WLanIpApiInitialize( VOID);
 APIRET WLanIpApiTerminate( VOID);
 
-BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface);
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute);
 BOOL WLanSuspendStaticIpInterface( ULONG ulInterface);
 BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
 BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.122 2005-11-25 20:26:28 cla Exp $
+* $Id: client.c,v 1.123 2005-11-28 22:54:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -956,6 +956,10 @@ do
    // check parm
    if (!pcd)
       break;
+
+   // if a new profile is given, unconfigure the current IP interface first
+   if ((pszNewProfileName) && (*pszNewProfileName))
+      _unconfigureWifiInterface( pcd, FALSE, FALSE);
 
    // if no new profile given, just reload the current one
    // for this pszNewProfileName must be NULL!
@@ -2029,7 +2033,10 @@ do
 
    // if TCP/IP related config changed, we need a reconfiguration
    if (pdd.fTcpCfgChanged)
+      {
+      _unconfigureWifiInterface( pcd, FALSE, FALSE);
       _forceInterfaceConfiguration( pcd);
+      }
 
    // restart scanning with new values, if already running
    if (pcd->fProfileScanActive)
@@ -2475,7 +2482,10 @@ switch (ulCommandId)
 
          // make sure that TCP/IP config gets repeated
          if (sdd.fTcpCfgChanged)
+            {
+            _unconfigureWifiInterface( pcd, FALSE, FALSE);
             _forceInterfaceConfiguration( pcd);
+            }
 
          // now reload current profile
          strcpy( pcd->pd.szProfileName, sdd.szProfileName);
@@ -2765,7 +2775,7 @@ switch (ulTimerId)
          switch (ulResult)
             {
             case MBID_YES:
-               WLanUnconfigureStaticIpInterface( ulConflictingInterface);
+               WLanUnconfigureStaticIpInterface( ulConflictingInterface, FALSE);
                break;
 
             case MBID_NO:

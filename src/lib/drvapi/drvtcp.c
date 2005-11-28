@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.31 2005-11-23 20:59:10 cla Exp $
+* $Id: drvtcp.c,v 1.32 2005-11-28 22:54:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -344,7 +344,7 @@ return _maintainInterfaceFlags( ulInterface, usNewFlags);
 
 // --------------------------------------------------------------------------
 
-BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface)
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute)
 {
 
          BOOL           fResult = FALSE;
@@ -352,8 +352,12 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface)
 
 do
    {
-   // first delete default route
-   _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
+printf( "%s fDeleteDefaultRoute %u\n", __FUNCTION__, fDeleteDefaultRoute);
+   if (fDeleteDefaultRoute)
+      {
+      // first delete default route
+      _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
+      }
 
    // delete interface
    _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
@@ -452,7 +456,9 @@ do
       }
 
    // tear interface down
-   WLanUnconfigureStaticIpInterface( ulInterface);
+   // remove default route only if it is to be set afterwards
+printf( "%s ptcd->fCfgGateway %u \n", __FUNCTION__, ptcd->fCfgGateway);
+   WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway);
 
    // set interface address
    _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s",
@@ -461,9 +467,7 @@ do
    // set default route
    if (ptcd->fCfgGateway)
       {
-      // first delete any other default route
-      _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
-
+      // add route (has been deleted above)
       strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
       _executeCommand( EXECUTE_PMTYPE_VIO, "route add default %s", szIpAddress);
       }
@@ -519,7 +523,7 @@ do
    _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /t");
 
    // completely disable interface
-   WLanUnconfigureStaticIpInterface( ulInterface);
+   WLanUnconfigureStaticIpInterface( ulInterface, TRUE);
 
    fResult = TRUE;
 
@@ -768,12 +772,19 @@ do
    switch (ptcd->ulCfgType)
       {
       case WLAN_TCPCFG_NONE:
+printf( "%s  WLAN_TCPCFG_NONE flag %u\n", __FUNCTION__, TRUE);
+         if (WLanUnconfigureStaticIpInterface( ulInterface, FALSE))
+            fInterfaceConfigured = TRUE;
+         break;
+
       case WLAN_TCPCFG_MANUALLY:
-         if (WLanUnconfigureStaticIpInterface( ulInterface))
+printf( "%s  WLAN_TCPCFG_MANUALLY flag %u\n", __FUNCTION__, ptcd->fCfgGateway);
+         if (WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway))
             fInterfaceConfigured = TRUE;
          break;
 
       case WLAN_TCPCFG_DHCP:
+printf( "%s  WLAN_TCPCFG_DHCP  _releaseDhcpLease \n", __FUNCTION__);
          if (_releaseDhcpLease( ulInterface))
             fInterfaceConfigured = TRUE;
          break;

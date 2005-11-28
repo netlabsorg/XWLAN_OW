@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.92 2005-11-27 01:44:43 cla Exp $
+.. $Id: xwlandeu.inc,v 1.93 2005-11-28 22:54:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -864,10 +864,13 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
 .res 401
 .
 Diser Dialog erlaubt die Konfiguration von weiteren TCP/IP-Optionen
-eines Verbinsungsprofils:
+eines Verbindungsprofils:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_GATEWAY]
 = gibt die TCP/IP-Zieladresse des Standardleitwegs an
+.
+  Wenn fÅr den Standardleitweg keine Adresse angegeben wird, wird 
+  ein ggfs. existierender Standardleitweg nicht gelîscht.
 - [=IDT_IDCHB_CONFIGDNS]
 = wÑhlen Sie diese Option, damit [=TITLE] den
   DomÑnen-Namensdienst fÅr das Wireless LAN konfiguriert
@@ -1330,11 +1333,22 @@ _*Neu:*_
   unterstÅtzt und Profile auch in diesem Format geschrieben, sodass Ñltere 
   Versionen solange weiterhin die Profile lesen kînnen, die von dieser oder 
   neueren Versionen geschrieben werden.
+- énderung der TCP/IP-Konfiguration, sodass bei statischer Konfiguration der
+  TCP/IP-Schnittstelle ein existierender Standardleitweg nur dann gelîscht 
+  wird, wenn im Dialog [.IDPNL_CONFIGMORETCPIP] keine Adresse fÅr den 
+  Standardleitweg angegeben wird.
+
+_*Behobene Fehler:*_
+.ul
+- bei Deaktivierung eines Verbindungsprofils mit manueller TCP/IP-Konfiguration
+  wird die Konfiguration der TCP/IP-Schnittstelle zurÅckgenommen, bevor z.B. 
+  ein anderes Profil aktiviert wird.
 
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: énderung bezgl. neuer Aktion
   *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]* fÅr Maus-Doppelklick
+- [.IDPNL_CONFIGMORETCPIP]: Hinweis auf Nicht-Lîschung des Standardleitwegs hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 2.02
