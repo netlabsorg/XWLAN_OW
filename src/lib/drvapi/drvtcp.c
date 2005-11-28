@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.32 2005-11-28 22:54:22 cla Exp $
+* $Id: drvtcp.c,v 1.33 2005-11-28 22:55:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -352,7 +352,6 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRou
 
 do
    {
-printf( "%s fDeleteDefaultRoute %u\n", __FUNCTION__, fDeleteDefaultRoute);
    if (fDeleteDefaultRoute)
       {
       // first delete default route
@@ -457,7 +456,6 @@ do
 
    // tear interface down
    // remove default route only if it is to be set afterwards
-printf( "%s ptcd->fCfgGateway %u \n", __FUNCTION__, ptcd->fCfgGateway);
    WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway);
 
    // set interface address
@@ -772,19 +770,16 @@ do
    switch (ptcd->ulCfgType)
       {
       case WLAN_TCPCFG_NONE:
-printf( "%s  WLAN_TCPCFG_NONE flag %u\n", __FUNCTION__, TRUE);
          if (WLanUnconfigureStaticIpInterface( ulInterface, FALSE))
             fInterfaceConfigured = TRUE;
          break;
 
       case WLAN_TCPCFG_MANUALLY:
-printf( "%s  WLAN_TCPCFG_MANUALLY flag %u\n", __FUNCTION__, ptcd->fCfgGateway);
          if (WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway))
             fInterfaceConfigured = TRUE;
          break;
 
       case WLAN_TCPCFG_DHCP:
-printf( "%s  WLAN_TCPCFG_DHCP  _releaseDhcpLease \n", __FUNCTION__);
          if (_releaseDhcpLease( ulInterface))
             fInterfaceConfigured = TRUE;
          break;
