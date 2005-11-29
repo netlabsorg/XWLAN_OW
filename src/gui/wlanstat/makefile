@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.10 2005-10-16 20:19:54 cla Exp $
+# $Id: makefile,v 1.11 2005-11-29 21:01:52 cla Exp $
 #
 # ===========================================================================
 #
@@ -149,7 +149,10 @@ $(BINDIR)\$(STEM).exe: $(LIBS) $(OBJS) $(RES) $(DEF) $(PMPRINTF)
 # --- create res file
 $(RES): $(STEM).rc $(STEM).dlg \
         ..\common\common.rc ..\common\common.rch \
-        ..\common\common.dlg ..\common\common.men ..\common\bmp\*.bmp ..\common\ico\*.ico \
+        ..\common\common.men ..\common\bmp\*.bmp ..\common\ico\*.ico \
+        ..\common\selectdlg.dlg ..\common\selectdlg.rch ..\common\selectdlg.rc \
+        ..\common\propertiesdlg.dlg ..\common\propertiesdlg.rch ..\common\propertiesdlg.rc \
+        ..\common\profiledlg.dlg ..\common\profiledlg.rch ..\common\profiledlg.rc \
         ..\common\status.rc ..\common\status.rch \
         ..\common\statusbmpcnr.dlg ..\common\statusbmpcnr.rch ..\common\statusbmpcnr.rc \
         ..\common\scandlg.dlg ..\common\scandlg.rch ..\common\scandlg.rc \

@@ -1,0 +1,44 @@
+/****************************** Module Header *******************************
+*
+* Module Name: selectdlg.rch
+*
+* Wireless LAN Monitor GUI library resource identifier file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: selectdlg.rch,v 1.1 2005-11-29 21:01:52 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef SELECTDLG_RCH
+#define SELECTDLG_RCH
+
+// --- #DLGID dialog IDs for selectdlg.rch: 0x2000 - 0x20FF
+
+/* profile selection dialog resource IDs */
+#define IDDLG_SELECTPRF                0x2000
+#define IDGRP_SELECTPRF                0x2001
+#define IDLBX_SELECTPROFILE            0x2002
+
+// --- #STRID string IDs for selectdlg.rch: 0x4100 - 0x41FF
+
+#define IDSTR_PROMPTDELETE             0x4100
+#define IDSTR_PROMPTOVERWRITE          0x4101
+#define IDSTR_PROMPTERROREXPORT        0x4102
+#define IDSTR_PROMPTERRORIMPORT        0x4103
+#define IDSTR_PROMPTNOSTATUSBITMAPS    0x4104
+#define IDSTR_UNNAMEDPROFILE           0x4109
+
+#endif // SELECTDLG_RCH
+

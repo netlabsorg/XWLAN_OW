@@ -1,0 +1,100 @@
+/****************************** Module Header *******************************
+*
+* Module Name: profiledlg.rch
+*
+* Wireless LAN Monitor GUI library resource identifier file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: profiledlg.rch,v 1.1 2005-11-29 21:01:49 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#ifndef PROFILEDLG_RCH
+#define PROFILEDLG_RCH
+
+// --- #DLGID dialog IDs for profiledlg.rch: 0x2100 - 0x2FFF
+
+#define IDDLG_PROFILE                  0x2100
+#define IDNBK_PROFILE                  0x2101
+
+#define IDDLG_PROFILE_PAGECONNECTION   0x2200
+#define IDGRP_PROFILECONNECTION        0x2201
+#define IDTXT_NAMECAPTION              0x2202
+#define IDENT_NAME                     0x2203
+#define IDTXT_MODECAPTION              0x2204
+#define IDCBX_MODE                     0x2205
+#define IDTXT_SSIDCAPTION              0x2206
+#define IDENT_SSID                     0x2207
+#define IDCHB_CREATEIBSS               0x2208
+
+#define IDDLG_PROFILE_PAGESECURITY     0x2300
+#define IDGRP_PROFILESECURITY          0x2301
+#define IDCHB_INCLUDEINSCAN            0x2302
+#define IDTXT_WEPCAPTION               0x2303
+#define IDCBX_WEP                      0x2304
+#define IDTXT_TXKEYCAPTION             0x2305
+#define IDSPB_TXKEY                    0x2306
+#define IDTXT_KEY1CAPTION              0x2307
+#define IDTXT_KEY2CAPTION              0x2308
+#define IDTXT_KEY3CAPTION              0x2309
+#define IDTXT_KEY4CAPTION              0x230A
+/* make sure that these IDs stay in this order */
+#define IDENT_KEY1                     0x2310
+#define IDENT_KEY2                     0x2311
+#define IDENT_KEY3                     0x2312
+#define IDENT_KEY4                     0x2313
+
+#define IDDLG_PROFILE_PAGETCPIP        0x2400
+#define IDGRP_PROFILETCPIP             0x2401
+#define IDRBT_CONFIGNONE               0x2403
+#define IDRBT_CONFIGDHCP               0x2404
+#define IDRBT_CONFIGMANUALLY           0x2405
+#define IDTXT_TCPIPADDRESS             0x2406
+#define IDENT_TCPIPADDRESS             0x2407
+#define IDTXT_NETMASK                  0x2408
+#define IDENT_NETMASK                  0x2409
+
+#define IDDLG_PROFILE_PAGETCPIP2       0x2500
+
+#define IDDLG_CONFIGMORETCPIP          0x2D00
+#define IDTXT_GATEWAY                  0x2D01
+#define IDENT_GATEWAY                  0x2D02
+#define IDCHB_CONFIGDNS                0x2D03
+#define IDTXT_DOMAIN                   0x2D04
+#define IDENT_DOMAIN                   0x2D05
+#define IDTXT_DNS                      0x2D06
+#define IDENT_DNS                      0x2D07
+
+#define IDDLG_KEYGEN                   0x2E00
+#define IDTXT_KEYGENTYPE               0x2E01
+#define IDCBX_KEYGENTYPE               0x2E02
+#define IDTXT_PASSPHRASE               0x2E03
+#define IDENT_PASSPHRASE               0x2E04
+
+#define IDDLG_NEWPROFILE               0x2F00
+#define IDTXT_NEWPRFNAME               0x2F01
+#define IDENT_NEWPRFNAME               0x2F02
+
+// --- #STRID string IDs for common.rch: 0x4300 - 0x43FF
+
+#define IDSTR_STATIONMODE_BSS          0x4300
+#define IDSTR_STATIONMODE_ADHOC        0x4301
+
+#define IDSTR_WEPMODE_DISABLED         0x4310
+#define IDSTR_WEPMODE_WEP64            0x4311
+#define IDSTR_WEPMODE_WEP128           0x4312
+
+#endif // PROFILEDLG_RCH
+
