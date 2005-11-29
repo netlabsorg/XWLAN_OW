@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.13 2005-11-29 21:17:03 cla Exp $
+* $Id: script.c,v 1.14 2005-11-29 22:05:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,9 @@
 
 #include <common.h>
 #include <script.h>
+
+#define SCRIPT_STEM "XWLAN"
+#define SCRIPT_EDITOR "E.EXE"
 
 #define ENVVAR_VALUE_DELIMITER '='
 
@@ -921,3 +924,75 @@ do
 return rc;
 }
  
+// --------------------------------------------------------------------------
+
+APIRET QueryScriptName( PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szScriptFile[ _MAX_PATH];
+
+do
+   {
+   // check parms
+   if ((!pszScriptPath)  ||
+       (!*pszScriptPath) ||
+       (!pszBuffer))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   sprintf( szScriptFile,  "%s\\%s.cmd", pszScriptPath, SCRIPT_STEM);
+   if (strlen( szScriptFile) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+   strcpy( pszBuffer, szScriptFile);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET EditScript( PSZ pszScriptPath)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szScriptFile[ _MAX_PATH];
+
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         PID            pid;
+
+do
+   {
+   // check parms
+   if ((!pszScriptPath)  ||
+       (!*pszScriptPath))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get scriptfile
+   rc = QueryScriptName( pszScriptPath, szScriptFile, sizeof( szScriptFile));
+   if (rc != NO_ERROR)
+      break;
+
+   // launch editor - ignore error
+   memset( &stdata, 0, sizeof( stdata));
+   stdata.Length    = sizeof( stdata);
+   stdata.PgmName   = SCRIPT_EDITOR;
+   stdata.PgmInputs = szScriptFile;
+   DosStartSession( &stdata, &ulSession, &pid);
+   if ((rc != NO_ERROR) && (rc != ERROR_SMG_START_IN_BACKGROUND))
+      break;
+
+
+   } while (FALSE);
+
+return rc;
+}
+

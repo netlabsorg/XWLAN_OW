@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.h,v 1.4 2005-11-29 21:17:02 cla Exp $
+* $Id: script.h,v 1.5 2005-11-29 22:05:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,14 +24,14 @@
 #ifndef SCRIPT_H
 #define SCRIPT_H
 
-#define SCRIPT_STEM "XWLAN"
-
 #define SCRIPT_ACTION_CONNECT    0
 #define SCRIPT_ACTION_DISCONNECT 1
 
 // pszVars (opt.) point to CR delimited vars
 
 APIRET ExecuteScript( PSZ pszScriptPath, PTID ptid, ULONG ulAction, PSZ pszEnvVars);
+APIRET QueryScriptName(  PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen);
+APIRET EditScript( PSZ pszScriptPath);
 
 #endif // SCRIPT_H
 
