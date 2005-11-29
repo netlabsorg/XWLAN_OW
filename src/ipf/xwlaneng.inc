@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.96 2005-11-28 22:54:20 cla Exp $
+.. $Id: xwlaneng.inc,v 1.97 2005-11-29 22:06:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -346,11 +346,17 @@ determines the scripting properties for the widget:
 = specify the path of the [.IDPNL_SCRIPT_FILES script, input and logfile(s)].
   The existance of the specified directory is not checked, but it must exist.
 - [=IDT_IDPBS_BROWSE]
-= allows selection of the directory
+= allows selection of the script directory
+- [=IDT_IDPBS_OPEN]
+= opens the script directory
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = select this option to let [=TITLE] execute the script,
   waiting for it to end. It is highly recommended to deselect this
   option only under [.IDPNL_SCRIPT_ASYNC specific circumstances].
+- [=IDT_IDPBS_EDITSCRIPT]
+= loads the script file into the System Editor.
+.
+  If the script file does not exist, this pushbutton is disabled.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -1295,6 +1301,10 @@ _*New:*_
 - Modification of TCP/IP configuration so that with static configuration of the TCP/IP
   interface an existing default route is not deleted when within the dialog
   [.IDPNL_CONFIGMORETCPIP] no default gateway address is specified.
+- extended the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page by the pushbuttons
+.ul compact
+  - [=IDT_IDPBS_OPEN] - opens the script directory
+  - [=IDT_IDPBS_EDITSCRIPT] - loads the script file into the System Editor.
 
 _*Fixed:*_
 .ul
@@ -1306,6 +1316,7 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new action *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
   for mouse double-click
 - [.IDPNL_CONFIGMORETCPIP]: added information on not deleting default gateway
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added information about added pushbuttons
 
 .. ----------------------------------------
 .3 Version 2.02

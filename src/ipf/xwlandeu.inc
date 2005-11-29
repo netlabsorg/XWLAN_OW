@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.93 2005-11-28 22:54:17 cla Exp $
+.. $Id: xwlandeu.inc,v 1.94 2005-11-29 22:06:10 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -351,11 +351,18 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 = gibt den Pfad fÅr [.IDPNL_SCRIPT_FILES Script-, Eingabe- und Logdateien] an.
   Die Existenz des angegebenen Verzeichnisses wird nicht ÅberprÅft, es muss aber existieren.
 - [=IDT_IDPBS_BROWSE]
-= erlaubt die Auswahl des Verzeichnisses
+= erlaubt die Auswahl des Script-Verzeichnisses
+- [=IDT_IDPBS_OPEN]
+= îffnet das Script-Verzeichnisses
 - [=IDT_IDCHB_WAITFORSCRIPTS]
-= wÑhlen Sie diese Option, damit [=TITLE] auf die Bendigung von Skripts wartet.
+= wÑhlen Sie diese Option, damit [=TITLE] auf die Beendigung von Skripts wartet.
   Es wird dringend empfohlen, dieseOption nur unter
   [.IDPNL_SCRIPT_ASYNC bestimmten UmstÑnden] auszuschalten.
+- [=IDT_IDPBS_EDITSCRIPT]
+= lÑdt das Skript in den System-Editor.
+.
+  Wenn die Skriptdatei nicht existiert, ist diese SchaltflÑche
+  deaktiviert.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -1337,6 +1344,10 @@ _*Neu:*_
   TCP/IP-Schnittstelle ein existierender Standardleitweg nur dann gelîscht 
   wird, wenn im Dialog [.IDPNL_CONFIGMORETCPIP] keine Adresse fÅr den 
   Standardleitweg angegeben wird.
+- Erweiterung der [.IDPNL_PROPERTIES_PAGESCRIPT]-Eigenschaftenseite mit den SchaltflÑchen
+.ul compact
+  - [=IDT_IDPBS_OPEN] - îffnet das Script-Verzeichnisses
+  - [=IDT_IDPBS_EDITSCRIPT] - lÑdt das Skript in den System-Editor.
 
 _*Behobene Fehler:*_
 .ul
@@ -1349,6 +1360,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: énderung bezgl. neuer Aktion
   *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]* fÅr Maus-Doppelklick
 - [.IDPNL_CONFIGMORETCPIP]: Hinweis auf Nicht-Lîschung des Standardleitwegs hinzugefÅgt
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: Informationen Åber zusÑtzliche SchaltflÑchen hinzugefÅgt 
 
 .. ----------------------------------------
 .3 Version 2.02

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.44 2005-11-24 23:33:25 cla Exp $
+* $Id: commoneng.rch,v 1.45 2005-11-29 22:06:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -61,6 +61,8 @@
 #define IDT_IDPBS_APPLY                     "~Apply"
 #define IDT_IDPBS_REFRESH                   "~Refresh"
 #define IDT_IDPBS_CONNECT                   "~Connect"
+#define IDT_IDPBS_EDITSCRIPT                "~Edit script"
+#define IDT_IDPBS_OPEN                      "~Open"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 

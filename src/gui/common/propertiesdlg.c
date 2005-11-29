@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.39 2005-10-03 23:05:39 cla Exp $
+* $Id: propertiesdlg.c,v 1.40 2005-11-29 22:06:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -325,8 +325,16 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
+      {
+
+               CHAR           szScriptFile[ _MAX_PATH];
+
       SETTEXTLIMIT( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
+
+      QueryScriptName( psdd->pd.szScriptPath, szScriptFile, sizeof( szScriptFile));
+      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szScriptFile));
+      }
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
@@ -382,6 +390,29 @@ switch( SHORT1FROMMP( mp1))
    case IDRBT_RADIOON:
    case IDRBT_RADIOOFF:
       psdd->pd.ulEnableRadioOnStartup = (SHORT1FROMMP( mp1) - IDRBT_RADIOPROFILE);
+      break;
+
+   case IDPBS_EDITSCRIPT:
+      EditScript( psdd->pd.szScriptPath);
+      break;
+
+   case IDPBS_OPEN:
+      {
+               ULONG          i;
+               HOBJECT        hobject;
+
+      // open folder as object
+      hobject = WinQueryObject( psdd->pd.szScriptPath);
+      if (hobject)
+         {
+         for (i = 0; i < 2; i++)
+            {
+            WinSetObjectData( hobject, "CCVIEW=NO;OPEN=DEFAULT;");
+            }
+         }
+      else
+         WinAlarm( HWND_DESKTOP, WA_ERROR);
+      }
       break;
 
    case IDPBS_MOREINFO:
@@ -848,4 +879,4 @@ do
 
 return ulResult;
 }
-  
+   

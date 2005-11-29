@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.29 2005-11-29 21:01:48 cla Exp $
+* $Id: common.rch,v 1.30 2005-11-29 22:06:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,6 +58,8 @@
 #define IDPBS_BROWSE                   0x100E
 #define IDPBS_CONFIGMORETCPIP          0x100F
 #define IDPBS_LOADSET                  0x1010
+#define IDPBS_EDITSCRIPT               0x1011
+#define IDPBS_OPEN                     0x1012
 
 // ---------------- menu ids
 
