@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.17 2005-11-28 21:06:24 cla Exp $
+* $Id: profile.c,v 1.18 2005-11-29 21:31:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -762,7 +762,7 @@ do
       {
       memcpy( pv, pspNewValues->av, ulNewValueSize);
       psp->ulValueCount += pspNewValues->ulValueCount;
-      pv = (PBYTE)pv + ulNewValueSize;
+      pv = (PVALUE)(PBYTE)pv + ulNewValueSize;
       }
 
    // write stream profile
