@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.h,v 1.3 2004-10-31 16:47:24 cla Exp $
+* $Id: script.h,v 1.4 2005-11-29 21:17:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,6 +23,8 @@
 
 #ifndef SCRIPT_H
 #define SCRIPT_H
+
+#define SCRIPT_STEM "XWLAN"
 
 #define SCRIPT_ACTION_CONNECT    0
 #define SCRIPT_ACTION_DISCONNECT 1

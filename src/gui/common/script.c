@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.12 2005-05-16 19:01:43 cla Exp $
+* $Id: script.c,v 1.13 2005-11-29 21:17:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,7 +39,6 @@
 #include <common.h>
 #include <script.h>
 
-#define SCRIPT_STEM "XWLAN"
 #define ENVVAR_VALUE_DELIMITER '='
 
 // --------------------------------
