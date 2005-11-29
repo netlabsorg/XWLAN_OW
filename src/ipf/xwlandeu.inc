@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.94 2005-11-29 22:06:10 cla Exp $
+.. $Id: xwlandeu.inc,v 1.95 2005-11-29 22:52:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1354,6 +1354,8 @@ _*Behobene Fehler:*_
 - bei Deaktivierung eines Verbindungsprofils mit manueller TCP/IP-Konfiguration
   wird die Konfiguration der TCP/IP-Schnittstelle zurÅckgenommen, bevor z.B. 
   ein anderes Profil aktiviert wird.
+- Code hinzugefÅgt, damit bei Reaktivieren des Funks das [.IDPNL_PROPERTIES_PAGESCRIPT Skript]
+  fÅr das CONNECT-Ereignis aufgerufen wird.
 
 _*Online-Hilfe:*_
 .ul compact

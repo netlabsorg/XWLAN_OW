@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.97 2005-11-29 22:06:12 cla Exp $
+.. $Id: xwlaneng.inc,v 1.98 2005-11-29 22:52:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1310,6 +1310,8 @@ _*Fixed:*_
 .ul
 - when deactivating a connection profile with manual TCP/IP configuration the
   TCP/IP interface will be unconfigured before e.g. another profile gets activated
+- added code to properly call the [.IDPNL_PROPERTIES_PAGESCRIPT script] for the
+  CONNECT event when radio is reenabled
 
 _*Online Help:*_
 .ul compact

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.123 2005-11-28 22:54:14 cla Exp $
+* $Id: client.c,v 1.124 2005-11-29 22:52:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -357,6 +357,7 @@ static APIRET _executeScript( PCLIENTDATA pcd, ULONG ulAction)
 
          PSZ            pszAction;
          PROFILEDATA    pdTmp;
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
 
          PSZ            pszDriverTitle;
          PSZ            pszTcpCfgType;
@@ -427,6 +428,9 @@ do
       case WLAN_TCPCFG_MANUALLY: pszTcpCfgType = "MANUALLY"; break;
       }
 
+   memset( szSSID, 0, sizeof( szSSID));
+   strncpy( szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+
    WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpAddress, sizeof( szIpAddress));
    WLanGetInterfaceIpNetmask( pcd->pd.ulIpInterface, szIpNetmask, sizeof( szIpNetmask));
    pszDriverTitle = _getDriverTitleFromName( pcd->pdl, pcd->pd.szDriverName);
@@ -445,7 +449,7 @@ do
             "SCRIPTDIR=%s\r",
             pszAction,
             pcd->pd.szProfileName,
-            pcd->szSSID,
+            szSSID,
             pszTcpCfgType,
             pcd->pd.ulIpInterface,
             szIpAddress,
@@ -1570,6 +1574,7 @@ do
 
          }
       }
+
    // call connect script when connected after TCP/IP config (DHCP)
    if ((!pcd->fIpConfigPending) && (pcd->fStartScriptPending))
       {
@@ -1580,6 +1585,12 @@ do
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
       }
 
+   // special case for radio enable, as it does not fit all other schemes
+   if ((pcd->fStartScriptPending) && (pcd->fScriptOnRadioEnablePending))
+      {
+      _executeScript( pcd, SCRIPT_ACTION_CONNECT);
+      pcd->fScriptOnRadioEnablePending = FALSE;
+      }
 
    }  while (FALSE);
 
@@ -2457,6 +2468,9 @@ switch (ulCommandId)
                // for DHCP at least resume operation
                WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
             }
+
+         // make sure to execute start script
+         pcd->fScriptOnRadioEnablePending = TRUE;
          }
       break;
 
@@ -2710,7 +2724,7 @@ switch (ulTimerId)
                   } // if _isIpConfigurationRequired( pcd)
                else
                   {
-                  // for DHCP, if interface sill has the correct label
+                  // for DHCP, if interface still has the correct label
                   // resume interface operation
                   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
                      WLanResumeIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
@@ -2722,7 +2736,9 @@ switch (ulTimerId)
                   // connect script will be called only
                   // once the user selected any profile
                   if (!pcd->fProfileSelectedByUser)
+                     {
                      pcd->fStartScriptPending = FALSE;
+                     }
                   else
                      fCallScriptNow = TRUE;
                   }
