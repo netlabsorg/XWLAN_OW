@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.95 2005-11-29 22:52:44 cla Exp $
+.. $Id: xwlandeu.inc,v 1.96 2005-11-30 20:28:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1356,6 +1356,9 @@ _*Behobene Fehler:*_
   ein anderes Profil aktiviert wird.
 - Code hinzugefÅgt, damit bei Reaktivieren des Funks das [.IDPNL_PROPERTIES_PAGESCRIPT Skript]
   fÅr das CONNECT-Ereignis aufgerufen wird.
+- Fehler berichtigt, der dazu fÅhrte, dass bei Aufruf des
+  [.IDPNL_PROPERTIES_PAGESCRIPT Skripts] fÅr das [.FN_VAR_EVENT CONNECT-Ereignis].
+  die [.FN_VAR_SSID SSID Variable] SSID manchmal leer blieb
 
 _*Online-Hilfe:*_
 .ul compact
