@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.99 2005-11-30 20:28:58 cla Exp $
+.. $Id: xwlaneng.inc,v 1.100 2005-11-30 21:35:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1312,8 +1312,10 @@ _*Fixed:*_
   TCP/IP interface will be unconfigured before e.g. another profile gets activated
 - added code to properly call the [.IDPNL_PROPERTIES_PAGESCRIPT script] for the
   CONNECT event when radio is reenabled
-- fixed an error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the 
+- fixed error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the 
   [.IDPNL_PROPERTIES_PAGESCRIPT script] was called on the [.FN_VAR_EVENT CONNECT event].
+- fixed erorr to properly update the [.IDPNL_PROPERTIES_PAGESCRIPT script page] when a new
+  directory is being selected with the *[=IDT_IDPBS_BROWSE]* pushbutton
 
 _*Online Help:*_
 .ul compact

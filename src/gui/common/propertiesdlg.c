@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.40 2005-11-29 22:06:08 cla Exp $
+* $Id: propertiesdlg.c,v 1.41 2005-11-30 21:35:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,8 @@
 
 static   HWND           hwndPageTcpip = NULLHANDLE;
 
+// prototypes
+static VOID _restoreGuiValues( HWND hwnd, PVOID pvData);
 
 // ---------------------------------------------------------------------
 
@@ -325,16 +327,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
-      {
-
-               CHAR           szScriptFile[ _MAX_PATH];
-
       SETTEXTLIMIT( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
-
-      QueryScriptName( psdd->pd.szScriptPath, szScriptFile, sizeof( szScriptFile));
-      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szScriptFile));
-      }
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
@@ -519,13 +513,19 @@ switch( SHORT1FROMMP( mp1))
       // launch dialog
       fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
       if ((fResult) && (dd.lReturn == DID_OK))
+         {
          strcpy( psdd->pd.szScriptPath, dd.szFullDir);
+
+         // update page by restore
+         _restoreGuiValues( hwnd, pvData);
+         }
       }
       break; // case IDPBS_BROWSE:
 
    case IDCHB_ENABLESCRIPTS:
       {
-         BOOL           fEnableScripts;
+               BOOL           fEnableScripts;
+
       fEnableScripts = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
       ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH,     fEnableScripts);
       ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH,     fEnableScripts);
@@ -705,10 +705,18 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
+      {
+
+               CHAR           szScriptFile[ _MAX_PATH];
+
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
       SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       SETCHECKVALUE( hwnd, IDCHB_WAITFORSCRIPTS, psdd->pd.fWaitForScripts);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
+
+      QueryScriptName( psdd->pd.szScriptPath, szScriptFile, sizeof( szScriptFile));
+      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szScriptFile));
+      }
       break;
 
    case IDDLG_PROPERTIES_PAGEERROR:

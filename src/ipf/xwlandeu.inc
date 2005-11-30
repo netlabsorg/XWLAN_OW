@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.96 2005-11-30 20:28:55 cla Exp $
+.. $Id: xwlandeu.inc,v 1.97 2005-11-30 21:35:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1359,6 +1359,9 @@ _*Behobene Fehler:*_
 - Fehler berichtigt, der dazu fÅhrte, dass bei Aufruf des
   [.IDPNL_PROPERTIES_PAGESCRIPT Skripts] fÅr das [.FN_VAR_EVENT CONNECT-Ereignis].
   die [.FN_VAR_SSID SSID Variable] SSID manchmal leer blieb
+- Fehler berichtigt, sodass die [.IDPNL_PROPERTIES_PAGESCRIPT Skriptseite] korrekt
+  aktualisiert wird, wenn mit der *[=IDT_IDPBS_BROWSE]*-SchaltflÑche ein neues
+  Verzeichnis ausgewÑhlt wird.
 
 _*Online-Hilfe:*_
 .ul compact
