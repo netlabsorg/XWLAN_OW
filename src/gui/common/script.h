@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.h,v 1.5 2005-11-29 22:05:34 cla Exp $
+* $Id: script.h,v 1.6 2005-12-01 22:00:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,7 +31,11 @@
 
 APIRET ExecuteScript( PSZ pszScriptPath, PTID ptid, ULONG ulAction, PSZ pszEnvVars);
 APIRET QueryScriptName(  PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen);
+APIRET QueryScriptLogName(  PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen);
+
 APIRET EditScript( PSZ pszScriptPath);
+APIRET ViewScriptLog( PSZ pszScriptPath);
+
 
 #endif // SCRIPT_H
 

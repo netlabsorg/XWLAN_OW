@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.14 2005-11-29 22:05:33 cla Exp $
+* $Id: script.c,v 1.15 2005-12-01 22:00:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -923,10 +923,10 @@ do
 
 return rc;
 }
- 
+
 // --------------------------------------------------------------------------
 
-APIRET QueryScriptName( PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen)
+static APIRET _queryScriptName( PSZ pszScriptPath, PSZ pszExt, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szScriptFile[ _MAX_PATH];
@@ -936,13 +936,14 @@ do
    // check parms
    if ((!pszScriptPath)  ||
        (!*pszScriptPath) ||
+       (!pszExt)         ||
        (!pszBuffer))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-   sprintf( szScriptFile,  "%s\\%s.cmd", pszScriptPath, SCRIPT_STEM);
+   sprintf( szScriptFile,  "%s\\%s%s", pszScriptPath, SCRIPT_STEM, pszExt);
    if (strlen( szScriptFile) + 1 > ulBuflen)
       {
       rc = ERROR_BUFFER_OVERFLOW;
@@ -954,13 +955,30 @@ do
 
 return rc;
 }
+ 
+// --------------------------------------------------------------------------
+
+APIRET QueryScriptName( PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen)
+{
+return _queryScriptName( pszScriptPath, ".cmd", pszBuffer, ulBuflen);
+}
 
 // --------------------------------------------------------------------------
 
-APIRET EditScript( PSZ pszScriptPath)
+APIRET QueryScriptLogName( PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen)
+{
+return _queryScriptName( pszScriptPath, ".log", pszBuffer, ulBuflen);
+}
+
+// --------------------------------------------------------------------------
+
+#define ACTION_EDITSCRIPTFILE 0x0000
+#define ACTION_VIEWLOGFILE    0x0001
+
+static APIRET _executeScriptFileAction( PSZ pszScriptPath, ULONG ulAction)
 {
          APIRET         rc = NO_ERROR;
-         CHAR           szScriptFile[ _MAX_PATH];
+         CHAR           szFile[ _MAX_PATH];
 
          STARTDATA      stdata;
          ULONG          ulSession;
@@ -977,15 +995,22 @@ do
       }
 
    // get scriptfile
-   rc = QueryScriptName( pszScriptPath, szScriptFile, sizeof( szScriptFile));
-   if (rc != NO_ERROR)
-      break;
+   switch (ulAction)
+      {
+      case ACTION_EDITSCRIPTFILE:
+         rc = QueryScriptName( pszScriptPath, szFile, sizeof( szFile));
+         break;
+
+      case ACTION_VIEWLOGFILE:
+         rc = QueryScriptLogName( pszScriptPath, szFile, sizeof( szFile));
+         break;
+      }
 
    // launch editor - ignore error
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length    = sizeof( stdata);
    stdata.PgmName   = SCRIPT_EDITOR;
-   stdata.PgmInputs = szScriptFile;
+   stdata.PgmInputs = szFile;
    DosStartSession( &stdata, &ulSession, &pid);
    if ((rc != NO_ERROR) && (rc != ERROR_SMG_START_IN_BACKGROUND))
       break;
@@ -994,5 +1019,19 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET EditScript( PSZ pszScriptPath)
+{
+return _executeScriptFileAction( pszScriptPath, ACTION_EDITSCRIPTFILE);
+}
+
+// --------------------------------------------------------------------------
+
+APIRET ViewScriptLog( PSZ pszScriptPath)
+{
+return _executeScriptFileAction( pszScriptPath, ACTION_VIEWLOGFILE);
 }
 
