@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.124 2005-11-29 22:52:40 cla Exp $
+* $Id: client.c,v 1.125 2005-12-01 20:07:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -428,8 +428,14 @@ do
       case WLAN_TCPCFG_MANUALLY: pszTcpCfgType = "MANUALLY"; break;
       }
 
-   memset( szSSID, 0, sizeof( szSSID));
-   strncpy( szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+   // used cached SSID from driver or the one from the profile
+   if (pcd->szSSID[ 0])
+      strcpy( szSSID, pcd->szSSID)
+   else
+      {
+      memset( szSSID, 0, sizeof( szSSID));
+      strncpy( szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+      }
 
    WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpAddress, sizeof( szIpAddress));
    WLanGetInterfaceIpNetmask( pcd->pd.ulIpInterface, szIpNetmask, sizeof( szIpNetmask));
