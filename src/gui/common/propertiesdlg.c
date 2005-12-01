@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.42 2005-12-01 21:43:36 cla Exp $
+* $Id: propertiesdlg.c,v 1.43 2005-12-01 22:20:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -390,6 +390,10 @@ switch( SHORT1FROMMP( mp1))
       EditScript( psdd->pd.szScriptPath);
       break;
 
+   case IDPBS_VIEWLOG:
+      ViewScriptLog( psdd->pd.szScriptPath);
+      break;
+
    case IDPBS_OPEN:
       {
                ULONG          i;
@@ -709,15 +713,15 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGESCRIPT:
       {
 
-               CHAR           szScriptFile[ _MAX_PATH];
+               CHAR           szFile[ _MAX_PATH];
 
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
       SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
       SETCHECKVALUE( hwnd, IDCHB_WAITFORSCRIPTS, psdd->pd.fWaitForScripts);
       CLICKEDBUTTON( hwnd, IDCHB_ENABLESCRIPTS);
 
-      QueryScriptName( psdd->pd.szScriptPath, szScriptFile, sizeof( szScriptFile));
-      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szScriptFile));
+      QueryScriptName( psdd->pd.szScriptPath, szFile, sizeof( szFile));
+      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szFile));
       }
       break;
 

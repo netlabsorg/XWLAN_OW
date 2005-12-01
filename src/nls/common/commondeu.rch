@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.47 2005-11-29 22:06:14 cla Exp $
+* $Id: commondeu.rch,v 1.48 2005-12-01 22:20:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -63,6 +63,7 @@
 #define IDT_IDPBS_CONNECT                   "~Verbinden"
 #define IDT_IDPBS_EDITSCRIPT                "Skript ~editieren"
 #define IDT_IDPBS_OPEN                      "~™~ffnen"
+#define IDT_IDPBS_VIEWLOG                   "Logdatei ~anzeigen"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 

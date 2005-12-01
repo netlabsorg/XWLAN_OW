@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.98 2005-12-01 21:12:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.99 2005-12-01 22:20:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -362,6 +362,11 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 = lÑdt das Skript in den System-Editor.
 .
   Wenn die Skriptdatei nicht existiert, ist diese SchaltflÑche
+  deaktiviert.
+- [=IDT_IDPBS_VIEWLOG]
+= lÑdt die Logdatei in den System-Editor.
+.
+  Wenn die Logdatei nicht existiert, ist diese SchaltflÑche
   deaktiviert.
 
 .. ----------------------------------------
@@ -1348,6 +1353,7 @@ _*Neu:*_
 .ul compact
   - [=IDT_IDPBS_OPEN] - îffnet das Script-Verzeichnisses
   - [=IDT_IDPBS_EDITSCRIPT] - lÑdt das Skript in den System-Editor.
+  - [=IDT_IDPBS_VIEWLOG] - lÑdt die Logdatei in den System-Editor.
 
 _*Behobene Fehler:*_
 .ul

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.45 2005-11-29 22:06:15 cla Exp $
+* $Id: commoneng.rch,v 1.46 2005-12-01 22:20:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -61,8 +61,9 @@
 #define IDT_IDPBS_APPLY                     "~Apply"
 #define IDT_IDPBS_REFRESH                   "~Refresh"
 #define IDT_IDPBS_CONNECT                   "~Connect"
-#define IDT_IDPBS_EDITSCRIPT                "~Edit script"
+#define IDT_IDPBS_EDITSCRIPT                "~Edit scriptfile"
 #define IDT_IDPBS_OPEN                      "~Open"
+#define IDT_IDPBS_VIEWLOG                   "~View logfile"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
@@ -114,7 +115,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
 #define IDT_IDCHB_ENABLESCRIPTS             "activate script"
-#define IDT_IDTXT_SCRIPTPATH                "Path for script files"
+#define IDT_IDTXT_SCRIPTPATH                "Path for scriptfiles"
 #define IDT_IDCHB_WAITFORSCRIPTS            "wait for script to end"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"

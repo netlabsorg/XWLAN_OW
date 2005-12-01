@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.101 2005-12-01 21:12:55 cla Exp $
+.. $Id: xwlaneng.inc,v 1.102 2005-12-01 22:20:07 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -354,9 +354,13 @@ determines the scripting properties for the widget:
   waiting for it to end. It is highly recommended to deselect this
   option only under [.IDPNL_SCRIPT_ASYNC specific circumstances].
 - [=IDT_IDPBS_EDITSCRIPT]
-= loads the script file into the System Editor.
+= loads the scriptfile into the System Editor.
 .
-  If the script file does not exist, this pushbutton is disabled.
+  If the scriptfile does not exist, this pushbutton is disabled.
+- [=IDT_IDPBS_VIEWLOG]
+= loads the logfile into the System Editor.
+.
+  If the logfile does not exist, this pushbutton is disabled.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -1304,7 +1308,8 @@ _*New:*_
 - extended the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page by the pushbuttons
 .ul compact
   - [=IDT_IDPBS_OPEN] - opens the script directory
-  - [=IDT_IDPBS_EDITSCRIPT] - loads the script file into the System Editor.
+  - [=IDT_IDPBS_EDITSCRIPT] - loads the scriptfile into the System Editor.
+  - [=IDT_IDPBS_VIEWLOG] - loads the logfile into the System Editor.
 
 _*Fixed:*_
 .ul

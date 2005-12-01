@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.2 2005-11-29 22:06:09 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.3 2005-12-01 22:20:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -138,6 +138,7 @@ BEGIN
 
     AUTOCHECKBOX        IDT_IDCHB_WAITFORSCRIPTS, IDCHB_WAITFORSCRIPTS,    15,  20, 150 + EXTRAWIDTH_PROPNOTEBOOK,  10
         PUSHBUTTON      IDT_IDPBS_EDITSCRIPT,     IDPBS_EDITSCRIPT,        11,  06, 60,                             12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
+        PUSHBUTTON      IDT_IDPBS_VIEWLOG,        IDPBS_VIEWLOG,           75,  06, 60,                             12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                              12, BS_NOTEBOOKBUTTON | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          61,   4,  51,                              12, BS_NOTEBOOKBUTTON | NOT WS_TABSTOP
