@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.99 2005-12-01 22:20:04 cla Exp $
+.. $Id: xwlandeu.inc,v 1.100 2005-12-01 22:46:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1372,6 +1372,8 @@ _*Behobene Fehler:*_
   - die Seite wird korrekt aktualisiert
   - der [=TITLE] geht nicht fehlerhafterweise auf den Status
     [.IDPNL_STATUS "Keine WLAN-Karte eingesteckt"].
+- Fehler in GenMac Driver Interface Module behoben, der die Verbindung zu
+  adhoc-Netzwerken verhindert.
 
 _*Online-Hilfe:*_
 .ul compact

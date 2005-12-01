@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.38 2005-11-23 20:59:49 cla Exp $
+* $Id: genmac.c,v 1.39 2005-12-01 22:46:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -851,7 +851,7 @@ do
    // --------------------------------------------------
 
    // determine infrastructure mode
-   switch (WLAN_STATIONMODE_BSS)
+   switch (pcd->usConnType)
       {
       default:
       case WLAN_STATIONMODE_BSS:

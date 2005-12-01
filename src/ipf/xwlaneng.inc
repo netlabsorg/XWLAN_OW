@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.102 2005-12-01 22:20:07 cla Exp $
+.. $Id: xwlaneng.inc,v 1.103 2005-12-01 22:46:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1324,6 +1324,7 @@ _*Fixed:*_
 .ul compact
   - the page gets updated correctly
   - the [=TITLE] does not turn into the status [.IDPNL_STATUS "no WLAN card inserted"]
+- fixed error in GenMac Driver Interface Module preventing from connection to adhoc networks
 
 _*Online Help:*_
 .ul compact
