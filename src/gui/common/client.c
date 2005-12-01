@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.125 2005-12-01 20:07:02 cla Exp $
+* $Id: client.c,v 1.126 2005-12-01 20:13:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -430,7 +430,7 @@ do
 
    // used cached SSID from driver or the one from the profile
    if (pcd->szSSID[ 0])
-      strcpy( szSSID, pcd->szSSID)
+      strcpy( szSSID, pcd->szSSID);
    else
       {
       memset( szSSID, 0, sizeof( szSSID));
