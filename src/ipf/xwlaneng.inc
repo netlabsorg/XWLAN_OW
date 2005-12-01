@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.100 2005-11-30 21:35:15 cla Exp $
+.. $Id: xwlaneng.inc,v 1.101 2005-12-01 21:12:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1314,8 +1314,11 @@ _*Fixed:*_
   CONNECT event when radio is reenabled
 - fixed error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the 
   [.IDPNL_PROPERTIES_PAGESCRIPT script] was called on the [.FN_VAR_EVENT CONNECT event].
-- fixed erorr to properly update the [.IDPNL_PROPERTIES_PAGESCRIPT script page] when a new
-  directory is being selected with the *[=IDT_IDPBS_BROWSE]* pushbutton
+- fixed th following errors when on the [.IDPNL_PROPERTIES_PAGESCRIPT script properties page]
+  a new directory is selected via the *[=IDT_IDPBS_BROWSE]* pushbutton:
+.ul compact
+  - the page gets updated correctly
+  - the [=TITLE] does not turn into the status [.IDPNL_STATUS "no WLAN card inserted"]
 
 _*Online Help:*_
 .ul compact
