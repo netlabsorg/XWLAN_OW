@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.41 2005-11-30 21:35:11 cla Exp $
+* $Id: propertiesdlg.c,v 1.42 2005-12-01 21:43:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -530,7 +530,9 @@ switch( SHORT1FROMMP( mp1))
       ENABLEWINDOW( hwnd, IDTXT_SCRIPTPATH,     fEnableScripts);
       ENABLEWINDOW( hwnd, IDENT_SCRIPTPATH,     fEnableScripts);
       ENABLEWINDOW( hwnd, IDPBS_BROWSE,         fEnableScripts);
+      ENABLEWINDOW( hwnd, IDPBS_OPEN,           fEnableScripts);
       ENABLEWINDOW( hwnd, IDCHB_WAITFORSCRIPTS, fEnableScripts);
+      ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT,     fEnableScripts);
       }
       break; // case IDCHB_ENABLESCRIPTS:
 
