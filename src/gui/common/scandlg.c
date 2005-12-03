@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.18 2005-12-03 23:43:00 cla Exp $
+* $Id: scandlg.c,v 1.19 2005-12-03 23:57:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -228,6 +228,10 @@ static PSSIDRECORDCORE _getSelectedNetwork( HWND hwnd, ULONG ulCnrId, PULONG pul
 
 do
    {
+   // initialize
+   if (pulAction)
+      *pulAction = SCAN_ACTION_CONNECT_NONE;
+
    // query selected record and hand over SSID
    psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
                               CM_QUERYRECORDEMPHASIS,
@@ -333,7 +337,6 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
 
          PSCANPRFITEM   pspi;
 
-         ULONG          ulProfileCount;
          ULONG          ulProfileListLen;
 
 do
@@ -440,7 +443,7 @@ do
       if (strlen( psrec->szSSID))
          {
          psrec->fProfileAvailable = FALSE;
-         for (j = 0, pspi = psdd->paspi, ulProfileCount = 0;
+         for (j = 0, pspi = psdd->paspi, psrec->ulProfileCount = 0;
               j < psdd->ulProfileItemCount;
               j++, pspi++)
             {
@@ -454,7 +457,7 @@ do
                   sprintf( &psrec->szProfileList[ ulProfileListLen],
                            "\r\n%s", pspi->szProfileName);
                   }
-               ulProfileCount++;
+               psrec->ulProfileCount++;
                }
             }
 
@@ -942,9 +945,12 @@ switch(msg)
       {
       switch (LONGFROMMP( mp1))
          {
-         case IDPBS_OK:
+
          case IDPBS_CANCEL:
+            {
+            psdd->ulAction = SCAN_ACTION_CONNECT_NONE;
             WinDismissDlg( hwnd, LONGFROMMP( mp1));
+            }
             break;
 
          case IDPBS_CONNECT:
@@ -966,10 +972,8 @@ switch(msg)
                {
                // determine selected item
                psrec = _getSelectedNetwork( hwnd, IDCNR_SCANLIST, &psdd->ulAction);
-
                if (!psrec)
                   {
-                  psdd->ulAction = SCAN_ACTION_CONNECT_NONE;
                   fError = TRUE;
                   break;
                   }
@@ -983,7 +987,7 @@ switch(msg)
                      break;
 
                   case SCAN_ACTION_CONNECT_PROFILE:
-                     if (psrec->ulProfileCount)
+                     if (psrec->ulProfileCount <= 1)
                         {
                         strcpy( psdd->szProfileName, psrec->szProfileList);
                         fConnect = TRUE;

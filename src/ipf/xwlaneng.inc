@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.107 2005-12-03 23:43:04 cla Exp $
+.. $Id: xwlaneng.inc,v 1.108 2005-12-03 23:57:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1334,6 +1334,7 @@ _*Fixed:*_
 - fixed errors in [.IDPNL_HOTSPOT_SCAN Scan dialog]
 .ul compact
   - public hotspots could not be selected
+  - networks with matching connection profiles could not be selected properly
   - on refresh of a list with multiple items the selection jumped to first entry
   - under certain circumstances the current profile would be reset to 
     *[=IDT_IDSTR_HOTSPOT_PRFNAME]* when the dialog was cancelled

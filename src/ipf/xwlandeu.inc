@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.104 2005-12-03 23:43:01 cla Exp $
+.. $Id: xwlandeu.inc,v 1.105 2005-12-03 23:57:34 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1383,7 +1383,8 @@ _*Behobene Fehler:*_
 - Fehler im [.IDPNL_HOTSPOT_SCAN Scan-Dialog] berichtigt
 .ul compact
   - ”ffentliche Hotspots konnten nicht ausgew„hlt werden
-  - bei Aktualisierung der Anzeige smit mehreren Eintr„gen in der Liste sprang
+  - Netzwerke mit passenden Verbindungsprofilen konnten nicht ordnungsgem„ss ausgew„hlt werden
+  - bei Aktualisierung der Anzeige mit mehreren Eintr„gen in der Liste sprang
     die Auswahl zurck auf das erste Element
   - bei Abbruch des Dialogs wurde unter Umst„nden das Profil auf
     *[=IDT_IDSTR_HOTSPOT_PRFNAME]* zurckgesetzt
