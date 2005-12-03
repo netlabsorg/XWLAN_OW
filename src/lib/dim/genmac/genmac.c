@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.39 2005-12-01 22:46:34 cla Exp $
+* $Id: genmac.c,v 1.40 2005-12-03 22:44:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -130,8 +130,13 @@ do
       rc = ERROR_INVALID_FUNCTION;
 
    if (rc != NO_ERROR)
-      DPRINTF(( "OIDGET : rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x\n",
-                rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
+      if ((rc != 1) && 
+          (aulParms[0] != OID_802_11_BSSID) &&
+          (aulParms[3] != 0xc0010011))
+         {
+         DPRINTF(( "XWLAN: OIDGET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x\n",
+                   rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
+         }
 
    } while (FALSE);
 
@@ -178,8 +183,10 @@ do
       rc = ERROR_INVALID_FUNCTION;
 
    if (rc != NO_ERROR)
-      DPRINTF(( "OIDSET : rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x\n",
+      {
+      DPRINTF(( "XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x\n",
                 rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
+      }
 
    } while (FALSE);
 
@@ -1099,7 +1106,7 @@ do
       {
       // initiate scan  (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
-      // DPRINTF(( ">>> initiating scan, rc=%u\n", rc));
+      // DPRINTF(( "XWLAN: initiating scan, rc=%u\n", rc));
       if (rc != NO_ERROR)
          break;
 
@@ -1109,7 +1116,7 @@ do
 
    // now retrieve the list
    rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData);
-   // DPRINTF(( ">>> reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
+   // DPRINTF(( "XWLAN: reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
    if (rc != NO_ERROR)
       break;
 
