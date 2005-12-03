@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.100 2005-12-01 22:46:30 cla Exp $
+.. $Id: xwlandeu.inc,v 1.101 2005-12-03 21:37:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1374,6 +1374,8 @@ _*Behobene Fehler:*_
     [.IDPNL_STATUS "Keine WLAN-Karte eingesteckt"].
 - Fehler in GenMac Driver Interface Module behoben, der die Verbindung zu
   adhoc-Netzwerken verhindert.
+- Fehler in GenPrism Driver Interface Module behoben, der den Verbindungsaufbau  mit
+  dem Treiber *IBM miniPCI Prism V2.5 Wireless Card* verhinderte
 
 _*Online-Hilfe:*_
 .ul compact

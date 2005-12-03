@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.18 2005-11-29 21:31:07 cla Exp $
+* $Id: profile.c,v 1.19 2005-12-03 21:37:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -424,9 +424,11 @@ do
       }
 
    // set some defaults
-   ppd->ed.usEncType     = WLAN_ENC_DISABLED;
-   ppd->ed.usTransmitKey = 1;
-   ppd->cd.usConnType    = WLAN_STATIONMODE_BSS;
+   ppd->cd.usConnType           = WLAN_STATIONMODE_BSS;
+   ppd->ed.usEncType            = WLAN_ENC_DISABLED;
+   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
+   ppd->ed.usTransmitKey        = 1;
 
    // --------------------
 
@@ -630,13 +632,6 @@ do
 
    } while (FALSE);
 
-if (ppd)
-   {
-   // overwrite some values (currently not yet used by genprism)
-   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
-   }
-
 // cleanup
 if (psp) free( psp);
 if (rc != NO_ERROR)
@@ -703,10 +698,6 @@ do
       break;
       }
    memset( psp, 0, ulMaxProfileSize);
-
-   // overwrite some values (currently not yet used by genprism)
-   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
 
    // -------------------- write binary block profile
 

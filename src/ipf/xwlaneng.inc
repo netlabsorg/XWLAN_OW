@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.103 2005-12-01 22:46:32 cla Exp $
+.. $Id: xwlaneng.inc,v 1.104 2005-12-03 21:37:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1325,6 +1325,8 @@ _*Fixed:*_
   - the page gets updated correctly
   - the [=TITLE] does not turn into the status [.IDPNL_STATUS "no WLAN card inserted"]
 - fixed error in GenMac Driver Interface Module preventing from connection to adhoc networks
+- fixed error in GenPrism Driver Interface Module preventing from setting up a connection
+  using the driver *IBM miniPCI Prism V2.5 Wireless Card*
 
 _*Online Help:*_
 .ul compact

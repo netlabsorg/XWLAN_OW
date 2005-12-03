@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.8 2005-11-21 19:40:38 cla Exp $
+* $Id: genprism.c,v 1.9 2005-12-03 21:37:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -433,6 +433,10 @@ do
    // encrpytion requested ?
    if (ped)
       {
+      // overwrite some required values
+      ped->usAuthType           = 2;
+      ped->usExcludeUnencrypted = 1;
+
       // give up some time, otherwise driver may fail to set encrpytion data
       DosSleep( 50);
 
