@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.18 2005-11-23 21:47:36 cla Exp $
+: $Id: setdef.cmd,v 1.19 2005-12-03 22:50:07 cla Exp $
 :
 : ===========================================================================
 :
@@ -38,6 +38,7 @@
 : NETLABS:2.00.015 - 20051119 V2.00 QueryBinding fix
 : NETLABS:2.01.016 - 20051119 V2.01 Release, BLDLEVEL not set !
 : NETLABS:2.02.017 - 20051123 V2.02 Release with Trap fix / extended scan dialog
+: NETLABS:2.10.018 - 20051203 V2.10 Release
 
- checkdef.cmd NETLABS:2.00.017 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:2.10.018 S %TOOLENV_PRJDIR%\work\src
 
