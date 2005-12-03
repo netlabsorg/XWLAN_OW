@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.9 2005-10-23 18:57:26 cla Exp $
+* $Id: drvaccess.c,v 1.10 2005-12-03 22:46:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,9 @@
 
 #include <drvapi.h>
 #include <dim.h>
+
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
+#include <init.h>
 
 #define COMIPLE_DISCARD_UNUSED_DIM 1
 
@@ -74,6 +77,7 @@ typedef FNS       *PFNS;
 typedef struct _DIM {
   HMODULE        hmod;
   ULONG          ulModuleId;
+  CHAR           szModuleBaseName[ 32];
   ULONG          ulDriverCount;
   PFNIDS         pfnids;
   PFNVV          pfnvv;
@@ -109,6 +113,98 @@ static   ULONG          ulModuleCount = 0;
 static   PDRIVERLIST    pdlGlobal     = NULL;
 
 // ##########################################################################
+
+// --------------------------------------------------------------------------
+
+static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen, 
+                                 PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
+{
+memset( pszBuffer, 0, ulBuflen);
+WLanDecodeWepKey( pszBuffer, ulBuflen, pbKey, usEncType, usKeyType);
+}
+
+// -----------------------------------
+
+static VOID _dumpConnectionData( PSZ pszFunction, APIRET rc, PSZ pszDriver,
+                                 PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
+{
+         ULONG          i;
+         CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         CHAR           szKey[WLAN_KEY_COUNT][ WLAN_KEYSTRING_MAXLEN + 1];
+
+if (pcd)
+   {
+
+   memset( szSSID, 0, sizeof( szSSID));
+   strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
+
+   printf( "XWLAN:  ================= \n"
+           "XWLAN:  >>> %s rc %u\n"
+           "XWLAN:  driver: %s\n"
+           "XWLAN:  cd.usConnType %u \n"
+           "XWLAN:  cd.usCreateNetwork %u \n"
+           "XWLAN:  cd.auchNetworkName %s \n"
+           "XWLAN:  cd.usNameLength %u   \n",
+           (pszFunction) ? pszFunction : "",
+           rc,
+           (pszDriver) ? pszDriver : "",
+           pcd->usConnType,
+           pcd->usCreateNetwork,
+           szSSID,
+           pcd->usNameLength);
+
+   if (ped)
+      {
+      // determine
+      for (i = 0; i < WLAN_KEY_COUNT; i++)
+         {
+         if (ped->usEncType)
+            _decodeAndSetWepKey( szKey[ i], sizeof( szKey[ i]),
+                                 ped->auchKey[ i],
+                                 ped->usEncType,
+                                 ped->auchKeyType[ i]);
+         else
+            strcpy(  szKey[ i], "<not set>");
+         }
+   
+      printf( "XWLAN:  ----------------- \n"
+              "XWLAN:  ed.usEncType %u          \n"
+              "XWLAN:  ed.usExcludeUnencrypted %u \n"
+              "XWLAN:  ed.usAuthType %u \n"
+              "XWLAN:  ed.usTransmitKey %u      \n"
+              "XWLAN:  ed.auchKey 0 %s \n"
+              "XWLAN:  ed.auchKey 1 %s \n"
+              "XWLAN:  ed.auchKey 2 %s \n"
+              "XWLAN:  ed.auchKey 3 %s \n"
+              "XWLAN:  ed.auchKeyType 0 %u \n"
+              "XWLAN:  ed.auchKeyType 1 %u \n"
+              "XWLAN:  ed.auchKeyType 2 %u \n"
+              "XWLAN:  ed.auchKeyType 3 %u \n",
+              ped->usEncType,
+              ped->usExcludeUnencrypted,
+              ped->usAuthType,
+              ped->usTransmitKey,
+              szKey[ 0],
+              szKey[ 1],
+              szKey[ 2],
+              szKey[ 3],
+              ped->auchKeyType [0],
+              ped->auchKeyType [1],
+              ped->auchKeyType [2],
+              ped->auchKeyType [3]);
+      }
+
+   printf( "XWLAN:  <<< %s rc %u\n"
+           "XWLAN:  ================= \n",
+           (pszFunction) ? pszFunction : "",
+           rc);
+   }
+
+return;
+}
+
+
+// --------------------------------------------------------------------------
 
 static BOOL _isApiInterfaceInitialized( VOID)
 {
@@ -257,6 +353,7 @@ APIRET WLanDriverAccessInitialize( VOID)
          ULONG          i,j;
 
          CHAR           szError[ 32];
+         CHAR           szModule[ _MAX_PATH];
          HMODULE        ahmod[ MAX_MODULES];
          PHMODULE       phmod;
 
@@ -308,6 +405,10 @@ do
       {
       // store available data
       pdim->hmod = *phmod;
+
+      // get dll name
+      DosQueryModuleName( pdim->hmod, sizeof( szModule), szModule);
+      strcpy( pdim->szModuleBaseName, WtkFilespec( szModule, WTK_FILESPEC_NAME));
 
       // load function pointers
       rc = NO_ERROR;
@@ -718,6 +819,7 @@ APIRET WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIOND
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+         BOOL           fDebug = FALSE;
 do
    {
    // get module info
@@ -730,6 +832,11 @@ do
 
    // execute call from module
    rc = pdim->pfnsc( hfileDriver, pcd, ped);
+
+   // check if we need debug output
+   READINITVALUE( "Debug_ConnectionData", fDebug); 
+   if (fDebug)
+      _dumpConnectionData( __FUNCTION__, rc, pdim->szModuleBaseName, pcd, ped);
 
    } while (FALSE);
 

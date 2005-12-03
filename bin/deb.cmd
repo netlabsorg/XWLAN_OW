@@ -5,7 +5,7 @@
  call SysLoadFuncs
 
  IniAppname = 'Wireless LAN Monitor:Properties';
- OptionList = 'Debug_TcpConfigCommands';
+ OptionList = 'Debug_TcpConfigCommands Debug_ConnectionData';
 
 
  DO 1
@@ -26,10 +26,12 @@
 
     DO WHILE (OptionList \= '')
        PARSE VAR OptionList ThisKey OptionList;
+       SAY '-' ThisKey;
        IF (fDebug) THEN
-          rcx = SysIni(, IniAppname, ThisKey, fDebug'0'x);
-       ELSE
-          rcx = SysIni(, IniAppname, ThisKey, 'DELETE:');
+          DebugValue = fDebug'0'x
+       else
+          DebugValue = 'DELETE:';
+       rcx = SysIni(, IniAppname, ThisKey, DebugValue);
     END;
 
  END;
