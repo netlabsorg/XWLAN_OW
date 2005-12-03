@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.19 2005-10-01 16:50:00 cla Exp $
+* $Id: drvaccess.h,v 1.20 2005-12-03 21:11:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,9 +65,13 @@ typedef struct _DRIVERREVDATA {
 /* implemented by new driver interface modules          */
 #define WLAN_CAP_SCAN                0x80000000L
 #define WLAN_CAP_POWERMODE           0x40000000L
+#define WLAN_CAP_AUTHMODE            0x20000000L
+#define WLAN_CAP_FILTERMODE          0x10000000L
 
 #define WLAN_CAP_NETWORK_80211G      0x02000000L
 #define WLAN_CAP_NETWORK_80211A      0x01000000L
+#define WLAN_CAP_MASK_NEWNETWORKS   (WLAN_CAP_NETWORK_80211G | \
+                                     WLAN_CAP_NETWORK_80211A)
 
 /* ----------------------------------------------- */
 
@@ -171,6 +175,10 @@ typedef struct _CONNECTIONDATA {
 #define WLAN_STATIONMODE_BSS   0
 #define WLAN_STATIONMODE_ADHOC 1
 
+/* macros to add or extract network type from/to CONNECTIONDATA.usConnType */
+#define WLAN_SETNETWORKTYPE(v,t) (v | (t<<8))
+#define WLAN_GETNETWORKTYPE(v)   ((v & 0xff00)>>8)
+
 /* ----------------------------------------------- */
 
 #define WLAN_DRVNAME_MAXLEN     8
@@ -215,10 +223,11 @@ typedef struct _SCANINFOLIST {
 #define WLAN_STATIONTYPE_IBSS    1
 
 /* values for SCANINFO.ulNetworkType */
-#define WLAN_NETWORKTYPE_80211A_11MBIT  0
-#define WLAN_NETWORKTYPE_80211B_11MBIT  1
-#define WLAN_NETWORKTYPE_80211A_54MBIT  2
-#define WLAN_NETWORKTYPE_80211G_54MBIT  3
+#define WLAN_NETWORKTYPE_80211A_11MBIT  0x0000
+#define WLAN_NETWORKTYPE_80211B_11MBIT  0x0001
+#define WLAN_NETWORKTYPE_80211A_54MBIT  0x0002
+#define WLAN_NETWORKTYPE_80211G_54MBIT  0x0003
+#define WLAN_NETWORKTYPE_ANY            0xFFFF
 
 #define WLAN_INFOLIST_SIZE(e) (sizeof( SCANINFOLIST) + ((e - 1) * sizeof( SCANINFO)))
 
