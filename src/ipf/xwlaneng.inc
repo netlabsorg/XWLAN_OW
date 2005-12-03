@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.105 2005-12-03 22:54:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.106 2005-12-03 23:24:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1331,6 +1331,10 @@ _*Fixed:*_
 - fixed error in GenMac Driver Interface Module preventing from connection to adhoc networks
 - fixed error in GenPrism Driver Interface Module preventing from setting up a connection
   using the driver *IBM miniPCI Prism V2.5 Wireless Card*
+- fixed errors in [.IDPNL_HOTSPOT_SCAN Scan dialog]
+.ul compact
+  - public hotspots could not be selected
+  - on refresh of a list with multiple items the selection jumped to first entry
 
 _*Online Help:*_
 .ul compact

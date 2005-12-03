@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.102 2005-12-03 22:54:37 cla Exp $
+.. $Id: xwlandeu.inc,v 1.103 2005-12-03 23:24:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1380,6 +1380,11 @@ _*Behobene Fehler:*_
   adhoc-Netzwerken verhindert.
 - Fehler in GenPrism Driver Interface Module behoben, der den Verbindungsaufbau  mit
   dem Treiber *IBM miniPCI Prism V2.5 Wireless Card* verhinderte
+- Fehler im [.IDPNL_HOTSPOT_SCAN Scan-Dialog] berichtigt
+.ul compact
+  - îffentliche Hotspots konnten nicht ausgewÑhlt werden
+  - bei Aktualisierung der Anzeige smit mehreren EintrÑgen in der Liste sprang
+    die Auswahl zurÅck auf das erste Element
 
 _*Online-Hilfe:*_
 .ul compact

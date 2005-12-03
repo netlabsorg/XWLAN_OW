@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.16 2005-11-23 21:03:24 cla Exp $
+* $Id: scandlg.c,v 1.17 2005-12-03 23:24:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -212,6 +212,8 @@ do
    // selectable only if a profile is available
    if (psrec->fProtected)
       fResult = psrec->fProfileAvailable;
+   else
+      fResult = TRUE;
 
    } while (FALSE);
 
@@ -220,20 +222,12 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static PSSIDRECORDCORE _getSelectedNetwork( HWND hwnd, ULONG ulCnrId,
-                                 PULONG pulAction, PSZ pszBuffer, ULONG ulBuflen)
+static PSSIDRECORDCORE _getSelectedNetwork( HWND hwnd, ULONG ulCnrId, PULONG pulAction)
 {
          PSSIDRECORDCORE psrec = NULL;
 
 do
    {
-   // check parms
-   if (!pszBuffer)
-      break;
-
-   // initialize
-   memset( pszBuffer, 0, ulBuflen);
-
    // query selected record and hand over SSID
    psrec = WinSendDlgItemMsg( hwnd, ulCnrId,
                               CM_QUERYRECORDEMPHASIS,
@@ -241,13 +235,6 @@ do
                               MPFROMLONG( CRA_SELECTED));
    if (!psrec)
       break;
-
-   // check buffer
-   if (strlen( psrec->szSSID) + 1 > ulBuflen)
-      break;
-
-   // hand over result
-   strcpy( pszBuffer, psrec->szSSID);
 
    // check if a network or profile has to be selected
    if (pulAction)
@@ -327,7 +314,7 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          ULONG          ulNetworkFilter;
          BOOL           fShowItem;
 
-         CHAR           szSSIDLastSelected[ WLAN_SSID_MAXLEN + 1];
+         CHAR           szMacAddressLastSelected[ BUFLEN_MACADDRESS];
          ULONG          ulAction;
          BOOL           fResetSelection = FALSE;
          PSSIDRECORDCORE psrecSelected = NULL;
@@ -356,8 +343,13 @@ do
       break;
 
    // determine last seleced network
-   fResetSelection = (_getSelectedNetwork( hwnd, ulCnrId, &ulAction,
-                                          szSSIDLastSelected, sizeof( szSSIDLastSelected)) != NULL);
+   psrec = _getSelectedNetwork( hwnd, ulCnrId, &psdd->ulAction);
+   if (psrec)
+      {
+      fResetSelection = TRUE;
+      strcpy( szMacAddressLastSelected, psrec->szMacAddress);
+      }
+
    // remove all items
    WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
 
@@ -498,7 +490,7 @@ do
       // check if this was the item last selected
       if (fResetSelection)
          {
-         if (!strcmp( psrec->szDisplaySSID, szSSIDLastSelected))
+         if (!strcmp( psrec->szMacAddress, szMacAddressLastSelected))
             psrecSelected = psrec;
          }
 
@@ -973,13 +965,14 @@ switch(msg)
             do
                {
                // determine selected item
-               psrec = _getSelectedNetwork( hwnd, IDCNR_SCANLIST, &psdd->ulAction,
-                                            psdd->szSSID, sizeof( psdd->szSSID));
+               psrec = _getSelectedNetwork( hwnd, IDCNR_SCANLIST, &psdd->ulAction);
+
                if (!psrec)
                   {
                   fError = TRUE;
                   break;
                   }
+               strcpy( psdd->szSSID, psrec->szSSID);
 
                switch (psdd->ulAction)
                   {
