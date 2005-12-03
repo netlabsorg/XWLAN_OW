@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.106 2005-12-03 23:24:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.107 2005-12-03 23:43:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1335,6 +1335,8 @@ _*Fixed:*_
 .ul compact
   - public hotspots could not be selected
   - on refresh of a list with multiple items the selection jumped to first entry
+  - under certain circumstances the current profile would be reset to 
+    *[=IDT_IDSTR_HOTSPOT_PRFNAME]* when the dialog was cancelled
 
 _*Online Help:*_
 .ul compact

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.17 2005-12-03 23:24:44 cla Exp $
+* $Id: scandlg.c,v 1.18 2005-12-03 23:43:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -343,7 +343,7 @@ do
       break;
 
    // determine last seleced network
-   psrec = _getSelectedNetwork( hwnd, ulCnrId, &psdd->ulAction);
+   psrec = _getSelectedNetwork( hwnd, ulCnrId, NULL);
    if (psrec)
       {
       fResetSelection = TRUE;
@@ -969,6 +969,7 @@ switch(msg)
 
                if (!psrec)
                   {
+                  psdd->ulAction = SCAN_ACTION_CONNECT_NONE;
                   fError = TRUE;
                   break;
                   }

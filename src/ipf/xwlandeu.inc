@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.103 2005-12-03 23:24:46 cla Exp $
+.. $Id: xwlandeu.inc,v 1.104 2005-12-03 23:43:01 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1385,6 +1385,8 @@ _*Behobene Fehler:*_
   - îffentliche Hotspots konnten nicht ausgewÑhlt werden
   - bei Aktualisierung der Anzeige smit mehreren EintrÑgen in der Liste sprang
     die Auswahl zurÅck auf das erste Element
+  - bei Abbruch des Dialogs wurde unter UmstÑnden das Profil auf
+    *[=IDT_IDSTR_HOTSPOT_PRFNAME]* zurÅckgesetzt
 
 _*Online-Hilfe:*_
 .ul compact
