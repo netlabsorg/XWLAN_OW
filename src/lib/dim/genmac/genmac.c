@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.40 2005-12-03 22:44:23 cla Exp $
+* $Id: genmac.c,v 1.41 2005-12-05 18:37:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -704,27 +704,27 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // determine supported type of networks
-   pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
-   for (i = 0; i < pntl->NumberOfItems; i++)
-      {
-      switch (pntl->NetworkType[ i])
-         {
-         case Ndis802_11FH:     // 802.11a - 11 MBit (outdated standard)
-         case Ndis802_11DS:     // 802.11b - 11 MBit (is default anyway)
-            break;
-      
-         case Ndis802_11OFDM5:  // 802.11a - 54 MBit
-            pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211A;
-            break;
-      
-         case Ndis802_11OFDM24: // 802.11g - 54 MBit
-            pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211G;
-            break;
-
-         } //switch
-
-      } // for
+// // determine supported type of networks
+// pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
+// for (i = 0; i < pntl->NumberOfItems; i++)
+//    {
+//    switch (pntl->NetworkType[ i])
+//       {
+//       case Ndis802_11FH:     // 802.11a - 11 MBit (outdated standard)
+//       case Ndis802_11DS:     // 802.11b - 11 MBit (is default anyway)
+//          break;
+//    
+//       case Ndis802_11OFDM5:  // 802.11a - 54 MBit
+//          pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211A;
+//          break;
+//    
+//       case Ndis802_11OFDM24: // 802.11g - 54 MBit
+//          pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211G;
+//          break;
+//
+//       } //switch
+//
+//    } // for
 
    } while (FALSE);
 

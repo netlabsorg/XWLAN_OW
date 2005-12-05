@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.20 2005-12-03 21:11:20 cla Exp $
+* $Id: drvaccess.h,v 1.21 2005-12-05 18:37:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,11 +67,6 @@ typedef struct _DRIVERREVDATA {
 #define WLAN_CAP_POWERMODE           0x40000000L
 #define WLAN_CAP_AUTHMODE            0x20000000L
 #define WLAN_CAP_FILTERMODE          0x10000000L
-
-#define WLAN_CAP_NETWORK_80211G      0x02000000L
-#define WLAN_CAP_NETWORK_80211A      0x01000000L
-#define WLAN_CAP_MASK_NEWNETWORKS   (WLAN_CAP_NETWORK_80211G | \
-                                     WLAN_CAP_NETWORK_80211A)
 
 /* ----------------------------------------------- */
 
