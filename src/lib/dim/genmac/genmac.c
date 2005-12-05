@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.41 2005-12-05 18:37:11 cla Exp $
+* $Id: genmac.c,v 1.42 2005-12-05 18:50:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -130,7 +130,7 @@ do
       rc = ERROR_INVALID_FUNCTION;
 
    if (rc != NO_ERROR)
-      if ((rc != 1) && 
+      if ((rc != 1) &&
           (aulParms[0] != OID_802_11_BSSID) &&
           (aulParms[3] != 0xc0010011))
          {
@@ -713,11 +713,11 @@ do
 //       case Ndis802_11FH:     // 802.11a - 11 MBit (outdated standard)
 //       case Ndis802_11DS:     // 802.11b - 11 MBit (is default anyway)
 //          break;
-//    
+//
 //       case Ndis802_11OFDM5:  // 802.11a - 54 MBit
 //          pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211A;
 //          break;
-//    
+//
 //       case Ndis802_11OFDM24: // 802.11g - 54 MBit
 //          pdrd->ulCapabilities |= WLAN_CAP_NETWORK_80211G;
 //          break;
@@ -1166,6 +1166,32 @@ do
    // tell if we have more data
    if (ulItemsCopied < pble->NumberOfItems)
       rc = ERROR_MORE_DATA;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue)
+{
+         APIRET         rc = NO_ERROR;
+do
+   {
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _Export APIENTRY DimSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue)
+{
+         APIRET         rc = NO_ERROR;
+do
+   {
 
    } while (FALSE);
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.h,v 1.7 2005-10-23 16:38:03 cla Exp $
+* $Id: dim.h,v 1.8 2005-12-05 18:50:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,7 +26,7 @@
 
 #include <drvaccess.h>
 
-#define DIM_MODULEVERSION 0x1001
+#define DIM_MODULEVERSION 0x1002
 
 #define DIM_MODULEID_GENPRISM 0x1000
 #define DIM_MODULEID_GENMAC   0x1001
@@ -48,7 +48,8 @@ APIRET APIENTRY DimEnableRadio( HFILE hfileDriver, BOOL fEnable);
 APIRET APIENTRY DimQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY DimCloseDriver( HFILE hfileDriver);
 APIRET APIENTRY DimScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
-
+APIRET APIENTRY DimGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue);
+APIRET APIENTRY DimSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue);
 
 #endif // DIM_H
 

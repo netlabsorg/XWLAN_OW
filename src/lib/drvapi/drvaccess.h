@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.21 2005-12-05 18:37:13 cla Exp $
+* $Id: drvaccess.h,v 1.22 2005-12-05 18:50:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -250,6 +250,8 @@ APIRET APIENTRY WLanEnableRadio( HFILE hfileDriver, BOOL fEnable);
 APIRET APIENTRY WLanQueryIpInterface( HFILE hfileDriver, PULONG pulInterface);
 APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver);
 APIRET APIENTRY WLanScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
+APIRET APIENTRY WLanGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue);
+APIRET APIENTRY WLanSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue);
 
 #endif // ! DIM_H
 

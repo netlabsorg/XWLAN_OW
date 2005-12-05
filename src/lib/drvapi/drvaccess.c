@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.10 2005-12-03 22:46:14 cla Exp $
+* $Id: drvaccess.c,v 1.11 2005-12-05 18:50:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,6 +58,8 @@
 /* DimQueryIpInterface       */ typedef APIRET APIENTRY (FNQII)   (HFILE hfileDriver, PULONG pulInterface);
 /* DimCloseDriver            */ typedef APIRET APIENTRY (FNCD)    (HFILE hfileDriver);
 /* DimScan                   */ typedef APIRET APIENTRY (FNS)     (HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCount);
+/* WLanGetDriverMode         */ typedef APIRET APIENTRY (FNGDM)   (HFILE hfileDriver, ULONG ulMode, PULONG pulValue);
+/* WLanSetDriverMode         */ typedef APIRET APIENTRY (FNSDM)   (HFILE hfileDriver, ULONG ulMode, ULONG ulValue);
 
 typedef FNIDS     *PFNIDS;
 typedef FNVV      *PFNVV;
@@ -73,6 +75,8 @@ typedef FNER      *PFNER;
 typedef FNQII     *PFNQII;
 typedef FNCD      *PFNCD;
 typedef FNS       *PFNS;
+typedef FNGDM     *PFNGDM;
+typedef FNSDM     *PFNSDM;
 
 typedef struct _DIM {
   HMODULE        hmod;
@@ -93,7 +97,9 @@ typedef struct _DIM {
   PFNQII         pfnqii;
   PFNCD          pfncd;
   PFNS           pfns;
-} DIM, *PDIM;
+  PFNGDM         pfngdm;
+  PFNSDM         pfnsdm;
+} DIM, *PDIM;    
 
 // internal macro
 #define LOADFUNCPTR(p)                                     \
@@ -426,6 +432,8 @@ do
       rc += DosQueryProcAddr( *phmod, 0, "DimQueryIpInterface",       (PFN*)&pdim->pfnqii);
       rc += DosQueryProcAddr( *phmod, 0, "DimCloseDriver",            (PFN*)&pdim->pfncd);
       rc += DosQueryProcAddr( *phmod, 0, "DimScan",                   (PFN*)&pdim->pfns);
+      rc += DosQueryProcAddr( *phmod, 0, "DimGetDriverMode",          (PFN*)&pdim->pfngdm);
+      rc += DosQueryProcAddr( *phmod, 0, "DimSetDriverMode",          (PFN*)&pdim->pfnsdm);
 
       // verify version number
       if (pdim->pfnvv)
@@ -952,3 +960,52 @@ do
 // cleanup
 return rc;
 }
+
+// --------------------------------------------------------------------------
+
+APIRET APIENTRY WLanGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfngdm( hfileDriver, ulMode, pulValue);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET APIENTRY WLanSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue)
+{
+         APIRET         rc = NO_ERROR;
+         PDIM           pdim;
+do
+   {
+   // get module info
+   pdim = _getModuleFromDriverHandle( hfileDriver);
+   if (!pdim)
+      {
+      rc = ERROR_INVALID_FUNCTION;
+      break;
+      }
+
+   // execute call from module
+   rc = pdim->pfnsdm( hfileDriver, ulMode, ulValue);
+
+   } while (FALSE);
+
+return rc;
+}
+
