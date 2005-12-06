@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.22 2005-12-05 18:50:22 cla Exp $
+* $Id: drvaccess.h,v 1.23 2005-12-06 22:06:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -225,6 +225,25 @@ typedef struct _SCANINFOLIST {
 #define WLAN_NETWORKTYPE_ANY            0xFFFF
 
 #define WLAN_INFOLIST_SIZE(e) (sizeof( SCANINFOLIST) + ((e - 1) * sizeof( SCANINFO)))
+
+/* ----------------------------------------------- */
+
+/* values for WLanGetDriverMode / WLanSetDriverMode */
+#define WLAN_DRVMODE_POWER              0x0001
+#define WLAN_DRVMODE_NETWORKINUSE       0x0002
+#define WLAN_DRVMODE_RTSTHRESHOLD       0x0003
+#define WLAN_DRVMODE_FRAGTHRESHOLD      0x0004
+
+/* values for WLAN_DRVMODE_POWER */
+#define WLAN_POWERMODE_CAM              0
+#define WLAN_POWERMODE_MAXPSP           1
+#define WLAN_POWERMODE_FASTPSP          2
+
+/* values for WLAN_DRVMODE_NETWORKINUSE */
+#define WLAN_SELNETWORK_ANY            0x0000
+#define WLAN_SELNETWORK_80211B_11MBIT  0x0001
+#define WLAN_SELNETWORK_80211G_54MBIT  0x0002
+#define WLAN_SELNETWORK_80211A_54MBIT  0x0003
 
 /* ----------------------------------------------- */
 

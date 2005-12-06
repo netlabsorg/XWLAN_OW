@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.10 2005-12-05 18:50:21 cla Exp $
+* $Id: genprism.c,v 1.11 2005-12-06 22:06:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -481,25 +481,13 @@ return ERROR_INVALID_FUNCTION;
 
 APIRET _Export APIENTRY DimGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue)
 {
-         APIRET         rc = NO_ERROR;
-do
-   {
-
-   } while (FALSE);
-
-return rc;
+return ERROR_INVALID_FUNCTION;
 }
 
 // --------------------------------------------------------------------------
 
 APIRET _Export APIENTRY DimSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue)
 {
-         APIRET         rc = NO_ERROR;
-do
-   {
-
-   } while (FALSE);
-
-return rc;
+return ERROR_INVALID_FUNCTION;
 }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.42 2005-12-05 18:50:19 cla Exp $
+* $Id: genmac.c,v 1.43 2005-12-06 22:06:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -699,11 +699,11 @@ do
    if (rc == NO_ERROR)
       pdrd->ulCapabilities |= WLAN_CAP_POWERMODE;
 
-   // get information
-   rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPES_SUPPORTED, aulNetworkTypeData);
-   if (rc != NO_ERROR)
-      break;
-
+// // get information
+// rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPES_SUPPORTED, aulNetworkTypeData);
+// if (rc != NO_ERROR)
+//    break;
+//
 // // determine supported type of networks
 // pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
 // for (i = 0; i < pntl->NumberOfItems; i++)
@@ -1179,6 +1179,28 @@ APIRET _Export APIENTRY DimGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULO
          APIRET         rc = NO_ERROR;
 do
    {
+   switch (ulMode)
+      {
+      case WLAN_DRVMODE_POWER:
+         rc = OIDGET( hfileDriver, OID_802_11_POWER_MODE, *pulValue);
+         break;
+
+      case WLAN_DRVMODE_NETWORKINUSE:
+         rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, *pulValue);
+         break;
+
+      case WLAN_DRVMODE_RTSTHRESHOLD:
+         rc = OIDGET( hfileDriver, OID_802_11_RTS_THRESHOLD, *pulValue);
+         break;
+
+      case WLAN_DRVMODE_FRAGTHRESHOLD:
+         rc = OIDGET( hfileDriver, OID_802_11_FRAGMENTATION_THRESHOLD, *pulValue);
+         break;
+
+      default:
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+      }
 
    } while (FALSE);
 
@@ -1192,6 +1214,28 @@ APIRET _Export APIENTRY DimSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULON
          APIRET         rc = NO_ERROR;
 do
    {
+   switch (ulMode)
+      {
+      case WLAN_DRVMODE_POWER:
+         rc = OIDSET( hfileDriver, OID_802_11_POWER_MODE, ulValue);
+         break;
+
+      case WLAN_DRVMODE_NETWORKINUSE:
+         rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
+         break;
+
+      case WLAN_DRVMODE_RTSTHRESHOLD:
+         rc = OIDSET( hfileDriver, OID_802_11_RTS_THRESHOLD, ulValue);
+         break;
+
+      case WLAN_DRVMODE_FRAGTHRESHOLD:
+         rc = OIDSET( hfileDriver, OID_802_11_FRAGMENTATION_THRESHOLD, ulValue);
+         break;
+
+      default:
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+      }
 
    } while (FALSE);
 
