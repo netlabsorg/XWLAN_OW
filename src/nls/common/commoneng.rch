@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.46 2005-12-01 22:20:09 cla Exp $
+* $Id: commoneng.rch,v 1.47 2005-12-06 22:08:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -152,13 +152,17 @@
 #define IDT_IDDLG_PROFILE                   "Properties for Profile '%s'"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION    "Connection"
-#define IDT_IDGRP_PROFILECONNECTION         "Connection Properties"
+#define IDT_IDGRP_PROFILECONNECTION         "Connection Properties 1/2"
 #define IDT_IDTXT_NAMECAPTION               "Profile Name"
 #define IDT_IDTXT_MODECAPTION               "Connect to"
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "Network Name / System Service ID (SSID)"
 #define IDT_IDCHB_CREATEIBSSCAP             "Create a Network if none found"
 #define IDT_IDCHB_INCLUDEINSCAN             "Include in connection scan"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Connection"
+#define IDT_IDGRP_PROFILECONNECTION2        "Connection Properties 2/2"
+#define IDT_IDTXT_SELNETWORK                "Determine network type"
 
 #define IDT_IDDLG_PROFILE_PAGESECURITY      "Security"
 #define IDT_IDGRP_PROFILESECURITY           "Security Properties"
@@ -258,6 +262,12 @@
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<all networks>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 MBit 5 Ghz"
+
 #define IDT_IDSTR_WEPMODE_DISABLED          "No encryption"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"

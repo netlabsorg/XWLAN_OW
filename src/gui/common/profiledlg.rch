@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rch,v 1.1 2005-11-29 21:01:49 cla Exp $
+* $Id: profiledlg.rch,v 1.2 2005-12-06 22:08:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,11 @@
 #define IDTXT_SSIDCAPTION              0x2206
 #define IDENT_SSID                     0x2207
 #define IDCHB_CREATEIBSS               0x2208
+
+#define IDDLG_PROFILE_PAGECONNECTION2  0x2250
+#define IDGRP_PROFILECONNECTION2       0x2251
+#define IDTXT_SELNETWORK               0x2252
+#define IDCBX_SELNETWORK               0x2253
 
 #define IDDLG_PROFILE_PAGESECURITY     0x2300
 #define IDGRP_PROFILESECURITY          0x2301
@@ -91,10 +96,16 @@
 
 #define IDSTR_STATIONMODE_BSS          0x4300
 #define IDSTR_STATIONMODE_ADHOC        0x4301
+        
+#define IDSTR_NETWORK_ANY              0x4308
+#define IDSTR_NETWORK_80211B_11MBIT    0x4309
+#define IDSTR_NETWORK_80211G_54MBIT    0x430A
+#define IDSTR_NETWORK_80211A_54MBIT    0x430B
 
 #define IDSTR_WEPMODE_DISABLED         0x4310
 #define IDSTR_WEPMODE_WEP64            0x4311
 #define IDSTR_WEPMODE_WEP128           0x4312
+
 
 #endif // PROFILEDLG_RCH
 

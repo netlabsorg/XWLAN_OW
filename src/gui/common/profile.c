@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.19 2005-12-03 21:37:16 cla Exp $
+* $Id: profile.c,v 1.20 2005-12-06 22:07:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -80,6 +80,7 @@ typedef struct _STREAMPROFILE {
 #define SPID_CONNECTIONDATA_CONNECTIONTYPE            0x01201
 #define SPID_CONNECTIONDATA_CREATENETWORK             0x01202
 #define SPID_CONNECTIONDATA_SSID                      0x01203
+#define SPID_CONNECTIONDATA_NETWORKTYE                0x01204
 
 #define SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE            0x01300
 #define SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED        0x01301
@@ -488,6 +489,10 @@ do
                memcpy( ppd->cd.auchNetworkName, szSSID, ppd->cd.usNameLength);
                break;
 
+            case SPID_CONNECTIONDATA_NETWORKTYE:
+               fValueValid  = PEEKVAL( pv, ppd->cd2.ulNetworkType);
+               break;
+
             /* ==== ENCRYPTIONDATA values ==== */
 
             case SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE:
@@ -726,6 +731,7 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONNECTIONDATA_CONNECTIONTYPE,     ppd->cd.usConnType);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONNECTIONDATA_CREATENETWORK,      ppd->cd.usCreateNetwork);
    pv = ADDSTR( pv, psp->ulValueCount, SPID_CONNECTIONDATA_SSID,               szSSID);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONNECTIONDATA_NETWORKTYE,         ppd->cd2.ulNetworkType);
 
    pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE,     ppd->ed.usEncType);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED, ppd->ed.usExcludeUnencrypted);

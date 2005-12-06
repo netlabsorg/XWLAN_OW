@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.16 2005-02-25 19:55:22 cla Exp $
+* $Id: profiledlg.c,v 1.17 2005-12-06 22:07:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,6 +48,12 @@
 static   ULONG          aulStationModeStrId[] = { IDSTR_STATIONMODE_BSS, IDSTR_STATIONMODE_ADHOC};
 #define STATIONMODE_COUNT (sizeof( aulStationModeStrId) / sizeof( ULONG))
 static   PSZ            apszStationMode[ STATIONMODE_COUNT];
+
+// network typese (keep this order !!!)
+static   ULONG          aulNetworkTypeStrId[] = { IDSTR_NETWORK_ANY, IDSTR_NETWORK_80211B_11MBIT,
+                                                  IDSTR_NETWORK_80211G_54MBIT, IDSTR_NETWORK_80211A_54MBIT};
+#define NETWORKTYPE_COUNT (sizeof( aulNetworkTypeStrId) / sizeof( ULONG))
+static   PSZ            apszNetworkType[ NETWORKTYPE_COUNT];
 
 // WEP mode (keep this order !!!)
 static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128};
@@ -449,6 +455,11 @@ switch (ulWindowId)
       SETFOCUS( hwnd, IDENT_NAME);
       break;
 
+   case IDDLG_PROFILE_PAGECONNECTION2:
+      _loadStrings( ppdd->hmodResource, NETWORKTYPE_COUNT, apszNetworkType, aulNetworkTypeStrId);
+      _setupListbox( hwnd, IDCBX_SELNETWORK, apszNetworkType, NETWORKTYPE_COUNT);
+      break;
+
    case IDDLG_PROFILE_PAGESECURITY:
       // setup combobox for WEP modes and execute control code
       _setupListbox( hwnd, IDCBX_WEP, apszWepMode, WEPMODE_COUNT);
@@ -655,6 +666,10 @@ switch (ulWindowId)
       }
       break;
 
+   case IDDLG_PROFILE_PAGECONNECTION2:
+      ppdd->pd.cd2.ulNetworkType = QUERYSELECTION( hwnd, IDCBX_SELNETWORK, LIT_FIRST);
+      break;
+
    case IDDLG_PROFILE_PAGESECURITY:
       {
                APIRET         rc;
@@ -728,6 +743,10 @@ switch (ulWindowId)
       }
       break;
 
+   case IDDLG_PROFILE_PAGECONNECTION2:
+      SETSELECTION( hwnd, IDCBX_SELNETWORK, 0);
+      break;
+
    case IDDLG_PROFILE_PAGESECURITY:
       {
       SETSELECTION( hwnd, IDCBX_WEP, WLAN_ENC_DISABLED);
@@ -787,6 +806,10 @@ switch (ulWindowId)
       }
       break;
 
+   case IDDLG_PROFILE_PAGECONNECTION2:
+      SETSELECTION( hwnd, IDCBX_SELNETWORK, ppdd->pd.cd2.ulNetworkType);
+      break;
+
    case IDDLG_PROFILE_PAGESECURITY:
       {
                APIRET         rc = NO_ERROR;
@@ -844,8 +867,6 @@ return;
 
 // --------------------------------------------------------------------------
 
-#define USE_SECOND_TCPIP_PAGE 0
-
 ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd, ULONG ulAction)
 {
          ULONG          ulResult = MBID_ERROR;
@@ -865,23 +886,14 @@ ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd, ULONG ulActio
          CHAR           szHelpTitle[ 256];
          CHAR           szPageOfPages[ 256];
 
-#if USE_SECOND_TCPIP_PAGE
 static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
-                                        IDDLG_PROFILE_PAGESECURITY,
-                                        IDDLG_PROFILE_PAGETCPIP,
-                                        IDDLG_PROFILE_PAGETCPIP2};
-static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
-                                        IDPNL_PROFILEPROPERTIES_PAGESECURITY,
-                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP,
-                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP};
-#else
-static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
+                                        IDDLG_PROFILE_PAGECONNECTION2,
                                         IDDLG_PROFILE_PAGESECURITY,
                                         IDDLG_PROFILE_PAGETCPIP};
 static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
+                                        IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
                                         IDPNL_PROFILEPROPERTIES_PAGESECURITY,
                                         IDPNL_PROFILEPROPERTIES_PAGETCPIP};
-#endif
 
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
 
@@ -909,6 +921,7 @@ do
       pszMinorTabText    = NULL;
       apszStatusText[ i] = NULL;
 
+
       switch (aulPageId[ i])
          {
 
@@ -918,27 +931,18 @@ do
 
          // ------------------------------
 
-         case IDDLG_PROFILE_PAGETCPIP:
+         case IDDLG_PROFILE_PAGECONNECTION:
             ulMajorStyle       = BKA_MAJOR | BKA_STATUSTEXTON;
-
-#if USE_SECOND_TCPIP_PAGE
-            pszMinorTabText    = "TCP/IP Address";
             sprintf( szTmp, szPageOfPages, 1, 2);
             apszStatusText[ i] = strdup( szTmp);
-#endif
             break;
 
-         // ------------------------------
-
-         case IDDLG_PROFILE_PAGETCPIP2:
+         case IDDLG_PROFILE_PAGECONNECTION2:
             ulMajorStyle       = BKA_MINOR | BKA_STATUSTEXTON;
-
-#if USE_SECOND_TCPIP_PAGE
-            pszMinorTabText = "Standard Gateway";
             sprintf( szTmp, szPageOfPages, 2, 2);
             apszStatusText[ i] = strdup( szTmp);
-#endif
             break;
+
          }
 
       anpi[ i].cbFix              = sizeof( NOTEBOOKPAGEINFO);

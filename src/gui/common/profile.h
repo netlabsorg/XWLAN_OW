@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.13 2005-11-27 01:44:42 cla Exp $
+* $Id: profile.h,v 1.14 2005-12-06 22:07:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,11 @@ typedef struct _NAMEDATA {
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
 } NAMEDATA, *PNAMEDATA;
 
+
+typedef struct _CONNECTIONDATA2 {
+  ULONG          ulNetworkType;
+} CONNECTIONDATA2, *PCONNECTIONDATA2;
+
 /* additional GUI control data */
 typedef struct _CONFIGDATA {
          BOOL           fIncludeInAutoScan;
@@ -43,6 +48,7 @@ typedef struct _CONFIGDATA {
 typedef struct _PROFILEDATA {
          NAMEDATA       nd;         /* this header */
          CONNECTIONDATA cd;         /* drvaccess.h */
+         CONNECTIONDATA2 cd2;       /* this header */
          ENCRYPTIONDATA ed;         /* drvaccess.h */
          CONFIGDATA     cfgd;       /* this header */
          TCPCFGDATA     tcd;        /*  drvtcp.h   */

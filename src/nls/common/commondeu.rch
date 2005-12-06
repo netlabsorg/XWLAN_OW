@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.48 2005-12-01 22:20:09 cla Exp $
+* $Id: commondeu.rch,v 1.49 2005-12-06 22:08:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -154,13 +154,17 @@
 #define IDT_IDDLG_PROFILE                   "Eigenschaften fÅr Profil '%s'"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION    "Verbindung"
-#define IDT_IDGRP_PROFILECONNECTION         "Verbindungseinstellungen"
+#define IDT_IDGRP_PROFILECONNECTION         "Verbindungseinstellungen 1/2"
 #define IDT_IDTXT_NAMECAPTION               "Name des Profils"
 #define IDT_IDTXT_MODECAPTION               "Verbindung aufnehmen zu"
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "Netzwerkname / System Service ID (SSID)"
 #define IDT_IDCHB_CREATEIBSSCAP             "Netzwerk erstellen, wenn nicht gefunden"
 #define IDT_IDCHB_INCLUDEINSCAN             "In Verbindungssuche aufnehmen"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Verbindung"
+#define IDT_IDGRP_PROFILECONNECTION2        "Verbindungseinstellungen 2/2"
+#define IDT_IDTXT_SELNETWORK                "Netzwerktyp festlegen"
 
 #define IDT_IDDLG_PROFILE_PAGESECURITY      "Sicherheit"
 #define IDT_IDGRP_PROFILESECURITY           "Sicherheitseinstellungen"
@@ -260,6 +264,12 @@
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<alle Netzwerke>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 MBit 5 Ghz"
+
 #define IDT_IDSTR_WEPMODE_DISABLED          "Keine VerschlÅsselung"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
