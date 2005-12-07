@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.128 2005-12-07 20:04:13 cla Exp $
+* $Id: client.c,v 1.129 2005-12-07 20:49:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -2551,13 +2551,6 @@ switch (ulCommandId)
             break;
          }
 
-#if 0
-      // reconfigure the current connection
-      // it was disabled by the scan
-      LoadProfile( pcd->pd.szProfileName, &pdTmp);
-      WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
-                          (pcd->fEncryptionSupported) ? &pdTmp.ed : NULL);
-#endif
       }
       break;
 
