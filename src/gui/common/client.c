@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.130 2005-12-07 21:24:02 cla Exp $
+* $Id: client.c,v 1.131 2005-12-07 22:05:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -996,8 +996,8 @@ do
    pcd->fIpConfigPending = FALSE;
 
    // restrict to specific network type
-   if ((pcd->fMultipleNetworks) && (pdTmp.cd2.ulNetworkType))
-      WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, pdTmp.cd2.ulNetworkType);
+   if (pcd->fMultipleNetworks)
+      rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, pdTmp.cd2.ulNetworkType);
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 

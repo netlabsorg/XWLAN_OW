@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.45 2005-12-07 19:26:24 cla Exp $
+* $Id: genmac.c,v 1.46 2005-12-07 22:05:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -698,14 +698,16 @@ do
    if (rc == NO_ERROR)
       pdrd->ulCapabilities |= WLAN_CAP_POWERMODE;
 
-   // get information
-   rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPES_SUPPORTED, aulNetworkTypeData);
-   if (rc != NO_ERROR)
-      break;
-   // determine supported type of networks
-   pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
-   if (pntl->NumberOfItems > 1)
-      pdrd->ulCapabilities |= WLAN_CAP_MULTNETWORKS;
+// // get information
+// rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPES_SUPPORTED, aulNetworkTypeData);
+// if (rc != NO_ERROR)
+//    break;
+// // determine supported type of networks
+// pntl = (PNDIS_802_11_NETWORK_TYPE_LIST)aulNetworkTypeData;
+// if (pntl->NumberOfItems > 1)
+//    pdrd->ulCapabilities |= WLAN_CAP_MULTNETWORKS;
+
+   pdrd->ulCapabilities |= WLAN_CAP_MULTNETWORKS;
 
    } while (FALSE);
 
@@ -1273,9 +1275,12 @@ do
             case WLAN_SELNETWORK_80211G_54MBIT:
                ulValue = Ndis802_11OFDM24;
                break;
+
+            default:
+               ulValue = -1;
+               break;
             }
-         if (ulValue != -1)
-            rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
+         rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
          break;
 
       case WLAN_DRVMODE_RTSTHRESHOLD:
