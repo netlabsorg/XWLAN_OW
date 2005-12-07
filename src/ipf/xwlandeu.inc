@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.106 2005-12-07 20:22:57 cla Exp $
+.. $Id: xwlandeu.inc,v 1.107 2005-12-07 20:38:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1376,6 +1376,10 @@ _*Neu:*_
   - [=IDT_IDPBS_OPEN] - îffnet das Script-Verzeichnisses
   - [=IDT_IDPBS_EDITSCRIPT] - lÑdt das Skript in den System-Editor.
   - [=IDT_IDPBS_VIEWLOG] - lÑdt die Logdatei in den System-Editor.
+.el
+- zweite Profilseite fÅr
+  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 Verbindungseigenschaften] implementiert,
+  mit einer neuen Eigenschaft, um den Netzwerktyp festzulegen
 
 _*Behobene Fehler:*_
 .ul
@@ -1413,6 +1417,7 @@ _*Online-Hilfe:*_
   *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]* fÅr Maus-Doppelklick
 - [.IDPNL_CONFIGMORETCPIP]: Hinweis auf Nicht-Lîschung des Standardleitwegs hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: Informationen Åber zusÑtzliche SchaltflÑchen hinzugefÅgt 
+- [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: Informationen Åber neue Profilseite hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 2.02

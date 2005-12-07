@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.109 2005-12-07 20:22:59 cla Exp $
+.. $Id: xwlaneng.inc,v 1.110 2005-12-07 20:38:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1332,6 +1332,10 @@ _*New:*_
   - [=IDT_IDPBS_OPEN] - opens the script directory
   - [=IDT_IDPBS_EDITSCRIPT] - loads the scriptfile into the System Editor.
   - [=IDT_IDPBS_VIEWLOG] - loads the logfile into the System Editor.
+.el
+- implemented second profile page for
+  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 connection properties],
+  with a new property to determine the network type
 
 _*Fixed:*_
 .ul
@@ -1363,6 +1367,7 @@ _*Online Help:*_
   for mouse double-click
 - [.IDPNL_CONFIGMORETCPIP]: added information on not deleting default gateway
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: added information about added pushbuttons
+- [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: added information about new profile property page
 
 .. ----------------------------------------
 .3 Version 2.02
