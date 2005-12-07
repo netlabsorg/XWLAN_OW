@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.11 2005-12-06 22:06:30 cla Exp $
+* $Id: genprism.c,v 1.12 2005-12-07 19:26:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -481,7 +481,23 @@ return ERROR_INVALID_FUNCTION;
 
 APIRET _Export APIENTRY DimGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulValue)
 {
-return ERROR_INVALID_FUNCTION;
+         APIRET         rc = NO_ERROR;
+do
+   {
+   switch (ulMode)
+      {
+      case WLAN_DRVMODE_NETWORKINUSE:
+         *pulValue = WLAN_SELNETWORK_80211B_11MBIT;
+         break;
+
+      default:
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+      }
+
+   } while (FALSE);
+
+return rc;
 }
 
 // --------------------------------------------------------------------------

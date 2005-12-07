@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.44 2005-12-07 19:10:43 cla Exp $
+* $Id: genmac.c,v 1.45 2005-12-07 19:26:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -1164,10 +1164,53 @@ do
       {
       case WLAN_DRVMODE_POWER:
          rc = OIDGET( hfileDriver, OID_802_11_POWER_MODE, *pulValue);
+         if (rc == NO_ERROR)
+            switch (*pulValue)
+               {
+               default:
+                  *pulValue = -1;
+                  break;
+
+               case Ndis802_11PowerModeCAM:
+                  *pulValue = WLAN_POWERMODE_CAM;
+                  break;
+
+               case Ndis802_11PowerModeMAX_PSP:
+                  *pulValue = WLAN_POWERMODE_MAXPSP;
+                  break;
+
+               case Ndis802_11PowerModeFast_PSP:
+                  *pulValue = WLAN_POWERMODE_FASTPSP;
+                  break;
+               }
+            else
+              *pulValue = -1;
          break;
 
       case WLAN_DRVMODE_NETWORKINUSE:
          rc = OIDGET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, *pulValue);
+         if (rc == NO_ERROR)
+            switch (*pulValue)
+               {
+               default:
+               case Ndis802_11FH:
+                  *pulValue = -1;
+                  break;
+
+               case Ndis802_11DS:
+                  *pulValue = WLAN_SELNETWORK_80211B_11MBIT;
+                  break;
+
+               case Ndis802_11OFDM5:
+                  *pulValue = WLAN_SELNETWORK_80211A_54MBIT;
+                  break;
+
+               case Ndis802_11OFDM24:
+                  *pulValue = WLAN_SELNETWORK_80211G_54MBIT;
+                  break;
+               }
+            else
+              *pulValue = -1;
          break;
 
       case WLAN_DRVMODE_RTSTHRESHOLD:
@@ -1198,11 +1241,41 @@ do
    switch (ulMode)
       {
       case WLAN_DRVMODE_POWER:
-         rc = OIDSET( hfileDriver, OID_802_11_POWER_MODE, ulValue);
+         switch (ulValue)
+            {
+            case WLAN_POWERMODE_CAM:
+               ulValue = Ndis802_11PowerModeCAM;
+               break;
+
+            case WLAN_POWERMODE_MAXPSP:
+               ulValue = Ndis802_11PowerModeMAX_PSP;
+               break;
+
+            case WLAN_POWERMODE_FASTPSP:
+               ulValue = Ndis802_11PowerModeFast_PSP;
+               break;
+            }
+         if (ulValue != -1)
+            rc = OIDSET( hfileDriver, OID_802_11_POWER_MODE, ulValue);
          break;
 
       case WLAN_DRVMODE_NETWORKINUSE:
-         rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
+         switch (ulValue)
+            {
+            case WLAN_SELNETWORK_80211B_11MBIT:
+               ulValue = Ndis802_11DS;
+               break;
+
+            case WLAN_SELNETWORK_80211A_54MBIT:
+               ulValue = Ndis802_11OFDM5;
+               break;
+
+            case WLAN_SELNETWORK_80211G_54MBIT:
+               ulValue = Ndis802_11OFDM24;
+               break;
+            }
+         if (ulValue != -1)
+            rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
          break;
 
       case WLAN_DRVMODE_RTSTHRESHOLD:
