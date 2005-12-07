@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.108 2005-12-03 23:57:37 cla Exp $
+.. $Id: xwlaneng.inc,v 1.109 2005-12-07 20:22:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -676,14 +676,14 @@ of the [=TITLE] contains the following pages:
 .su 1
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION]
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION] 1/2
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
 .res 301
 .
 This page of the properties notebook for a
 connection profile of the [=TITLE]
-determines the connection properties:
+determines the following connection properties:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_NAMECAPTION]
 = this property determines the name of the profile
@@ -721,10 +721,28 @@ determines the connection properties:
   in the [.IDPNL_PROPERTIES_CONNECTIONS connection scan]
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION2] 2/2
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
+.res 302
+.
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the following connection properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_SELNETWORK]
+= determines the network type
+.ul compact
+  - [=IDT_IDSTR_NETWORK_ANY]
+  - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
+  - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
+  - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGESECURITY
-.res 302
+.res 303
 .
 This page of the properties notebook for a
 connection profile of the [=TITLE]
@@ -794,7 +812,7 @@ send within the Wireless LAN:
 .4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGETCPIP
-.res 303
+.res 304
 .
 This page of the properties notebook for a
 connection profile of the [=TITLE]

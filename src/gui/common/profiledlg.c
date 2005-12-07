@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.18 2005-12-07 20:04:15 cla Exp $
+* $Id: profiledlg.c,v 1.19 2005-12-07 20:22:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -201,7 +201,7 @@ switch (msg)
             WinDismissDlg( hwnd, DID_OK);
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case IDPBS_UNDO:
 
@@ -209,7 +209,7 @@ switch (msg)
 
             // --- gateway address
             if ((pcmd->tcd.fCfgGateway) &&
-                (pcmd->tcd.ulGatewayAddress) && 
+                (pcmd->tcd.ulGatewayAddress) &&
                 (pcmd->tcd.ulGatewayAddress != -1))
                {
                strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulGatewayAddress));
@@ -223,7 +223,7 @@ switch (msg)
                SETCHECKVALUE( hwnd, IDCHB_CONFIGDNS, TRUE);
 
                // --- DNS address
-               if ((pcmd->tcd.ulNameserverAddress) && 
+               if ((pcmd->tcd.ulNameserverAddress) &&
                    (pcmd->tcd.ulNameserverAddress != -1))
                   {
                   strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulNameserverAddress));
@@ -238,14 +238,14 @@ switch (msg)
                CLICKEDBUTTON( hwnd, IDCHB_CONFIGDNS);
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case DID_CANCEL:
          case IDPBS_CANCEL:
             WinDismissDlg( hwnd, DID_CANCEL);
             break;
 
-         // - - - - - - - - - - - - - - - - 
+         // - - - - - - - - - - - - - - - -
 
          case IDPBS_HELP:
             WinPostMsg( hwnd, WM_HELP, 0, 0);
@@ -267,7 +267,7 @@ switch (msg)
                 (SHORT2FROMMP( mp1) == BN_DBLCLICKED))
                {
                         BOOL           fConfigureDns;
-         
+
                fConfigureDns = QUERYCHECKVALUE( hwnd, IDCHB_CONFIGDNS);
                ENABLEWINDOW( hwnd, IDTXT_DOMAIN, fConfigureDns);
                ENABLEWINDOW( hwnd, IDENT_DOMAIN, fConfigureDns);
@@ -500,7 +500,7 @@ switch (ulWindowId)
          {
          case IDENT_NAME:
             _updateTitleFromProfileName( hwnd);
-      
+
             break; // case IDENT_NAME:
          }
 
@@ -551,7 +551,7 @@ switch (ulWindowId)
             break;
 
          case IDCBX_WEP:
-      
+
             if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
                 (SHORT2FROMMP( mp1) == CBN_ENTER))
                {
@@ -570,16 +570,16 @@ switch (ulWindowId)
                                                           IDENT_KEY2,
                                                           IDENT_KEY3,
                                                           IDENT_KEY4};
-      
-      
+
+
                usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
                fWepEnabled = (usEncType != WLAN_ENC_DISABLED);
-      
+
                for (i = 0; i < (sizeof( aulWepControl) / sizeof( ULONG)); i++)
                   {
                   ENABLEWINDOW( hwnd, aulWepControl[ i], fWepEnabled);
                   }
-      
+
                // set textlimit for entryfields
                // allow to enter hex value with leading "0x"
                switch (usEncType)
@@ -594,8 +594,8 @@ switch (ulWindowId)
                SETTEXTLIMITA( hwnd, IDENT_KEY3, ulKeyLen);
                SETTEXTLIMITA( hwnd, IDENT_KEY4, ulKeyLen);
                }
-      
-      
+
+
             break; // case IDCBX_WEP:
          }
 
@@ -614,14 +614,14 @@ switch (ulWindowId)
                 (SHORT2FROMMP( mp1) == BN_DBLCLICKED))
                {
                         BOOL           fConfigureManually;
-         
+
                fConfigureManually = (SHORT1FROMMP( mp1) == IDRBT_CONFIGMANUALLY);
                ENABLEWINDOW( hwnd, IDTXT_TCPIPADDRESS,    fConfigureManually);
                ENABLEWINDOW( hwnd, IDENT_TCPIPADDRESS,    fConfigureManually);
                ENABLEWINDOW( hwnd, IDTXT_NETMASK,         fConfigureManually);
                ENABLEWINDOW( hwnd, IDENT_NETMASK,         fConfigureManually);
                ENABLEWINDOW( hwnd, IDPBS_CONFIGMORETCPIP, fConfigureManually);
-         
+
                ppdd->pd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
                }
             break; // case IDRBT_CONFIG*
@@ -900,7 +900,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
                                         IDDLG_PROFILE_PAGESECURITY,
                                         IDDLG_PROFILE_PAGETCPIP};
 static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
-                                        IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
+                                        IDPNL_PROFILEPROPERTIES_PAGECONNECTION2,
                                         IDPNL_PROFILEPROPERTIES_PAGESECURITY,
                                         IDPNL_PROFILEPROPERTIES_PAGETCPIP};
 
@@ -1016,7 +1016,7 @@ do
             // if name has changed, check if name is already used
             if (strcmp( pnd->szProfileName, pndTmp->szProfileName))
                GetUniqueProfileName( &ppdd->pd);
-      
+
             // store modified profile
             ppdd->fChanged = TRUE;
             }
@@ -1054,4 +1054,4 @@ do
 
 return ulResult;
 }
-   
+

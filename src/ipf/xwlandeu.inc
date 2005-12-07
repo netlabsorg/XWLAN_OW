@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.105 2005-12-03 23:57:34 cla Exp $
+.. $Id: xwlandeu.inc,v 1.106 2005-12-07 20:22:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -700,14 +700,14 @@ enthÑlt die folgenden Seiten:
 .su 1
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION]
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION] 1/2
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
 .res 301
 .
 Diese Seite des Eigenschaften-Notizbuchs
 fÅr Verbindunsprofile des [=TITLE]s
-legt die Verbindungseigenschaften fest:
+legt die folgenden Verbindungseigenschaften fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_NAMECAPTION]
 = diese Eigenschaft legt den Namen des Profils fest
@@ -746,10 +746,28 @@ legt die Verbindungseigenschaften fest:
   [.IDPNL_PROPERTIES_CONNECTIONS Verbindungssuche] aufgenommen werden soll.
 
 .. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION2] 2/2
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
+.res 302
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindunsprofile des [=TITLE]s
+legt die folgenden Verbindungseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_SELNETWORK]
+= EinschrÑnkung auf ein Netzwerktyp
+.ul compact
+  - [=IDT_IDSTR_NETWORK_ANY]
+  - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
+  - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
+  - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+
+.. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGESECURITY
-.res 302
+.res 303
 .
 Diese Seite des Eigenschaften-Notizbuchs
 fÅr Verbindunsprofile des [=TITLE]s
@@ -825,7 +843,7 @@ im Wireless LAN verschlÅsseln zu kînnen:
 .4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_PAGETCPIP
-.res 303
+.res 304
 .
 Diese Seite des Eigenschaften-Notizbuchs
 fÅr Verbindunsprofile des [=TITLE]s
