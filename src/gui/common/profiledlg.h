@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.h,v 1.4 2004-08-28 19:05:11 cla Exp $
+* $Id: profiledlg.h,v 1.5 2005-12-07 20:04:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,7 @@ typedef struct _PROFILEDLGDATA {
          HPOINTER       hptrSysIcon;
          HMODULE        hmodResource;
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         BOOL           fMultipleNetworks;
          BOOL           fChanged;
          BOOL           fTcpCfgChanged;
          PSZ            pszHelpLibrary;

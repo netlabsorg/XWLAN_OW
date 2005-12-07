@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.17 2005-12-07 19:39:46 cla Exp $
+* $Id: selectdlg.c,v 1.18 2005-12-07 20:04:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -255,11 +255,12 @@ switch(msg)
   
             // create profile here
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon     = psdd->hptrSysIcon;
-            pdd.hmodResource    = psdd->hmodResource;
-            pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary   = psdd->pszInfLibrary;
-            pdd.pszTitleUnnamed = szUnnamedProfile;
+            pdd.hptrSysIcon       = psdd->hptrSysIcon;
+            pdd.hmodResource      = psdd->hmodResource;
+            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary     = psdd->pszInfLibrary;
+            pdd.pszTitleUnnamed   = szUnnamedProfile;
 
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);
 
@@ -293,11 +294,12 @@ switch(msg)
             QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
 
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon     = psdd->hptrSysIcon;
-            pdd.hmodResource    = psdd->hmodResource;
+            pdd.hptrSysIcon       = psdd->hptrSysIcon;
+            pdd.hmodResource      = psdd->hmodResource;
             strcpy( pdd.szProfileName, szProfileName);
-            pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary   = psdd->pszInfLibrary;
+            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary     = psdd->pszInfLibrary;
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_COPY);
@@ -326,12 +328,13 @@ switch(msg)
             fIsCurrentProfile = (!strcmp( psdd->szProfileName, szProfileName));
 
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon     = psdd->hptrSysIcon;
-            pdd.hmodResource    = psdd->hmodResource;
+            pdd.hptrSysIcon       = psdd->hptrSysIcon;
+            pdd.hmodResource      = psdd->hmodResource;
             strcpy( pdd.szProfileName, szProfileName);
-            pdd.pszHelpLibrary  = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary   = psdd->pszInfLibrary;
-            pdd.pszTitleUnnamed = szUnnamedProfile;
+            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary     = psdd->pszInfLibrary;
+            pdd.pszTitleUnnamed   = szUnnamedProfile;
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);

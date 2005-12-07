@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.h,v 1.3 2005-12-07 19:39:47 cla Exp $
+* $Id: selectdlg.h,v 1.4 2005-12-07 20:04:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,7 @@ typedef struct _SELECTDLGDATA {
          HPOINTER       hptrSysIcon;
          HMODULE        hmodResource;
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         BOOL           fMultipleNetworks;
          BOOL           fCurrentProfileChanged;
          BOOL           fTcpCfgChanged;
          PSZ            pszHelpLibrary;

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.41 2005-11-29 22:52:43 cla Exp $
+* $Id: client.h,v 1.42 2005-12-07 20:04:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -105,6 +105,7 @@ typedef struct _CLIENTDATA {
          BOOL           fRadioControlable;
          BOOL           fEncryptionSupported;
          BOOL           fScanSupported;
+         BOOL           fMultipleNetworks;
          HFILE          hfileDriver;
          HEV            hevDriverAccess;
          HEV            hevProfilesAccess;

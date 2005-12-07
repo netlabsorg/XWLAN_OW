@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.127 2005-12-07 19:39:44 cla Exp $
+* $Id: client.c,v 1.128 2005-12-07 20:04:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -1264,6 +1264,24 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+static VOID _getDriverInfo( PCLIENTDATA pcd)
+{
+         DRIVERREVDATA  drd;
+
+if (pcd)
+   {
+   WLanGetDriverInfo( pcd->hfileDriver, &drd );
+   pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
+   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
+   pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
+   pcd->fMultipleNetworks    = ((drd.ulCapabilities & WLAN_CAP_MULTNETWORKS) != 0);
+   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
+   }
+return;
+}
+
+// --------------------------------------------------------------------------
+
 static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
 {
          APIRET         rc = NO_ERROR;
@@ -1272,7 +1290,6 @@ static APIRET _accessDriver( PSZ pszDriverName, PCLIENTDATA pcd)
          BOOL           fIpInterfaceDisabled;
 
 
-         DRIVERREVDATA  drd;
          PROFILEDATA    pdTmp;
          BOOL           fReconfigureIpInterface;
          BOOL           fIpInterfaceModified;
@@ -1325,11 +1342,7 @@ do
          WriteProperties( &pcd->pd);
 
          // check capabilities of this driver
-         WLanGetDriverInfo( pcd->hfileDriver, &drd );
-         pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-         pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
-         pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
-         pcd->ulDriverId = _getDriverId( pszDriverName, drd.usMajorRev, drd.usMinorRev);
+         _getDriverInfo( pcd);
 
          // keep radio status
          if (pcd->fRadioControlable)
@@ -1611,8 +1624,6 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
          ULONG          i;
          PSZ            pszTmpDir = getenv( "TMP");
 
-         DRIVERREVDATA  drd;
-
          PSZ            pszDriverName;
          ULONG          ulDriverCount;
 
@@ -1797,11 +1808,7 @@ do
                                                           NULL);
 
    // check capabilities
-   WLanGetDriverInfo( pcd->hfileDriver, &drd );
-   pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
-   pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
-   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
+   _getDriverInfo( pcd);
 
    // update for the first time
    WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
@@ -2488,6 +2495,7 @@ switch (ulCommandId)
       memset( &sdd, 0, sizeof( sdd));
       strcpy( sdd.szProfileName, pcd->pd.szProfileName);
       sdd.hmodResource      = pcd->hmodResource;
+      sdd.fMultipleNetworks = pcd->fMultipleNetworks;
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
       sdd.hptrSysIcon       = pcd->hptrSysIcon;
       strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);

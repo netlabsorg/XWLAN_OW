@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.17 2005-12-06 22:07:59 cla Exp $
+* $Id: profiledlg.c,v 1.18 2005-12-07 20:04:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -458,6 +458,11 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGECONNECTION2:
       _loadStrings( ppdd->hmodResource, NETWORKTYPE_COUNT, apszNetworkType, aulNetworkTypeStrId);
       _setupListbox( hwnd, IDCBX_SELNETWORK, apszNetworkType, NETWORKTYPE_COUNT);
+      if (!ppdd->fMultipleNetworks)
+         {
+         SETSELECTION( hwnd, IDCBX_SELNETWORK, 1);
+         ENABLEWINDOW( hwnd, IDCBX_SELNETWORK, FALSE);
+         }
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -667,7 +672,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      ppdd->pd.cd2.ulNetworkType = QUERYSELECTION( hwnd, IDCBX_SELNETWORK, LIT_FIRST);
+      if (ppdd->fMultipleNetworks)
+         ppdd->pd.cd2.ulNetworkType = QUERYSELECTION( hwnd, IDCBX_SELNETWORK, LIT_FIRST);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -729,6 +735,7 @@ return;
 static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
 {
          ULONG          ulWindowId =  WINDOWID(hwnd);
+         PPROFILEDLGDATA   ppdd = pvData;
 
 switch (ulWindowId)
    {
@@ -744,7 +751,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      SETSELECTION( hwnd, IDCBX_SELNETWORK, 0);
+      if (ppdd->fMultipleNetworks)
+         SETSELECTION( hwnd, IDCBX_SELNETWORK, 0);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -807,7 +815,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      SETSELECTION( hwnd, IDCBX_SELNETWORK, ppdd->pd.cd2.ulNetworkType);
+      if (ppdd->fMultipleNetworks)
+         SETSELECTION( hwnd, IDCBX_SELNETWORK, ppdd->pd.cd2.ulNetworkType);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
