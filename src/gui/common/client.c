@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.126 2005-12-01 20:13:02 cla Exp $
+* $Id: client.c,v 1.127 2005-12-07 19:39:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -2491,8 +2491,7 @@ switch (ulCommandId)
       sdd.pszHelpLibrary    = pcd->szHelpLibrary;
       sdd.hptrSysIcon       = pcd->hptrSysIcon;
       strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
-
-      WinDlgBox( HWND_DESKTOP, hwnd, SelectDlgProc, sdd.hmodResource, IDDLG_SELECTPRF, &sdd);
+      LaunchSelectDialog( hwnd, &sdd);
 
       strcpy( pcd->pd.szProfilePath, sdd.szProfilePath);
 

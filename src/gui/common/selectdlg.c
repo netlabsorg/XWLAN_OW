@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.16 2005-11-26 19:24:25 cla Exp $
+* $Id: selectdlg.c,v 1.17 2005-12-07 19:39:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -520,3 +520,21 @@ switch(msg)
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
     
+
+// --------------------------------------------------------------------------
+
+ULONG LaunchSelectDialog( HWND hwndOwner, PSELECTDLGDATA psdd)
+{
+         ULONG          ulResult = DID_CANCEL;
+
+do
+   {
+   if (!psdd)
+      break;
+
+   ulResult = WinDlgBox( HWND_DESKTOP, hwndOwner, SelectDlgProc, psdd->hmodResource, IDDLG_SELECTPRF, psdd);
+
+   } while (FALSE);
+
+return ulResult;
+}
