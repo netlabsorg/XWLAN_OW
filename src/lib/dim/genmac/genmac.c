@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.47 2005-12-09 21:17:55 cla Exp $
+* $Id: genmac.c,v 1.48 2005-12-09 21:42:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -1279,9 +1279,13 @@ do
 
             default:
                ulValue = -1;
-               // disconnect for a reset (parm fDummy used to keep the macro satisfied)
-               OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
-               printf( "DISASSOC\n");
+
+//             // disconnect for a reset (parm fDummy used to keep the macro satisfied)
+//             OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
+
+//             rc = OIDSET( hfileDriver, OID_802_11_RELOAD_DEFAULTS, fDummy);
+//             printf( "OID_802_11_RELOAD_DEFAULTS rc %u\n", rc);
+
                break;
             }
 
