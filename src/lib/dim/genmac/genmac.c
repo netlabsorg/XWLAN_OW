@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.46 2005-12-07 22:05:22 cla Exp $
+* $Id: genmac.c,v 1.47 2005-12-09 21:17:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -1238,6 +1238,7 @@ return rc;
 APIRET _Export APIENTRY DimSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulValue)
 {
          APIRET         rc = NO_ERROR;
+         BOOL           fDummy;
 do
    {
    switch (ulMode)
@@ -1278,9 +1279,17 @@ do
 
             default:
                ulValue = -1;
+               // disconnect for a reset (parm fDummy used to keep the macro satisfied)
+               OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
+               printf( "DISASSOC\n");
                break;
             }
-         rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
+
+         if (ulValue != -1)
+            {
+            rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
+            printf( "set network in use %u\n", ulValue);
+            }
          break;
 
       case WLAN_DRVMODE_RTSTHRESHOLD:
