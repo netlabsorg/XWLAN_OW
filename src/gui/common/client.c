@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.131 2005-12-07 22:05:20 cla Exp $
+* $Id: client.c,v 1.132 2005-12-10 21:46:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -2957,6 +2957,9 @@ APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBufle
          CHAR           szIpInterface[ 12];
          CHAR           szIpInterfaceInfo[ 32];
 
+         ULONG          ulNetworkInUse;
+         PSZ            pszNetworkInUse;
+
 do
    {
    // check parms
@@ -2995,6 +2998,20 @@ do
                apszWepMode[ pcd->usEncType],
                pcd->usTransmitKey);
       }
+
+#ifdef DEBUG
+   // determine network in use
+   ulNetworkInUse = 0;
+   WLanGetDriverMode(  pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, &ulNetworkInUse);
+   switch (ulNetworkInUse)
+      {
+      case WLAN_SELNETWORK_80211B_11MBIT: pszNetworkInUse = "802.11b - 11MBit - 2.4Ghz"; break;
+      case WLAN_SELNETWORK_80211G_54MBIT: pszNetworkInUse = "802.11g - 54MBit - 2.4Ghz"; break;
+      case WLAN_SELNETWORK_80211A_54MBIT: pszNetworkInUse = "802.11a - 54MBit - 5 Ghz";  break;
+      default:                            pszNetworkInUse = "unknown network";           break;
+      }
+// printf( "network: %s\n", pszNetworkInUse);
+#endif
 
    // assemble string
    pszStatus = GetStatusString( pcd->ulStatus);
