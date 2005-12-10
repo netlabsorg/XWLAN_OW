@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.111 2005-12-10 23:22:46 cla Exp $
+.. $Id: xwlaneng.inc,v 1.112 2005-12-10 23:32:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -737,9 +737,11 @@ determines the following connection properties:
   - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
   - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
   - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+.el
+.
 .at fc=red
-  This property is currently experimental and therefore 
-  deactivated
+  This property is currently experimental and
+  therefore deactivated
 .at
 
 .. ----------------------------------------

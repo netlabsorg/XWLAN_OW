@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.108 2005-12-10 23:22:44 cla Exp $
+.. $Id: xwlandeu.inc,v 1.109 2005-12-10 23:32:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -762,10 +762,11 @@ legt die folgenden Verbindungseigenschaften fest:
   - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
   - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
   - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+.el
 .
 .at fc=red
-  Diese Eigenschaft ist gegew„rtig experimentell und
-  damit deaktiviert.
+  Diese Eigenschaft ist gegew„rtig experimentell
+  und deshalb deaktiviert.
 .at
 
 .. ----------------------------------------
