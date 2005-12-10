@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.19 2005-12-07 20:22:56 cla Exp $
+* $Id: profiledlg.c,v 1.20 2005-12-10 23:22:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,8 +21,6 @@
 *
 ****************************************************************************/
 
-#define COMPILE_MOVEDIALOGCONTROLS 0
-
 #define INCL_ERRORS
 #define INCL_DOS
 #define INCL_WIN
@@ -34,6 +32,8 @@
 
 #define INCL_WTK
 #include <wtk.h>
+
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
 
 // headers of this dir
 #include <common.h>
@@ -60,6 +60,9 @@ static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMO
 #define WEPMODE_COUNT (sizeof( aulWepModeStrId) / sizeof( ULONG))
 static   PSZ            apszWepMode[ WEPMODE_COUNT];
 
+// global flag to enable network selection property
+static   BOOL           fEnableNetworkSelection = FALSE;
+#define COMPILE_DISABLENETWORKSELECTION 1
 
 typedef struct _CONFIGMOREDLG {
    HPOINTER       hptrSysIcon;
@@ -458,11 +461,22 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGECONNECTION2:
       _loadStrings( ppdd->hmodResource, NETWORKTYPE_COUNT, apszNetworkType, aulNetworkTypeStrId);
       _setupListbox( hwnd, IDCBX_SELNETWORK, apszNetworkType, NETWORKTYPE_COUNT);
-      if (!ppdd->fMultipleNetworks)
+
+      if (fEnableNetworkSelection)
          {
-         SETSELECTION( hwnd, IDCBX_SELNETWORK, 1);
+         if (!ppdd->fMultipleNetworks)
+            {
+            SETSELECTION( hwnd, IDCBX_SELNETWORK, 1);
+            ENABLEWINDOW( hwnd, IDCBX_SELNETWORK, FALSE);
+            }
+         }
+      else
+         {
+         SETSELECTION( hwnd, IDCBX_SELNETWORK, (ppdd->fMultipleNetworks) ? 0 : 1);
+         ENABLEWINDOW( hwnd, IDTXT_SELNETWORK, FALSE);
          ENABLEWINDOW( hwnd, IDCBX_SELNETWORK, FALSE);
          }
+
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -672,8 +686,9 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      if (ppdd->fMultipleNetworks)
-         ppdd->pd.cd2.ulNetworkType = QUERYSELECTION( hwnd, IDCBX_SELNETWORK, LIT_FIRST);
+      if (fEnableNetworkSelection)
+         if (ppdd->fMultipleNetworks)
+            ppdd->pd.cd2.ulNetworkType = QUERYSELECTION( hwnd, IDCBX_SELNETWORK, LIT_FIRST);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -751,8 +766,9 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      if (ppdd->fMultipleNetworks)
-         SETSELECTION( hwnd, IDCBX_SELNETWORK, 0);
+      if (fEnableNetworkSelection)
+         if (ppdd->fMultipleNetworks)
+            SETSELECTION( hwnd, IDCBX_SELNETWORK, 0);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -815,8 +831,9 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGECONNECTION2:
-      if (ppdd->fMultipleNetworks)
-         SETSELECTION( hwnd, IDCBX_SELNETWORK, ppdd->pd.cd2.ulNetworkType);
+      if (fEnableNetworkSelection)
+         if (ppdd->fMultipleNetworks)
+            SETSELECTION( hwnd, IDCBX_SELNETWORK, ppdd->pd.cd2.ulNetworkType);
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
@@ -921,6 +938,9 @@ do
    // load some strings
    LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
    LOADSTRING( ppdd->hmodResource, IDSTR_PAGEOFPAGES, szPageOfPages);
+
+   // check debug settings
+   READINITVALUE( "Debug_EnableNetworkSelection", fEnableNetworkSelection);
 
    // prepare notebook page info
    memset( anpi, 0, sizeof( anpi));

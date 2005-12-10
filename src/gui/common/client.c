@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.132 2005-12-10 21:46:08 cla Exp $
+* $Id: client.c,v 1.133 2005-12-10 23:22:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,8 @@
 
 #define INCL_WTK
 #include <wtk.h>
+
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
 
 // headers of this dir
 #include <common.h>
@@ -997,7 +999,15 @@ do
 
    // restrict to specific network type
    if (pcd->fMultipleNetworks)
-      rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, pdTmp.cd2.ulNetworkType);
+      {
+               BOOL           fEnableNetworkSelection = FALSE;
+
+      // check debug settings
+      READINITVALUE( "Debug_EnableNetworkSelection", fEnableNetworkSelection);
+
+      if (fEnableNetworkSelection)
+         rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, pdTmp.cd2.ulNetworkType);
+      }
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 

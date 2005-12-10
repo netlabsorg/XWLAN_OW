@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.107 2005-12-07 20:38:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.108 2005-12-10 23:22:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -762,6 +762,11 @@ legt die folgenden Verbindungseigenschaften fest:
   - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
   - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
   - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+.
+.at fc=red
+  Diese Eigenschaft ist gegewÑrtig experimentell und
+  damit deaktiviert.
+.at
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
@@ -1378,8 +1383,7 @@ _*Neu:*_
   - [=IDT_IDPBS_VIEWLOG] - lÑdt die Logdatei in den System-Editor.
 .el
 - zweite Profilseite fÅr
-  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 Verbindungseigenschaften] implementiert,
-  mit einer neuen Eigenschaft, um den Netzwerktyp festzulegen
+  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 Verbindungseigenschaften] implementiert
 
 _*Behobene Fehler:*_
 .ul

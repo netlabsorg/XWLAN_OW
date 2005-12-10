@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.110 2005-12-07 20:38:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.111 2005-12-10 23:22:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -737,6 +737,10 @@ determines the following connection properties:
   - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
   - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
   - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+.at fc=red
+  This property is currently experimental and therefore 
+  deactivated
+.at
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
@@ -1334,8 +1338,7 @@ _*New:*_
   - [=IDT_IDPBS_VIEWLOG] - loads the logfile into the System Editor.
 .el
 - implemented second profile page for
-  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 connection properties],
-  with a new property to determine the network type
+  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 connection properties]
 
 _*Fixed:*_
 .ul
