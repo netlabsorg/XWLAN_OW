@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.rc,v 1.1 2005-11-29 21:01:52 cla Exp $
+* $Id: selectdlg.rc,v 1.2 2005-12-10 23:54:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,4 +23,15 @@
 
 #include <selectdlg.rch>
 rcinclude selectdlg.dlg
+
+
+STRINGTABLE
+BEGIN
+  IDSTR_PROMPTDELETE             IDT_IDSTR_PROMPTDELETE
+  IDSTR_PROMPTOVERWRITE          IDT_IDSTR_PROMPTOVERWRITE
+  IDSTR_PROMPTERROREXPORT        IDT_IDSTR_PROMPTERROREXPORT
+  IDSTR_PROMPTERRORIMPORT        IDT_IDSTR_PROMPTERRORIMPORT
+  IDSTR_PROMPTNOSTATUSBITMAPS    IDT_IDSTR_PROMPTNOSTATUSBITMAPS
+  IDSTR_UNNAMEDPROFILE           IDT_IDSTR_UNNAMEDPROFILE
+END
 
