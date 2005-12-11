@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.50 2005-12-11 00:00:39 cla Exp $
+* $Id: commondeu.rch,v 1.51 2005-12-11 00:05:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -159,7 +159,7 @@
 #define IDT_IDTXT_MODECAPTION               "Verbindung aufnehmen zu"
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "Netzwerkname / System Service ID (SSID)"
-#define IDT_IDCHB_CREATEIBSSCAP             "Netzwerk erstellen, wenn nicht gefunden"
+#define IDT_IDCHB_CREATEIBSS                "Netzwerk erstellen, wenn nicht gefunden"
 #define IDT_IDCHB_INCLUDEINSCAN             "In Verbindungssuche aufnehmen"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Verbindung"

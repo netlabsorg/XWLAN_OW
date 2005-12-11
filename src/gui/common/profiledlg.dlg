@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.dlg,v 1.2 2005-12-06 22:08:00 cla Exp $
+* $Id: profiledlg.dlg,v 1.3 2005-12-11 00:05:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,7 +92,7 @@ BEGIN
     COMBOBOX            IDT_IDCBX_MODE,          IDCBX_MODE,             10,  38, 155,  23, CBS_DROPDOWNLIST
     LTEXT               IDT_IDTXT_SSIDCAPTION,   IDTXT_SSIDCAPTION,      10,  40, 155,   8, DT_VCENTER
     ENTRYFIELD          "",                      IDENT_SSID,             11,  33, 153,   6, ES_MARGIN | ES_LEFT | ES_AUTOSCROLL
-    AUTOCHECKBOX        IDT_IDCHB_CREATEIBSSCAP, IDCHB_CREATEIBSS,        9,  20, 155,   8
+    AUTOCHECKBOX        IDT_IDCHB_CREATEIBSS,    IDCHB_CREATEIBSS,        9,  20, 155,   8
     AUTOCHECKBOX        IDT_IDCHB_INCLUDEINSCAN, IDCHB_INCLUDEINSCAN,     9,  10, 155,   8
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,  12, BS_NOTEBOOKBUTTON | WS_GROUP

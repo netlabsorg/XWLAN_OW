@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.48 2005-12-11 00:00:40 cla Exp $
+* $Id: commoneng.rch,v 1.49 2005-12-11 00:05:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -157,7 +157,7 @@
 #define IDT_IDTXT_MODECAPTION               "Connect to"
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "Network Name / System Service ID (SSID)"
-#define IDT_IDCHB_CREATEIBSSCAP             "Create a Network if none found"
+#define IDT_IDCHB_CREATEIBSS                "Create a Network if none found"
 #define IDT_IDCHB_INCLUDEINSCAN             "Include in connection scan"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Connection"
