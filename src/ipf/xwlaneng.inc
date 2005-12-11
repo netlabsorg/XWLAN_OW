@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.112 2005-12-10 23:32:45 cla Exp $
+.. $Id: xwlaneng.inc,v 1.113 2005-12-11 00:59:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -711,11 +711,14 @@ determines the following connection properties:
 .
   If you don't specify a network name, the Wireless LAN device will connect to any system
   matching the connection mode (either BSS/ESS or ADHOC)
-- [=IDT_IDCHB_CREATEIBSSCAP]
+- [=IDT_IDCHB_CREATEIBSS]
 = this option is useful if the device is run in *peer mode* and nonone has already
   established a Wireless Peer LAN matching this connection profile. Selecting this
   option then will let the Wireless LAN device of this system establish it, once
   the connection profile is being activated.
+.
+  This option is ignored for devices being supported by the GenMac driver,
+  as Windows drivers always create a peer network if none exists.
 - [=IDT_IDCHB_INCLUDEINSCAN]
 = select this option, if you want this connection profile being included
   in the [.IDPNL_PROPERTIES_CONNECTIONS connection scan]

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.109 2005-12-10 23:32:44 cla Exp $
+.. $Id: xwlandeu.inc,v 1.110 2005-12-11 00:59:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -736,11 +736,14 @@ legt die folgenden Verbindungseigenschaften fest:
   Wenn Sie keinen Netzwerknamen angeben, wird die Wireless LAN-Einheit mit beliebigen Einheiten
   Verbindung aufnehmen, die dem eingestellten Verbindungsmodus entsprechen (entweder BSS/ESS
   oder ADHOC)
-- [=IDT_IDCHB_CREATEIBSSCAP]
+- [=IDT_IDCHB_CREATEIBSS]
 = diese Option ist hilfreich, wenn die Wireless LAN-Einheit im *Peer*- oder *ADHOC*-Modus
   lÑuft und noch niemand ein Wireless Peer LAN etabliert hat, welches dem Verbindungsprofil
-  entspricht. Wenn diese Option aktiv ist, wird die Wireless LAN-Einheit in diesem Fall
+  entspricht. Wenn diese Option ausgewÑhlt ist, wird die Wireless LAN-Einheit in diesem Fall
   ein Adhoc-Netz etablieren, wenn das Verbindungsprofil ausgewÑhlt wird.
+.
+  Diese Option wird fÅr GerÑte ignoriert, die vom GenMac-Treiber unterstÅtzt werden, da 
+  Windows-Treiber immer ein Peer-Netzwerk etablieren, wenn es noch nicht existiert.
 - [=IDT_IDCHB_INCLUDEINSCAN]
 = wÑhlen Sie diese Option, wenn das Verbindungsprofil in die
   [.IDPNL_PROPERTIES_CONNECTIONS Verbindungssuche] aufgenommen werden soll.
