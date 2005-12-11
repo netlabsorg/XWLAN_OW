@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.43 2005-12-01 22:20:01 cla Exp $
+* $Id: propertiesdlg.c,v 1.44 2005-12-11 00:00:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -815,7 +815,7 @@ do
 
    // load page status string mask
    // and setup page status strings required
-   LOADSTRING( psdd->hmodResource, IDSTR_PAGESTATUSMASK, szStatusMask);
+   LOADSTRING( psdd->hmodResource, IDSTR_PAGEOFPAGES, szStatusMask);
 
    // backup old interface
    ulIpInterfaceTmp = psdd->pd.ulIpInterface;

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.49 2005-12-06 22:08:00 cla Exp $
+* $Id: commondeu.rch,v 1.50 2005-12-11 00:00:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -350,10 +350,6 @@
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle Netzwerke"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "™ffentliche Netzwerke"
 #define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Private Netzwerke"
-
-// ---------------- general notebook strings
-
-#define IDT_IDSTR_PAGESTATUSMASK            "Seite %u von %u"
 
 #endif // COMMONDEU_RCH
 

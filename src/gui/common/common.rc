@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.14 2005-12-10 23:54:26 cla Exp $
+* $Id: common.rc,v 1.15 2005-12-11 00:00:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,9 +47,6 @@ BEGIN
   IDSTR_IPCONFLICT2              IDT_IDSTR_IPCONFLICT2
 
   IDSTR_HOTSPOT_PRFNAME          IDT_IDSTR_HOTSPOT_PRFNAME
-
-  IDSTR_PAGESTATUSMASK           IDT_IDSTR_PAGESTATUSMASK
-
 END
 
 

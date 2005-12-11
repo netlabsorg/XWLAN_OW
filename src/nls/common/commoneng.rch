@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.47 2005-12-06 22:08:01 cla Exp $
+* $Id: commoneng.rch,v 1.48 2005-12-11 00:00:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -348,10 +348,6 @@
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "All networks"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Public networks"
 #define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Private networks"
-
-// ---------------- general notebook strings
-
-#define IDT_IDSTR_PAGESTATUSMASK            "Page %u of %u"
 
 #endif // COMMONENG_RCH
 

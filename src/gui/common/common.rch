@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.31 2005-12-01 22:20:00 cla Exp $
+* $Id: common.rch,v 1.32 2005-12-11 00:00:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -119,8 +119,6 @@
 #define IDSTR_IPCONFLICT2              0x4021
 
 #define IDSTR_HOTSPOT_PRFNAME          0x4030
-
-#define IDSTR_PAGESTATUSMASK           0x40FF
 
 #endif // COMMON_RCH
 
