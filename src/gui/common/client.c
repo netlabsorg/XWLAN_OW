@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.133 2005-12-10 23:22:42 cla Exp $
+* $Id: client.c,v 1.134 2005-12-11 22:22:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -391,10 +391,6 @@ do
       {
       case SCRIPT_ACTION_CONNECT:
          pszAction = "CONNECT";
-
-         // (re)set status flags
-         pcd->fStartScriptPending = FALSE;
-         pcd->fCallStopScriptOnDisconnect = TRUE;
          break;
 
       case SCRIPT_ACTION_DISCONNECT:
@@ -406,9 +402,6 @@ do
             rc = ERROR_INVALID_FUNCTION;
             break;
             }
-
-         // reset flag
-         pcd->fCallStopScriptOnDisconnect = FALSE;
          break;
 
       default:
@@ -483,6 +476,25 @@ do
    // if scripts are to be executed asynchronously
    if (!pcd->pd.fWaitForScripts)
       pcd->tidScript = 0;
+
+   // set flags
+   switch (ulAction)
+      {
+      case SCRIPT_ACTION_CONNECT:
+         pcd->fStartScriptPending = FALSE;
+         pcd->fCallStopScriptOnDisconnect = TRUE;
+         break;
+
+      case SCRIPT_ACTION_DISCONNECT:
+         pcd->fCallStopScriptOnDisconnect = FALSE;
+         break;
+
+      default:
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+      }
+   if (rc!= NO_ERROR)
+      break;
 
    } while (FALSE);
 
