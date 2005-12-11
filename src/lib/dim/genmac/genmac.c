@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.48 2005-12-09 21:42:20 cla Exp $
+* $Id: genmac.c,v 1.49 2005-12-11 00:14:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -679,13 +679,14 @@ do
    pdrd->usMajorRev = SHORT2FROMMP( ulVersion);
    pdrd->usMinorRev = SHORT1FROMMP( ulVersion);
 
-   // determine general driver capabilities of genprism type
+   // determine general driver capabilities of genmac type
    pdrd->ulCapabilities = WLAN_CAP_GET_SIGNAL    |
                           WLAN_CAP_WEP           |
                           WLAN_CAP_INF_SIGNAL    |
                           WLAN_CAP_INF_CONFIG    |
                           WLAN_CAP_SET_CONFIG    |
-                          WLAN_CAP_SCAN;
+                          WLAN_CAP_SCAN          |
+                          WLAN_CAP_AUTOCREATEIBBS;
 
    // add flags for capabilities implemented by genmac.dim
    pdrd->ulCapabilities |= WLAN_CAP_RADIO_CONTROL;

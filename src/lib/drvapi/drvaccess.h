@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.24 2005-12-07 19:10:44 cla Exp $
+* $Id: drvaccess.h,v 1.25 2005-12-11 00:14:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,6 +66,7 @@ typedef struct _DRIVERREVDATA {
 #define WLAN_CAP_SCAN                0x80000000L
 #define WLAN_CAP_POWERMODE           0x40000000L
 #define WLAN_CAP_MULTNETWORKS        0x20000000L
+#define WLAN_CAP_AUTOCREATEIBBS      0x10000000L
 
 /* ----------------------------------------------- */
 
