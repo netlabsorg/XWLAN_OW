@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rc,v 1.2 2005-12-10 23:54:27 cla Exp $
+* $Id: propertiesdlg.rc,v 1.3 2005-12-13 23:00:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,10 @@ BEGIN
   IDSTR_ROTATION_90              IDT_IDSTR_ROTATION_90
   IDSTR_ROTATION_180             IDT_IDSTR_ROTATION_180
   IDSTR_ROTATION_270             IDT_IDSTR_ROTATION_270
+
+  IDSTR_CONFLRESOLVE_PROMPT      IDT_IDSTR_CONFLRESOLVE_PROMPT    
+  IDSTR_CONFLRESOLVE_KEEPWLAN    IDT_IDSTR_CONFLRESOLVE_KEEPWLAN  
+  IDSTR_CONFLRESOLVE_KEEPOTHER   IDT_IDSTR_CONFLRESOLVE_KEEPOTHER
 
 END
 

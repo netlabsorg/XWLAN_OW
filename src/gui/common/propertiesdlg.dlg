@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.3 2005-12-01 22:20:03 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.4 2005-12-13 22:59:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -107,13 +107,10 @@ BEGIN
          WS_VISIBLE | NOT FS_DLGBORDER, FCF_TITLEBAR
   PRESPARAMS PP_FONTNAMESIZE __APPFONT__
   BEGIN
-    GROUPBOX            IDT_IDGRP_TCPIPSELECT,   IDGRP_TCPIPSELECT,       5,   3, 165 + EXTRAWIDTH_PROPNOTEBOOK,  67
+    GROUPBOX            IDT_IDGRP_TCPIP,         IDGRP_TCPIP,             5,   3, 165 + EXTRAWIDTH_PROPNOTEBOOK,  32
 
-    LTEXT               IDT_IDTXT_IPINTERFACE,   IDTXT_IPINTERFACE,      10,  53, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    COMBOBOX            "",                      IDCBX_IPINTERFACE,      10,  23, 155 + EXTRAWIDTH_PROPNOTEBOOK,  30, CBS_DROPDOWNLIST
-    LTEXT               IDT_IDTXT_IPWARNING,     IDTXT_IPWARNING,        10,   8, 155 + EXTRAWIDTH_PROPNOTEBOOK,  31, DT_WORDBREAK
-       PRESPARAMS PP_FOREGROUNDCOLORINDEX, CLR_RED
-       PRESPARAMS PP_FONTNAMESIZE, __APPFONT_BOLD__
+    LTEXT               IDT_IDTXT_CONFLRESOLVE,  IDTXT_CONFLRESOLVE,     10,  18, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
+    COMBOBOX            "",                      IDCBX_CONFLRESOLVE,     10, -12, 155 + EXTRAWIDTH_PROPNOTEBOOK,  30, CBS_DROPDOWNLIST
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                            12, BS_NOTEBOOKBUTTON | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          61,   4,  51,                            12, BS_NOTEBOOKBUTTON | NOT WS_TABSTOP

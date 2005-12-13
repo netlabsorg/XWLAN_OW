@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.134 2005-12-11 22:22:13 cla Exp $
+* $Id: client.c,v 1.135 2005-12-13 22:59:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -2813,13 +2813,36 @@ switch (ulTimerId)
 
          // reset value before launching dialog
          pcd->ulConflictingInterface = -1;
-         LoadProfile( pcd->pd.szProfileName, &pdTmp);
 
-         // assemble message
-         sprintf( szMessage, szIpConflict1, ulConflictingInterface, ulConflictingInterface);
-         sprintf( &szMessage[ strlen(szMessage)], szIpConflict2, ulConflictingInterface, ulConflictingInterface);
+// obsolete code
+//       LoadProfile( pcd->pd.szProfileName, &pdTmp);
 
-         ulResult = WinMessageBox( HWND_DESKTOP, hwnd, szMessage, __APPNAME__, -1, MB_YESNO | MB_ERROR | MB_MOVEABLE);
+         switch (pcd->pd.ulTCPIPConflictResolve)
+            {
+            case TCPIP_CONFLICTRESOLVE_PROMPT:
+               // assemble message and prompt
+               sprintf( szMessage,
+                        szIpConflict1,
+                        ulConflictingInterface,
+                        ulConflictingInterface);
+               sprintf( &szMessage[ strlen(szMessage)],
+                        szIpConflict2,
+                        ulConflictingInterface,
+                        ulConflictingInterface);
+               ulResult = WinMessageBox( HWND_DESKTOP, hwnd, szMessage,
+                                         __APPNAME__, -1,
+                                         MB_YESNO | MB_ERROR | MB_MOVEABLE);
+               break;
+
+            case TCPIP_CONFLICTRESOLVE_KEEPWLAN:
+               ulResult = MBID_YES;
+               break;
+
+            case TCPIP_CONFLICTRESOLVE_KEEPOTHER:
+               ulResult = MBID_NO;
+               break;
+            }
+
          switch (ulResult)
             {
             case MBID_YES:

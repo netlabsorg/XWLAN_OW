@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.50 2005-12-13 16:43:24 cla Exp $
+* $Id: commoneng.rch,v 1.51 2005-12-13 23:00:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -106,11 +106,8 @@
 #define IDT_IDTXT_SCANRETRIES               "Amount of retries"
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
-#define IDT_IDGRP_TCPIPSELECT               "Selection of TCP/IP interface"
-#define IDT_IDTXT_IPINTERFACE               "TCP/IP interface to use"
-#define IDT_IDTXT_IPWARNING                 "Warning: when using IP configuration within " __PROGNAME__ ", no other " \
-                                            "TCP/IP interface than used by the selected "    \
-                                            "Wireless LAN device must be specified!"
+#define IDT_IDGRP_TCPIP                     "TCP/IP Configuration Properties"
+#define IDT_IDTXT_CONFLRESOLVE              "Resolve address range conflicts"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
@@ -288,6 +285,11 @@
 #define IDT_IDSTR_ROTATION_90               "90ø"
 #define IDT_IDSTR_ROTATION_180              "180ø"
 #define IDT_IDSTR_ROTATION_270              "270ø"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Prompt user"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Keep Wireless LAN Interface"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Keep other interface"
+
 
 // ---------------- status strings
 

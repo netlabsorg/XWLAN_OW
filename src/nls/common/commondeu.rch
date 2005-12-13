@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.53 2005-12-13 16:43:23 cla Exp $
+* $Id: commondeu.rch,v 1.54 2005-12-13 23:00:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -107,11 +107,8 @@
 #define IDT_IDTXT_SCANRETRIES               "Anzahl der Wiederholungen"
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
-#define IDT_IDGRP_TCPIPSELECT               "Auswahl der TCP/IP-Schnittstelle"
-#define IDT_IDTXT_IPINTERFACE               "Zu verwendende TCP/IP-Schnittstelle"
-#define IDT_IDTXT_IPWARNING                 "Warnung: Wenn in " __PROGNAME__ " die TCP/IP-Konfiguration verwendet wird, " \
-                                            "darf keine andere TCP/IP-Schnittstelle ausgewÑhlt werden als diese, " \
-                                            "die von der Wireless LAN-Einheit verwendet wird!"
+#define IDT_IDGRP_TCPIP                     "Einstellungen fÅr TCP/IP-Konfiguration"
+#define IDT_IDTXT_CONFLRESOLVE              "Adressbereichskonflikt auflîsen"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Skript"
 #define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Skript"
@@ -290,6 +287,10 @@
 #define IDT_IDSTR_ROTATION_90               "90¯"
 #define IDT_IDSTR_ROTATION_180              "180¯"
 #define IDT_IDSTR_ROTATION_270              "270¯"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Benutzeranfrage"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Wireless LAN-Schnittstelle beibehalten"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Andere LAN-Schnittstelle beibehalten"
 
 // ---------------- status strings
 

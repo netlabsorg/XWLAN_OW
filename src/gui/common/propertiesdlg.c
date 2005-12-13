@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.44 2005-12-11 00:00:38 cla Exp $
+* $Id: propertiesdlg.c,v 1.45 2005-12-13 22:59:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_INSERTTCPIPPAGE 0
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -43,8 +41,6 @@
 
 #define __MODULE__ __APPNAME__ " Properties Dialog Notebook"    // macros
 #include "macros.h"
-
-static   HWND           hwndPageTcpip = NULLHANDLE;
 
 // prototypes
 static VOID _restoreGuiValues( HWND hwnd, PVOID pvData);
@@ -98,35 +94,6 @@ switch( msg )
 
 return pfnwpOrgWindowProc( hwnd, msg, mp1, mp2);
 }
-
-// --------------------------------------------------------------------------
-
-static BOOL _setupInterfaceListbox( HWND hwnd, ULONG ulListboxId)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         CHAR           szItem[ 16];
-
-
-// add items to list
-for (i = 0; i < 10; i++)
-   {
-   // check if interface is available
-   if (!WLanIsIpInterfaceAvailable( i))
-      break;
-
-   // prepare string
-   sprintf( szItem, "lan%u", i);
-
-   // insert item
-   INSERTITEM( hwnd, ulListboxId, szItem);
-   }
-
-// select top item
-SETSELECTION( hwnd, ulListboxId, QUERYTOPITEM( hwnd, ulListboxId));
-return TRUE;
-}
-
 
 // --------------------------------------------------------------------------
 
@@ -259,17 +226,6 @@ do
                                                   hfileDriver,
                                                   &fQueriedFromDriver);
 
-   // modify selection of the interface listbox
-   // and make it changable
-   if (hwndPageTcpip)
-      {
-      SETSELECTION( hwndPageTcpip, IDCBX_IPINTERFACE, ulIpInterface);
-      ENABLEWINDOW( hwndPageTcpip, IDGRP_TCPIPSELECT, !fQueriedFromDriver);
-      ENABLEWINDOW( hwndPageTcpip, IDTXT_IPINTERFACE, !fQueriedFromDriver);
-      ENABLEWINDOW( hwndPageTcpip, IDCBX_IPINTERFACE, !fQueriedFromDriver);
-      SHOWWINDOW( hwndPageTcpip, IDTXT_IPWARNING, !fQueriedFromDriver);
-      }
-
    // hand over driver flag
    if (pfNewDriver)
       *pfNewDriver = fNewDriver;
@@ -315,15 +271,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      // store hwnd of this window, as we need to modify the selection
-      // in that listbox when the driver is changed
-      hwndPageTcpip = hwnd;
-
       // fill listbox
-      _setupInterfaceListbox( hwnd, IDCBX_IPINTERFACE);
-
-      // determine driver interface
-      _getDriverInfo( psdd, psdd->pd.szDriverName, NULL, NULL);
+      _setupListbox( hwnd, IDCBX_CONFLRESOLVE,
+                     psdd->hmodResource, IDSTR_CONFLRESOLVE_PROMPT,
+                     IDSTR_CONFLRESOLVE_KEEPOTHER - IDSTR_CONFLRESOLVE_PROMPT + 1);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -572,7 +523,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      psdd->pd.ulIpInterface = QUERYSELECTION( hwnd, IDCBX_IPINTERFACE, LIT_FIRST);
+      psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -627,10 +578,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      {
-      ULONG i = 0;
-      while ( SETSELECTION( hwnd, IDCBX_IPINTERFACE, i)) { i++; }
-      }
+      SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -701,13 +649,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      if (psdd->pd.ulIpInterface == -1)
-         {
-         ULONG i = 0;
-         while ( SETSELECTION( hwnd, IDCBX_IPINTERFACE, i)) { i++; }
-         }
-      else
-         SETSELECTION( hwnd, IDCBX_IPINTERFACE, psdd->pd.ulIpInterface);
+      SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, psdd->pd.ulTCPIPConflictResolve);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -753,9 +695,7 @@ ULONG LaunchPropertiesNotebook( HWND hwndOwner, PPROPERTIESDLGDATA psdd)
 static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
-#if COMPILE_INSERTTCPIPPAGE
                                         IDDLG_PROPERTIES_PAGETCPIP,
-#endif
                                         IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
@@ -766,9 +706,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
 static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
-#if COMPILE_INSERTTCPIPPAGE
                                         IDPNL_PROPERTIES_PAGETCPIP,
-#endif
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
@@ -789,29 +727,6 @@ do
    // check parm
    if (!psdd)
       break;
-
-#if COMPILE_INSERTTCPIPPAGE
-   if (psdd->pdl)
-      {
-      // check all drivers, if any does not provide the IP interface
-      for (i = 0, pdc = psdd->pdl->adc; i < psdd->pdl->ulDriverCount; i++, pdc++)
-         {
-         if (pdc->ulIpInterface == WLAN_UNKNOWNIPINTERFACE)
-            {
-            fInterfacePageRequired = TRUE;
-            break;
-            }
-         }
-      }
-   
-   // remove interface page if not required
-   if (!fInterfacePageRequired)
-      {
-      _deleteUlongFromList( IDDLG_PROPERTIES_PAGETCPIP, aulPageId, ulNotebookPageCount);
-      _deleteUlongFromList( IDPNL_PROPERTIES_PAGETCPIP, aulHelpId, ulNotebookPageCount);
-      ulNotebookPageCount--;
-      }
-#endif
 
    // load page status string mask
    // and setup page status strings required

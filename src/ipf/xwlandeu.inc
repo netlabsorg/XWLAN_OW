@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.112 2005-12-13 16:43:20 cla Exp $
+.. $Id: xwlandeu.inc,v 1.113 2005-12-13 23:00:00 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -290,46 +290,25 @@ des Treibers an:
 = wÑhlt zwischen den installierten Einheitentreibern aus,
   die die vorhandenen Wireless LAN Einheiten steuern.
 
-.. .. ----------------------------------------
-.. .4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
-.. .. ----------------------------------------
-.. .an IDPNL_PROPERTIES_PAGETCPIP
-.. .res 103
-.. .
-.. Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-.. legt die TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
-.. .at fc=red
-.. Sie wird nur dann eingefÅgt, wenn ein wenn mindestens ein 
-.. Wireless LAN Einheitentreiber verwendet wird, der nicht in 
-.. der Lage ist, dem [=TITLE] mitzuteilen, welche TCP/IP-Schnittstelle 
-.. mit der Wireless LAN-Einheit verbunden ist.
-.. .at
-.. 
-.. Falls die Seite eingefÅgt wird, die Auswahl der TCP/IP-Schnittstelle
-.. fÅr einen bestimmten Einheitentreiber aber nicht notwendig ist, 
-.. .ul compact
-.. - wird die richtige Schnittstelle automatisch ausgewÑhlt
-.. - sind die Kontrollelemente dieser Seite deaktiviert.
-.. 
-.. Andernfalls mÅssen Sie fÅr das gegenwÑrtig ausgewÑhlte GerÑt die
-.. zugehîrige TCP/IP-Schnittstelle angeben.
-.. 
-.. [=NOTE]
-.. .ul compact
-.. - Der [=TITLE] kann diese TCP/IP-Schnittstelle nur dann konfigurieren, wenn
-..   die Verbindung fÅr ein Verbindungsprofil hergestellt wurde. HierfÅr
-..   muss in dem entsprechenden Verbindungsprofil auf der Seite
-..   fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfigurationseigenschaften]
-..   des Eigenschaften-Notizbuchs die Konfiguration aktiviert werden.
-.. .at fc=red
-.. - Seien Sie vorsichtig, wenn Sie die TCP/IP-Schnittstelle manuell
-..   auswÑhlen. Wenn Sie die falsche Schnittstelle auswÑhlen, kann deren
-..   Konfiguration durch den [=TITLE] zur Unterbrechung von Verbindungen
-..   Åber andere TCP/IP-Schnittstellen als die der Wireless LAN-Einheit fÅhren.
-.. .at
-.. - Aus SicherheitsgrÅnden wird als Standardwert die TCP/IP-Schnittstelle mit der
-..   hîchsten Nummer, die verfÅgbar ist, konfiguriert, damit nicht eine existierende
-..   Schnittstelle falsch konfiguriert wird.
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP
+.res 103
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Eigenschaften fÅr die Konfiguration der 
+TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_CONFLRESOLVE]
+= wÑhlt die Aktion aus, die bei einem TCP/IP-Addressraumkonflikt
+  zwischen der Wireless LAN und einer anderen LAN-Schnittstelle
+  ausgefÅhrt werden soll
+.ul compact
+  - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
+  - [=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]
+  - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
+.el
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -860,14 +839,12 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDRBT_CONFIGNONE]
 = wÑhlen Sie diese Option, damit der [=TITLE] die
-.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-  TCP/IP-Schnittstelle
-  Ihrer Wireless LAN-Einheit nicht konfiguriert.
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit 
+  nicht konfiguriert.
 - [=IDT_IDRBT_CONFIGDHCP]
 = wÑhlen Sie diese Option, damit der [=TITLE] die
-.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-  TCP/IP-Schnittstelle
-  Ihrer Wireless LAN-Einheit automatisch mittels DHCP konfiguriert.
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit automatisch 
+  mittels DHCP konfiguriert.
   HierfÅr mu· ein DHCP-Server Åber das Wireless LAN erreichbar sein.
 .
   Wenn die TCP/IP-Schnittstelle bereits dieselbe Adresse hat wie nach der
@@ -878,18 +855,14 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   TCP/IP-Schnittstelle ausgefÅhrt wird.
 - [=IDT_IDRBT_CONFIGMANUALLY]
 = wÑhlen Sie diese Option, um die Werte zur Konfiguration der
-.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-  TCP/IP-Schnittstelle
-  Ihrer Wireless LAN-Einheit manuell vorgeben zu kînnen
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit manuell 
+  vorgeben zu kînnen
 - [=IDT_IDTXT_TCPIPADDRESS]
 = legt die Adresse fÅr die
-.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-  TCP/IP-Schnittstelle
-  Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit fest, wenn diese 
+  manuell konfiguriert wird.
 - [=IDT_IDTXT_NETMASK]
-= legt die Netzwerkmaske fÅr die
-.. [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP-Schnittstelle]
-  TCP/IP-Schnittstelle
+= legt die Netzwerkmaske fÅr die TCP/IP-Schnittstelle
   Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
   Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
   passende Standard-Netzwerkmaske verwendet.
@@ -1359,10 +1332,22 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.. .. ----------------------------------------
-.. .3 Unverîffentlichte Version
-.. .. ----------------------------------------
-.. .an IDPNL_REVISION_UNRELEASED
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Neu:*_
+.ul
+- [.IDPNL_PROPERTIES_PAGETCPIP] Eigenschaftenseite wieder eingefÅhrt,
+  ermîglicht die Angabe der Aktion, die ausgefÅhrt werden soll,
+  wenn ein TCP/IP-Addressraumkonflikt zwischen der Wireless LAN und 
+  einer anderen LAN-Schnittstelle auftritt
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGETCPIP]: Hilfeseite fÅr Eigenschaftenseite wieder eingefÅhrt
+
 .. ----------------------------------------
 .3 Version 2.10
 .. ----------------------------------------
@@ -1527,7 +1512,7 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGETCPIP]: Kommentare Åber automatische Ermittlung 
+- TCP/IP: Kommentare Åber automatische Ermittlung 
   der TCP/IP-Schnittstelle hinzugefÅgt
 
 .. ----------------------------------------
