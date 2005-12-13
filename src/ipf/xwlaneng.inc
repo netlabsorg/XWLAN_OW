@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.113 2005-12-11 00:59:32 cla Exp $
+.. $Id: xwlaneng.inc,v 1.114 2005-12-13 16:21:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -977,24 +977,29 @@ order to allow to take appropriate action within the script:
 .an IDPNL_SCRIPT_ASYNC
 .
 By default, [=TITLE] waits for the end of the script execution before further
-processing a disconnect or connect procedure, so that consecutive calls
-to the script are serialized.
+processing a disconnect or connect procedure, so that more actions can only
+be taken after a script has ended.
 
-There may be, however, good reasons not to wait for the script completion:
-.ul compact
-- the script may need much time to execute and block the [=TITLE] too long
-- the commands the script executes for access points and connect and disconnect
-  events don't interfere each other, so there is no reason to serialize
-  execution of the script for these events.
+When a script needs much time to execute an event and therefore blocks the 
+[=TITLE] too long, on the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page 
+the option *[=IDT_IDCHB_WAITFORSCRIPTS]* can be deselected.
 
-In other words, to stay on the safe side, deselect the
-*[=IDT_IDCHB_WAITFORSCRIPTS]* option on the
-[.IDPNL_PROPERTIES_PAGESCRIPT] properties page only if
+Then the execution of an event will not any longer block the [=TITLE].
+In every case only one scrpt will be executed at a time, for that
+each call to the script, being started in a separate thread, waits for
+the end of the script call currently running. 
+
+There will be a problem though if by repeated user interaction the script
+is called multiple times and these calls wait together for the end of the
+currently running script - in such a case the order of the calls is not
+guaranteed.
+
+In order to avoid this problem:
 .ul compact
-- the processing takes longer than one second  *and*
-- the actions executed by the script for a disconnect and connect
-  event do not rely on each other.
-.el
+- to let the [=TITLE] call the scripty synchronously again
+- to take lenghty commands into a separate script, which would be
+  launched with the [inf:cmdref START] command from within the
+  [=TITLE] script.
 
 .. ----------------------------------------
 .4 Using Keyboard Input Redirection
@@ -1330,7 +1335,7 @@ _*New:*_
   that can be extended by more profile properties in the future, while such
   a stored stream profile remains downwards compatible.
 .
-  The previous format will stll be supported for the next versions and profiles will
+  The previous format will still be supported for the next versions and profiles will
   additionally be stored in that format as well, so that older versions
   can still read profiles stored by this or newer versions.
 - Modification of TCP/IP configuration so that with static configuration of the TCP/IP
@@ -1353,7 +1358,7 @@ _*Fixed:*_
   CONNECT event when radio is reenabled
 - fixed error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the 
   [.IDPNL_PROPERTIES_PAGESCRIPT script] was called on the [.FN_VAR_EVENT CONNECT event].
-- fixed th following errors when on the [.IDPNL_PROPERTIES_PAGESCRIPT script properties page]
+- fixed the following errors when on the [.IDPNL_PROPERTIES_PAGESCRIPT script properties page]
   a new directory is selected via the *[=IDT_IDPBS_BROWSE]* pushbutton:
 .ul compact
   - the page gets updated correctly
@@ -1368,6 +1373,13 @@ _*Fixed:*_
   - on refresh of a list with multiple items the selection jumped to first entry
   - under certain circumstances the current profile would be reset to 
     *[=IDT_IDSTR_HOTSPOT_PRFNAME]* when the dialog was cancelled
+.el
+- fixed error in [.IDPNL_SCRIPT_ASYNC asynchronous call] of the [=TITLE] script,
+  leading to loss of log data.
+  From now on only one call to the script is being executed at a time.
+  All following calls each wait in a separate thread for the end of the
+  currently executing call. Currently the order or processing for
+  the calls waiting in the background is not guaranteed.
 
 _*Online Help:*_
 .ul compact
@@ -1376,6 +1388,7 @@ _*Online Help:*_
 - [.IDPNL_CONFIGMORETCPIP]: added information on not deleting default gateway
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: added information about added pushbuttons
 - [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: added information about new profile property page
+- [.IDPNL_SCRIPT_ASYNC]: adapted to new behaviour when calling the script asynchrously
 
 .. ----------------------------------------
 .3 Version 2.02

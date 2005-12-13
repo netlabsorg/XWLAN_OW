@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: script.c,v 1.15 2005-12-01 22:00:25 cla Exp $
+* $Id: script.c,v 1.16 2005-12-13 16:21:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,6 +90,15 @@ typedef struct _REDIRECTIONDATA {
 #define HF_STDIN  0
 #define HF_STDOUT 1
 #define HF_STDERR 2
+
+// global vars of this module
+static   HEV            hevScript = NULLHANDLE;
+static   PSZ            pszSemName = "\\SEM32\\"__PROGSTEM__"\\Script";
+
+// define to max wait 30 secs for another script to end
+// before giving up
+#define SCRIPTSTART_WAITPERIOD    100
+#define SCRIPTSTART_MAXRETRIES    300
 
 // ==========================================================================
 
@@ -760,6 +769,7 @@ static VOID _Optlink _executeScriptThread( PVOID pvParm)
 
          APIRET         rc = NO_ERROR;
          USHORT         usScripRc = NO_ERROR;
+         ULONG          ulRetries;
 
          PSCRIPTDATA    psd = (PSCRIPTDATA)pvParm;
          HREDIRECTION   hredir = NULLHANDLE;
@@ -795,6 +805,20 @@ do
       break;
       }
    strlwr( szScriptFile);
+
+   // make sure only one script is running at a time
+   // as th redirection of standard file handles can work
+   // only once at a time
+   rc = -1;
+   ulRetries = 0;
+   while ((rc) && (ulRetries < SCRIPTSTART_MAXRETRIES))
+      {
+      DosSleep( SCRIPTSTART_WAITPERIOD);
+      rc = DosCreateEventSem( pszSemName, &hevScript, DC_SEM_SHARED, 0);
+      ulRetries++;
+      }
+   if (rc != NO_ERROR)
+      break;
 
    // assemble filenames
    sprintf( szStdInFile, "%s\\%s.in", psd->szScriptPath, SCRIPT_STEM);
@@ -853,6 +877,7 @@ do
 // cleanup
 if (hredir) _terminateRedirection( hredir);
 if (pszLogData) free( pszLogData);
+if (hevScript) DosCloseEventSem( hevScript);
 
 DosEnterCritSec();
 if (psd)

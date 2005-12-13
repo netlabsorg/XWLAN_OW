@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.110 2005-12-11 00:59:30 cla Exp $
+.. $Id: xwlandeu.inc,v 1.111 2005-12-13 16:21:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -356,7 +356,7 @@ legt die Scriptingeigenschaften fr das Widget fest:
 = ”ffnet das Script-Verzeichnisses
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = w„hlen Sie diese Option, damit [=TITLE] auf die Beendigung von Skripts wartet.
-  Es wird dringend empfohlen, dieseOption nur unter
+  Es wird dringend empfohlen, diese Option nur unter
   [.IDPNL_SCRIPT_ASYNC bestimmten Umst„nden] auszuschalten.
 - [=IDT_IDPBS_EDITSCRIPT]
 = l„dt das Skript in den System-Editor.
@@ -1009,25 +1009,31 @@ entsprechenden Akionen ausfhren kann:
 .
 Nornmalerweise wartet [=TITLE] auf das Ende der Ausfhrung des Skripts,
 bevor die Prozedur zum Verbindungsauf- oder abbau weiter ausgefhrt wird,
-sodass aufeinanderfolgende Skript-Aufrufe serialisiert werden.
+sodass weitere Aktionen erst m”glich sind, nachdem ein Skript abgearbeitet wurde.
 
-Es kann aber auch gute Grnde dafr geben, nicht auf die Beendigung
-der Skriptverarbeitung zu warten:
-.ul compact
-- das Skript ben”tigt zur Ausfhrung viel Zeit und blockiert damit
-  den [=TITLE] zu lange
-- die Befehle, die das Skript jeweils fr Verbindungsauf- oder abbau
-  ausfhrt, sind nicht voneinander abh„ngig, sodass es keinen Grund dafr
-  gibt, die Ausfhrung des Scripts fr diese Ereignisse zu serialisieren
+Wenn ein das Skript zur Ausfhrung eines Ereignisses viel Zeit ben”tigt 
+und damit den [=TITLE] zu lange blockiert, kann man auf der
+[.IDPNL_PROPERTIES_PAGESCRIPT] Einstellungsseite die Option
+*[=IDT_IDCHB_WAITFORSCRIPTS]* ausschalten.
 
-Mit anderen Worten bleibt man auf der sicheren Seite, wenn die Option
-*[=IDT_IDCHB_WAITFORSCRIPTS]* auf der
-[.IDPNL_PROPERTIES_PAGESCRIPT] Einstellungsseite nur dann ausschaltet, wenn
+Dann wird der [=TITLE] durch die Ausfhrung des Skripts fr ein Ereignis
+nicht mehr blockiert. In jedem Falle wird zu jedem Zeitpunkt
+das Skript nur einmal zu gleichen Zeit ausgefhrt, hierfr wartet jeder
+in einem separaten Thread gestartete Aufruf des Skripts auf die Beendigung
+des zur Zeit laufenden Aufrufs.
+
+Problematisch wird es, wenn durch wiederholte Interaktion des Benutzers 
+mehrere Aufrufe des Skripts in schneller Folge nacheinander gestartet
+werden und dann gleichzeitig auf die Beendigung des gegenw„rtig laufenden
+Aufrufs warten - die Einhaltung der Reihenfolge ist in diesem Fall 
+nicht sichergestellt.
+
+Um dieses Problem zu vermeiden, wird empfohlen:
 .ul compact
-- die Ausfhrung l„nger als eine Sekunde dauert  *und*
-- die Aktionen des Skripts fr den Verbindungsauf- oder abbau nicht
-  voneinander abh„ngen
-.el
+- das Skript wieder synchron aufzurufen
+- l„nger dauernde Kommandos in ein getrenntes Skript auszulagern 
+  und dieses vom [=TITLE]-Skript aus per [inf:cmdref START]-Kommando
+  aufzurufen.
 
 .. ----------------------------------------
 .4 Verwendung von Tastatur-Eingabeumleitung
@@ -1418,6 +1424,13 @@ _*Behobene Fehler:*_
     die Auswahl zurck auf das erste Element
   - bei Abbruch des Dialogs wurde unter Umst„nden das Profil auf
     *[=IDT_IDSTR_HOTSPOT_PRFNAME]* zurckgesetzt
+.el
+- Fehler bei [.IDPNL_SCRIPT_ASYNC asynchronem Aufruf] des [=TITLE]-Skripts behoben,
+  der dazu fhrte, dass die Logausgaben verloren gingen.
+  Ab sofort wird nur ein Aufruf des Skripts gleichzeitig abgearbeitet.
+  Alle weiteren Aufrufe warten in separatem Thread auf die Beendigung
+  des gerade laufenden Aufrufs. Die Reihenfolge der wartenden Aufrufe 
+  in der Abarbeitung ist jedoch gegenw„rtig nicht sichergestellt.
 
 _*Online-Hilfe:*_
 .ul compact
@@ -1426,6 +1439,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_CONFIGMORETCPIP]: Hinweis auf Nicht-L”schung des Standardleitwegs hinzugefgt
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: Informationen ber zus„tzliche Schaltfl„chen hinzugefgt 
 - [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: Informationen ber neue Profilseite hinzugefgt
+- [.IDPNL_SCRIPT_ASYNC]: Anpassung an neues Verhalten bei asynchronem Aufruf des Skripts
 
 .. ----------------------------------------
 .3 Version 2.02
