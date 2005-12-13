@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rch,v 1.2 2005-12-06 22:08:00 cla Exp $
+* $Id: profiledlg.rch,v 1.3 2005-12-13 22:56:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -71,8 +71,6 @@
 #define IDTXT_NETMASK                  0x2408
 #define IDENT_NETMASK                  0x2409
 
-#define IDDLG_PROFILE_PAGETCPIP2       0x2500
-
 #define IDDLG_CONFIGMORETCPIP          0x2D00
 #define IDTXT_GATEWAY                  0x2D01
 #define IDENT_GATEWAY                  0x2D02
@@ -96,7 +94,7 @@
 
 #define IDSTR_STATIONMODE_BSS          0x4300
 #define IDSTR_STATIONMODE_ADHOC        0x4301
-        
+
 #define IDSTR_NETWORK_ANY              0x4308
 #define IDSTR_NETWORK_80211B_11MBIT    0x4309
 #define IDSTR_NETWORK_80211G_54MBIT    0x430A
