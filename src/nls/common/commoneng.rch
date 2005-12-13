@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.49 2005-12-11 00:05:24 cla Exp $
+* $Id: commoneng.rch,v 1.50 2005-12-13 16:43:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -206,9 +206,9 @@
 
 #define IDT_IDMEN_PROPERTIES                "Propertie~s"
 #define IDT_IDMEN_ENABLERADIO               "Enable ~Radio"
-#define IDT_IDMEN_SCANCONNECTION            "~Scan for Connection"
+#define IDT_IDMEN_SCANCONNECTION            "S~can for Connection"
 
-#define IDT_IDMEN_HOTSPOT                   "~Public hotspot"
+#define IDT_IDMEN_HOTSPOT                   "Pu~blic hotspot"
 #define IDT_IDMEN_HOTSPOT_CONNECT           "~connect to hotspot"
 #define IDT_IDMEN_HOTSPOT_BROWSER           "launch standard web ~browser"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "~create connection profile..."
@@ -216,7 +216,7 @@
 #define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Launch web browser"
 
 #define IDT_IDMEN_EDITPROFILE               "Add/~Edit Profile..."
-#define IDT_IDMEN_SELECTPROFILE             "Select ~Profile"
+#define IDT_IDMEN_SELECTPROFILE             "Se~lect Profile"
 
 #define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
 #define IDT_IDMEN_IPCFG_CONFIG              "(re)~configure"

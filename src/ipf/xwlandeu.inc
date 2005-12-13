@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.111 2005-12-13 16:21:09 cla Exp $
+.. $Id: xwlandeu.inc,v 1.112 2005-12-13 16:43:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1431,6 +1431,7 @@ _*Behobene Fehler:*_
   Alle weiteren Aufrufe warten in separatem Thread auf die Beendigung
   des gerade laufenden Aufrufs. Die Reihenfolge der wartenden Aufrufe 
   in der Abarbeitung ist jedoch gegenwÑrtig nicht sichergestellt.
+- Mnemonics im KontextmenÅ geÑndert, um Mehrfachbelegungen zu vermeiden
 
 _*Online-Hilfe:*_
 .ul compact

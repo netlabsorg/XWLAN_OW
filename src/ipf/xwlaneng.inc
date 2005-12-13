@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.114 2005-12-13 16:21:11 cla Exp $
+.. $Id: xwlaneng.inc,v 1.115 2005-12-13 16:43:22 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1380,6 +1380,7 @@ _*Fixed:*_
   All following calls each wait in a separate thread for the end of the
   currently executing call. Currently the order or processing for
   the calls waiting in the background is not guaranteed.
+- modified mnemonics in context menu to avoid conflicts
 
 _*Online Help:*_
 .ul compact
