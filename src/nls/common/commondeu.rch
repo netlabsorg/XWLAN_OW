@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.54 2005-12-13 23:00:04 cla Exp $
+* $Id: commondeu.rch,v 1.55 2005-12-15 21:25:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -289,8 +289,8 @@
 #define IDT_IDSTR_ROTATION_270              "270ø"
 
 #define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Benutzeranfrage"
-#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Wireless LAN-Schnittstelle beibehalten"
-#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Andere LAN-Schnittstelle beibehalten"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Konfiguration Wireless LAN-Schnittstelle beibehalten"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Konfiguration andere LAN-Schnittstelle beibehalten"
 
 // ---------------- status strings
 

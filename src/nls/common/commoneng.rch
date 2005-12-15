@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.51 2005-12-13 23:00:04 cla Exp $
+* $Id: commoneng.rch,v 1.52 2005-12-15 21:25:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -287,8 +287,8 @@
 #define IDT_IDSTR_ROTATION_270              "270ø"
 
 #define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Prompt user"
-#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Keep Wireless LAN Interface"
-#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Keep other interface"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Keep configuration of Wireless LAN Interface"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Keep configuration of other interface"
 
 
 // ---------------- status strings
