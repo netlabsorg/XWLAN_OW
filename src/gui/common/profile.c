@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.20 2005-12-06 22:07:57 cla Exp $
+* $Id: profile.c,v 1.21 2005-12-15 23:36:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -827,10 +827,13 @@ return rc;
 BOOL IsProfileAvailable( PSZ pszProfileName)
 {
          BOOL           fResult = FALSE;
+         ULONG          ulSize;
+         ULONG          ulSize1000;
 
-// check existance
-
-return ( fResult);
+// get size of list
+ulSize     = INITDATASIZE( pszProfileName);
+ulSize1000 = QueryInitDataSize( INI_APPNAME_1000, pszProfileName);
+return ((ulSize > 0) || (ulSize1000 > 0));
 }
 
 // --------------------------------------------------------------------------
