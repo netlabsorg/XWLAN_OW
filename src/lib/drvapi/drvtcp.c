@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.33 2005-11-28 22:55:43 cla Exp $
+* $Id: drvtcp.c,v 1.34 2005-12-19 11:52:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -224,7 +224,7 @@ do
       rc = _doserrno;
 
    // check if we need debug output
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands); 
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
    if (fDebugShowCommands)
       printf( "XWLAN: %3u: %s\n", rc, szOrgCommand);
 
@@ -1079,6 +1079,48 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+APIRET WLanExecuteLANSetup( VOID)
+{
+         APIRET         rc = NO_ERROR;
+
+static   PSZ            pszExecutable = "DHCPCD.EXE";
+         CHAR           szBasePath[ _MAX_PATH];
+         CHAR           szSetupFile[ _MAX_PATH];
+         CHAR           szCommand[ _MAX_PATH + 20];
+
+do
+   {
+
+   // check for location of MPTS and PROTOCOL.INI
+   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
+                       "PATH",
+                       pszExecutable,
+                       szBasePath,
+                       sizeof( szBasePath));
+   if (rc != NO_ERROR)
+      break;
+   strcpy( strrchr( szBasePath, '\\'), "");
+   sprintf( szSetupFile, "%s\\SETUP.CMD", szBasePath);
+
+   // check if it exists
+   if (!WtkFileExists( szSetupFile))
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+
+   // execute it in background
+   sprintf( szCommand, "detach %s", szSetupFile);
+   system( szCommand);
+   DosSleep( 100);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
 APIRET WLanIpApiInitialize( VOID)
 {
          APIRET         rc = NO_ERROR;
@@ -1116,7 +1158,7 @@ do
 
    // loop through all interfaces and find unconfigured ones,
    // which may cause DHCP client to fail:
-   // due to a bug all interfaces below that one issuing the 
+   // due to a bug all interfaces below that one issuing the
    // DHCP request must be condifured at least once
    for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
       {
