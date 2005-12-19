@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.20 2005-12-10 23:22:44 cla Exp $
+* $Id: profiledlg.c,v 1.21 2005-12-19 10:56:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,7 +285,7 @@ switch (msg)
    // -------------------------------
 
    case WM_HELP:
-      WtkDisplayHelpPanel( hwnd, IDPNL_CONFIGMORETCPIP);
+      WtkDisplayHelpPanel( hwnd, IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP);
       return (MRESULT) 0;
       break;
 
