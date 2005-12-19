@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.15 2005-12-13 22:59:58 cla Exp $
+* $Id: properties.h,v 1.16 2005-12-19 11:53:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fWaitForScripts;
          ULONG          ulBitmapStyle;
          ULONG          ulBitmapRotation;
+         BOOL           fExecuteSetup;
          ULONG          ulTCPIPConflictResolve;
 
          STATUSBITMAPFILELIST sbfl;
@@ -85,6 +86,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_WAITFORSCRIPTS        TRUE
 #define DEFAULT_BITMAPSTYLE           BITMAPSTYLE_WIDTH_SYSTEM
 #define DEFAULT_BITMAPROTATION        BITMAPSTYLE_ROTATION_0
+#define DEFAULT_TCPIPEXECUTESETUP     FALSE
 #define DEFAULT_TCPIPCONFLICTRESOLVE  TCPIP_CONFLICTRESOLVE_PROMPT
 
 // prototypes

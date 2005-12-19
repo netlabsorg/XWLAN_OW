@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.45 2005-12-13 22:59:59 cla Exp $
+* $Id: propertiesdlg.c,v 1.46 2005-12-19 11:53:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -523,6 +523,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
+      psdd->pd.fExecuteSetup          = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       break;
 
@@ -578,6 +579,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
+      SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, DEFAULT_TCPIPEXECUTESETUP);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
       break;
 
@@ -649,6 +651,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
+      SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, psdd->pd.fExecuteSetup);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, psdd->pd.ulTCPIPConflictResolve);
       break;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.135 2005-12-13 22:59:55 cla Exp $
+* $Id: client.c,v 1.136 2005-12-19 11:53:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -402,6 +402,11 @@ do
             rc = ERROR_INVALID_FUNCTION;
             break;
             }
+
+         // execute LAN setup on disconnect
+         if (pcd->pd.fExecuteSetup)
+            WLanExecuteLANSetup();
+      
          break;
 
       default:

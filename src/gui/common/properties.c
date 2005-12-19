@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.20 2005-12-13 22:59:58 cla Exp $
+* $Id: properties.c,v 1.21 2005-12-19 11:53:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,6 +72,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
 #define INI_KEYNAME_BITMAPROTATION            "BitmapRotation"
 #define INI_KEYNAME_LASTBITMAPDIR             "LastBitmapDir"
+#define INI_KEYNAME_TCPIPEXECUTESETUP         "TCPIPExecuteSetup"
 #define INI_KEYNAME_TCPIPCONFLICTRESOLVE      "TCPIPConflictResolve"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
@@ -270,6 +271,9 @@ do
        (!WtkDirExists( ppd->szLastBitmapDir)))
       rc = PropertiesGetBitmapPath( ppd->szLastBitmapDir, sizeof(  ppd->szLastBitmapDir));
 
+   if (!READINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP, ppd->fExecuteSetup))
+      ppd->fExecuteSetup = DEFAULT_TCPIPEXECUTESETUP;
+
    if (!READINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE, ppd->ulTCPIPConflictResolve))
       ppd->ulTCPIPConflictResolve = DEFAULT_TCPIPCONFLICTRESOLVE;
 
@@ -342,6 +346,7 @@ do
 
    WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_LASTBITMAPDIR,    ppd->szLastBitmapDir);
 
+   WRITEINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP,        ppd->fExecuteSetup);
    WRITEINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE,     ppd->ulTCPIPConflictResolve);
 
    fResult = TRUE;
