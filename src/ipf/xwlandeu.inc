@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.114 2005-12-19 11:57:06 cla Exp $
+.. $Id: xwlandeu.inc,v 1.115 2005-12-19 12:04:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1732,21 +1732,25 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
+.... ----------------------------------------
+...3 Unverîffentlichte Version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 2.11
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_211
 .
 _*Neu:*_
 .ul
-- [.IDPNL_PROPERTIES_PAGETCPIP] Eigenschaftenseite wieder eingefÅhrt,
-  ermîglicht die Angabe der Aktion, die ausgefÅhrt werden soll,
-  wenn ein TCP/IP-Addressraumkonflikt zwischen der Wireless LAN und 
-  einer anderen LAN-Schnittstelle auftritt
+- [.IDPNL_PROPERTIES_PAGETCPIP] Eigenschaftenseite mit neuen Eigenschaften
+  wieder eingefÅhrt
 
 _*Behobene Fehler:*_
 .ul
 - Fehler aus V2.10 behoben, der 
+.ul compact
   - beim Kopieren oder Umbenennen von Verbindungsprofilen dazu fÅhrt,
     dass ggfs. vorhandene Profile mit identischem Namen Åberschrieben wurden
   - die Verbindungssuche verhinderte

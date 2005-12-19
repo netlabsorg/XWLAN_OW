@@ -8,9 +8,9 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: wlanstatres.def,v 1.17 2005-12-03 22:50:09 cla Exp $
+; $Id: wlanstatres.def,v 1.18 2005-12-19 12:04:52 cla Exp $
 ;
 ;***************************************************************************
 ;
 LIBRARY
-DESCRIPTION '@#NETLABS:2.10.018#@XWLAN - Wireless LAN Monitor NLS module - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:2.11.019#@XWLAN - Wireless LAN Monitor NLS module - Copyright WLan Project 2003-2005'

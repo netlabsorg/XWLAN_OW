@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.117 2005-12-19 11:57:08 cla Exp $
+.. $Id: xwlaneng.inc,v 1.118 2005-12-19 12:04:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1655,22 +1655,26 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
+.... ----------------------------------------
+.3 Version 2.11
 .. ----------------------------------------
-.3 Unreleased version
-.. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_211
 .
 _*New:*_
 .ul
-- reinvented [.IDPNL_PROPERTIES_PAGETCPIP] properties page, 
-  allowing to specify the action to take if a TCP/IP address
-  range conflict occurrs between the Wireless LAN and another
-  LAN interface.
+- reinvented [.IDPNL_PROPERTIES_PAGETCPIP] properties page
+  with new properties
 
 _*Fixed:*_
 .ul
 - fixed an error of V2.10
-  - lead to overwrite existng profiles when copying or
+.ul compact
+  - lead to overwrite existing profiles when copying or
     renaming connection profiles
   - prevented connection scan from starting
 
