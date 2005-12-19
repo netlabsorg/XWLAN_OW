@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.113 2005-12-13 23:00:00 cla Exp $
+.. $Id: xwlandeu.inc,v 1.114 2005-12-19 11:57:06 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -33,7 +33,7 @@ Funktionen:
 - automatische Verbindungssuche beim Start
 - automatische Generierung von WEP-SchlÅsseln
 - [.IDPNL_HOTSPOT AufspÅren] von îffentlichen Wireless LANs
-- AusfÅhren eines [.IDPNL_SCRIPT Scripts] bei Verbindungsauf- und abbau
+- AusfÅhren eines [.IDPNL_CONFIGURE_SCRIPT Scripts] bei Verbindungsauf- und abbau
 
 Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
 verfÅgbar. Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder hîher
@@ -300,6 +300,14 @@ Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Eigenschaften fÅr die Konfiguration der 
 TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_EXECSETUP]
+= wÑhlen Sie diese Option, damit [=TITLE] Teile der *LAN Konfiguration*
+  (setup.cmd) ausfÅhrt, wenn eine Wireless LAN-Verbindung beendet wird.
+.
+  Dies setzt die Konfiguration der TCP/IP-Schnittstellen und Routen
+  auf den Zustand nach dem Systemstart zurÅck, und ist insbesondere
+  nÅtzlich bei der [.IDPNL_CONFIGURE_SWITCH Umschaltung 
+  zwischen kabelloser und kabelgebundener Verbindung zum selben Netzwerk].
 - [=IDT_IDTXT_CONFLRESOLVE]
 = wÑhlt die Aktion aus, die bei einem TCP/IP-Addressraumkonflikt
   zwischen der Wireless LAN und einer anderen LAN-Schnittstelle
@@ -321,13 +329,13 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] bei Verbindungsaufbau
-  und Verbindungsabbau ein [.IDPNL_SCRIPT_CMD CMD] oder
-  [.IDPNL_SCRIPT_REXX REXX] Skript ausfÅhrt
+  und Verbindungsabbau ein [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] oder
+  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] Skript ausfÅhrt
   (nach der Konfiguration oder Dekonfiguration der
   TCP/IP-Schnittstelle).
-  Das Script muss [.IDPNL_SCRIPT_FILES xwlan.cmd] heissen.
+  Das Script muss [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.cmd] heissen.
 - [=IDT_IDTXT_SCRIPTPATH]
-= gibt den Pfad fÅr [.IDPNL_SCRIPT_FILES Script-, Eingabe- und Logdateien] an.
+= gibt den Pfad fÅr [.IDPNL_CONFIGURE_SCRIPT_FILES Script-, Eingabe- und Logdateien] an.
   Die Existenz des angegebenen Verzeichnisses wird nicht ÅberprÅft, es muss aber existieren.
 - [=IDT_IDPBS_BROWSE]
 = erlaubt die Auswahl des Script-Verzeichnisses
@@ -336,7 +344,7 @@ legt die Scriptingeigenschaften fÅr das Widget fest:
 - [=IDT_IDCHB_WAITFORSCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] auf die Beendigung von Skripts wartet.
   Es wird dringend empfohlen, diese Option nur unter
-  [.IDPNL_SCRIPT_ASYNC bestimmten UmstÑnden] auszuschalten.
+  [.IDPNL_CONFIGURE_SCRIPT_ASYNC bestimmten UmstÑnden] auszuschalten.
 - [=IDT_IDPBS_EDITSCRIPT]
 = lÑdt das Skript in den System-Editor.
 .
@@ -485,13 +493,267 @@ Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 zeigt Informationen zum Programm an.
 
 .. ----------------------------------------
+.3 ein Verbindungsprofil editieren
+.. ----------------------------------------
+.an IDPNL_PROFILE
+.res 200
+.
+Dieser Dialog ermîglicht es, ein neues Verbindungsprofil
+zu erstellen oder zu importieren, oder ein existierendes
+Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
+
+Um ein neues Profil anzulegen, drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_CREATEPROFILE]*.
+
+Um ein existierendes Profil zu kopieren, wÑhlen Sie das entsprechende
+Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_COPYPROFILE]*.
+
+Um ein existierendes Profil zu Ñndern, wÑhlen Sie das entsprechende
+Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
+klicken Sie doppelt auf das Profil.
+
+Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
+Es ist nicht mîglich, das gegenwÑrtig aktive Verbindungsprofil zu lîschen.
+
+Um ein existierendes Profil zu exportieren, wÑhlen Sie den entsprechenden
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EXPORTPROFILE]*.
+
+Um ein Profil zu importieren, wÑhlen Sie einen leeren
+Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_IMPORTPROFILE]*.
+um eine Datei auszuwÑhlen, die ein zuvor exportiertes Profil enthalten.
+Wenn kein Speicherplatz leer ist, mÅssen Sie zuvor eines der existierenden
+Profile lîschen.
+
+.. ----------------------------------------
+.3 Profil-Eigenschaften
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES
+.res 300
+.
+Das Eigenschaften-Notizbuch
+fÅr Verbindungsprofile des [=TITLE]s
+enthÑlt die folgenden Seiten:
+.su 1
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION] 1/2
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
+.res 301
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindungsprofile des [=TITLE]s
+legt die folgenden Verbindungseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_NAMECAPTION]
+= diese Eigenschaft legt den Namen des Profils fest
+- [=IDT_IDTXT_MODECAPTION]
+= diese Eigenschaft legt den Verbindungsmodus fest, in dem die
+  Wireless LAN Einheit mit einem Partner in Verbindung treten soll:
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_STATIONMODE_BSS]
+= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen Einheiten, die
+  entweder einen Basis- oder erweiterten Funktionssatz (basic or extended service set)
+  implementieren. Dies ist ein sogenannter Zugangspunkt (access point),
+  der einen Zugang zum konventionellen, kabelgebundenen LAN bietet 
+  (z.B. îffentlicher Zugangspunkt/hotspot).
+- [=IDT_IDSTR_STATIONMODE_ADHOC]
+= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen
+  Wireless LAN Clients in einem mobilen kabellosen Netzwerk.
+.el
+.. -----------------
+- [=IDT_IDTXT_SSIDCAPTION]
+= gibt den Namen des Wireless LAN an. Dies lÑsst die Wireless LAN-Einheit nur zu Partnern
+  mit demselben Netzwerknamen Verbindung aufnehmen.
+.
+  Wenn Sie keinen Netzwerknamen angeben, wird die Wireless LAN-Einheit mit beliebigen Einheiten
+  Verbindung aufnehmen, die dem eingestellten Verbindungsmodus entsprechen (entweder BSS/ESS
+  oder ADHOC)
+- [=IDT_IDCHB_CREATEIBSS]
+= diese Option ist hilfreich, wenn die Wireless LAN-Einheit im *Peer*- oder *ADHOC*-Modus
+  lÑuft und noch niemand ein Wireless Peer LAN etabliert hat, welches dem Verbindungsprofil
+  entspricht. Wenn diese Option ausgewÑhlt ist, wird die Wireless LAN-Einheit in diesem Fall
+  ein Adhoc-Netz etablieren, wenn das Verbindungsprofil ausgewÑhlt wird.
+.
+  Diese Option wird fÅr GerÑte ignoriert, die vom GenMac-Treiber unterstÅtzt werden, da 
+  Windows-Treiber immer ein Peer-Netzwerk etablieren, wenn es noch nicht existiert.
+- [=IDT_IDCHB_INCLUDEINSCAN]
+= wÑhlen Sie diese Option, wenn das Verbindungsprofil in die
+  [.IDPNL_PROPERTIES_CONNECTIONS Verbindungssuche] aufgenommen werden soll.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION2] 2/2
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
+.res 302
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindungsprofile des [=TITLE]s
+legt die folgenden Verbindungseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_SELNETWORK]
+= EinschrÑnkung auf ein Netzwerktyp
+.ul compact
+  - [=IDT_IDSTR_NETWORK_ANY]
+  - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
+  - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
+  - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+.el
+.
+.at fc=red
+  Diese Eigenschaft ist gegewÑrtig experimentell
+  und deshalb deaktiviert.
+.at
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGESECURITY
+.res 303
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindungsprofile des [=TITLE]s
+legt die Sicherheitseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WEPCAPTION]
+= diese Eingenschaft legt die VerschlÅsselungsstufe fest, mit
+  dem die Wireless LAN-Einheit Verbindung mit einem Partner
+  aufnehmen soll. Der Partner, entweder ein richtiger Zugangspunkt oder 
+  ein weiterer PC mit Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
+  Es wird empfohlen, die [.IDPNL_CONFIGURE_SECURITY WEP-VerschlÅsselung] einzusetzen,
+  wo immer dies mîglich ist.
+.. -----------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_WEPMODE_DISABLED]
+= dies schaltet die VerschlÅsselung aus. Benutzen Sie diese Einstellung nicht fÅr
+  Ihr privates Wireless LAN, denn sonst ist Ihr System nicht vor Missbrauch geschÅtzt
+  und Ihre privaten Daten sind von aussen einsehbar.
+  Keine VerschlÅsselung zu benutzen macht nur Sinn, wenn Ihr System an einem
+  [.IDPNL_CONFIGURE_SECURITY îffentlichen Wireless LAN] teilnehmen soll
+- [=IDT_IDSTR_WEPMODE_WEP64]
+= dies lÑsst die Einheit alle Daten mit einem 64-bit WEP-SchlÅssel verschlÅsseln.
+  WÑhlen Sie diese Option fÅr private Wireless LANs nur dann, wenn keine hîhere
+  VerschlÅsselungsstufe fÅr alle teilnehmenden Stationen verfÅgbar ist, da diese
+  Stufe einfacher zu knacken ist als stÑrkere.
+  Dennoch gilt unbedingt, dass diese VerschlÅsselungsstufe immerhin einen wesentlich
+  besseren Schutz bietet, als gar keine VerschlÅsselung zu verwenden.
+  Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
+- [=IDT_IDSTR_WEPMODE_WEP128]
+= dies lÑsst die Einheit alle Daten mit einem 128-bit WEP-SchlÅssel verschlÅsseln.
+  WÑhlen Sie diese Option fÅr jegliche private Wireless LANs, wo immer mîglich,
+  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten
+  vorzubeugen.
+  Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
+.el
+.. -----------------
+- [=IDT_IDTXT_TXKEYCAPTION]
+= diese Eigenschaft legt denjenigen der vier SchlÅssel fest, der fÅr das Senden
+  von Daten verwendet wird. Ihr Partner muss denselben SchlÅssel in einer seiner
+  vier SchlÅssel-SpeicherplÑtze konfiguriert haben, um Ihre Daten wieder entschlÅsseln
+  zu kînnen. Wenn Ihr Partner dieselben vier SchlÅssel konfiguriert hat wie fÅr Ihre Einheit,
+  kînnen Sie einen beliebigen der SchlÅssel zum Senden auswÑhlen.
+- ##1 to ##4
+= SchlÅssel, angegeben entweder als
+.ul compact
+  - Buchstaben und Zahlen  oder
+  - als hexadezimaler Wert (mit vorangestelltem *0x*)
+.el
+
+Um die [.IDPNL_KEYGEN WEP-SchlÅssel zur VerschlÅsselung automatisch generieren] zu kînnen,
+drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_GENERATE]*. Damit lÑsst sich eine mÅhsame
+manuelle Eingabe von langen Hexadezimalwerten vermeiden.
+
+.. ----------------------------------------
+.5 Generieren von WEP-SchlÅsseln
+.. ----------------------------------------
+.an IDPNL_KEYGEN
+.res 400
+.
+Dieser Dialog ermîglicht es, die fÅr die auf der
+[.IDPNL_PROFILEPROPERTIES_PAGESECURITY Sicherheitseigenschaften]
+benîtigten WEP-SchlÅssel zu generieren, um den Datenverkehr
+im Wireless LAN verschlÅsseln zu kînnen:
+
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_KEYGENTYPE]
+= wÑhlen Sie den zur Generierung der WEP-SchlÅssel zu verwendenden
+  Algorithmus aus.
+- [=IDT_IDTXT_PASSPHRASE]
+= Geben Sie hier eine Zeichenkette von beliebiger LÑnge ein.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGETCPIP
+.res 304
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindungsprofile des [=TITLE]s
+legt die TCP/IP-Konfigurationseigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDRBT_CONFIGNONE]
+= wÑhlen Sie diese Option, damit der [=TITLE] die
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit 
+  nicht konfiguriert.
+- [=IDT_IDRBT_CONFIGDHCP]
+= wÑhlen Sie diese Option, damit der [=TITLE] die
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit automatisch 
+  mittels DHCP konfiguriert.
+  HierfÅr mu· ein DHCP-Server Åber das Wireless LAN erreichbar sein.
+.
+  Wenn die TCP/IP-Schnittstelle bereits dieselbe Adresse hat wie nach der
+  letzten erfolgreichen DHCP-Konfiguration, wird die Konfiguration Åbersprungen.
+  Die DHCP-Konfiguration kann erzwungen werden, indem vor der Auswahl des
+  Verbindungsprofiles, welches auf DHCP-Konfiguration gesetzt ist, auf der
+  Kommandozeile der Befehl *ifconfig #lanx# down* fÅr die entsprechende
+  TCP/IP-Schnittstelle ausgefÅhrt wird.
+- [=IDT_IDRBT_CONFIGMANUALLY]
+= wÑhlen Sie diese Option, um die Werte zur Konfiguration der
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit manuell 
+  vorgeben zu kînnen
+- [=IDT_IDTXT_TCPIPADDRESS]
+= legt die Adresse fÅr die
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit fest, wenn diese 
+  manuell konfiguriert wird.
+- [=IDT_IDTXT_NETMASK]
+= legt die Netzwerkmaske fÅr die TCP/IP-Schnittstelle
+  Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
+  Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
+  passende Standard-Netzwerkmaske verwendet.
+- [=IDT_IDPBS_CONFIGMORETCPIP]
+= erlaubt die [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
+
+.. ----------------------------------------
+.5 Konfiguration von weiteren TCP/IP-Optionen
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP
+.res 401
+.
+Diser Dialog erlaubt die Konfiguration von weiteren TCP/IP-Optionen
+eines Verbindungsprofils:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_GATEWAY]
+= gibt die TCP/IP-Zieladresse des Standardleitwegs an
+.
+  Wenn fÅr den Standardleitweg keine Adresse angegeben wird, wird 
+  ein ggfs. existierender Standardleitweg nicht gelîscht.
+- [=IDT_IDCHB_CONFIGDNS]
+= wÑhlen Sie diese Option, damit [=TITLE] den
+  DomÑnen-Namensdienst fÅr das Wireless LAN konfiguriert
+- [=IDT_IDTXT_DOMAIN]
+= gibt den Namen der TCP/IP-DomÑne des Wireless LAN an
+- [=IDT_IDTXT_DNS]
+= gibt die TCP/IP-Adresse des DomÑnen-Namensservers an
+
+.. ----------------------------------------
 .3 ôffentlichen Zugang verwenden
 .. ----------------------------------------
 .an IDPNL_HOTSPOT
 .res 150
 .
-Um îffentliche Wireless LAN-ZugÑnge aufzufinden, wÑhlen Sie den MenÅeintrag
-*[=IDT_IDMEN_HOTSPOT]*. 
+Um îffentliche Wireless LAN-ZugÑnge (hotspots) aufzufinden, 
+wÑhlen Sie den MenÅeintrag *[=IDT_IDMEN_HOTSPOT]*. 
 
 AnhÑngig vom Typ des Einheitentreibers (GenPrism oder GenMac), der die gegenwÑrtig ausgewÑhlte
 Wireless LAN-Einheit steuert, enthÑlt dieses MenÅ einen oder beide
@@ -501,7 +763,7 @@ der folgenden EintrÑge:
 = Der GenMac Treiber ermîglicht es, nach allen îffentlichen Wireless LANs
   in Reichweite zu suchen. Der [=TITLE] startet einen [.IDPNL_HOTSPOT_SCAN Dialog],
   der alle îffentlichen und/oder privaten Wireless LANs anzeigt, und es erlaubt, 
-  zu jeden der îffentlichen ZugÑnge Verbindung aufzunehmen. Dieser MenÅeintrag
+  zu jeden der îffentlichen ZugÑnge/hotspots Verbindung aufzunehmen. Dieser MenÅeintrag
   ist nicht fÅr GenPrism-kompaible Treiber verfÅgbar.
 - [=IDT_IDMEN_HOTSPOT_CONNECT]
 = Der GenPrism sowie einige andere dazu kompatible Treiber bieten keine
@@ -520,8 +782,8 @@ Um zu erfahren, mit welchem îffentlichen Wireless LAN Sie verbunden sind, bewege
 Sie den Mauszeiger Åber den [=TITLE]. Die *SSID* des Wireless LAN, mit dem Sie 
 Verbindung haben, wird in der dritten Zeile des Tooltip-Texts angezeigt.
 
-Wenn der [=TITLE] eine Verbindung zu einem îffentlichen Zugang aufgebaut hat,
-kann aus dieser Verbindung Åber den MenÅeintrag
+Wenn der [=TITLE] eine Verbindung zu einem îffentlichen Zugangspunkt/hotspot
+aufgebaut hat, kann aus dieser Verbindung Åber den MenÅeintrag
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*
 ein [.IDPNL_HOTSPOT_NEWPROFILE neues Verbindungsprofil erstellt] werden. 
 
@@ -636,265 +898,268 @@ Dieser Dialog ermîglicht es, eines der Verbindungsprofile auszuwÑhlen, welche
 fÅr das ausgewÑhlte Netzwerk im [.IDPNL_HOTSPOT_SCAN Scan-Dialog] existieren
 
 .. ----------------------------------------
-.3 ein Verbindungsprofil editieren
+.3 Statussymbole Ñndern
 .. ----------------------------------------
-.an IDPNL_PROFILE
-.res 200
+.an IDPNL_CHANGEBITMAPS
 .
-Dieser Dialog ermîglicht es, ein neues Verbindungsprofil
-zu erstellen oder zu importieren, oder ein existierendes
-Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
+Der [=TITLE] emîglicht es, die [.IDPNL_STATUS Statussymbole] zu Ñndern.
 
-Um ein neues Profil anzulegen, drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_CREATEPROFILE]*.
+Stellen Sie hierfÅr eine oder mehrere
+[.IDPNL_APPENDIXOWNBITMAPS Bitmapdateien mit entsprechenden Dateinamen]
+in einen Ordner.
 
-Um ein existierendes Profil zu kopieren, wÑhlen Sie das entsprechende
-Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_COPYPROFILE]*.
+Um die Bitmapdateien aus diesem Ordner zu laden
+.ul
+- ziehen Sie diesen Ordner auf das Fenster des [=TITLE]
+..
+- laden Sie diesen Ordner Åber die 
+[.IDPNL_PROPERTIES_PAGEDISPLAY2 zweite Anzeige-Eigenschaftenseite]
 
-Um ein existierendes Profil zu Ñndern, wÑhlen Sie das entsprechende
-Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
-klicken Sie doppelt auf das Profil.
-
-Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
-Es ist nicht mîglich, das gegenwÑrtig aktive Verbindungsprofil zu lîschen.
-
-Um ein existierendes Profil zu exportieren, wÑhlen Sie den entsprechenden
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EXPORTPROFILE]*.
-
-Um ein Profil zu importieren, wÑhlen Sie einen leeren
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_IMPORTPROFILE]*.
-um eine Datei auszuwÑhlen, die ein zuvor exportiertes Profil enthalten.
-Wenn kein Speicherplatz leer ist, mÅssen Sie zuvor eines der existierenden
-Profile lîschen.
+Beide Aktionen îfnen den [.IDPNL_CHANGEBITMAPS_DIALOG].
 
 .. ----------------------------------------
-.3 Profil-Eigenschaften
+.4 Statussymbol-Dialog
 .. ----------------------------------------
-.an IDPNL_PROFILEPROPERTIES
-.res 300
+.an IDPNL_CHANGEBITMAPS_DIALOG
+.res 402
 .
-Das Eigenschaften-Notizbuch
-fÅr Verbindungsprofile des [=TITLE]s
-enthÑlt die folgenden Seiten:
-.su 1
+Der Statussymbol-Dialog beinhaltet zwei Container, die auf der linken Seite die aktuell
+verwendeten Statussymbole anzeigen, und auf der rechten Seite die Statussymbole aus 
+dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde. Alle Symbole der 
+rechten Seite, die noch nicht verwendet werden, sind automatisch ausgewÑhlt.
+
+Die folgenden Aktionen kînnen ausgefÅhrt werden:
+.ul
+- die Statussymbole der linken Seite werden aktiv, wenn der Dialog beendet wird
+- alle Statussymbole, die im rechten Container ausgewÑhlt sind, kînnen auf die
+  linke Seite Åbernommen werden, indem die SchaltflÑche *[=IDT_IDPBS_APPLY]* 
+  gedrÅckt wird     
+- die Symbole der linken Seite kînnen auf die eingebauten Standardsymbole 
+  zurÅckgesetzt werden, indem die SchaltflÑche *[=IDT_IDPBS_DEFAULT]* gedrÅckt wird
+- beide Container kînnen auf den aktuellen Status des Programms
+  zurÅckgesetzt werden, indem die SchaltflÑche *[=IDT_IDPBS_UNDO]* gedrÅckt wird
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION] 1/2
+.3 ZusÑtzliche Optionen fÅr den alleinstehenden [=BASETITLE]
 .. ----------------------------------------
-.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
-.res 301
+.an IDPNL_EXEOPTIONS
+.in __standalone
 .
-Diese Seite des Eigenschaften-Notizbuchs
-fÅr Verbindunsprofile des [=TITLE]s
-legt die folgenden Verbindungseigenschaften fest:
+Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
+verfÅgbar. FÅr das alleinstehende Programm sind folgende, zusÑtzliche Optionen
+Åber das KontextmenÅ *[=IDT_IDMEN_WINDOWCFG]* verfÅgbar, die bei der Verwendung
+des XCenter Widgets nicht benîtigt werden:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_NAMECAPTION]
-= diese Eigenschaft legt den Namen des Profils fest
-- [=IDT_IDTXT_MODECAPTION]
-= diese Eigenschaft legt den Verbindungsmodus fest, in dem die
-  Wireless LAN Einheit mit einem Partner in Verbindung treten soll:
-.. -----------------
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDSTR_STATIONMODE_BSS]
-= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen Einheiten, die
-  entweder einen Basis- oder erweiterten Funktionssatz (basic or extended service set)
-  implementieren. Dies ist in der Regel ein sogenannter Kommunikationspunkt, der einen
-  Zugang zum konventionellen, kabelgebundenen LAN bietet (z.B. îffentlicher Hotspot).
-- [=IDT_IDSTR_STATIONMODE_ADHOC]
-= dieser Modus verbindet Ihre Wireless LAN-Einheit mit anderen
-  Wireless LAN #Klienten#-Einheiten, die andere PCs mit dem Wireless LAN verbinden.
-  Dieser Modus wird meistens dann benutzt, wenn kein Kommunikationspunkt verfÅgbar ist,
-  der ein Wireless LAN mit allen Service-Funktionen anbieten kann und kurzfristig
-  zwischen tragbaren Systemen eine Verbindung benîtigt wird.
-.el
-.. -----------------
-- [=IDT_IDTXT_SSIDCAPTION]
-= gibt den Namen des Wireless LAN an. Dies lÑsst die Wireless LAN-Einheit nur zu Partnern
-  mit demselben Netzwerknamen Verbindung aufnehmen.
-.
-  Wenn Sie keinen Netzwerknamen angeben, wird die Wireless LAN-Einheit mit beliebigen Einheiten
-  Verbindung aufnehmen, die dem eingestellten Verbindungsmodus entsprechen (entweder BSS/ESS
-  oder ADHOC)
-- [=IDT_IDCHB_CREATEIBSS]
-= diese Option ist hilfreich, wenn die Wireless LAN-Einheit im *Peer*- oder *ADHOC*-Modus
-  lÑuft und noch niemand ein Wireless Peer LAN etabliert hat, welches dem Verbindungsprofil
-  entspricht. Wenn diese Option ausgewÑhlt ist, wird die Wireless LAN-Einheit in diesem Fall
-  ein Adhoc-Netz etablieren, wenn das Verbindungsprofil ausgewÑhlt wird.
-.
-  Diese Option wird fÅr GerÑte ignoriert, die vom GenMac-Treiber unterstÅtzt werden, da 
-  Windows-Treiber immer ein Peer-Netzwerk etablieren, wenn es noch nicht existiert.
-- [=IDT_IDCHB_INCLUDEINSCAN]
-= wÑhlen Sie diese Option, wenn das Verbindungsprofil in die
-  [.IDPNL_PROPERTIES_CONNECTIONS Verbindungssuche] aufgenommen werden soll.
+- [=IDT_IDMEN_STAYONTOP]
+= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s immer an oberster Stelle
+  stehen und von keinem anderen Fenster verdeckt werden soll.
+- [=IDT_IDMEN_HIDETLENTRY]
+= wÑhlen Sie diese Option, wenn der Eintrag des [=TITLE]s aus der Fensterliste
+  ausgeblendet werden soll
+- [=IDT_IDMEN_LARGESIZE]
+= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s vergrîssert
+  angezeigt werden soll.
+
+ZusÑzlich kann das Fenster des alleinstehenden Programms
+mit Mausknopf Eins verschoben werden.
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGECONNECTION2] 2/2
+.2 Konfiguration
 .. ----------------------------------------
-.an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
-.res 302
+.an IDPNL_CONFIG
 .
-Diese Seite des Eigenschaften-Notizbuchs
-fÅr Verbindunsprofile des [=TITLE]s
-legt die folgenden Verbindungseigenschaften fest:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_SELNETWORK]
-= EinschrÑnkung auf ein Netzwerktyp
+[=TOPICS]
+.su V30 u 1
+
+.. ----------------------------------------
+.3 [=BASETITLE] konfigurieren
+.. ----------------------------------------
+.an IDPNL_CONFIG_CONFIGURE
+.
+Die Konfiguration des [=TITLE] betrifft zwei Teile, nÑmlich
+die der Wireless LAN-Verbindung, die die physische Verbindung 
+(analog zum Netzwerkkabel) herstellt, und die der TCP/IP-Schnittstelle
+der Wireless LAN-Einheit, die die logische Verbindung herstellt.
+
+_*Konfiguration der Wireless LAN-Verbindung*_
+
+ZunÑchst wird zwischen immobilen Wireless LAN-Netzwerken mit 
+Zugangspunkt (Access Point) und mobilen *adhoc* oder *peer* 
+Netzwerken unterschieden.
+Immobile, kabelgebundene Netzwerke bieten Wireless LAN Clients 
+Zugriff auf sich Åber einen oder mehrere Zugangspunkte, die
+den sogenannten Basis- oder erweiterten Wireless LAN-Funktionssatz 
+(basic or extended service set) implementieren.
+Ein mobiles *adhoc* Netzwerk hingegen besteht nur aus zwei oder 
+mehr Wireless LAN-Clients und verbindet diese miteinander, ohne einen
+Zugangspunkt zu benîtigen.
+
+Ausserdem kann eine Verbindung aufgebaut werden zu
 .ul compact
-  - [=IDT_IDSTR_NETWORK_ANY]
-  - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
-  - [=IDT_IDSTR_NETWORK_80211G_54MBIT]
-  - [=IDT_IDSTR_NETWORK_80211A_54MBIT]
+- [.IDPNL_HOTSPOT îffentlichen ] (und damit ungesicherten)
+  Netzwerken, deren Zugangspunkte auch [.IDPNL_HOTSPOT hotspots]
+  genannt werden
+- privaten (und damit [.IDPNL_CONFIGURE_SECURITY gesicherten]) Netzerken
+
+In diesem Programm werden [.IDPNL_PROFILEPROPERTIES Connection Verbindungsproile]
+verwendet, um die Wireless LAN Verbibdung zu konfigurieren. Klicken sie
+mit Mausknopf zwei auf das Widget/Fenster des [=TITLE] und wÑhlen Sie
+eine der folgenden Aktionen:
+.ul compact
+- scannen Sie nach oder verbinden Sie zu einem [.IDPNL_HOTSPOT îffentlichen Zugang/hotspot]
+  mit den Aktionen des UntermennÅs *[=IDT_IDMEN_HOTSPOT]*, wobei ein 
+  eingebautes Standard-Verbindungsprofil verwendet wird.
+- erstellen und verwenden Sie beliebig viele 
+  [.IDPNL_PROFILEPROPERTIES Verbindungsprofile], um zu bestimmten
+  Wireless LANs Verbindung herzustellen, durch folgende Schritte
+.ul compact
+  - Erstellen oder Ñndern Sie ein Verbindungsprofil durch Auswahl von
+    *[=IDT_IDMEN_EDITPROFILE]*
+  - aktivieren Sie ein Verbindungsprofil durch das UntermenÅ
+    *[=IDT_IDMEN_SELECTPROFILE]*
+  - nehmen Sie ggfs. Verbindungsprofile in die
+    [.IDPNL_CONFIGURE_PROFILESCAN] auf
 .el
+
+_*Konfiguration der TCP/IP-Schnittstelle*_
+
+Nachdem eine Wireless LAN Verbindung hergestellt ist,
+mÅssen noch die benîtigten Netzwerkprotokolle eingestellt
+werden. GegenwÑrtig unterstÅtzt [=TITLE] die Konfiguration
+der *TCP/IP*-Schnittstelle der Wireless LAN-Einheit.
+Jede ausserdem benîtigte Konfiguration kann vom Benutzer
+Åber ein [.IDPNL_CONFIGURE_SCRIPT Skript] eingebunden werden,
+welches bei (DIS)CONNECT-Ereignissen aufgerufen wird.
+
+Obwohl der NDIS-Treiber fÅr Ihre Wireless LAN-Einheit eine
+*LAN*-Schnittstelle (Local Area Network) zur VerfÅgung stellt,
+sollte es dennoch wie eine *WAN*-Schnittstelle (Wide Area Network)
+konfiguriert werden, also wie bei einer WÑhlverbindung.
+
+Deshalb wird dringend empfohlen, diese LAN-Schnittstelle
+nicht im *TCP/IP Konfigurationsprogramm* zu konfigurieren.
+Sie sollte stattdessen nur durch das Programm konfiguriert
+werden, das die WAN-Verbindung herstellt oder beendet
+(hier: durch den [=TITLE])
+
+In einem selbsterstellen [.IDPNL_PROFILEPROPERTIES Verbindungspofil]
+kînnen drei Arten der [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfiguration]
+ausgewÑhlt werden:
+.ul compact
+- [=IDT_IDRBT_CONFIGNONE]
+- [=IDT_IDRBT_CONFIGDHCP]
+- [=IDT_IDRBT_CONFIGMANUALLY]
+
+Wenn eine Verbindung zu einem [.IDPNL_HOTSPOT îffentlichen Zugang/hotspot]  
+hergestellt wird, kommt ein eingebautes Standardprofil zum Einsatz,
+dies setzt voraus, dass keine VerschlÅsselung und eine automatische 
+TCP/IP-Konfiguration via DHCP stattfindet.
+
+Wen Heimnetzwerke mit Wireless LAN-Zugangspunkten erweitert werden, tritt oft
+die Frage auf, wie man
+[.IDPNL_CONFIGURE_SWITCH zwischen kabeloser und kabelgebundener Verbindung
+zu demselben Ntzwerk umschalten] kann.
+
+.. ----------------------------------------
+.3 Verwendung von VerschlÅsselung in Wireless LANs
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_SECURITY
 .
+Bei der Teilnahme an einem Wireless LAN mÅssen Sie Massnahmen
+gegen Angriffe von aussen treffen, da andernfalls sehr einfach
+auf Ihr System zugegriffen werden kann.
+
+Dies gilt auch insbesondere dann, wenn Sie Ihr eigenes Netzwerk, 
+welches eine Internetverbindung hat, mit einem Wireless LAN Access 
+Point ausstatten.
 .at fc=red
-  Diese Eigenschaft ist gegewÑrtig experimentell
-  und deshalb deaktiviert.
+Es ist ein weit verbreiteter Irrtum, zu glauben, dass ein System, welches
+keine wichtigen Daten hÑlt, nicht schÅtzenswÅrdig ist. Jedes System, welches
+einen Zugang zum Internet hat, kann fÅr illegale Aktionen missbraucht werden,
+wobei nur Ihre TCP/P-Adresse als sichtbare Spur zurÅckbleibt, und Sie unter Verdacht
+setzt, die illegale Aktion vorgenommen zu haben. Wenn Sie ausserdem keine Flatrate
+fÅr die Verbinbdung zum Internet haben, kann es zusÑtzliche Kosten fÅr Sie verusachen,
+wenn jemand Ihre Internetverbindung mitbenutzt.
 .at
 
-.. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGESECURITY]
-.. ----------------------------------------
-.an IDPNL_PROFILEPROPERTIES_PAGESECURITY
-.res 303
+Aber auch die teilnehmenden Wireless LAN Clients (Notebooks) benîtigen darÅber hinaus
+Schutz. In AbhÑngigkeit davon, ob es sich um ein îffentliches Wireless LAN handelt
+oder nicht, werden die folgenden Aktionen empfohlen:
+
+_*Teilnahme in einem îffentlichen Wireless LAN*_
+
+Auf ôffentliche Wireless LANs wird Åber sogenannte HotSpots zugegriffen, die nichts
+anderes sind als îffentliche und damit ungesicherte Zugangspunkte. Bei einem Zugriff
+auf einen Hotspot macht es offnsichtlich keinen Sinn, DatenverschlÅsselung zu 
+verwenden, da dann jeglicher SchlÅssel hierfÅr wieder ohnehin îffentlich zugÑnglich 
+gemacht werden wÅrde.
 .
-Diese Seite des Eigenschaften-Notizbuchs
-fÅr Verbindunsprofile des [=TITLE]s
-legt die Sicherheitseigenschaften fest:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_WEPCAPTION]
-= diese Eingenschaft legt die VerschlÅsselungsstufe fest, mit
-  dem die Wireless LAN-Einheit Verbindung mit einem Partner
-  aufnehmen soll. Der Partner, entweder ein richtiger Zugangspunkt oder 
-  ein weiterer PC mit Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
-  Es wird empfohlen, die [.IDPNL_SECURITY WEP-VerschlÅsselung] einzusetzen,
-  wo immer dies mîglich ist.
-.. -----------------
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDSTR_WEPMODE_DISABLED]
-= dies schaltet die VerschlÅsselung aus. Benutzen Sie diese Einstellung nicht fÅr
-  Ihr privates Wireless LAN, denn sonst ist Ihr System nicht vor Missbrauch geschÅtzt
-  und Ihre privaten Daten sind von aussen einsehbar.
-  Keine VerschlÅsselung zu benutzen macht nur Sinn, wenn Ihr System an einem
-  [.IDPNL_SECURITY îffentlichen Wireless LAN] teilnehmen soll
-- [=IDT_IDSTR_WEPMODE_WEP64]
-= dies lÑsst die Einheit alle Daten mit einem 64-bit WEP-SchlÅssel verschlÅsseln.
-  WÑhlen Sie diese Option fÅr private Wireless LANs nur dann, wenn keine hîhere
-  VerschlÅsselungsstufe fÅr alle teilnehmenden Stationen verfÅgbar ist, da diese
-  Stufe einfacher zu knacken ist als stÑrkere.
-  Dennoch gilt unbedingt, dass diese VerschlÅsselungsstufe immerhin einen wesentlich
-  besseren Schutz bietet, als gar keine VerschlÅsselung zu verwenden.
-  Lesen Sie auch den Abschnitt [.IDPNL_SECURITY], um weitere Details zu erfahren.
-- [=IDT_IDSTR_WEPMODE_WEP128]
-= dies lÑsst die Einheit alle Daten mit einem 128-bit WEP-SchlÅssel verschlÅsseln.
-  WÑhlen Sie diese Option fÅr jegliche private Wireless LANs, wo immer mîglich,
-  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten
-  vorzubeugen.
-  Lesen Sie auch den Abschnitt [.IDPNL_SECURITY], um weitere Details zu erfahren.
-.el
-.. -----------------
-- [=IDT_IDTXT_TXKEYCAPTION]
-= diese Eigenschaft legt denjenigen der vier SchlÅssel fest, der fÅr das Senden
-  von Daten verwendet wird. Ihr Partner muss denselben SchlÅssel in einer seiner
-  vier SchlÅssel-SpeicherplÑtze konfiguriert haben, um Ihre Daten wieder entschlÅsseln
-  zu kînnen. Wenn Ihr Partner dieselben vier SchlÅssel konfiguriert hat wie fÅr Ihre Einheit,
-  kînnen Sie einen beliebigen der SchlÅssel zum Senden auswÑhlen.
-- ##1 to ##4
-= SchlÅssel, angegeben entweder als
+In diesem Fall wird es dringend empfohlen, eine Firewall-Software auf dem
+System laufen zu lassen, die darauf konfiguriert ist, folgende Zugriffe abzuwehren auf
+ggfs. laufende:
 .ul compact
-  - Buchstaben und Zahlen  oder
-  - als hexadezimaler Wert (mit vorangestelltem *0x*)
-.el
+- Datei- und Druckdienste Åber das Netzwerkprotokoll *NetBIOS Åber TCP/IP*
+- jegliche TCP/IP-Dienste, die auf Ihrem System zur VerfÅgung gestellt
+  werden, wie z.B. Web-, Telnet or FTP Server.
 
-Um die [.IDPNL_KEYGEN WEP-SchlÅssel zur VerschlÅsselung automatisch generieren] zu kînnen,
-drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_GENERATE]*. Damit lÑsst sich eine mÅhsame
-manuelle Eingabe von langen Hexadezimalwerten vermeiden.
+Alternativ zur Verwendung einer Firewallsoftware kînnen vor der Herstellung
+einer Wireless LAN-Verbindung die entsprechenden Dienste bzw. Programme gestoppt werden,
+um mîgliche Angriffspunkte auszuschalten.
 
-.. ----------------------------------------
-.5 Generieren von WEP-SchlÅsseln
-.. ----------------------------------------
-.an IDPNL_KEYGEN
-.res 400
-.
-Dieser Dialog ermîglicht es, die fÅr die auf der
-[.IDPNL_PROFILEPROPERTIES_PAGESECURITY Sicherheitseigenschaften]
-benîtigten WEP-SchlÅssel zu generieren, um den Datenverkehr
-im Wireless LAN verschlÅsseln zu kînnen:
+_*Teilnahme in einem privaten Wireless LAN*_
 
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_KEYGENTYPE]
-= wÑhlen Sie den zur Generierung der WEP-SchlÅssel zu verwendenden
-  Algorithmus aus.
-- [=IDT_IDTXT_PASSPHRASE]
-= Geben Sie hier eine Zeichenkette von beliebiger LÑnge ein.
+Wenn ein privates Wireless LAN etabliert wird, gleichgÅltig ob ein Zugangspunkt verwendet
+oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Zugangspunkt handelt, wird dringend
+empfohlen, die hîchste VerschlÅsselungsstufe einzustellen, die alle am Wireless LAN
+teilnehmenden Systeme unterstÅtzen. Dies ist wichig, da
+.ul compact
+- ein WEP-gesichertes Netzwerk ein weniger interessantes Ziel darstellt im Vergleich
+  zu einem ungesicherten, besonders fÅr Angreifer, die lediglich eine schnelle und
+  kostenlose Verbindung zum Internet suchen
+- WEP-VerschlÅsselung unglÅcklicherweise geknackt werden kann, aber die Verwendung der
+  hîchstmîglichen VerschlÅsselungsstufe immerhin den Aufwand zum Knacken der VerschlÅsselung erhîht.
+  Bei Verwendung der 128-bit VerschlÅsselungsstufe braucht es, abhÑngig von der Menge der
+  im Wireless LAN versendeten Daten, immerhin Stunden bis Tage, um die VerschlÅsselung
+  zu knacken (weniger Daten bedeuten mehr benîtigte Zeit).
+- es in einigen LÑndern/Staaten zumindest illegal ist, ein Wireless LAN auszuspionieren,
+  welches mittels VerschlÅsselung geschÅtzt ist
 
-.. ----------------------------------------
-.4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
-.. ----------------------------------------
-.an IDPNL_PROFILEPROPERTIES_PAGETCPIP
-.res 304
-.
-Diese Seite des Eigenschaften-Notizbuchs
-fÅr Verbindunsprofile des [=TITLE]s
-legt die TCP/IP-Konfigurationseigenschaften fest:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDRBT_CONFIGNONE]
-= wÑhlen Sie diese Option, damit der [=TITLE] die
-  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit 
-  nicht konfiguriert.
-- [=IDT_IDRBT_CONFIGDHCP]
-= wÑhlen Sie diese Option, damit der [=TITLE] die
-  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit automatisch 
-  mittels DHCP konfiguriert.
-  HierfÅr mu· ein DHCP-Server Åber das Wireless LAN erreichbar sein.
-.
-  Wenn die TCP/IP-Schnittstelle bereits dieselbe Adresse hat wie nach der
-  letzten erfolgreichen DHCP-Konfiguration, wird die Konfiguration Åbersprungen.
-  Die DHCP-Konfiguration kann erzwungen werden, indem vor der Auswahl des
-  Verbindungsprofiles, welches auf DHCP-Konfiguration gesetzt ist, auf der
-  Kommandozeile der Befehl *ifconfig #lanx# down* fÅr die entsprechende
-  TCP/IP-Schnittstelle ausgefÅhrt wird.
-- [=IDT_IDRBT_CONFIGMANUALLY]
-= wÑhlen Sie diese Option, um die Werte zur Konfiguration der
-  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit manuell 
-  vorgeben zu kînnen
-- [=IDT_IDTXT_TCPIPADDRESS]
-= legt die Adresse fÅr die
-  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit fest, wenn diese 
-  manuell konfiguriert wird.
-- [=IDT_IDTXT_NETMASK]
-= legt die Netzwerkmaske fÅr die TCP/IP-Schnittstelle
-  Ihrer Wireless LAN-Einheit fest, wenn diese manuell konfiguriert wird.
-  Wenn dieser Wert frei gelassen wird, wird die zur konfigurierten TCP/IP-Adresse
-  passende Standard-Netzwerkmaske verwendet.
-- [=IDT_IDPBS_CONFIGMORETCPIP]
-= erlaubt die [.IDPNL_CONFIGMORETCPIP]
+Es ist auch sehr empfehlenswert, die WEP-SchlÅssel von Zeit zu Zeit auszutauschen, sonst
+bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Missbrauch offen.
 
 .. ----------------------------------------
-.5 Konfiguration von weiteren TCP/IP-Optionen
+.3 Profil-Verbindungssuche
 .. ----------------------------------------
-.an IDPNL_CONFIGMORETCPIP
-.res 401
+.an IDPNL_CONFIGURE_PROFILESCAN
 .
-Diser Dialog erlaubt die Konfiguration von weiteren TCP/IP-Optionen
-eines Verbindungsprofils:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_GATEWAY]
-= gibt die TCP/IP-Zieladresse des Standardleitwegs an
-.
-  Wenn fÅr den Standardleitweg keine Adresse angegeben wird, wird 
-  ein ggfs. existierender Standardleitweg nicht gelîscht.
-- [=IDT_IDCHB_CONFIGDNS]
-= wÑhlen Sie diese Option, damit [=TITLE] den
-  DomÑnen-Namensdienst fÅr das Wireless LAN konfiguriert
-- [=IDT_IDTXT_DOMAIN]
-= gibt den Namen der TCP/IP-DomÑne des Wireless LAN an
-- [=IDT_IDTXT_DNS]
-= gibt die TCP/IP-Adresse des DomÑnen-Namensservers an
+Benutzerdefinierte [.IDPNL_PROFILEPROPERTIES Verbindungsprofile] kînnen in eine 
+Profil-Verbindungssuche aufgenommen werden. Wenn eine solche Suche gestartet
+wird, lÑdt der [=TITLE] nacheinander die entsprechenden Profile, und stoppt,
+sobald mit einem der Profile eine Verbindung aufgebaut werden konnte.
+
+Dies ist nur fÅr private Netzwerke sinvoll, da es fÅr îffentliche Netzwerke
+sinvoller ist, zu [.IDPNL_HOTSPOT îffentlichen ZugÑngen/hotspots] manuell Verbindung 
+aufzunehmen bzw. diese zu suchen, denn aus [.IDPNL_CONFIGURE_SECURITY SicherheitsgrÅnden]
+sollte eine Verbindung zu einem îffentlichen Zugang nur mit Absicht aufgebaut werden,
+und nicht etwa beilÑufig bzw. automatisch.
+
+Auf der [.IDPNL_PROPERTIES_PAGESCAN]-Seite des
+Eigenschaften-Notizbuchs kann die Verbindungssuche so konfiguriert werden,
+dass sie bei Programmstart und/oder bei Wiedereinstecken einer PCMCIA-Karte
+automatisch startet.
+
+Ein weit verbreiteter Anwendungsfall fÅr die Verbindungssuche ist,
+wenn man mindestens zwei Verbindungsprofile erstellt, so z.B. fÅr
+je ein Wireless LAN im BÅro und Zuhause. Wenn der [=TITLE] konfiguriert
+wurde, dass die Profil-Verbindungssuche bei Programmstart aktiviert wird,
+wird das System, nach einigen Sekunden, automatisch eine Verbindung 
+zu einem der betreffenden privaten Netzwerke aufbauen, wenn das System
+in deren NÑhe gestartet wird.
 
 .. ----------------------------------------
 .3 Verwendung von Skripts fÅr Verbindungsauf- und abbau
 .. ----------------------------------------
-.an IDPNL_SCRIPT
+.an IDPNL_CONFIGURE_SCRIPT
 .
 [=TITLE] kann ein Skript (einfaches CMD Skripts oderr REXX) bei erfolgtem
 Verbindungsaufbau oder -abbau ausfÅhren, um benutzerdefinierte Aktionen
@@ -909,18 +1174,18 @@ konfiguriert bwz. dekonfiguriert wurde.
 .. ----------------------------------------
 .4 Skript- und Logdateinamen
 .. ----------------------------------------
-.an IDPNL_SCRIPT_FILES
+.an IDPNL_CONFIGURE_SCRIPT_FILES
 .
 Die folgenden Dateien werden von [=TITLE] verwendet, wenn
 sie im 
 [.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis] vorhanden sind:
 .pl [=PARMLIST_PARMS]
 - xwlan.cmd
-= entweder ein [.IDPNL_SCRIPT_CMD CMD] oder
-  [.IDPNL_SCRIPT_REXX REXX] Skript
+= entweder ein [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] oder
+  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] Skript
 - xwlan.in
 = Textdatei, die die Daten fÅr 
-  [.IDPNL_SCRIPT_REDIRINPUT Tastatureingabe-Umleitung]
+  [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT Tastatureingabe-Umleitung]
   enthalten
 
 Die folgenden Dateien werden von [=TITLE] im
@@ -938,7 +1203,7 @@ Die folgenden Dateien werden von [=TITLE] im
 .. ----------------------------------------
 .4 Verwendung eines CMD-Skripts
 .. ----------------------------------------
-.an IDPNL_SCRIPT_CMD
+.an IDPNL_CONFIGURE_SCRIPT_CMD
 .
 Wenn ein einfaches [.IDPNL_APPENDIXSCRIPT_CMD CMD-Skript] 
 fÅr Verbindungsaufbau und -abbau verwendet wird, werden folgende
@@ -958,7 +1223,7 @@ entsprechenden Akionen ausfÅhren kann:
 .. ----------------------------------------
 .4 Verwendung eines REXX-Skripts
 .. ----------------------------------------
-.an IDPNL_SCRIPT_REXX
+.an IDPNL_CONFIGURE_SCRIPT_REXX
 .
 Wenn ein [.IDPNL_APPENDIXSCRIPT_REXX REXXSkript] 
 fÅr Verbindungsaufbau und -abbau verwendet wird, werden folgende
@@ -978,7 +1243,7 @@ entsprechenden Akionen ausfÅhren kann:
 .. ----------------------------------------
 .4 asynchrone AusfÅhrung des Skripts
 .. ----------------------------------------
-.an IDPNL_SCRIPT_ASYNC
+.an IDPNL_CONFIGURE_SCRIPT_ASYNC
 .
 Nornmalerweise wartet [=TITLE] auf das Ende der AusfÅhrung des Skripts,
 bevor die Prozedur zum Verbindungsauf- oder abbau weiter ausgefÅhrt wird,
@@ -1011,10 +1276,10 @@ Um dieses Problem zu vermeiden, wird empfohlen:
 .. ----------------------------------------
 .4 Verwendung von Tastatur-Eingabeumleitung
 .. ----------------------------------------
-.an IDPNL_SCRIPT_REDIRINPUT
+.an IDPNL_CONFIGURE_SCRIPT_REDIRINPUT
 .
 Im Falle, dass Kommandos des Skripts Tastatureingabe benîtigt,
-kann der Inhalt der Datei [.IDPNL_SCRIPT_FILES xwlan.in] im
+kann der Inhalt der Datei [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in] im
 [.IDPNL_PROPERTIES_PAGESCRIPT Skriptverzeichnis]
 anstelle von Tastatureingaben verwendet werden. Andernfalls
 wird das Skript bei der AusfÅhrung von Kommandos, die 
@@ -1032,7 +1297,7 @@ Tastatureingaben erwarten, hÑngen bleiben und nicht beendet werden.
 .. ----------------------------------------
 .4 Wichtige Betrachtungen zum Arbeitsverzeichnis
 .. ----------------------------------------
-.an IDPNL_SCRIPT_WORKINGDIR
+.an IDPNL_CONFIGURE_SCRIPT_WORKINGDIR
 .
 Wenn die Widget-Version des [=TITLE] ein Skript ausfÅhrt,
 ist das Wurzelverzeichnis des Startlaufwerkes des Betriebssystems
@@ -1193,129 +1458,264 @@ wie dies auf der [.IDPNL_PROPERTIES_PAGESCRIPT]
 Eigenschaftenseite eingegeben wurde.
 
 .. ----------------------------------------
-.3 Verwendung von VerschlÅsselung in Wireless LANs
+.3 Kabellose und kabelgebundene Verbindungen zu demselben Netzwerk
 .. ----------------------------------------
-.an IDPNL_SECURITY
+.an IDPNL_CONFIGURE_HYBRID
 .
-Bei der Teilnahme an einem Wireless LANs mÅssen Sie Massnahmen
-gegen Angriffe von aussen treffen, da andernfalls sehr einfach
-auf Ihr System zugegriffen werden kann.
+Es wurde immer wieder gefragt, wie ein Benutzer mit seinem
+Notebook zweifach Verbindung zu demselben Netzwerk zur gleichen Zeit
+aufnehmen kann, sowohl kablellos als auch kabelgebunden. 
+Ausserdem kam die Erwartung auf, dass das System selbststÑndig 
+ermitteln wÅrde, welche der beiden Verbindungen verfÅgbar ist, 
+und automatisch zur verfÅgbaren Verbindung umschalten wÅrde. Wenn 
+beide Verbindungen verfÅgbar wÑren, wÅrde das System automatisch 
+die schnellere Verbindung wÑhlen.
 
-.at fc=red
-Es ist ein weit verbreiteter Irrtum, zu glauben, dass ein System, welches
-keine wichtigen Daten hÑlt, nicht schÅtzenswÅrdig ist. Jedes System, welches
-einen Zugang zum Internet hat, kann fÅr illegale Aktionen missbraucht werden,
-wobei nur Ihre TCP/P-Adresse als sichtbare Spur zurÅckbleibt, und Sie unter Verdacht
-setzt, die illegale Aktion vorgenommen zu haben. Wenn Sie ausserdem keine Flatrate
-fÅr die Verbinbdung zum Internet haben, kann es zusÑtzliche Kosten fÅr Sie verusachen,
-wenn jemand Ihre Internetverbindung mitbenutzt.
-.at
-
-In AbhÑngigkeit davon, ob es sich um ein îffentliches Wireless LAN handelt oder nicht,
-werden die folgenden Aktionen empfohlen:
-
-_*Teilnahme in einem îffentlichen Wireless LAN*_
+*UnglÅcklicherweise ist das nicht mîglich.*
 .
-Auf ôffentliche Wireless LANs wird Åber sogenannte HotSpots zugegriffen, die nichts
-anderes sind als îffentliche und damit ungesicherte Zugangspunkte. Bei einem Zugriff
-auf einen Hotspot macht es offnsichtlich keinen Sinn, DatenverschlÅsselung zu 
-verwenden, da dann jeglicher SchlÅssel hierfÅr wieder ohnehin îffentlich zugÑnglich 
-gemacht werden wÅrde.
+[=TOPICS]
+.su 1 H50
+
+.. ----------------------------------------
+.4 Netzwerk Beispielsszenario
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_HYBRID_SCENARIO
 .
-In diesem Fall wird es dringend empfohlen, wenigstens eine Firewall-Software auf dem
-System laufen zu lassen, die darauf konfiguriert ist, folgende Zugriffe abzuwehren:
+Gehen wir von einer weitverbreiteter Netzwerkkonfiguration aus, bestehend aus
 .ul compact
-- auf Datei- und Druckdienste Åber das Netzwerkprotokoll *NetBIOS Åber TCP/IP*
-- auf jegliche TCP/IP-Dienste, die auf Ihrem System zur VerfÅgun gestellt werden, wie z.B.
-  Web-, Telnet or FTP Server. Alternativ dazu kînnen die entprechenden Serverprogramme
-  auch gestoppt werden, bevor die Wireless LAN-Verbindung hergestellt wird.
+- einem (A)DSL-Router, der auch als Wireless LAN zugangspunkt und als DHCP Server dient
+- einem Notebook mit installierter und funtionsfÑhiger Wireless LAN Hardware
 
-_*Teilnahme in einem privaten Wireless LAN*_
-.
-Wenn ein privates Wireless LAN etabliert wird, gleichgÅltig ob ein Zugangspunkt verwendet
-oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Zugangspunkt handelt, wird dringend
-empfohlen, die hîchste VerschlÅsselungsstufe einzustellen, die alle am Wireless LAN
-teilnehmenden Systeme unterstÅtzen. Dies ist wichig, da
+HierfÅr gilt:
 .ul compact
-- ein WEP-gesichertes Netzwerk ein weniger interessantes Ziel darstellt im Vergleich
-  zu einem ungesicherten, besonders fÅr Angreifer, die lediglich eine schnelle und
-  kostenlose Verbindung zum Internet suchen
-- WEP-VerschlÅsselung unglÅcklicherweise geknackt werden kann, aber die Verwendung der
-  hîchstmîglichen VerschlÅsselungsstufe immerhin den Aufwand zum Knacken der VerschlÅsselung erhîht.
-  Bei Verwendung der 128-bit VerschlÅsselungsstufe braucht es, abhÑngig von der Menge der
-  im Wireless LAN versendeten Daten, immerhin Stunden bis Tage, um die VerschlÅsselung
-  zu knacken (weniger Daten bedeuten mehr benîtigte Zeit).
-- es in einigen LÑndern/Staaten zumindest illegal ist, ein Wireless LAN auszuspionieren,
-  welches mittels VerschlÅsselung geschÅtzt ist
+- das Beispiel ist ebenfalls gÅltig, falls kein DHCP-Server, sondern statische
+  TCP/IP-Adressen verwendet werden.
+- anstelle eines DSL-Routers oder zusÑtzlich hierzu kînnen ebenfalls ein
+  oder mehrere Desktop-PCs in die Konfiguration aufgenommen werden.
+  auch in diesem Fall besteht das Problem darin, dass _irgendeine_
+  Netzwerkkomponente (egal, ob Router oder Desktop-PC) sowohl
+  kabellos und Åber Kabel zu jeder Zeit erreichbar sein soll.
 
-Es ist auch sehr empfehlenswert, die WEP-SchlÅssel von Zeit zu Zeit auszutauschen, sonst
-bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fÅr Missbrauch offen.
+In unserem Beispiel sieht die TCPIP-Konfiguration unter anderem wie folgt aus:
 
-.. ----------------------------------------
-.3 Statussymbole Ñndern
-.. ----------------------------------------
-.an IDPNL_CHANGEBITMAPS
-.
-Der [=TITLE] emîglicht es, die [.IDPNL_STATUS Statussymbole] zu Ñndern.
+_*Router/Zugangspunkt/DHCP-Server*_
+.fo off
+lan0 192.168.1.1/255.255.255.0
+.fo on
 
-Stellen Sie hierfÅr eine oder mehrere
-[.IDPNL_APPENDIXOWNBITMAPS Bitmapdateien mit entsprechenden Dateinamen]
-in einen Ordner.
+_*Notebook*_
+.fo off
+kabel    lan0     192.168.1.2/255.255.255.0
+kabellos lan1     192.168.1.3/255.255.255.0
+Standardleitweg   192.168.1.1/255.255.255.0
+.fo on
 
-Um die Bitmapdateien aus diesem Ordner zu laden
+[=NOTE]
 .ul
-- ziehen Sie diesen Ordner auf das Fenster des [=TITLE]
+- Augf dem Notebook sind die TCP/IP-Schnittstellen sowohl fÅr die 
+  kabelgebundene und kabellose Verbindung fÅr das selbe TCP/IP 
+  Subnetzwerk (192.168.1) konfiguriert, da sie ihre Adresse vom selben
+  DHCP-Server beziehen. Dies wÑre notwendigerweise auch der Fall, 
+  wenn diese Schnittstellen mit statischen TCP/IP-Adressen konfiguriert 
+  wÅrden, da sie beide alle Komonenten desselben TCP/IP Subnetzwerks
+  erreichen sollen (hier: den Router)
+- wÑhrend der DHCP Client von OS/2 und ecomStation auf die Konfiguration
+  von maximal einer LAN-Schnittstelle beschrÑnkt ist, ist es dennoch mîglich,
+  eine zweite Schnittstelle mit DHCP zu konfigurieren. Dies kann erreicht werden,
+  indem dhcpcd.exe abgebrochen wird (dhcpmon /t oder kill), bevor ein weiterer
+  DHCP Lease mittels *dhcpstrt* angefordert wird.
+.
+  Genau so geht der [=TITLE] vor.
+.. ----------------------------------------
+.4 TCP/IP Adressbereichskonflikt
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT
+.
+Ein EinschrÑnkung des TCP/IP Netzwerkprotokolls ist,
+dass ein System nur eine Netzwerkschnittstelle fÅr ein 
+TCP/IP-Subnetzwerk konfigurieren darf (in unserem Beispiel:
+192.168.1).
+Andernfalls kann der TCP/IP-Stack nicht lÑnger anhand der
+Konfiguration eindeutig entscheiden, welche Schnittstelle 
+dafÅr verwendet werden soll, um Pakete an Systeme zu senden,
+die Teil dies entsprechenden TCP/IP Subnetzwerkes sind 
+(so wie z.B. der Router, auf _192.168.1_.1 konfiguriert).
+
+Wenn mehr als eine Schnittstelle auf dasselbe Subnetzwerk,
+also auf den Adressbereich des Subnetzwerkes konfiguiert ist, 
+stehen diese Schnittstellen in einem Konflikt zueinander. In 
+diesem Fall entscheidet der TCP/IP-Stack selbststÑndig, 
+welche der beiden Schnittstellen fÅr das Subnetzwerk zustÑndig
+sein soll. Hierbei wird die Schnittstelle mit der niedrigsten Adresse
+bevorzugt, und alle hierzu im Konflikt stehenden Schnittstellen 
+werden gÑnzlich ignoriert.
+Die Verbindung zum entsprechenden Subnetzwerk funktioniert
+solange, wie die die bevorzugte Schnittstelle eine physische
+Verbindung hat.
+
+In unserem [.IDPNL_CONFIGURE_HYBRID_SCENARIO Beispiel] werden auf 
+dem Notebook alle Pakete an das
+Subnetzwerk 192.168.1 Åber die Schnittstelle lan0 versendet,
+wÑhrenddessen lan1 ignoriert wird. Wenn der Benutzer das Netzwerkkabel
+zieht, wird die Verbindung ausfallen. Es wÅrde nichts nÅtzen, dass
+die kabellose Verbindung verfÅgbar ist, weil deren Schnittstelle
+immer noch ignoriert wÅrde.
+
+Dasselbe Problem wÅrde auch umgekehrt auftreten, wenn die kabellose
+Schnittstelle auf die niedrigere Adresse konfiguriert wÅrde.
+Dann wÅrde die Verbindung ausfallen, wenn die kabellose Verbindung
+nicht mehr existiert, ganz gleich, ob die kabelgebundene Verbindung
+noch verfÅgbar wÑre, oder nicht.
+
+.. ----------------------------------------
+.4 Automatische Erkennung eines TCP/IP-Adressbereichskonflikts
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_HYBRID_DETECTCONFLICT
+.
+Ein mîglicher
+[.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT Addressbereichskonflikt],
+wie hier beschrieben, wird automatisch erkannt, wenn eine Konfiguration der 
+TCP/IP-Schnittstelle der Wireless LAN-Einheit entweder durch 
+[=TITLE] oder per DHCP durchgefÅhrt wurde. Um den Konflikt 
+aufzulîsen, wird eine Anfrage beim Benutzer gestellt, um die 
+Konfiguration fÅr eine der beiden Schnittstellen zurÅckzunehmen.
+
+Dies wird auch bei der halbautomatischen
+[.IDPNL_CONFIGURE_HYBRID_SOLUTION] eingesetzt.
+
+.. ----------------------------------------
+.4 Umschaltung zwischen TCP/IP-Schnittstellen
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_HYBRID_SOLUTION
+.
+Um einen [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] und damit 
+eine mîglicherweise tote Verbindung zu vermeiden, ist es notwendig,
+explzit zwischen der kabelgebundenen und kabellosen Schnittstelle
+hin- und herzuschalten.
+
+In Bezug auf den TCP/IP Stack  kann dies erreicht werden, wenn
+eine Schnittstelle gelîscht und die andere konfiguriert wird,
+sodass nur eine Schnittstelle zu einer Zeit fÅr dasselbe Subnetzwerk
+aktiv ist.
+
+Wenn ummgeschaltet wird, ist es vorher auch notwendig,
+den Standardleitweg zu lîschen, und nach der Umschaltung wieder 
+einzurichten, da diese Definition mit der gerade aktiven Schnittstelle
+verknÅpft ist. Ebenso muss der Inhalt des ARP Cache gelîscht werden,
+um alle Verbindungdaten neu ermitteln zu lassen, mittels des
+Standardleitwegs Åber die nun neu konfigurierte Schnittstelle.
+
+Dieser Umschaltemechanismus wird bis zu einem gewissen Teil von
+[=TITLE] unterstÅtzt. Wenn dieses Feature benîtigt wird, konfigurieren
+Sie dieses Programm wie im folgenden Abschnitt beschrieben:
+.sl compact
+- [.IDPNL_CONFIGURE_SWITCH]
+
+.. ----------------------------------------
+.3 Umschaltung zwischen kabelloser und kabelgebundener Verbindung
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_SWITCH
+.
+FÅhren Sie die folgenden Schritte durch, um mit Hilfe
+des [=TITLE] zwischen kabelloser und kabelgebundener
+Verbindung zu einem bestimmten Netzwerk umschalten zu kînen:
+.ul
+- Im *TCP/IP Konfigurationsprogramm*
+.ul compact
+  - konfigurieren Sie die TCP/IP-Schnittstelle der kabelgebundenen
+    Netwerkkarte
+  - konfigurieren Sie _nicht_ die TCP/IP-Schnittstelle der
+    Wireless LAN-Einheit.
 ..
-- laden Sie diesen Ordner Åber die 
-[.IDPNL_PROPERTIES_PAGEDISPLAY2 zweite Anzeige-Eigenschaftenseite]
+- erstellen Sie ein Verbindungsprofil fÅr das betreffende
+  Wireless LAN-Netzwerk
+  (sehen Sie [.IDPNL_CONFIG_CONFIGURE], um Details zu erfahren)
+.ul compact
+  - wÑhlen Sie auf der Eigenschaften-Notizbuchseite
+    [.IDPNL_PROFILEPROPERTIES_PAGETCPIP] fÅr dieses Verbindungsprofil
+    entweder
+    - *[=IDT_IDRBT_CONFIGDHCP]* oder
+    - *[=IDT_IDRBT_CONFIGMANUALLY]*
+.el
+    fÅr die TCP/IP-Schnittstelle der Wireless LAN-Einheit.
+    Wenn Sie manuelle Konfiguration wÑhlen, vergessen Sie nicht, 
+    die TCP/IP-Addresse der Routerkomponente mit Internetzugriff als 
+    Standardleitweg zu konfigurieren
+..
+- wÑhlen Sie auf der 
+  Eigenschaften-Notizbuchseite [.IDPNL_PROPERTIES_PAGETCPIP] die Option
+  *[=IDT_IDCHB_EXECSETUP]* aus. Hiermit werden Teile der *LAN Konfiguration* 
+  (setup.cmd) ausfÅhrt, wenn eine Wireless LAN-Verbindung beendet wird.
+  Dies setzt die Konfiguration der TCP/IP-Schnittstellen und Routen
+  auf den Zustand nach dem Systemstart zurÅck, und rekonfiguriert damit
+  auch die Schnittstelle fÅr die kabelgebundene Netzwerkkarte.
 
-Beide Aktionen îfnen den [.IDPNL_CHANGEBITMAPS_DIALOG].
+Wenn das System auf diese Weise konfiguriert wurde, wird es beim Start
+zunÑchst eine kabelgebundene Verbindung konfigurieren. Die Umschaltung
+zwischen kabelgebundener und kabelloser Schnittstelle geht wie folgt:
 
-.. ----------------------------------------
-.4 Statussymbol-Dialog
-.. ----------------------------------------
-.an IDPNL_CHANGEBITMAPS_DIALOG
-.res 402
-.
-Der Statussymbol-Dialog beinhaltet zwei Container, die auf der linken Seite die aktuell
-verwendeten Statussymbole anzeigen, und auf der rechten Seite die Statussymbole aus 
-dem Ordner, der auf das Fenster des [=TITLE] fallengelassen wurde. Alle Symbole der 
-rechten Seite, die noch nicht verwendet werden, sind automatisch ausgewÑhlt.
+_*Umschalten zu kabelloser Verbindung*_
 
-Die folgenden Aktionen kînnen ausgefÅhrt werden:
+Wenn der [=TITLE] eine Verbindung zu Ihrem Wireless LAN Zugangspunkt
+aufbaut, wird er automatisch die TCP/IP-Schnittstelle Ihrer 
+Wireless LAN-Einheit konfigurieren. Daraufhin wird er ggfs.
+einen [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] feststellen und eine
+Benutzerabfrage bringen. Hierbei kann gewÑhlt werden, ob die Konfiguration
+fÅr die TCP/IP-Schnitstelle entweder der kabellosen oder kabelgebunden
+Netwerkkarte beibehalten werden soll. DrÅcken Sie *Ja*, um die
+Konfiguration der kabellosen Schnitstelle beizubehalten und die
+der kabelgebundenen Schnittstele zu verwerfen. Damit ist die Umschaltung
+auf die kabellose Verbindung vollzogen.
+
+[=NOTE]
 .ul
-- die Statussymbole der linken Seite werden aktiv, wenn der Dialog beendet wird
-- alle Statussymbole, die im rechten Container ausgewÑhlt sind, kînnen auf die
-  linke Seite Åbernommen werden, indem die SchaltflÑche *[=IDT_IDPBS_APPLY]* 
-  gedrÅckt wird     
-- die Symbole der linken Seite kînnen auf die eingebauten Standardsymbole 
-  zurÅckgesetzt werden, indem die SchaltflÑche *[=IDT_IDPBS_DEFAULT]* gedrÅckt wird
-- beide Container kînnen auf den aktuellen Status des Programms
-  zurÅckgesetzt werden, indem die SchaltflÑche *[=IDT_IDPBS_UNDO]* gedrÅckt wird
-
-.. ----------------------------------------
-.3 ZusÑtzliche Optionen fÅr den alleinstehenden [=BASETITLE]
-.. ----------------------------------------
-.an IDPNL_EXEOPTIONS
-.in __standalone
+- um sicherzustellen, dass der [=TITLE] nicht versehentlich die 
+  Wireless LAN-Schnittstelle konfiguriert und damit vielleicht 
+  eine laufende DatenÅbertragung via TCP/IP unterbricht (wie z.B.
+  einen FTP-Download usw.), kînnen Sie den Funk deaktivieren, indem Sie
+  aus dem KontextmenÅ des [=TITLE] Widgets/Fensters den Eintrag
+  *[=IDT_IDMEN_ENABLERADIO]* deselektieren.
 .
-Der [=TITLE] ist sowohl als XCenter Widget als auch als alleinstehendes Programm
-verfÅgbar. FÅr das alleinstehende Programm sind folgende, zusÑtzliche Optionen
-Åber das KontextmenÅ *[=IDT_IDMEN_WINDOWCFG]* verfÅgbar, die bei der Verwendung
-des XCenter Widgets nicht benîtigt werden:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDMEN_STAYONTOP]
-= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s immer an oberster Stelle
-  stehen und von keinem anderen Fenster verdeckt werden soll.
-- [=IDT_IDMEN_HIDETLENTRY]
-= wÑhlen Sie diese Option, wenn der Eintrag des [=TITLE]s aus der Fensterliste
-  ausgeblendet werden soll
-- [=IDT_IDMEN_LARGESIZE]
-= wÑhlen Sie diese Option, wenn das Fenster des [=TITLE]s vergrîssert
-  angezeigt werden soll.
+  Ausserdem kann das Programm so konfiguriert werden, dass der Funk 
+  beim Start immer deaktiviert ist, indem auf der 
+  Eigenschaften-Notizbuchseite [.IDPNL_PROPERTIES_PAGERADIO] die Option
+  *[=IDT_IDRBT_RADIOOFF]* ausgewÑhlt wird.
+..
+- Um zu verhindern, dass Sie der [=TITLE] jedesmal fragt, wenn zur
+  Wireless LAN-Einheit gewechselt werden soll, kînnen Sie auf der 
+  Eigenschaften-Notizbuchseite [.IDPNL_PROPERTIES_PAGETCPIP] den Wert
+  fÅr die Option *[=IDT_IDTXT_CONFLRESOLVE]* auf
+  *[=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]* setzen.
 
-ZusÑzlich kann das Fenster des alleinstehenden Programms
-mit Mausknopf Eins verschoben werden.
+_*Umschalten zu kabelgebundener Verbindung*_
+
+Um zur kabelgebundenen Verbindung zurÅckzuschalten, wÑhlen Sie aus
+dem KontextmenÅ des [=TITLE] Widgets/Fensters entweder:
+.ul compact
+- *[=IDT_IDMEN_ENABLERADIO]*, um den Funk einzuschalten
+- *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_UNCONFIG]*
+
+Um daraufhin wieder zur kabellosen Verbindung zurÅckzuschalten
+.ul compact
+- deselektieren Sie *[=IDT_IDMEN_ENABLERADIO]*, um den Funk einzuschalten
+- *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
+
+Um diesen Schritt zu vereinfachen setzen Sie auf der Eigenschaften-Notizbuchseite
+[.IDPNL_PROPERTIES_PAGEMOUSE] den Wert fÅr die Option *[=IDT_IDTXT_MB1DBLCLICK]*
+entweder auf:
+.ul compact
+- *[=IDT_IDSTR_MB1DBL_ENABLERADIO]*
+- *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+
+Daraufhin kann man mit einem Doppelklick auf das [=TITLE] Widget/Fenster
+zwischen kabelgebundener und kabelloser Verbindung umschalten.
+
+[=NOTE]
+.ul compact
+- Stellen Sie sicher, dass Sie bei einer Methode bleiben, also entweder
+  (De)Aktivierung des Funks oder Deaktivierung und Rekonfiguration der
+  TCP/IP-Schnittstelle. Wenn Sie die Methoden mischen, funktioniert
+  das Wechselspiel nicht in allen FÑllen.
 
 .. ----------------------------------------
 .2 EinschÑnkungen
@@ -1344,8 +1744,21 @@ _*Neu:*_
   wenn ein TCP/IP-Addressraumkonflikt zwischen der Wireless LAN und 
   einer anderen LAN-Schnittstelle auftritt
 
+_*Behobene Fehler:*_
+.ul
+- Fehler aus V2.10 behoben, der 
+  - beim Kopieren oder Umbenennen von Verbindungsprofilen dazu fÅhrt,
+    dass ggfs. vorhandene Profile mit identischem Namen Åberschrieben wurden
+  - die Verbindungssuche verhinderte
+
 _*Online-Hilfe:*_
 .ul compact
+- neue Hilfeseiten:
+  - [.IDPNL_CONFIG]
+    - [.IDPNL_CONFIG_CONFIGURE]
+    - [.IDPNL_CONFIGURE_PROFILESCAN]
+    - [.IDPNL_CONFIGURE_HYBRID]
+    - [.IDPNL_CONFIGURE_SWITCH]
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Hilfeseite fÅr Eigenschaftenseite wieder eingefÅhrt
 
 .. ----------------------------------------
@@ -1369,7 +1782,7 @@ _*Neu:*_
   neueren Versionen geschrieben werden.
 - énderung der TCP/IP-Konfiguration, sodass bei statischer Konfiguration der
   TCP/IP-Schnittstelle ein existierender Standardleitweg nur dann gelîscht 
-  wird, wenn im Dialog [.IDPNL_CONFIGMORETCPIP] keine Adresse fÅr den 
+  wird, wenn im Dialog [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] keine Adresse fÅr den 
   Standardleitweg angegeben wird.
 - Erweiterung der [.IDPNL_PROPERTIES_PAGESCRIPT]-Eigenschaftenseite mit den SchaltflÑchen
 .ul compact
@@ -1403,14 +1816,14 @@ _*Behobene Fehler:*_
   dem Treiber *IBM miniPCI Prism V2.5 Wireless Card* verhinderte
 - Fehler im [.IDPNL_HOTSPOT_SCAN Scan-Dialog] berichtigt
 .ul compact
-  - îffentliche Hotspots konnten nicht ausgewÑhlt werden
+  - îffentliche ZugÑnge/Hotspots konnten nicht ausgewÑhlt werden
   - Netzwerke mit passenden Verbindungsprofilen konnten nicht ordnungsgemÑss ausgewÑhlt werden
   - bei Aktualisierung der Anzeige mit mehreren EintrÑgen in der Liste sprang
     die Auswahl zurÅck auf das erste Element
   - bei Abbruch des Dialogs wurde unter UmstÑnden das Profil auf
     *[=IDT_IDSTR_HOTSPOT_PRFNAME]* zurÅckgesetzt
 .el
-- Fehler bei [.IDPNL_SCRIPT_ASYNC asynchronem Aufruf] des [=TITLE]-Skripts behoben,
+- Fehler bei [.IDPNL_CONFIGURE_SCRIPT_ASYNC asynchronem Aufruf] des [=TITLE]-Skripts behoben,
   der dazu fÅhrte, dass die Logausgaben verloren gingen.
   Ab sofort wird nur ein Aufruf des Skripts gleichzeitig abgearbeitet.
   Alle weiteren Aufrufe warten in separatem Thread auf die Beendigung
@@ -1422,10 +1835,10 @@ _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: énderung bezgl. neuer Aktion
   *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]* fÅr Maus-Doppelklick
-- [.IDPNL_CONFIGMORETCPIP]: Hinweis auf Nicht-Lîschung des Standardleitwegs hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: Hinweis auf Nicht-Lîschung des Standardleitwegs hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGESCRIPT]: Informationen Åber zusÑtzliche SchaltflÑchen hinzugefÅgt 
 - [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: Informationen Åber neue Profilseite hinzugefÅgt
-- [.IDPNL_SCRIPT_ASYNC]: Anpassung an neues Verhalten bei asynchronem Aufruf des Skripts
+- [.IDPNL_CONFIGURE_SCRIPT_ASYNC]: Anpassung an neues Verhalten bei asynchronem Aufruf des Skripts
 
 .. ----------------------------------------
 .3 Version 2.02
@@ -1482,7 +1895,7 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGESCRIPT]: VerknÅpfung zu [.IDPNL_SCRIPT_FILES] hinzugefÅgt.
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: VerknÅpfung zu [.IDPNL_CONFIGURE_SCRIPT_FILES] hinzugefÅgt.
 - [.IDPNL_HOTSPOT_SCAN]: énderungen bzgl. Scan-Dialog hinzugefÅgt.
 
 .. ----------------------------------------
@@ -1587,7 +2000,7 @@ _*Online-Hilfe:*_
 _*Neu:*_
 .ul
 - fÅr die [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuelle TCP/IP-Konfiguration]
-  in einem Verbindungsprofil kînnen jetzt [.IDPNL_CONFIGMORETCPIP weitere TCP/IP-Optionen]
+  in einem Verbindungsprofil kînnen jetzt [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP weitere TCP/IP-Optionen]
   zur Konfiguration des Standardleitwegs und des DomÑnen-Namensdienstes gesetzt werden
 - die [.IDPNL_STATUS Statussymbole] 
   - werden nun je nach Bildschirmauflîsung (96dpi oder 120 dpi) in der Grîsse der Mini-Icons,
@@ -1600,7 +2013,7 @@ _*Neu:*_
 
 _*Online-Hilfe:*_
 .ul compact
-- [.IDPNL_CONFIGMORETCPIP]: neuer Konfigurations-Dialog
+- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: neuer Konfigurations-Dialog
 - [.IDPNL_PROPERTIES_PAGEDISPLAY]: neue Eigenschaften-Seite
 
 .. ----------------------------------------
