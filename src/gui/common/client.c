@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.136 2005-12-19 11:53:29 cla Exp $
+* $Id: client.c,v 1.137 2005-12-21 16:39:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -770,6 +770,11 @@ do
 
    // now compare: let configure only if label is not equal
    fResult = strcmp( szLastIpLabel, szCurrentIpLabel);
+
+   // if we executed setup.cmd on last disconnect
+   // the default route may be missing
+   if ((!fResult)
+      fResult = !WLanIsDefaultRouteSet( pcd->pd.ulIpInterface);
 
    } while (FALSE);
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.115 2005-12-19 12:04:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.116 2005-12-21 16:39:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -308,6 +308,15 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
   auf den Zustand nach dem Systemstart zurÅck, und ist insbesondere
   nÅtzlich bei der [.IDPNL_CONFIGURE_SWITCH Umschaltung 
   zwischen kabelloser und kabelgebundener Verbindung zum selben Netzwerk].
+.
+.
+  Da das Skript zur LAN Konfiguration normalerweise den Standardleitweg
+  lîscht, kann bei erneuten Verbindungsaufbau die Rekonfiguration
+  der TCP/IP-Schnittstelle notwendig werden, selbst wenn das 
+  DISCONECT-Ereignis nur durch Ausschalten des Funks generiert wurde 
+  (dies wÅrde sonst nur zur temporÑren Deaktivierung der 
+  TCP/IP-Schnittstelle fÅhren, und deshalb keine Rekonfiguration erfordern)
+..
 - [=IDT_IDTXT_CONFLRESOLVE]
 = wÑhlt die Aktion aus, die bei einem TCP/IP-Addressraumkonflikt
   zwischen der Wireless LAN und einer anderen LAN-Schnittstelle
@@ -1732,11 +1741,25 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.... ----------------------------------------
-...3 Unverîffentlichte Version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Fixed:*_
+.ul
+- Code hinzugefÅgt, der die TCP/IP-Schnittstelle via DHCP rekonfiguriert,
+  wenn Funk reaktiviert wird und kein Standardleitweg fÅr die
+  richtige Schnittstelle mehr gesetzt ist.
+.
+.
+  Dies kann passieren, wenn die Option *[=IDT_IDCHB_EXECSETUP]* 
+  auf der [.IDPNL_PROPERTIES_PAGETCPIP] Einstellungsseite 
+  ausgewÑhlt ist, und zuvor der Funk deaktiviert und damit ein 
+  DISCONECT Ereignis ausgelîst wurde. Das LAN-Konfigurationsskript
+  wird dann aufgerufen und lîscht in der Regel unter anderem 
+  den Standard-Leitweg.
+
 .. ----------------------------------------
 .3 Version 2.11
 .. ----------------------------------------

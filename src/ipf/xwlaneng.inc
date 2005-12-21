@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.118 2005-12-19 12:04:55 cla Exp $
+.. $Id: xwlaneng.inc,v 1.119 2005-12-21 16:39:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -299,9 +299,18 @@ of the TCP/IP interface of the Wireless LAN device:
 - [=IDT_IDCHB_EXECSETUP]
 = select this option to execute parts of the *TCP/IP LAN configuration*
   (setup.cmd), when a Wireless LAN connection is disconnected from.
+.
   This will reset the configuration of TCP/IP interfaces and routes 
   to the state after system startup and is particular useful when
   [.IDPNL_CONFIGURE_SWITCH switching between wireless and cabled connections].
+.
+. 
+  As the LAN configuration script normally deletes the default route,
+  on reconnect this may require reconfiguration of the TCP/IP interface,
+  even if the disconnect event was genereated only by turning the radio off
+  (this nomally only temporarily disables the TCP/IP interface and therfore
+  does not require a reconfiguration).
+..
 - [=IDT_IDTXT_CONFLRESOLVE]
 = select the action to take, when a TCP/P address range
   conflict occurrs between the Wireless and another interface
@@ -1655,11 +1664,24 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Fixed:*_
+.ul
+- added code to reconfigue the TP/IP interface with DHCP when
+  radio is turned on again and no default route is set any longer
+  for the given interface.
+.
+.
+  This likely happens if the option *[=IDT_IDCHB_EXECSETUP]* 
+  is selected on the [.IDPNL_PROPERTIES_PAGETCPIP] properties
+  page, and the radio was turned off before and therefore a 
+  DISCONNECT event took place. The LAN configuration script
+  then is called and normally deletes the default route.
+
 .... ----------------------------------------
 .3 Version 2.11
 .. ----------------------------------------
