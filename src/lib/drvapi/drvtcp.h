@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.9 2005-12-19 11:52:15 cla Exp $
+* $Id: drvtcp.h,v 1.10 2005-12-21 16:09:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,6 +49,9 @@ typedef struct _TCPCFGDATA {
 #define WLAN_TCPCFG_DHCP     1
 #define WLAN_TCPCFG_MANUALLY 2
 
+/* value for WLanIsDefaultRouteSet, parameter ulInterface */
+#define WLAN_IPINTERFACE_ANY ((ULONG) -1)
+
 /* prototypes */
 APIRET WLanIpApiInitialize( VOID);
 APIRET WLanIpApiTerminate( VOID);
@@ -61,6 +64,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd);
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL WLanIsIpInterfaceUp( ULONG ulInterface);
+BOOL WLanIsDefaultRouteSet( ULONG ulInterface);
 
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
 APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);

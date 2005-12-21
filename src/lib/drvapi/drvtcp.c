@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.34 2005-12-19 11:52:14 cla Exp $
+* $Id: drvtcp.c,v 1.35 2005-12-21 16:09:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -679,6 +679,84 @@ do
    fResult = ((usFlags & IFF_UP) == IFF_UP);
 
    } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanIsDefaultRouteSet( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         USHORT         usSocket = 0;
+
+  struct rtentries     *prtes = malloc( sizeof( struct rtentries));
+  struct rtentry       *prte;
+  struct ifnet         *pin;
+  struct sockaddr_in   *psa_in;
+
+         ULONG         ulRouteCount;
+         ULONG         ulItem;
+         PSZ           pszInterface;
+         CHAR          szInterface[ 10];
+do
+   {
+   // check parms
+   if ((ulInterface > 9) &&
+       (ulInterface != WLAN_IPINTERFACE_ANY))
+      break;
+
+   // check if API is linked already
+   if (!_isApiInterfaceInitialized())
+      break;
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get routes
+   memset( prtes, 0, sizeof( struct rtentries));
+   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( struct rtentries));
+   if (rc != 0)
+      break;
+
+   // loop through all routes
+   ulRouteCount = prtes->hostcount + prtes->netcount;
+   for (i = 0, prte = prtes->rttable;
+        i < ulRouteCount;
+        i++, prte = (struct rtentry *) ( pszInterface + strlen( pszInterface) + 1))
+      {
+      pszInterface = (PBYTE) prte + sizeof( struct rtentry);
+
+      // ignore all but default route
+      psa_in = (struct sockaddr_in *) &prte->rt_dst;
+      ulItem = psa_in->sin_addr.s_addr;
+      if (ulItem != 0)
+         continue;
+
+      // ignore all routes but for the desired interface
+      if (ulInterface != WLAN_IPINTERFACE_ANY)
+         {
+         sprintf( szInterface, "lan%u", ulInterface);
+         if (strcmp( szInterface, pszInterface))
+            continue;
+         }
+
+      // default route found
+      fResult = TRUE;
+      break;
+      }
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
 
 return fResult;
 }
