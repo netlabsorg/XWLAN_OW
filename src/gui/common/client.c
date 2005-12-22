@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.137 2005-12-21 16:39:09 cla Exp $
+* $Id: client.c,v 1.138 2005-12-22 17:53:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -773,7 +773,7 @@ do
 
    // if we executed setup.cmd on last disconnect
    // the default route may be missing
-   if ((!fResult)
+   if (!fResult)
       fResult = !WLanIsDefaultRouteSet( pcd->pd.ulIpInterface);
 
    } while (FALSE);
