@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.119 2005-12-21 16:39:12 cla Exp $
+.. $Id: xwlaneng.inc,v 1.120 2005-12-22 17:56:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1681,6 +1681,8 @@ _*Fixed:*_
   page, and the radio was turned off before and therefore a 
   DISCONNECT event took place. The LAN configuration script
   then is called and normally deletes the default route.
+- fixed error which sporadically prevented the program from
+  querying the TCP/IP interface
 
 .... ----------------------------------------
 .3 Version 2.11

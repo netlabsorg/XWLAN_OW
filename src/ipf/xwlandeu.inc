@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.116 2005-12-21 16:39:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.117 2005-12-22 17:56:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1759,6 +1759,8 @@ _*Fixed:*_
   DISCONECT Ereignis ausgel”st wurde. Das LAN-Konfigurationsskript
   wird dann aufgerufen und l”scht in der Regel unter anderem 
   den Standard-Leitweg.
+- Fehler bereinigt, der sporadisch die Ermittlung der TCP/IP-Schnittstelle
+  verhinderte
 
 .. ----------------------------------------
 .3 Version 2.11

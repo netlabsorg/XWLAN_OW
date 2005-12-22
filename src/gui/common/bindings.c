@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: bindings.c,v 1.5 2005-11-21 20:13:40 cla Exp $
+* $Id: bindings.c,v 1.6 2005-12-22 17:56:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,7 +54,7 @@ do
        (!*pszDriverName))
       break;
 
-   if (hfileDriver)
+   if (hfileDriver != WLAN_NODRIVER)
       {
       // first ask driver
       rc = WLanQueryIpInterface( hfileDriver, &ulInterface);
