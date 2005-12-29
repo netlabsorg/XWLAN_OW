@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.121 2005-12-29 19:26:02 cla Exp $
+.. $Id: xwlaneng.inc,v 1.122 2005-12-29 19:38:49 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1664,11 +1664,17 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Fixed:*_
+.ul
+- implemented missing code to store property
+  *[=IDT_IDCHB_BEEPRANGE]* of the [.IDPNL_PROPERTIES_PAGEERROR]
+  page of the [=TITLE] properties notebook
+
 .. ----------------------------------------
 .3 Version 2.12
 .. ----------------------------------------

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.21 2005-12-19 11:53:32 cla Exp $
+* $Id: properties.c,v 1.22 2005-12-29 19:38:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -304,6 +304,8 @@ do
 
    WRITEINITVALUE( INI_KEYNAME_ENABLEPROFILEERRORBEEP,    ppd->fEnableProfileErrorBeep);
    WRITEINITVALUE( INI_KEYNAME_ENABLECONFIGERRORBEEP,     ppd->fEnableConfigErrorBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERANGEBEEP,           ppd->fEnableRangeBeep);
+
    WRITEINITVALUE( INI_KEYNAME_ENABLERADIO,               ppd->fEnableRadio);
    WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONSTARTUP,     ppd->fScanProfilesOnStartup);
    WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);

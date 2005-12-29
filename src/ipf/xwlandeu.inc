@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.118 2005-12-29 19:26:00 cla Exp $
+.. $Id: xwlandeu.inc,v 1.119 2005-12-29 19:38:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1741,11 +1741,17 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .include history.deu
 .. ################
 
-.... ----------------------------------------
-...3 Unver”ffentlichte Version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unver”ffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Fixed:*_
+.ul
+- Fehlendes Speichern der Eigenschaft *[=IDT_IDCHB_BEEPRANGE]* 
+  von der [.IDPNL_PROPERTIES_PAGEERROR] Seite des [=TITLE]
+  Eigenschaften-Notizbuchs implementiert
+
 .. ----------------------------------------
 .3 Version 2.12
 .. ----------------------------------------
