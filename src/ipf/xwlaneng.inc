@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.120 2005-12-22 17:56:52 cla Exp $
+.. $Id: xwlaneng.inc,v 1.121 2005-12-29 19:26:02 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1664,13 +1664,21 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 2.12
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_212
 .
 _*Fixed:*_
 .ul
+- fixed error which sporadically prevented the program from
+  querying the TCP/IP interface and lead to the status
+  *[=IDT_IDSTR_STATUS_IPDISABLED]*
 - added code to reconfigue the TP/IP interface with DHCP when
   radio is turned on again and no default route is set any longer
   for the given interface.
@@ -1681,8 +1689,6 @@ _*Fixed:*_
   page, and the radio was turned off before and therefore a 
   DISCONNECT event took place. The LAN configuration script
   then is called and normally deletes the default route.
-- fixed error which sporadically prevented the program from
-  querying the TCP/IP interface
 
 .... ----------------------------------------
 .3 Version 2.11

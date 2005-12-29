@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.21 2005-12-19 12:04:51 cla Exp $
+: $Id: setdef.cmd,v 1.22 2005-12-29 19:25:57 cla Exp $
 :
 : ===========================================================================
 :
@@ -40,6 +40,7 @@
 : NETLABS:2.02.017 - 20051123 V2.02 Release with Trap fix / extended scan dialog
 : NETLABS:2.10.018 - 20051213 V2.10 Release
 : NETLABS:2.11.019 - 20051219 V2.11 Release
+: NETLABS:2.12.020 - 20051222 V2.12 Release
 
- checkdef.cmd NETLABS:2.11.019 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:2.12.020 S %TOOLENV_PRJDIR%\work\src
 

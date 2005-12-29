@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.117 2005-12-22 17:56:50 cla Exp $
+.. $Id: xwlandeu.inc,v 1.118 2005-12-29 19:26:00 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1741,13 +1741,20 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
+.... ----------------------------------------
+...3 Unverîffentlichte Version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 2.12
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_212
 .
 _*Fixed:*_
 .ul
+- Fehler bereinigt, der sporadisch die Ermittlung der TCP/IP-Schnittstelle
+  verhinderte und zu dem Status *[=IDT_IDSTR_STATUS_IPDISABLED]* fÅhrt
 - Code hinzugefÅgt, der die TCP/IP-Schnittstelle via DHCP rekonfiguriert,
   wenn Funk reaktiviert wird und kein Standardleitweg fÅr die
   richtige Schnittstelle mehr gesetzt ist.
@@ -1759,8 +1766,6 @@ _*Fixed:*_
   DISCONECT Ereignis ausgelîst wurde. Das LAN-Konfigurationsskript
   wird dann aufgerufen und lîscht in der Regel unter anderem 
   den Standard-Leitweg.
-- Fehler bereinigt, der sporadisch die Ermittlung der TCP/IP-Schnittstelle
-  verhinderte
 
 .. ----------------------------------------
 .3 Version 2.11
