@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.119 2005-12-29 19:38:47 cla Exp $
+.. $Id: xwlandeu.inc,v 1.120 2006-01-05 19:31:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -231,15 +231,25 @@ enthÑlt die folgenden Seiten:
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Funkeigenschaften fest:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDRBT_RADIOPROFILE]
-= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart nur dann aktiviert,
-  wenn er zum Zeitpunkt des letzten Programmendes aktiviert war
-- [=IDT_IDRBT_RADIOON]
-= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
-  immer aktiviert
-- [=IDT_IDRBT_RADIOOFF]
-= wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
-  immer deaktiviert
+- [=IDT_IDTXT_RADIOSTARTUP]
+= wÑhlt die Aktion aus, die bei Programmstart
+  ausgefÅhrt wird
+.. ------------------
+.pl [=PARMLIST_PARMS]
+  - [=IDT_IDSTR_RADIOPROFILE]            
+  = wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart nur dann aktiviert,
+    wenn er zum Zeitpunkt des letzten Programmendes aktiviert war. Eine Deaktivierung
+    durch die Option *[=IDT_IDTXT_RADIOSHUTDOWN]* wird hierbei nicht berÅcksichtigt
+  - [=IDT_IDSTR_RADIOON]
+  = wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
+    immer aktiviert
+  - [=IDT_IDSTR_RADIOOFF]
+  = wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
+    immer deaktiviert
+.el
+.. ------------------
+- [=IDT_IDTXT_RADIOSHUTDOWN]
+= wÑhlen Sie diese Option, wenn bei Programmende der Funk aktiviert werden soll.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -1746,6 +1756,14 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*Neu:*_
+.ul
+- [.IDPNL_PROPERTIES_PAGERADIO]-Eigenschaftenseite verÑndert:
+  die Eigenschaft zur (De-)Aktivierung des Funks bei Programmstart
+  wird nunmehr Åber eine Combobox anstatt durch Radioknîpfe eingestellt.
+- neue [.IDPNL_PROPERTIES_PAGERADIO]-Eigenschaft 
+  *[=IDT_IDTXT_RADIOSHUTDOWN]* implementiert
+
 _*Fixed:*_
 .ul
 - Fehlendes Speichern der Eigenschaft *[=IDT_IDCHB_BEEPRANGE]* 
@@ -1757,7 +1775,7 @@ _*Fixed:*_
 .. ----------------------------------------
 .an IDPNL_REVISION_212
 .
-_*Fixed:*_
+_*Behobene Fehler:*_
 .ul
 - Fehler bereinigt, der sporadisch die Ermittlung der TCP/IP-Schnittstelle
   verhinderte und zu dem Status *[=IDT_IDSTR_STATUS_IPDISABLED]* fÅhrt

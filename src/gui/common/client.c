@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.138 2005-12-22 17:53:41 cla Exp $
+* $Id: client.c,v 1.139 2006-01-05 19:31:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -2984,6 +2984,10 @@ if (pcd)
 
    // destroy bitmap resources
    ReleaseStatusResources();
+
+   // disable radio
+   if (pcd->pd.fDisableRadioOnShutdown)
+      WLanEnableRadio( pcd->hfileDriver, FALSE);
 
    // close driver
    rc = WLanCloseDriver( pcd->hfileDriver);

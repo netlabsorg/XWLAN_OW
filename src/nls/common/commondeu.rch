@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.56 2005-12-19 11:53:34 cla Exp $
+* $Id: commondeu.rch,v 1.57 2006-01-05 19:31:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,9 +95,8 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGERADIO      "Funk"
 #define IDT_IDGRP_RADIOSELECT               "Einstellungen fÅr Funk"
-#define IDT_IDRBT_RADIOPROFILE              "letzte Einstellung beibehalten"
-#define IDT_IDRBT_RADIOON                   "Bei Start aktivieren"
-#define IDT_IDRBT_RADIOOFF                  "Bei Start deaktivieren"
+#define IDT_IDTXT_RADIOSTARTUP              "Aktivierung bei Programmstart"
+#define IDT_IDTXT_RADIOSHUTDOWN             "Bei Programmende deaktivieren"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Verbindungssuche"
 #define IDT_IDGRP_CONNECTIONSCAN            "Einstellungen fÅr Verbindungssuche"
@@ -271,6 +270,10 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "Keine VerschlÅsselung"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_RADIOPROFILE              "letzte Einstellung beibehalten"
+#define IDT_IDSTR_RADIOON                   "Bei Start aktivieren"
+#define IDT_IDSTR_RADIOOFF                  "Bei Start deaktivieren"
 
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "NÑchstes Profil wÑhlen oder Verbindung suchen"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "NÑchstes Profil wÑhlen"

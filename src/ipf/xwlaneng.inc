@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.122 2005-12-29 19:38:49 cla Exp $
+.. $Id: xwlaneng.inc,v 1.123 2006-01-05 19:31:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -227,13 +227,24 @@ contains the following pages:
 This page of the [=TITLE] properties notebook
 determines the radio properties:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDRBT_RADIOPROFILE]
-= select this option to let [=TITLE] activate radio only if
-  it was active during last shutdown of the program
-- [=IDT_IDRBT_RADIOON]
-= select this option to let the [=TITLE] always activate radio during startup of the program
-- [=IDT_IDRBT_RADIOOFF]
-= select this option to let the [=TITLE] always deactivate radio during startup of the program
+- [=IDT_IDTXT_RADIOSTARTUP]
+= selects the action being taken on program startup
+.. ------------------
+.pl [=PARMLIST_PARMS]
+  - [=IDT_IDSTR_RADIOPROFILE]            
+  = select this option to let [=TITLE] activate radio only if it was 
+    active during last shutdown of the program. A possible deactivation 
+    by the option *[=IDT_IDTXT_RADIOSHUTDOWN]* is ignored for that.
+  - [=IDT_IDSTR_RADIOON]
+  = select this option to let the [=TITLE] always activate radio during
+    startup of the program
+  - [=IDT_IDSTR_RADIOOFF]
+  = select this option to let the [=TITLE] always deactivate radio during
+    startup of the program
+.el
+.. ------------------
+- [=IDT_IDTXT_RADIOSHUTDOWN]
+= select this option to disable radio on program end
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -1669,6 +1680,14 @@ The current version of [=TITLE] has the following limitations:
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*New:*_
+.ul
+- modified [.IDPNL_PROPERTIES_PAGERADIO] properties page:
+  the property for (de)activating radio on program startup
+  is now selectable by a combobox instead of radio buttons.
+- implemented new [.IDPNL_PROPERTIES_PAGERADIO] 
+  property *[=IDT_IDTXT_RADIOSHUTDOWN]*
+
 _*Fixed:*_
 .ul
 - implemented missing code to store property

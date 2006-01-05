@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.22 2005-12-29 19:38:46 cla Exp $
+* $Id: properties.c,v 1.23 2006-01-05 19:31:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -61,6 +61,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_SCANINTERVALSECONDS       "ScanIntervalSeconds"
 #define INI_KEYNAME_SCANRETRIES               "ScanRetries"
 #define INI_KEYNAME_ENABLERADIOONSTARTUP      "EnableRadioOnStartup"
+#define INI_KEYNAME_DISABLERADIOONSHUTDOWN    "DisableRadioOnShutdown"
 #define INI_KEYNAME_ACTIONMB1DBL              "ActionMB1DBL"
 #define INI_KEYNAME_IPINTERFACE               "IpInterface"
 #define INI_KEYNAME_DRIVERNAME                "DriverName"
@@ -211,6 +212,9 @@ do
       if (!READINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP, ppd->ulEnableRadioOnStartup))
          ppd->ulEnableRadioOnStartup = DEFAULT_ENABLERADIOONSTARTUP;
 
+      if (!READINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN, ppd->fDisableRadioOnShutdown))
+         ppd->fDisableRadioOnShutdown = DEFAULT_DISABLERADIOONSHUTDOWN;
+
       if (!READINITVALUE( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
          ppd->ulActionMB1DBL = DEFAULT_MB1DBLCLICK;
 
@@ -312,6 +316,7 @@ do
    WRITEINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
    WRITEINITVALUE( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
    WRITEINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
+   WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN,    ppd->fDisableRadioOnShutdown);
    WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
    WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
 

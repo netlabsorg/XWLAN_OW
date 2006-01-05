@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.46 2005-12-19 11:53:33 cla Exp $
+* $Id: propertiesdlg.c,v 1.47 2006-01-05 19:31:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -250,6 +250,12 @@ static VOID _initGuiControls( HWND hwnd, PVOID pvData)
 switch (ulWindowId)
    {
 
+   case IDDLG_PROPERTIES_PAGERADIO:
+      _setupListbox( hwnd, IDCBX_RADIOSTARTUP,
+                     psdd->hmodResource, IDSTR_RADIOPROFILE,
+                     IDSTR_RADIOOFF - IDSTR_RADIOPROFILE + 1);
+      break;
+
    case IDDLG_PROPERTIES_PAGESCAN:
       DLGINITSPIN( hwnd, IDSPB_SCANINTERVAL,  RANGE_MAX_SCANINTERVAL, RANGE_MIN_SCANINTERVAL);
       DLGINITSPIN( hwnd, IDSPB_SCANRETRIES,   RANGE_MAX_SCANRETRIES,  RANGE_MIN_SCANRETRIES);
@@ -330,12 +336,6 @@ static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
 
 switch( SHORT1FROMMP( mp1))
    {
-
-   case IDRBT_RADIOPROFILE:
-   case IDRBT_RADIOON:
-   case IDRBT_RADIOOFF:
-      psdd->pd.ulEnableRadioOnStartup = (SHORT1FROMMP( mp1) - IDRBT_RADIOPROFILE);
-      break;
 
    case IDPBS_EDITSCRIPT:
       EditScript( psdd->pd.szScriptPath);
@@ -506,6 +506,11 @@ static VOID _saveGuiValues( HWND hwnd, PVOID pvData)
 ulWindowId =  WINDOWID( hwnd);
 switch (ulWindowId)
    {
+   case IDDLG_PROPERTIES_PAGERADIO:
+      psdd->pd.ulEnableRadioOnStartup  = QUERYSELECTION( hwnd, IDCBX_RADIOSTARTUP, LIT_FIRST);
+      psdd->pd.fDisableRadioOnShutdown = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN);
+      break;
+
    case IDDLG_PROPERTIES_PAGESCAN:
       psdd->pd.fScanProfilesOnStartup     = QUERYCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP);
       psdd->pd.fScanProfilesOnReinsertion = QUERYCHECKVALUE( hwnd, IDCHB_SCANONREINSERT);
@@ -552,9 +557,10 @@ static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
 
 switch (ulWindowId)
    {
+
    case IDDLG_PROPERTIES_PAGERADIO:
-      SETCHECKVALUE( hwnd, IDRBT_RADIOPROFILE, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_RADIOPROFILE);
+      SETSELECTION( hwnd, IDCBX_RADIOSTARTUP, DEFAULT_ENABLERADIOONSTARTUP);
+      SETCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN, DEFAULT_DISABLERADIOONSHUTDOWN);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:
@@ -621,8 +627,8 @@ ulWindowId =  WINDOWID( hwnd);
 switch (ulWindowId)
    {
    case IDDLG_PROPERTIES_PAGERADIO:
-      SETCHECKVALUE( hwnd, IDRBT_RADIOPROFILE + psdd->pd.ulEnableRadioOnStartup, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_RADIOPROFILE + psdd->pd.ulEnableRadioOnStartup);
+      SETSELECTION( hwnd, IDCBX_RADIOSTARTUP, psdd->pd.ulEnableRadioOnStartup);
+      SETCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN, psdd->pd.fDisableRadioOnShutdown);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:

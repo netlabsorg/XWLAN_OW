@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.16 2005-12-19 11:53:32 cla Exp $
+* $Id: properties.h,v 1.17 2006-01-05 19:31:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@ typedef struct _PROPERTIESDATA {
          ULONG          ulScanIntervalSeconds;
          ULONG          ulScanRetries;
          ULONG          ulEnableRadioOnStartup;
+         BOOL           fDisableRadioOnShutdown;
          ULONG          ulActionMB1DBL;
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];
@@ -71,23 +72,24 @@ typedef struct _PROPERTIESDATA {
 #define TCPIP_CONFLICTRESOLVE_KEEPOTHER   2
 
 // defaults for properties
-#define DEFAULT_BEEPPROFILEERR        TRUE
-#define DEFAULT_BEEPCONFIGERR         TRUE
-#define DEFAULT_ENABLEBEEPRANGE       TRUE
-#define DEFAULT_ENABLERADIO           TRUE
-#define DEFAULT_SCANONSTARTUP         FALSE
-#define DEFAULT_SCANONREINSERT        FALSE
-#define DEFAULT_SCANINTERVALSECONDS   2
-#define DEFAULT_SCANRETRIES           3600
-#define DEFAULT_ENABLERADIOONSTARTUP  RADIO_USESAVEDVALUE
-#define DEFAULT_MB1DBLCLICK           CLIENT_MB1DBL_NEXTPRFSCAN
-#define DEFAULT_IPINTERFACE           -1
-#define DEFAULT_ENABLESCRIPTS         TRUE
-#define DEFAULT_WAITFORSCRIPTS        TRUE
-#define DEFAULT_BITMAPSTYLE           BITMAPSTYLE_WIDTH_SYSTEM
-#define DEFAULT_BITMAPROTATION        BITMAPSTYLE_ROTATION_0
-#define DEFAULT_TCPIPEXECUTESETUP     FALSE
-#define DEFAULT_TCPIPCONFLICTRESOLVE  TCPIP_CONFLICTRESOLVE_PROMPT
+#define DEFAULT_BEEPPROFILEERR         TRUE
+#define DEFAULT_BEEPCONFIGERR          TRUE
+#define DEFAULT_ENABLEBEEPRANGE        TRUE
+#define DEFAULT_ENABLERADIO            TRUE
+#define DEFAULT_SCANONSTARTUP          FALSE
+#define DEFAULT_SCANONREINSERT         FALSE
+#define DEFAULT_SCANINTERVALSECONDS    2
+#define DEFAULT_SCANRETRIES            3600
+#define DEFAULT_ENABLERADIOONSTARTUP   RADIO_USESAVEDVALUE
+#define DEFAULT_DISABLERADIOONSHUTDOWN FALSE
+#define DEFAULT_MB1DBLCLICK            CLIENT_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_IPINTERFACE            -1
+#define DEFAULT_ENABLESCRIPTS          TRUE
+#define DEFAULT_WAITFORSCRIPTS         TRUE
+#define DEFAULT_BITMAPSTYLE            BITMAPSTYLE_WIDTH_SYSTEM
+#define DEFAULT_BITMAPROTATION         BITMAPSTYLE_ROTATION_0
+#define DEFAULT_TCPIPEXECUTESETUP      FALSE
+#define DEFAULT_TCPIPCONFLICTRESOLVE   TCPIP_CONFLICTRESOLVE_PROMPT
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

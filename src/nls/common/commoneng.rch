@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.53 2005-12-19 11:53:34 cla Exp $
+* $Id: commoneng.rch,v 1.54 2006-01-05 19:31:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -94,9 +94,8 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
 #define IDT_IDGRP_RADIOSELECT               "Radio Properties"
-#define IDT_IDRBT_RADIOPROFILE              "Preserve setting from last shutdown"
-#define IDT_IDRBT_RADIOON                   "Activate radion on startup"
-#define IDT_IDRBT_RADIOOFF                  "Deactivate radio on startup"
+#define IDT_IDTXT_RADIOSTARTUP              "Activation on program startup"
+#define IDT_IDTXT_RADIOSHUTDOWN             "Deactivate on program end"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Connection Scan"
 #define IDT_IDGRP_CONNECTIONSCAN            "Connection Scan Properties"
@@ -269,6 +268,10 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "No encryption"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_RADIOPROFILE              "Preserve setting from last shutdown"
+#define IDT_IDSTR_RADIOON                   "Activate radion on startup"
+#define IDT_IDSTR_RADIOOFF                  "Deactivate radio on startup"
 
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Switch to next profile or start connection scan"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Switch to next profile"
