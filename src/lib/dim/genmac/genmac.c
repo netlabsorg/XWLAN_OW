@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.50 2005-12-22 22:34:34 cla Exp $
+* $Id: genmac.c,v 1.51 2006-02-05 17:05:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,7 @@
 
 #include <dim.h>
 #include <dim.ih>
+#include <drvbindings.h>
 #include <macros.h>
 
 #include "ntndis.h"
@@ -508,7 +509,6 @@ APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, U
          CHAR           szValue[ 1024];
          HFILE          hfileDriver = WLAN_NODRIVER;
 
-static   PSZ            pszExecutable = "MPTS.EXE";
          CHAR           szNifName[ 32];
          CHAR           szNifFile[ _MAX_PATH];
 
@@ -540,15 +540,11 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // determine base path of LAPS code
-   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
-                       "PATH",
-                       pszExecutable,
-                       szNifFile,
-                       sizeof( szNifFile));
+   // get macs directory
+   rc = WLanGetMPTSPathName( WLAN_MPTS_MACSDIR, szNifFile, sizeof( szNifFile));
    if (rc != NO_ERROR)
       break;
-   strcpy( strrchr( szNifFile, '\\'), "\\macs\\");
+   strcat( szNifFile, "\\");
    strcat( szNifFile, szNifName);
 
    // open nif file

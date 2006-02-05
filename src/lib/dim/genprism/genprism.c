@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.13 2005-12-22 22:34:35 cla Exp $
+* $Id: genprism.c,v 1.14 2006-02-05 17:05:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@
 #include <wtk.h>
 
 #include <dim.h>
+#include <drvbindings.h>
 #include <macros.h>
 
 // static driver list
@@ -244,10 +245,7 @@ return rc;
 APIRET _Export APIENTRY DimQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
-         PSZ            p;
 
-static   PSZ            pszExecutable = "MPTS.EXE";
-         CHAR           szBasePath[ _MAX_PATH];
          CHAR           szNifFileMask[ _MAX_PATH];
          CHAR           szNifFile[ _MAX_PATH];
          HDIR           hdir = NULLHANDLE;
@@ -269,20 +267,13 @@ do
       break;
       }
 
-   // determine base path of LAPS code
-   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
-                       "PATH",
-                       pszExecutable,
-                       szBasePath,
-                       sizeof( szBasePath));
+   // get macs directory and prepare filemask
+   rc = WLanGetMPTSPathName( WLAN_MPTS_MACSDIR, szNifFileMask, sizeof( szNifFileMask));
    if (rc != NO_ERROR)
       break;
-   p = strrchr( szBasePath, '\\');
-   *p = 0;
+   strcat( szNifFileMask, "\\*.nif");
 
    // loop though all nif files
-   sprintf( szNifFileMask, "%s\\MACS\\*.nif", szBasePath);
-
    do
       {
       // get first/next file

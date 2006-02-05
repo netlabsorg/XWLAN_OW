@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.c,v 1.3 2005-11-21 20:51:21 cla Exp $
+* $Id: drvbindings.c,v 1.4 2006-02-05 17:05:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -210,15 +210,10 @@ do
    memset( pandl, 0, sizeof( ulDataSize));
    pndd = pandl->andd;
 
-   // check for location of MPTS and PROTOCOL.INI
-   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
-                       "PATH",
-                       pszExecutable,
-                       szBasePath,
-                       sizeof( szBasePath));
+   // determine protocol.ini name
+   rc = WLanGetMPTSPathName( WLAN_MPTS_PROTOCOLFILE, szBasePath, sizeof( szBasePath));
    if (rc != NO_ERROR)
       break;
-   strcpy( strrchr( szBasePath, '\\'), "");
    sprintf( szProtocolFile, "%s\\PROTOCOL.INI", szBasePath);
 
 
@@ -340,4 +335,69 @@ if (hinitNif)     WtkCloseInitProfile( hinitNif, FALSE);
 return rc;
 }
 
-       
+// --------------------------------------------------------------------------
+
+APIRET WLanGetMPTSPathName( ULONG ulConfigType, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         PSZ            pszConfig;
+
+do
+   {
+   // check parms
+   if (!pszBuffer)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+
+   // check for location of MPTS and PROTOCOL.INI
+   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
+                       "PATH",
+                       pszExecutable,
+                       pszBuffer,
+                       ulBuflen);
+   if (rc != NO_ERROR)
+      break;
+   strcpy( strrchr( pszBuffer, '\\'), "");
+
+   pszConfig = "";
+   switch ( ulConfigType)
+      {
+      case WLAN_MPTS_BASEDIR:
+         break;
+
+      case WLAN_MPTS_MACSDIR:
+         pszConfig = "\\macs";
+         break;
+
+      case WLAN_MPTS_PROTOCOLDIR:
+         pszConfig = "\\protocol";
+         break;
+
+      case WLAN_MPTS_PROTOCOLFILE:
+         pszConfig = "\\protocol.ini";
+         break;
+
+      case WLAN_MPTS_LANLOGFILE:
+         pszConfig = "\\lantran.log";
+         break;
+
+      }
+
+   // check buflen
+   if (strlen( pszBuffer) + strlen( pszConfig) + 1 > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   strcat( pszBuffer, pszConfig);
+
+   } while (FALSE);
+
+// cleanup
+return rc;
+}
+

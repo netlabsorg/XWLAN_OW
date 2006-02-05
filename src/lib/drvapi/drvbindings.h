@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.h,v 1.1 2004-10-20 12:33:13 cla Exp $
+* $Id: drvbindings.h,v 1.2 2006-02-05 17:05:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,13 @@ typedef struct _NIFDRIVERLIST {
 } NIFDRIVERLIST, *PNIFDRIVERLIST;
 
 APIRET WLanGetLanIpBindings( PNIFDRIVERLIST *ppandl);
+
+APIRET WLanGetMPTSPathName( ULONG ulConfigType, PSZ pszBuffer, ULONG ulBuflen);
+#define WLAN_MPTS_BASEDIR              0x0000
+#define WLAN_MPTS_MACSDIR              0x0001
+#define WLAN_MPTS_PROTOCOLDIR          0x0002
+#define WLAN_MPTS_PROTOCOLFILE         0x0003
+#define WLAN_MPTS_LANLOGFILE           0x0004
 
 #endif // DRVBINDINGS_H
 
