@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.123 2006-01-05 19:31:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.124 2006-02-05 17:42:08 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1687,6 +1687,8 @@ _*New:*_
   is now selectable by a combobox instead of radio buttons.
 - implemented new [.IDPNL_PROPERTIES_PAGERADIO] 
   property *[=IDT_IDTXT_RADIOSHUTDOWN]*
+- added support for MPTS configuration hack of installation 
+  program of Injoy Firewall
 
 _*Fixed:*_
 .ul

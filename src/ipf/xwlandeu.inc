@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.120 2006-01-05 19:31:46 cla Exp $
+.. $Id: xwlandeu.inc,v 1.121 2006-02-05 17:42:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1763,6 +1763,8 @@ _*Neu:*_
   wird nunmehr Åber eine Combobox anstatt durch Radioknîpfe eingestellt.
 - neue [.IDPNL_PROPERTIES_PAGERADIO]-Eigenschaft 
   *[=IDT_IDTXT_RADIOSHUTDOWN]* implementiert
+- UnterstÅtzung fÅr MPTS-Konfigurationshack des Installationsprogramms
+  der Injoy Firewall hinzugefÅgt
 
 _*Fixed:*_
 .ul

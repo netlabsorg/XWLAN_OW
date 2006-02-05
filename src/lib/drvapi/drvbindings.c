@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.c,v 1.4 2006-02-05 17:05:20 cla Exp $
+* $Id: drvbindings.c,v 1.5 2006-02-05 17:42:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,7 +44,8 @@ typedef struct _INDBINDING {
   PSZ            pszProtocolNifName;
 } INDBINDING, *PINDBINDING;
 
-static    INDBINDING aib[] = { {"VSWITCH_nif", "vproto_nif"} };
+static    INDBINDING aib[] = { {"VSWITCH_nif", "vproto_nif"},
+                               {"FXWRAP_nif",  "FXWRAP_nif"}};
 #define MAX_INDBINGINGS (sizeof( aib) / sizeof( INDBINDING))
 
 #define MAX_LANINTERFACES 9
@@ -174,7 +175,7 @@ APIRET WLanGetLanIpBindings( PNIFDRIVERLIST *ppandl)
          HINIT          hinitProtman = NULLHANDLE;
          HINIT          hinitNif = NULLHANDLE;
 
-         CHAR           szBasePath[ _MAX_PATH];
+         CHAR           szMacsPath[ _MAX_PATH];
          CHAR           szProtocolFile[ _MAX_PATH];
          CHAR           szNifFile[ _MAX_PATH];
 
@@ -211,15 +212,18 @@ do
    pndd = pandl->andd;
 
    // determine protocol.ini name
-   rc = WLanGetMPTSPathName( WLAN_MPTS_PROTOCOLFILE, szBasePath, sizeof( szBasePath));
+   rc = WLanGetMPTSPathName( WLAN_MPTS_PROTOCOLFILE, szProtocolFile, sizeof( szProtocolFile));
    if (rc != NO_ERROR)
       break;
-   sprintf( szProtocolFile, "%s\\PROTOCOL.INI", szBasePath);
 
+   // determine macs path
+   rc = WLanGetMPTSPathName( WLAN_MPTS_MACSDIR, szMacsPath, sizeof( szMacsPath));
+   if (rc != NO_ERROR)
+      break;
 
    // --- first open protocol.ini
    rc = WtkOpenInitProfile( szProtocolFile, &hinitProtman,
-                            WTK_INIT_OPEN_READWRITE |
+                            WTK_INIT_OPEN_READONLY |
                             WTK_INIT_OPEN_ALLOWERRORS,
                             0, NULL);
    if (rc != NO_ERROR)
@@ -267,11 +271,11 @@ do
             }
 
          // get driver title from NIF file
-         sprintf( szNifFile, "%s\\macs\\%s", szBasePath, szNifFileName);
+         sprintf( szNifFile, "%s\\%s", szMacsPath, szNifFileName);
          if (hinitNif)
             WtkCloseInitProfile( hinitNif, FALSE);
          rc = WtkOpenInitProfile( szNifFile, &hinitNif,
-                                  WTK_INIT_OPEN_READWRITE |
+                                  WTK_INIT_OPEN_READONLY |
                                   WTK_INIT_OPEN_ALLOWERRORS,
                                   0, NULL);
          if (rc != NO_ERROR)
@@ -350,7 +354,29 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
+   memset( pszBuffer, 0, ulBuflen);
 
+   // code to examine an alternative protocol.ini file
+#ifdef DEBUG
+   {
+         PSZ            pszProtocolFile = getenv( "WLAN_FAKE_PROTOCOL_INI");
+
+   if ((ulConfigType == WLAN_MPTS_PROTOCOLFILE) && (pszProtocolFile))
+      {
+      // check buflen
+      if (strlen( pszProtocolFile) + 1 > ulBuflen)
+         {
+         rc = ERROR_BUFFER_OVERFLOW;
+         break;
+         }
+   
+      // hand over result
+      strcpy( pszBuffer, pszProtocolFile);
+      printf( "WLAN_DEBUG: using alternative protocol file: %s\n", pszProtocolFile);
+      break;
+      }
+   }
+#endif
 
    // check for location of MPTS and PROTOCOL.INI
    rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
@@ -389,10 +415,12 @@ do
    // check buflen
    if (strlen( pszBuffer) + strlen( pszConfig) + 1 > ulBuflen)
       {
+      memset( pszBuffer, 0, ulBuflen);
       rc = ERROR_BUFFER_OVERFLOW;
       break;
       }
 
+   // hand over result
    strcat( pszBuffer, pszConfig);
 
    } while (FALSE);
