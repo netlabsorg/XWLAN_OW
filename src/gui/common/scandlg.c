@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.19 2005-12-03 23:57:32 cla Exp $
+* $Id: scandlg.c,v 1.20 2006-04-09 08:23:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -1002,8 +1002,10 @@ switch(msg)
                      break;
 
                   case SCAN_ACTION_CONNECT_HOTSPOT:
+
                      // SSID is sufficient for this case
-                     fConnect = FALSE;
+
+                     fConnect = TRUE;
                      break;
                   }
 

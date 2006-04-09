@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.121 2006-02-05 17:42:05 cla Exp $
+.. $Id: xwlandeu.inc,v 1.122 2006-04-09 08:23:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1751,10 +1751,16 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .include history.deu
 .. ################
 
+.. .. ----------------------------------------
+.. .3 Unver”ffentlichte Version
+.. .. ----------------------------------------
+.. .an IDPNL_REVISION_UNRELEASED
+.. .
+
 .. ----------------------------------------
-.3 Unver”ffentlichte Version
+.3 Version 2.13
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_213
 .
 _*Neu:*_
 .ul
@@ -1771,6 +1777,10 @@ _*Fixed:*_
 - Fehlendes Speichern der Eigenschaft *[=IDT_IDCHB_BEEPRANGE]* 
   von der [.IDPNL_PROPERTIES_PAGEERROR] Seite des [=TITLE]
   Eigenschaften-Notizbuchs implementiert
+- Fehler im GenMac-Modul gefixt, der die Verwendung eines WLAN-Treibers
+  verhindert, wenn es nicht der erste und einzige GenMac-Treiber ist
+- Fehler im *[=IDT_IDMEN_HOTSPOT_SCAN]*-Dialog gefixt, der die Aktivierung
+  eines Hotspots ohne zugeh”riges Verbindungsprofil verhindert
 
 .. ----------------------------------------
 .3 Version 2.12

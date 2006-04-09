@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.51 2006-02-05 17:05:18 cla Exp $
+* $Id: genmac.c,v 1.52 2006-04-09 08:23:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -465,7 +465,7 @@ do
       // try to open driver
       hfile = DimOpenDriver( szDriverName);
       if (hfile == WLAN_NODRIVER)
-         break;
+         continue;
 
       // store information about the driver
       if (pdl)
@@ -558,12 +558,8 @@ do
       ulValuelen = WtkQueryInitProfileString( hinit, NULL, NULL, NULL, szSection, sizeof( szSection));
       if (ulValuelen)
          {
-         ulValuelen = WtkQueryInitProfileString( hinit, szSection, "Drivername", "", szValue, sizeof( szValue));
-         if ((ulValuelen) && (!strcmp( szValue, pszDriverName)))
-            {
-            WtkQueryInitProfileString( hinit, szSection, "Title", "", szValue, sizeof( szValue));
-            fTitleFound = TRUE;
-            }
+         WtkQueryInitProfileString( hinit, szSection, "Title", "", szValue, sizeof( szValue));
+         fTitleFound = TRUE;
          }
 
       // close file
@@ -630,7 +626,7 @@ do
       {
       // not a wireless adapter
       DosClose( hfile);
-      rc = ERROR_FILE_NOT_FOUND;
+      rc = ERROR_INVALID_FUNCTION;
       break;
       }
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.124 2006-02-05 17:42:08 cla Exp $
+.. $Id: xwlaneng.inc,v 1.125 2006-04-09 08:23:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1675,10 +1675,16 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
+
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 2.13
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_213
 .
 _*New:*_
 .ul
@@ -1695,6 +1701,10 @@ _*Fixed:*_
 - implemented missing code to store property
   *[=IDT_IDCHB_BEEPRANGE]* of the [.IDPNL_PROPERTIES_PAGEERROR]
   page of the [=TITLE] properties notebook
+- fixed error in GenMac module preventing from using a WLAN driver
+  if it was not the first and only one
+- fixed driver in *[=IDT_IDMEN_HOTSPOT_SCAN]* dialog preventing from
+  activating a public hostspot without a corresponding connection profile
 
 .. ----------------------------------------
 .3 Version 2.12
