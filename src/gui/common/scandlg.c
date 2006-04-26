@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.20 2006-04-09 08:23:43 cla Exp $
+* $Id: scandlg.c,v 1.21 2006-04-26 21:23:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -825,12 +825,28 @@ MRESULT EXPENTRY ScanDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
          PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
          PSSIDRECORDCORE psrec;
 
+static   ULONG          ulDlgMargin;
+static   ULONG          ulButtonXGap;
+static   ULONG          ulButtonRowHeight = 0;
+static   SIZEL          sizelOrgDialog = {0, 0};
+static   SIZEL          sizelMidDialog = {0, 0};
+static   SIZEL          sizelMinDialog = {0, 0};
+static   SWP            swpDialogCurrent;
+static   SWP            swpDialog;
+static   SWP            swpSelectText;
+static   SWP            swpSelectBox;
+static   SWP            swpContainer;
+static   SWP            swpRefreshButton;
+static   SWP            swpConnectButton;
+static   SWP            swpCancelButton;
+static   SWP            swpHelpButton;
 
 switch(msg)
    {
 
    case WM_INITDLG:
       {
+               BOOL           fResult;
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
                ULONG          ulRefreshPeriod;
@@ -838,6 +854,50 @@ switch(msg)
       // save window data ptr
       psdd = (PSCANDLGDATA) mp2;
       WinSetWindowPtr( hwnd, QWL_USER, psdd);
+
+      // determine minimum dialog dimensions
+      WinQueryWindowPos( hwnd, &swpDialog);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDTXT_NETSELECT), &swpSelectText);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDCBX_NETSELECT), &swpSelectBox);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDCNR_SCANLIST),  &swpContainer);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_REFRESH),   &swpRefreshButton);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_CONNECT),   &swpConnectButton);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_CANCEL),    &swpCancelButton);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_HELP),      &swpHelpButton);
+
+      ulDlgMargin       = swpRefreshButton.x;
+      ulButtonXGap      = swpConnectButton.x - swpRefreshButton.x - swpRefreshButton.cx;
+      ulButtonRowHeight = swpHelpButton.y + swpHelpButton.cy;
+
+      // original size
+      sizelOrgDialog.cx = swpDialog.cx;
+      sizelOrgDialog.cy = swpDialog.cy;
+
+      // medium width - one button row
+      sizelMidDialog.cx = ulDlgMargin + swpHelpButton.x + swpHelpButton.cx;
+      sizelMidDialog.cy = (sizelMidDialog.cx * swpContainer.cy / swpContainer.cx) +
+                          (1.5 * ulButtonRowHeight);
+
+      // min width - two button row
+      sizelMinDialog.cx = ulDlgMargin + swpConnectButton.x + swpConnectButton.cx;
+      sizelMinDialog.cy = sizelMidDialog.cy;
+
+      // if we have a stored window position ...
+      if ((psdd->ppd) && (psdd->ppd->swpScanDlg.hwnd))
+         {
+         // ... restore to it and save it as current ...
+         psdd->ppd->swpScanDlg.hwnd              = hwnd;
+         psdd->ppd->swpScanDlg.hwndInsertBehind  = HWND_TOP;
+         psdd->ppd->swpScanDlg.fl               |= SWP_MOVE | SWP_SIZE | SWP_ZORDER;
+         WinSetMultWindowPos( CURRENTHAB, &psdd->ppd->swpScanDlg, 1);
+         memcpy( &swpDialogCurrent, &psdd->ppd->swpScanDlg, sizeof( SWP));
+
+         // recalculate pos and size of our controls
+         WinSendMsg( hwnd, WM_ADJUSTWINDOWPOS, MPFROMLONG( &swpDialogCurrent), 0);
+         }
+      else
+         // ... else just store the newly created one
+         WinQueryWindowPos( hwnd, &swpDialogCurrent);
 
       // set sysmenu icon
       WinSendMsg( hwnd, WM_SETICON, (MPARAM) psdd->hptrSysIcon, 0L);
@@ -870,6 +930,157 @@ switch(msg)
       return (MRESULT) FALSE;
       }
       break; // case WM_INITDLG:
+
+   // -------------------------
+
+   case WM_WINDOWPOSCHANGED:
+      {
+               SWP            swp;
+
+      // Store new pos and size here, but only if not minimized/maximized
+      // otherwise these pos and size values get lost if the dialog
+      // is closed in minimized/maximized/hidden state
+      // NOTE:
+      // - The current status flag (possibly holding
+      //   a minimized/maximized/hidden bit) is stored 
+      //   on WM_DESTROY instead
+      // - we don't use the pointer to SWP[] in mp1, as the 
+      //   fl field of the first SWP item does not contain
+      //   all flags on every message
+
+      WinQueryWindowPos( hwnd, &swp);
+      if (!(swp.fl & (SWP_MINIMIZE | SWP_MAXIMIZE | SWP_HIDE)))
+         memcpy( &swpDialogCurrent, &swp, sizeof( SWP));
+      }
+      break;
+
+   // -------------------------
+
+   case WM_ADJUSTWINDOWPOS:
+      {
+               PSWP           pswp = PVOIDFROMMP( mp1);
+               BOOL           fDontSize = FALSE;
+               BOOL           fMediumSize = FALSE;
+               SWP            aswp[ 8];
+               SIZEL          sizelDiff;
+
+      if (!pswp)
+         break;
+
+      // don't act on zero height or width
+      if ((!pswp->cx) || (!pswp->cy))
+         break;
+
+      // make sure the window size does not shrink below the minimum
+      // - disable also MOVE flag, otherwise window can be moved when
+      //   sizing the window with the left or bottom size border or one of
+      //   their corners
+      if (pswp->fl & SWP_SIZE)
+         {
+         if (pswp->cx < sizelMinDialog.cx) fDontSize = TRUE;
+         if (pswp->cy < sizelMinDialog.cy) fDontSize = TRUE;
+         if (fDontSize)
+            {
+            pswp->fl &= ~(SWP_SIZE | SWP_MOVE);  
+            break;
+            }
+         }
+
+      // determine positions of controls to be adjusted
+      WinQueryWindowPos( hwnd, &aswp[ 0]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDTXT_NETSELECT), &aswp[ 1]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDCBX_NETSELECT), &aswp[ 2]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDCNR_SCANLIST),  &aswp[ 3]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_REFRESH),   &aswp[ 4]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_CONNECT),   &aswp[ 5]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_CANCEL),    &aswp[ 6]);
+      WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_HELP),      &aswp[ 7]);
+
+      // if medium size is requested, use two button rows
+      fMediumSize = (pswp->cx < sizelMidDialog.cx);
+
+      // determine size difference of dialog
+      sizelDiff.cx = swpDialog.cx - aswp[ 0].cx;
+      sizelDiff.cy = swpDialog.cy - aswp[ 0].cy;
+
+      // text window: move vertically and size horizontally
+      aswp[ 1].x  = swpSelectText.x;
+      aswp[ 1].y  = swpSelectText.y  - sizelDiff.cy;
+      aswp[ 1].cx = swpSelectText.cx - sizelDiff.cx;
+      aswp[ 1].cy = swpSelectText.cy;
+      aswp[ 1].fl = SWP_MOVE | SWP_SIZE;
+
+      // combobox: move vertically and size horizontally
+      aswp[ 2].x  = swpSelectBox.x;
+      aswp[ 2].y  = swpSelectBox.y  - sizelDiff.cy;
+      aswp[ 2].cx = swpSelectBox.cx - sizelDiff.cx;
+      aswp[ 2].cy = swpSelectBox.cy;
+      aswp[ 2].fl = SWP_MOVE | SWP_SIZE;
+
+      // container: size vertically and horizontally
+      aswp[ 3].x  = swpContainer.x;
+      aswp[ 3].y  = swpContainer.y;
+      aswp[ 3].cx = swpContainer.cx  - sizelDiff.cx;
+      aswp[ 3].cy = swpContainer.cy  - sizelDiff.cy;
+      aswp[ 3].fl = SWP_SIZE | SWP_MOVE;
+      if (fMediumSize)
+         {
+         aswp[ 3].y  += ulButtonRowHeight;
+         aswp[ 3].cy -= ulButtonRowHeight;
+         }
+
+      // refresh pushbutton: move
+      aswp[ 4].x  = swpRefreshButton.x;
+      aswp[ 4].y  = swpRefreshButton.y;
+      aswp[ 4].cx = swpRefreshButton.cx;
+      aswp[ 4].cy = swpRefreshButton.cy;
+      aswp[ 4].fl = SWP_MOVE;
+      if (fMediumSize)
+         {
+         aswp[ 4].x = swpRefreshButton.x;
+         aswp[ 4].y = swpRefreshButton.y + ulButtonRowHeight;
+         }
+
+      // connect pushbutton: move
+      aswp[ 5].x  = swpConnectButton.x;
+      aswp[ 5].y  = swpConnectButton.y;
+      aswp[ 5].cx = swpConnectButton.cx;
+      aswp[ 5].cy = swpConnectButton.cy;
+      aswp[ 5].fl = SWP_MOVE;
+      if (fMediumSize)
+         {
+         aswp[ 5].x = swpRefreshButton.x + swpRefreshButton.cx + ulButtonXGap;
+         aswp[ 5].y = swpConnectButton.y + ulButtonRowHeight;
+         }
+
+      // cancel pushbutton: move
+      aswp[ 6].x  = swpCancelButton.x;
+      aswp[ 6].y  = swpCancelButton.y;
+      aswp[ 6].cx = swpCancelButton.cx;
+      aswp[ 6].cy = swpCancelButton.cy;
+      aswp[ 6].fl = SWP_MOVE;
+      if (fMediumSize)
+         {
+         aswp[ 6].x = swpRefreshButton.x;
+         aswp[ 6].y = swpRefreshButton.y;
+         }
+
+      // help pushbutton: move
+      aswp[ 7].x  = swpHelpButton.x;
+      aswp[ 7].y  = swpHelpButton.y;
+      aswp[ 7].cx = swpHelpButton.cx;
+      aswp[ 7].cy = swpHelpButton.cy;
+      aswp[ 7].fl = SWP_MOVE;
+      if (fMediumSize)
+         {
+         aswp[ 7].x = swpRefreshButton.x + swpCancelButton.cx + ulButtonXGap;
+         aswp[ 7].y = swpRefreshButton.y;
+         }
+
+      // modify control psoitions and size
+      WinSetMultWindowPos( CURRENTHAB, &aswp[ 1], (sizeof( aswp) / sizeof( SWP)) - 1);
+      }
+      break;
 
    // -------------------------
 
@@ -1049,6 +1260,17 @@ switch(msg)
    // -------------------------------
 
    case WM_DESTROY:
+      // store window position
+      if (psdd->ppd)
+         {
+         // swpDialogCurrent holds pos and size of restore state
+         // overwrite flag with current one to store
+         // current minimized/maximized status
+         WinQueryWindowPos( hwnd, &swpDialog);
+         swpDialogCurrent.fl = swpDialog.fl;
+         memcpy( &psdd->ppd->swpScanDlg, &swpDialogCurrent, sizeof( SWP));
+         }
+
       // destroy help instance
       if (psdd->pszHelpLibrary)
          WtkDestroyHelpInstance( hwnd);
@@ -1099,4 +1321,4 @@ do
 
 return rc;
 }
-
+   

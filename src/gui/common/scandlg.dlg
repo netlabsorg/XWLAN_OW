@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.dlg,v 1.7 2006-04-25 20:33:14 cla Exp $
+* $Id: scandlg.dlg,v 1.8 2006-04-26 21:23:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,7 +24,7 @@
 DLGTEMPLATE IDDLG_SCANHOTSPOT LOADONCALL MOVEABLE DISCARDABLE
 BEGIN
   DIALOG  IDT_IDDLG_SCANHOTSPOT, IDDLG_SCANHOTSPOT, 37, 14, 350, 180,
-          WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR | FCF_SIZEBORDER
+          WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR | FCF_SIZEBORDER | FCF_MAXBUTTON | FCF_NOBYTEALIGN
   PRESPARAMS PP_FONTNAMESIZE __APPFONT__
   BEGIN
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.23 2006-01-05 19:31:43 cla Exp $
+* $Id: properties.c,v 1.24 2006-04-26 21:23:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_SCANPROFILESONREINSERTION "ScanProfilesOnReinsertion"
 #define INI_KEYNAME_SCANINTERVALSECONDS       "ScanIntervalSeconds"
 #define INI_KEYNAME_SCANRETRIES               "ScanRetries"
+#define INI_KEYNAME_SCANDLGPOS                "ScanDlgPos"
 #define INI_KEYNAME_ENABLERADIOONSTARTUP      "EnableRadioOnStartup"
 #define INI_KEYNAME_DISABLERADIOONSHUTDOWN    "DisableRadioOnShutdown"
 #define INI_KEYNAME_ACTIONMB1DBL              "ActionMB1DBL"
@@ -229,6 +230,9 @@ do
    // ------------------------------------------------------------------------------
 
    // always read newer vars separately
+   memset( &ppd->swpScanDlg, 0, sizeof( SWP));
+   READINITDATA( INI_KEYNAME_SCANDLGPOS, ppd->swpScanDlg);
+
    READINITSTRING( INI_KEYNAME_PROFILEPATH, ppd->szProfilePath);
 
    if ((!READINITSTRING( INI_KEYNAME_SCRIPTPATH, ppd->szScriptPath)) ||
@@ -315,6 +319,8 @@ do
    WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);
    WRITEINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
    WRITEINITVALUE( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
+   WRITEINITDATA(  INI_KEYNAME_SCANDLGPOS,                ppd->swpScanDlg);
+
    WRITEINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
    WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN,    ppd->fDisableRadioOnShutdown);
    WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);

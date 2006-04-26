@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.h,v 1.4 2005-11-26 19:24:25 cla Exp $
+* $Id: scandlg.h,v 1.5 2006-04-26 21:23:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,7 @@
 #define SCANDLG_H
 
 #include <profile.h>
+#include <properties.h>
 
 /* structure to pass available profiles to scan dialog */
 typedef struct _SCANPRFITEM {
@@ -39,6 +40,7 @@ typedef struct _SCANDLGDATA {
          HMODULE        hmodResource;
          PSZ            pszHelpLibrary;
          HFILE          hfileDriver;
+         PPROPERTIESDATA ppd;
 
          ULONG          ulAction;
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];

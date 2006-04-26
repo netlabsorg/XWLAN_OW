@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.125 2006-04-09 08:23:47 cla Exp $
+.. $Id: xwlaneng.inc,v 1.126 2006-04-26 21:23:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1675,11 +1675,15 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
+  position and size.
 
 .. ----------------------------------------
 .3 Version 2.13
@@ -1703,7 +1707,7 @@ _*Fixed:*_
   page of the [=TITLE] properties notebook
 - fixed error in GenMac module preventing from using a WLAN driver
   if it was not the first and only one
-- fixed driver in *[=IDT_IDMEN_HOTSPOT_SCAN]* dialog preventing from
+- fixed error in the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] preventing from
   activating a public hostspot without a corresponding connection profile
 
 .. ----------------------------------------

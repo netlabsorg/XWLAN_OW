@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.139 2006-01-05 19:31:41 cla Exp $
+* $Id: client.c,v 1.140 2006-04-26 21:23:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -2571,6 +2571,7 @@ switch (ulCommandId)
       sdd.pszHelpLibrary     = pcd->szHelpLibrary;
       sdd.hptrSysIcon        = pcd->hptrSysIcon;
       sdd.hfileDriver        = pcd->hfileDriver;
+      sdd.ppd                = &pcd->pd;
       sdd.ulProfileItemCount = _getProfileItemList( &sdd.paspi);
 
       WinDlgBox( HWND_DESKTOP, hwnd, ScanDlgProc, sdd.hmodResource, IDDLG_SCANHOTSPOT, &sdd);

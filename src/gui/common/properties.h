@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.17 2006-01-05 19:31:44 cla Exp $
+* $Id: properties.h,v 1.18 2006-04-26 21:23:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fScanProfilesOnStartup;
          BOOL           fScanProfilesOnReinsertion;
          ULONG          ulScanIntervalSeconds;
+         SWP            swpScanDlg;
          ULONG          ulScanRetries;
          ULONG          ulEnableRadioOnStartup;
          BOOL           fDisableRadioOnShutdown;
