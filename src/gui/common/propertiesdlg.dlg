@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.6 2006-01-05 19:31:45 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.7 2006-04-28 21:49:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,7 +66,7 @@ BEGIN
     GROUPBOX            IDT_IDGRP_RADIOSELECT,   IDGRP_RADIOSELECT,       5,   3, 165 + EXTRAWIDTH_PROPNOTEBOOK,  43
 
     LTEXT               IDT_IDTXT_RADIOSTARTUP,  IDTXT_RADIOSTARTUP,     10,  28, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    COMBOBOX            "",                      IDCBX_RADIOSTARTUP,     10, -10, 155 + EXTRAWIDTH_PROPNOTEBOOK,  38, CBS_DROPDOWNLIST
+    COMBOBOX            "",                      IDCBX_RADIOSTARTUP,     10,  -2, 155 + EXTRAWIDTH_PROPNOTEBOOK,  30, CBS_DROPDOWNLIST
     AUTOCHECKBOX        IDT_IDTXT_RADIOSHUTDOWN, IDCHB_RADIOSHUTDOWN,    10,   6, 155 + EXTRAWIDTH_PROPNOTEBOOK,  10
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                            12, BS_NOTEBOOKBUTTON | WS_GROUP
