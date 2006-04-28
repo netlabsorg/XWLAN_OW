@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.126 2006-04-26 21:23:39 cla Exp $
+.. $Id: xwlaneng.inc,v 1.127 2006-04-28 18:02:14 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -202,7 +202,7 @@ The [=TITLE] supports the following mouse actions:
   a bubble help text, including the current status
   of the widget and selected Wireless LAN device.
   The Wireless LAN device can be selected within the
-  [.IDPNL_PROPERTIES_DEVICE] page of the [=TITLE]
+  [.IDPNL_PROPERTIES_PAGEDEVSELECT] page of the [=TITLE]
   [.IDPNL_PROPERTIES properties notebook]
 
 In addition to that the window of the [.IDPNL_EXEOPTIONS standalone program]
