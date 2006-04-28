@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.21 2006-04-26 21:23:35 cla Exp $
+* $Id: scandlg.c,v 1.22 2006-04-28 21:45:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -850,6 +850,9 @@ switch(msg)
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
                ULONG          ulRefreshPeriod;
+               ULONG          ulMinDialogWidth1ButtonRow;
+               ULONG          ulMinDialogWidth2ButtonRow;
+
 
       // save window data ptr
       psdd = (PSCANDLGDATA) mp2;
@@ -865,6 +868,7 @@ switch(msg)
       WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_CANCEL),    &swpCancelButton);
       WinQueryWindowPos( WinWindowFromID( hwnd, IDPBS_HELP),      &swpHelpButton);
 
+      // determine some values - static
       ulDlgMargin       = swpRefreshButton.x;
       ulButtonXGap      = swpConnectButton.x - swpRefreshButton.x - swpRefreshButton.cx;
       ulButtonRowHeight = swpHelpButton.y + swpHelpButton.cy;
@@ -874,12 +878,16 @@ switch(msg)
       sizelOrgDialog.cy = swpDialog.cy;
 
       // medium width - one button row
-      sizelMidDialog.cx = ulDlgMargin + swpHelpButton.x + swpHelpButton.cx;
+      sizelMidDialog.cx = swpHelpButton.x + swpHelpButton.cx + ulDlgMargin;
       sizelMidDialog.cy = (sizelMidDialog.cx * swpContainer.cy / swpContainer.cx) +
                           (1.5 * ulButtonRowHeight);
 
       // min width - two button row
-      sizelMinDialog.cx = ulDlgMargin + swpConnectButton.x + swpConnectButton.cx;
+      // determine some values - temporary
+      ulMinDialogWidth1ButtonRow = swpConnectButton.x + swpConnectButton.cx + ulDlgMargin;
+      ulMinDialogWidth2ButtonRow = ulDlgMargin + swpCancelButton.cx +
+                                   ulButtonXGap + swpHelpButton.cx + ulDlgMargin;
+      sizelMinDialog.cx = MAX( ulMinDialogWidth1ButtonRow, ulMinDialogWidth2ButtonRow);
       sizelMinDialog.cy = sizelMidDialog.cy;
 
       // if we have a stored window position ...
