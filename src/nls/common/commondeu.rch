@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.60 2006-04-29 15:59:10 cla Exp $
+* $Id: commondeu.rch,v 1.61 2006-04-29 20:40:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,7 +29,7 @@
 #define EXTRAWIDTH_PROPNOTEBOOK       15
 #define EXTRAWIDTH_SELECTPRF          15
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 15
-#define EXTRAWIDTH_PBSLOADSET          7
+#define EXTRAWIDTH_PBSLOADSET         12
 
 // define button width in subdialogs
 
