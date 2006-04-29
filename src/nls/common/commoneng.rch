@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.56 2006-04-29 15:33:51 cla Exp $
+* $Id: commoneng.rch,v 1.57 2006-04-29 15:59:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -296,6 +296,8 @@
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Keep configuration of Wireless LAN Interface"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Keep configuration of other interface"
 
+#define IDT_IDSTR_TITLE_LOADBITMAPSET       "Load status symbol set from directory"
+#define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Set script directory"
 
 // ---------------- status strings
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.48 2006-04-29 15:28:02 cla Exp $
+* $Id: propertiesdlg.c,v 1.49 2006-04-29 15:59:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -382,11 +382,16 @@ switch( SHORT1FROMMP( mp1))
       {
                DIRDLG         dd;
                BOOL           fResult;
+               CHAR           szTitle[ _MAX_PATH];
+
+      // load title
+      LOADSTRING( psdd->hmodResource, IDSTR_TITLE_LOADBITMAPSET, szTitle);
+
       // setup data
       memset( &dd, 0, sizeof( dd));
       dd.cbSize     = sizeof( dd);
       dd.fl         = WTK_DDS_CENTER;
-      dd.pszTitle   = "Load Bitmap Set from directory";
+      dd.pszTitle   = szTitle;
       strcpy( dd.szFullDir, psdd->pd.szLastBitmapDir);
 
       // launch dialog
@@ -467,12 +472,16 @@ switch( SHORT1FROMMP( mp1))
       {
                DIRDLG         dd;
                BOOL           fResult;
+               CHAR           szTitle[ _MAX_PATH];
+
+      // load title
+      LOADSTRING( psdd->hmodResource, IDSTR_TITLE_SETSCRIPTDIR, szTitle);
 
       // setup data
       memset( &dd, 0, sizeof( dd));
       dd.cbSize     = sizeof( dd);
       dd.fl         = WTK_DDS_CENTER;
-      dd.pszTitle   = "Set script directory";
+      dd.pszTitle   = szTitle;
       strcpy( dd.szFullDir, psdd->pd.szScriptPath);
 
       // launch dialog

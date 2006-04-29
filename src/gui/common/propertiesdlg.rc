@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rc,v 1.4 2006-01-05 19:31:45 cla Exp $
+* $Id: propertiesdlg.rc,v 1.5 2006-04-29 15:59:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -50,5 +50,7 @@ BEGIN
   IDSTR_CONFLRESOLVE_KEEPWLAN    IDT_IDSTR_CONFLRESOLVE_KEEPWLAN  
   IDSTR_CONFLRESOLVE_KEEPOTHER   IDT_IDSTR_CONFLRESOLVE_KEEPOTHER
 
+  IDSTR_TITLE_LOADBITMAPSET      IDT_IDSTR_TITLE_LOADBITMAPSET
+  IDSTR_TITLE_SETSCRIPTDIR       IDT_IDSTR_TITLE_SETSCRIPTDIR
 END
 
