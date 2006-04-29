@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.43 2006-04-29 15:28:00 cla Exp $
+* $Id: client.h,v 1.44 2006-04-29 16:16:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,24 +38,6 @@
 
 #define CLIENT_CONFIGURING(ptr)     (ptr->ulStatus == WLAN_STATUS_CONFIGURING)
 #define CLIENT_EXECUTINGSCRIPT(ptr) (ptr->ulStatus == WLAN_STATUS_SCRIPT)
-
-// actions for mouse clicks
-#define CLIENT_MB1DBL_NEXTPRFSCAN      0
-#define CLIENT_MB1DBL_NEXTPRF          1
-#define CLIENT_MB1DBL_ENABLERADIO      2
-#define CLIENT_MB1DBL_DISABLETCPIP     3
-#define CLIENT__MAX_MB1DBL CLIENT_MB1DBL_DISABLETCPIP + 1
-
-// ranges for spinbuttons
-#define RANGE_MIN_SCANINTERVAL  2
-#define RANGE_MAX_SCANINTERVAL  60
-#define RANGE_MIN_SCANRETRIES   1
-#define RANGE_MAX_SCANRETRIES   3600
-
-// values for PROPERTIESDATA.ulEnableRadioOnStartup
-#define RADIO_USESAVEDVALUE    0
-#define RADIO_ENABLEONSTARTUP  1
-#define RADIO_DISABLEONSTARTUP 2
 
 // window data - only used by the executable version,
 // as all this is handled by XCenter for the widget

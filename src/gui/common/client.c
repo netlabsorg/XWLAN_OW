@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.141 2006-04-29 15:27:59 cla Exp $
+* $Id: client.c,v 1.142 2006-04-29 16:16:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -2939,8 +2939,8 @@ switch (ulCommandId)
       // for certain actions, check for radio and available profiles first
       switch (pcd->pd.ulActionMB1DBL)
          {
-         case CLIENT_MB1DBL_NEXTPRFSCAN:
-         case CLIENT_MB1DBL_NEXTPRF:
+         case MOUSE_MB1DBL_NEXTPRFSCAN:
+         case MOUSE_MB1DBL_NEXTPRF:
             if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
                {
                WinAlarm( HWND_DESKTOP, WA_ERROR);
@@ -2953,7 +2953,7 @@ switch (ulCommandId)
 
       switch (pcd->pd.ulActionMB1DBL)
          {
-         case CLIENT_MB1DBL_NEXTPRFSCAN:
+         case MOUSE_MB1DBL_NEXTPRFSCAN:
             // emulate "scan now menu item"
             if (CLIENT_SEARCHING(pcd))
                WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
@@ -2961,17 +2961,17 @@ switch (ulCommandId)
                _activateNextProfile( pcd, FALSE);
             break;
 
-         case CLIENT_MB1DBL_NEXTPRF:
+         case MOUSE_MB1DBL_NEXTPRF:
             if (CLIENT_SCANNING(pcd))
                ClientStopProfilesScan( pcd);
             _activateNextProfile( pcd, FALSE);
             break;
 
-         case CLIENT_MB1DBL_ENABLERADIO:
+         case MOUSE_MB1DBL_ENABLERADIO:
             WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
             break;
 
-         case CLIENT_MB1DBL_DISABLETCPIP:
+         case MOUSE_MB1DBL_DISABLETCPIP:
             if (!_isIpInterfaceUsable( pcd))
                {
                WinAlarm( HWND_DESKTOP, WA_ERROR);

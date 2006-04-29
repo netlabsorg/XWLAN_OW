@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.49 2006-04-29 15:59:09 cla Exp $
+* $Id: propertiesdlg.c,v 1.50 2006-04-29 16:16:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -261,8 +261,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:
-      DLGINITSPIN( hwnd, IDSPB_SCANINTERVAL,  RANGE_MAX_SCANINTERVAL, RANGE_MIN_SCANINTERVAL);
-      DLGINITSPIN( hwnd, IDSPB_SCANRETRIES,   RANGE_MAX_SCANRETRIES,  RANGE_MIN_SCANRETRIES);
+      DLGINITSPIN( hwnd, IDSPB_SCANINTERVAL,  MAX_SCANINTERVAL, MIN_SCANINTERVAL);
+      DLGINITSPIN( hwnd, IDSPB_SCANRETRIES,   MAX_SCANRETRIES,  MIN_SCANRETRIES);
       break;
 
    case IDDLG_PROPERTIES_PAGEDEVSELECT:
@@ -295,7 +295,7 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEMOUSE:
       _setupListbox( hwnd, IDCBX_MB1DBLCLICK, 
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
-                     CLIENT__MAX_MB1DBL);
+                     MOUSE__MAX_MB1DBL);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:

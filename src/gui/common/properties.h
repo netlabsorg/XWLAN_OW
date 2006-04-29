@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.19 2006-04-29 15:28:01 cla Exp $
+* $Id: properties.h,v 1.20 2006-04-29 16:16:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,6 +58,18 @@ typedef struct _PROPERTIESDATA {
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
 
+// values for PROPERTIESDATA.ulActionMB1DBL
+#define MOUSE_MB1DBL_NEXTPRFSCAN      0
+#define MOUSE_MB1DBL_NEXTPRF          1
+#define MOUSE_MB1DBL_ENABLERADIO      2
+#define MOUSE_MB1DBL_DISABLETCPIP     3
+#define MOUSE__MAX_MB1DBL MOUSE_MB1DBL_DISABLETCPIP + 1
+
+// values for PROPERTIESDATA.ulEnableRadioOnStartup
+#define RADIO_USESAVEDVALUE    0
+#define RADIO_ENABLEONSTARTUP  1
+#define RADIO_DISABLEONSTARTUP 2
+
 // values for PROPERTIESDATA.ulBitmapStyle
 #define BITMAPSTYLE_WIDTH_SYSTEM      0
 #define BITMAPSTYLE_WIDTH_16          1
@@ -74,6 +86,14 @@ typedef struct _PROPERTIESDATA {
 #define TCPIP_CONFLICTRESOLVE_KEEPWLAN    1
 #define TCPIP_CONFLICTRESOLVE_KEEPOTHER   2
 
+// range for PROPERTIESDATA.ulScanIntervalSeconds
+#define MIN_SCANINTERVAL  2
+#define MAX_SCANINTERVAL  60
+
+// range for PROPERTIESDATA.ulScanRetries
+#define MIN_SCANRETRIES   1
+#define MAX_SCANRETRIES   3600
+
 // range for PROPERTIESDATA.ulDisableRadioOnDisconnectWait
 #define MIN_DISABLERADIOONDISCONNECTWAIT   1
 #define MAX_DISABLERADIOONDISCONNECTWAIT  60
@@ -85,13 +105,13 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_ENABLERADIO                      TRUE
 #define DEFAULT_SCANONSTARTUP                    FALSE
 #define DEFAULT_SCANONREINSERT                   FALSE
-#define DEFAULT_SCANINTERVALSECONDS              2
-#define DEFAULT_SCANRETRIES                      3600
+#define DEFAULT_SCANINTERVALSECONDS              MIN_SCANINTERVAL
+#define DEFAULT_SCANRETRIES                      MAX_SCANRETRIES
 #define DEFAULT_ENABLERADIOONSTARTUP             RADIO_USESAVEDVALUE
 #define DEFAULT_DISABLERADIOONSHUTDOWN           FALSE
 #define DEFAULT_DISABLERADIOONDISCONNECT         FALSE
 #define DEFAULT_DISABLERADIOONDISCONNECTWAIT     MIN_DISABLERADIOONDISCONNECTWAIT
-#define DEFAULT_MB1DBLCLICK                      CLIENT_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_MB1DBLCLICK                      MOUSE_MB1DBL_NEXTPRFSCAN
 #define DEFAULT_IPINTERFACE                      -1
 #define DEFAULT_ENABLESCRIPTS                    TRUE
 #define DEFAULT_WAITFORSCRIPTS                   TRUE
