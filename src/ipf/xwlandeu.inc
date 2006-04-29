@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.123 2006-04-26 21:23:37 cla Exp $
+.. $Id: xwlandeu.inc,v 1.124 2006-04-29 15:28:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -249,7 +249,17 @@ legt die Funkeigenschaften fest:
 .el
 .. ------------------
 - [=IDT_IDTXT_RADIOSHUTDOWN]
-= wÑhlen Sie diese Option, wenn bei Programmende der Funk aktiviert werden soll.
+= wÑhlen Sie diese Option, wenn bei Programmende der Funk aktiviert werden soll
+.. ------------------
+- [=IDT_IDCHB_RADIOSTOP]
+= wÑhlen Sie diese Option, wenn der Funk aktiviert werden soll,
+  sobald eine Verbindung verloren geht, oder nach Programmstart
+  keine Verbindung aufgebaut werden kann
+.. ------------------
+- [=IDT_IDTXT_RADIOSTOPWAIT]
+= diese Einstellung legt die Anzahl von Minuten fest, die 
+  ohne Verbindung abgewartet werden soll, bevor der Funk automatisch
+  deaktiviert wird
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -1760,6 +1770,13 @@ _*Neu:*_
 .ul
 - der [.IDPNL_HOTSPOT_SCAN ZugÑnge suchen-Dialog] kann jetzt in der Grîsse verÑndert
   werden und speichert Position und Grîsse.
+- die neue Einstellung *[=IDT_IDCHB_RADIOSTOP]* auf der Einstellungseite
+  [.IDPNL_PROPERTIES_PAGERADIO] erlaubt es, den Funk automatisch zu deaktivieren,
+  wenn eine Verbindung veloren geht oder nach Programmstart nicht aufgebaut werden kann.
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGERADIO]: neue Eigenschaft *[=IDT_IDCHB_RADIOSTOP]* hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 2.13

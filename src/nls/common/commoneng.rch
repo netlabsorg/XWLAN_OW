@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.54 2006-01-05 19:31:50 cla Exp $
+* $Id: commoneng.rch,v 1.55 2006-04-29 15:28:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,7 +95,9 @@
 #define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
 #define IDT_IDGRP_RADIOSELECT               "Radio Properties"
 #define IDT_IDTXT_RADIOSTARTUP              "Activation on program startup"
-#define IDT_IDTXT_RADIOSHUTDOWN             "Deactivate on program end"
+#define IDT_IDTXT_RADIOSHUTDOWN             "Deactivate on ~program end"
+#define IDT_IDCHB_RADIOSTOP                 "Deactivate on missing ~connection"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Waiting period before deactivation in min."
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Connection Scan"
 #define IDT_IDGRP_CONNECTIONSCAN            "Connection Scan Properties"

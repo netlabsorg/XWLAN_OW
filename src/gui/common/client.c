@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.140 2006-04-26 21:23:32 cla Exp $
+* $Id: client.c,v 1.141 2006-04-29 15:27:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,9 +79,7 @@ static   CHAR           szHelpFile[ _MAX_PATH];
 #define TIMEOUT_CHECKWLANSTRENGTH      500
 
 #define TIMERID_CHECKPROFILE             2
-
-#define TIMERID_DELAYEDENABLERADIO       1
-#define TIMEOUT_DELAYEDENABLERADIO     500
+#define TIMERID_DISABLERADIO             3
 
 // global static data
 static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
@@ -1512,6 +1510,24 @@ do
 
    // ------------------------------------------------
 
+   // check if we should disable radio after loosing the connection
+   if ((sid.usStatus == WLAN_STATUS_SEARCHING) &&
+       (pcd->pd.fDisableRadioOnDisconnect)     &&
+       (!pcd->fDisableTimerActive))
+      {
+      // start timer to disable radio (timout is stored in minutes)
+      if (WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_DISABLERADIO,
+                         pcd->pd.ulDisableRadioOnDisconnectWait * 60 * 1000))
+         pcd->fDisableTimerActive = TRUE;
+      }
+   else if ((sid.usStatus != WLAN_STATUS_SEARCHING) &&
+            (pcd->fDisableTimerActive))
+      {
+      WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_DISABLERADIO);
+      pcd->fDisableTimerActive = FALSE;
+      }
+
+   // ------------------------------------------------
 
    if (pcd->ulStatus != (ULONG) sid.usStatus)
       {
@@ -2872,6 +2888,8 @@ switch (ulTimerId)
       }
       break; // case TIMERID_CHECKWLANSTRENGTH:
 
+   // ------------------------------------
+
    case TIMERID_CHECKPROFILE:
 
       if (!CLIENT_SEARCHING( pcd))
@@ -2884,8 +2902,20 @@ switch (ulTimerId)
       if (!_activateNextProfile( pcd, TRUE))
          WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKPROFILE);
 
-
       break; // case TIMERID_CHECKPROFILE:
+
+   // ------------------------------------
+
+   case TIMERID_DISABLERADIO:
+
+      // stop timer
+      WinStopTimer( CURRENTHAB, hwnd, TIMERID_DISABLERADIO);
+      pcd->fDisableTimerActive = FALSE;
+
+      // disable radio
+      WLanEnableRadio( pcd->hfileDriver, FALSE);
+
+      break; // case TIMERID_DISABLERADIO:
 
    } // switch (LONGFROMMP( mp1))
 

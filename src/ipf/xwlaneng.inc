@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.127 2006-04-28 18:02:14 cla Exp $
+.. $Id: xwlaneng.inc,v 1.128 2006-04-29 15:28:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -245,6 +245,14 @@ determines the radio properties:
 .. ------------------
 - [=IDT_IDTXT_RADIOSHUTDOWN]
 = select this option to disable radio on program end
+.. ------------------
+- [=IDT_IDCHB_RADIOSTOP]
+= select this option to disable radio if the connection gets lost
+  or cannot be obtained on program startup
+.. ------------------
+- [=IDT_IDTXT_RADIOSTOPWAIT]
+= this property determines the amount of minutes that should be waited
+  without a connection, before the radio will be disabled
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -1684,6 +1692,13 @@ _*New:*_
 .ul
 - the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
   position and size.
+- the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
+  [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
+  if the connection gets lost or cannot be obtained on program startup
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGERADIO]: added new property *[=IDT_IDCHB_RADIOSTOP]*
 
 .. ----------------------------------------
 .3 Version 2.13

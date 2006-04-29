@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.18 2006-04-26 21:23:35 cla Exp $
+* $Id: properties.h,v 1.19 2006-04-29 15:28:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,6 +38,8 @@ typedef struct _PROPERTIESDATA {
          ULONG          ulScanRetries;
          ULONG          ulEnableRadioOnStartup;
          BOOL           fDisableRadioOnShutdown;
+         BOOL           fDisableRadioOnDisconnect;
+         ULONG          ulDisableRadioOnDisconnectWait;
          ULONG          ulActionMB1DBL;
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];
@@ -72,25 +74,31 @@ typedef struct _PROPERTIESDATA {
 #define TCPIP_CONFLICTRESOLVE_KEEPWLAN    1
 #define TCPIP_CONFLICTRESOLVE_KEEPOTHER   2
 
+// range for PROPERTIESDATA.ulDisableRadioOnDisconnectWait
+#define MIN_DISABLERADIOONDISCONNECTWAIT   1
+#define MAX_DISABLERADIOONDISCONNECTWAIT  60
+
 // defaults for properties
-#define DEFAULT_BEEPPROFILEERR         TRUE
-#define DEFAULT_BEEPCONFIGERR          TRUE
-#define DEFAULT_ENABLEBEEPRANGE        TRUE
-#define DEFAULT_ENABLERADIO            TRUE
-#define DEFAULT_SCANONSTARTUP          FALSE
-#define DEFAULT_SCANONREINSERT         FALSE
-#define DEFAULT_SCANINTERVALSECONDS    2
-#define DEFAULT_SCANRETRIES            3600
-#define DEFAULT_ENABLERADIOONSTARTUP   RADIO_USESAVEDVALUE
-#define DEFAULT_DISABLERADIOONSHUTDOWN FALSE
-#define DEFAULT_MB1DBLCLICK            CLIENT_MB1DBL_NEXTPRFSCAN
-#define DEFAULT_IPINTERFACE            -1
-#define DEFAULT_ENABLESCRIPTS          TRUE
-#define DEFAULT_WAITFORSCRIPTS         TRUE
-#define DEFAULT_BITMAPSTYLE            BITMAPSTYLE_WIDTH_SYSTEM
-#define DEFAULT_BITMAPROTATION         BITMAPSTYLE_ROTATION_0
-#define DEFAULT_TCPIPEXECUTESETUP      FALSE
-#define DEFAULT_TCPIPCONFLICTRESOLVE   TCPIP_CONFLICTRESOLVE_PROMPT
+#define DEFAULT_BEEPPROFILEERR                   TRUE
+#define DEFAULT_BEEPCONFIGERR                    TRUE
+#define DEFAULT_ENABLEBEEPRANGE                  TRUE
+#define DEFAULT_ENABLERADIO                      TRUE
+#define DEFAULT_SCANONSTARTUP                    FALSE
+#define DEFAULT_SCANONREINSERT                   FALSE
+#define DEFAULT_SCANINTERVALSECONDS              2
+#define DEFAULT_SCANRETRIES                      3600
+#define DEFAULT_ENABLERADIOONSTARTUP             RADIO_USESAVEDVALUE
+#define DEFAULT_DISABLERADIOONSHUTDOWN           FALSE
+#define DEFAULT_DISABLERADIOONDISCONNECT         FALSE
+#define DEFAULT_DISABLERADIOONDISCONNECTWAIT     MIN_DISABLERADIOONDISCONNECTWAIT
+#define DEFAULT_MB1DBLCLICK                      CLIENT_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_IPINTERFACE                      -1
+#define DEFAULT_ENABLESCRIPTS                    TRUE
+#define DEFAULT_WAITFORSCRIPTS                   TRUE
+#define DEFAULT_BITMAPSTYLE                      BITMAPSTYLE_WIDTH_SYSTEM
+#define DEFAULT_BITMAPROTATION                   BITMAPSTYLE_ROTATION_0
+#define DEFAULT_TCPIPEXECUTESETUP                FALSE
+#define DEFAULT_TCPIPCONFLICTRESOLVE             TCPIP_CONFLICTRESOLVE_PROMPT
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

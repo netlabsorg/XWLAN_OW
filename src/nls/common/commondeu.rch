@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.57 2006-01-05 19:31:49 cla Exp $
+* $Id: commondeu.rch,v 1.58 2006-04-29 15:28:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -96,7 +96,9 @@
 #define IDT_IDDLG_PROPERTIES_PAGERADIO      "Funk"
 #define IDT_IDGRP_RADIOSELECT               "Einstellungen fÅr Funk"
 #define IDT_IDTXT_RADIOSTARTUP              "Aktivierung bei Programmstart"
-#define IDT_IDTXT_RADIOSHUTDOWN             "Bei Programmende deaktivieren"
+#define IDT_IDTXT_RADIOSHUTDOWN             "Bei ~Programmende deaktivieren"
+#define IDT_IDCHB_RADIOSTOP                 "Bei fehlender ~Verbindung deaktivieren"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Wartezeit vor Deaktivierung in Min."
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Verbindungssuche"
 #define IDT_IDGRP_CONNECTIONSCAN            "Einstellungen fÅr Verbindungssuche"

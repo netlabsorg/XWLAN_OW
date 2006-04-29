@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.47 2006-01-05 19:31:44 cla Exp $
+* $Id: propertiesdlg.c,v 1.48 2006-04-29 15:28:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -254,6 +254,10 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_RADIOSTARTUP,
                      psdd->hmodResource, IDSTR_RADIOPROFILE,
                      IDSTR_RADIOOFF - IDSTR_RADIOPROFILE + 1);
+      DLGINITSPIN( hwnd, IDSPB_RADIOSTOPWAIT,  
+                   MAX_DISABLERADIOONDISCONNECTWAIT,
+                   MIN_DISABLERADIOONDISCONNECTWAIT);
+      CLICKEDBUTTON( hwnd, IDCHB_RADIOSTOP);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:
@@ -336,6 +340,12 @@ static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
 
 switch( SHORT1FROMMP( mp1))
    {
+
+   case IDCHB_RADIOSTOP:
+      psdd->pd.fDisableRadioOnDisconnect = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSTOP);
+      ENABLEWINDOW( hwnd, IDTXT_RADIOSTOPWAIT, psdd->pd.fDisableRadioOnDisconnect);
+      ENABLEWINDOW( hwnd, IDSPB_RADIOSTOPWAIT, psdd->pd.fDisableRadioOnDisconnect);
+      break;
 
    case IDPBS_EDITSCRIPT:
       EditScript( psdd->pd.szScriptPath);
@@ -507,15 +517,17 @@ ulWindowId =  WINDOWID( hwnd);
 switch (ulWindowId)
    {
    case IDDLG_PROPERTIES_PAGERADIO:
-      psdd->pd.ulEnableRadioOnStartup  = QUERYSELECTION( hwnd, IDCBX_RADIOSTARTUP, LIT_FIRST);
-      psdd->pd.fDisableRadioOnShutdown = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN);
+      psdd->pd.ulEnableRadioOnStartup    = QUERYSELECTION( hwnd, IDCBX_RADIOSTARTUP, LIT_FIRST);
+      psdd->pd.fDisableRadioOnShutdown   = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN);
+      psdd->pd.fDisableRadioOnDisconnect = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSTOP);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_RADIOSTOPWAIT, &psdd->pd.ulDisableRadioOnDisconnectWait);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:
       psdd->pd.fScanProfilesOnStartup     = QUERYCHECKVALUE( hwnd, IDCHB_SCANONSTARTUP);
       psdd->pd.fScanProfilesOnReinsertion = QUERYCHECKVALUE( hwnd, IDCHB_SCANONREINSERT);
-      DLGQUERYSPINNUMVALUE(hwnd, IDSPB_SCANINTERVAL, &psdd->pd.ulScanIntervalSeconds);
-      DLGQUERYSPINNUMVALUE(hwnd, IDSPB_SCANRETRIES, &psdd->pd.ulScanRetries);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_SCANINTERVAL, &psdd->pd.ulScanIntervalSeconds);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_SCANRETRIES, &psdd->pd.ulScanRetries);
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
@@ -561,6 +573,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGERADIO:
       SETSELECTION( hwnd, IDCBX_RADIOSTARTUP, DEFAULT_ENABLERADIOONSTARTUP);
       SETCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN, DEFAULT_DISABLERADIOONSHUTDOWN);
+      SETCHECKVALUE( hwnd, IDCHB_RADIOSTOP, DEFAULT_DISABLERADIOONDISCONNECT);
+      DLGSETSPIN( hwnd, IDSPB_RADIOSTOPWAIT, DEFAULT_DISABLERADIOONDISCONNECTWAIT);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:
@@ -629,6 +643,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGERADIO:
       SETSELECTION( hwnd, IDCBX_RADIOSTARTUP, psdd->pd.ulEnableRadioOnStartup);
       SETCHECKVALUE( hwnd, IDCHB_RADIOSHUTDOWN, psdd->pd.fDisableRadioOnShutdown);
+      SETCHECKVALUE( hwnd, IDCHB_RADIOSTOP, psdd->pd.fDisableRadioOnDisconnect);
+      DLGSETSPIN( hwnd, IDSPB_RADIOSTOPWAIT, psdd->pd.ulDisableRadioOnDisconnectWait);
       break;
 
    case IDDLG_PROPERTIES_PAGESCAN:

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.42 2005-12-07 20:04:15 cla Exp $
+* $Id: client.h,v 1.43 2006-04-29 15:28:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,6 +118,7 @@ typedef struct _CLIENTDATA {
          BOOL           fScanOnCardInserted;
          ULONG          ulDriverId;
          TID            tidScript;
+         BOOL           fDisableTimerActive;
 
          BOOL           fProfileScanActive;
          ULONG          ulScanIntervalSeconds;

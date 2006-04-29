@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.24 2006-04-26 21:23:35 cla Exp $
+* $Id: properties.c,v 1.25 2006-04-29 15:28:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -52,30 +52,32 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 
 
 // keys for new data
-#define INI_KEYNAME_ENABLEPROFILEERRORBEEP    "EnableProfileErrorBeep"
-#define INI_KEYNAME_ENABLECONFIGERRORBEEP     "EnableConfigErrorBeep"
-#define INI_KEYNAME_ENABLERANGEBEEP           "EnableRangeBeep"
-#define INI_KEYNAME_ENABLERADIO               "EnableRadio"
-#define INI_KEYNAME_SCANPROFILESONSTARTUP     "ScanProfilesOnStartup"
-#define INI_KEYNAME_SCANPROFILESONREINSERTION "ScanProfilesOnReinsertion"
-#define INI_KEYNAME_SCANINTERVALSECONDS       "ScanIntervalSeconds"
-#define INI_KEYNAME_SCANRETRIES               "ScanRetries"
-#define INI_KEYNAME_SCANDLGPOS                "ScanDlgPos"
-#define INI_KEYNAME_ENABLERADIOONSTARTUP      "EnableRadioOnStartup"
-#define INI_KEYNAME_DISABLERADIOONSHUTDOWN    "DisableRadioOnShutdown"
-#define INI_KEYNAME_ACTIONMB1DBL              "ActionMB1DBL"
-#define INI_KEYNAME_IPINTERFACE               "IpInterface"
-#define INI_KEYNAME_DRIVERNAME                "DriverName"
-#define INI_KEYNAME_PROFILENAME               "ProfileName"
-#define INI_KEYNAME_PROFILEPATH               "ProfilePath"
-#define INI_KEYNAME_SCRIPTPATH                "ScriptPath"
-#define INI_KEYNAME_ENABLESCRIPTS             "EnableScripts"
-#define INI_KEYNAME_WAITFORSCRIPTS            "WaitForScripts"
-#define INI_KEYNAME_BITMAPSTYLE               "BitmapStyle"
-#define INI_KEYNAME_BITMAPROTATION            "BitmapRotation"
-#define INI_KEYNAME_LASTBITMAPDIR             "LastBitmapDir"
-#define INI_KEYNAME_TCPIPEXECUTESETUP         "TCPIPExecuteSetup"
-#define INI_KEYNAME_TCPIPCONFLICTRESOLVE      "TCPIPConflictResolve"
+#define INI_KEYNAME_ENABLEPROFILEERRORBEEP       "EnableProfileErrorBeep"
+#define INI_KEYNAME_ENABLECONFIGERRORBEEP        "EnableConfigErrorBeep"
+#define INI_KEYNAME_ENABLERANGEBEEP              "EnableRangeBeep"
+#define INI_KEYNAME_ENABLERADIO                  "EnableRadio"
+#define INI_KEYNAME_SCANPROFILESONSTARTUP        "ScanProfilesOnStartup"
+#define INI_KEYNAME_SCANPROFILESONREINSERTION    "ScanProfilesOnReinsertion"
+#define INI_KEYNAME_SCANINTERVALSECONDS          "ScanIntervalSeconds"
+#define INI_KEYNAME_SCANRETRIES                  "ScanRetries"
+#define INI_KEYNAME_SCANDLGPOS                   "ScanDlgPos"
+#define INI_KEYNAME_ENABLERADIOONSTARTUP         "EnableRadioOnStartup"
+#define INI_KEYNAME_DISABLERADIOONSHUTDOWN       "DisableRadioOnShutdown"
+#define INI_KEYNAME_DISABLERADIOONDISCONNECT     "DisableRadioOnDisconnect"
+#define INI_KEYNAME_DISABLERADIOONDISCONNECTWAIT "DisableRadioOnDisconnectWait"
+#define INI_KEYNAME_ACTIONMB1DBL                 "ActionMB1DBL"
+#define INI_KEYNAME_IPINTERFACE                  "IpInterface"
+#define INI_KEYNAME_DRIVERNAME                   "DriverName"
+#define INI_KEYNAME_PROFILENAME                  "ProfileName"
+#define INI_KEYNAME_PROFILEPATH                  "ProfilePath"
+#define INI_KEYNAME_SCRIPTPATH                   "ScriptPath"
+#define INI_KEYNAME_ENABLESCRIPTS                "EnableScripts"
+#define INI_KEYNAME_WAITFORSCRIPTS               "WaitForScripts"
+#define INI_KEYNAME_BITMAPSTYLE                  "BitmapStyle"
+#define INI_KEYNAME_BITMAPROTATION               "BitmapRotation"
+#define INI_KEYNAME_LASTBITMAPDIR                "LastBitmapDir"
+#define INI_KEYNAME_TCPIPEXECUTESETUP            "TCPIPExecuteSetup"
+#define INI_KEYNAME_TCPIPCONFLICTRESOLVE         "TCPIPConflictResolve"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -216,6 +218,12 @@ do
       if (!READINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN, ppd->fDisableRadioOnShutdown))
          ppd->fDisableRadioOnShutdown = DEFAULT_DISABLERADIOONSHUTDOWN;
 
+      if (!READINITVALUE( INI_KEYNAME_DISABLERADIOONDISCONNECT, ppd->fDisableRadioOnDisconnect))
+         ppd->fDisableRadioOnDisconnect = DEFAULT_DISABLERADIOONDISCONNECT;
+
+      if (!READINITVALUE( INI_KEYNAME_DISABLERADIOONDISCONNECTWAIT, ppd->ulDisableRadioOnDisconnectWait))
+         ppd->ulDisableRadioOnDisconnectWait = DEFAULT_DISABLERADIOONDISCONNECTWAIT;
+
       if (!READINITVALUE( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
          ppd->ulActionMB1DBL = DEFAULT_MB1DBLCLICK;
 
@@ -310,57 +318,60 @@ do
    if (!ppd)
       break;
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLEPROFILEERRORBEEP,    ppd->fEnableProfileErrorBeep);
-   WRITEINITVALUE( INI_KEYNAME_ENABLECONFIGERRORBEEP,     ppd->fEnableConfigErrorBeep);
-   WRITEINITVALUE( INI_KEYNAME_ENABLERANGEBEEP,           ppd->fEnableRangeBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLEPROFILEERRORBEEP,          ppd->fEnableProfileErrorBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLECONFIGERRORBEEP,           ppd->fEnableConfigErrorBeep);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERANGEBEEP,                 ppd->fEnableRangeBeep);
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLERADIO,               ppd->fEnableRadio);
-   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONSTARTUP,     ppd->fScanProfilesOnStartup);
-   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION, ppd->fScanProfilesOnReinsertion);
-   WRITEINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS,       ppd->ulScanIntervalSeconds);
-   WRITEINITVALUE( INI_KEYNAME_SCANRETRIES,               ppd->ulScanRetries);
-   WRITEINITDATA(  INI_KEYNAME_SCANDLGPOS,                ppd->swpScanDlg);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERADIO,                     ppd->fEnableRadio);
+   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONSTARTUP,           ppd->fScanProfilesOnStartup);
+   WRITEINITVALUE( INI_KEYNAME_SCANPROFILESONREINSERTION,       ppd->fScanProfilesOnReinsertion);
+   WRITEINITVALUE( INI_KEYNAME_SCANINTERVALSECONDS,             ppd->ulScanIntervalSeconds);
+   WRITEINITVALUE( INI_KEYNAME_SCANRETRIES,                     ppd->ulScanRetries);
+   WRITEINITDATA(  INI_KEYNAME_SCANDLGPOS,                      ppd->swpScanDlg);
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP,      ppd->ulEnableRadioOnStartup);
-   WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN,    ppd->fDisableRadioOnShutdown);
-   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,              ppd->ulActionMB1DBL);
-   WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,               ppd->ulIpInterface);
+   WRITEINITVALUE( INI_KEYNAME_ENABLERADIOONSTARTUP,            ppd->ulEnableRadioOnStartup);
+   WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONSHUTDOWN,          ppd->fDisableRadioOnShutdown);
+   WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONDISCONNECT,        ppd->fDisableRadioOnDisconnect);
+   WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONDISCONNECTWAIT,    ppd->ulDisableRadioOnDisconnectWait);
 
-   WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,     ppd->szDriverName);
-   WRITEINITSTRING( INI_KEYNAME_PROFILENAME,    ppd->szProfileName);
-   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,    ppd->szProfilePath);
+   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,                    ppd->ulActionMB1DBL);
+   WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,                     ppd->ulIpInterface);
+
+   WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,                     ppd->szDriverName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILENAME,                    ppd->szProfileName);
+   WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,                    ppd->szProfilePath);
 
 #ifndef DEBUG
-   WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,     ppd->szScriptPath);
+   WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,                     ppd->szScriptPath);
 #endif
 
-   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,     ppd->fEnableScripts);
-   WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,    ppd->fWaitForScripts);
-   WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,       ppd->ulBitmapStyle);
-   WRITEINITVALUE( INI_KEYNAME_BITMAPROTATION, ppd->ulBitmapRotation);
+   WRITEINITVALUE( INI_KEYNAME_ENABLESCRIPTS,                   ppd->fEnableScripts);
+   WRITEINITVALUE( INI_KEYNAME_WAITFORSCRIPTS,                  ppd->fWaitForScripts);
+   WRITEINITVALUE( INI_KEYNAME_BITMAPSTYLE,                     ppd->ulBitmapStyle);
+   WRITEINITVALUE( INI_KEYNAME_BITMAPROTATION,                  ppd->ulBitmapRotation);
 
 #define WRITEINITSTRINGNOTEMPTY(k,v) if (strlen( v)) WRITEINITSTRING(k,v); else DELETEINITDATA(k,v)
 
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONNNONE,     ppd->sbfl.szBmpFileNotConnected);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN20,       ppd->sbfl.szBmpFileConnected20);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN40,       ppd->sbfl.szBmpFileConnected40);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN60,       ppd->sbfl.szBmpFileConnected60);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN80,       ppd->sbfl.szBmpFileConnected80);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN100,      ppd->sbfl.szBmpFileConnected100);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NOCARD,       ppd->sbfl.szBmpFileNoCard);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODRIVER,     ppd->sbfl.szBmpFileNoDriver);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_DISABLED,     ppd->sbfl.szBmpFileDisabled);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SEARCHING,    ppd->sbfl.szBmpFileSearching);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCANNING,     ppd->sbfl.szBmpFileScanning);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONFIGURING,  ppd->sbfl.szBmpFileConfiguring);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODATAACCESS, ppd->sbfl.szBmpFileNoDataAccess);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_IPDISABLED,   ppd->sbfl.szBmpFileIpDisabled);
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCRIPT,       ppd->sbfl.szBmpFileScript);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONNNONE,       ppd->sbfl.szBmpFileNotConnected);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN20,         ppd->sbfl.szBmpFileConnected20);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN40,         ppd->sbfl.szBmpFileConnected40);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN60,         ppd->sbfl.szBmpFileConnected60);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN80,         ppd->sbfl.szBmpFileConnected80);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONN100,        ppd->sbfl.szBmpFileConnected100);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NOCARD,         ppd->sbfl.szBmpFileNoCard);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODRIVER,       ppd->sbfl.szBmpFileNoDriver);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_DISABLED,       ppd->sbfl.szBmpFileDisabled);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SEARCHING,      ppd->sbfl.szBmpFileSearching);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCANNING,       ppd->sbfl.szBmpFileScanning);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_CONFIGURING,    ppd->sbfl.szBmpFileConfiguring);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_NODATAACCESS,   ppd->sbfl.szBmpFileNoDataAccess);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_IPDISABLED,     ppd->sbfl.szBmpFileIpDisabled);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_BMP_SCRIPT,         ppd->sbfl.szBmpFileScript);
 
-   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_LASTBITMAPDIR,    ppd->szLastBitmapDir);
+   WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_LASTBITMAPDIR,      ppd->szLastBitmapDir);
 
-   WRITEINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP,        ppd->fExecuteSetup);
-   WRITEINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE,     ppd->ulTCPIPConflictResolve);
+   WRITEINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP,           ppd->fExecuteSetup);
+   WRITEINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE,        ppd->ulTCPIPConflictResolve);
 
    fResult = TRUE;
 

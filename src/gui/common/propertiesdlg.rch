@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.4 2006-01-05 19:31:45 cla Exp $
+* $Id: propertiesdlg.rch,v 1.5 2006-04-29 15:28:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,9 @@
 #define IDTXT_RADIOSTARTUP             0x3082
 #define IDCBX_RADIOSTARTUP             0x3083
 #define IDCHB_RADIOSHUTDOWN            0x3084
+#define IDCHB_RADIOSTOP                0x3085
+#define IDTXT_RADIOSTOPWAIT            0x3086
+#define IDSPB_RADIOSTOPWAIT            0x3087
 
 #define IDDLG_PROPERTIES_PAGESCAN      0x3100
 #define IDGRP_CONNECTIONSCAN           0x3101
