@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.124 2006-04-29 15:28:03 cla Exp $
+.. $Id: xwlandeu.inc,v 1.125 2006-04-29 15:33:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -239,7 +239,7 @@ legt die Funkeigenschaften fest:
   - [=IDT_IDSTR_RADIOPROFILE]            
   = wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart nur dann aktiviert,
     wenn er zum Zeitpunkt des letzten Programmendes aktiviert war. Eine Deaktivierung
-    durch die Option *[=IDT_IDTXT_RADIOSHUTDOWN]* wird hierbei nicht berÅcksichtigt
+    durch die Option *[=IDT_IDCHB_RADIOSHUTDOWN]* wird hierbei nicht berÅcksichtigt
   - [=IDT_IDSTR_RADIOON]
   = wÑhlen Sie diese Option, damit [=TITLE] den Funk bei Programmstart
     immer aktiviert
@@ -248,7 +248,7 @@ legt die Funkeigenschaften fest:
     immer deaktiviert
 .el
 .. ------------------
-- [=IDT_IDTXT_RADIOSHUTDOWN]
+- [=IDT_IDCHB_RADIOSHUTDOWN]
 = wÑhlen Sie diese Option, wenn bei Programmende der Funk aktiviert werden soll
 .. ------------------
 - [=IDT_IDCHB_RADIOSTOP]
@@ -1789,7 +1789,7 @@ _*Neu:*_
   die Eigenschaft zur (De-)Aktivierung des Funks bei Programmstart
   wird nunmehr Åber eine Combobox anstatt durch Radioknîpfe eingestellt.
 - neue [.IDPNL_PROPERTIES_PAGERADIO]-Eigenschaft 
-  *[=IDT_IDTXT_RADIOSHUTDOWN]* implementiert
+  *[=IDT_IDCHB_RADIOSHUTDOWN]* implementiert
 - UnterstÅtzung fÅr MPTS-Konfigurationshack des Installationsprogramms
   der Injoy Firewall hinzugefÅgt
 

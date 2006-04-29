@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.8 2006-04-29 15:28:02 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.9 2006-04-29 15:33:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,7 +46,7 @@ BEGIN
 
     LTEXT               IDT_IDTXT_RADIOSTARTUP,  IDTXT_RADIOSTARTUP,     10,  60, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
     COMBOBOX            "",                      IDCBX_RADIOSTARTUP,     10,  29, 155 + EXTRAWIDTH_PROPNOTEBOOK,  31, CBS_DROPDOWNLIST
-    AUTOCHECKBOX        IDT_IDTXT_RADIOSHUTDOWN, IDCHB_RADIOSHUTDOWN,    10,  37, 155 + EXTRAWIDTH_PROPNOTEBOOK,  10
+    AUTOCHECKBOX        IDT_IDCHB_RADIOSHUTDOWN, IDCHB_RADIOSHUTDOWN,    10,  37, 155 + EXTRAWIDTH_PROPNOTEBOOK,  10
     AUTOCHECKBOX        IDT_IDCHB_RADIOSTOP,     IDCHB_RADIOSTOP,        10,  26, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
     LTEXT               IDT_IDTXT_RADIOSTOPWAIT, IDTXT_RADIOSTOPWAIT,    15,  16, 150 + EXTRAWIDTH_PROPNOTEBOOK,   8
     SPINBUTTON                                   IDSPB_RADIOSTOPWAIT,    15,   7, 22,                             12, SPBS_MASTER | SPBS_NUMERICONLY | WS_GROUP

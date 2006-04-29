@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.128 2006-04-29 15:28:05 cla Exp $
+.. $Id: xwlaneng.inc,v 1.129 2006-04-29 15:33:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -234,7 +234,7 @@ determines the radio properties:
   - [=IDT_IDSTR_RADIOPROFILE]            
   = select this option to let [=TITLE] activate radio only if it was 
     active during last shutdown of the program. A possible deactivation 
-    by the option *[=IDT_IDTXT_RADIOSHUTDOWN]* is ignored for that.
+    by the option *[=IDT_IDCHB_RADIOSHUTDOWN]* is ignored for that.
   - [=IDT_IDSTR_RADIOON]
   = select this option to let the [=TITLE] always activate radio during
     startup of the program
@@ -243,7 +243,7 @@ determines the radio properties:
     startup of the program
 .el
 .. ------------------
-- [=IDT_IDTXT_RADIOSHUTDOWN]
+- [=IDT_IDCHB_RADIOSHUTDOWN]
 = select this option to disable radio on program end
 .. ------------------
 - [=IDT_IDCHB_RADIOSTOP]
@@ -1711,7 +1711,7 @@ _*New:*_
   the property for (de)activating radio on program startup
   is now selectable by a combobox instead of radio buttons.
 - implemented new [.IDPNL_PROPERTIES_PAGERADIO] 
-  property *[=IDT_IDTXT_RADIOSHUTDOWN]*
+  property *[=IDT_IDCHB_RADIOSHUTDOWN]*
 - added support for MPTS configuration hack of installation 
   program of Injoy Firewall
 
