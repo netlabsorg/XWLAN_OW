@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.2 2006-05-20 13:25:49 cla Exp $
+.. $Id: xwlansve.inc,v 1.3 2006-05-20 18:45:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -241,15 +241,14 @@ best„mmer radioinst„llningarna:
 .. ------------------
 - [=IDT_IDCHB_RADIOSHUTDOWN]
 = v„lj detta alternativ f”r att deaktivera radio vid programavslutning
-.. ### TODO (remove this comment line after translation)
 .. ------------------
 - [=IDT_IDCHB_RADIOSTOP]
-= select this option to disable radio if the connection gets lost
-  or cannot be obtained on program startup
+= v„lj detta alternativ f”r att deaktivera radio om anslutningen upph”r
+  eller inte kan uppn†s vid programstart
 .. ------------------
 - [=IDT_IDTXT_RADIOSTOPWAIT]
-= this property determines the amount of minutes that should be waited
-  without a connection, before the radio will be disabled
+= den h„r egenskapen best„mmer den tid i minuter som skall v„ntas ut vid
+  utebliven anslutning, innan radion skall deaktiveras
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -1669,24 +1668,23 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 ...an IDPNL_REVISION_UNRELEASED
 ...
 
-.. ### TODO (remove this comment line after translation)
 .. ----------------------------------------
 .3 Version 2.14
 .. ----------------------------------------
 .an IDPNL_REVISION_214
 .
-_*New:*_
+_*Nytt:*_
 .ul
-- added [.IDPNL_CREDITS_TRANSLATORS language support] for swedish
-- the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
-  position and size.
-- the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
-  [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
-  if the connection gets lost or cannot be obtained on program startup
+- [.IDPNL_HOTSPOT_SCAN hotspot scanningsdialogen] kan nu storleksf”r„ndras och
+  lagras position och storlek.
+- den nya inst„llningen *[=IDT_IDCHB_RADIOSTOP]* p† sidan egenskaper
+  [.IDPNL_PROPERTIES_PAGERADIO] deaktiverar radion automatiskt,
+  om anslutningen upph”r eller inte kan uppn†s vid programstart
 
-_*Online Help:*_
+_*Onlinehj„lp:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGERADIO]: added new property *[=IDT_IDCHB_RADIOSTOP]*
+- [.IDPNL_PROPERTIES_PAGERADIO]: lade till ny egenskap *[=IDT_IDCHB_RADIOSTOP]*
+
 .. ----------------------------------------
 .3 Version 2.13
 .. ----------------------------------------

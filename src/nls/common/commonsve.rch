@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.1 2006-05-20 13:18:33 cla Exp $
+* $Id: commonsve.rch,v 1.2 2006-05-20 18:45:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -96,9 +96,8 @@
 #define IDT_IDGRP_RADIOSELECT               "Radio egenskaper"
 #define IDT_IDTXT_RADIOSTARTUP              "Aktivera vid programstart"
 #define IDT_IDCHB_RADIOSHUTDOWN             "Deaktivera vid programavslutning"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDCHB_RADIOSTOP                 "Deactivate on missing ~connection"
-#define IDT_IDTXT_RADIOSTOPWAIT             "Waiting period before deactivation in min."
+#define IDT_IDCHB_RADIOSTOP                 "Deaktivera vid utebliven ~anslutning"
+#define IDT_IDTXT_RADIOSTOPWAIT             "V„ntetid innan deaktivering i min."
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Anslutningsscanning"
 #define IDT_IDGRP_CONNECTIONSCAN            "Anslutningsscanning egenskaper"
