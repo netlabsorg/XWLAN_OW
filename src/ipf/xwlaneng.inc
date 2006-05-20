@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.131 2006-05-20 13:18:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.132 2006-05-20 13:25:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1696,6 +1696,7 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- added [.IDPNL_CREDITS_TRANSLATORS language support] for swedish
 - the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
   position and size.
 - the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page

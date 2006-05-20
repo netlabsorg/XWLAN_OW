@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.126 2006-05-20 13:18:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.127 2006-05-20 13:25:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1761,13 +1761,20 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
+.... ----------------------------------------
+...3 Unverîffentlichte Version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
+
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 2.14
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_214
 .
 _*Neu:*_
 .ul
+- [.IDPNL_CREDITS_TRANSLATORS SprachunterstÅtzung] fÅr Schwedisch hinzugefÅgt
 - der [.IDPNL_HOTSPOT_SCAN ZugÑnge suchen-Dialog] kann jetzt in der Grîsse verÑndert
   werden und speichert Position und Grîsse.
 - die neue Einstellung *[=IDT_IDCHB_RADIOSTOP]* auf der Einstellungseite
@@ -2278,9 +2285,9 @@ Die folgenden Personen haben [=TITLE] durch die öbersetzung der
 Quellen in die jeweiligen Sprachen unterstÅtzt:
 
 .pl tsize=15 break=none
-- *Language*
-= *Translator*
-- German
+- *Sprache*
+= *öbersetzer*
+- Deutsch
 = Christian Langanke [mailto:cla@clanganke.de]
 - Schwedisch
 = Bjîrn Sîderstrîm [mailto:bjorso@os2ug.se]
