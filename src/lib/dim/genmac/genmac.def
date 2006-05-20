@@ -6,7 +6,7 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: genmac.def,v 1.13 2006-04-09 08:25:45 cla Exp $
+; $Id: genmac.def,v 1.14 2006-05-20 19:03:35 cla Exp $
 ;
 ; ===========================================================================
 ;
@@ -17,7 +17,7 @@
 LIBRARY GENMAC INITINSTANCE TERMINSTANCE
 DATA MULTIPLE NONSHARED
 
-DESCRIPTION '@#NETLABS:2.13.021#@GENMAC - Wireless LAN Monitor genmac driver interface module - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:2.14.022#@GENMAC - Wireless LAN Monitor genmac driver interface module - Copyright WLan Project 2003-2005'
 
 PROTMODE
 STACKSIZE 65535
