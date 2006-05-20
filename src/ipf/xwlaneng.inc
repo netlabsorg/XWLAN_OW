@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.130 2006-05-20 13:08:47 cla Exp $
+.. $Id: xwlaneng.inc,v 1.131 2006-05-20 13:18:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2183,6 +2183,8 @@ into the respective language:
 = *Translator*
 - German
 = Christian Langanke [mailto:cla@clanganke.de]
+- Swedish
+= Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 

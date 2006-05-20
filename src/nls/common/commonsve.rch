@@ -1,0 +1,365 @@
+/****************************** Module Header *******************************
+*
+* Module Name: commonsve.rch
+*
+* Wireless LAN Monitor National Language Support Header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: commonsve.rch,v 1.1 2006-05-20 13:18:33 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+*****************************************************************************/
+
+#ifndef COMMONSVE_RCH
+#define COMMONSVE_RCH
+
+// define how to make controls larger
+
+#define EXTRAWIDTH_PROPNOTEBOOK       0
+#define EXTRAWIDTH_SELECTPRF          0
+#define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
+#define EXTRAWIDTH_PBSLOADSET         0
+
+// define button width in subdialogs
+
+#define DIALOG_BUTTONWIDTH 32
+
+// define dialog modifications
+
+#define MODIFY_IDDLG_CONFIGMORETCPIP 0
+
+// ---------------- dialog resource strings for buttons used by all dialogs
+
+#define IDT_IDPBS_OK                        "~Ok"
+#define IDT_IDPBS_CANCEL                    "~Avbryt"
+#define IDT_IDPBS_UNDO                      "~èngra"
+#define IDT_IDPBS_DEFAULT                   "~Standard"
+#define IDT_IDPBS_HELP                      "~HjÑlp"
+#define IDT_IDPBS_CLOSE                     "~StÑng"
+#define IDT_IDPBS_CREATEPROFILE             "~Ny..."
+#define IDT_IDPBS_COPYPROFILE               "~Kopiera..."
+#define IDT_IDPBS_EDITPROFILE               "~Redigera..."
+#define IDT_IDPBS_DELETEPROFILE             "R~adera..."
+#define IDT_IDPBS_IMPORTPROFILE             "~Importera..."
+#define IDT_IDPBS_EXPORTPROFILE             "~Exportera..."
+#define IDT_IDPBS_GENERATE                  "S~kapa..."
+#define IDT_IDPBS_MOREINFO                  "~Detaljer..."
+#define IDT_IDPBS_BROWSE                    "S~îk"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~Fler TCP/IP alternativ..."
+#define IDT_IDPBS_LOADSET                   "~Ladda..."
+#define IDT_IDPBS_APPLY                     "~TillÑmpa"
+#define IDT_IDPBS_REFRESH                   "~Fîrnya"
+#define IDT_IDPBS_CONNECT                   "A~nslut"
+#define IDT_IDPBS_EDITSCRIPT                "R~edigera scriptfil"
+#define IDT_IDPBS_OPEN                      "~ôppna"
+#define IDT_IDPBS_VIEWLOG                   "~Visa loggfil"
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - VÑlkommen!"
+#define IDT_IDTXT_WELCOME1                  "VÑlkommen till den nya fristÜende versionen av " __PROGNAME__ ","   \
+                                            "vilken, i motsats till XCenter widgetversionen, anvÑnds "   \
+                                            "utanfîr XCenter."
+#define IDT_IDTXT_WELCOME2                  "Fîr att fîrenkla observation av programfînstret, "  \
+                                            "kommer det att blinka tills det klickats pÜ med "            \
+                                            "musknappen, efter att ha stÑngt denna dialog."
+#define IDT_IDTXT_WELCOME3                  "Tryck pÜ knappen 'Detaljer' fîr att fÜ mer information om "   \
+                                            "den fristÜende versionen av " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for selection dialog
+
+#define IDT_IDDLG_SELECTPRF                 "VÑlj en profil att lÑgga till/redigera/radera"
+#define IDT_IDGRP_SELECTPRF                 "Profilval"
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Properties"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "Device"
+#define IDT_IDGRP_DEVSELECT                 "Deviceval"
+#define IDT_IDTXT_DRVSELECT                 "Wireless LAN devicedrivrutin"
+#define IDT_IDTXT_DEVVERSION                "Drivrutin version"
+#define IDT_IDTXT_DEVCAP                    "Drivrutin mîjligheter"
+
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
+#define IDT_IDGRP_RADIOSELECT               "Radio egenskaper"
+#define IDT_IDTXT_RADIOSTARTUP              "Aktivera vid programstart"
+#define IDT_IDCHB_RADIOSHUTDOWN             "Deaktivera vid programavslutning"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_RADIOSTOP                 "Deactivate on missing ~connection"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Waiting period before deactivation in min."
+
+#define IDT_IDDLG_PROPERTIES_PAGESCAN       "Anslutningsscanning"
+#define IDT_IDGRP_CONNECTIONSCAN            "Anslutningsscanning egenskaper"
+#define IDT_IDCHB_SCANONSTARTUP             "Scanna fîr anslutning vid start"
+#define IDT_IDCHB_SCANONREINSERT            "Scanna fîr anslutning vid ÜterinsÑttning av kort"
+#define IDT_IDTXT_SCANINTERVAL              "Intervall mellan profilÑndringar i sek."
+#define IDT_IDTXT_SCANRETRIES               "Antal fîrsîk"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
+#define IDT_IDGRP_TCPIP                     "TCP/IP konfiguration egenskaper"
+#define IDT_IDCHB_EXECSETUP                 "Exekvera LAN konfiguration vid nerkoppling"
+#define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomrÜdeskonflikter"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
+#define IDT_IDGRP_SCRIPT                    "Script egenskaper"
+#define IDT_IDCHB_ENABLESCRIPTS             "Aktivera script"
+#define IDT_IDTXT_SCRIPTPATH                "SîkvÑg fîr scriptfiler"
+#define IDT_IDCHB_WAITFORSCRIPTS            "VÑnta pÜ att script avslutas"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Musaktioner"
+#define IDT_IDGRP_MASELECT                  "Musaktioner egenskaper"
+#define IDT_IDTXT_MB1DBLCLICK               "Aktion vid dubbel-klick pÜ knapp 1"
+
+#define IDT_IDDLG_PROPERTIES_PAGEERROR      "Felhantering"
+#define IDT_IDGRP_NOTIFYSETUP               "Felnotering"
+#define IDT_IDCHB_BEEPPROFILEERR            "Felpip, om profil inte kan aktiveras"
+#define IDT_IDCHB_BEEPCONFIGERR             "Felpip, om TCP/IP konfiguration misslyckas"
+#define IDT_IDCHB_BEEPRANGE                 "Felpip, vid utom rÑckhÜll"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Visning"
+#define IDT_IDGRP_DISPLAYSETUP              "Visning egenskaper 1/2"
+#define IDT_IDTXT_BITMAPSIZE                "Status bitmappsstorlek"
+#define IDT_IDTXT_BITMAPROTATION            "Status bitmappsrotation"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Vising"
+#define IDT_IDGRP_DISPLAYSETUP2             "Visning egenskaper 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Aktuella statusbilder:"
+
+#define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
+#define IDT_IDGRP_PRODINFO                  "Produktinformation"
+#define IDT_IDTXT_WPSTKVER                  "Skapad med Workplace Shell Toolkit"
+
+#define IDT_IDTXT_PROGNAME                  __PROGNAME__
+#define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
+#define IDT_IDTXT_VERSION                   __VERSION__
+#define IDT_IDTXT_AUTHORS                   "av " __AUTHORS__
+#define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
+
+// ---------------- dialog resource strings for profile notebook
+
+#define IDT_IDDLG_PROFILE                   "Egenskaper fîr profil '%s'"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION    "Anslutning"
+#define IDT_IDGRP_PROFILECONNECTION         "Anslutning egenskaper 1/2"
+#define IDT_IDTXT_NAMECAPTION               "Profilnamn"
+#define IDT_IDTXT_MODECAPTION               "Anslut till"
+#define IDT_IDCBX_MODE                      "STA_MODE"
+#define IDT_IDTXT_SSIDCAPTION               "NÑtverksnamn / System Service ID (SSID)"
+#define IDT_IDCHB_CREATEIBSS                "Skapa ett nÑtverk om inget hittas"
+#define IDT_IDCHB_INCLUDEINSCAN             "Inkludera i anslutingsscanning"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Anslutning"
+#define IDT_IDGRP_PROFILECONNECTION2        "Ansluting egenskaper 2/2"
+#define IDT_IDTXT_SELNETWORK                "BestÑm nÑtverkstyp"
+
+#define IDT_IDDLG_PROFILE_PAGESECURITY      "SÑkerhet"
+#define IDT_IDGRP_PROFILESECURITY           "SÑkerhet egenskaper"
+#define IDT_IDTXT_WEPCAPTION                "Kryptering"
+#define IDT_IDTXT_TXKEYCAPTION              "AnvÑnd nyckel fîr îverfîring"
+
+#define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
+#define IDT_IDGRP_PROFILETCPIP              "TCP/IP egenskaper"
+#define IDT_IDRBT_CONFIGNONE                "Konfigurera inte"
+#define IDT_IDRBT_CONFIGDHCP                "Konfigurera automatiskt med DHCP"
+#define IDT_IDRBT_CONFIGMANUALLY            "Konfigurera manuellt"
+#define IDT_IDTXT_TCPIPADDRESS              "TCP/IP adress"
+#define IDT_IDTXT_NETMASK                   "NÑtmask (lÑmna tomt fîr standardmask)"
+
+#define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP alternativ fîr profil '%s'"
+#define IDT_IDTXT_GATEWAY                   "Standard gateway"
+#define IDT_IDCHB_CONFIGDNS                 "Konfigurera Domain Name Service"
+#define IDT_IDTXT_DOMAIN                    "Namn pÜ TCP/IP DomÑn"
+#define IDT_IDTXT_DNS                       "Domain Name Server"
+
+#define IDT_IDDLG_KEYGEN                    "Skapa WEP nycklar"
+#define IDT_IDTXT_KEYGENTYPE                "Nyckelgenerator att anvÑnda"
+#define IDT_IDTXT_PASSPHRASE                "Ange lîsenordsfras"
+
+#define IDT_IDDLG_NEWPROFILE                "Skapa ny profil frÜn anslutning"
+#define IDT_IDTXT_NEWPRFNAME                "Ange namn frÜn ny anslutningsprofil"
+
+#define IDT_IDDLG_SCANHOTSPOT               "Scanna efter hotspots"
+#define IDT_IDTXT_NETSELECT                 "VÑlj nÑtverksaccess typ:"
+
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Profilval"
+#define IDT_IDTXT_SELPROFILE                "VÑlj profil fîr nÑtverk:"
+
+// ---------------- dialog resource strings for status bitmap dialog
+
+#define IDT_IDDLG_STATUSBMP                 "Statusbilder"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "Nya statusbilder:"
+
+// ---------------- menu strings
+
+#define IDT_IDMEN_PROPERTIES                "Egenskap~er"
+#define IDT_IDMEN_ENABLERADIO               "Aktivera ~radio"
+#define IDT_IDMEN_SCANCONNECTION            "S~canna efter anslutning"
+
+#define IDT_IDMEN_HOTSPOT                   "Pu~blik hotspot"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Anslut till hotspot"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Starta standard web~browser"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "S~kapa anslutningsprofil..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~Scanna efter hotspots..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Starta webbrowser"
+
+#define IDT_IDMEN_EDITPROFILE               "LÑgg till/~Redigera profil..."
+#define IDT_IDMEN_SELECTPROFILE             "VÑ~lj profil"
+
+#define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
+#define IDT_IDMEN_IPCFG_CONFIG              "(om)~konfigurera"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~deaktivera"
+
+#define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
+
+#define IDT_IDMEN_HELP                      "~HjÑlp"
+
+#define IDT_IDMEN_WINDOWCFG                 "~Fînster"
+#define IDT_IDMEN_STAYONTOP                 "~Alltid ovanpÜ"
+#define IDT_IDMEN_HIDETLENTRY               "~Dîlj i aktivitetslista"
+#define IDT_IDMEN_LARGESIZE                 "~Stor fînsterstorlek"
+
+#define IDT_IDMEN_DISPLAYCFG                "~Visa"
+#define IDT_IDMEN_SIZEDEF                   "~Standard"
+#define IDT_IDMEN_SIZE16                    "~16 pixel"
+#define IDT_IDMEN_SIZE20                    "~20 pixel"
+#define IDT_IDMEN_ROTATE0                   "~0¯"
+#define IDT_IDMEN_ROTATE90                  "~90¯"
+#define IDT_IDMEN_ROTATE180                 "1~80¯"
+#define IDT_IDMEN_ROTATE270                 "2~70¯"
+
+#define IDT_IDMEN_EXIT                      "Av~sluta"
+
+// ---------------- other strings
+
+#define IDT_IDSTR_PROMPTDELETE              "Radera profil '%s' ?"
+#define IDT_IDSTR_PROMPTOVERWRITE           "Filen '%s' existerar redan. Kan den skrivas îver ?"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Fel vid export av profil '%s' till filen '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERRORIMPORT         "Fel vid import av profil frÜn filen '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Katalogen '%s' innehÜller inte nÜgon statusbildfil(er)!"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Namnlîs profil"
+
+#define IDT_IDSTR_HELPTITLE                 "HjÑlp"
+#define IDT_IDSTR_PAGEOFPAGES               "Sidan %u av %u"
+
+#define IDT_IDSTR_IPCONFLICT                "TP/IP adress tilldelad interface hos Wireless LAN device " \
+                                            "i konflikt med adress tilldelad interface lan%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "Tryck Ja fîr att deaktivera interface lan%u, Nej fîr att annulera konfigurationen " \
+                                            "av interface hos Wireless LAN device"
+
+#define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
+#define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<alla nÑtverk>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 MBit 5 Ghz"
+
+#define IDT_IDSTR_WEPMODE_DISABLED          "Ingen kryptering"
+#define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
+#define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_RADIOPROFILE              "Bevara instÑllningarna frÜn senaste avstÑngning"
+#define IDT_IDSTR_RADIOON                   "Aktivera radion vid startup"
+#define IDT_IDSTR_RADIOOFF                  "Deaktivera radio vid start"
+
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "VÑxla till nÑsta profil eller starta anslutningsscanning"
+#define IDT_IDSTR_MB1DBL_NEXTPRF            "VÑxla till nÑsta profil"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Aktivera/deaktivera radio"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Aktivera/deaktivera TCP/IP interface"
+
+#define IDT_IDSTR_HOTSPOT_PRFNAME           "<Publik hotspot>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "AnvÑnd systemvÑrde (aktuellt 16 pixel)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "AnvÑnd systemvÑrde (aktuellt 20 pixel)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Alltid 16 pixel"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Alltid 20 pixel"
+
+#define IDT_IDSTR_ROTATION_0                "0¯"
+#define IDT_IDSTR_ROTATION_90               "90¯"
+#define IDT_IDSTR_ROTATION_180              "180¯"
+#define IDT_IDSTR_ROTATION_270              "270¯"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "FrÜga anvÑndaren"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "BehÜll konfiguration hos Wireless LAN interface"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "BehÜll konfiguration hos annat interface"
+
+// ### TODO (remove this comment line after translation)
+#define IDT_IDSTR_TITLE_LOADBITMAPSET       "Load status symbol set from directory"
+#define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Set script directory"
+
+// ---------------- status strings
+
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "Inget WLAN kort upptÑckt:"
+#define IDT_IDSTR_STATUS_DISABLED           "Deaktiverat"
+#define IDT_IDSTR_STATUS_SEARCHING          "Sîker..."
+#define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Ansluten till IBSS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Ansluten till ESS"
+#define IDT_IDSTR_STATUS_OUTOFRANGE         "Utom rÑckhÜll!"
+#define IDT_IDSTR_STATUS_CONNECTEDWDS       "Ansluten till WDS"
+#define IDT_IDSTR_STATUS_INTERNALERROR      "Internt fel!"
+#define IDT_IDSTR_STATUS_NOTINSTALLED       "Ingen WLan drivrutin installerad!"
+#define IDT_IDSTR_STATUS_CONFIGURING        "IP interface konfigureras"
+#define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor redan aktiv!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "IP interface Ñr deaktiverat"
+#define IDT_IDSTR_STATUS_SCRIPT             "Script exekveras..."
+
+// ---------------- status bitmap descriptions
+
+#define IDT_IDSTR_STATUSBITMAP_CONNNONE     "Utom rÑckhÜll"
+#define IDT_IDSTR_STATUSBITMAP_CONN20       "20% signalstyrka"
+#define IDT_IDSTR_STATUSBITMAP_CONN40       "40% signalstyrka"
+#define IDT_IDSTR_STATUSBITMAP_CONN60       "60% signalstyrka"
+#define IDT_IDSTR_STATUSBITMAP_CONN80       "80% signalstyrka"
+#define IDT_IDSTR_STATUSBITMAP_CONN100      "100% signalstyrka"
+#define IDT_IDSTR_STATUSBITMAP_NOCARD       "Inget WLAN kort"
+#define IDT_IDSTR_STATUSBITMAP_NODRIVER     "Ingen WLAN drivrutin"
+#define IDT_IDSTR_STATUSBITMAP_DISABLED     "Radio deaktiverad"
+#define IDT_IDSTR_STATUSBITMAP_SEARCHING    "Sîker anslutning fîr aktuell profil"
+#define IDT_IDSTR_STATUSBITMAP_SCANNING     "Sîker anslutning îver profil"
+#define IDT_IDSTR_STATUSBITMAP_CONFIGURING  "Konfigurera TCP/IP interface"
+#define IDT_IDSTR_STATUSBITMAP_NODATAACCESS "Wireless LAN Monitor redan aktiv"
+#define IDT_IDSTR_STATUSBITMAP_IPDISABLED   "TCP/IP interface deaktiverat"
+#define IDT_IDSTR_STATUSBITMAP_SCRIPT       "Exekvera script"
+
+// ---------------- status bitmap container titles and predefined values
+
+#define IDT_IDSTR_TITLE_16PIXEL             "16 pixel"
+#define IDT_IDSTR_TITLE_20PIXEL             "20 pixel"
+#define IDT_IDSTR_TITLE_DESCRIPTION         "Beskrivning"
+#define IDT_IDSTR_TITLE_RESOURCE            "KÑlla"
+#define IDT_IDSTR_DEFAULTSOURCE             "-intern-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_TYPE                "Typ"
+#define IDT_IDSTR_TITLE_SSID                "NÑtverksnamn (SSID)"
+#define IDT_IDSTR_TITLE_PROFILES            "Matchande profiler"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Accesstyp"
+#define IDT_IDSTR_TITLE_SIGNAL              "Signal"
+#define IDT_IDSTR_TITLE_CHANNEL             "Kanal"
+#define IDT_IDSTR_TITLE_MACADDRESS          "MAC adress"
+
+#define IDT_IDSTR_ITEM_HIDDEN               "<dold>"
+#define IDT_IDSTR_ITEM_PUBLIC               "publik"
+#define IDT_IDSTR_ITEM_PRIVATE              "privat"
+
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alla nÑtverk"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Publika nÑtverk"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Privata nÑtverk"
+
+#endif // COMMONSVE_RCH
+

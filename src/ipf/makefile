@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.7 2005-01-21 19:12:22 cla Exp $
+# $Id: makefile,v 1.8 2006-05-20 13:18:27 cla Exp $
 #
 # ===========================================================================
 #
@@ -21,7 +21,7 @@
 #
 # ***************************************************************************
 
-NLSLIST=eng deu
+NLSLIST=eng deu sve
 STEM=xwlan
 
 # include configuration (compiler options),

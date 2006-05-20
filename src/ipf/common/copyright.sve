@@ -1,0 +1,84 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: copyright.sve
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: copyright.sve,v 1.1 2006-05-20 13:18:32 cla Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. copyright V10.00 20.06.2004
+
+.. ----------------------------------------
+.2 Copyright & Co.
+.. ----------------------------------------
+.an IDPNL_LEGAL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 Copyright
+.. ----------------------------------------
+.an IDPNL_LEGAL_COPYRIGHT
+.
+[=TITLE]
+.
+skrevs av [=AUTHOR], [=YEAR]
+.
+Alla r„ttigheter reserverade.
+
+Du „r v„lkommen att skicka dina kommentarer/f”rslag s† v„l som beg„ran om support till projektteamet.
+
+Teamet kan kontaktas via e-mail, en news-grupp eller via en webbsida. F”r mer
+information om hur dessa faciliteter skall anv„ndas, var v„nlig och bes”k projektets hemsida
+.sl compact
+- [http://wlan.netlabs.org]
+
+.. ----------------------------------------
+.3 Freeware licens
+.. ----------------------------------------
+.an IDPNL_LEGAL_LICENSE
+.
+Detta programvarupaket „r freeware.
+
+Du till†ts att fritt anv„nda och distribuera programmet s† l„nge som
+.ul compact
+- programmet eller dess komponenter inte s„ljs som en del av ett annat programpaket
+- ingen avgift tas ut f”r programmet annat „n kostnader f”r media
+- det kompletta paketet distribueras omodifierat
+
+.. ----------------------------------------
+.3 Dementier
+.. ----------------------------------------
+.an IDPNL_LEGAL_DISCLAIMER
+.
+.at hilite
+Eftersom detta program „r fritt, „r det inte f”rsett med n†gra garantier, vare sig direkt uttryckta
+eller underf”rst†dda.
+
+Jag dementerar alla garantier f”r n†gra skador, inkluderade, men inte begr„nsade till,
+tillf„lliga eller som konsekvens av direkt eller indirekt anv„ndning av detta program.
+
+All programvara levereras som DEN ŽR. Du f†r anv„nda programpaketet p† egen risk.
+
+Detta program f†r inte anv„ndas i stater som inte till†ter de ovanst†ende begr„nsningarna i ansvaret.
+.at
+
+
+
+

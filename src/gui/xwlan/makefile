@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.10 2005-11-29 21:01:53 cla Exp $
+# $Id: makefile,v 1.11 2006-05-20 13:18:27 cla Exp $
 #
 # ===========================================================================
 #
@@ -24,7 +24,7 @@
 # ***************************************************************************
 
 STEM=xwlan
-NLSSUPPORTED=deu
+NLSSUPPORTED=deu sve
 
 # --- select between creating a separate NLS DLL
 

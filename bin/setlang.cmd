@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.2 2004-07-20 19:09:13 cla Exp $
+* $Id: setlang.cmd,v 1.3 2006-05-20 13:18:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,7 +25,7 @@
  IniAppName   = 'WifiState';
  IniAppName   = 'Wireless LAN Monitor:Properties';
  IniKeyName   = 'ForceLanguage';
- LanguageList = 'eng deu';
+ LanguageList = 'eng deu sve';
 
 
  DO 1

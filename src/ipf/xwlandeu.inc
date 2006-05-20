@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.125 2006-04-29 15:33:46 cla Exp $
+.. $Id: xwlandeu.inc,v 1.126 2006-05-20 13:18:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2282,6 +2282,8 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 = *Translator*
 - German
 = Christian Langanke [mailto:cla@clanganke.de]
+- Schwedisch
+= Bjîrn Sîderstrîm [mailto:bjorso@os2ug.se]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 
