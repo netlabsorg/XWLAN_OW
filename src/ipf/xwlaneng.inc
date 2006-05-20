@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.129 2006-04-29 15:33:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.130 2006-05-20 13:08:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1683,10 +1683,16 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
+
 .. ----------------------------------------
-.3 Unreleased version
+.3 Version 2.14
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_214
 .
 _*New:*_
 .ul
@@ -2075,7 +2081,7 @@ _*Fixed:*_
   encryption. If it was sent anyway before, this would
   leave the [=TITLE] in an indefinite state
 - switching between Wireless LAN drivers will now properly work
-- fixed undo error on the properties page [.IDPNL_PROPERTIES_DEVICE]
+- fixed undo error on the properties page [.IDPNL_PROPERTIES_PAGEDEVSELECT]
 - when configuring the TCP/IP interface of the Wireless LAN device, the ARP cache
   will now be flushed
 - the [.IDPNL_PROFILE connection profile selection dialog] does not anymore allow
