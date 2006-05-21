@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.5 2006-05-21 19:34:00 cla Exp $
+.. $Id: xwlansve.inc,v 1.6 2006-05-21 20:07:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -126,7 +126,7 @@ following parameters:
 - <no parameter>
 = displays the language currently used
 - **
-=  sets up the [=TITLE] to uses the default language (english)
+=  sets up the [=TITLE] to use the default language (english)
 - #xxx#
 = specifies the identifier of the language to be used.
 .

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.134 2006-05-21 19:33:58 cla Exp $
+.. $Id: xwlaneng.inc,v 1.135 2006-05-21 20:07:29 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -124,7 +124,7 @@ following parameters:
 - <no parameter>
 = displays the language currently used
 - **
-=  sets up the [=TITLE] to uses the default language (english)
+=  sets up the [=TITLE] to use the default language (english)
 - #xxx#
 = specifies the identifier of the language to be used.
 .
