@@ -1,5 +1,5 @@
 /*
- *      SETLANG.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2005
+ *      SETLANG.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2006
  *
  *      Syntax: SETLANG [*|xxx]
  *
@@ -8,8 +8,8 @@
  *      is either not suported yet or not suitable for you.
  *
  *       <no parameter> - displays the language currently used
- *       *              - sets default language (english)
- *       xxx            - specifies language identifier
+ *       *              - sets up XWLAN to uses the default language (english)
+ *       xxx            - specifies the identifier of the language to be used
  */
 /* The first comment is used as online help text */
 /*****************Module Header *******************************
@@ -20,7 +20,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.1 2006-05-21 19:04:30 cla Exp $
+* $Id: setlang.cmd,v 1.2 2006-05-21 19:37:40 cla Exp $
 *
 * ===========================================================================
 *
