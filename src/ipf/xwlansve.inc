@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.4 2006-05-21 18:28:40 cla Exp $
+.. $Id: xwlansve.inc,v 1.5 2006-05-21 19:34:00 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -77,6 +77,9 @@ Paketet kommer med f”ljande filer
 = installationsprogram f”r XCenter Widget
 - instexe.cmd
 = installationsprogram f”r den frist†ende exekverbara
+- setlang.cmd
+.. ### TODO (remove this comment line after translation)
+= program to [.IDPNL_INSTALL_NLS determine the language used]
 - readme.cmd
 = script f”r att starta l„sningen av hj„lpfilerna
 - file__id.diz
@@ -93,9 +96,6 @@ Om antingen *XWorkplace* eller OEM-versionen *eWorkplace*
 (finns i *eComStation V1.1* eller b„ttre) „r installerad,
 rekommenderas anv„ndningen av XCenter Widget beroende p†
 b„ttre integration i anv„ndarinterfacet.
-
-Vid uppdatering av en tidigare version av [=TITLE] XCenter Widget,
-[.IDPNL_LIMITATIONS kan det uppst† problem].
 
 .at fc=red
 [=NOTE]
@@ -117,6 +117,20 @@ Det spr†k som v„ljs „r i ”verenst„mmelse med spr†ket hos ditt operativsystem.
 Om spr†ket hos operativsystemet inte har st”d hos [=TITLE],
 anv„nds Engelska som standardspr†k.
 
+.. ### TODO (remove this comment line after translation)
+If the language of the operating system is either not yet suported
+by the [=TITLE] or not suitable for you, you may set the language 
+used by executing the pogram *setlang.cmd*. Execute it with the 
+following parameters:
+.pl bold tsize=3
+- <no parameter>
+= displays the language currently used
+- **
+=  sets up the [=TITLE] to uses the default language (english)
+- #xxx#
+= specifies the identifier of the language to be used.
+.
+ Valid identifiers are: eng deu sve
 
 .. ----------------------------------------
 .2 Anv„ndning
@@ -1681,6 +1695,9 @@ _*Nytt:*_
 - den nya inst„llningen *[=IDT_IDCHB_RADIOSTOP]* p† sidan egenskaper
   [.IDPNL_PROPERTIES_PAGERADIO] deaktiverar radion automatiskt,
   om anslutningen upph”r eller inte kan uppn†s vid programstart
+.. ### TODO (remove this comment line after translation)
+- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package], 
+  allowing to [.IDPNL_INSTALL_NLS determine the language used]
 
 _*Onlinehj„lp:*_
 .ul compact

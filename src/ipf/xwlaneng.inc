@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.133 2006-05-21 18:28:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.134 2006-05-21 19:33:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -76,6 +76,8 @@ The package comes with the following files
 = installation program for the XCenter Widget
 - instexe.cmd
 = installation program for the standalone executable
+- setlang.cmd
+= program to [.IDPNL_INSTALL_NLS determine the language used]
 - readme.cmd
 = script for to launch online help files
 - file__id.diz
@@ -92,9 +94,6 @@ If either *XWorkplace* or the OEM-Version *EWorkplace*,
 (contained in *eComStation V1.1* or better) is installed,
 the usage of the XCenter Widget is recommended because of
 the better integration into the user interface.
-
-When updating a previous version of the [=TITLE] XCenter Widget,
-[.IDPNL_LIMITATIONS problems may occurr].
 
 .at fc=red
 [=NOTE]
@@ -116,6 +115,20 @@ the english, german and swedish language.
 The language used is chosen according to the language of your
 operating system. If the language of the operating system
 is not supported by [=TITLE], english is used as the default language.
+
+If the language of the operating system is either not yet suported
+by the [=TITLE] or not suitable for you, you may set the language 
+used by executing the pogram *setlang.cmd*. Execute it with the 
+following parameters:
+.pl bold tsize=3
+- <no parameter>
+= displays the language currently used
+- **
+=  sets up the [=TITLE] to uses the default language (english)
+- #xxx#
+= specifies the identifier of the language to be used.
+.
+ Valid identifiers are: eng deu sve
 
 .. ----------------------------------------
 .2 Usage
@@ -1702,6 +1715,8 @@ _*New:*_
 - the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
   [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
   if the connection gets lost or cannot be obtained on program startup
+- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package], 
+  allowing to [.IDPNL_INSTALL_NLS determine the language used]
 
 _*Online Help:*_
 .ul compact

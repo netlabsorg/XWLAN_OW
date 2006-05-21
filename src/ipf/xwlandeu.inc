@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.128 2006-05-21 18:28:36 cla Exp $
+.. $Id: xwlandeu.inc,v 1.129 2006-05-21 19:33:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -78,6 +78,8 @@ Das Paket wird mit den folgenden Dateien ausgeliefert:
 = Installationsprogramm fÅr das XCenter Widget
 - instexe.cmd
 = Installationsprogramm fÅr das alleinstehende Programm
+- setlang.cmd
+= Programm zum [.IDPNL_INSTALL_NLS Festlegen der verwendeten Sprache]
 - readme.cmd
 = Startscript fÅr Online-Hilfedateien
 - file__id.diz
@@ -93,9 +95,6 @@ Wenn entweder *XWorkplace* oder die in in *eComStation* V1.1 oder
 hîher enthaltene OEM-Version namens *EWorkplace* installiert ist,
 wird wegen der besseren Integration des Monitors in die
 BenutzeroberflÑche die Verwendung des XCenter Widgets empfohlen.
-
-Bei einer Aktualisierung einer vorangegangenen Version des
-[=TITLE] XCenter Widgets kînnen [.IDPNL_LIMITATIONS Probleme auftreten].
 
 .at fc=red
 [=NOTE]
@@ -119,6 +118,20 @@ Die Sprache wird entsprechend der Sprache Ihres Betriebssystems
 gewÑhlt. Wenn die Sprache Ihres Betriebssystems nicht von
 [=TITLE] unterstÅtzt wird, wird die englische Sprache als
 Standardsprache verwendet.
+
+Wenn die Sprache Ihres Betriebssystems noch nicht vom [=TITLE]
+unterstÅtzt wird oder nicht fÅr Sie geeignet ist, kînnen Sie die
+verwendete Sprache festlegen, indem Sie das Programm *setlang.cmd*
+ausfÅhren. FÅhren Sie es mit den folgenden Parametern aus:
+.pl bold tsize=3
+- <kein Prarameter>
+= zeigt die gegenwÑrtig verwendete Sprache an
+- **
+= lÑsst den [=TITLE] die Standard-Sprache verwenden
+- #xxx#
+= gibt den Sprachkode fÅr die zu verwendende Sprache an
+.
+ GÅltige Kodes sind: eng deu sve
 
 .. ----------------------------------------
 .2 Benutzung
@@ -1780,6 +1793,8 @@ _*Neu:*_
 - die neue Einstellung *[=IDT_IDCHB_RADIOSTOP]* auf der Einstellungseite
   [.IDPNL_PROPERTIES_PAGERADIO] erlaubt es, den Funk automatisch zu deaktivieren,
   wenn eine Verbindung veloren geht oder nach Programmstart nicht aufgebaut werden kann.
+- Programm *setlang.cmd* zum [.IDPNL_INSTALL_WIDGET Installations-Paket] hinzugefÅgt,
+  mit dem die [.IDPNL_INSTALL_NLS verwendete Sprache festgelegt] werden kann.
 
 _*Online-Hilfe:*_
 .ul compact
