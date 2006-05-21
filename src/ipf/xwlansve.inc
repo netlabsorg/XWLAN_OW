@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.3 2006-05-20 18:45:16 cla Exp $
+.. $Id: xwlansve.inc,v 1.4 2006-05-21 18:28:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -111,7 +111,7 @@ f”r Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan enbart anv
 .an IDPNL_INSTALL_NLS
 .
 Det aktuella paketet inneh†ller Nationellt spr†kst”d f”r de
-Engelska och Tyska spr†ken.
+Engelska, Tyska och Svenska spr†ken.
 
 Det spr†k som v„ljs „r i ”verenst„mmelse med spr†ket hos ditt operativsystem.
 Om spr†ket hos operativsystemet inte har st”d hos [=TITLE],
@@ -1675,6 +1675,7 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 .
 _*Nytt:*_
 .ul
+- lade till [.IDPNL_CREDITS_TRANSLATORS spr†kst”d] f”r Svenska
 - [.IDPNL_HOTSPOT_SCAN hotspot scanningsdialogen] kan nu storleksf”r„ndras och
   lagras position och storlek.
 - den nya inst„llningen *[=IDT_IDCHB_RADIOSTOP]* p† sidan egenskaper
