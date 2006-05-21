@@ -1,5 +1,5 @@
 /*
- *      SETLANG.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2006
+ *      SETLANG.CMD - Wireless LAN Monitor Language Setup - Netlabs WLAN Project 2003-2006
  *
  *      Syntax: SETLANG [*|xxx]
  *
@@ -20,7 +20,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.2 2006-05-21 19:37:40 cla Exp $
+* $Id: setlang.cmd,v 1.3 2006-05-21 20:04:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -69,25 +69,34 @@
  SAY;
 
  /* dafault values */
- GlobalVars = GlobalVars 'CallDir AppName LanguageList';
- rc           = ERROR.NO_ERROR;
+ GlobalVars      = GlobalVars 'CallDir IniAppName IniKeyName LanguageList';
+ rc              = ERROR.NO_ERROR;
+ IniAppName      = 'Wireless LAN Monitor:Properties';
+ IniKeyName      = 'ForceLanguage';
+ fLanguageSet    = FALSE;
 
- IniAppName   = 'Wireless LAN Monitor:Properties';
- IniKeyName   = 'ForceLanguage';
- LanguageList = 'eng deu sve';
+ LanguageList    = 'eng deu sve';
 
  /* eventually show help */
  ARG Parm .
  IF (POS('/?', Parm) > 0) THEN
  DO
     rc = ShowHelp();
-    EXIT(ERROR.INVALID_PARAMETER);
+    EXIT( ERROR.INVALID_PARAMETER);
  END;
 
  DO 1
+    SAY Title;
+    SAY;
+
     /* check parm */
     PARSE ARG Parm;
     Language = STRIP( LOWER( Parm));
+
+    /* determine the language currently used */
+    PARSE VALUE SysIni( , IniAppName, IniKeyName) WITH CurrentLanguage'0'x;
+    IF (CurrentLanguage == 'ERROR:') THEN
+       CurrentLanguage = '*';
 
     SELECT
        WHEN (STRIP( Parm) = '/?') THEN
@@ -107,19 +116,15 @@
 
        WHEN (Language = '') THEN
        DO
-          PARSE VALUE SysIni( , IniAppName, IniKeyName) WITH Language'0'x;
-          IF (Language == 'ERROR:') THEN
-             SAY 'using default language: eng';
+          IF (CurrentLanguage == '*') THEN
+             SAY 'using default language ('WORD( LanguageList, 1)')';
           ELSE
-             SAY 'using language:' Language;
+             SAY 'using language:' CurrentLanguage;
           LEAVE;
        END;
 
        WHEN (Language = '*') THEN
-       DO
-          SAY 'setting language to: default eng';
-          rcx = SysIni(  , IniAppName, IniKeyName, 'DELETE:');
-       END;
+          rc = SetAppLanguage( Language, CurrentLanguage);
 
        WHEN (LENGTH( Language) \= 3) THEN
        DO
@@ -128,14 +133,7 @@
        END;
 
        OTHERWISE
-       DO
-          rcx = SysIni(  , IniAppName, IniKeyName, Language'0'x);
-          PARSE VALUE SysIni( , IniAppName, IniKeyName) WITH Language'0'x;
-          IF (Language == 'ERROR:') THEN
-             SAY 'error setting language !';
-          ELSE
-             SAY 'setting language to:' Language;
-       END;
+          rc = SetAppLanguage( Language, CurrentLanguage);
 
     END;
 
@@ -179,4 +177,52 @@ LOWER: PROCEDURE
 
  PARSE ARG String
  RETURN(TRANSLATE(String, Lower, Upper));
+
+/* ------------------------------------------------------------------------- */
+SetAppLanguage: PROCEDURE EXPOSE (GlobalVars)
+ PARSE ARG NewLanguage, CurrentLanguage;
+
+ rc  = ERROR.NO_ERROR;
+
+ DO 1
+    /* cheeck if already set */
+    IF (NewLanguage = CurrentLanguage) THEN
+    DO
+       SAY 'warning: selected language already set.'
+       LEAVE;
+    END;
+
+    SELECT
+       WHEN (NewLanguage = '*') THEN
+       DO
+          rcx = SysIni( , IniAppName, IniKeyName, 'DELETE:');
+          fResult = TRUE;
+          NewLanguage = 'default ('WORD( LanguageList, 1)')';      
+       END;
+
+       OTHERWISE
+       DO
+          rcx = SysIni(  , IniAppName, IniKeyName, NewLanguage'0'x);
+          PARSE VALUE SysIni( , IniAppName, IniKeyName) WITH Language'0'x;
+          fResult = (Language <> 'ERROR:');
+       END;
+    END;
+
+    /* check result */
+    IF (fResult) THEN
+    DO
+       /* display note on app restart */
+       SAY 'setting language to:' NewLanguage;
+       SAY;
+       SAY 'Restart the Wireless LAN Monitor to make the change active.';
+    END;
+    ELSE
+    DO
+       SAY 'error setting language !';
+       rc = ERROR.GEN_FAILURE;
+    END;
+
+ END;
+
+ RETURN( rc);
 
