@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.6 2006-05-21 20:07:31 cla Exp $
+.. $Id: xwlansve.inc,v 1.7 2006-05-22 21:42:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -78,8 +78,7 @@ Paketet kommer med f”ljande filer
 - instexe.cmd
 = installationsprogram f”r den frist†ende exekverbara
 - setlang.cmd
-.. ### TODO (remove this comment line after translation)
-= program to [.IDPNL_INSTALL_NLS determine the language used]
+= program f”r att [.IDPNL_INSTALL_NLS best„mma spr†k som anv„nds]
 - readme.cmd
 = script f”r att starta l„sningen av hj„lpfilerna
 - file__id.diz
@@ -117,20 +116,19 @@ Det spr†k som v„ljs „r i ”verenst„mmelse med spr†ket hos ditt operativsystem.
 Om spr†ket hos operativsystemet inte har st”d hos [=TITLE],
 anv„nds Engelska som standardspr†k.
 
-.. ### TODO (remove this comment line after translation)
-If the language of the operating system is either not yet suported
-by the [=TITLE] or not suitable for you, you may set the language 
-used by executing the pogram *setlang.cmd*. Execute it with the 
-following parameters:
+Om spr†ket hos operativsystemet antingen inte har st”d „nnu
+hos [=TITLE] eller inte passar dig, kan du st„lla in spr†k som anv„nds
+genom att exekvera programmet *setlang.cmd*. Exekvera med
+f”ljande parametrar:
 .pl bold tsize=3
-- <no parameter>
-= displays the language currently used
+- <ingen parameter>
+= visas det spr†k som anv„nds
 - **
-=  sets up the [=TITLE] to use the default language (english)
+=  s„tter upp [=TITLE] till att anv„nda standardspr†ket (engelska)
 - #xxx#
-= specifies the identifier of the language to be used.
+= specificerar identifieraren hos det spr†k som skall anv„ndas.
 .
- Valid identifiers are: eng deu sve
+ Giltiga identifierare „r: eng deu sve
 
 .. ----------------------------------------
 .2 Anv„ndning
@@ -1695,9 +1693,8 @@ _*Nytt:*_
 - den nya inst„llningen *[=IDT_IDCHB_RADIOSTOP]* p† sidan egenskaper
   [.IDPNL_PROPERTIES_PAGERADIO] deaktiverar radion automatiskt,
   om anslutningen upph”r eller inte kan uppn†s vid programstart
-.. ### TODO (remove this comment line after translation)
-- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package], 
-  allowing to [.IDPNL_INSTALL_NLS determine the language used]
+- lade till *setlang.cmd* i [.IDPNL_INSTALL_WIDGET installationspaketet],
+  f”r [.IDPNL_INSTALL_NLS att kunna best„mma spr†k som anv„nds]
 
 _*Onlinehj„lp:*_
 .ul compact
