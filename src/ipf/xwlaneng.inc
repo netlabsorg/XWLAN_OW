@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.135 2006-05-21 20:07:29 cla Exp $
+.. $Id: xwlaneng.inc,v 1.136 2006-05-22 21:42:24 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -117,8 +117,8 @@ operating system. If the language of the operating system
 is not supported by [=TITLE], english is used as the default language.
 
 If the language of the operating system is either not yet suported
-by the [=TITLE] or not suitable for you, you may set the language 
-used by executing the pogram *setlang.cmd*. Execute it with the 
+by the [=TITLE] or not suitable for you, you may set the language
+used by executing the program *setlang.cmd*. Execute it with the
 following parameters:
 .pl bold tsize=3
 - <no parameter>
@@ -1715,7 +1715,7 @@ _*New:*_
 - the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
   [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
   if the connection gets lost or cannot be obtained on program startup
-- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package], 
+- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package],
   allowing to [.IDPNL_INSTALL_NLS determine the language used]
 
 _*Online Help:*_
