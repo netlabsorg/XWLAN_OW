@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.136 2006-05-22 21:42:24 cla Exp $
+.. $Id: xwlaneng.inc,v 1.137 2006-05-25 23:08:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1114,7 +1114,7 @@ It is also good practise to change the WEP keys from time to time, otherwise a s
 which may have been craked unoticed, remains to stay open for misuse.
 
 .. ----------------------------------------
-.3 Profile connection can
+.3 Profile connection Scan
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_PROFILESCAN
 .
