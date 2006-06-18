@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.35 2005-12-21 16:09:56 cla Exp $
+* $Id: drvtcp.c,v 1.36 2006-06-18 17:39:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -1165,6 +1165,7 @@ static   PSZ            pszExecutable = "DHCPCD.EXE";
          CHAR           szBasePath[ _MAX_PATH];
          CHAR           szSetupFile[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH + 20];
+         BOOL           fDebugShowCommands;
 
 do
    {
@@ -1189,8 +1190,14 @@ do
 
    // execute it in background
    sprintf( szCommand, "detach %s", szSetupFile);
-   system( szCommand);
+   if (system( szCommand) == EOS2ERR)
+      rc = _doserrno;
    DosSleep( 100);
+
+   // check if we need debug output
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
+   if (fDebugShowCommands)
+      printf( "XWLAN: %3u: executed LAN startup script\n", rc);
 
    } while (FALSE);
 
