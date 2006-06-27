@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.142 2006-04-29 16:16:55 cla Exp $
+* $Id: client.c,v 1.143 2006-06-27 20:11:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -1656,12 +1656,12 @@ do
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
       }
 
-   // special case for radio enable, as it does not fit all other schemes
-   if ((pcd->fStartScriptPending) && (pcd->fScriptOnRadioEnablePending))
-      {
-      _executeScript( pcd, SCRIPT_ACTION_CONNECT);
-      pcd->fScriptOnRadioEnablePending = FALSE;
-      }
+// // special case for radio enable, as it does not fit all other schemes
+// if ((pcd->fStartScriptPending) && (pcd->fScriptOnRadioEnablePending))
+//    {
+//    _executeScript( pcd, SCRIPT_ACTION_CONNECT);
+//    pcd->fScriptOnRadioEnablePending = FALSE;
+//    }
 
    }  while (FALSE);
 
