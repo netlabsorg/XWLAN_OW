@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.129 2006-05-21 19:33:56 cla Exp $
+.. $Id: xwlandeu.inc,v 1.130 2006-06-27 21:21:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1774,11 +1774,21 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .include history.deu
 .. ################
 
-.... ----------------------------------------
-...3 Unverîffentlichte Version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Neu:*_
+.ul
+- Die TCP/IP-Schnittstelle der WLAN-Einheit wird beim Start dekonfiguriert, wenn
+  der Funk beim Start automatisch ausgeschaltet wird, und zu diesem Zeitpunkt
+  diese TCP/IP-Schnittstelle konfiguriert ist
+
+_*Behobene Fehler:*_
+.ul
+- Die TCP/IP-Schnittstelle der WLAN-Einheit wird nun auch fÅr statische Konfiguration
+  korrekt wieder aktiviert, wenn der Funk wieder eingeschaltet wird
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -1815,7 +1825,7 @@ _*Neu:*_
 - UnterstÅtzung fÅr MPTS-Konfigurationshack des Installationsprogramms
   der Injoy Firewall hinzugefÅgt
 
-_*Fixed:*_
+_*Behobene Fehler:*_
 .ul
 - Fehlendes Speichern der Eigenschaft *[=IDT_IDCHB_BEEPRANGE]*
   von der [.IDPNL_PROPERTIES_PAGEERROR] Seite des [=TITLE]

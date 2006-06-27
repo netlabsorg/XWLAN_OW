@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.137 2006-05-25 23:08:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.138 2006-06-27 21:21:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1696,11 +1696,21 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- the TCP/IP interface of the WLAN device is now unconfigured on startup
+  when radio is being disabled automatically on startup and the TCP/IP 
+  interface is configured at that point of time
+
+_*Fixed:*_
+.ul
+- the TCP/IP interface of the WLAN device is now properly resumed for static
+  configuration when radio is reenabled
 
 .. ----------------------------------------
 .3 Version 2.14

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.7 2006-05-22 21:42:05 cla Exp $
+.. $Id: xwlansve.inc,v 1.8 2006-06-27 21:21:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1674,11 +1674,21 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 .include history.sve
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- the TCP/IP interface of the WLAN device is now unconfigured on startup
+  when radio is being disabled automatically on startup and the TCP/IP 
+  interface is configured at that point of time
+
+_*Fixed:*_
+.ul
+- the TCP/IP interface of the WLAN device is now properly resumed for static
+  configuration when radio is reenabled
 
 .. ----------------------------------------
 .3 Version 2.14
