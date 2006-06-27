@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.143 2006-06-27 20:11:38 cla Exp $
+* $Id: client.c,v 1.144 2006-06-27 21:10:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -1627,7 +1627,7 @@ do
 
 
    // check if card was just pulled or radio disabled
-   // then disable IP interface (does not really make sense for DHCP!)
+   // then disable IP interface
    if ((pcd->fIpInterfaceConfigured) &&
        ((!CLIENT_CARDDETECTED( pcd)) || (!CLIENT_RADIOISACTIVE( pcd))))
       {
@@ -1636,8 +1636,8 @@ do
 
       if ((fConnectedBefore) && (!fConnectedNow))
          {
-         // unconfigure (this will also call disconnect script)
-         // but for DHCP only take interface down
+         // take down ip interface (this will also call disconnect script)
+         // don't completely delete interface though
          _unconfigureWifiInterface( pcd, TRUE, TRUE);
 
          // make sure we reconfigure when card is reinstered
@@ -1890,7 +1890,17 @@ do
             break;
 
          case RADIO_DISABLEONSTARTUP:
+            {
+                     PROFILEDATA    pdTmp;
+
             pcd->pd.fEnableRadio = FALSE;
+
+            // unconfigure interface, if configured
+            rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+            if ((rc == NO_ERROR) && (!_isIpConfigurationRequired( pcd, &pdTmp.tcd)))
+               // load the profile
+               _unconfigureWifiInterface( pcd, FALSE, FALSE);
+            }
             break;
          }
 
@@ -2527,12 +2537,6 @@ switch (ulCommandId)
 
             _forceInterfaceConfiguration( pcd);
             }
-         else
-            {
-            if (rc == NO_ERROR)
-               // for DHCP at least resume operation
-               WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
-            }
 
          // make sure to execute start script
          pcd->fScriptOnRadioEnablePending = TRUE;
@@ -2787,6 +2791,8 @@ switch (ulTimerId)
                   // resume interface operation
                   if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
                      WLanResumeIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+                  else
+                     WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
 
                   // if configuration is not required make sure that
                   // - disconnect script will be called
