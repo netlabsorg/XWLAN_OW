@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.144 2006-06-27 21:10:21 cla Exp $
+* $Id: client.c,v 1.145 2006-06-27 21:38:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -998,6 +998,9 @@ do
    // emtpy string represents the built.in "hotspot" profile
    if (!pszNewProfileName)
       pszNewProfileName = pcd->pd.szProfileName;
+
+   // store flag - is any profile selected ?
+   pcd->fProfileSelectedByUser = (pcd->pd.szProfileName[ 0] != 0);
 
    // load the profile
    rc = LoadProfile( pszNewProfileName, &pdTmp);
@@ -2793,6 +2796,7 @@ switch (ulTimerId)
                      WLanResumeIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
                   else
                      WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
+                  fCallScriptNow = TRUE;
 
                   // if configuration is not required make sure that
                   // - disconnect script will be called
@@ -2803,9 +2807,8 @@ switch (ulTimerId)
                   if (!pcd->fProfileSelectedByUser)
                      {
                      pcd->fStartScriptPending = FALSE;
+                     fCallScriptNow = FALSE;
                      }
-                  else
-                     fCallScriptNow = TRUE;
                   }
 
                } // if (rc == NO_ERROR)
