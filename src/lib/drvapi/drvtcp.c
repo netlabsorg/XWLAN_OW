@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.36 2006-06-18 17:39:11 cla Exp $
+* $Id: drvtcp.c,v 1.37 2006-06-27 19:54:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -105,6 +105,15 @@ typedef FNINET_ADDR *PFNINET_ADDR;
 
 typedef char * _System FNINET_NTOA( struct in_addr);
 typedef FNINET_NTOA *PFNINET_NTOA;
+
+typedef struct rtentries RTENTRIES;
+typedef RTENTRIES *PRTENTRIES;
+
+typedef struct rtentry RTENTRY;
+typedef RTENTRY *PRTENTRY;
+
+typedef struct ifnet IFNET;
+typedef IFNET *PIFNET;
 
 // global data
 static   ULONG          ulUsedCount   = 0;
@@ -355,7 +364,7 @@ do
    if (fDeleteDefaultRoute)
       {
       // first delete default route
-      _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
+      WLanDeleteDefaultRoute();
       }
 
    // delete interface
@@ -467,7 +476,7 @@ do
       {
       // add route (has been deleted above)
       strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
-      _executeCommand( EXECUTE_PMTYPE_VIO, "route add default %s", szIpAddress);
+      WLanSetDefaultRoute( szIpAddress);
       }
 
    // configure naming service
@@ -1310,6 +1319,113 @@ do
 
 // cleanup
 DosExitCritSec();
+return rc;
+}
+
+
+// --------------------------------------------------------------------------
+
+APIRET WLanQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         USHORT         usSocket = 0;
+         PRTENTRIES     prtes = NULL;
+         PRTENTRY       prte;
+
+         ULONG          ulRouteCount;
+         struct sockaddr_in * psa_in;
+         ULONG          ulItem;
+         CHAR           szGateway[ 32];
+
+do
+   {
+   // check parms
+   if (!pszBuffer)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   memset( pszBuffer, 0, ulBuflen);
+
+   // get memory
+   prtes = malloc( sizeof( RTENTRIES));
+   if (!prtes)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get routes
+   memset( prtes, 0, sizeof( RTENTRIES));
+   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
+   if (rc != 0)
+      break;
+
+   // loop through all routes
+   rc = ERROR_FILE_NOT_FOUND;
+   ulRouteCount = prtes->hostcount + prtes->netcount;
+   for (i = 0, prte = prtes->rttable; i < ulRouteCount; i++)
+      {
+      // search for default route
+      psa_in = (struct sockaddr_in *) &prte->rt_dst;
+      ulItem = psa_in->sin_addr.s_addr;
+      if (ulItem)
+         continue;
+
+      // report the gateway address
+      psa_in = (struct sockaddr_in *) &prte->rt_gateway;
+      ulItem = psa_in->sin_addr.s_addr;
+      strcpy( szGateway, WLanGetAscIpLabel( ulItem));
+      rc = NO_ERROR;
+
+      }
+   if (rc != NO_ERROR)
+      break;
+
+   // check buffer len
+   if (strlen( pszBuffer) + 1  > ulBuflen)
+      {
+      rc = ERROR_BUFFER_OVERFLOW;
+      break;
+      }
+
+   // hand over result
+   strcpy( pszBuffer, szGateway);
+
+   } while (FALSE);
+
+
+if (usSocket)
+   soclose( usSocket);
+return rc;
+}
+
+
+// --------------------------------------------------------------------------
+
+APIRET WLanSetDefaultRoute( PSZ pszGateway)
+{
+         APIRET         rc = NO_ERROR;
+
+if (pszGateway)
+   rc = _executeCommand( EXECUTE_PMTYPE_VIO, "route add default %s", pszGateway);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanDeleteDefaultRoute( VOID)
+{
+         APIRET         rc = NO_ERROR;
+
+rc = _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
 return rc;
 }
 
