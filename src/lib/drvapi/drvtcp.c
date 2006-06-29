@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.37 2006-06-27 19:54:48 cla Exp $
+* $Id: drvtcp.c,v 1.38 2006-06-29 21:38:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -1332,6 +1332,8 @@ APIRET WLanQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
          USHORT         usSocket = 0;
          PRTENTRIES     prtes = NULL;
          PRTENTRY       prte;
+         PRTENTRY       prteNext;
+         PSZ            pszInterface;
 
          ULONG          ulRouteCount;
          struct sockaddr_in * psa_in;
@@ -1371,8 +1373,12 @@ do
    // loop through all routes
    rc = ERROR_FILE_NOT_FOUND;
    ulRouteCount = prtes->hostcount + prtes->netcount;
-   for (i = 0, prte = prtes->rttable; i < ulRouteCount; i++)
+   for (i = 0, prte = prtes->rttable; i < ulRouteCount; i++, prte = prteNext)
       {
+      // address next item
+      pszInterface = (PBYTE) prte + sizeof( RTENTRY);
+      prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
+
       // search for default route
       psa_in = (struct sockaddr_in *) &prte->rt_dst;
       ulItem = psa_in->sin_addr.s_addr;
@@ -1407,7 +1413,6 @@ if (usSocket)
 return rc;
 }
 
-
 // --------------------------------------------------------------------------
 
 APIRET WLanSetDefaultRoute( PSZ pszGateway)
@@ -1426,6 +1431,167 @@ APIRET WLanDeleteDefaultRoute( VOID)
          APIRET         rc = NO_ERROR;
 
 rc = _executeCommand( EXECUTE_PMTYPE_VIO, "route delete default");
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+                                 PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         CHAR           szCheckInterface[ 20];
+         ULONG          ulRemainingSize;
+         ULONG          ulRequiredSize;
+         ULONG          ulEntriesMatch;
+
+         USHORT         usSocket = 0;
+         PRTENTRIES     prtes = NULL;
+         PRTENTRY       prte;
+         PRTENTRY       prteNext;
+         PSZ            pszInterface;
+         PRTENTRY       prteBackup;
+
+         ULONG          ulRouteCount;
+         struct sockaddr_in * psa_in;
+         ULONG          ulItem;
+         CHAR           szGateway[ 32];
+
+do
+   {
+   // check parms
+   if ((ulIpInterface > 9) ||
+       (!pulBuflen)        ||
+       (!*pulBuflen))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   if (pbBuffer)
+      {
+      ulRemainingSize = *pulBuflen;
+      memset( pbBuffer, 0xAE, ulRemainingSize);
+      }
+
+   // determine 
+   sprintf( szCheckInterface, "lan%u", ulIpInterface);
+
+   // get memory
+   prtes = malloc( sizeof( RTENTRIES));
+   if (!prtes)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get routes
+   memset( prtes, 0, sizeof( RTENTRIES));
+   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
+   if (rc != 0)
+      break;
+
+   // loop through all routes
+   ulRouteCount = prtes->hostcount + prtes->netcount;
+   ulRequiredSize  = 0;
+   ulEntriesMatch = 0;
+   for (i = 0, prte = prtes->rttable, prteBackup = (PRTENTRY)pbBuffer;
+        i < ulRouteCount; i++, prte = prteNext)
+      {
+      // address next item
+      pszInterface = (PBYTE) prte + sizeof( RTENTRY);
+      prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
+
+      // skip other interfaces
+      if (strcmp( pszInterface, szCheckInterface))
+         continue;
+
+      // sum up size
+      ulRequiredSize += sizeof( RTENTRY);
+      ulEntriesMatch++;
+
+      // store entry or report error
+      if (pbBuffer)
+         {
+         if (ulRemainingSize > sizeof( RTENTRY))
+            {
+            memcpy( prteBackup, prte, sizeof( RTENTRY));
+            prteBackup++;
+
+            // if requested, delete route
+            if (fDelete)
+               ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
+            }
+         else
+            {
+            rc = ERROR_BUFFER_OVERFLOW;
+            break;
+            }
+         }
+
+      }
+   if (rc != NO_ERROR)
+      break;
+
+   // report copied entries
+   if (pulEntries)
+      *pulEntries = ulEntriesMatch;
+
+   // report size
+   if (pulBuflen)
+      *pulBuflen = ulRequiredSize;
+
+   } while (FALSE);
+
+
+if (usSocket)
+   soclose( usSocket);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         USHORT         usSocket = 0;
+         PRTENTRY       prte;
+
+do
+   {
+   // check parms
+   if (!pbBuffer)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // loop through all routes
+   for (i = 0, prte = (PRTENTRY)pbBuffer; i < ulEntries; i++, prte++)
+      {
+      ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
+      }
+   if (rc != NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+
+if (usSocket)
+   soclose( usSocket);
 return rc;
 }
 
