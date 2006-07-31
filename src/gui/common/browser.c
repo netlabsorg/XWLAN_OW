@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: browser.c,v 1.1 2005-11-21 19:18:42 cla Exp $
+* $Id: browser.c,v 1.2 2006-07-31 20:00:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -159,9 +159,10 @@ do
 
    // launch browser - ignore error
    memset( &stdata, 0, sizeof( stdata));
-   stdata.Length    = sizeof( stdata);
-   stdata.PgmName   = db.szExeName;
-   stdata.PgmInputs = db.szParms;
+   stdata.Length     = sizeof( stdata);
+   stdata.PgmName    = db.szExeName;
+   stdata.PgmInputs  = db.szParms;
+   stdata.InheritOpt = SSF_INHERTOPT_PARENT;
    DosStartSession( &stdata, &ulSession, &pid);
    if ((rc != NO_ERROR) && (rc != ERROR_SMG_START_IN_BACKGROUND))
       break;
