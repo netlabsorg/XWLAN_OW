@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.22 2006-08-06 16:33:31 cla Exp $
+* $Id: profile.c,v 1.23 2006-08-06 16:55:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -102,8 +102,6 @@ typedef struct _STREAMPROFILE {
 #define SPID_TCPCFGDATA_DOMAIN                        0x01507
 #define SPID_TCPCFGDATA_MTUTYPE                       0x01508
 #define SPID_TCPCFGDATA_MTUSIZE                       0x01509
-
-
 
 //  // --------------------------------------------------------------------------
 //  
@@ -421,7 +419,9 @@ do
        (!*pszProfileName))
       {
       memset( &ppd->tcd, 0, sizeof( ppd->tcd));
-      ppd->tcd.ulCfgType = WLAN_TCPCFG_DHCP;
+      ppd->tcd.ulCfgType = DEFAULT_TCPCFG;
+      ppd->tcd.ulMTUSize = DEFAULT_MTUSIZE;
+      ppd->tcd.ulMTUType = DEFAULT_MTUTYPE;
       fProfileAvailable  = TRUE;
       break;
       }
@@ -535,6 +535,8 @@ do
 
             case SPID_TCPCFGDATA_CFGTYPE:
                fValueValid  = PEEKVAL( pv, ppd->tcd.ulCfgType);
+               if (!fValueValid)
+                  ppd->tcd.ulCfgType = DEFAULT_TCPCFG;
                break;
 
             case SPID_TCPCFGDATA_IPADDRESS:
@@ -567,10 +569,14 @@ do
 
             case SPID_TCPCFGDATA_MTUTYPE:
                fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUType);
+               if (!fValueValid)
+                  ppd->tcd.ulMTUType = DEFAULT_MTUTYPE;
                break;
 
             case SPID_TCPCFGDATA_MTUSIZE:
                fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUSize);
+               if (!fValueValid)
+                  ppd->tcd.ulMTUSize = DEFAULT_MTUSIZE;
                break;
 
             /* ==== unknown values ==== */

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.18 2005-12-07 20:04:16 cla Exp $
+* $Id: selectdlg.c,v 1.19 2006-08-06 16:55:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -261,6 +261,9 @@ switch(msg)
             pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
             pdd.pszInfLibrary     = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed   = szUnnamedProfile;
+
+            // load default profile
+            LoadProfile( NULL, &pdd.pd);
 
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);
 

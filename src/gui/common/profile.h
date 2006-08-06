@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.14 2005-12-06 22:07:58 cla Exp $
+* $Id: profile.h,v 1.15 2006-08-06 16:55:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,11 @@
 #define PROFILE_H
 
 #include <drvapi.h>
+
+/* default values for connection profile properties */
+#define DEFAULT_TCPCFG   WLAN_TCPCFG_DHCP
+#define DEFAULT_MTUTYPE  WLAN_MTUTYPE_DSL
+#define DEFAULT_MTUSIZE  WLAN_MTUSIZE_DSL
 
 /* profile data structure */
 #define PROFILE_NAME_MAXLEN 31
