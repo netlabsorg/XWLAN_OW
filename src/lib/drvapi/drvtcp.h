@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.12 2006-06-29 21:38:03 cla Exp $
+* $Id: drvtcp.h,v 1.13 2006-08-06 16:33:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,8 @@ typedef struct _TCPCFGDATA {
   BOOL           fCfgNameserver;
   ULONG          ulNameserverAddress;
   CHAR           szDomainName[ 64];
+  ULONG          ulMTUType;
+  ULONG          ulMTUSize;
 } TCPCFGDATA, *PTCPCFGDATA;
 
 #pragma pack()
@@ -48,6 +50,16 @@ typedef struct _TCPCFGDATA {
 #define WLAN_TCPCFG_NONE     0
 #define WLAN_TCPCFG_DHCP     1
 #define WLAN_TCPCFG_MANUALLY 2
+
+/* definitions for TCPCFGDATA.ululMTUType */
+#define WLAN_MTUTYPE_ETHERNETMAX 0
+#define WLAN_MTUTYPE_DSL         1
+#define WLAN_MTUTYPE_MANUALLY    2
+
+/* suggested range for TCPCFGDATA.ululMTUSize */
+#define WLAN_MTUSIZE_MIN 128
+#define WLAN_MTUSIZE_MAX 1500
+#define WLAN_MTUSIZE_DSL 1492
 
 /* value for WLanIsDefaultRouteSet, parameter ulInterface */
 #define WLAN_IPINTERFACE_ANY ((ULONG) -1)

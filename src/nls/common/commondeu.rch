@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.62 2006-05-20 19:01:22 cla Exp $
+* $Id: commondeu.rch,v 1.63 2006-08-06 16:33:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -183,6 +183,8 @@
 #define IDT_IDCHB_CONFIGDNS                 "DomÑnen-Namensdienst konfigurieren"
 #define IDT_IDTXT_DOMAIN                    "Name der TCP/IP-DomÑne"
 #define IDT_IDTXT_DNS                       "Namensserver fÅr DomÑne"
+#define IDT_IDTXT_MTU                       "Maximum Transmission Unit (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "Benutzerdefinierter Wert"
 
 #define IDT_IDDLG_KEYGEN                    "WEP-SchlÅssel generieren"
 #define IDT_IDTXT_KEYGENTYPE                "Zu verwendender SchlÅsselgenerator"
@@ -272,6 +274,10 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "Keine VerschlÅsselung"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Standard fÅr Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Optimiert fÅr DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "Benutzerdefiniert"
 
 #define IDT_IDSTR_RADIOPROFILE              "letzte Einstellung beibehalten"
 #define IDT_IDSTR_RADIOON                   "Bei Start aktivieren"

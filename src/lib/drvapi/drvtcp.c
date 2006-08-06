@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.38 2006-06-29 21:38:02 cla Exp $
+* $Id: drvtcp.c,v 1.39 2006-08-06 16:33:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -435,6 +435,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
          APIRET         rc = NO_ERROR;
          CHAR           szIpAddress[ 32];
          CHAR           szNetmask[ 32];
+         ULONG          ulMTUSize;
          UCHAR          uchFirstByte;
 
          CHAR           szResolvFile[ _MAX_PATH];
@@ -463,13 +464,30 @@ do
          strcpy( szNetmask, "255.255.255.0");
       }
 
+   // determine MTU value
+   switch (ptcd->ulMTUType)
+      {
+      case WLAN_MTUTYPE_ETHERNETMAX:
+         ulMTUSize = WLAN_MTUSIZE_MAX;
+         break;
+
+      default:
+      case WLAN_MTUTYPE_DSL:
+         ulMTUSize = WLAN_MTUSIZE_DSL;
+         break;
+
+      case WLAN_TCPCFG_MANUALLY:
+         ulMTUSize = ptcd->ulMTUSize;
+         break;
+      }
+
    // tear interface down
    // remove default route only if it is to be set afterwards
    WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway);
 
    // set interface address
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s",
-                    ulInterface, szIpAddress, szNetmask);
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s mtu %u",
+                    ulInterface, szIpAddress, szNetmask, ulMTUSize);
 
    // set default route
    if (ptcd->fCfgGateway)

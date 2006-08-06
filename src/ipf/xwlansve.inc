@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.8 2006-06-27 21:21:46 cla Exp $
+.. $Id: xwlansve.inc,v 1.9 2006-08-06 16:33:37 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -745,6 +745,19 @@ konfiguration hos en anslutningsprofil:
 = specificerar namnet p† TCP/IP dom„n hos Wireless LAN.
 - [=IDT_IDTXT_DNS]
 = specificerar TCP/IP adress f”r Domain Name Server.
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDTXT_MTU]
+= determines the size of the Maximum Transmission Unit (MTU)
+.. ------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
+= select this option to set the MTU to the default value of 1500 bytes for Ethernet networks
+- [=IDT_IDSTR_MTUTYPE_DSL]
+= select this option to set the MTU to the optimized value of 1492 bytes for the
+  network protocol *PPP over Ethernet*, which is used for DSL connections
+- [=IDT_IDSTR_MTUTYPE_USERDEFINED]
+= select this option to set a user-defined value for the MTU in the range of 128 to 1500 bytes
+.. ------------
 
 .. ----------------------------------------
 .3 Uppt„cka publika Wireless LAN
@@ -1128,6 +1141,12 @@ ett av de privata n„tverken i fr†ga, om systemet „r startat inom r„ckh†ll f”r et
 eller nedkopplingsh„ndelser f”r att processa n†gra anv„ndardefinierade kommandon
 f”r dina Wireless LAN anslutningar.
 
+.. ### TODO (remove this comment line after translation)
+This script is executed
+.ul compact
+- after the TCP/IP interface has been configured  or
+- before it is unconfigured
+.. ### old translation (remove this comment line after translation)
 Detta script exekveras efter att TCP/IP interfacet antingen har konfigurerats
 eller deaktiverats.
 
@@ -1679,11 +1698,16 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+.. ### TODO (remove this comment line after translation)
 _*New:*_
 .ul
 - the TCP/IP interface of the WLAN device is now unconfigured on startup
   when radio is being disabled automatically on startup and the TCP/IP 
   interface is configured at that point of time
+- when the TCP/IP interface of the Wireless LAN device is determined
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for 
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
+  of the MTU can be configured, especially for DSL connections
 
 _*Fixed:*_
 .ul

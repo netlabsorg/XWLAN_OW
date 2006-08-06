@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.138 2006-06-27 21:21:44 cla Exp $
+.. $Id: xwlaneng.inc,v 1.139 2006-08-06 16:33:36 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -757,6 +757,18 @@ for a connection profile:
 = specifies the name of the TCP/IP domain of the Wireless LAN
 - [=IDT_IDTXT_DNS]
 = specifies the TCP/IP address of the Domain Name Server
+- [=IDT_IDTXT_MTU]
+= determines the size of the Maximum Transmission Unit (MTU)
+.. ------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
+= select this option to set the MTU to the default value of 1500 bytes for Ethernet networks
+- [=IDT_IDSTR_MTUTYPE_DSL]
+= select this option to set the MTU to the optimized value of 1492 bytes for the 
+  network protocol *PPP over Ethernet*, which is used for DSL connections
+- [=IDT_IDSTR_MTUTYPE_USERDEFINED]
+= select this option to set a user-defined value for the MTU in the range of 128 to 1500 bytes
+.. ------------
 
 .. ----------------------------------------
 .3 Detecting public Wireless LANs
@@ -1151,8 +1163,10 @@ of one of these.
 and disconnect events in order to process any user defined commands for your
 Wireless LAN connections.
 
-This script is executed after the TCP/IP interface has been either configured
-or unconfigured.
+This script is executed
+.ul compact
+- after the TCP/IP interface has been configured  or
+- before it is unconfigured
 
 [=TOPICS]
 .su H50
@@ -1706,6 +1720,10 @@ _*New:*_
 - the TCP/IP interface of the WLAN device is now unconfigured on startup
   when radio is being disabled automatically on startup and the TCP/IP 
   interface is configured at that point of time
+- when the TCP/IP interface of the Wireless LAN device is determined
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for 
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
+  of the MTU can be configured, especially for DSL connections
 
 _*Fixed:*_
 .ul

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.3 2006-05-21 18:30:34 cla Exp $
+* $Id: commonsve.rch,v 1.4 2006-08-06 16:33:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -181,6 +181,8 @@
 #define IDT_IDCHB_CONFIGDNS                 "Konfigurera Domain Name Service"
 #define IDT_IDTXT_DOMAIN                    "Namn p† TCP/IP Dom„n"
 #define IDT_IDTXT_DNS                       "Domain Name Server"
+#define IDT_IDTXT_MTU                       "Maximum Transmission Unit (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "User-defined value"
 
 #define IDT_IDDLG_KEYGEN                    "Skapa WEP nycklar"
 #define IDT_IDTXT_KEYGENTYPE                "Nyckelgenerator att anv„nda"
@@ -270,6 +272,10 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "Ingen kryptering"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Default for Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Optimized for DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "User-defined"
 
 #define IDT_IDSTR_RADIOPROFILE              "Bevara inst„llningarna fr†n senaste avst„ngning"
 #define IDT_IDSTR_RADIOON                   "Aktivera radion vid startup"

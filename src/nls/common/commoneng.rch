@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.57 2006-04-29 15:59:11 cla Exp $
+* $Id: commoneng.rch,v 1.58 2006-08-06 16:33:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -181,6 +181,8 @@
 #define IDT_IDCHB_CONFIGDNS                 "Configure Domain Name Service"
 #define IDT_IDTXT_DOMAIN                    "Name of TCP/IP Domain"
 #define IDT_IDTXT_DNS                       "Domain Name Server"
+#define IDT_IDTXT_MTU                       "Maximum Transmission Unit (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "User-defined value"
 
 #define IDT_IDDLG_KEYGEN                    "Generate WEP keys"
 #define IDT_IDTXT_KEYGENTYPE                "Key generator to use"
@@ -270,6 +272,10 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "No encryption"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Default for Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Optimized for DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "User-defined"
 
 #define IDT_IDSTR_RADIOPROFILE              "Preserve setting from last shutdown"
 #define IDT_IDSTR_RADIOON                   "Activate radion on startup"

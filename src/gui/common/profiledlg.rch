@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rch,v 1.3 2005-12-13 22:56:36 cla Exp $
+* $Id: profiledlg.rch,v 1.4 2006-08-06 16:33:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,6 +79,10 @@
 #define IDENT_DOMAIN                   0x2D05
 #define IDTXT_DNS                      0x2D06
 #define IDENT_DNS                      0x2D07
+#define IDTXT_MTU                      0x2D08
+#define IDCBX_MTUTYPE                  0x2D09
+#define IDTXT_MTUMANUAL                0x2D0A
+#define IDSPB_MTUSIZE                  0x2D0B
 
 #define IDDLG_KEYGEN                   0x2E00
 #define IDTXT_KEYGENTYPE               0x2E01
@@ -103,6 +107,10 @@
 #define IDSTR_WEPMODE_DISABLED         0x4310
 #define IDSTR_WEPMODE_WEP64            0x4311
 #define IDSTR_WEPMODE_WEP128           0x4312
+
+#define IDSTR_MTUTYPE_ETHERNETMAX      0x4318
+#define IDSTR_MTUTYPE_DSL              0x4319
+#define IDSTR_MTUTYPE_USERDEFINED      0x431A
 
 
 #endif // PROFILEDLG_RCH

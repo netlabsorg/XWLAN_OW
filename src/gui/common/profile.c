@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.21 2005-12-15 23:36:16 cla Exp $
+* $Id: profile.c,v 1.22 2006-08-06 16:33:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -100,6 +100,8 @@ typedef struct _STREAMPROFILE {
 #define SPID_TCPCFGDATA_USE_NAMESERVER                0x01505
 #define SPID_TCPCFGDATA_NAMESERVERADDRESS             0x01506
 #define SPID_TCPCFGDATA_DOMAIN                        0x01507
+#define SPID_TCPCFGDATA_MTUTYPE                       0x01508
+#define SPID_TCPCFGDATA_MTUSIZE                       0x01509
 
 
 
@@ -563,6 +565,14 @@ do
                fValueValid  = PEEKSTR( pv, ppd->tcd.szDomainName);
                break;
 
+            case SPID_TCPCFGDATA_MTUTYPE:
+               fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUType);
+               break;
+
+            case SPID_TCPCFGDATA_MTUSIZE:
+               fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUSize);
+               break;
+
             /* ==== unknown values ==== */
 
             default:
@@ -751,6 +761,8 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_USE_NAMESERVER,         ppd->tcd.fCfgNameserver);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_NAMESERVERADDRESS,      ppd->tcd.ulNameserverAddress);
    pv = ADDSTR( pv, psp->ulValueCount, SPID_TCPCFGDATA_DOMAIN,                 ppd->tcd.szDomainName);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_MTUTYPE,                ppd->tcd.ulMTUType);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_MTUSIZE,                ppd->tcd.ulMTUSize);
 
    // add newer values
    if ((fMergeNewValues) && 

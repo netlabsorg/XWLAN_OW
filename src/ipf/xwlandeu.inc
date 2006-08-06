@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.130 2006-06-27 21:21:42 cla Exp $
+.. $Id: xwlandeu.inc,v 1.131 2006-08-06 16:33:34 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -787,6 +787,20 @@ eines Verbindungsprofils:
 = gibt den Namen der TCP/IP-DomÑne des Wireless LAN an
 - [=IDT_IDTXT_DNS]
 = gibt die TCP/IP-Adresse des DomÑnen-Namensservers an
+- [=IDT_IDTXT_MTU]
+= legt die Grî·e der Maximum Transmission Unit (MTU) fest
+.. ------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
+= wÑhlen Sie diese Option, um die MTU auf den Standardwert von 1500 Bytes fÅr Ethernet Netzwerke
+  festzulegen.
+- [=IDT_IDSTR_MTUTYPE_DSL]
+= wÑhlen Sie diese Option, um die MTU auf den optimierten Wert von 1492 Bytes fÅr das
+  Netzwerkprotokoll *PPP over Ethernet* festzulegen, welches fÅr DSL-Verbindungen verwendet wird.
+- [=IDT_IDSTR_MTUTYPE_USERDEFINED]
+= wÑhlen Sie diese Option, um die MTU auf einen benutzerdefinierten Wert von 128 bis 1500 Bytes
+  fetzulegen
+.. ------------
 
 .. ----------------------------------------
 .3 ôffentlichen Zugang verwenden
@@ -1207,8 +1221,10 @@ in deren NÑhe gestartet wird.
 Verbindungsaufbau oder -abbau ausfÅhren, um benutzerdefinierte Aktionen
 fÅr Ihre Wireless LAN-Verbindungen zu verarbeiten.
 
-Dieses Skript wird ausgefÅhrt, nachdem die TCP/IP-Schnittstelle
-konfiguriert bwz. dekonfiguriert wurde.
+Dieses Skript wird ausgefÅhrt
+.ul compact
+- nachdem die TCP/IP-Schnittstelle konfiguriert  oder
+- bevor sie dekonfiguriert wurde.
 
 [=TOPICS]
 .su H50
@@ -1784,6 +1800,10 @@ _*Neu:*_
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird beim Start dekonfiguriert, wenn
   der Funk beim Start automatisch ausgeschaltet wird, und zu diesem Zeitpunkt
   diese TCP/IP-Schnittstelle konfiguriert ist
+- wenn die TCP/IP-Schnittstelle fÅr die Wireless LAN Einheit 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuell] festgelegt wird, kann im Dialog fÅr
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP weitere TCP/IP-Optionen] die
+  Grî·e der MTU, isbesondere fÅr DSL-Verbindungen, konfiguriert werden.
 
 _*Behobene Fehler:*_
 .ul

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.21 2005-12-19 10:56:54 cla Exp $
+* $Id: profiledlg.c,v 1.22 2006-08-06 16:33:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,7 +49,7 @@ static   ULONG          aulStationModeStrId[] = { IDSTR_STATIONMODE_BSS, IDSTR_S
 #define STATIONMODE_COUNT (sizeof( aulStationModeStrId) / sizeof( ULONG))
 static   PSZ            apszStationMode[ STATIONMODE_COUNT];
 
-// network typese (keep this order !!!)
+// network types (keep this order !!!)
 static   ULONG          aulNetworkTypeStrId[] = { IDSTR_NETWORK_ANY, IDSTR_NETWORK_80211B_11MBIT,
                                                   IDSTR_NETWORK_80211G_54MBIT, IDSTR_NETWORK_80211A_54MBIT};
 #define NETWORKTYPE_COUNT (sizeof( aulNetworkTypeStrId) / sizeof( ULONG))
@@ -60,14 +60,21 @@ static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMO
 #define WEPMODE_COUNT (sizeof( aulWepModeStrId) / sizeof( ULONG))
 static   PSZ            apszWepMode[ WEPMODE_COUNT];
 
+// MTU types (keep this order !!!)
+static   ULONG          aulMTUTypeStrId[] = { IDSTR_MTUTYPE_ETHERNETMAX, IDSTR_MTUTYPE_DSL, IDSTR_MTUTYPE_USERDEFINED};
+#define MTUTYPE_COUNT (sizeof( aulMTUTypeStrId) / sizeof( ULONG))
+static   PSZ            apszMTUType[ MTUTYPE_COUNT];
+
+
 // global flag to enable network selection property
 static   BOOL           fEnableNetworkSelection = FALSE;
 #define COMPILE_DISABLENETWORKSELECTION 1
 
 typedef struct _CONFIGMOREDLG {
-   HPOINTER       hptrSysIcon;
-   TCPCFGDATA     tcd;
-   PSZ            pszProfileName;
+  HPOINTER       hptrSysIcon;
+  HMODULE        hmodResource;
+  TCPCFGDATA     tcd;
+  PSZ            pszProfileName;
 } CONFIGMOREDLG, *PCONFIGMOREDLG;
 
 // --------------------------------------------------------------------------
@@ -120,6 +127,20 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+static VOID _setupListbox( HWND hwnd, ULONG ulIstboxId, PSZ *apszEntries, ULONG ulEntryCount)
+{
+         ULONG          i;
+         PSZ           *ppszItem;
+
+for (i = 0, ppszItem = apszEntries; i < ulEntryCount; i++, ppszItem++)
+   {
+   if (*ppszItem)
+      INSERTITEM( hwnd, ulIstboxId, *ppszItem);
+   }
+}
+
+// --------------------------------------------------------------------------
+
 static MRESULT EXPENTRY _configMoreDlgPageProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
          BOOL           fResult;
@@ -159,6 +180,13 @@ switch (msg)
 
       // initialize controls
       SETTEXTLIMIT( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
+
+      // setup combobox for MTU types
+      DLGINITSPIN( hwnd, IDSPB_MTUSIZE, WLAN_MTUSIZE_MAX, WLAN_MTUSIZE_MIN); 
+      _loadStrings( pcmd->hmodResource, MTUTYPE_COUNT, apszMTUType, aulMTUTypeStrId);
+      _setupListbox( hwnd, IDCBX_MTUTYPE, apszMTUType, MTUTYPE_COUNT);
+
+      // reset to stored valus
       WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDPBS_UNDO), 0);
 
       return (MRESULT) TRUE;
@@ -199,7 +227,13 @@ switch (msg)
 
                // --- TCP/IP domain name
                QUERYTEXTVALUE( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
+
                }
+
+            // MTU size
+            pcmd->tcd.ulMTUType = QUERYSELECTION( hwnd, IDCBX_MTUTYPE, LIT_FIRST);
+            if (pcmd->tcd.ulMTUType == WLAN_MTUTYPE_MANUALLY)
+               DLGQUERYSPINNUMVALUE( hwnd, IDSPB_MTUSIZE, &pcmd->tcd.ulMTUSize);
 
             WinDismissDlg( hwnd, DID_OK);
             break;
@@ -239,6 +273,10 @@ switch (msg)
             else
                // execute control code for checkmark
                CLICKEDBUTTON( hwnd, IDCHB_CONFIGDNS);
+
+            // MTU size
+            DLGSETSPIN( hwnd,   IDSPB_MTUSIZE, pcmd->tcd.ulMTUSize);
+            SETSELECTION( hwnd, IDCBX_MTUTYPE, pcmd->tcd.ulMTUType);
             break;
 
          // - - - - - - - - - - - - - - - -
@@ -278,6 +316,39 @@ switch (msg)
                ENABLEWINDOW( hwnd, IDENT_DNS,    fConfigureDns);
                }
             break;
+
+         case IDCBX_MTUTYPE:
+            if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
+                (SHORT2FROMMP( mp1) == CBN_ENTER))
+               {
+                        ULONG          ulValue;
+                        ULONG          fEnableSpin;
+
+               // set the MTU value accordingly to the selected setting type
+               // (default, dsl or user defined)
+               pcmd->tcd.ulMTUType = QUERYSELECTION( hwnd, IDCBX_MTUTYPE, LIT_FIRST);
+               switch (pcmd->tcd.ulMTUType) 
+                  {
+                  case WLAN_MTUTYPE_ETHERNETMAX:
+                     ulValue     = WLAN_MTUSIZE_MAX;
+                     fEnableSpin = FALSE;
+                     break;
+
+                  default:
+                  case WLAN_MTUTYPE_DSL:
+                     ulValue = WLAN_MTUSIZE_DSL;
+                     fEnableSpin = FALSE;
+                     break;
+
+                  case WLAN_MTUTYPE_MANUALLY:
+                     ulValue = pcmd->tcd.ulMTUSize;
+                     fEnableSpin = TRUE;
+                     break;
+                  }
+                  DLGSETSPIN( hwnd, IDSPB_MTUSIZE, ulValue);
+                  ENABLEWINDOW( hwnd, IDSPB_MTUSIZE, fEnableSpin);
+               }
+            break;
          }
       break; // case WM_CONTROL:
 
@@ -311,7 +382,8 @@ do
 
    //setup data
    memset( &cmd, 0, sizeof( cmd));
-   cmd.hptrSysIcon = hptrSysIcon;
+   cmd.hptrSysIcon    = hptrSysIcon;
+   cmd.hmodResource   =  hmodResource;
    cmd.pszProfileName = pszProfileName;
    memcpy( &cmd.tcd, ptcd, sizeof( cmd.tcd));
    ulResult = WinDlgBox( hwndOwner, hwndParent, _configMoreDlgPageProc, hmodResource, IDDLG_CONFIGMORETCPIP, &cmd);
@@ -387,20 +459,6 @@ do
 
 fResult = (szProfileName[ 0] != 0);
 return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-static VOID _setupListbox( HWND hwnd, ULONG ulIstboxId, PSZ *apszEntries, ULONG ulEntryCount)
-{
-         ULONG          i;
-         PSZ           *ppszItem;
-
-for (i = 0, ppszItem = apszEntries; i < ulEntryCount; i++, ppszItem++)
-   {
-   if (*ppszItem)
-      INSERTITEM( hwnd, ulIstboxId, *ppszItem);
-   }
 }
 
 // --------------------------------------------------------------------------
@@ -484,7 +542,7 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_WEP, apszWepMode, WEPMODE_COUNT);
 
       // setup combobox for transmission key
-      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETLIMITS, MPFROMLONG( WLAN_KEY_COUNT), MPFROMLONG( 1));
+      DLGINITSPIN( hwnd, IDSPB_TXKEY, WLAN_KEY_COUNT, 1);
       break;
 
    case IDDLG_PROFILE_PAGETCPIP:
@@ -774,7 +832,7 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGESECURITY:
       {
       SETSELECTION( hwnd, IDCBX_WEP, WLAN_ENC_DISABLED);
-      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)1, 0);
+      DLGSETSPIN( hwnd, IDSPB_TXKEY, 1);
       SETTEXTVALUE( hwnd, IDENT_KEY1, "");
       SETTEXTVALUE( hwnd, IDENT_KEY2, "");
       SETTEXTVALUE( hwnd, IDENT_KEY3, "");
@@ -845,7 +903,7 @@ switch (ulWindowId)
       LoadProfile( ppdd->szProfileName, &ppdd->pd);
 
       SETSELECTION( hwnd, IDCBX_WEP, ppdd->pd.ed.usEncType);
-      WinSendDlgItemMsg( hwnd, IDSPB_TXKEY, SPBM_SETCURRENTVALUE, (MPARAM)(ULONG)ppdd->pd.ed.usTransmitKey, 0);
+      DLGSETSPIN( hwnd, IDSPB_TXKEY, (ULONG)ppdd->pd.ed.usTransmitKey);
 
       // set the encryption keys from the ini file
       for (i = 0; i < WLAN_KEY_COUNT; i++)
