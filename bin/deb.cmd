@@ -7,7 +7,7 @@
  rc         = 0;
 
  IniAppname = 'Wireless LAN Monitor:Properties';
- OptionList = 'Debug_TcpConfigCommands Debug_ConnectionData Debug_EnableNetworkSelection';
+ OptionList = 'Debug_TcpConfigCommands Debug_ConnectionData Debug_EnableNetworkSelection Debug_WPASupplicant';
 
  fShow      = 0;
  fDebug     = 0;
