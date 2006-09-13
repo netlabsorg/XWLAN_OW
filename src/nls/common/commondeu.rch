@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.63 2006-08-06 16:33:40 cla Exp $
+* $Id: commondeu.rch,v 1.64 2006-09-13 21:33:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -169,6 +169,7 @@
 #define IDT_IDGRP_PROFILESECURITY           "Sicherheitseinstellungen"
 #define IDT_IDTXT_WEPCAPTION                "Verschl《selung"
 #define IDT_IDTXT_TXKEYCAPTION              "Schl《sel zum Senden"
+#define IDT_IDTXT_WPAPSK                    "Gemeinsamer Schl《sel"
 
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP-Einstellungen"
@@ -274,6 +275,8 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "Keine Verschl《selung"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+#define IDT_IDSTR_WEPMODE_WPA_PSK           "Wi-Fi Protected Access (WPA-PSK)"
+#define IDT_IDSTR_WEPMODE_WPA2_PSK          "Wi-Fi Protected Access (WPA2-PSK)"
 
 #define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Standard f〉 Ethernet"
 #define IDT_IDSTR_MTUTYPE_DSL               "Optimiert f〉 DSL"

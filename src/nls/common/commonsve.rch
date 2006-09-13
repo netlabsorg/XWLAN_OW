@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.4 2006-08-06 16:33:41 cla Exp $
+* $Id: commonsve.rch,v 1.5 2006-09-13 21:33:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -167,6 +167,8 @@
 #define IDT_IDGRP_PROFILESECURITY           "S„kerhet egenskaper"
 #define IDT_IDTXT_WEPCAPTION                "Kryptering"
 #define IDT_IDTXT_TXKEYCAPTION              "Anv„nd nyckel f”r ”verf”ring"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDTXT_WPAPSK                    "Preshared key"
 
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP egenskaper"
@@ -272,6 +274,8 @@
 #define IDT_IDSTR_WEPMODE_DISABLED          "Ingen kryptering"
 #define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
 #define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+#define IDT_IDSTR_WEPMODE_WPA_PSK           "Wi-Fi Protected Access (WPA-PSK)"
+#define IDT_IDSTR_WEPMODE_WPA2_PSK          "Wi-Fi Protected Access (WPA2-PSK)"
 
 #define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Default for Ethernet"
 #define IDT_IDSTR_MTUTYPE_DSL               "Optimized for DSL"

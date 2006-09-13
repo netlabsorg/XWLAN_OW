@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.139 2006-08-06 16:33:36 cla Exp $
+.. $Id: xwlaneng.inc,v 1.140 2006-09-13 21:33:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,6 +31,7 @@ following features:
 - support of multipe connection profiles, which can be exported and imported
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic [.IDPNL_CONFIGURE_PROFILESCAN connection scan] on startup
+- support of WEP, WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption]
 - automatic generation of WEP keys
 - [.IDPNL_HOTSPOT detection] of public Wireless LANs
 - execution of a [.IDPNL_CONFIGURE_SCRIPT script] when (dis)connecting
@@ -640,10 +641,12 @@ determines the security properties:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WEPCAPTION]
 = this property determines the encryption mode, in which the
-  Wireless LAN device should connect to a partner. The partner, either
-  an access point or another Wireless LAN device in another computer, must
-  use the same setting. It is recommended to [.IDPNL_CONFIGURE_SECURITY use WEP encryption]
-  whereever possible.
+  Wireless LAN device should connect to a partner. The protocols in the
+  list are ordered from the least to the most secure one.
+.
+  The partner, either an access point or another Wireless LAN device in 
+  another computer, must use the same setting. It is recommended to 
+  [.IDPNL_CONFIGURE_SECURITY use WPA or WPA2 encryption] whereever possible.
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_WEPMODE_DISABLED]
@@ -654,19 +657,23 @@ determines the security properties:
 .
 - [=IDT_IDSTR_WEPMODE_WEP64]
 = this lets the device encrypt all data with a 64 bit WEP key.
+.
   Select this option for private Wireless LANs only if no better encryption
   standard is available for all stations taking part in that LAN, as this level can be
   cracked easier than stronger ones. Nevertheless this encryption level at any time
-  provides a much better security than not using any encryption at all.
+  provides a better security than not using any encryption at all.
   For more details read the section [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WEP128]
 = this lets the device encrypt all data with a 128 bit WEP key.
-  Select this option for all private Wireless LANs, wherever possible, in order
-  to prevent from attacks and misuse of your system or data.
+.
+  Select this option for all private Wireless LANs, if no WPA encryption is available.
   For more details read the section [.IDPNL_CONFIGURE_SECURITY].
 .
-.el
-.. -----------------
+.
+  *WEP encryption* is configured by the following setting:
+.. ---------
+.sl
+.pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TXKEYCAPTION]
 = this property determines the key to be used for encryption of data transmitted by your
   Wireless LAN device. Your partner must have the same key configured in any of its four
@@ -678,9 +685,33 @@ determines the security properties:
   - characters and numbers  or
   - a hexadecimal value (prepending the value with a *0x* tag)
 .el
-
-In order to [.IDPNL_KEYGEN generate the WEP-Keys for encryption automatically], press the pushbutton
-*[=IDT_IDPBS_GENERATE]*. This saves you from the hassle of manually entering long hex values.
+.el
+  In order to [.IDPNL_KEYGEN generate the WEP-Keys for encryption automatically], press the pushbutton
+  *[=IDT_IDPBS_GENERATE]*. This saves you from the hassle of manually entering long hex values.
+.el
+.
+- [=IDT_IDSTR_WEPMODE_WPA_PSK]
+= this lets the device encrypt all data with WPA, using the RC4 stream cipher. 
+  The preshared key is used to calculate a master key. This is used by the TKIP protocol
+  to create working keys, which are changed after a given amount of time.
+.
+  Select this option for all private Wireless LANs, if no WPA2 encryption is available.
+  For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+- [=IDT_IDSTR_WEPMODE_WPA2_PSK]
+= this lets the device encrypt all data with WPA2, using the more secure AES block cipher.
+  The preshared key is used to calculate a master key. This is used by the CCMP protocol
+  to create working keys, which are changed after a given amount of time.
+  Select this option for all private Wireless LANs, wherever WPA2 is available, as it is the
+  most secure protocol. For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+.el
+.
+.. ---------
+  For *WPA encryption*, the following controls are available:
+.sl
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WPAPSK]
+= this property determines the preshared key. It may have a length from 8 to 63
+  characters.
 
 .. ----------------------------------------
 .5 Generating WEP keys
@@ -1111,19 +1142,14 @@ or it is a so-called adhoc network without an access point, it is highly recomme
 use the best encryption standard being available
 for all stations taking part. This is important as
 .ul compact
-- a WEP secured Wireless LAN is a less interesting target for attacks compared to
-  an unsecured one, especially for attackers that only want to have a quick and free
-  access to the internet
-- unfortunately, WEP encryption can be hacked, but using the highest standard at least
-  increases the efforts to crack the encryption.
-  For WEP 128 bit encryption, depending on the amount of traffic being sent within a given
-  Wireless LAN, it takes at least hours to days to crack the encryption (less data means more
-  time required)
+- a WPA or better WPA2 secured Wireless LAN is currently secure against known attacks
+  that may succeed against WEP secured Wireless LANs
+- a WEP secured Wireless LAN at least is a less interesting target for attacks compared
+  to an unsecured one, especially for attackers that only want to have a quick and free
+  access to the internet. Nevertheless it can be hacked.
 - in some countries/states it is at least illegal to spy out a Wireless LAN being secured by
   encryption
 
-It is also good practise to change the WEP keys from time to time, otherwise a system,
-which may have been craked unoticed, remains to stay open for misuse.
 
 .. ----------------------------------------
 .3 Profile connection Scan

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.22 2006-08-06 16:33:32 cla Exp $
+* $Id: profiledlg.c,v 1.23 2006-09-13 21:33:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,7 +56,8 @@ static   ULONG          aulNetworkTypeStrId[] = { IDSTR_NETWORK_ANY, IDSTR_NETWO
 static   PSZ            apszNetworkType[ NETWORKTYPE_COUNT];
 
 // WEP mode (keep this order !!!)
-static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128};
+static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128,
+                                             IDSTR_WEPMODE_WPA_PSK, IDSTR_WEPMODE_WPA2_PSK};
 #define WEPMODE_COUNT (sizeof( aulWepModeStrId) / sizeof( ULONG))
 static   PSZ            apszWepMode[ WEPMODE_COUNT];
 
@@ -123,6 +124,20 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+#define SHOWWINDOWLIST(h,l,f)  _showWindowList(h,l,(sizeof(l)/sizeof(ULONG)), f)
+
+static VOID _showWindowList( HWND hwnd, PULONG pulControlList, ULONG ulControlCount, BOOL fShow)
+{
+         ULONG          i;
+for (i = 0; i < ulControlCount; i++)
+   {
+   SHOWWINDOW( hwnd, *(pulControlList + i), fShow);
+   }
+return;
 }
 
 // --------------------------------------------------------------------------
@@ -629,8 +644,9 @@ switch (ulWindowId)
                {
                         ULONG          i;
                         USHORT         usEncType;
-                        BOOL           fWepEnabled;
-                        ULONG          ulKeyLen;
+                        BOOL           fWepEnabled = FALSE;
+                        BOOL           fWpaEnabled = FALSE;
+                        ULONG          ulKeyLen    = 0;
                         ULONG          aulWepControl[] = {IDTXT_TXKEYCAPTION,
                                                           IDSPB_TXKEY,
                                                           IDPBS_GENERATE,
@@ -642,31 +658,72 @@ switch (ulWindowId)
                                                           IDENT_KEY2,
                                                           IDENT_KEY3,
                                                           IDENT_KEY4};
+                        ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
+                                                          IDENT_WPAPSK};
 
 
                usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
-               fWepEnabled = (usEncType != WLAN_ENC_DISABLED);
-
-               for (i = 0; i < (sizeof( aulWepControl) / sizeof( ULONG)); i++)
-                  {
-                  ENABLEWINDOW( hwnd, aulWepControl[ i], fWepEnabled);
-                  }
-
-               // set textlimit for entryfields
-               // allow to enter hex value with leading "0x"
                switch (usEncType)
                   {
                   default:
-                  case WLAN_ENC_DISABLED: ulKeyLen = 0;                            break;
-                  case WLAN_ENC_WEP64:    ulKeyLen = (WLAN_KEY_WEP64LEN * 2) + 2;  break;
-                  case WLAN_ENC_WEP128:   ulKeyLen = (WLAN_KEY_WEP128LEN * 2) + 2; break;
-                  }
-               SETTEXTLIMITA( hwnd, IDENT_KEY1, ulKeyLen);
-               SETTEXTLIMITA( hwnd, IDENT_KEY2, ulKeyLen);
-               SETTEXTLIMITA( hwnd, IDENT_KEY3, ulKeyLen);
-               SETTEXTLIMITA( hwnd, IDENT_KEY4, ulKeyLen);
-               }
+                  case WLAN_ENC_DISABLED:
+                     break;
 
+                  case WLAN_ENC_WEP64:
+                     ulKeyLen = (WLAN_KEY_WEP64LEN * 2) + 2;
+                     fWepEnabled = TRUE;
+                     break;
+
+                  case WLAN_ENC_WEP128:
+                     ulKeyLen = (WLAN_KEY_WEP128LEN * 2) + 2;
+                     fWepEnabled = TRUE;
+                     break;
+
+                  case WLAN_ENC_WPA_PSK:
+                  case WLAN_ENC_WPA2_PSK:
+                     fWpaEnabled = TRUE;
+                     break;
+
+                  } // switch (usEncType)
+
+               if (fWepEnabled)
+                  {
+                  // show WEP controls
+                  SHOWWINDOWLIST( hwnd, aulWepControl, TRUE);
+                  SHOWWINDOWLIST( hwnd, aulWpaControl, FALSE);
+
+                  // set textlimit for entryfields
+                  // allow to enter hex value with leading "0x"
+                  SETTEXTLIMITA( hwnd, IDENT_KEY1, ulKeyLen);
+                  SETTEXTLIMITA( hwnd, IDENT_KEY2, ulKeyLen);
+                  SETTEXTLIMITA( hwnd, IDENT_KEY3, ulKeyLen);
+                  SETTEXTLIMITA( hwnd, IDENT_KEY4, ulKeyLen);
+
+                  // reset the encryption keys to the values from the ini file
+                  for (i = 0; i < WLAN_KEY_COUNT; i++)
+                     {
+                     _decodeAndSetWepKey( hwnd,
+                                          IDENT_KEY1 + i,
+                                          ppdd->pd.ed.keydata.wep.auchKey[ i],
+                                          ppdd->pd.ed.usEncType,
+                                          ppdd->pd.ed.keydata.wep.auchKeyType[ i]);
+                     }
+                  }
+               else if (fWpaEnabled)
+                  {
+                  // show WPA controls
+                  SHOWWINDOWLIST( hwnd, aulWepControl, FALSE);
+                  SHOWWINDOWLIST( hwnd, aulWpaControl, TRUE);
+                  SETTEXTLIMITA( hwnd, IDENT_WPAPSK, WLAN_PSK_MAXLEN);
+                  }
+               else
+                  {
+                  // hide all encryption related controls
+                  SHOWWINDOWLIST( hwnd, aulWepControl, FALSE);
+                  SHOWWINDOWLIST( hwnd, aulWpaControl, FALSE);
+                  }
+
+               } // if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ..
 
             break; // case IDCBX_WEP:
          }
@@ -757,24 +814,40 @@ switch (ulWindowId)
 
       // retrieve encryption data
       ppd->ed.usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
-      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_TXKEY, &ppd->ed.usTransmitKey);
-      for (i = 0; i < WLAN_KEY_COUNT; i++)
+
+      // reset key data bufer
+      memset( &ppd->ed.keydata, 0, sizeof( ppd->ed.keydata));
+      switch (ppd->ed.usEncType)
          {
-         if (!_queryAndEncodeWepKey( hwnd,
-                                     IDENT_KEY1 + i,
-                                     ppd->ed.auchKey[i],
-                                     WLAN_KEY_MAXLEN,
-                                     ppd->ed.usEncType,
-                                     &ppd->ed.auchKeyType[ i]))
-            {
-
-                     CHAR           szMessage[ 64];
-
-            sprintf( szMessage, "Format error in key %u!", i + 1);
-            SHOWERROR( hwnd, szMessage);
-            WinSetFocus( HWND_DESKTOP, SETFOCUS( hwnd, IDENT_KEY1 + i));
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            // store WEP key data
+            DLGQUERYSPINNUMVALUE( hwnd, IDSPB_TXKEY, &ppd->ed.keydata.wep.usTransmitKey);
+            for (i = 0; i < WLAN_KEY_COUNT; i++)
+               {
+               if (!_queryAndEncodeWepKey( hwnd,
+                                           IDENT_KEY1 + i,
+                                           ppd->ed.keydata.wep.auchKey[i],
+                                           WLAN_KEY_MAXLEN,
+                                           ppd->ed.usEncType,
+                                           &ppd->ed.keydata.wep.auchKeyType[ i]))
+                  {
+      
+                           CHAR           szMessage[ 64];
+      
+                  sprintf( szMessage, "Format error in key %u!", i + 1);
+                  SHOWERROR( hwnd, szMessage);
+                  WinSetFocus( HWND_DESKTOP, SETFOCUS( hwnd, IDENT_KEY1 + i));
+                  break;
+                  }
+               }
             break;
-            }
+
+         case WLAN_ENC_WPA_PSK:
+         case WLAN_ENC_WPA2_PSK:
+            // store WPA key data
+            QUERYTEXTVALUE( hwnd, IDENT_WPAPSK, ppd->ed.keydata.wpa.szPsk);
+            break;
          }
 
       }
@@ -901,19 +974,31 @@ switch (ulWindowId)
 
       // load profile data
       LoadProfile( ppdd->szProfileName, &ppdd->pd);
-
       SETSELECTION( hwnd, IDCBX_WEP, ppdd->pd.ed.usEncType);
-      DLGSETSPIN( hwnd, IDSPB_TXKEY, (ULONG)ppdd->pd.ed.usTransmitKey);
 
-      // set the encryption keys from the ini file
-      for (i = 0; i < WLAN_KEY_COUNT; i++)
+      switch (ppdd->pd.ed.usEncType)
          {
-         _decodeAndSetWepKey( hwnd,
-                              IDENT_KEY1 + i,
-                              ppdd->pd.ed.auchKey[ i],
-                              ppdd->pd.ed.usEncType,
-                              ppdd->pd.ed.auchKeyType[ i]);
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            DLGSETSPIN( hwnd, IDSPB_TXKEY, (ULONG)ppdd->pd.ed.keydata.wep.usTransmitKey);
+            // set the encryption keys from the ini file
+            for (i = 0; i < WLAN_KEY_COUNT; i++)
+               {
+               _decodeAndSetWepKey( hwnd,
+                                    IDENT_KEY1 + i,
+                                    ppdd->pd.ed.keydata.wep.auchKey[ i],
+                                    ppdd->pd.ed.usEncType,
+                                    ppdd->pd.ed.keydata.wep.auchKeyType[ i]);
+               }
+            break;
+
+         case WLAN_ENC_WPA_PSK:
+         case WLAN_ENC_WPA2_PSK:
+            // store WPA key data
+            SETTEXTVALUE( hwnd, IDENT_WPAPSK, ppdd->pd.ed.keydata.wpa.szPsk);
+            break;
          }
+
 
       }
       break;
@@ -1132,4 +1217,4 @@ do
 
 return ulResult;
 }
-
+  

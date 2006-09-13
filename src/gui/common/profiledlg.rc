@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rc,v 1.3 2006-08-06 16:33:33 cla Exp $
+* $Id: profiledlg.rc,v 1.4 2006-09-13 21:33:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,8 @@ BEGIN
   IDSTR_WEPMODE_DISABLED         IDT_IDSTR_WEPMODE_DISABLED
   IDSTR_WEPMODE_WEP64            IDT_IDSTR_WEPMODE_WEP64
   IDSTR_WEPMODE_WEP128           IDT_IDSTR_WEPMODE_WEP128
+  IDSTR_WEPMODE_WPA_PSK          IDT_IDSTR_WEPMODE_WPA_PSK
+  IDSTR_WEPMODE_WPA2_PSK         IDT_IDSTR_WEPMODE_WPA2_PSK
 
   IDSTR_MTUTYPE_ETHERNETMAX      IDT_IDSTR_MTUTYPE_ETHERNETMAX
   IDSTR_MTUTYPE_DSL              IDT_IDSTR_MTUTYPE_DSL

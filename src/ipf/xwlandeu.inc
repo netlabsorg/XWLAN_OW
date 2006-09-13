@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.131 2006-08-06 16:33:34 cla Exp $
+.. $Id: xwlandeu.inc,v 1.132 2006-09-13 21:33:33 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -575,7 +575,7 @@ Profile l”schen.
 Das Eigenschaften-Notizbuch
 fr Verbindungsprofile des [=TITLE]s
 enth„lt die folgenden Seiten:
-.su 1
+.su H50 1
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGECONNECTION] 1/2
@@ -661,9 +661,12 @@ legt die Sicherheitseigenschaften fest:
 - [=IDT_IDTXT_WEPCAPTION]
 = diese Eingenschaft legt die Verschlsselungsstufe fest, mit
   dem die Wireless LAN-Einheit Verbindung mit einem Partner
-  aufnehmen soll. Der Partner, entweder ein richtiger Zugangspunkt oder
+  aufnehmen soll. Die Protokolle sind in der Liste sortiert vom
+  unichersten bis zum sichersten Protokoll.
+.
+  Der Partner, entweder ein richtiger Zugangspunkt oder
   ein weiterer PC mit Wireless LAN-Einheit, muss dieselbe Einstellung verwenden.
-  Es wird empfohlen, die [.IDPNL_CONFIGURE_SECURITY WEP-Verschlsselung] einzusetzen,
+  Es wird empfohlen, die [.IDPNL_CONFIGURE_SECURITY WPA oder WPA2-Verschlsselung] einzusetzen,
   wo immer dies m”glich ist.
 .. -----------------
 .pl [=PARMLIST_PARMS]
@@ -675,6 +678,7 @@ legt die Sicherheitseigenschaften fest:
   [.IDPNL_CONFIGURE_SECURITY ”ffentlichen Wireless LAN] teilnehmen soll
 - [=IDT_IDSTR_WEPMODE_WEP64]
 = dies l„sst die Einheit alle Daten mit einem 64-bit WEP-Schlssel verschlsseln.
+.
   W„hlen Sie diese Option fr private Wireless LANs nur dann, wenn keine h”here
   Verschlsselungsstufe fr alle teilnehmenden Stationen verfgbar ist, da diese
   Stufe einfacher zu knacken ist als st„rkere.
@@ -683,12 +687,16 @@ legt die Sicherheitseigenschaften fest:
   Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
 - [=IDT_IDSTR_WEPMODE_WEP128]
 = dies l„sst die Einheit alle Daten mit einem 128-bit WEP-Schlssel verschlsseln.
-  W„hlen Sie diese Option fr jegliche private Wireless LANs, wo immer m”glich,
-  um Angriffe anzuwehren und dem Missbrauch Ihres Systems oder Ihrer privaten Daten
-  vorzubeugen.
+.
+  W„hlen Sie diese Option fr private Wireless LANs nur dann, wenn keine WPA-Verschlsslung
+  verfgbar ist.
   Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
-.el
-.. -----------------
+.
+.
+  Die *WEP-Verschlsselung* wird ber die folgenden Eigenschaften konfiguriert:
+.. ---------
+.sl
+.pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TXKEYCAPTION]
 = diese Eigenschaft legt denjenigen der vier Schlssel fest, der fr das Senden
   von Daten verwendet wird. Ihr Partner muss denselben Schlssel in einer seiner
@@ -701,10 +709,41 @@ legt die Sicherheitseigenschaften fest:
   - Buchstaben und Zahlen  oder
   - als hexadezimaler Wert (mit vorangestelltem *0x*)
 .el
-
-Um die [.IDPNL_KEYGEN WEP-Schlssel zur Verschlsselung automatisch generieren] zu k”nnen,
-drcken Sie die Schaltfl„che *[=IDT_IDPBS_GENERATE]*. Damit l„sst sich eine mhsame
-manuelle Eingabe von langen Hexadezimalwerten vermeiden.
+.el
+  Um die [.IDPNL_KEYGEN WEP-Schlssel zur Verschlsselung automatisch generieren] zu k”nnen,
+  drcken Sie die Schaltfl„che *[=IDT_IDPBS_GENERATE]*. Damit l„sst sich eine mhsame
+  manuelle Eingabe von langen Hexadezimalwerten vermeiden.
+.el
+.
+- [=IDT_IDSTR_WEPMODE_WPA_PSK]
+= dies l„sst die Einheit alle Daten mit WPA verschlsseln, hierzu wird die RC4 
+  Datenstromverschlsselung verwendet.
+  Mit dem Preshared Key (Schlssel) wird ein Hauptschlssel errechnet. 
+  Dieser wird mit mit dem TKIP-Protokoll dazu verwendet, Arbeitsschlssel zu errechnen, 
+  die nach einer bestimmten Zeit ausgetauscht werden.
+.
+  W„hlen Sie diese Option fr private Wireless LANs nur dann, wenn keine 
+  WPA2-Verschlsselung verfgbar ist.
+  Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
+- [=IDT_IDSTR_WEPMODE_WPA2_PSK]
+= dies l„sst die Einheit alle Daten mit WPA2 verschlsseln, hierzu wird die AES-
+  Blockverschlsselung verwendet.
+  Mit dem Preshared Key (Schlssel) wird ein Hauptschlssel errechnet. 
+  Dieser wird mit mit dem CCMP-Protokoll dazu verwendet, Arbeitsschlssel zu errechnen, 
+  die nach einer bestimmten Zeit ausgetauscht werden.
+.
+  W„hlen Sie diese Option fr private Wireless LANs, wo immer WPA2 verfgbar ist,
+  da es das sicherste Protokoll ist.
+  Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
+.el
+.
+.. ---------
+  Die *WPA-Verschlsselung* wird ber die folgenden Eigenschaften konfiguriert:
+.sl
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WPAPSK]
+= diese Eigenschaft legt den Preshared Key (Schlssel) fest. Er kann eine L„nge vom 8 bis
+  63 Zeichen haben.
 
 .. ----------------------------------------
 .5 Generieren von WEP-Schlsseln
@@ -1169,19 +1208,13 @@ oder es sich um ein sogenanntes Ad-Hoc Netzwerk ohne Zugangspunkt handelt, wird 
 empfohlen, die h”chste Verschlsselungsstufe einzustellen, die alle am Wireless LAN
 teilnehmenden Systeme untersttzen. Dies ist wichig, da
 .ul compact
-- ein WEP-gesichertes Netzwerk ein weniger interessantes Ziel darstellt im Vergleich
-  zu einem ungesicherten, besonders fr Angreifer, die lediglich eine schnelle und
-  kostenlose Verbindung zum Internet suchen
-- WEP-Verschlsselung unglcklicherweise geknackt werden kann, aber die Verwendung der
-  h”chstm”glichen Verschlsselungsstufe immerhin den Aufwand zum Knacken der Verschlsselung erh”ht.
-  Bei Verwendung der 128-bit Verschlsselungsstufe braucht es, abh„ngig von der Menge der
-  im Wireless LAN versendeten Daten, immerhin Stunden bis Tage, um die Verschlsselung
-  zu knacken (weniger Daten bedeuten mehr ben”tigte Zeit).
+- ein WPA oder besser WPA2 gesichertes Wireless LAN gegenw„rtig sicher gegen Angriffe ist,
+  die gegen ein nur WEP gesichertes Wireless LAN erfolgreich w„ren
+- ein zumindest WEP-gesichertes Netzwerk immerhin ein weniger interessantes Ziel darstellt 
+  im Vergleich zu einem ungesicherten, besonders fr Angreifer, die lediglich eine schnelle und
+  kostenlose Verbindung zum Internet suchen. Dennoch kann die WEP-Verschlsselung berwunden werden.
 - es in einigen L„ndern/Staaten zumindest illegal ist, ein Wireless LAN auszuspionieren,
   welches mittels Verschlsselung geschtzt ist
-
-Es ist auch sehr empfehlenswert, die WEP-Schlssel von Zeit zu Zeit auszutauschen, sonst
-bleibt ein System, welches eventuell unbemerkt geknackt wurde, auf Dauer fr Missbrauch offen.
 
 .. ----------------------------------------
 .3 Profil-Verbindungssuche
