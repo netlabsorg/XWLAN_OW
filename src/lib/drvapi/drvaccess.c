@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.12 2006-09-13 10:36:07 cla Exp $
+* $Id: drvaccess.c,v 1.13 2006-09-13 18:30:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -38,10 +38,24 @@
 #include <drvapi.h>
 #include <dim.h>
 
+#define __MODULE__    "XWLAN.DRVAPI"
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
 #define COMIPLE_DISCARD_UNUSED_DIM 1
+#define COMIPLE_PRINTF_DIMCALLS    1
+
+#ifdef COMIPLE_PRINTF_DIMCALLS
+#define DIMENTER        printf( __FUNCNAME__".%s: ->\n", pdim->szModuleBaseName)
+#define DIMENTERPARM(v) printf( __FUNCNAME__".%s: %u ->\n", pdim->szModuleBaseName, v)
+#define DIMEXIT         printf( __FUNCNAME__".%s: <-\n", pdim->szModuleBaseName)
+#define DIMEXITRC       printf( __FUNCNAME__".%s: <- rc=%u/0x%p\n", pdim->szModuleBaseName, rc, rc)
+#else
+#define DIMENTER
+#define DIMENTERPARM
+#define DIMEXIT
+#define DIMEXITRC
+#endif
 
 // function pointer definitions
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
@@ -387,6 +401,7 @@ APIRET WLanDriverAccessInitialize( VOID)
          PDRIVERCONFIG  pdcGlobal;
          PDRIVERCONFIG  pdc;
 
+
 DosEnterCritSec();
 
 do
@@ -428,6 +443,8 @@ do
       // get dll name
       DosQueryModuleName( pdim->hmod, sizeof( szModule), szModule);
       strcpy( pdim->szModuleBaseName, WtkFilespec( szModule, WTK_FILESPEC_NAME));
+      strcpy( strchr( pdim->szModuleBaseName, '.'), "");
+      strlwr( pdim->szModuleBaseName);
 
       // load function pointers
       rc = NO_ERROR;
@@ -578,7 +595,6 @@ if (pdl) free( pdl);
 
 DosExitCritSec();
 return rc;
-
 }
 
 // --------------------------------------------------------------------------
@@ -706,7 +722,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfnqdt( pszDriverName, pszBuffer, ulBuflen);
+   DIMEXITRC;
 
    } while (FALSE);
 
@@ -744,7 +762,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    hfile = pdim->pfnod( pszDriverName);
+   DIMEXITRC;
 
    // store driver handle
    if (hfile != WLAN_NODRIVER)
@@ -779,7 +799,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfngdi( hfileDriver, pdrd);
+   DIMEXITRC;
 
    } while (FALSE);
 
@@ -803,7 +825,9 @@ do
       }
 
    // execute call from module
+   // DIMENTER;
    rc = pdim->pfngssidi( hfileDriver, psd);
+   // DIMEXITRC;
 
    } while (FALSE);
 
@@ -827,7 +851,9 @@ do
       }
 
    // execute call from module
+   // DIMENTER;
    rc = pdim->pfngsnri( hfileDriver, psd);
+   // DIMEXITRC;
 
    } while (FALSE);
 
@@ -852,7 +878,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfnsc( hfileDriver, pcd, ped);
+   DIMEXITRC;
 
    // check if we need debug output
    READINITVALUE( "Debug_ConnectionData", fDebug); 
@@ -881,7 +909,9 @@ do
       }
 
    // execute call from module
+   DIMENTERPARM( fEnable);
    rc = pdim->pfner( hfileDriver, fEnable);
+   DIMEXITRC;
 
    } while (FALSE);
 
@@ -905,7 +935,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfnqii( hfileDriver, pulInterface);
+   DIMEXITRC;
 
    } while (FALSE);
 
@@ -930,7 +962,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfncd( hfileDriver);
+   DIMEXITRC;
 
    // get config to delete stored handle
    pdc = _getConfigFromDriverHandle( hfileDriver);
@@ -966,7 +1000,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfns( hfileDriver, psil, pulInfoCount);
+   DIMEXITRC;
 
    } while (FALSE);
 
@@ -991,7 +1027,9 @@ do
       }
 
    // execute call from module
+   // DIMENTER;
    rc = pdim->pfngdm( hfileDriver, ulMode, pulValue);
+   // DIMEXITRC;
 
    } while (FALSE);
 
@@ -1015,7 +1053,9 @@ do
       }
 
    // execute call from module
+   DIMENTER;
    rc = pdim->pfnsdm( hfileDriver, ulMode, ulValue);
+   DIMEXITRC;
 
    } while (FALSE);
 

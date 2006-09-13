@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.26 2006-09-13 10:36:08 cla Exp $
+* $Id: drvaccess.h,v 1.27 2006-09-13 18:30:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -137,6 +137,8 @@ typedef struct _SSIDDATA {
 #define WLAN_STATUS_IPDISABLED          0x0B
 #define WLAN_STATUS_SCRIPT              0x0C
 #define WLAN__MAX_STATUS (WLAN_STATUS_SCRIPT + 1)
+
+#define WLAN_STATUS_STRLIST { "NOCARDDETECTED", "DISABLED", "SEARCHING", "CONNECTEDIBBS", "CONNECTEDESS", "OUTOFRANGE", "CONNECTEDWDS", "INTERNALERROR", "NOTINSTALLED", "CONFIGURING", "NODATAACCESS", "IPDISABLED", "SCRIPT"}
 
 /* ----------------------------------------------- */
 
