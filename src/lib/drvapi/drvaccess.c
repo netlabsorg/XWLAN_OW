@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.11 2005-12-05 18:50:22 cla Exp $
+* $Id: drvaccess.c,v 1.12 2006-09-13 10:36:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -120,8 +120,6 @@ static   PDRIVERLIST    pdlGlobal     = NULL;
 
 // ##########################################################################
 
-// --------------------------------------------------------------------------
-
 static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen, 
                                  PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
 {
@@ -159,46 +157,62 @@ if (pcd)
            szSSID,
            pcd->usNameLength);
 
+
    if (ped)
       {
-      // determine
-      for (i = 0; i < WLAN_KEY_COUNT; i++)
-         {
-         if (ped->usEncType)
-            _decodeAndSetWepKey( szKey[ i], sizeof( szKey[ i]),
-                                 ped->auchKey[ i],
-                                 ped->usEncType,
-                                 ped->auchKeyType[ i]);
-         else
-            strcpy(  szKey[ i], "<not set>");
-         }
-   
       printf( "XWLAN:  ----------------- \n"
               "XWLAN:  ed.usEncType %u          \n"
               "XWLAN:  ed.usExcludeUnencrypted %u \n"
-              "XWLAN:  ed.usAuthType %u \n"
-              "XWLAN:  ed.usTransmitKey %u      \n"
-              "XWLAN:  ed.auchKey 0 %s \n"
-              "XWLAN:  ed.auchKey 1 %s \n"
-              "XWLAN:  ed.auchKey 2 %s \n"
-              "XWLAN:  ed.auchKey 3 %s \n"
-              "XWLAN:  ed.auchKeyType 0 %u \n"
-              "XWLAN:  ed.auchKeyType 1 %u \n"
-              "XWLAN:  ed.auchKeyType 2 %u \n"
-              "XWLAN:  ed.auchKeyType 3 %u \n",
+              "XWLAN:  ed.usAuthType %u \n",
               ped->usEncType,
               ped->usExcludeUnencrypted,
-              ped->usAuthType,
-              ped->usTransmitKey,
-              szKey[ 0],
-              szKey[ 1],
-              szKey[ 2],
-              szKey[ 3],
-              ped->auchKeyType [0],
-              ped->auchKeyType [1],
-              ped->auchKeyType [2],
-              ped->auchKeyType [3]);
-      }
+              ped->usAuthType);
+
+      switch (ped->usEncType)
+         {
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            // decode keys to readable format
+            for (i = 0; i < WLAN_KEY_COUNT; i++)
+               {
+               if (ped->usEncType)
+                  _decodeAndSetWepKey( szKey[ i], sizeof( szKey[ i]),
+                                       ped->keydata.wep.auchKey[ i],
+                                       ped->usEncType,
+                                       ped->keydata.wep.auchKeyType[ i]);
+               else
+                  strcpy(  szKey[ i], "<not set>");
+
+            printf( "XWLAN:  ed.keydata.wep.usTransmitKey %u\n"
+                    "XWLAN:  ed.keydata.wep.auchKey 0 %s \n"
+                    "XWLAN:  ed.keydata.wep.auchKey 1 %s \n"
+                    "XWLAN:  ed.keydata.wep.auchKey 2 %s \n"
+                    "XWLAN:  ed.keydata.wep.auchKey 3 %s \n"
+                    "XWLAN:  ed.keydata.wep.auchKeyType 0 %u \n"
+                    "XWLAN:  ed.keydata.wep.auchKeyType 1 %u \n"
+                    "XWLAN:  ed.keydata.wep.auchKeyType 2 %u \n"
+                    "XWLAN:  ed.keydata.wep.auchKeyType 3 %u \n",
+                    ped->keydata.wep.usTransmitKey,
+                    szKey[ 0],
+                    szKey[ 1],
+                    szKey[ 2],
+                    szKey[ 3],
+                    ped->keydata.wep.auchKeyType [0],
+                    ped->keydata.wep.auchKeyType [1],
+                    ped->keydata.wep.auchKeyType [2],
+                    ped->keydata.wep.auchKeyType [3]);
+               }
+            break;
+
+         case WLAN_ENC_WPA_PSK:
+         case WLAN_ENC_WPA2_PSK:
+            printf( "XWLAN:  ed.keydata.wpa.szPsk %s\n",
+                    ped->keydata.wpa.szPsk);
+            break;
+
+         } // switch (ped->usEncType)
+
+      } // if (ped)
 
    printf( "XWLAN:  <<< %s rc %u\n"
            "XWLAN:  ================= \n",
@@ -209,8 +223,7 @@ if (pcd)
 return;
 }
 
-
-// --------------------------------------------------------------------------
+// ##########################################################################
 
 static BOOL _isApiInterfaceInitialized( VOID)
 {

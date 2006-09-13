@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.25 2005-12-11 00:14:16 cla Exp $
+* $Id: drvaccess.h,v 1.26 2006-09-13 10:36:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,10 +41,13 @@
 #define WLAN_KEY_WEP64LEN    5
 #define WLAN_KEY_WEP128LEN  13
 #define WLAN_NETNAME_MAXLEN 32
+#define WLAN_PSK_MAXLEN     63
 
 /* ----------------------------------------------- */
 
-/* data structures */
+// NOTE: layout of DRIVERREVDATA is 
+//       used by genprism.dim directly !!! 
+
 typedef struct _DRIVERREVDATA {
   USHORT         usMajorRev;
   USHORT         usMinorRev;
@@ -60,6 +63,7 @@ typedef struct _DRIVERREVDATA {
 #define WLAN_CAP_SET_CONFIG          0x00000020L
 #define WLAN_CAP_RAW_CMD             0x00000040L
 #define WLAN_CAP_RADIO_CONTROL       0x00000080L
+#define WLAN_CAP_WPA                 0x00000100L
 
 /* non-genprism values for DRIVERREVDATA.ulCapabilities */
 /* implemented by new driver interface modules          */
@@ -69,6 +73,9 @@ typedef struct _DRIVERREVDATA {
 #define WLAN_CAP_AUTOCREATEIBBS      0x10000000L
 
 /* ----------------------------------------------- */
+
+// NOTE: layout of SIGNALDATA is 
+//       used by genprism.dim directly !!! 
 
 typedef struct _SIGNALDATA {
   USHORT         usStatus;
@@ -104,6 +111,9 @@ typedef struct _SIGNALDATA {
 
 /* ----------------------------------------------- */
 
+// NOTE: layout of SSIDDATA is 
+//       used by genprism.dim directly !!! 
+
 typedef struct _SSIDDATA {
   USHORT         usStatus;
   CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
@@ -130,23 +140,46 @@ typedef struct _SSIDDATA {
 
 /* ----------------------------------------------- */
 
+// NOTE: layout of ENCRYPTIONDATA/WEPDATA is 
+//       used by genprism.dim directly !!! 
+
+typedef struct _WEPDATA {
+  USHORT         usTransmitKey;
+  UCHAR          auchKey[ WLAN_KEY_COUNT][ WLAN_KEY_MAXLEN];
+  USHORT         auchKeyType[ WLAN_KEY_COUNT];
+} WEPDATA, *PWEPDATA;
+
+typedef struct _WPADATA {
+  USHORT         usReserved;
+  CHAR           szPsk[ WLAN_PSK_MAXLEN + 1];
+} WPADATA, *PWPADATA;
+
+typedef struct _KEYDATA {
+  union {
+    WEPDATA        wep;
+    WPADATA        wpa;
+  };
+} KEYDATA, *PKEYDATA;
+
+// NOTE: layout of ENCRYPTIONDATA/WEPDATA is 
+//       used by genprism.dim directly !!! 
 
 typedef struct _ENCRYPTIONDATA {
   USHORT         usEncType;
   USHORT         usExcludeUnencrypted;
   USHORT         usAuthType;
-  USHORT         usTransmitKey;
-  UCHAR          auchKey[ WLAN_KEY_COUNT][ WLAN_KEY_MAXLEN];
-  USHORT         auchKeyType[ WLAN_KEY_COUNT];
+  KEYDATA        keydata;
 } ENCRYPTIONDATA, *PENCRYPTIONDATA;
 
 /* values for ENCRYPTIONDATA.usEncType */
 #define WLAN_ENC_DISABLED          0x0000
 #define WLAN_ENC_WEP64             0x0001
 #define WLAN_ENC_WEP128            0x0002
+#define WLAN_ENC_WPA_PSK           0x0003
+#define WLAN_ENC_WPA2_PSK          0x0004
 
 /* NLS independant abbreviations for a string array */
-#define WLAN_ENC_TYPELIST { "-", "WEP64", "WEP128"}
+#define WLAN_ENC_TYPELIST { "-", "WEP64", "WEP128", "WPA-PSK", "WPA2-PSK"}
 
 /* values for ENCRYPTIONDATA.usExcludeUnencrypted */
 #define WLAN_FILTER_EXCLUDENONE   0
@@ -158,6 +191,9 @@ typedef struct _ENCRYPTIONDATA {
 #define WLAN_AUTHMODE_ANY      2
 
 /* ----------------------------------------------- */
+
+// NOTE: layout of CONNECTIONDATA is 
+//       used by genprism.dim directly !!! 
 
 typedef struct _CONNECTIONDATA {
   USHORT         usConnType;
