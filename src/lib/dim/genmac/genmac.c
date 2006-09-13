@@ -1,4 +1,4 @@
-/****************************** Module Header *******************************
+/***************Module Header *******************************
 *
 * Module Name: genmac.c
 *
@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.53 2006-09-13 10:51:38 cla Exp $
+* $Id: genmac.c,v 1.54 2006-09-13 18:32:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,9 +22,8 @@
 ****************************************************************************/
 
 
-#define COMPILE_FAKEDRIVERNAME           0
-#define COMPILE_FAKEDRIVERVERSION        0
-#define COMPILE_KILLWPASUPPONRADIODISABLE 1
+#define COMPILE_FAKEDRIVERNAME            0
+#define COMPILE_FAKEDRIVERVERSION         0
 
 #pragma strings(readonly)
 
@@ -44,6 +43,8 @@
 #include <dim.h>
 #include <dim.ih>
 #include <drvbindings.h>
+
+#define __MODULE__ "XWLAN genmac"
 #include <macros.h>
 
 #include "ntndis.h"
@@ -51,6 +52,12 @@
 #include "ioctl.hpp"
 
 #include "project.h"
+
+
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
+#include <init.h>
+
+// --------------------------------------------------
 
 #define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 #define CFGFIL_BASENAME        "xwlprot.tmp"
@@ -213,28 +220,36 @@ do
 return rc;
 }
 
+
 // --------------------------------------------------------------------------
 
-static APIRET _killWPASupplicant( VOID)
+static BOOL _isWPASupplicantActive( PID pid)
 {
+         BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
-         HPROCSTAT      hp = NULLHANDLE;  
-         PROCESSINFO    pi; 
+         HPROCSTAT      hp = NULLHANDLE;
+         PROCESSINFO    pi;
          ULONG          ulProcessInstance;
 
 do
    {
+   if (!pid)
+      break;
+
    // make sure that supplicant is not yet running
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc != NO_ERROR)
       break;
 
-   // kill all instances of supplicant
+   // check all instances of supplicant
    ulProcessInstance = 0;
    while (!WtkQueryProcess( hp, EXENAME_WPASUPPLICANT, ulProcessInstance, &pi))
       {
-      WtkKillProcess( hp, pi.pid, FALSE);
-      DosSleep( 200);
+      if (pi.pid == pid)
+         {
+         fResult = TRUE;
+         break;
+         }
       ulProcessInstance++;
       }
 
@@ -242,7 +257,7 @@ do
 
 // cleanup
 if (hp) WtkTerminateProcessStatus( hp);
-return rc;
+return fResult;
 }
 
 // --------------------------------------------------------------------------
@@ -251,8 +266,15 @@ static APIRET _activateWPASession( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCR
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
-         ULONG          ulIpInterface;
+         BOOL           fDebug = FALSE;
 
+static   BOOL           fWPASSIDCacheInitialized = FALSE;
+static   CHAR           szWPASSIDCached[ WLAN_SSID_MAXLEN + 1];
+static   PID            pidWpaSuplicant = 0;
+         RESULTCODES    resultcodes;
+         PID            pidTerminated;
+
+         ULONG          ulIpInterface;
          PSZ            pszTmpDir = getenv( "TMP");
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
          CHAR           szConfigFile[ _MAX_PATH];
@@ -283,6 +305,29 @@ do
       break;
       }
 
+   // determine ssid to be connected
+   strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
+   szSSID[ pcd->usNameLength] = 0;
+
+   // initialize cache
+   if (!fWPASSIDCacheInitialized)
+      {
+      memset( szWPASSIDCached, 0, sizeof( szWPASSIDCached));
+      pidWpaSuplicant = 0;
+      fWPASSIDCacheInitialized = TRUE;
+      }
+
+   // check if WPA supplicant is already up
+   if ((_isWPASupplicantActive( pidWpaSuplicant)) &&
+       (!strcmp( szWPASSIDCached, szSSID)))
+      {
+      DPRINTF(( __FUNCNAME__": wpa supplicant already started for: %s (rc %u)\n", szWPASSIDCached, rc));
+      break;
+      }
+
+   // check if we need debug output
+   READINITVALUE( "Debug_WPASupplicant", fDebug);
+
    // query ip interface
    rc = DimQueryIpInterface( hfileDriver, &ulIpInterface);
    if (rc != NO_ERROR)
@@ -298,9 +343,6 @@ do
    sprintf( szConfigFile, "%s\\" CFGFIL_BASENAME, pszTmpDir);
 
    // determine configuration
-   strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
-   szSSID[ pcd->usNameLength] = 0;
-
    switch (ped->usEncType)
       {
       case WLAN_ENC_WPA_PSK:
@@ -347,11 +389,23 @@ do
       rc = WtkWriteFile( szConfigFile, szConfiguration, strlen( szConfiguration), FALSE);
       }
 
-   // kill all instances of WPA supplicant
-   _killWPASupplicant();
+   // kill previously started WPA supplicant
+   if (pidWpaSuplicant)
+      {
+      DPRINTF(( __FUNCNAME__": killed prevous wpa supplicant pid %u for %u\n", pid, szWPASSIDCached));
+      DosKillProcess( DKP_PROCESS, pidWpaSuplicant);
+      pidWpaSuplicant = 0;
+
+      // give up some time to let process die
+      DosSleep( 200);
+      }
+
+   // assemble parameters
+   sprintf( szParms, " -i lan%u -c %s", ulIpInterface, szConfigFile);
+   if (!fDebug)
+      strcat( szParms, " -B"); // normally run supplicant in background
 
    // launch supplicant STARTDATA
-   sprintf( szParms, " -i lan%u -c %s -B", ulIpInterface, szConfigFile);
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length     = sizeof( stdata);
    stdata.PgmTitle   = __PROGNAME__ " - WPA supplicant";
@@ -359,12 +413,25 @@ do
    stdata.PgmInputs  = szParms;
    stdata.Related    = SSF_RELATED_CHILD;
    stdata.InheritOpt = SSF_INHERTOPT_SHELL;
-   stdata.PgmControl = SSF_CONTROL_INVISIBLE;
+   stdata.PgmControl = (fDebug) ? SSF_CONTROL_MAXIMIZE : SSF_CONTROL_INVISIBLE;
+   rc = DosStartSession( &stdata, &ulSession, &pid);
 
-   // printf( "execute: %s\n", szParms);
-   DosStartSession( &stdata, &ulSession, &pid);
-   if ((rc != NO_ERROR) && (rc != ERROR_SMG_START_IN_BACKGROUND))
+   // session may be started in background with no problems
+   // ignore error
+   if (rc == ERROR_SMG_START_IN_BACKGROUND)
+      rc = NO_ERROR;
+
+   if (rc != NO_ERROR)
       break;
+
+   DPRINTF(( __FUNCNAME__": launched wpa supplicant rc %u pid %u with %s\n", rc, pid, szParms));
+
+   // setup cache
+   pidWpaSuplicant = pid;
+   strcpy( szWPASSIDCached, szSSID);
+
+   // give up some time to let process start
+   DosSleep( 200);
 
    } while (FALSE);
 
@@ -455,8 +522,11 @@ static APIRET _getStatus( HFILE hfileDriver, PSSIDDATA psd)
          NDIS_802_11_SSID ssid;
          ULONG          ulSSIDLength;
 
-         ULONG          ulLinkStatus;
-         ULONG          ulMode;
+         ULONG          ulLinkStatus = 0;
+         ULONG          ulMode = 0;
+         ULONG          ulEncryptionStatus = 0;
+
+static   ULONG          ulLastStatus = WLAN_STATUS_NOCARDDETECTED;
 
 do
    {
@@ -476,6 +546,9 @@ do
    if (rc != NO_ERROR)
       break;
    rc = OIDGET( hfileDriver, OID_802_11_SSID, ssid);
+   if (rc != NO_ERROR)
+      break;
+   rc = OIDGET( hfileDriver, OID_802_11_ENCRYPTION_STATUS, ulEncryptionStatus);
    if (rc != NO_ERROR)
       break;
 
@@ -511,6 +584,17 @@ do
             psd->usStatus = WLAN_STATUS_CONNECTEDIBBS;
             break;
          } // switch (ulMode)
+
+         // if encryption status is missing a key, 
+         // act if supplicant has not yet connected
+         switch (ulEncryptionStatus)
+            {
+            case Ndis802_11Encryption2KeyAbsent:
+            case Ndis802_11Encryption3KeyAbsent:
+            psd->usStatus = WLAN_STATUS_SEARCHING;
+               break;
+            }
+      
        }
    else
       {
@@ -522,6 +606,19 @@ do
       else
          psd->usStatus = WLAN_STATUS_SEARCHING;
       }
+
+#ifdef DEBUG
+   // inn debug mode print status change
+   if (ulLastStatus != psd->usStatus)
+      {
+      DPRINTF(( "%s: %s -> %s (encrypt %s)\n", 
+                  __FUNCNAME__,
+                  DimHlpGetStatusLit( ulLastStatus),
+                  DimHlpGetStatusLit( psd->usStatus),
+                  DimHlpGetNdisEnctryptStatusLit( ulEncryptionStatus)));
+      ulLastStatus = psd->usStatus;
+      }
+#endif
 
    // cache handle of currently used driver, so that
    // DimQueryDriverTitle can somewhat safely determine
@@ -1190,11 +1287,6 @@ do
       }
    else
       {
-#ifdef COMPILE_KILLWPASUPPONRADIODISABLE
-      // kill supplicant instances
-      _killWPASupplicant();
-#endif
-
       // just disconnect (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
       fRadioDisabled = TRUE;
@@ -1495,4 +1587,4 @@ do
 
 return rc;
 }
-
+  
