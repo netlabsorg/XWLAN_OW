@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dim.ih,v 1.1 2005-09-24 21:04:21 cla Exp $
+* $Id: dim.ih,v 1.2 2006-09-13 18:29:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,8 @@
 
 /* prototypes */
 ULONG DimHlpGetChannel( ULONG ulFrequency);
+PSZ DimHlpGetStatusLit( USHORT usStatus);
+PSZ DimHlpGetNdisEnctryptStatusLit( ULONG ulEncryptionStatus);
 
 #endif // DIM_IH
 
