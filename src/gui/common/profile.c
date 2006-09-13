@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.23 2006-08-06 16:55:18 cla Exp $
+* $Id: profile.c,v 1.24 2006-09-13 18:35:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -85,9 +85,10 @@ typedef struct _STREAMPROFILE {
 #define SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE            0x01300
 #define SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED        0x01301
 #define SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE         0x01302
-#define SPID_ENCRYPTIONDATA_TRANSMITKEY               0x01303
-#define SPID_ENCRYPTIONDATA_KEYDATA                   0x01304
-#define SPID_ENCRYPTIONDATA_KEYTYPE                   0x01305
+#define SPID_ENCRYPTIONDATA_WEP_TRANSMITKEY           0x01303
+#define SPID_ENCRYPTIONDATA_WEP_KEYDATA               0x01304
+#define SPID_ENCRYPTIONDATA_WEP_KEYTYPE               0x01305
+#define SPID_ENCRYPTIONDATA_WPA_PRESHAREDKEY          0x01306
 
 #define SPID_CONFIGDATA_AUTOSCAN                      0x01400
 #define SPID_CONFIGDATA_KEYGENERATOR                  0x01401
@@ -427,11 +428,11 @@ do
       }
 
    // set some defaults
-   ppd->cd.usConnType           = WLAN_STATIONMODE_BSS;
-   ppd->ed.usEncType            = WLAN_ENC_DISABLED;
-   ppd->ed.usExcludeUnencrypted = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType           = WLAN_AUTHMODE_ANY;
-   ppd->ed.usTransmitKey        = 1;
+   ppd->cd.usConnType                = WLAN_STATIONMODE_BSS;
+   ppd->ed.usEncType                 = WLAN_ENC_DISABLED;
+   ppd->ed.usExcludeUnencrypted      = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType                = WLAN_AUTHMODE_ANY;
+   ppd->ed.keydata.wep.usTransmitKey = 1;
 
    // --------------------
 
@@ -509,16 +510,24 @@ do
                fValueValid  = PEEKVAL( pv, ppd->ed.usAuthType);
                break;
 
-            case SPID_ENCRYPTIONDATA_TRANSMITKEY:
-               fValueValid  = PEEKVAL( pv, ppd->ed.usTransmitKey);
+            /* ==== ENCRYPTIONDATA values : WEP ==== */
+
+            case SPID_ENCRYPTIONDATA_WEP_TRANSMITKEY:
+               fValueValid  = PEEKVAL( pv, ppd->ed.keydata.wep.usTransmitKey);
                break;
 
-            case SPID_ENCRYPTIONDATA_KEYDATA:
-               fValueValid  = PEEKVAL( pv, ppd->ed.auchKey);
+            case SPID_ENCRYPTIONDATA_WEP_KEYDATA:
+               fValueValid  = PEEKVAL( pv, ppd->ed.keydata.wep.auchKey);
                break;
 
-            case SPID_ENCRYPTIONDATA_KEYTYPE:
-               fValueValid  = PEEKVAL( pv, ppd->ed.auchKeyType);
+            case SPID_ENCRYPTIONDATA_WEP_KEYTYPE:
+               fValueValid  = PEEKVAL( pv, ppd->ed.keydata.wep.auchKeyType);
+               break;
+
+            /* ==== ENCRYPTIONDATA values : WPA ==== */
+
+            case SPID_ENCRYPTIONDATA_WPA_PRESHAREDKEY:
+               fValueValid  = PEEKSTR( pv, ppd->ed.keydata.wpa.szPsk);
                break;
 
             /* ==== CONFIGDATA values ==== */
@@ -752,9 +761,21 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE,     ppd->ed.usEncType);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED, ppd->ed.usExcludeUnencrypted);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_AUTHENTIATIONTYPE,  ppd->ed.usAuthType);
-   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_TRANSMITKEY,        ppd->ed.usTransmitKey);
-   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_KEYDATA,            ppd->ed.auchKey);
-   pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_KEYTYPE,            ppd->ed.auchKeyType);
+
+   switch (ppd->ed.usEncType)
+      {
+      case WLAN_ENC_WEP64:
+      case WLAN_ENC_WEP128:
+         pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_WEP_TRANSMITKEY,    ppd->ed.keydata.wep.usTransmitKey);
+         pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_WEP_KEYDATA,        ppd->ed.keydata.wep.auchKey);
+         pv = ADDVAL( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_WEP_KEYTYPE,        ppd->ed.keydata.wep.auchKeyType);
+         break;
+
+      case WLAN_ENC_WPA_PSK:
+      case WLAN_ENC_WPA2_PSK:
+         pv = ADDSTR( pv, psp->ulValueCount, SPID_ENCRYPTIONDATA_WPA_PRESHAREDKEY,   ppd->ed.keydata.wpa.szPsk);
+         break;
+      }
 
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_AUTOSCAN,               ppd->cfgd.fIncludeInAutoScan);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_KEYGENERATOR,           ppd->cfgd.ulKeyGenerator);
