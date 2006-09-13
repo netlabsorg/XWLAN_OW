@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.145 2006-06-27 21:38:55 cla Exp $
+* $Id: client.c,v 1.146 2006-09-13 18:34:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -89,7 +89,7 @@ static   CHAR           szIpConflict2[ 256];
 static   CHAR           szHotspotPrfName[ 32];
 
 // WEP mode
-static   PSZ            apszWepMode[ ] = WLAN_ENC_TYPELIST;
+static   PSZ            apszEncryptionMode[] = WLAN_ENC_TYPELIST;
 
 // --------------------------------------------------------------------------
 
@@ -1046,7 +1046,7 @@ do
    if (pcd->fEncryptionSupported)
       {
       pcd->usEncType     = pdTmp.ed.usEncType;
-      pcd->usTransmitKey = pdTmp.ed.usTransmitKey;
+      pcd->usTransmitKey = pdTmp.ed.keydata.wep.usTransmitKey;
       }
    else
       {
@@ -3052,7 +3052,7 @@ APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBufle
          CHAR           szProfileName[ 128];
          CHAR           szIpLabel[ 24];
          CHAR           szSSIDInfo[ 2 * WLAN_SSID_MAXLEN];
-         CHAR           szWep[ 24];
+         CHAR           szEncryption[ 24];
          CHAR           szIpInterface[ 12];
          CHAR           szIpInterfaceInfo[ 32];
 
@@ -3078,7 +3078,7 @@ do
       strcpy( szProfileName, szHotspotPrfName);
 
    // determine SSID info
-   szSSIDInfo[ 0] = 0;
+   memset( szSSIDInfo, 0, sizeof( szSSIDInfo));
    if ( pcd->szSSID[ 0])
       sprintf( szSSIDInfo, "%s - %u MBit\r", pcd->szSSID, pcd->ulTxRate);
 
@@ -3089,14 +3089,30 @@ do
       sprintf( szIpInterface, "lan%u", pcd->pd.ulIpInterface);
 
    // determine WEP encryption level
-   szWep[ 0] = 0;
-   if ((pcd->fDriverInstalled) && (pcd->usEncType != WLAN_ENC_DISABLED))
+   szEncryption[ 0] = 0;
+   if (pcd->fDriverInstalled)
       {
-      sprintf( szWep,
-               "%s - %u\r",
-               apszWepMode[ pcd->usEncType],
-               pcd->usTransmitKey);
-      }
+      switch (pcd->usEncType)
+         {
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            sprintf( szEncryption,
+                     "%s - %u\r",
+                     apszEncryptionMode[ pcd->usEncType],
+                     pcd->usTransmitKey);
+            break;
+
+         default:
+            sprintf( szEncryption,
+                     "%s\r",
+                     apszEncryptionMode[ pcd->usEncType]);
+
+         case WLAN_ENC_DISABLED:
+            break;
+
+         } // switch (ppd->ed.usEncType)
+
+      } // if (pcd->fDriverInstalled)
 
 #ifdef DEBUG
    // determine network in use
@@ -3150,7 +3166,7 @@ do
                   szProfileName, pcd->ulSignalPercent,
                   pszStatus, szIpInterface,
                   szSSIDInfo,
-                  szWep);
+                  szEncryption);
          break;
 
       case WLAN_STATUS_SEARCHING:
@@ -3162,7 +3178,7 @@ do
                      "%s (%u/%u)",
                      szProfileName,
                      szSSIDInfo,
-                     szWep,
+                     szEncryption,
                      pszStatus,
                      pcd->ulScanRetriesLeft,
                      pcd->ulScanIntervalSeconds);
@@ -3176,7 +3192,7 @@ do
                      szProfileName,
                      pszStatus,
                      szSSIDInfo,
-                     szWep);
+                     szEncryption);
             }
          break;
 
@@ -3190,7 +3206,7 @@ do
                      "%s",
                      szProfileName,
                      szSSIDInfo,
-                     szWep,
+                     szEncryption,
                      pszStatus);
 
          else
@@ -3212,7 +3228,7 @@ do
                      szProfileName, pcd->ulSignalPercent,
                      pszStatus,
                      szSSIDInfo,
-                     szWep,
+                     szEncryption,
                      szIpInterfaceInfo);
             }
          break;
