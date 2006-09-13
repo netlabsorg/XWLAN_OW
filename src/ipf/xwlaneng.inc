@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.140 2006-09-13 21:33:35 cla Exp $
+.. $Id: xwlaneng.inc,v 1.141 2006-09-13 22:10:23 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,7 +31,9 @@ following features:
 - support of multipe connection profiles, which can be exported and imported
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic [.IDPNL_CONFIGURE_PROFILESCAN connection scan] on startup
-- support of WEP, WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption]
+- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption] 
+- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the 
+  [http://hostap.epitest.fi WPA Supplicant]
 - automatic generation of WEP keys
 - [.IDPNL_HOTSPOT detection] of public Wireless LANs
 - execution of a [.IDPNL_CONFIGURE_SCRIPT script] when (dis)connecting
@@ -1743,6 +1745,7 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
+- WPA- and WPA2 encryption is now supported
 - the TCP/IP interface of the WLAN device is now unconfigured on startup
   when radio is being disabled automatically on startup and the TCP/IP 
   interface is configured at that point of time
@@ -2238,6 +2241,10 @@ First public release
 .
 Credits go to:
 .ul
+- Jouni Malinen [mailto:jkmaline@cc.hut.fi] for creation of the
+.sl
+  - [http://hostap.epitest.fi WPA Supplicant]
+.el
 - Jonas Buys for proof-testing the [=TITLE]
 
 .. ----------------------------------------

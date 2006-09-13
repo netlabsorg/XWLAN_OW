@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.132 2006-09-13 21:33:33 cla Exp $
+.. $Id: xwlandeu.inc,v 1.133 2006-09-13 22:10:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,6 +31,9 @@ Funktionen:
 - mehrere Verbindungsprofile, die jeweils exportiert und importiert werden kînnen
 - optionale Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit
 - automatische Verbindungssuche beim Start
+- WEP-[.IDPNL_CONFIGURE_SECURITY VerschlÅsselung] 
+- WPA und WPA2 [.IDPNL_CONFIGURE_SECURITY VerschlÅsselung] mit dem
+  [http://hostap.epitest.fi WPA Supplicant]
 - automatische Generierung von WEP-SchlÅsseln
 - [.IDPNL_HOTSPOT AufspÅren] von îffentlichen Wireless LANs
 - AusfÅhren eines [.IDPNL_CONFIGURE_SCRIPT Scripts] bei Verbindungsauf- und abbau
@@ -1830,6 +1833,7 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- WPA- und WPA2 VerschlÅsselung wird nunmehr unterstÅtzt
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird beim Start dekonfiguriert, wenn
   der Funk beim Start automatisch ausgeschaltet wird, und zu diesem Zeitpunkt
   diese TCP/IP-Schnittstelle konfiguriert ist
@@ -2352,6 +2356,10 @@ Erste verîffentlichte Version
 .
 Danksagungen gehen an:
 .ul
+- Jouni Malinen [mailto:jkmaline@cc.hut.fi] fÅr die Erstellung des 
+.sl
+  - [http://hostap.epitest.fi WPA Supplicant]
+.el
 - Jonas Buys fÅr Test des [=TITLE]s
 
 .. ----------------------------------------
