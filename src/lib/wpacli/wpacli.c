@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.1 2006-09-21 18:28:32 cla Exp $
+* $Id: wpacli.c,v 1.2 2006-09-21 19:12:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -206,6 +206,7 @@ static APIRET _openConnection( PHWPA phwpa)
          APIRET         rc = NO_ERROR;
          PWPACLIDATA    pwcd = NULL;
          CHAR           szReply[ 64];
+         ULONG          ulRetries = 100;
 
          struct sockaddr_in local;
          struct sockaddr_in dest;
@@ -257,8 +258,12 @@ do
    // give back handle
    *phwpa = (HWPA) pwcd;
 
-   // get cookie
-   rc = _executeCommand( *phwpa, "GET_COOKIE", pwcd->szCookie, sizeof( pwcd->szCookie));
+   // get cookie - try several times
+   do {
+      rc = _executeCommand( *phwpa, "GET_COOKIE", pwcd->szCookie, sizeof( pwcd->szCookie));
+      if (rc != NO_ERROR)
+         DosSleep( 200);
+      } while ((rc) && (ulRetries--));
    if (rc != NO_ERROR)
       break;
 
