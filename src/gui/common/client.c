@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.146 2006-09-13 18:34:11 cla Exp $
+* $Id: client.c,v 1.147 2006-09-21 19:54:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -2744,7 +2744,9 @@ switch (ulTimerId)
          {
                   PROFILEDATA    pdTmp;
                   BOOL           fIpInterfaceModified = FALSE;
-                  BOOL           fRadioEnabled;
+                  BOOL           fRadioEnabled = FALSE;
+                  BOOL           fReenableRadio = FALSE;
+                  BOOL           fWPAUsed = FALSE;
 
           // only configure it if
           // no profile name is given (hotspot mode)
@@ -2758,12 +2760,26 @@ switch (ulTimerId)
                // configure only if the IP interface is not setup already
                if (_isIpConfigurationRequired( pcd, &pdTmp.tcd))
                   {
+                  // check if WPA is used
+                  switch (pdTmp.ed.usEncType)
+                     {
+                     case WLAN_ENC_WPA_PSK:
+                     case WLAN_ENC_WPA2_PSK:
+                        fWPAUsed = TRUE;
+                        break;
+                     default:
+                        fWPAUsed = FALSE;
+                        break;
+                     }
+
                   // disable radio temporarily
+                  // but not if WPA is used !
                   fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
-                  if (fRadioEnabled)
+                  if ((fRadioEnabled) && (!fWPAUsed))
                      {
                      // DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
                      WLanEnableRadio( pcd->hfileDriver, FALSE);
+                     fReenableRadio = TRUE;
                      }
 
                   // configure TCP/IP interface
@@ -2774,7 +2790,7 @@ switch (ulTimerId)
                      DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
                      }
 
-                  if (fRadioEnabled)
+                  if (fReenableRadio)
                      {
                      // DPRINTF_IPCONFIG(( "-- reenable radio\n"));
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
