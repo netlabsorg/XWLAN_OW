@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.6 2006-05-21 19:37:40 cla Exp $
+* $Id: instwgt.cmd,v 1.7 2006-09-21 19:17:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -216,7 +216,7 @@ GetSystemLanguage: PROCEDURE EXPOSE (GlobalVars)
 
 /* ========================================================================= */
 CopyDir: PROCEDURE EXPOSE (GlobalVars)
-PARSE ARG SourceDir, TargetDir;
+PARSE ARG SourceDir, TargetDir, ExcludeList;
 
  rc = ERROR.NO_ERROR;
  ErrantFile = '';
@@ -238,11 +238,26 @@ PARSE ARG SourceDir, TargetDir;
     END;
 
     DO i = 1 TO File.0
+       /* determine filenames */
        SourceFile = File.i;
        SubPath    = SUBSTR( File.i, LENGTH( SourceDir) + 2);
        TargetFile = TargetDir'\'SubPath;
        FinalTargetDir  = GetDrivePath( TargetFile);
        ErrantFile = SubPath;
+
+       /* don't copy files of exclude list */
+       CheckList = ExcludeList;
+       fSkipFile = FALSE;
+       DO WHILE (CheckList \= '')
+          PARSE VAR CheckList ThisExclude CheckList;
+          IF (POS( TRANSLATE( '\'ThisExclude), TRANSLATE(SourceFile)) > 0) THEN
+          DO
+             fSkipFile = TRUE;
+             LEAVE;
+          END;
+       END;
+       IF (fSkipFile) THEN
+          ITERATE;
 
        SAY '  -' SubPath
 
@@ -291,7 +306,7 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
 
     /* copying complete xcenter subdirectory */
     SAY '- copying Wireless LAN Monitor XCenter Widget components';
-    rc = CopyDir( CallDir'\xcenter', XwpPluginPath);
+    rc = CopyDir( CallDir'\xcenter', XwpPluginPath, 'WLANSTAT.EXE');
     PARSE VAR rc rc ErrantFile;
     SAY;
     SELECT
@@ -335,6 +350,11 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
        OTHERWISE
           SAY Indent CmdName': unknown error rc='rc;
     END;
+
+    /* delete files of old versions */
+    rc = SysFileDelete( XwpPluginPath'\wlanstat.exe');
+    rc = SysFileDelete( XwpPluginPath'\xwlprf.exe');
+    rc = SysFileDelete( XwpPluginPath'\dimtest.exe');
 
  END;
 
