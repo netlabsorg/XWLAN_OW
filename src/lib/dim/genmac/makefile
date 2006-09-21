@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.5 2006-09-13 18:32:09 cla Exp $
+# $Id: makefile,v 1.6 2006-09-21 18:33:15 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,8 +29,8 @@ DEF=$(STEM).def
 DLL=1
 DLLEXT=.dim
 LXLITE=1
-LIBS=$(DIMLIB) $(DRVLIB) $(COMMONLIB)
-EXTLIBS=wpstk
+LIBS=$(DIMLIB) $(DRVLIB) $(WPACLILIB) $(COMMONLIB)
+EXTLIBS=wpstk so32dll tcp32dll
 PMPRINTF=1
 
 # include main definitions
