@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.4 2005-09-24 21:04:20 cla Exp $
+# $Id: project.in,v 1.5 2006-09-21 18:29:16 cla Exp $
 #
 # ===========================================================================
 #
@@ -41,6 +41,7 @@ PATH=$(BASEDIR)\bin;$(PATH)
 # --- extend include path
 INCLUDE=$(BASEDIR)\src\gui\common;$(INCLUDE)
 INCLUDE=$(BASEDIR)\src\lib\drvapi;$(INCLUDE)
+INCLUDE=$(BASEDIR)\src\lib\wpacli;$(INCLUDE)
 INCLUDE=$(BASEDIR)\src\lib\dim;$(INCLUDE)
 INCLUDE=$(BASEDIR)\config;$(INCLUDE)
 INCLUDE=$(BASEDIR)\compile;$(INCLUDE)
@@ -56,4 +57,5 @@ IPFHDR=$(CMPDIR)\xwlanipf.rch
 DRVLIB=$(BINDIR)\drvapi.lib
 COMMONLIB=$(BINDIR)\common.lib
 DIMLIB=$(BINDIR)\dim.lib
+WPACLILIB=$(BINDIR)\wpacli.lib
 
