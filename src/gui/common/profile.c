@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.24 2006-09-13 18:35:16 cla Exp $
+* $Id: profile.c,v 1.25 2006-09-22 18:59:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -432,7 +432,6 @@ do
    ppd->ed.usEncType                 = WLAN_ENC_DISABLED;
    ppd->ed.usExcludeUnencrypted      = WLAN_FILTER_EXCLUDEUNENC;
    ppd->ed.usAuthType                = WLAN_AUTHMODE_ANY;
-   ppd->ed.keydata.wep.usTransmitKey = 1;
 
    // --------------------
 
@@ -500,6 +499,13 @@ do
 
             case SPID_ENCRYPTIONDATA_ENCRYPTIONTYPE:
                fValueValid  = PEEKVAL( pv, ppd->ed.usEncType);
+               switch (ppd->ed.usEncType)
+                  {
+                  case WLAN_ENC_WEP64:
+                  case WLAN_ENC_WEP128:
+                     ppd->ed.keydata.wep.usTransmitKey = 1;
+                     break;
+                  }
                break;
 
             case SPID_ENCRYPTIONDATA_EXCLUDEUNENCRYPTED:
