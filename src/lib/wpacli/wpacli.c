@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.2 2006-09-21 19:12:42 cla Exp $
+* $Id: wpacli.c,v 1.3 2006-09-22 20:16:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,9 +285,11 @@ return rc;
 
 // ==========================================================================
 
-static BOOL _isSupplicantActive( PID pid)
+#define _getSupplicantPid()  _isSupplicantActive(0)
+
+static PID _isSupplicantActive( PID pid)
 {
-         BOOL           fResult = FALSE;
+         PID            pidResult = 0;
          APIRET         rc = NO_ERROR;
          HPROCSTAT      hp = NULLHANDLE;
          PROCESSINFO    pi;
@@ -295,9 +297,6 @@ static BOOL _isSupplicantActive( PID pid)
 
 do
    {
-   if (!pid)
-      break;
-
    // make sure that supplicant is not yet running
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc != NO_ERROR)
@@ -307,21 +306,31 @@ do
    ulProcessInstance = 0;
    while (!WtkQueryProcess( hp, EXENAME_WPASUPPLICANT, ulProcessInstance, &pi))
       {
-      // check for supplicant or its owning vio process
-      if ((pi.pid       == pid) ||
-          (pi.pidParent == pid))
+      if (pid)
          {
-         fResult = TRUE;
+         // check for supplicant or its owning vio process
+         if ((pi.pid       == pid) ||
+             (pi.pidParent == pid))
+            {
+            pidResult = pid;
+            break;
+            }
+         } // if (pid)
+      else
+         {
+         // return first pid
+         pidResult = pi.pid;
          break;
          }
+
       ulProcessInstance++;
-      }
+      } // while (!WtkQueryProcess...
 
    } while (FALSE);
 
 // cleanup
 if (hp) WtkTerminateProcessStatus( hp);
-return fResult;
+return pidResult;
 }
 
 // --------------------------------------------------------------------------
@@ -343,7 +352,8 @@ do
    _initializeCache( CACHE_FIRSTINIT);
 
    // start WPA if not previously started WPA supplicant
-   if (!_isSupplicantActive( pidWpaSuplicant))
+   pidWpaSuplicant = _isSupplicantActive( pidWpaSuplicant);
+   if (!pidWpaSuplicant)
       {
 
       // check if we need debug output
@@ -367,11 +377,11 @@ do
       stdata.PgmTitle   = __PROGNAME__ " - WPA supplicant";
       stdata.PgmName    = szExecutable;
       stdata.PgmInputs  = szParms;
-      stdata.Related    = SSF_RELATED_CHILD;
+//    stdata.Related    = SSF_RELATED_CHILD;
       stdata.InheritOpt = SSF_INHERTOPT_SHELL;
       stdata.PgmControl = (fDebug) ? SSF_CONTROL_MAXIMIZE : SSF_CONTROL_INVISIBLE;
       rc = DosStartSession( &stdata, &ulSession, &pidWpaSuplicant);
-   
+
       // session may be started in background with no problems
       // ignore error
       if (rc == ERROR_SMG_START_IN_BACKGROUND)
@@ -379,11 +389,12 @@ do
    
       if (rc != NO_ERROR)
          break;
-      DPRINTF(( __FUNCNAME__": launched wpa supplicant rc %u pid %u with %s\n", 
-               rc, pidWpaSuplicant, szParms));
-
       // give up some time
       DosSleep( 500);
+
+      pidWpaSuplicant = _getSupplicantPid();
+      DPRINTF(( __FUNCNAME__": launched wpa supplicant rc %u pid %u with %s\n", 
+               rc, pidWpaSuplicant, szParms));
       }
 
    } while (FALSE);
@@ -400,13 +411,13 @@ return rc;
   if (rc  != NO_ERROR)                                               \
      break;                                                          \
 
-#define CHECKREPLY(v)       \
-  if (stricmp( szReply,v))  \
-     {                      \
-     rc = ERROR_GEN_FAILURE;\
-     break;                 \
-     }                      \
-
+#define CHECKREPLY(v)                        \
+  if (stricmp( szReply,v))                   \
+     {                                       \
+     DPRINTF(( "WPACLI: break on error\n")); \
+     rc = ERROR_GEN_FAILURE;                 \
+     break;                                  \
+     }                                       \
 
 
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
@@ -415,7 +426,8 @@ APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
 
          HWPA           hwpa = NULLHANDLE;
          CHAR           szCommand[ 64];
-         CHAR           szReply[ 128];
+         CHAR           szReply[ 256];
+         CHAR           szCheckReply[ 128];
 
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
          CHAR           szConfigFile[ _MAX_PATH];
@@ -480,9 +492,35 @@ do
    if (rc != NO_ERROR)
       break;
 
+
+
    // setup scan parameter, let wpa supplicant also scan for hidden stations
    EXECUTECOMMAND( "AP_SCAN %u", 2);
    CHECKREPLY( "OK");
+
+   // now check if already connected
+   do
+      {
+      rc = NO_ERROR;
+      sprintf( szCheckReply, "\"%s\"", szSSID);
+      EXECUTECOMMAND( "GET_NETWORK 0 ssid", 0);         CHECKREPLY( szCheckReply);
+      EXECUTECOMMAND( "GET_NETWORK 0 proto", 0);        CHECKREPLY( pszProto);
+      EXECUTECOMMAND( "GET_NETWORK 0 pairwise", 0);     CHECKREPLY( pszPairWise);
+      EXECUTECOMMAND( "GET_NETWORK 0 group", 0);        CHECKREPLY( pszGroup);
+      EXECUTECOMMAND( "GET_NETWORK 0 key_mgmt", 0);     CHECKREPLY( pszKeyManagement);
+      sprintf( szCheckReply, "\"%s\"", ped->keydata.wpa.szPsk);
+      EXECUTECOMMAND( "GET_NETWORK 0 psk", 0);          CHECKREPLY( szCheckReply);
+
+      // make sure network zero is enabled
+      EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);          CHECKREPLY( "OK");
+
+      break;
+
+      } while (FALSE);
+
+   // if already configured
+   if (rc == NO_ERROR)
+      break;
 
    // remove network definition with index zero - ignore error
    EXECUTECOMMAND( "REMOVE_NETWORK %u", 0);
@@ -497,12 +535,15 @@ do
    EXECUTECOMMAND( "SET_NETWORK 0 psk \"%s\"",  ped->keydata.wpa.szPsk); CHECKREPLY( "OK");
    EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);                              CHECKREPLY( "OK");
 
-   // setup cache
-   strcpy( szWPASSIDCached, szSSID);
-
    } while (FALSE);
 
 // cleanup
+if (rc != NO_ERROR)
+   {
+   // setup cache
+   strcpy( szWPASSIDCached, szSSID);
+   }
+
 if (hwpa) _closeConnection( hwpa);
 return rc;
 }
@@ -542,4 +583,4 @@ do
 // cleanup
 if (hwpa) _closeConnection( hwpa);
 return rc;
-}
+} 
