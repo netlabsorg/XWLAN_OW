@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.8 2005-10-11 19:40:51 cla Exp $
+# $Id: makefile,v 1.9 2006-09-22 20:14:26 cla Exp $
 #
 # ===========================================================================
 #
@@ -34,7 +34,7 @@ BASEDIR=.
 #      - keep module wis last in order to have all required
 #        files available !
 DIMMODULELIST=lib\dim
-LIBMODULELIST=lib\drvapi
+LIBMODULELIST=lib\drvapi lib\wpacli
 GUIMODULELIST=gui\common gui\xwlan gui\wlanstat gui\xwlbind
 VIOMODULELIST=vio\dimtest vio\xwlprf
 DOCMODULELIST=ipf
