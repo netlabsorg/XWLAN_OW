@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.20 2006-09-24 22:14:57 cla Exp $
+* $Id: project.h,v 1.21 2006-09-24 22:45:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,10 +31,20 @@
 #define __PROJECT__                         "Netlabs WLan Project"
 #define __YEARS__                           "2003-2006"
 
-/* state name of the runtime DLL required by WPA supplicant */
-#define __WPA_REQUIRED_LIBC_DLLNAME__       "LIBC05"
+/* details on the runtime DLL required by WPA supplicant */
+/* URL is included in src\ipf\*.inc, panel IDPNL_PREREQUISITES */
+/* DLL basename without extension */
+#define __WPA_REQUIRED_LIBC_DLLNAME__       "libc05"
+/* library version */
+#define __WPA_REQUIRED_LIBC_VERSION__       "V0.5.1"
+/* minimum eComStation coming with this DL installed */
+#define __WPA_REQUIRED_LIBC_ECSINST__       "V1.2"
+/* gcc compiler version mathing this runtime */
+#define __WPA_REQUIRED_LIBC_GCCVER__        "3.2.2 Beta 4"
+
 /* state minimum genmac version for WPA support */
 #define __WPA_GENMAC_MINVERSION__           0x00010008
+#define __WPA_GENMAC_MINVERSION_LIT__       "V1.08"
 
 
 

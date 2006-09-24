@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.9 2006-08-06 16:33:37 cla Exp $
+.. $Id: xwlansve.inc,v 1.10 2006-09-24 22:45:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -57,6 +57,21 @@ F”ljande f”ruts„ttningar g„ller f”r den aktuella versionen av [=TITLE]
 .ul
 - *OS/2 Warp 4* eller b„ttre
 - *XWorkplace* eller *eWorkplace* (OEM version inkluderad i *eComStation*)
+
+.. ### TODO (remove this comment line after translation)
+The following prerequisites apply for usage of 
+[.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
+with the [http://hostap.epitest.fi WPA Supplicant]:
+.ul
+- GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
+- Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
+  of the Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
+.
+  This library is automatically installed with eComStation 
+  [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
+  For OS/2 or older versions of eComStation install the 
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
+  in one of the directories of the LIBPATH statement of config.sys.
 
 .. ----------------------------------------
 .2 Installation

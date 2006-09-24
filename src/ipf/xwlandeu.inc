@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.133 2006-09-13 22:10:20 cla Exp $
+.. $Id: xwlandeu.inc,v 1.134 2006-09-24 22:45:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -61,6 +61,20 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 - *OS/2 Warp 4* oder besser
 - installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
   enthaltene OEM-Version)
+
+Die folgenden Voraussetzungen gelten fÅr die Benutzung der 
+[.IDPNL_CONFIGURE_SECURITY WPA- und WPA2-VerschlÅsselung]
+mit dem [http://hostap.epitest.fi WPA Supplicant]:
+.ul
+- GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
+- Runtime Bibliothek [=__WPA_REQUIRED_LIBC_VERSION__]
+  des Inntotek GCC Compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
+.
+  Diese Bibliothek wird durch eComStation [=__WPA_REQUIRED_LIBC_ECSINST__]
+  oder hîher automatisch mitinstalliert.
+  Installieren Sie fÅr OS/2 oder Ñltere Versionen von eComStation die
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
+  in einem der Verzeichnisse der LIBPATH-Anweisung der config.sys.
 
 .. ----------------------------------------
 .2 Installation
