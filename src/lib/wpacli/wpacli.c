@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.3 2006-09-22 20:16:17 cla Exp $
+* $Id: wpacli.c,v 1.4 2006-09-24 14:01:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,7 +92,63 @@ return;
 
 // ==========================================================================
 
-static APIENTRY _executeCommand( HWPA hwpa, PSZ pszCommand, PSZ pszBuffer, ULONG ulBuflen)
+#define CHAR_QUOTE '"'
+#define CHAR_HIDE  '*'
+
+static PSZ _quotedValueHidden( PSZ pszStr)
+{
+         PSZ            pszResult     = pszStr;
+static   PSZ            pszCopy       = NULL;
+static   PSZ            pszEmptyStr   = "";
+
+         PSZ            pszQuoteStart;
+         PSZ            pszQuoteEnd;
+
+do
+   {
+   // first of all, free previous copy
+   if (pszCopy)
+      {
+      free( pszCopy);
+      pszCopy = NULL;
+      }
+
+   // check parms
+   if ((!pszStr) ||
+       (!*pszStr))
+      {
+      pszResult = pszEmptyStr;
+      break;
+      }
+
+   // check if quotes are included
+   if (!strchr( pszStr, CHAR_QUOTE))
+      break;
+
+   // create a copy
+   pszCopy = strdup( pszStr);
+   if (!pszCopy)
+      break;
+   pszResult = pszCopy;
+
+   // determine quote start end end
+   pszQuoteStart = strchr( pszCopy, CHAR_QUOTE);
+   pszQuoteEnd   = strchr( pszQuoteStart + 1, CHAR_QUOTE); 
+   if (!pszQuoteEnd)
+      pszQuoteEnd = pszQuoteStart + strlen( pszQuoteStart);
+
+   // comment out quoted value
+   memset( pszQuoteStart + 1, CHAR_HIDE, pszQuoteEnd - pszQuoteStart - 1);
+
+   } while (FALSE);
+
+return pszResult;
+}
+
+// ==========================================================================
+
+static APIENTRY _executeCommand( HWPA hwpa, PSZ pszCommand,
+                                 PSZ pszBuffer, ULONG ulBuflen, BOOL fHideQuotedValue)
 
 {
          APIRET         rc = NO_ERROR;
@@ -100,11 +156,8 @@ static APIENTRY _executeCommand( HWPA hwpa, PSZ pszCommand, PSZ pszBuffer, ULONG
          PWPACLIDATA    pwcd = (PWPACLIDATA) hwpa;
 
          LONG           lResult = -1;
-
          CHAR           szCommand[ 2 * _MAX_PATH];
-
          ULONG          ulReplyLen;
-
          struct         timeval tv = {2,0}; // timeout after 2 secs
          fd_set         rfds;
 
@@ -121,11 +174,10 @@ do
       }
    memset( pszBuffer, 0, ulBuflen);
 
-   // debug display command
+   // display command
    if (fDebug)
-      {
-      DPRINTF(( "WPACLI: REQ: %s\n", pszCommand));
-      }
+      printf( "XWLAN.WPACLI: REQ: %s\n",
+              (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd->szCookie[ 0])
@@ -179,9 +231,8 @@ do
 
    // debug display command
    if (fDebug)
-      {
-      DPRINTF(( "WPACLI: REP: %s\n", pszBuffer));
-      }
+      printf( "XWLAN.WPACLI: REP: %s\n",
+              (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -260,7 +311,7 @@ do
 
    // get cookie - try several times
    do {
-      rc = _executeCommand( *phwpa, "GET_COOKIE", pwcd->szCookie, sizeof( pwcd->szCookie));
+      rc = _executeCommand( *phwpa, "GET_COOKIE", pwcd->szCookie, sizeof( pwcd->szCookie), FALSE);
       if (rc != NO_ERROR)
          DosSleep( 200);
       } while ((rc) && (ulRetries--));
@@ -268,7 +319,7 @@ do
       break;
 
    // attach
-   rc = _executeCommand( *phwpa, "ATTACH", szReply, sizeof( szReply));
+   rc = _executeCommand( *phwpa, "ATTACH", szReply, sizeof( szReply), FALSE);
    if (rc != NO_ERROR)
       break;
 
@@ -405,16 +456,22 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-#define EXECUTECOMMAND(c,p)                                          \
-  sprintf( szCommand, c, p);                                         \
-  rc = _executeCommand( hwpa, szCommand, szReply, sizeof( szReply)); \
-  if (rc  != NO_ERROR)                                               \
-     break;                                                          \
+#define EXECUTECOMMAND(c,p)                                                 \
+  sprintf( szCommand, c, p);                                                \
+  rc = _executeCommand( hwpa, szCommand, szReply, sizeof( szReply), FALSE); \
+  if (rc  != NO_ERROR)                                                      \
+     break;                                                                 \
+
+#define EXECUTECOMMAND_HIDEQUOTEDVALUE(c,p)                                 \
+  sprintf( szCommand, c, p);                                                \
+  rc = _executeCommand( hwpa, szCommand, szReply, sizeof( szReply), TRUE);  \
+  if (rc  != NO_ERROR)                                                      \
+     break;                                                                 \
 
 #define CHECKREPLY(v)                        \
   if (stricmp( szReply,v))                   \
      {                                       \
-     DPRINTF(( "WPACLI: break on error\n")); \
+     DPRINTF(( "XWLAN.WPACLI: break on error\n")); \
      rc = ERROR_GEN_FAILURE;                 \
      break;                                  \
      }                                       \
@@ -509,7 +566,7 @@ do
       EXECUTECOMMAND( "GET_NETWORK 0 group", 0);        CHECKREPLY( pszGroup);
       EXECUTECOMMAND( "GET_NETWORK 0 key_mgmt", 0);     CHECKREPLY( pszKeyManagement);
       sprintf( szCheckReply, "\"%s\"", ped->keydata.wpa.szPsk);
-      EXECUTECOMMAND( "GET_NETWORK 0 psk", 0);          CHECKREPLY( szCheckReply);
+      EXECUTECOMMAND_HIDEQUOTEDVALUE( "GET_NETWORK 0 psk", 0); CHECKREPLY( szCheckReply);
 
       // make sure network zero is enabled
       EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);          CHECKREPLY( "OK");
@@ -532,7 +589,7 @@ do
    EXECUTECOMMAND( "SET_NETWORK 0 pairwise %s", pszPairWise);            CHECKREPLY( "OK");
    EXECUTECOMMAND( "SET_NETWORK 0 group %s",    pszGroup);               CHECKREPLY( "OK");
    EXECUTECOMMAND( "SET_NETWORK 0 key_mgmt %s", pszKeyManagement);       CHECKREPLY( "OK");
-   EXECUTECOMMAND( "SET_NETWORK 0 psk \"%s\"",  ped->keydata.wpa.szPsk); CHECKREPLY( "OK");
+   EXECUTECOMMAND_HIDEQUOTEDVALUE( "SET_NETWORK 0 psk \"%s\"",  ped->keydata.wpa.szPsk); CHECKREPLY( "OK");
    EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);                              CHECKREPLY( "OK");
 
    } while (FALSE);
