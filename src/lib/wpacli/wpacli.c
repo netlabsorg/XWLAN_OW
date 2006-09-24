@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.4 2006-09-24 14:01:48 cla Exp $
+* $Id: wpacli.c,v 1.5 2006-09-24 17:43:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -348,7 +348,7 @@ static PID _isSupplicantActive( PID pid)
 
 do
    {
-   // make sure that supplicant is not yet running
+   // get process list snapshot
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc != NO_ERROR)
       break;
@@ -373,7 +373,7 @@ do
          pidResult = pi.pid;
          break;
          }
-
+      // next instance
       ulProcessInstance++;
       } // while (!WtkQueryProcess...
 
@@ -452,6 +452,72 @@ do
 
 return rc;
 
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WpaCliKillSupplicant( PULONG pulInstanceCount)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fKilled = FALSE;
+         HPROCSTAT      hp = NULLHANDLE;
+         PROCESSINFO    pi;
+         ULONG          ulProcessInstance;
+
+
+do
+   {
+   // get process list snapshot
+   rc = WtkInitializeProcessStatus( &hp, 0);
+   if (rc != NO_ERROR)
+      break;
+
+   // kill all instances of supplicant
+   ulProcessInstance = 0;
+   while (!WtkQueryProcess( hp, EXENAME_WPASUPPLICANT, ulProcessInstance, &pi))
+      {
+      // kill the process
+      rc = DosKillProcess( DKP_PROCESS, pi.pid);
+      fKilled = TRUE;
+
+      // next instance
+      ulProcessInstance++;
+      }
+
+   // give up some time and wait for all instances to end
+   if (fKilled)
+      {
+      do
+         {
+         // give up some time
+         DosSleep( 500);
+
+         // refesh status list snapshot
+         rc = WtkRefreshProcessStatus( hp, WTK_PROCSTATUS_REFRESH_ALWAYS, NULL);
+         if (rc != NO_ERROR)
+            {
+            DosSleep( 2000);
+            break;
+            }
+
+         // bail out if no more instances active
+         if (!WtkQueryProcess( hp, EXENAME_WPASUPPLICANT, 0, &pi))
+            break;
+
+         } while (TRUE);
+
+      } // if (fKilled)
+
+   // return result
+   rc = (fKilled) ? NO_ERROR : ERROR_FILE_NOT_FOUND;
+   if (pulInstanceCount)
+      *pulInstanceCount = ulProcessInstance;
+
+   } while (FALSE);
+
+// cleanup
+if (hp) WtkTerminateProcessStatus( hp);
+return rc;
 }
 
 // --------------------------------------------------------------------------
