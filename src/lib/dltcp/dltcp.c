@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dltcp.c,v 1.1 2006-09-24 14:08:22 cla Exp $
+* $Id: dltcp.c,v 1.2 2006-09-24 17:41:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -91,6 +91,20 @@ do
 
    // determine procedure address
    rc = DosQueryProcAddr( hmod, 0, pszFuncName, &pfnResult);
+   if (rc != NO_ERROR)
+      {
+      // the DLL is in memory, but not loaded for this process already - load it
+      // by design of this library it cannot be freed afterwards
+      // but we use it for few system DLLs only !
+      rc = DosLoadModule( szError, sizeof( szError), pszLibName, &hmod);
+      if (rc != NO_ERROR)
+         break;
+
+      // once again, try to get func ptr
+      rc = DosQueryProcAddr( hmod, 0, pszFuncName, &pfnResult);
+      }
+
+
    if (rc != NO_ERROR)
       break;
 
