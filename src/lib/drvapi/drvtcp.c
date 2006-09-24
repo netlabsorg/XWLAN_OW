@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.39 2006-08-06 16:33:39 cla Exp $
+* $Id: drvtcp.c,v 1.40 2006-09-24 17:41:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,14 +51,6 @@
 #include <net/if_arp.h>
 #include <netinet/in.h>
 
-#define SOCKETTYPE_UNSPECIFIED   0
-#define SOCKETTYPE_STREAM        1
-#define SOCKETTYPE_DATAGRAM      2
-
-#define PROTOCOL_IP               0
-#define PROTOCOL_TCP              6
-#define PROTOCOL_UDP             22
-
 // flags=3c2a<BROADCAST,LOOPBACK,NOTRAILERS,DEFMTU,MULTICAST,BRIDGE,SNAP>
 #define IFFLAGS_UNUSED                 /* 0x3c2a */ \
         (IFF_BRIDGE | IFF_SNAP |       /* 0x3000 */ \
@@ -73,6 +65,16 @@
          IFF_RUNNING | IFF_NOTRAILERS |        /* 0x0060 */ \
          IFF_BROADCAST)                        /* 0x000a */ \
 
+typedef struct rtentries RTENTRIES;
+typedef RTENTRIES *PRTENTRIES;
+
+typedef struct rtentry RTENTRY;
+typedef RTENTRY *PRTENTRY;
+
+typedef struct ifnet IFNET;
+typedef IFNET *PIFNET;
+
+
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
@@ -83,55 +85,6 @@
 
 // time to giv up when startin/stopping the DHCP client daemon
 #define WAIT_DHCPCD_STARTSTOP     50
-
-// ----------------------------------------------------------------------
-
-// typedefs and ordinals for imported functions of sys\socket.h / so32dll.dll
-typedef int _System FNSOCKET( int, int, int );
-typedef FNSOCKET *PFNSOCKET;
-
-typedef int _System FNSOCLOSE( int );
-typedef FNSOCLOSE *PFNSOCLOSE;
-
-typedef int _System FNSOCK_INIT( void );
-typedef FNSOCK_INIT *PFNSOCK_INIT;
-
-typedef int _System FNIOCTL( int, int, char *, int);
-typedef FNIOCTL *PFNIOCTL;
-
-// typedefs for imported functions of netinet\in.h / tcp32dll
-typedef unsigned long _System FNINET_ADDR( char *);
-typedef FNINET_ADDR *PFNINET_ADDR;
-
-typedef char * _System FNINET_NTOA( struct in_addr);
-typedef FNINET_NTOA *PFNINET_NTOA;
-
-typedef struct rtentries RTENTRIES;
-typedef RTENTRIES *PRTENTRIES;
-
-typedef struct rtentry RTENTRY;
-typedef RTENTRY *PRTENTRY;
-
-typedef struct ifnet IFNET;
-typedef IFNET *PIFNET;
-
-// global data
-static   ULONG          ulUsedCount   = 0;
-static   HMODULE        hmodSock      = NULLHANDLE;
-static   HMODULE        hmodInet      = NULLHANDLE;
-static   PFNSOCKET      pfnSOCKET     = NULL;
-static   PFNSOCLOSE     pfnSOCLOSE    = NULL;
-static   PFNSOCK_INIT   pfnSOCK_INIT  = NULL;
-static   PFNIOCTL       pfnIOCTL      = NULL;
-static   PFNINET_ADDR   pfnINET_ADDR  = NULL;
-static   PFNINET_NTOA   pfnINET_NTOA  = NULL;
-
-#define socket    pfnSOCKET
-#define soclose   pfnSOCLOSE
-#define sock_init pfnSOCK_INIT
-#define ioctl     pfnIOCTL
-#define inet_addr pfnINET_ADDR
-#define inet_ntoa pfnINET_NTOA
 
 // --------------------------------------------------------------------------
 
@@ -173,18 +126,6 @@ do
    } while (FALSE);
 
 return rc;
-}
-
-// --------------------------------------------------------------------------
-
-static BOOL _isApiInterfaceInitialized( VOID)
-{
-         BOOL           fIsInitialized = FALSE;
-
-DosEnterCritSec();
-fIsInitialized = (ulUsedCount > 0);
-DosExitCritSec();
-return fIsInitialized;
 }
 
 // --------------------------------------------------------------------------
@@ -623,10 +564,6 @@ do
    if (ulInterface > 9)
       break;
 
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    // get socket
    sock_init();
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
@@ -693,10 +630,6 @@ do
    if (ulInterface > 9)
       break;
 
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    // get interface flags
    usFlags = _getInterfaceFlags( ulInterface);
    if (!usFlags)
@@ -734,10 +667,6 @@ do
    // check parms
    if ((ulInterface > 9) &&
        (ulInterface != WLAN_IPINTERFACE_ANY))
-      break;
-
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
       break;
 
    // get socket
@@ -987,10 +916,6 @@ PSZ WLanGetAscIpLabel( ULONG ulIpAddress)
 
 do
    {
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    memcpy( &in, &ulIpAddress, sizeof( ULONG));
    pszResult = inet_ntoa( in);
 
@@ -1007,10 +932,6 @@ ULONG WLanGetNumIpLabel( PSZ pszIpLabel)
 
 do
    {
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    if (pszIpLabel)
       ulResult = inet_addr( pszIpLabel);
 
@@ -1028,10 +949,6 @@ BOOL WLanIsIpLabelValid( PSZ pszIpLabel)
 
 do
    {
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      break;
-
    if (pszIpLabel)
       {
       ulResult = inet_addr( pszIpLabel);
@@ -1057,13 +974,6 @@ do
    if (ulInterface > 9)
       {
       rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      {
-      rc = ERROR_INVALID_FUNCTION;
       break;
       }
 
@@ -1097,13 +1007,6 @@ do
    if (ulInterface > 9)
       {
       rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // check if API is linked already
-   if (!_isApiInterfaceInitialized())
-      {
-      rc = ERROR_INVALID_FUNCTION;
       break;
       }
 
@@ -1237,37 +1140,10 @@ APIRET WLanIpApiInitialize( VOID)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
-
-         CHAR           szError[ 32];
          USHORT         usFlags;
-
-DosEnterCritSec();
 
 do
    {
-   if (ulUsedCount)
-      {
-      // already in use, just increase count
-      ulUsedCount++;
-      break;
-      }
-
-   // query module handles of DLLs to import from
-   rc = DosLoadModule( szError, sizeof( szError), "SO32DLL", &hmodSock);  if (rc != NO_ERROR) break;
-   rc = DosLoadModule( szError, sizeof( szError), "TCP32DLL", &hmodInet); if (rc != NO_ERROR) break;
-
-   // get func pointers
-   rc = DosQueryProcAddr( hmodSock, 0, "SOCKET",    (PFN*)&pfnSOCKET);    if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, 0, "SOCLOSE",   (PFN*)&pfnSOCLOSE);   if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, 0, "SOCK_INIT", (PFN*)&pfnSOCK_INIT); if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodSock, 0, "IOCTL",     (PFN*)&pfnIOCTL);     if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodInet, 0, "INET_ADDR", (PFN*)&pfnINET_ADDR); if (rc != NO_ERROR) break;
-   rc = DosQueryProcAddr( hmodInet, 0, "INET_NTOA", (PFN*)&pfnINET_NTOA); if (rc != NO_ERROR) break;
-
-   // we're done
-   ulUsedCount++;
-   DosExitCritSec();
-
    // loop through all interfaces and find unconfigured ones,
    // which may cause DHCP client to fail:
    // due to a bug all interfaces below that one issuing the
@@ -1299,47 +1175,10 @@ return rc;
 // --------------------------------------------------------------------------
 
 APIRET WLanIpApiTerminate( VOID)
-
 {
          APIRET         rc = NO_ERROR;
-
-DosEnterCritSec();
-
-do
-   {
-   if (!ulUsedCount)
-      break;
-
-   if (ulUsedCount > 1)
-      {
-      // in use more than once, just decrease used count
-      ulUsedCount--;
-      break;
-      }
-
-   // otherwise free the modules
-   if (hmodSock)
-      {
-      DosFreeModule( hmodSock);
-      hmodSock = NULLHANDLE;
-      }
-
-   if (hmodInet)
-      {
-      DosFreeModule( hmodInet);
-      hmodInet = NULLHANDLE;
-      }
-
-   // discount
-   ulUsedCount = 0;
-
-   } while (FALSE);
-
-// cleanup
-DosExitCritSec();
 return rc;
 }
-
 
 // --------------------------------------------------------------------------
 
