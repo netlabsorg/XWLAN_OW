@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.11 2005-11-21 20:55:03 cla Exp $
+* $Id: xwlprf.c,v 1.12 2006-09-24 17:44:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,7 @@
 #include <profile.h>
 #include <properties.h>
 #include <init.h>
+#include <wpacli.h>
 
 #define EVENT_WAITTIMEOUT  500
 #define EVENT_WAITMAXCOUNT 60
@@ -452,20 +453,24 @@ INT main( INT argc, CHAR *argv[])
          ULONG          i;
          PSZ           *ppszParm;
 
-static   PSZ            pszParmList          = "/LIST";
-static   PSZ            pszParmQuery         = "/QUERY";
-static   PSZ            pszParmCheckBindings = "/CHECK";
-static   PSZ            pszParmVerbose       = "/VERBOSE";
-static   PSZ            pszParmNoLogo        = "/NOLOGO";
-static   PSZ            pszParmHelp1         = "/HELP";
-static   PSZ            pszParmHelp2         = "/?";
+static   PSZ            pszParmList           = "/LIST";
+static   PSZ            pszParmQuery          = "/QUERY";
+static   PSZ            pszParmCheckBindings  = "/CHECK";
+static   PSZ            pszParmKillSupplicant = "/KILLSUP";
+static   PSZ            pszParmVerbose        = "/VERBOSE";
+static   PSZ            pszParmNoLogo         = "/NOLOGO";
+static   PSZ            pszParmHelp1          = "/HELP";
+static   PSZ            pszParmHelp2          = "/?";
 
-         BOOL           fList          = FALSE;
-         BOOL           fQuery         = FALSE;
-         BOOL           fCheckBindings = FALSE;
-         BOOL           fVerbose       = FALSE;
-         BOOL           fNoLogo        = FALSE;
-         BOOL           fHelp          = FALSE;
+         BOOL           fList               = FALSE;
+         BOOL           fQuery              = FALSE;
+         BOOL           fCheckBindings      = FALSE;
+         BOOL           fParmKillSupplicant = FALSE;
+         BOOL           fVerbose            = FALSE;
+         BOOL           fNoLogo             = FALSE;
+         BOOL           fHelp               = FALSE;
+
+         ULONG          ulInstanceCount;
 
          PSZ            pszMsg = NULL;
          PSZ            pszProfileName = NULL;
@@ -486,6 +491,8 @@ do
          fQuery = TRUE;
       else if (strstr( pszParmCheckBindings, *ppszParm) == pszParmCheckBindings)
          fCheckBindings = TRUE;
+      else if (strstr( pszParmKillSupplicant, *ppszParm) == pszParmKillSupplicant)
+         fParmKillSupplicant = TRUE;
       else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
          fVerbose = TRUE;
       else if (strstr( pszParmNoLogo, *ppszParm) == pszParmNoLogo)
@@ -500,6 +507,24 @@ do
    if (!fNoLogo)
       printf( "\n" __PROGNAME__ " " __VERSION__ " - " __PROJECT__ " " __YEARS__ "\n"
               "\n");
+
+   // kill supplicant
+   if (fParmKillSupplicant)
+      {
+      rc = WpaCliKillSupplicant( &ulInstanceCount);
+      switch (rc)
+         {
+         case ERROR_FILE_NOT_FOUND:
+            printf( "error: WPA supplicant is not active.\n");
+            break;
+
+         default:
+            printf( "Successfully killed  %u instance(s) of WPA supplicant.\n", ulInstanceCount);
+            break;
+         }
+
+      break;
+      }
 
    // check if Prf API is available
    // this is not the case if PM is not up
@@ -532,7 +557,7 @@ do
    if (fHelp)
       {
       printf( "Syntax: xwlprf <profilename>\n"
-              "               [/List] [/Query] [/?|/Help]\n"
+              "               [/List] [/Query] [/CheckBindings] [/KillSup] [/?|/Help]\n"
               "\n"
               "  profilename    - name of the profile to be activated\n"
               "                   Enclose in double quotes if blanks included.\n"
@@ -540,6 +565,7 @@ do
               "  /Query         - query current profile\n"
               "  /CheckBindings - check TCP/IP binding information for GenPrism style drivers\n"
               "                   (ignored when such drivers are not used on this system\n"
+              "  /KillSup       - kill all wpa supplicant inscances\n"
               "  /Verbose       - display output in verbose mode\n");
       break;
       }
