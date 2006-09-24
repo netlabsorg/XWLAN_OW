@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.2 2006-09-24 17:43:34 cla Exp $
+* $Id: wpacli.h,v 1.3 2006-09-24 22:14:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,9 +25,6 @@
 #define WPACLI_H
 
 #include <drvapi.h>
-
-// check minimum version for WPA
-#define GENMAC_MINVERSION_WPA  0x00010008
 
 /* prototypes */
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface);

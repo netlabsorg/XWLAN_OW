@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.56 2006-09-24 22:08:29 cla Exp $
+* $Id: genmac.c,v 1.57 2006-09-24 22:14:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -730,7 +730,7 @@ do
                           WLAN_CAP_AUTOCREATEIBBS;
 
    // for newer driver expect WPA capabilities
-   if (ulVersion >= GENMAC_MINVERSION_WPA)
+   if (ulVersion >= __WPA_GENMAC_MINVERSION__)
       {
             CHAR           szError[ 20];
             HMODULE        hmod = NULLHANDLE;

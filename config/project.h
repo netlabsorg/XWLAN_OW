@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.19 2006-09-24 22:08:29 cla Exp $
+* $Id: project.h,v 1.20 2006-09-24 22:14:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,10 @@
 
 /* state name of the runtime DLL required by WPA supplicant */
 #define __WPA_REQUIRED_LIBC_DLLNAME__       "LIBC05"
+/* state minimum genmac version for WPA support */
+#define __WPA_GENMAC_MINVERSION__           0x00010008
+
+
 
 #endif // PROJECT_H
 
