@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.7 2006-09-24 14:57:57 cla Exp $
+# $Id: project.in,v 1.8 2006-09-24 15:00:20 cla Exp $
 #
 # ===========================================================================
 #
@@ -45,6 +45,7 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\drvapi
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dim
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
+
 
 # --- check for required programs
 !if [@required]
