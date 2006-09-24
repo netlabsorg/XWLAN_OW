@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.5 2006-09-21 18:29:16 cla Exp $
+# $Id: common.in,v 1.6 2006-09-24 14:08:22 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,6 +29,13 @@ $(IPFHDR):
 !if "$(STEM)" != "wpacli"
 $(WPACLILIB):
      @cd $(BASEDIR)\src\lib\wpacli
+     @$(MAKE) all
+     @cd $(MAKEDIR)
+!endif
+
+!if "$(STEM)" != "dltcp"
+$(WPACLILIB):
+     @cd $(BASEDIR)\src\lib\dltcp
      @$(MAKE) all
      @cd $(MAKEDIR)
 !endif
