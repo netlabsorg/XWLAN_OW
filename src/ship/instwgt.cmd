@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.7 2006-09-21 19:17:18 cla Exp $
+* $Id: instwgt.cmd,v 1.8 2006-09-24 17:45:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -302,7 +302,18 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
  rc = ERROR.NO_ERROR;
  Indent = '  ';
 
+ WpaSuppKillCmd = 'CALL xcenter\xwlan\xwlprf.exe /KillSup' Redirection;
+
  DO 1
+    /* stop WPA supplicant instances */
+    '' WpaSuppKillCmd;
+    IF (rc = 0) THEN
+       SAY '- stop runing instances of WPA supplicant';
+    DO WHILE (rc = 0)
+       rcx = SysSleep( 1);
+       '' WpaSuppKillCmd;
+    END;
+
 
     /* copying complete xcenter subdirectory */
     SAY '- copying Wireless LAN Monitor XCenter Widget components';
