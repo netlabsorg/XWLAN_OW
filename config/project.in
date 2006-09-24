@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.6 2006-09-24 14:08:22 cla Exp $
+# $Id: project.in,v 1.7 2006-09-24 14:57:57 cla Exp $
 #
 # ===========================================================================
 #
@@ -39,13 +39,12 @@ PATH=$(BASEDIR)\bin;$(PATH)
 .SUFFIXES: .rch
 
 # --- extend include path
-INCLUDE=$(BASEDIR)\src\gui\common;$(INCLUDE)
-INCLUDE=$(BASEDIR)\src\lib\drvapi;$(INCLUDE)
-INCLUDE=$(BASEDIR)\src\lib\wpacli;$(INCLUDE)
-INCLUDE=$(BASEDIR)\src\lib\dltcp;$(INCLUDE)
-INCLUDE=$(BASEDIR)\src\lib\dim;$(INCLUDE)
 INCLUDE=$(BASEDIR)\config;$(INCLUDE)
-INCLUDE=$(BASEDIR)\compile;$(INCLUDE)
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\gui\common
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\drvapi
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dim
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 
 # --- check for required programs
 !if [@required]
