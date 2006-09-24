@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.11 2006-05-20 13:18:27 cla Exp $
+# $Id: makefile,v 1.12 2006-09-24 17:42:47 cla Exp $
 #
 # ===========================================================================
 #
@@ -46,7 +46,7 @@ $(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def
-LIBS=$(DRVLIB) $(COMMONLIB)
+LIBS=$(DRVLIB) $(DLTCPLIB) $(COMMONLIB)
 
 !endif
 

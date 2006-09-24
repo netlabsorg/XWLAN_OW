@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.12 2006-05-20 13:18:26 cla Exp $
+# $Id: makefile,v 1.13 2006-09-24 17:42:46 cla Exp $
 #
 # ===========================================================================
 #
@@ -54,7 +54,7 @@ LIBS=$(DRVLIB) $(COMMONLIB)
 LXLITE=1
 #PMPRINTF=1
 
-LIBS=$(COMMONLIB) $(DRVLIB)
+LIBS=$(COMMONLIB) $(DLTCPLIB) $(DRVLIB)
 EXTLIBS=wpstk
 
 # include main definitions
