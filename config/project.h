@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.18 2006-09-21 19:54:36 cla Exp $
+* $Id: project.h,v 1.19 2006-09-24 22:08:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,9 @@
 #define __AUTHORS__                         "Christian Langanke"
 #define __PROJECT__                         "Netlabs WLan Project"
 #define __YEARS__                           "2003-2006"
+
+/* state name of the runtime DLL required by WPA supplicant */
+#define __WPA_REQUIRED_LIBC_DLLNAME__       "LIBC05"
 
 #endif // PROJECT_H
 

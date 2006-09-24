@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.55 2006-09-21 18:33:14 cla Exp $
+* $Id: genmac.c,v 1.56 2006-09-24 22:08:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -729,9 +729,23 @@ do
                           WLAN_CAP_SCAN          |
                           WLAN_CAP_AUTOCREATEIBBS;
 
-   // for newer driverexpect WPA capabilities
+   // for newer driver expect WPA capabilities
    if (ulVersion >= GENMAC_MINVERSION_WPA)
-      pdrd->ulCapabilities |=  WLAN_CAP_WPA;
+      {
+            CHAR           szError[ 20];
+            HMODULE        hmod = NULLHANDLE;
+
+      // check for runtime DLL required by WPA supplicant
+      // (defined in config\project.h)
+      rc = DosLoadModule( szError, sizeof( szError), 
+                          __WPA_REQUIRED_LIBC_DLLNAME__, &hmod);
+
+      if (rc == NO_ERROR)
+         {
+         pdrd->ulCapabilities |=  WLAN_CAP_WPA;
+         DosFreeModule( hmod);
+         }
+      }
 
    // add flags for capabilities implemented by genmac.dim
    pdrd->ulCapabilities |= WLAN_CAP_RADIO_CONTROL;
