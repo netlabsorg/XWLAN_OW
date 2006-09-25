@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.11 2006-09-25 19:41:05 cla Exp $
+.. $Id: xwlansve.inc,v 1.12 2006-09-25 20:01:59 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,11 +31,11 @@ funktioner:
 - st”d f”r multipla anslutningsprofiler, vilka kan exporteras och importeras
 - alternativ konfiguration av TCP/IP interfacet hos Wireless LAN device
 - automatisk [.IDPNL_CONFIGURE_PROFILESCAN anslutningscanning] vid start
+- st”d f”r WEP [.IDPNL_CONFIGURE_SECURITY kryptering]
+- st”d f”r WPA och WPA2 [.IDPNL_CONFIGURE_SECURITY kryptering] anv„ndande
+  [http://hostap.epitest.fi WPA Supplicant],
 .. ### TODO (remove this comment line after translation)
-- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption] 
-- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the 
-  [http://hostap.epitest.fi WPA Supplicant], for [.IDPNL_PREREQUISITES GenMac]
-  compatible Wireless LAN devices
+  for [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN devices
 - automatisk generering av WEP nycklar
 - [.IDPNL_HOTSPOT uppt„ckt] av publika Wireless LAN
 - exekvering av ett [.IDPNL_CONFIGURE_SCRIPT script] vid (ner)uppkoppling
@@ -44,7 +44,6 @@ funktioner:
 Om antingen *XWorkplace* eller OEM-versionen *eWorkplace* (finns i *eComStation V1.1*
 eller h”gre) „r installerad, rekommenderas anv„ndningen av XCenter Widget d„rf”r att
 den ger en b„ttre integration i anv„ndarinterfacet.
-
 
 [=TOPICS]
 .su 1
@@ -120,8 +119,8 @@ b„ttre integration i anv„ndarinterfacet.
 [=NOTE]
 .ul compact
 - Det rekommenderas p† det best„mdaste att inte st„lla in n†gra v„rden hos TCP/IP interfacet
-f”r Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan enbart anv„nda
-[.IDPNL_PROFILEPROPERTIES_PAGETCPIP notboken med egenskaper hos en anslutningsprofil].
+  f”r Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan enbart anv„nda
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP notboken med egenskaper hos en anslutningsprofil].
 .at
 
 .. ----------------------------------------
@@ -164,7 +163,8 @@ f”ljande parametrar:
 .an IDPNL_STATUS
 .
 Detta „r statussymbolerna som visas i [=TITLE]
-(i enlighet med sk„rmuppl”sningen kan de symboler som visas
+(i enlighet med sk„rmuppl”sningen
+kan de symboler som visas
 skilja sig fr†n de som visas h„r). Symbolerna kan
 [.IDPNL_CHANGEBITMAPS bytas ut] mot anv„ndar-definierade symboler.
 .pl break=none tsize=5
@@ -188,7 +188,8 @@ skilja sig fr†n de som visas h„r). Symbolerna kan
 = s”ker anslutning med den aktuella anslutningsprofilen
 -
 .bi wlan-scanning.bmp
-= s”ker anslutning med den aktuella anslutningsprofilen, v„xlande till n„sta anslutningprofil (inkluderad
+= s”ker anslutning med den aktuella anslutningsprofilen, v„xlande
+till n„sta anslutningprofil (inkluderad
 i scanningen) efter en anv„ndar-definierad tidsperiod
 -
 .bi wlan-configuring.bmp
@@ -228,9 +229,11 @@ i scanningen) efter en anv„ndar-definierad tidsperiod
 - ett dubbel-klick med musknapp 1 p† widgeten kommer att exekvera den
   aktion som definierats p† sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
   i [.IDPNL_PROPERTIES notboken med egenskaper].
-- flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext, inkluderande
-  den aktuella statusen hos hos widgeten och det valda Wireless LAN devicet.
-  Wireless LAN devicet kan v„ljas med sidan [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
+- flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext,
+  inkluderande den aktuella statusen hos hos widgeten
+  och det valda Wireless LAN devicet.
+  Wireless LAN devicet kan v„ljas med sidan
+  [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
   [.IDPNL_PROPERTIES notboken med egenskaper]
 
 Som till„gg till det kan f”nstret hos det [.IDPNL_EXEOPTIONS frist†ende programmet]
@@ -289,7 +292,8 @@ best„mmer radioinst„llningarna:
 .res 101
 .
 Den h„r sidan hos [=TITLE] notboken med egenskaper
-best„mmer f”ljande anslutningsegenskaper f”r alla anslutningsprofiler:
+best„mmer f”ljande anslutningsegenskaper f”r alla
+anslutningsprofiler:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_SCANONSTARTUP]
 = v„lj detta alternativ, om du vill att [=TITLE] skall scanna
@@ -302,8 +306,9 @@ best„mmer f”ljande anslutningsegenskaper f”r alla anslutningsprofiler:
   devicer som PCMCIA kort eller USB devicer.
 - [=IDT_IDTXT_SCANINTERVAL]
 = den h„r inst„llningen best„mmer antalet sekunder som
-  [.IDPNL_CONFIGURE_PROFILESCAN anslutningsscanningen] skall v„nta p† att en
-  anslutning etableras, innan n„sta anslutningsprofil v„ljs
+  [.IDPNL_CONFIGURE_PROFILESCAN anslutningsscanningen] skall v„nta
+  p† att en anslutning etableras, innan n„sta
+anslutningsprofil v„ljs
 - [=IDT_IDTXT_SCANRETRIES]
 = den h„r inst„llningen best„mmer antalet omf”rs”k vid scanning efter anslutningar.
   Vid varje f”rs”k, kommer [=TITLE] att testa varje profil som har attributet
@@ -322,8 +327,9 @@ best„mmer f”ljande anslutningsegenskaper f”r alla anslutningsprofiler:
 .an IDPNL_PROPERTIES_PAGEDEVSELECT
 .res 102
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
- best„mmer device som skall anv„ndas och visar drivrutinsversion
+Den h„r sidan hos [=TITLE] notboken med
+egenskaper best„mmer device som skall
+anv„ndas och visar drivrutinsversion
  s† v„l som m”jligheter hos drivrutinen:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_DRVSELECT]
@@ -345,8 +351,7 @@ hos Wireless LAN device:
   (setup.cmd), n„r en Wireless LAN anslutning kopplas ner.
 .
   Detta kommer att †terst„lla konfigurationen av TCP/IP interfacen och
-  v„gvalen till den status de hade efter systemstart och „r speciellt
-  v„rdefullt vid
+  v„gvalen till den status de hade efter systemstart och „r speciellt v„rdefullt vid
   [.IDPNL_CONFIGURE_SWITCH v„xling mellan wireless och kabelanslutning].
 .
 .
@@ -437,8 +442,7 @@ best„mmer musaktioner f”r widgeten:
 .at fc=red
 [=NOTE]
 .ul compact
-- Om radion „r deaktiverad, kan ingen v„xling av anslutningsprofil eller
-  anslutningsscanning initieras med musen. Ett pip f”r att markera ett fel
+- Om radion „r deaktiverad, kan ingen v„xling av anslutningsprofil eller anslutningsscanning initieras med musen. Ett pip f”r att markera ett fel
   kommer att genereras ist„llet.
 .at fc
 
@@ -458,7 +462,8 @@ best„mmer hur anv„ndaren skall under„ttas vid fel:
 - [=IDT_IDCHB_BEEPCONFIGERR]
 = v„lj detta alternativ f”r att l†ta [=TITLE]
   generera ett felpip, om TCP/IP konfiguration „r vald
-  f”r den aktuella anslutningsprofilen och konfigurationen inte lyckades.
+  f”r den aktuella anslutningsprofilen och
+konfigurationen inte lyckades.
 - [=IDT_IDCHB_BEEPRANGE]
 = v„lj detta alternativ f”r att l†ta [=TITLE]
   generera ett felpip n„r man „r utom r„ckh†ll eller kommer inom r„ckh†ll igen.
@@ -551,11 +556,11 @@ F”r att kunna redigera en existerande profil, v„lj antingen profilen och
 anv„nd tryckknappen *[=IDT_IDPBS_EDITPROFILE]* eller dubbel-klicka p† profilen.
 
 F”r att kunna radera en existerande profil, v„lj slot och tryck p†
-knappen *[=IDT_IDPBS_DELETEPROFILE]*. Det „r inte m”jligt att radera
+knappen *[=IDT_IDPBS_DELETEPROFILE]*.
+Det „r inte m”jligt att radera
 den anslutningsprofil som f”r n„rvarande „r aktiv.
 
-F”r att exportera en existerande profil, v„lj en och tryck p†
-knappen *[=IDT_IDPBS_EXPORTPROFILE]*.
+F”r att exportera en existerande profil, v„lj en och tryck p† knappen *[=IDT_IDPBS_EXPORTPROFILE]*.
 
 F”r att importera en profil, v„lj ett tomt profilslot och tryck p†
 knappen *[=IDT_IDPBS_IMPORTPROFILE]* f”r att v„lja en fil som inneh†ller den
@@ -591,8 +596,7 @@ best„mmer f”ljande anslutningsegenskaper:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_STATIONMODE_BSS]
 = detta l„ge l†ter ditt Wireless LAN device ansluta till
-  andra devicer implementerande ett grundl„ggande eller ut”kat
-  serviceset. Det „r f”r det mesta en s† kallad accesspunkt,
+  andra devicer implementerande ett grundl„ggande eller ut”kat serviceset. Det „r f”r det mesta en s† kallad accesspunkt,
   erbjudande en gateway till ett konventionellt LAN baserat p†
   kablar (t.ex. en publik accesspunkt/hotspot).
 - [=IDT_IDSTR_STATIONMODE_ADHOC]
@@ -604,10 +608,8 @@ best„mmer f”ljande anslutningsegenskaper:
 = specificera namnet hos Wireless LAN. Detta l†ter Wireless LAN devicet etablera
   anslutning endast till partners som anv„nder samma n„tverksnamn.
 .
-  Om du inte specificerar ett n„tverksnamn, kommer Wireless LAN devicet att
-  ansluta till n†got som helst system som matchar anslutningstypen
-  (antingen BSS/ESS eller ADHOC).
-
+  Om du inte specificerar ett n„tverksnamn, kommer Wireless LAN devicet att ansluta till n†got
+  som helst system som matchar anslutningstypen (antingen BSS/ESS eller ADHOC).
 - [=IDT_IDCHB_CREATEIBSS]
 = alternativet „r anv„ndbart om devicet k”rs i *peer-l„ge* och ingen redan har
   etablerat ett Wireless Peer LAN matchande den h„r anslutningsprofilen. Att
@@ -651,14 +653,17 @@ best„mmer f”ljande anslutningsegenskaper:
 .res 303
 .
 Den h„r sidan i notboken med egenskaper f”r en
-anslutningsprofil hos [=TITLE] best„mmer s„kerhetsegenskaperna:
+anslutningsprofil hos [=TITLE] best„mmer
+s„kerhetsegenskaperna:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WEPCAPTION]
-= den h„r egenskapen best„mmer krypteringstyp, i vilken Wireless LAN
-  devicet skall ansluta till en partner. Partnern, antingen en accesspunkt
-  eller ett annat Wireless LAN device i en annan dator, m†ste anv„nda samma
-  inst„llningar. Det rekommenderas att [.IDPNL_CONFIGURE_SECURITY anv„nda WEP kryptering]
-  n„r det „r m”jligt.
+  den h„r egenskapen best„mmer krypteringss„tt, i vilket
+  Wireless LAN devicet skall ansluta till en partner. Protokollen i
+  listan „r ordnade fr†n det minst till det mest s„kra.
+.
+  Partnern, antingen en accesspunkt eller ett annat Wireless LAN device i
+  en annan dator, m†ste anv„nda samma inst„llning. Det rekommenderas att
+  [.IDPNL_CONFIGURE_SECURITY anv„nda WPA eller WPA2 kryptering] n„r det „r m”jligt.
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_WEPMODE_DISABLED]
@@ -668,19 +673,24 @@ anslutningsprofil hos [=TITLE] best„mmer s„kerhetsegenskaperna:
   i ett [.IDPNL_CONFIGURE_SECURITY publikt Wireless LAN].
 .
 - [=IDT_IDSTR_WEPMODE_WEP64]
-= l†ter ditt device kryptera alla data med en 64 bitars WEP-nyckel. V„lj detta
-  alternativ f”r privata Wireless LAN endast om ingen annan b„ttre krypteringsstandard
-  finns tillg„nglig f”r alla noder som tar del i detta LAN, eftersom den h„r niv†n kan
-  kn„ckas betydligt enklare „n en starkare. I vilket fall s† erbjuder den h„r krypteringsniv†n
-  vid alla tillf„llen en b„ttre s„kerhet „n att inte alls anv„nda kryptering. F”r mer detaljer
+= l†ter ditt device kryptera alla data med en 64 bitars WEP-nyckel.
+.
+V„lj detta
+  alternativ f”r privata Wireless LAN endast om ingen annan b„ttre krypteringsstandard finns tillg„nglig
+  f”r alla noder som tar del i detta LAN, eftersom den h„r niv†n kan kn„ckas betydligt enklare „n en starkare.
+  I vilket fall s† erbjuder den h„r krypteringsniv†n vid alla tillf„llen en b„ttre s„kerhet „n att inte alls anv„nda kryptering. F”r mer detaljer
   l„s sektionen [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WEP128]
-= l†ter ditt device kryptera alla data med en 128 bitars WEP-nyckel. V„lj detta alternativ f”r
-  alla privata Wireless LAN, om m”jligt, f”r att kunna f”rhindra attacker och missbruk av ditt
+= l†ter ditt device kryptera alla data med en 128 bitars WEP-nyckel.
+.
+  V„lj detta alternativ f”r alla privata Wireless LAN, om m”jligt, f”r att kunna f”rhindra attacker och missbruk av ditt
   system eller data. F”r mer detaljer l„s sektionen [.IDPNL_CONFIGURE_SECURITY].
 .
-.el
-.. -----------------
+.
+  *WEP kryptering* konfigureras med f”ljande inst„llning:
+.. ---------
+.sl
+.pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TXKEYCAPTION]
 = den h„r egenskapen best„mmer nyckel som skall anv„ndas f”r kryptering av data som ”verf”rs
   av ditt Wireless LAN device. Din partner m†ste ha samma nyckel konfigurerad i n†gon av de
@@ -691,6 +701,34 @@ anslutningsprofil hos [=TITLE] best„mmer s„kerhetsegenskaperna:
 .ul compact
   - tecken och siffror eller
   - ett hexadecimalt v„rde (v„rdet m†ste inledas med en *0* tag)
+.el
+.el
+  F”r att [.IDPNL_KEYGEN skapa WEP-nycklar f”r kryptering automatiskt], tryck tryckknappen
+  *[=IDT_IDPBS_GENERATE]*. Detta besparar dig att beh”va trassla manuellt med l†nga hexadicimala v„rden.
+.el
+.
+- [=IDT_IDSTR_WEPMODE_WPA_PSK]
+= Detta l†ter devicet kryptera allt data med WPA, anv„ndande RC4 stream cipher.
+  Den tilldelade nyckeln anv„nds f”r att ber„kna en masternyckel. Detta anv„nds av TKIP protokollet
+  f”r att skapa arbetande nycklar, vilka „ndras efter en given tidsm„ngd.
+.
+  V„lj detta alternativ f”r alla Wireless LAN, om ingen WPA2 kryptering „r tillg„nglig.
+  F”r mer detaljer l„s sektionen [.IDPNL_CONFIGURE_SECURITY].
+- [=IDT_IDSTR_WEPMODE_WPA2_PSK]
+= detta l†ter devicet kryptera alla data med WPA2, anv„ndande den s„krare AES block cipher.
+  Den tilldelade nyckeln anv„nds f”r att ber„kna en masternyckel. Detta anv„nds av CCMP protokollet
+  f”r att skapa arbetande nycklar, vilka „ndras efter en given tidsm„ngd.
+  V„lj detta alternativ f”r alla privata Wireless LAN, d„r WPA2 „r tillg„ngligt, eftersom det „r
+  s„kraste protokollet. F”r mera detaljer l„s sektionen [.IDPNL_CONFIGURE_SECURITY].
+.el
+.
+.. ---------
+  F”r *WPA kryptering*, „r f”ljande kontroller tillg„ngliga:
+.sl
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDTXT_WPAPSK]
+= den h„r egenskapen best„mmer den tilldelade nyckeln. Den kan ha en l„ngd av 8 till 63
+  tecken.
 
 .. ----------------------------------------
 .5 Skapa WEP nycklar
@@ -722,8 +760,9 @@ TCP/IP konfigurationens egenskaper:
 = v„lj detta alternativ f”r att [=TITLE] inte skall
   konfigurera TCP/IP interfacet hos ditt Wireless LAN device.
 - [=IDT_IDRBT_CONFIGDHCP]
-= v„lj detta alternativ f”r att l†ta [=TITLE] konfigurera TCP/IP
-  interfacet hos ditt Wireless LAN device automatiskt med DHCP. F”r
+= v„lj detta alternativ f”r att l†ta [=TITLE] konfigurera
+  TCP/IP interfacet hos ditt Wireless LAN device automatiskt
+  med DHCP. F”r
   att klara det m†ste en DHCP server finnas tillg„nglig via Wireless LAN.
 .
   Om TCP/IP interfacet redan har samma adress som efter den senast
@@ -739,7 +778,8 @@ TCP/IP konfigurationens egenskaper:
   om konfigurerat manuellt.
 - [=IDT_IDTXT_NETMASK]
 = specificerar n„tverksmask f”r TCP/IP interface hos ditt Wireless LAN device, om
-  konfigurerat manuellt. Om inget v„rde „r specificerat, anv„nds standardn„tmask
+  konfigurerat manuellt. Om inget v„rde „r specificerat, anv„nds
+  standardn„tmask
   f”r den specificerade TCP/IP adressen.
 - [=IDT_IDPBS_CONFIGMORETCPIP]
 = till†ter [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
@@ -765,18 +805,17 @@ konfiguration hos en anslutningsprofil:
 = specificerar namnet p† TCP/IP dom„n hos Wireless LAN.
 - [=IDT_IDTXT_DNS]
 = specificerar TCP/IP adress f”r Domain Name Server.
-.. ### TODO (remove this comment line after translation)
 - [=IDT_IDTXT_MTU]
-= determines the size of the Maximum Transmission Unit (MTU)
+= best„mmer storleken hos Maximum Transmission Unit (MTU)
 .. ------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
-= select this option to set the MTU to the default value of 1500 bytes for Ethernet networks
+= v„lj detta alternativ f”r att st„lla in MTU till standardv„rdet 1500 bytes f”r Ethernet n„tverk
 - [=IDT_IDSTR_MTUTYPE_DSL]
-= select this option to set the MTU to the optimized value of 1492 bytes for the
-  network protocol *PPP over Ethernet*, which is used for DSL connections
+= v„lj detta alternativ f”r att st„lla in MTU till det optimerade v„rdet 1492 bytes f”r
+  n„tverksprotokollet *PPP over Ethernet*, vilket anv„nds f”r DSL anslutningar
 - [=IDT_IDSTR_MTUTYPE_USERDEFINED]
-= select this option to set a user-defined value for the MTU in the range of 128 to 1500 bytes
+= v„lj detta alternativ f”r att st„lla in ett anv„ndar-definierat v„rde f”r MTU i omr†det 128 till 1500 bytes
 .. ------------
 
 .. ----------------------------------------
@@ -808,14 +847,14 @@ den h„r menyn antingen en eller b†da av f”ljande menyposter:
   vilken hotspot som anv„nds (antingen starkaste signalen eller p† vilken
   kanal som s„nder). Denna menypost „r tillg„nglig f”r b†da drivrutinstyperna.
 
-F”r att komma underfund med vilket publikt Wireless LAN som du f”r
-n„rvarande „r ansluten mot med den profilen, flytta musen ”ver
+F”r att komma underfund med vilket publikt Wireless LAN som du f”r n„rvarande „r ansluten mot med den profilen, flytta musen ”ver
 [=TITLE]. *SSID* hos det Wireless LAN som „r anslutet visas p†
 den tredje raden i tooltipstexten.
 
 Om [=TITLE] etablerar en anslutning till en publik accesspunkt/hotspot, kan
 en ny [.IDPNL_HOTSPOT_NEWPROFILE anslutningsprofil skapas] fr†n denna anslutning
-genom att v„lja menyposten *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
+genom att v„lja menyposten
+*[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
 
 F”r att f”renkla ”ppningen av en Web-browser som eventuellt beh”vs
 f”r registrering hos en publik accesspunkt/hotspot som „r avgiftsbelagd,
@@ -842,8 +881,9 @@ Den nya profilen kommer att aktiveras efter att ha skapats utan problem.
 Den h„r dialogen visar alla publika och/eller privata accesspunkter
 hos Wireless LAN inom r„ckh†ll och till†ter anslutning till antingen
 publika accesspunkter (ocks† kallade hotspots) eller k„nda privata
-accesspunkter. F”r ett n„tverk kan mer „n en accesspunkt existera.
-.
+accesspunkter. F”r ett n„tverk kan mer „n
+en accesspunkt existera.
+
 F”r att kunna ansluta, v„lj ett n„tverk/en accesspunkt i listan
 och anv„nd tryckknappen *[=IDT_IDPBS_CONNECT]* eller dubbel-klicka p†
 ett n„tverk, om det „r
@@ -928,7 +968,8 @@ det wireless n„tverk som valts i [.IDPNL_HOTSPOT_SCAN scanningsdialogen].
 [=TITLE] till†ter modifiering av bilderna hos [.IDPNL_STATUS statussymbolerna].
 
 F”r att g”ra det beh”ver du placera en eller flera
-[.IDPNL_APPENDIXOWNBITMAPS bitmappfiler med vissa filnamn] i en mapp.
+[.IDPNL_APPENDIXOWNBITMAPS bitmappfiler med vissa filnamn]
+i en mapp.
 
 F”r att kunna ladda bitmappsfiler inom mappen
 .ul
@@ -994,17 +1035,20 @@ flyttas med musknapp 1.
 .. ----------------------------------------
 .an IDPNL_CONFIG_CONFIGURE
 .
-Konfigurationen av [=TITLE] ber”r tv† delar, n„mligen Wireless LAN
-anslutningen, erbjudande den fysiska anslutningen (j„mf”rbar med en n„tverkskabel),
-och TCP/IP interfacet hos Wireless LAN devicet, erbjudande den logiska anslutningen.
+Konfigurationen av [=TITLE] ber”r tv† delar,
+n„mligen Wireless LAN anslutningen, erbjudande den fysiska
+anslutningen (j„mf”rbar med en n„tverkskabel),
+och TCP/IP interfacet hos Wireless LAN devicet, erbjudande
+den logiska anslutningen.
 
 _*Konfiguration av Wireless LAN anslutning*_
 
 F”rst av allt, kan du ansluta till icke-mobila Wireless LAN med
 en accesspunkt och mobila *ad-hoc* eller *peer* n„tverk.
 Icke-mobila, kablade n„tverk erbjuder access till sig sj„lva f”r
-Wireless LAN klienter genom en eller flera accesspunkter, implementerande
-ett s† kallat ut”kat Wireless LAN serviceset. Ett mobilt *ad-hoc* n„tverk best†r
+Wireless LAN klienter genom en eller flera accesspunkter,
+implementerande ett s† kallat ut”kat Wireless LAN serviceset.
+Ett mobilt *ad-hoc* n„tverk best†r
 ist„llet enbart av tv† eller flera Wireless LAN klienter och ansluter endast
 dessa med varandra, utan att kr„va n†gon accesspunkt.
 
@@ -1015,7 +1059,8 @@ En annan distinktion m†ste g”ras mellan
 - privata (och [.IDPNL_CONFIGURE_SECURITY s„krade]) n„tverk
 
 Inom detta program anv„nds [.IDPNL_PROFILEPROPERTIES Anslutningprofiler] f”r
-att s„tta upp en Wireless LAN anslutning. Klicka p† [=TITLE] widgeten/f”nstret
+att s„tta upp en Wireless LAN anslutning. Klicka p† [=TITLE]
+widgeten/f”nstret
 med musknapp 2 eller v„lj en av f”ljande aktioner
 .ul compact
 - scanna efter eller anslut till en [.IDPNL_HOTSPOT publik accesspunkt/hotspot] med de
@@ -1033,14 +1078,17 @@ med musknapp 2 eller v„lj en av f”ljande aktioner
 
 _*Konfigurera TCP/IP interface*_
 
-Efter att en Wireless LAN anslutning har etablerats, kr„vs en inst„llning av
-de erforderliga n„tverksprotokollen. F”r n„rvarande, st”der [=TITLE] konfiguration av
-*TCP/IP* interface hos Wireless LAN device. N†gon annan setup kan inkluderas av
+Efter att en Wireless LAN anslutning har etablerats,
+kr„vs en inst„llning av de erforderliga n„tverksprotokollen.
+F”r n„rvarande, st”der [=TITLE] konfiguration av
+*TCP/IP* interface hos Wireless LAN device. N†gon annan
+setup kan inkluderas av
 anv„ndaren genom att anv„nda ett [.IDPNL_CONFIGURE_SCRIPT script],
 vilket kommer att anropas vid (ner)uppkoppling.
 
-Emedan NDIS drivrutinen f”r ditt Wireless LAN device erbjuder ett *LAN* interface
-(Local Area Network), b”r det i vilket fall konfigureras som ett *WAN* interface
+Emedan NDIS drivrutinen f”r ditt Wireless LAN device erbjuder
+ett *LAN* interface (Local Area Network), b”r det i vilket fall
+konfigureras som ett *WAN* interface
 (Wide Area Network), p† samma s„tt som f”r en uppringd anslutning.
 
 Det rekommenderas det p† det varmaste att inte konfigurera det
@@ -1080,7 +1128,8 @@ viktiga data inte beh”ver skyddas. N†got som helst system som har anslutning
 till Internet kan utnyttjas f”r illegala aktioner inom Internet, l„mnande din TCP/IP adress
 som det enda synliga sp†ret och med det f† dig misst„nkt, att ha utf”rt den
 illegala aktionen. Dessutom, om du inte har flatrate f”r din Internetaccess, kan det
-orsaka dig on”diga kostnader om n†gon anv„nder din Internetanslutning.
+orsaka dig on”diga kostnader om n†gon
+anv„nder din Internetanslutning.
 .at
 
 Bortsett fr†n det beh”ver klienter (notebooks) som tar del i ett Wireless LAN, extra skydd.
@@ -1094,8 +1143,7 @@ inte vettigt att alls anv„nda datakryptering, eftersom n†gon krypteringsnyckel n
 „nd† m†ste vara publikt tillg„nglig i alla fall.
 .
 I det fallet rekommenderas det p† det varmaste att anv„nda en firewall-programvara
-p† ditt system f”r att f”rhindra m”jliga attacker, konfigurerad f”r att f”rhindra
-n†gon access till k”rande
+p† ditt system f”r att f”rhindra m”jliga attacker, konfigurerad f”r att f”rhindra n†gon access till k”rande
 .ul compact
 - Fil- och Utskriftsservice via n„tverksprotokollet *NetBIOS over TCP/IP*
 - n†gra TCP/IP service p† ditt system som Web-, Telnet eller FTP servrar.
@@ -1111,19 +1159,14 @@ eller ett s† kallat adhoc-n„tverk utan accesspunkt, rekommenderas det p† det
 varmaste att anv„nda den b„sta tillg„ngliga krypteringsstandarden f”r alla
 noder som deltar. Detta „r viktigt eftersom
 .ul compact
-- ett WEP s„krat Wireless LAN „r ett mindre intressant m†l f”r attacker j„mf”rt med
-  ett os„krat, speciellt f”r de attackerare som endast vill ha tillg†ng till snabb
-  och fri access till Internet.
-- olyckligtvis, kan WEP kryptering hackas, men anv„ndande den h”gsta standarden ”kar
-  i vart fall anstr„ngningarna att kn„cka krypteringen.
-  F”r WEP 128 bitars kryptering, beroende p† m„ngden trafik som s„nds inom ett givet
-  Wireless LAN, tar det †tminstonde timmar upp till dagar att kn„cka krypteringen
-  (ju mindre data betyder l„ngre tid som kr„vs)
-- i vissa l„nder/stater „r det †tminstone illegalt att spionera ut ett Wireless LAN som
-  „r s„krat med kryptering
+- ett WPA eller b„ttre WPA2-s„krat Wireless LAN „r f”r n„rvarande s„kert mot k„nda attacker
+  som kan lyckas mot WEP-s„krade Wireless LAN
+- ett WEP-s„krat Wireless LAN „r †tminstone ett mindre intressant m†l f”r attacker j„mf”rt
+  med ett os„krat, speciellt f”r attackerare som bara vill ha snabb och fri
+  access till Internet. I vilket fall som helst kan det bli hackad.
+- i vissa l„nder/stater „r det i vart fall illegalt att spionera p† Wireless LAN som „r s„krade med
+  kryptering
 
-Det „r ocks† god praxis att „ndra WEP-nycklar lite d† och d†, annars
-kan ett system som har hackats onoterat, f”rbli ”ppet f”r missbruk.
 
 .. ----------------------------------------
 .3 Profil anslutningsscanning
@@ -1147,10 +1190,12 @@ och/eller vid †terins„ttning av ett PCMCIA-kort.
 
 Ett vanligt anv„ndningsfall f”r profil anslutningsscanning „r
 att skapa †tminstone tv† anslutningsprofiler, l†t s„ga minst ett f”r
-varje Wireless LAN n„tverk p† kontoret och hemma. N„r [=TITLE] „r konfigurerad
+varje Wireless LAN n„tverk p† kontoret och hemma.
+N„r [=TITLE] „r konfigurerad
 f”r att scanna de inkluderade anslutningsprofilerna vid start, kommer den,
 †tminstone efter n†gra sekunder, alltid att automatiskt etablera en anslutning till
-ett av de privata n„tverken i fr†ga, om systemet „r startat inom r„ckh†ll f”r ett av dessa.
+ett av de privata n„tverken i fr†ga, om systemet „r startat inom
+r„ckh†ll f”r ett av dessa.
 
 .. ----------------------------------------
 .3 Anv„nda script f”r (ner)uppkopplingsh„ndelser
@@ -1161,14 +1206,10 @@ ett av de privata n„tverken i fr†ga, om systemet „r startat inom r„ckh†ll f”r et
 eller nedkopplingsh„ndelser f”r att processa n†gra anv„ndardefinierade kommandon
 f”r dina Wireless LAN anslutningar.
 
-.. ### TODO (remove this comment line after translation)
-This script is executed
+Detta script exekveras
 .ul compact
-- after the TCP/IP interface has been configured  or
-- before it is unconfigured
-.. ### old translation (remove this comment line after translation)
-Detta script exekveras efter att TCP/IP interfacet antingen har konfigurerats
-eller deaktiverats.
+- efter att TCP/IP interfacet har konfigureras eller
+- innan det är okonfigurerat
 
 [=TOPICS]
 .su H50
@@ -1178,8 +1219,9 @@ eller deaktiverats.
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_FILES
 .
-F”ljande filer anv„nds av [=TITLE] n„r de existerar
-inom [.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]:
+F”ljande filer anv„nds av [=TITLE] n„r de
+existerar inom
+[.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]:
 .pl [=PARMLIST_PARMS]
 - xwlan.cmd
 = antingen ett [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] eller
@@ -1189,7 +1231,8 @@ inom [.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]:
   [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT tangentbordsinmatning omdirigering]
 
 F”ljande filer skrivs av [=TITLE]
-inom [.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]:
+inom
+[.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]:
 .pl [=PARMLIST_PARMS]
 - xwlan.log
 = accumulerande loggfil med standard- och felutmatning
@@ -1279,9 +1322,8 @@ I fall d„r n†got kommando som exekveras inom scriptet beh”ver
 tangentbordsinmatning, kan du anv„nda inneh†llet i
 filen [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in]
 i [.IDPNL_PROPERTIES_PAGESCRIPT scriptkatalogen]
-ist„llet f”r tangentbordsinmatning. Annars kanske scriptet
-kommer att h„ngas och aldrig avslutas n„r exkverande kommandon
-f”rv„ntar sig tangentbordsinmatning.
+ist„llet f”r tangentbordsinmatning. Annars kanske scriptet kommer att
+h„ngas och aldrig avslutas n„r exkverande kommandon f”rv„ntar sig tangentbordsinmatning.
 
 .at fc=red
 [=NOTE]
@@ -1297,7 +1339,8 @@ f”rv„ntar sig tangentbordsinmatning.
 .an IDPNL_CONFIGURE_SCRIPT_WORKINGDIR
 .
 N„r widgeten hos [=TITLE] exekverar ett script,
-„r rotkatalogen p† operativsystemets startenhet den aktuella katalogen.
+„r rotkatalogen p† operativsystemets startenhet den
+aktuella katalogen.
 
 .at fc=red
 [=NOTE]
@@ -1332,8 +1375,7 @@ CMD script variabel: WLAN__EVENT
 REXX script variabel: WLan.__EVENT
 
 Den h„r variabeln specificerar den h„ndelse
-som scriptet anropas av, och har ett
-av f”ljande v„rden:
+som scriptet anropas av, och har ett av f”ljande v„rden:
 .ul compact
 - CONNECT
 - DISCONNECT
@@ -1349,8 +1391,7 @@ REXX script variabel: WLan.__PROFILENAME
 
 Den h„r variabeln specificerar namnet p† profilen,
 som anges p† sidan
-[.IDPNL_PROFILEPROPERTIES_PAGECONNECTION] i egenskaper
-f”r profiler.
+[.IDPNL_PROFILEPROPERTIES_PAGECONNECTION] i egenskaper f”r profiler.
 
 Om en anslutning till en [.IDPNL_HOTSPOT hotspot]
 „r aktiv, „r den h„r variabeln tom.
@@ -1377,8 +1418,7 @@ REXX script variabel: WLan.__IPCONFIG
 Den h„r variabeln specificerar typ av
 TCP/IP konfiguration, som anges p†
 sidan [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
-egenskaper profiler, och har ett
-av f”ljande v„rden:
+egenskaper profiler, och har ett av f”ljande v„rden:
 .ul compact
 - NONE
 - MANUALLY
@@ -1405,8 +1445,7 @@ CMD script variabel: WLAN__IPADDRESS
 REXX script variabel: WLan.__IPADDRESS
 
 Den h„r variabeln specificerar TCP/IP adress som
-interfacet hos Wireless LAN device f”r n„rvarande
-„r konfigurerat till.
+interfacet hos Wireless LAN device f”r n„rvarande „r konfigurerat till.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -1417,8 +1456,7 @@ CMD script variabel: WLAN__IPNETMASK
 REXX script variabel: WLan.__IPNETMASK
 
 Den h„r variabeln specificerar n„tverksmask som
-interfacet hos Wireless LAN devicet f”r n„rvarande
-„r konfigurerat till.
+interfacet hos Wireless LAN devicet f”r n„rvarande „r konfigurerat till.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -1431,8 +1469,7 @@ REXX script variabel: WLan.__DRIVERNAME
 Script variabel: DRIVERNAME
 
 Den h„r variabeln specificerar namnet p† din
-Wireless LAN devicedrivrutin, som t.ex.:
-*PRISMC$*
+Wireless LAN devicedrivrutin, som t.ex.: *PRISMC$*
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -1442,9 +1479,8 @@ CMD script variabel: WLAN__DRIVERTITLE
 .
 REXX script variabel: WLan.__DRIVERTITLE
 
-Den h„r variabeln specificerar titeln p† din
-Wireless LAN devicedrivrutin, som t.ex.:
-*Generic PRISM drivrutin f”r PCMCIA/PLX kort*
+Den h„r variabeln specificerar titeln p† din Wireless LAN devicedrivrutin,
+som t.ex.: *Generic PRISM drivrutin f”r PCMCIA/PLX kort*
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
@@ -1456,7 +1492,8 @@ REXX script variabel: WLan.__SCRIPTDIR
 
 Den h„r variabeln specificerar scriptkatalogen som
 scriptet finns i, som anges p†
-sidan [.IDPNL_PROPERTIES_PAGESCRIPT] egenskaper.
+sidan [.IDPNL_PROPERTIES_PAGESCRIPT]
+egenskaper.
 
 .. ----------------------------------------
 .3 Wireless och kabelanslutningar till samma n„tverk
@@ -1464,10 +1501,12 @@ sidan [.IDPNL_PROPERTIES_PAGESCRIPT] egenskaper.
 .an IDPNL_CONFIGURE_HYBRID
 .
 Det har ofta fr†gats hur en anv„ndare kan ansluta fr†n en
-notebook till samma (hemma)n„tverk tv† g†nger, b†de med wireless och en
-kabelanslutning samtidigt. Det fanns ocks† f”rv„ntningar p† att systemet
-p† egen hand skulle uppt„cka vilken av de tv† anslutningarna som skulle
-vara tillg„nglig, och i flykten kunna v„xla mellan de tv†. Om b†da anslutningarna
+notebook till samma (hemma)n„tverk tv† g†nger, b†de med wireless
+och en kabelanslutning samtidigt. Det fanns ocks† f”rv„ntningar
+p† att systemet p† egen hand skulle uppt„cka vilken av de tv†
+anslutningarna som skulle
+vara tillg„nglig, och i flykten kunna v„xla mellan de tv†.
+Om b†da anslutningarna
 skulle vara tillg„ngliga automatiskt v„lja den snabbare.
 
 *Olyckligtvis „r detta inte m”jligt.*
@@ -1551,7 +1590,8 @@ I v†rt [.IDPNL_CONFIGURE_HYBRID_SCENARIO exempel] med notebook skulle
 alla paket till n„tverket 192.168.1 skickas ”ver interfacet lan0,
 emedan lan1 helt och h†llet skulle ignoreras. Om n†gon anv„ndare d†
 drog ur n„tverkskabeln, skulle anslutningen helt d”. Det spelar inte
-n†gon roll om wireless anslutningen fortfarande vore tillg„nglig,
+n†gon roll om wireless anslutningen fortfarande
+vore tillg„nglig,
 eftersom det korresponderande interface fortfarande ignoreras.
 
 Samma problem skulle upptr„da om wireless interfacet konfigurerades
@@ -1571,8 +1611,7 @@ eller av DHCP. F”r att kunna l”sa konflikten, kommer anv„ndaren att
 tillfr†gas om att ta tillbaka konfiguration hos n†gon av interfacen i konflikt,
 Wireless LAN eller den kablade.
 
-Detta anv„nds ocks† n„r [.IDPNL_CONFIGURE_HYBRID_SOLUTION] utf”rs
-p† anv„ndarens beg„ran.
+Detta anv„nds ocks† n„r [.IDPNL_CONFIGURE_HYBRID_SOLUTION] utf”rs p† anv„ndarens beg„ran.
 
 .. ----------------------------------------
 .4 V„xling mellan TCP/IP interface
@@ -1580,12 +1619,14 @@ p† anv„ndarens beg„ran.
 .an IDPNL_CONFIGURE_HYBRID_SOLUTION
 .
 F”r att kunna undvika [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] och d„rmed
-m”jliga d”da anslutningar, „r det n”dv„ndigt att direkt kunna v„xla mellan
+m”jliga d”da anslutningar, „r det n”dv„ndigt att direkt
+kunna v„xla mellan
 kablat och wireless interface.
 
 N„r det g„ller TCP/IP-stacken skulle detta uppn†s genom att
 radera ett interface och konfigurera det andra, s† att endast ett
-interface „r konfigurerat f”r samma TCP/IP subn„tverk vid samma tidpunkt
+interface „r konfigurerat f”r samma TCP/IP
+subn„tverk vid samma tidpunkt
 
 Vid v„xling, skulle det ocks† vara n”dv„ndigt att radera standard v„gval
 innan v„xlingen, och att †teretablera standard v„gval efter v„xlingen,
@@ -1630,7 +1671,8 @@ givet n„tverk:
  v„lj alternativet *[=IDT_IDCHB_EXECSETUP]*, exekverande delar av
  *TCP/IP LAN konfiguration* (setup.cmd), n„r en Wireless LAN anslutning
  kopplas ner. Detta kommer att †terst„lla TCP/IP interfacen och v„gvalen
- till statusen vid systemstart, s† att TCP/IP interfacet hos det kabelanslutna
+ till statusen vid systemstart, s† att TCP/IP interfacet
+hos det kabelanslutna
  n„tverkskortet blir r„tt omkonfigurerat.
 
 N„r ett system „r konfigurerat p† detta s„tt, kommer det vid starten
@@ -1660,8 +1702,7 @@ inom kontextmenyn hos [=TITLE] widgeten/f”nstret.
 .
   Du kan ocks† st„lla in programmet f”r att st„nga av radion
   vid starten, v„lj alternativet i notboken med egenskaper
-  sidan [.IDPNL_PROPERTIES_PAGERADIO], v„lj alternativet
-  *[=IDT_IDRBT_RADIOOFF]*.
+  sidan [.IDPNL_PROPERTIES_PAGERADIO], v„lj alternativet *[=IDT_IDRBT_RADIOOFF]*.
 ..
 - f”r att f”rhindra [=TITLE] fr†n att fr†ga dig varje g†ng
   om v„xling av Wireless LAN device, i notboken med egenskaper
@@ -1683,11 +1724,11 @@ Om du efter detta vill v„xla tillbaka till wireless anslutning, v„lj:
 - *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
 
 F”r att f”renkla detta steg, inom notboken med egenskaper
-sidan [.IDPNL_PROPERTIES_PAGEMOUSE] st„ll in v„rdet f”r
-alternativ *[=IDT_IDTXT_MB1DBLCLICK]* att antingen
+sidan [.IDPNL_PROPERTIES_PAGEMOUSE] st„ll in v„rdet f”r alternativ *[=IDT_IDTXT_MB1DBLCLICK]* att antingen
 .ul compact
 - *[=IDT_IDSTR_MB1DBL_ENABLERADIO]*
 - *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+
 Efter detta kommer ett enkelt dubbelklick p† [=TITLE] widgeten/f”nstret
 att v„xla mellan kabel och wireless interface.
 
@@ -1695,8 +1736,7 @@ att v„xla mellan kabel och wireless interface.
 .ul compact
 - Se till att h†lla sig till en metod, antingen (de)aktivera radio
   eller deaktivera och omkonfigurera TCP/IP interface. Om du mixar
-  mellan metoderna, kommer v„xling fram och tillbaka inte
-  att fungera i all fall..
+  mellan metoderna, kommer v„xling fram och tillbaka inte att fungera i all fall..
 
 .. ----------------------------------------
 .2 Begr„nsningar
@@ -1714,25 +1754,25 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 .. ################
 
 .. ----------------------------------------
-.3 Unreleased version
+.3 Outgiven version
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
-.. ### TODO (remove this comment line after translation)
-_*New:*_
+_*Nytt:*_
 .ul
-- the TCP/IP interface of the WLAN device is now unconfigured on startup
-  when radio is being disabled automatically on startup and the TCP/IP 
-  interface is configured at that point of time
-- when the TCP/IP interface of the Wireless LAN device is determined
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for 
-  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
-  of the MTU can be configured, especially for DSL connections
+- WPA- och WPA2 kryptering har nu st”d
+- TCP/IP interfacet hos WLAN device „r nu okonfigurerat vid starten
+  n„r radion „r deaktiverad automatiskt vid starten och TCP/IP
+  interfacet „r konfigurerat vid den tidpunkten
+- n„r TCP/IP interfacet hos Wireless LAN device best„ms
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuellt], inom dialogen f”r
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP fler TCP/IP alternativ] kan
+  storleken hos MTU konfigureras, speciellt f”r DSL anslutningar
 
-_*Fixed:*_
+_*tg„rdat:*_
 .ul
-- the TCP/IP interface of the WLAN device is now properly resumed for static
-  configuration when radio is reenabled
+- TCP/IP interfacet hos WLAN devicet blir nu riktigt †terskapat f”r statisk
+  konfiguration n„r radion †teraktiveras
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -1765,7 +1805,8 @@ _*Nytt:*_
   egenskapen f”r (de)aktivering av radio vid programstart „r
   nu valbar genom en combobox ist„llet f”r med radioknappar.
 - implementerade ny egenskap [.IDPNL_PROPERTIES_PAGERADIO] *[=IDT_IDCHB_RADIOSHUTDOWN]*
-- lade till st”d f”r MPTS konfigurationshack f”r installationsprogrammet
+- lade till st”d f”r MPTS konfigurationshack
+f”r installationsprogrammet
   hos Injoy Firewall
 
 _*tg„rdat:*_
@@ -1847,8 +1888,7 @@ _*Nytt:*_
   versioner fortfarande kan l„sa profiler lagrade av den h„r eller nyare versioner.
 - Modifiering av TCP/IP konfiguration s† att med statisk konfiguration hos
   TCP/IP interfacet ett existerande standard v„gval inte raderas n„r inom dialogen
-  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] ingen standard gatewayadress
-  „r specificerad.
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] ingen standard gatewayadress „r specificerad.
 - ut”kade sidan [.IDPNL_PROPERTIES_PAGESCRIPT] egenskaper med tryckknapparna
 .ul compact
   - [=IDT_IDPBS_OPEN] - ”ppnar scriptkatalogen
@@ -1972,7 +2012,8 @@ _*tg„rdat:*_
 - hotspotmenyn blir deaktiverad n„r radion deaktiveras
 - vid val av menyposten *[=IDT_IDMEN_SCANCONNECTION]* efter att hotspot mode
   aktiverades med *[=IDT_IDMEN_HOTSPOT_CONNECT]*, f”ll [=TITLE] i en „ndl”s loop
-  anv„ndande 100% CPU, om ingen anslutningsprofil var aktiverad f”r
+  anv„ndande 100% CPU, om ingen
+anslutningsprofil var aktiverad f”r
   [.IDPNL_CONFIGURE_PROFILESCAN connection scan]. Detta har †tg„rdats.
 
 _*Onlinehj„lp:*_
@@ -1988,11 +2029,9 @@ _*Nytt:*_
 .ul
 - grundl„ggande st”d f”r skins
   - lade till sidan [.IDPNL_PROPERTIES_PAGEDISPLAY2 visning] egenskaper,
-    vilken visar de aktuellt anv„nda statussymbolerna och till†ter laddning
-    av ett nytt set bitmappar
+    vilken visar de aktuellt anv„nda statussymbolerna och till†ter laddning av ett nytt set bitmappar
   - lade till st”d f”r Drag&Sl„pp f”r att [.IDPNL_CHANGEBITMAPS byta ut statussymboler] med
-    anv„ndarens egna. F”r „ndam†let kan en mapp inneh†llande bitmappsfilerna sl„ppas
-    p† f”nstret hos [=TITLE]
+    anv„ndarens egna. F”r „ndam†let kan en mapp inneh†llande bitmappsfilerna sl„ppas p† f”nstret hos [=TITLE]
 - ut”kningar f”r statussymbolhantering
   - n„r en anv„ndares bitmappsfil f”r en statussymbol inte inneh†ller en bitmapp i
     [.IDPNL_PROPERTIES_PAGEDISPLAY konfigurerad storlek] (16x16 eller 20x20 pixel), kommer
@@ -2007,8 +2046,7 @@ _*Nytt:*_
 - tillagd tryckknapp *[=IDT_IDPBS_BROWSE]* p† sidan [.IDPNL_PROPERTIES_PAGESCRIPT Script]
   egenskaper f”r val av scriptkatalog
 - nu visas vid f”rsta start av en ny version hos det frist†ende exekverbara programmet
-  en v„lkomstdialog. Tidigare, gjordes detta bara vid den allra f”rsta starten
-  av programmet p† ett givet system.
+  en v„lkomstdialog. Tidigare, gjordes detta bara vid den allra f”rsta starten av programmet p† ett givet system.
 - [.IDPNL_INSTALL_WIDGET installationsscriptet] *instexe.cmd*
   f”r det frist†ende exekverbara programmet skapar nu en undermapp inom
   WPS mappen hos [=TITLE], inneh†llande en skugga av det medf”ljande
@@ -2083,6 +2121,7 @@ _*tg„rdat:*_
   var tidigare konfigurerat med ett *dhcpstrt* kommando. I s†dana fall
   f”rblev TCP/IP interfacet hos Wireless LAN device deaktiverat.
 
+
 .. ----------------------------------------
 .3 Version 1.10
 .. ----------------------------------------
@@ -2136,7 +2175,8 @@ _*tg„rdat:*_
   att radera den f”r n„rvarande aktiva anslutningsprofilen
 - tooltiptexten kommer inte l„ngre att modifieras om muspekaren inte befinner sig ”ver widgeten
 - hantering av DHCP konfiguration och †terl„mning av DHCP l†n omarbetat och optimerat
-- lagring av data med egenskaper omdesignat, f”rhindrande inkompatibiliteter mellan
+- lagring av data med egenskaper omdesignat, f”rhindrande
+  inkompatibiliteter mellan
   framtida versioner
 - [=TITLE] kommer nu ocks† att ladda statusstr„ngar i andra spr†k „n engelska
 - omarbetade notifieringspip vid h„ndelserna komma inom och utom r„ckh†ll
@@ -2151,7 +2191,8 @@ _*Onlinehj„lp:*_
 - [.IDPNL_MOUSEACTIONS] och
 .
   [.IDPNL_EXEOPTIONS]: lade till information om flyttning av frist†ende program med musknapp 1
-- [.IDPNL_LIMITATIONS]: tog bort information ang†ende problem vid utbyte av XCenter Widget DLL
+- [.IDPNL_LIMITATIONS]: tog bort information ang†ende problem vid utbyte
+av XCenter Widget DLL
 
 .. ----------------------------------------
 .3 Version 1.03
@@ -2215,6 +2256,10 @@ F”rsta publika utg†van
 .
 Erk„nnande g†r till:
 .ul
+- Jouni Malinen [mailto:jkmaline@cc.hut.fi] f”r skapandet av
+.sl
+- [http://hostap.epitest.fi WPA Supplicant]
+.el
 - Jonas Buys f”r produkttestning av [=TITLE]
 
 .. ----------------------------------------
@@ -2283,8 +2328,7 @@ den bitmapp som anv„nds f”r visning av en symbol best„ms av
 N„r den anv„ndar-erbjudna bitmappsfilen f”r en statussymbol inte inneh†ller n†gon
 bitmapp i den konfigurerade storleken, kommer (en av) de existerande bitmapp(arna)
 att skalas till konfigurerad storlek. Eftersom den inbyggda Presentation Manager funktionen
-anv„nds f”r det, kan det se fult ut, s† det „r troligtvis ett b„ttre alternativ att erbjuda
-en bitmapp i ”nskad storlek.
+anv„nds f”r det, kan det se fult ut, s† det „r troligtvis ett b„ttre alternativ att erbjuda en bitmapp i ”nskad storlek.
 
 Dessutom, m†ste bitmappsfilerna ha f”ljande filnamn f”r att kunna anv„ndas
 .
