@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.5 2006-09-13 21:33:40 cla Exp $
+* $Id: commonsve.rch,v 1.6 2006-09-25 20:14:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -157,7 +157,7 @@
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "N„tverksnamn / System Service ID (SSID)"
 #define IDT_IDCHB_CREATEIBSS                "Skapa ett n„tverk om inget hittas"
-#define IDT_IDCHB_INCLUDEINSCAN             "Inkludera i anslutingsscanning"
+#define IDT_IDCHB_INCLUDEINSCAN             "Inkludera i anslutningsscanning"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Anslutning"
 #define IDT_IDGRP_PROFILECONNECTION2        "Ansluting egenskaper 2/2"
@@ -167,8 +167,7 @@
 #define IDT_IDGRP_PROFILESECURITY           "S„kerhet egenskaper"
 #define IDT_IDTXT_WEPCAPTION                "Kryptering"
 #define IDT_IDTXT_TXKEYCAPTION              "Anv„nd nyckel f”r ”verf”ring"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDTXT_WPAPSK                    "Preshared key"
+#define IDT_IDTXT_WPAPSK                    "Utdelad nyckel"
 
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP egenskaper"
@@ -184,7 +183,7 @@
 #define IDT_IDTXT_DOMAIN                    "Namn p† TCP/IP Dom„n"
 #define IDT_IDTXT_DNS                       "Domain Name Server"
 #define IDT_IDTXT_MTU                       "Maximum Transmission Unit (MTU)"
-#define IDT_IDTXT_MTUMANUAL                 "User-defined value"
+#define IDT_IDTXT_MTUMANUAL                 "Anv„ndar-definerat v„rde"
 
 #define IDT_IDDLG_KEYGEN                    "Skapa WEP nycklar"
 #define IDT_IDTXT_KEYGENTYPE                "Nyckelgenerator att anv„nda"
@@ -277,9 +276,9 @@
 #define IDT_IDSTR_WEPMODE_WPA_PSK           "Wi-Fi Protected Access (WPA-PSK)"
 #define IDT_IDSTR_WEPMODE_WPA2_PSK          "Wi-Fi Protected Access (WPA2-PSK)"
 
-#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Default for Ethernet"
-#define IDT_IDSTR_MTUTYPE_DSL               "Optimized for DSL"
-#define IDT_IDSTR_MTUTYPE_USERDEFINED       "User-defined"
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Standard f”r Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Optimerad f”r DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "Anv„ndar-definierad"
 
 #define IDT_IDSTR_RADIOPROFILE              "Bevara inst„llningarna fr†n senaste avst„ngning"
 #define IDT_IDSTR_RADIOON                   "Aktivera radion vid startup"
