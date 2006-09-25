@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.12 2006-09-25 20:01:59 cla Exp $
+.. $Id: xwlansve.inc,v 1.13 2006-09-25 20:11:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1160,13 +1160,15 @@ varmaste att anv„nda den b„sta tillg„ngliga krypteringsstandarden f”r alla
 noder som deltar. Detta „r viktigt eftersom
 .ul compact
 - ett WPA eller b„ttre WPA2-s„krat Wireless LAN „r f”r n„rvarande s„kert mot k„nda attacker
-  som kan lyckas mot WEP-s„krade Wireless LAN
+  som kan lyckas mot WEP-s„krade Wireless LAN.
+.. ### TODO (remove this comment line after translation)
+  WPA/WPA2 encryption is only supported for Wireless LAN devices that are used with
+  the  [.IDPNL_PREREQUISITES GenMac driver].
 - ett WEP-s„krat Wireless LAN „r †tminstone ett mindre intressant m†l f”r attacker j„mf”rt
   med ett os„krat, speciellt f”r attackerare som bara vill ha snabb och fri
   access till Internet. I vilket fall som helst kan det bli hackad.
 - i vissa l„nder/stater „r det i vart fall illegalt att spionera p† Wireless LAN som „r s„krade med
   kryptering
-
 
 .. ----------------------------------------
 .3 Profil anslutningsscanning
@@ -1745,9 +1747,13 @@ att v„xla mellan kabel och wireless interface.
 .
 Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 .ul
-- f”r att kunna anv„nda WPA kryptering m†ste GenMac drivrutinen ut”kas.
-  Tills dess kan [=TITLE] i sin tur inte ut”kas f”r att till†ta konfiguration av
-  WPA kryptering.
+.. ### TODO (remove this comment line after translation)
+- When using the [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 encryption] with certain
+  Wireless LAN Access Points, a problem may occurr when an existing connection
+  is terminated and immediately reestablished. In such case the [=TITLE] still
+  displays that the connection is being searched for and it will be reestablished
+  automatically after 30 to 6 seconds. Stopping and starting the [=TITLE] will
+  not speed up this process.
 
 .. ################
 .include history.sve
