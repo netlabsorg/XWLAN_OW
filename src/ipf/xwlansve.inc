@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.10 2006-09-24 22:45:56 cla Exp $
+.. $Id: xwlansve.inc,v 1.11 2006-09-25 19:41:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,6 +31,11 @@ funktioner:
 - st”d f”r multipla anslutningsprofiler, vilka kan exporteras och importeras
 - alternativ konfiguration av TCP/IP interfacet hos Wireless LAN device
 - automatisk [.IDPNL_CONFIGURE_PROFILESCAN anslutningscanning] vid start
+.. ### TODO (remove this comment line after translation)
+- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption] 
+- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the 
+  [http://hostap.epitest.fi WPA Supplicant], for [.IDPNL_PREREQUISITES GenMac]
+  compatible Wireless LAN devices
 - automatisk generering av WEP nycklar
 - [.IDPNL_HOTSPOT uppt„ckt] av publika Wireless LAN
 - exekvering av ett [.IDPNL_CONFIGURE_SCRIPT script] vid (ner)uppkoppling

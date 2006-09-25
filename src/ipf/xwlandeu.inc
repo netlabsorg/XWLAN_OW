@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.134 2006-09-24 22:45:50 cla Exp $
+.. $Id: xwlandeu.inc,v 1.135 2006-09-25 19:40:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -33,7 +33,8 @@ Funktionen:
 - automatische Verbindungssuche beim Start
 - WEP-[.IDPNL_CONFIGURE_SECURITY Verschlsselung] 
 - WPA und WPA2 [.IDPNL_CONFIGURE_SECURITY Verschlsselung] mit dem
-  [http://hostap.epitest.fi WPA Supplicant]
+  [http://hostap.epitest.fi WPA Supplicant] fr
+  [.IDPNL_PREREQUISITES GenMac]-kompatible Wireless LAN-Ger„te
 - automatische Generierung von WEP-Schlsseln
 - [.IDPNL_HOTSPOT Aufspren] von ”ffentlichen Wireless LANs
 - Ausfhren eines [.IDPNL_CONFIGURE_SCRIPT Scripts] bei Verbindungsauf- und abbau
@@ -1226,7 +1227,9 @@ empfohlen, die h”chste Verschlsselungsstufe einzustellen, die alle am Wireless 
 teilnehmenden Systeme untersttzen. Dies ist wichig, da
 .ul compact
 - ein WPA oder besser WPA2 gesichertes Wireless LAN gegenw„rtig sicher gegen Angriffe ist,
-  die gegen ein nur WEP gesichertes Wireless LAN erfolgreich w„ren
+  die gegen ein nur WEP gesichertes Wireless LAN erfolgreich w„ren. 
+  WPA/WPA2-Verschlsselung wird nur mit Wireless LAN-Ger„ten untersttzt, die mit dem
+  [.IDPNL_PREREQUISITES GenMac-Treiber] betrieben werden.
 - ein zumindest WEP-gesichertes Netzwerk immerhin ein weniger interessantes Ziel darstellt 
   im Vergleich zu einem ungesicherten, besonders fr Angreifer, die lediglich eine schnelle und
   kostenlose Verbindung zum Internet suchen. Dennoch kann die WEP-Verschlsselung berwunden werden.
@@ -1832,9 +1835,13 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
 .
 Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .ul
-- fr die Verwendung von WPA-Verschlsselung muss der GenMac-Treiber erweitert werden.
-  Bis dies der Fall ist, kann [=TITLE] nicht fr die Konfiguration der
-  WPA-Verschlsselung erweitert werden.
+- Bei Verwendung von [.IDPNL_CONFIGURE_SECURITY WPA/WPA2-Verschlsselung]
+  kann es mit einigen Wireless LAN Zugangspunkten zu Problemen kommen, 
+  wenn man eine bestehende Verbindung beendet und sofort wieder aufbaut. 
+  In diesem Fall kann der [=TITLE] weiterhin anzeigen, dass die Verbindung 
+  gesucht wird, und nach 30 bis 60 Sekunden  sollte die Verbindung von selbst 
+  wieder aufgebaut werden. Ein Stoppen und Starten des [=TITLE] beschleunigt 
+  die L”sung des Problems nicht.
 
 .. ################
 .include history.deu

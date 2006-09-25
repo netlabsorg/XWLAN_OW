@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.142 2006-09-24 22:45:54 cla Exp $
+.. $Id: xwlaneng.inc,v 1.143 2006-09-25 19:41:01 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -33,7 +33,8 @@ following features:
 - automatic [.IDPNL_CONFIGURE_PROFILESCAN connection scan] on startup
 - support of WEP [.IDPNL_CONFIGURE_SECURITY encryption] 
 - support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the 
-  [http://hostap.epitest.fi WPA Supplicant]
+  [http://hostap.epitest.fi WPA Supplicant], for [.IDPNL_PREREQUISITES GenMac]
+  compatible Wireless LAN devices
 - automatic generation of WEP keys
 - [.IDPNL_HOTSPOT detection] of public Wireless LANs
 - execution of a [.IDPNL_CONFIGURE_SCRIPT script] when (dis)connecting
@@ -1159,7 +1160,9 @@ use the best encryption standard being available
 for all stations taking part. This is important as
 .ul compact
 - a WPA or better WPA2 secured Wireless LAN is currently secure against known attacks
-  that may succeed against WEP secured Wireless LANs
+  that may succeed against WEP secured Wireless LANs.
+  WPA/WPA2 encryption is only supported for Wireless LAN devices that are used with the
+  [.IDPNL_PREREQUISITES GenMac driver].
 - a WEP secured Wireless LAN at least is a less interesting target for attacks compared
   to an unsecured one, especially for attackers that only want to have a quick and free
   access to the internet. Nevertheless it can be hacked.
@@ -1744,9 +1747,12 @@ will switch between cabled and wireless interface.
 .
 The current version of [=TITLE] has the following limitations:
 .ul
-- for usage of WPA encryption the GenMac driver must be extended.
-  Until then the [=TITLE] in turn cannot be extended to allow configuration for
-  WPA encryption.
+- When using the [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 encryption] with certain
+  Wireless LAN Access Points, a problem may occurr when an existing connection
+  is terminated and immediately reestablished. In such case the [=TITLE] still
+  displays that the connection is being searched for and it will be reestablished
+  automatically after 30 to 6 seconds. Stopping and starting the [=TITLE] will
+  not speed up this process.
 
 .. ################
 .include history.eng
