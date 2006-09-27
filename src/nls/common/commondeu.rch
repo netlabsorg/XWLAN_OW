@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.64 2006-09-13 21:33:38 cla Exp $
+* $Id: commondeu.rch,v 1.65 2006-09-27 20:15:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,6 +77,16 @@
 #define IDT_IDTXT_WELCOME3                  "DrÅcken Sie den Schaltknopf 'Details', um mehr "              \
                                             "Informationen Åber die alleinstehende Version des "           \
                                             __PROGNAME__ " zu erhalten."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Fehler: das ausgewÑhlte Verbindungsprofil konnte nicht " \
+                                            "geladen werden, da die konfigurierte VerschlÅsselung nicht " \
+                                            "fÅr diese Einheit unterstÅtzt wird:"
+#define IDT_IDTXT_CONPROFILE                "Verbindungprofil:"
+#define IDT_IDTXT_ENCTYPE                   "VerschlÅsselung:"
+#define IDT_IDTXT_DEVNAME                   "Einheit:"
 
 // ---------------- dialog resource strings for selection dialog
 
@@ -263,6 +273,9 @@
                                             "\015\015"
 #define IDT_IDSTR_IPCONFLICT2               "DrÅcken Sie Ja, um die Schnittstelle lan%u zu deaktivieren, Nein, um die " \
                                             "Konfiguration der Schnittstelle der Wireless LAN-Einheit zu annullieren."
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Fehler:\015" \
+                                            "Die %s Konfiguration fÅr das Verbindungsprofil '%s' " \
+                                            "wird nicht vom GerÑt '%s' unterstÅtzt"
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.147 2006-09-21 19:54:36 cla Exp $
+* $Id: client.c,v 1.148 2006-09-27 20:15:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,6 +45,7 @@
 #include <common.h>
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+
 
 // --------------------------------------------------------------------------
 
@@ -86,10 +87,53 @@ static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
 
 static   CHAR           szIpConflict1[ 256];
 static   CHAR           szIpConflict2[ 256];
+static   CHAR           szEncNotSupported[ 256];
 static   CHAR           szHotspotPrfName[ 32];
 
 // WEP mode
 static   PSZ            apszEncryptionMode[] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+typedef struct _ERRORDLGDATA {
+  HPOINTER       hptrSysIcon;
+  PSZ            pszProfileName;
+  PSZ            pszEncryptionMode;
+  PSZ            pszDriverTitle;
+} ERRORDLGDATA, *PERRORDLGDATA;
+
+MRESULT EXPENTRY _errorDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+switch (msg)
+   {
+
+   case WM_INITDLG:
+      {
+               PERRORDLGDATA  pedd = (PERRORDLGDATA) mp2;
+
+      // center window
+      WtkCenterWindow( hwnd, HWND_DESKTOP, WTK_CENTERWINDOW_BOTH);
+
+      // set sysmenu icon
+      WinSendMsg( hwnd, WM_SETICON, (MPARAM) pedd->hptrSysIcon, 0L);
+
+      // set icon handle
+      SETICONHANDLE( hwnd, IDICO_XWLAN,
+                     WinQuerySysPointer( HWND_DESKTOP, SPTR_ICONERROR, FALSE));
+
+      // set text values
+      SETTEXTVALUE( hwnd, IDENT_CONPROFILE, pedd->pszProfileName);
+      SETTEXTVALUE( hwnd, IDENT_ENCTYPE,    pedd->pszEncryptionMode);
+      SETTEXTVALUE( hwnd, IDENT_DEVNAME,    pedd->pszDriverTitle);
+
+      return (MRESULT) FALSE;
+      }
+      break; // case WM_INITDLG:
+
+   } // switch(msg)
+
+return WinDefDlgProc(hwnd,msg,mp1,mp2);
+}
 
 // --------------------------------------------------------------------------
 
@@ -213,6 +257,7 @@ static VOID _loadStrings( HMODULE hmodResource)
 {
 LOADSTRING( hmodResource, IDSTR_IPCONFLICT, szIpConflict1);
 LOADSTRING( hmodResource, IDSTR_IPCONFLICT2, szIpConflict2);
+LOADSTRING( hmodResource, IDSTR_ENCNOTSUPPORTED, szEncNotSupported);
 LOADSTRING( hmodResource, IDSTR_HOTSPOT_PRFNAME, szHotspotPrfName);
 }
 
@@ -981,6 +1026,12 @@ static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName, PSZ pszNew
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         BOOL           fNewProfileGiven;
+         BOOL           fEncryptionSupported;
+         ULONG          ulEncryptionResId;
+
          PROFILEDATA    pdTmp;
 
 do
@@ -989,24 +1040,75 @@ do
    if (!pcd)
       break;
 
-   // if a new profile is given, unconfigure the current IP interface first
-   if ((pszNewProfileName) && (*pszNewProfileName))
-      _unconfigureWifiInterface( pcd, FALSE, FALSE);
-
    // if no new profile given, just reload the current one
    // for this pszNewProfileName must be NULL!
    // emtpy string represents the built.in "hotspot" profile
-   if (!pszNewProfileName)
+   if (pszNewProfileName)
+      fNewProfileGiven = TRUE;
+   else
       pszNewProfileName = pcd->pd.szProfileName;
-
-   // store flag - is any profile selected ?
-   pcd->fProfileSelectedByUser = (pcd->pd.szProfileName[ 0] != 0);
 
    // load the profile
    rc = LoadProfile( pszNewProfileName, &pdTmp);
    DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pszNewProfileName,  rc));
    if (rc != NO_ERROR)
       break;
+
+   // check if requested encryption is supported
+   if (pdTmp.ed.usEncType)
+      {
+      switch (pdTmp.ed.usEncType)
+         {
+         case WLAN_ENC_WEP64:    ulEncryptionResId = IDSTR_WEPMODE_WEP64;    break;
+         case WLAN_ENC_WEP128:   ulEncryptionResId = IDSTR_WEPMODE_WEP128;   break;
+         case WLAN_ENC_WPA_PSK:  ulEncryptionResId = IDSTR_WEPMODE_WPA_PSK;  break;
+         case WLAN_ENC_WPA2_PSK: ulEncryptionResId = IDSTR_WEPMODE_WPA2_PSK; break;
+         }
+      switch (pdTmp.ed.usEncType)
+         {
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128:
+            fEncryptionSupported = pcd->fWepSupported;
+            break;
+   
+         case WLAN_ENC_WPA_PSK:
+         case WLAN_ENC_WPA2_PSK:
+            fEncryptionSupported = pcd->fWpaSupported;
+            break;
+   
+         default:
+            fEncryptionSupported = FALSE;
+            break;
+         }
+   
+      if (!fEncryptionSupported)
+         {
+                  CHAR           szEncryptionMode[ 64];
+                  ERRORDLGDATA   edd;
+   
+         // determine encryption mode
+         LOADSTRING( pcd->hmodResource, ulEncryptionResId, szEncryptionMode);
+   
+         memset( &edd, 0, sizeof( edd));
+         edd.hptrSysIcon       = pcd->hptrSysIcon;
+         edd.pszEncryptionMode = szEncryptionMode;
+         edd.pszDriverTitle    = _getDriverTitleFromName( pcd->pdl, pcd->pd.szDriverName);
+         edd.pszProfileName    = pszNewProfileName;
+   
+         WinDlgBox( HWND_DESKTOP, pcd->hwnd, _errorDlgProc,
+                    pcd->hmodResource, IDDLG_ERROR_ENCNOTSUPPORTED, &edd);
+         break;
+         }
+
+      } // if (pdTmp.ed.usEncType)
+
+   // if a new profile is given, unconfigure the current IP interface first
+   if (fNewProfileGiven)
+      _unconfigureWifiInterface( pcd, FALSE, FALSE);
+
+   // store flag - is any profile selected ?
+   pcd->fProfileSelectedByUser = (pcd->pd.szProfileName[ 0] != 0);
+
 
    // patch in requested SSID, if given
    if (pszNewSSID)
@@ -1034,7 +1136,8 @@ do
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
-                             (pcd->fEncryptionSupported) ? &pdTmp.ed : NULL);
+                             ((pcd->fWepSupported) || (pcd->fWpaSupported))
+                                ? &pdTmp.ed : NULL);
    DPRINTF_ACTIVATION(( "%s WLanSetupConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
@@ -1043,10 +1146,14 @@ do
    ScanStoreNetworkInformation( pcd->hfileDriver);
 
    // store current encryption settings in client data
-   if (pcd->fEncryptionSupported)
+   if (pcd->fWepSupported)
       {
       pcd->usEncType     = pdTmp.ed.usEncType;
       pcd->usTransmitKey = pdTmp.ed.keydata.wep.usTransmitKey;
+      }
+   else if (pcd->fWpaSupported)
+      {
+      pcd->usEncType     = pdTmp.ed.usEncType;
       }
    else
       {
@@ -1309,10 +1416,11 @@ if (pcd)
    {
    WLanGetDriverInfo( pcd->hfileDriver, &drd );
    pcd->fRadioControlable    = ((drd.ulCapabilities & WLAN_CAP_RADIO_CONTROL) != 0);
-   pcd->fEncryptionSupported = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
+   pcd->fWepSupported        = ((drd.ulCapabilities & WLAN_CAP_WEP) != 0);
+   pcd->fWpaSupported        = ((drd.ulCapabilities & WLAN_CAP_WPA) != 0);
    pcd->fScanSupported       = ((drd.ulCapabilities & WLAN_CAP_SCAN) != 0);
    pcd->fMultipleNetworks    = ((drd.ulCapabilities & WLAN_CAP_MULTNETWORKS) != 0);
-   pcd->ulDriverId = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
+   pcd->ulDriverId           = _getDriverId( pcd->pd.szDriverName, drd.usMajorRev, drd.usMinorRev);
    }
 return;
 }

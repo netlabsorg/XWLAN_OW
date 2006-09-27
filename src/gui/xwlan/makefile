@@ -8,7 +8,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.12 2006-09-24 17:42:47 cla Exp $
+# $Id: makefile,v 1.13 2006-09-27 20:15:32 cla Exp $
 #
 # ===========================================================================
 #
@@ -160,7 +160,7 @@ NLSFILE=$(CMPDIR)\commonnls.rch
 $(BINDIR)\$(STEM).dll: $(LIBS) $(OBJS) $(RES) $(DEF) $(PMPRINTF)
 
 $(RES): $(STEM).rc \
-        ..\common\common.rc ..\common\common.rch \
+        ..\common\common.rc ..\common\common.rch ..\common\common.dlg \
         ..\common\common.men ..\common\bmp\*.bmp ..\common\ico\*.ico \
         ..\common\selectdlg.dlg ..\common\selectdlg.rch ..\common\selectdlg.rc \
         ..\common\propertiesdlg.dlg ..\common\propertiesdlg.rch ..\common\propertiesdlg.rc \

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.59 2006-09-13 21:33:39 cla Exp $
+* $Id: commoneng.rch,v 1.60 2006-09-27 20:15:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -76,6 +76,16 @@
                                             "mouse button, after closing this dialog."
 #define IDT_IDTXT_WELCOME3                  "Press the button 'Details' to get more information about  "   \
                                             "the standalone version of the " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Error: the selected connection profile could not be " \
+                                            "loaded, as the configured encryption is not supported " \
+                                            "for this device:"
+#define IDT_IDTXT_CONPROFILE                "Connection profile:"
+#define IDT_IDTXT_ENCTYPE                   "Encryption:"
+#define IDT_IDTXT_DEVNAME                   "Device:"
 
 // ---------------- dialog resource strings for selection dialog
 
@@ -261,6 +271,9 @@
                                             "\015\015"
 #define IDT_IDSTR_IPCONFLICT2               "Press Yes to disable interface lan%u, No to annul the configuration of " \
                                             "the interface of the Wireless LAN device"
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Error:\015" \
+                                            "%s configured for connection profile '%s' " \
+                                            "is not supported by device '%s'"
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"

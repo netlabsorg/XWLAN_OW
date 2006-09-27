@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rc,v 1.15 2005-12-11 00:00:38 cla Exp $
+* $Id: common.rc,v 1.16 2006-09-27 20:15:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,12 +45,14 @@ BEGIN
 
   IDSTR_IPCONFLICT               IDT_IDSTR_IPCONFLICT
   IDSTR_IPCONFLICT2              IDT_IDSTR_IPCONFLICT2
+  IDSTR_ENCNOTSUPPORTED          IDT_IDSTR_ENCNOTSUPPORTED
 
   IDSTR_HOTSPOT_PRFNAME          IDT_IDSTR_HOTSPOT_PRFNAME
 END
 
 
 rcinclude common.men
+rcinclude common.dlg
 
 rcinclude selectdlg.rc
 rcinclude propertiesdlg.rc

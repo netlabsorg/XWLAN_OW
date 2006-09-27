@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.6 2006-09-25 20:14:16 cla Exp $
+* $Id: commonsve.rch,v 1.7 2006-09-27 20:15:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -76,6 +76,17 @@
                                             "musknappen, efter att ha st„ngt denna dialog."
 #define IDT_IDTXT_WELCOME3                  "Tryck p† knappen 'Detaljer' f”r att f† mer information om "   \
                                             "den frist†ende versionen av " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+// ### TODO (remove this comment line after translation)
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Error: the selected connection profile could not be " \
+                                            "loaded, as the configured encryption is not supported " \
+                                            "for this device:"
+#define IDT_IDTXT_CONPROFILE                "Connection profile:"
+#define IDT_IDTXT_ENCTYPE                   "Encryption:"
+#define IDT_IDTXT_DEVNAME                   "Device:"
 
 // ---------------- dialog resource strings for selection dialog
 
@@ -261,6 +272,10 @@
                                             "\015\015"
 #define IDT_IDSTR_IPCONFLICT2               "Tryck Ja f”r att deaktivera interface lan%u, Nej f”r att annulera konfigurationen " \
                                             "av interface hos Wireless LAN device"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Error:\015" \
+                                            "%s configured for connection profile '%s' " \
+                                            "is not supported by device '%s'"
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"

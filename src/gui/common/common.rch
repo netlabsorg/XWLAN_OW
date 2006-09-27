@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.32 2005-12-11 00:00:38 cla Exp $
+* $Id: common.rch,v 1.33 2006-09-27 20:15:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -110,6 +110,17 @@
 #define IDMEN_RANGE_DEVICE_START       0x9000
 #define IDMEN_RANGE_DEVICE_END         0x900F
 
+// --- #DLGID dialog IDs for profiledlg.rch: 0x1000 - 0x1FFF
+
+#define IDDLG_ERROR_ENCNOTSUPPORTED    0x1000
+#define IDTXT_ENCNOTSUPP               0x1001
+#define IDTXT_CONPROFILE               0x1002
+#define IDENT_CONPROFILE               0x1003
+#define IDTXT_ENCTYPE                  0x1004
+#define IDENT_ENCTYPE                  0x1005
+#define IDTXT_DEVNAME                  0x1006
+#define IDENT_DEVNAME                  0x1007
+
 // --- #STRID string IDs for common.rch: 0x4000 - 0x40FF
 
 #define IDSTR_HELPTITLE                0x4010
@@ -117,6 +128,7 @@
 
 #define IDSTR_IPCONFLICT               0x4020
 #define IDSTR_IPCONFLICT2              0x4021
+#define IDSTR_ENCNOTSUPPORTED          0x4022
 
 #define IDSTR_HOTSPOT_PRFNAME          0x4030
 
