@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.57 2006-09-24 22:14:57 cla Exp $
+* $Id: genmac.c,v 1.58 2006-09-27 20:13:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -871,6 +871,7 @@ APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA p
          APIRET         rc = NO_ERROR;
          ULONG          i;
          BOOL           fSkipSetupForWPA = FALSE;
+         BOOL           fEncryptionValid;
 
          ULONG          ulIpInterface;
          ULONG          ulMode;
@@ -939,13 +940,17 @@ do
       switch (ped->usEncType)
          {
          default:
+            fEncryptionValid = FALSE;
+
          case WLAN_ENC_DISABLED:
+            fEncryptionValid = TRUE;
             ulEncryptionMode = Ndis802_11EncryptionDisabled;
             ulPrivacyFilter  = Ndis802_11PrivFilterAcceptAll;
             break;
 
          case WLAN_ENC_WEP64:
          case WLAN_ENC_WEP128:
+            fEncryptionValid = TRUE;
             ulEncryptionMode = Ndis802_11Encryption1Enabled;
 
             switch (ped->usExcludeUnencrypted)
@@ -963,6 +968,8 @@ do
 
          case WLAN_ENC_WPA_PSK:
          case WLAN_ENC_WPA2_PSK:
+
+            fEncryptionValid = TRUE;
 
             // skip all following code
             fSkipSetupForWPA = TRUE;
@@ -983,7 +990,13 @@ do
                break;
 
             break;
-         }
+         } // switch (ped->usEncType)
+
+         if (!fEncryptionValid)
+            {
+            rc = ERROR_INVALID_FUNCTION;
+            break;
+            }
       }
    else
       {
