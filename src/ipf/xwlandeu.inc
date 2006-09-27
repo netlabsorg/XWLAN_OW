@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.135 2006-09-25 19:40:57 cla Exp $
+.. $Id: xwlandeu.inc,v 1.136 2006-09-27 20:40:36 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -734,7 +734,8 @@ legt die Sicherheitseigenschaften fest:
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
-= dies lгst die Einheit alle Daten mit WPA verschl《seln, hierzu wird die RC4 
+= dies lгst ein [.IDPNL_PREREQUISITES GenMac]-kompatibles Wireless LAN-Gerд
+  alle Daten mit WPA verschl《seln, hierzu wird die RC4 
   Datenstromverschl《selung verwendet.
   Mit dem Preshared Key (Schl《sel) wird ein Hauptschl《sel errechnet. 
   Dieser wird mit mit dem TKIP-Protokoll dazu verwendet, Arbeitsschl《sel zu errechnen, 
@@ -744,7 +745,8 @@ legt die Sicherheitseigenschaften fest:
   WPA2-Verschl《selung verf“bar ist.
   Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
-= dies lгst die Einheit alle Daten mit WPA2 verschl《seln, hierzu wird die AES-
+= dies lгst ein [.IDPNL_PREREQUISITES GenMac]-kompatibles Wireless LAN-Gerд
+  alle Daten mit WPA2 verschl《seln, hierzu wird die AES-
   Blockverschl《selung verwendet.
   Mit dem Preshared Key (Schl《sel) wird ein Hauptschl《sel errechnet. 
   Dieser wird mit mit dem CCMP-Protokoll dazu verwendet, Arbeitsschl《sel zu errechnen, 

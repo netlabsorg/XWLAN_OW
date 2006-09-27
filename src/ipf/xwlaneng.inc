@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.143 2006-09-25 19:41:01 cla Exp $
+.. $Id: xwlaneng.inc,v 1.144 2006-09-27 20:40:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -708,14 +708,16 @@ determines the security properties:
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
-= this lets the device encrypt all data with WPA, using the RC4 stream cipher. 
+= this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
+  encrypt all data with WPA, using the RC4 stream cipher.
   The preshared key is used to calculate a master key. This is used by the TKIP protocol
   to create working keys, which are changed after a given amount of time.
 .
   Select this option for all private Wireless LANs, if no WPA2 encryption is available.
   For more details read the section [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
-= this lets the device encrypt all data with WPA2, using the more secure AES block cipher.
+= this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
+  encrypt all data with WPA2, using the more secure AES block cipher.
   The preshared key is used to calculate a master key. This is used by the CCMP protocol
   to create working keys, which are changed after a given amount of time.
   Select this option for all private Wireless LANs, wherever WPA2 is available, as it is the

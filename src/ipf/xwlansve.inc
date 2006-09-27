@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.13 2006-09-25 20:11:51 cla Exp $
+.. $Id: xwlansve.inc,v 1.14 2006-09-27 20:40:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -708,6 +708,8 @@ V„lj detta
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
+.. ### TODO (remove this comment line after translation)
+.. = this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
 = Detta l†ter devicet kryptera allt data med WPA, anv„ndande RC4 stream cipher.
   Den tilldelade nyckeln anv„nds f”r att ber„kna en masternyckel. Detta anv„nds av TKIP protokollet
   f”r att skapa arbetande nycklar, vilka „ndras efter en given tidsm„ngd.
@@ -715,6 +717,8 @@ V„lj detta
   V„lj detta alternativ f”r alla Wireless LAN, om ingen WPA2 kryptering „r tillg„nglig.
   F”r mer detaljer l„s sektionen [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
+.. ### TODO (remove this comment line after translation)
+.. = this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
 = detta l†ter devicet kryptera alla data med WPA2, anv„ndande den s„krare AES block cipher.
   Den tilldelade nyckeln anv„nds f”r att ber„kna en masternyckel. Detta anv„nds av CCMP protokollet
   f”r att skapa arbetande nycklar, vilka „ndras efter en given tidsm„ngd.
