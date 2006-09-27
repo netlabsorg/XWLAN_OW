@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.144 2006-09-27 20:40:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.145 2006-09-27 20:44:24 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1767,7 +1767,8 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
-- WPA- and WPA2 encryption is now supported
+- WPA- and WPA2 encryption is now supported for [.IDPNL_PREREQUISITES GenMac]
+  compatible Wireless LAN devices
 - the TCP/IP interface of the WLAN device is now unconfigured on startup
   when radio is being disabled automatically on startup and the TCP/IP 
   interface is configured at that point of time

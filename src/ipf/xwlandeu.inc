@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.136 2006-09-27 20:40:36 cla Exp $
+.. $Id: xwlandeu.inc,v 1.137 2006-09-27 20:44:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1856,7 +1856,8 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .
 _*Neu:*_
 .ul
-- WPA- und WPA2 Verschlsselung wird nunmehr untersttzt
+- WPA- und WPA2 Verschlsselung wird nunmehr fr
+  [.IDPNL_PREREQUISITES GenMac]-kompatible Wireless LAN-Ger„te untersttzt
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird beim Start dekonfiguriert, wenn
   der Funk beim Start automatisch ausgeschaltet wird, und zu diesem Zeitpunkt
   diese TCP/IP-Schnittstelle konfiguriert ist

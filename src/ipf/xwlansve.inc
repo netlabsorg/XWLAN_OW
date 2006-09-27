@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.14 2006-09-27 20:40:40 cla Exp $
+.. $Id: xwlansve.inc,v 1.15 2006-09-27 20:44:26 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1771,6 +1771,8 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 _*Nytt:*_
 .ul
 - WPA- och WPA2 kryptering har nu st”d
+.. ### TODO (remove this comment line after translation)
+  for [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN devices
 - TCP/IP interfacet hos WLAN device „r nu okonfigurerat vid starten
   n„r radion „r deaktiverad automatiskt vid starten och TCP/IP
   interfacet „r konfigurerat vid den tidpunkten
