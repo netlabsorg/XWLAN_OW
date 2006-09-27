@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.148 2006-09-27 20:15:28 cla Exp $
+* $Id: client.c,v 1.149 2006-09-27 21:57:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -1043,9 +1043,8 @@ do
    // if no new profile given, just reload the current one
    // for this pszNewProfileName must be NULL!
    // emtpy string represents the built.in "hotspot" profile
-   if (pszNewProfileName)
-      fNewProfileGiven = TRUE;
-   else
+   fNewProfileGiven  = (pszNewProfileName != NULL);
+   if (!pszNewProfileName)
       pszNewProfileName = pcd->pd.szProfileName;
 
    // load the profile
