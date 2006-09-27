@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genprism.c,v 1.14 2006-02-05 17:05:19 cla Exp $
+* $Id: genprism.c,v 1.15 2006-09-27 20:05:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -412,7 +412,7 @@ return _getDriverData( hfileDriver, psd, sizeof( SIGNALDATA), CAT_ORINOCO, FNC_G
 APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
 {
          APIRET         rc = NO_ERROR;
-
+         BOOL           fEncryptionSupported;
 do
    {
    // setup connection data
@@ -424,6 +424,18 @@ do
    // encrpytion requested ?
    if (ped)
       {
+      switch (ped->usEncType)
+         {
+         case WLAN_ENC_WEP64:
+         case WLAN_ENC_WEP128: fEncryptionSupported = TRUE;  break;
+         default:              fEncryptionSupported = FALSE; break; 
+         }
+      if (!fEncryptionSupported)
+         {
+         rc = ERROR_INVALID_FUNCTION;
+         break;
+         }
+
       // overwrite some required values
       ped->usAuthType           = 2;
       ped->usExcludeUnencrypted = 1;
