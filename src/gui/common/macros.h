@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: macros.h,v 1.3 2005-01-23 15:21:22 cla Exp $
+* $Id: macros.h,v 1.4 2006-09-27 20:14:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -158,6 +158,10 @@
 
 // resource macros
 #define LOADSTRING(h,i,s)                   WinLoadString( CURRENTHAB, h, i, sizeof( s), s)
+
+// static control macros
+#define SETICONHANDLE(h,i,ph)               ((BOOL)     WinSendDlgItemMsg( hwnd, i, SM_SETHANDLE, MPFROMLONG( ph), 0))
+#define QUERYICONHANDLE(h,i,ph)             ((HPOINTER) WinSendDlgItemMsg( hwnd, i, SM_QUERYHANDLE, 0, 0))
 
 #endif //MACROS_H
 
