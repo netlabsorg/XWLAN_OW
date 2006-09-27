@@ -1,9 +1,9 @@
-(v2.99) XWLAN - XCenter WLAN monitor
+(v3.00) XWLAN - XCenter WLAN monitor
 This XCenter widget allows to monitor the
 status of your wireless LAN devices,
 providing connection profile support,
-automatic connection scan on startup and
-key generation, profile im+export and more.
+automatic connection scan on startup, key
+generation, WEP and WPA/WPA2 encryption.
 Available as XCenter Widget and standalone
 program, Wireless LAN hardware & driver req.
 English, german and swedish NLS.
