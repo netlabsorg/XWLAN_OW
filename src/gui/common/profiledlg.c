@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.23 2006-09-13 21:33:28 cla Exp $
+* $Id: profiledlg.c,v 1.24 2006-09-27 17:33:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,10 +56,10 @@ static   ULONG          aulNetworkTypeStrId[] = { IDSTR_NETWORK_ANY, IDSTR_NETWO
 static   PSZ            apszNetworkType[ NETWORKTYPE_COUNT];
 
 // WEP mode (keep this order !!!)
-static   ULONG          aulWepModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128,
+static   ULONG          aulEncModeStrId[] = {IDSTR_WEPMODE_DISABLED, IDSTR_WEPMODE_WEP64, IDSTR_WEPMODE_WEP128,
                                              IDSTR_WEPMODE_WPA_PSK, IDSTR_WEPMODE_WPA2_PSK};
-#define WEPMODE_COUNT (sizeof( aulWepModeStrId) / sizeof( ULONG))
-static   PSZ            apszWepMode[ WEPMODE_COUNT];
+#define ENCMODE_COUNT (sizeof( aulEncModeStrId) / sizeof( ULONG))
+static   PSZ            apszEncMode[ ENCMODE_COUNT];
 
 // MTU types (keep this order !!!)
 static   ULONG          aulMTUTypeStrId[] = { IDSTR_MTUTYPE_ETHERNETMAX, IDSTR_MTUTYPE_DSL, IDSTR_MTUTYPE_USERDEFINED};
@@ -517,7 +517,7 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGECONNECTION:
       // load strings
       _loadStrings( ppdd->hmodResource, STATIONMODE_COUNT, apszStationMode, aulStationModeStrId);
-      _loadStrings( ppdd->hmodResource, WEPMODE_COUNT,     apszWepMode,     aulWepModeStrId);
+      _loadStrings( ppdd->hmodResource, ENCMODE_COUNT,     apszEncMode,     aulEncModeStrId);
 
       // setup profile name entryfield
       SETTEXTLIMITA( hwnd, IDENT_NAME, PROFILE_NAME_MAXLEN);
@@ -554,7 +554,7 @@ switch (ulWindowId)
 
    case IDDLG_PROFILE_PAGESECURITY:
       // setup combobox for WEP modes and execute control code
-      _setupListbox( hwnd, IDCBX_WEP, apszWepMode, WEPMODE_COUNT);
+      _setupListbox( hwnd, IDCBX_WEP, apszEncMode, ENCMODE_COUNT);
 
       // setup combobox for transmission key
       DLGINITSPIN( hwnd, IDSPB_TXKEY, WLAN_KEY_COUNT, 1);
