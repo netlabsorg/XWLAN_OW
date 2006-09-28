@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.5 2006-09-24 17:43:33 cla Exp $
+* $Id: wpacli.c,v 1.6 2006-09-28 21:18:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -386,15 +386,61 @@ return pidResult;
 
 // --------------------------------------------------------------------------
 
+static APIRET _launchSupplicant( PSZ pszParms, PPID ppid, BOOL fDebug)
+{
+         APIRET         rc = NO_ERROR;
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         CHAR           szExecutable[ _MAX_PATH];
+         CHAR           szError[ 32];
+
+do
+   {
+   // determine DIM executable path - we load supplicant from that
+   rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
+   if (rc != NO_ERROR)
+      break;
+   strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
+
+   // prepare STARTDATA
+   memset( &stdata, 0, sizeof( stdata));
+   stdata.Length        = sizeof( stdata);
+   stdata.PgmTitle      = __PROGNAME__ " - WPA supplicant";
+   stdata.PgmName       = szExecutable;
+   stdata.PgmInputs     = pszParms;
+   stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
+   stdata.PgmControl    = (fDebug) ? SSF_CONTROL_MAXIMIZE : SSF_CONTROL_INVISIBLE;
+   stdata.ObjectBuffer  = szError;
+   stdata.ObjectBuffLen = sizeof( szError);
+   memset( szError, 0, sizeof( szError)); 
+
+   // launch session
+   rc = DosStartSession( &stdata, &ulSession, ppid);
+
+   // session may be started in background with no problems
+   // ignore error
+   if (rc == ERROR_SMG_START_IN_BACKGROUND)
+      rc = NO_ERROR;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WpaCliTestSupplicant( VOID)
+{
+         PID            pid;
+// check if supplicant can be launched
+return _launchSupplicant( NULL, &pid, FALSE);
+}
+
+// --------------------------------------------------------------------------
+
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface)
 {
          APIRET         rc = NO_ERROR;
-
-         STARTDATA      stdata;
-         ULONG          ulSession;
-         RESULTCODES    resultcodes;
-
-         CHAR           szExecutable[ _MAX_PATH];
          CHAR           szParms[ 2 * _MAX_PATH];
 
 do
@@ -410,34 +456,13 @@ do
       // check if we need debug output
       READINITVALUE( "Debug_WPASupplicant", fDebug);
 
-      // determine DIM executable path - we load supplicant from that
-      rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
-      if (rc != NO_ERROR)
-         break;
-      strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
-   
-
       // assemble parameters
       sprintf( szParms, " -i lan%u -C dummy", ulIpInterface);
       if (!fDebug)
          strcat( szParms, " -B"); // normally run supplicant in background
 
-      // launch supplicant STARTDATA
-      memset( &stdata, 0, sizeof( stdata));
-      stdata.Length     = sizeof( stdata);
-      stdata.PgmTitle   = __PROGNAME__ " - WPA supplicant";
-      stdata.PgmName    = szExecutable;
-      stdata.PgmInputs  = szParms;
-//    stdata.Related    = SSF_RELATED_CHILD;
-      stdata.InheritOpt = SSF_INHERTOPT_SHELL;
-      stdata.PgmControl = (fDebug) ? SSF_CONTROL_MAXIMIZE : SSF_CONTROL_INVISIBLE;
-      rc = DosStartSession( &stdata, &ulSession, &pidWpaSuplicant);
-
-      // session may be started in background with no problems
-      // ignore error
-      if (rc == ERROR_SMG_START_IN_BACKGROUND)
-         rc = NO_ERROR;
-   
+      // start session
+      rc = _launchSupplicant( szParms, &pidWpaSuplicant, fDebug);
       if (rc != NO_ERROR)
          break;
       // give up some time
@@ -451,7 +476,6 @@ do
    } while (FALSE);
 
 return rc;
-
 }
 
 // --------------------------------------------------------------------------

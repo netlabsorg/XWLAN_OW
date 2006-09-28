@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.3 2006-09-24 22:14:59 cla Exp $
+* $Id: wpacli.h,v 1.4 2006-09-28 21:18:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -27,6 +27,7 @@
 #include <drvapi.h>
 
 /* prototypes */
+APIRET WpaCliTestSupplicant( VOID);
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface);
 APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
 
