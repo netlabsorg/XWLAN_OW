@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.58 2006-09-27 20:13:20 cla Exp $
+* $Id: genmac.c,v 1.59 2006-09-28 21:21:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -697,9 +697,9 @@ return hfile;
 APIRET _Export APIENTRY DimGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
 {
          APIRET         rc = NO_ERROR;
+
          ULONG          ulVersion;
          ULONG          ulPowerMode;
-
          ULONG          aulNetworkTypeData[ 64];
          PNDIS_802_11_NETWORK_TYPE_LIST pntl;
 
@@ -731,21 +731,7 @@ do
 
    // for newer driver expect WPA capabilities
    if (ulVersion >= __WPA_GENMAC_MINVERSION__)
-      {
-            CHAR           szError[ 20];
-            HMODULE        hmod = NULLHANDLE;
-
-      // check for runtime DLL required by WPA supplicant
-      // (defined in config\project.h)
-      rc = DosLoadModule( szError, sizeof( szError), 
-                          __WPA_REQUIRED_LIBC_DLLNAME__, &hmod);
-
-      if (rc == NO_ERROR)
-         {
-         pdrd->ulCapabilities |=  WLAN_CAP_WPA;
-         DosFreeModule( hmod);
-         }
-      }
+      pdrd->ulCapabilities |=  WLAN_CAP_WPA;
 
    // add flags for capabilities implemented by genmac.dim
    pdrd->ulCapabilities |= WLAN_CAP_RADIO_CONTROL;
