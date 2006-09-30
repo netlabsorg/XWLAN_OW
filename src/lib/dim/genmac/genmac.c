@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.60 2006-09-30 15:49:15 cla Exp $
+* $Id: genmac.c,v 1.61 2006-09-30 23:30:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,6 +24,7 @@
 
 #define COMPILE_FAKEDRIVERNAME            0
 #define COMPILE_FAKEDRIVERVERSION         0
+#define COMPILE_LOGLEVELDETAILS           0
 
 #pragma strings(readonly)
 
@@ -419,26 +420,29 @@ return rc;
 
 static USHORT _getQualityFromLevel( LONG lSignalLevel)
 {
+         USHORT         usQuality;
 
-#if 0
-// old calculation scheme
-// add 200 to have positive numbers
-// range in:  ------------------
-//            -200           -10
-// range out:                     ---------------------
-//                                0                 190
-lSignalLevel += 200;
 
-// scale to range between WLAN_QUAL_MINLEVEL (0) and WLAN_QUAL_MAXLEVEL (60)
-// don't scale to 190, but only to 180, this seems to be more accurate
-// range in:    0           95              180
-// range out:   0           30               60
-return lSignalLevel * WLAN_QUAL_MAXLEVEL / 180;
+// Min/Max calculation with -95 dbm (minimum) to -35 dbm (maximum) 
+// s = -35 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
+// s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 60  =  0   XWLAN   0%
+
+// --- this is the complete formula
+// usQuality = (lSignalLevel + 95)  * WLAN_QUAL_MAXLEVEL / 60;
+
+// -- for WLAN_QUAL_MAXLEVEL == 60 the following is valid as well:
+   usQuality = (lSignalLevel + 95);
+
+#if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
+{
+printf( "XWLAN.GENMAC level %ld dBm +95=%u (%u%%)\n",
+        lSignalLevel,
+        (ULONG) usQuality, 
+        (ULONG) usQuality * 100 / WLAN_QUAL_MAXLEVEL);
+}
 #endif
 
-// new calculation scheme
-// assume a pohysical receive limit of -95 dbm
-return (lSignalLevel + 95) * 100 / WLAN_QUAL_MAXLEVEL;
+return usQuality;
 }
 
 // ##########################################################################
