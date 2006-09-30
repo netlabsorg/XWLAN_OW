@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.16 2006-09-27 22:20:10 cla Exp $
+.. $Id: xwlansve.inc,v 1.17 2006-09-30 15:49:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1790,6 +1790,9 @@ _*ètgÑrdat:*_
 .ul
 - TCP/IP interfacet hos WLAN devicet blir nu riktigt Üterskapat fîr statisk
   konfiguration nÑr radion Üteraktiveras
+.. ### TODO (remove this comment line after translation)
+- the calculation scheme of signal strength in percent 
+  in the GenMac Driver Interface Module (DIM) has been corrected
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -2278,6 +2281,9 @@ ErkÑnnande gÜr till:
 - [http://hostap.epitest.fi WPA Supplicant]
 .el
 - Jonas Buys fîr produkttestning av [=TITLE]
+.. ### TODO (remove this comment line after translation)
+- Robert Lalla for help in correcting the calculation scheme
+  of signal strength in percent in the GenMac Driver Interface Module (DIM)
 
 .. ----------------------------------------
 .3 ErkÑnnanden till îversÑttare

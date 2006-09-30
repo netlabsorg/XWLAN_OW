@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.138 2006-09-27 22:20:05 cla Exp $
+.. $Id: xwlandeu.inc,v 1.139 2006-09-30 15:49:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1875,6 +1875,8 @@ _*Behobene Fehler:*_
 .ul
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird nun auch fÅr statische Konfiguration
   korrekt wieder aktiviert, wenn der Funk wieder eingeschaltet wird
+- Die Berechnung der gemeldeten SignalstÑrke in Prozent im 
+  im GenMac Driver Interface Module (DIM) wurde korrigiert.
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -2390,6 +2392,8 @@ Danksagungen gehen an:
   - [http://hostap.epitest.fi WPA Supplicant]
 .el
 - Jonas Buys fÅr Test des [=TITLE]s
+- Robert Lalla fÅr Hilfe bei der Korrektur der Berechnung der SignalstÑrke
+  im GenMac Driver Interface Module (DIM)
 
 .. ----------------------------------------
 .3 Danksagungen an öbersetzer

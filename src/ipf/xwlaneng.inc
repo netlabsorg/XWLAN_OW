@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.146 2006-09-27 22:20:08 cla Exp $
+.. $Id: xwlaneng.inc,v 1.147 2006-09-30 15:49:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1786,6 +1786,8 @@ _*Fixed:*_
 .ul
 - the TCP/IP interface of the WLAN device is now properly resumed for static
   configuration when radio is reenabled
+- the calculation scheme of signal strength in percent 
+  in the GenMac Driver Interface Module (DIM) has been corrected
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -2274,6 +2276,8 @@ Credits go to:
   - [http://hostap.epitest.fi WPA Supplicant]
 .el
 - Jonas Buys for proof-testing the [=TITLE]
+- Robert Lalla for help in correcting the calculation scheme
+  of signal strength in percent in the GenMac Driver Interface Module (DIM)
 
 .. ----------------------------------------
 .3 Credits to translators

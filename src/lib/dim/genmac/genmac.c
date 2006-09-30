@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.59 2006-09-28 21:21:09 cla Exp $
+* $Id: genmac.c,v 1.60 2006-09-30 15:49:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -419,6 +419,9 @@ return rc;
 
 static USHORT _getQualityFromLevel( LONG lSignalLevel)
 {
+
+#if 0
+// old calculation scheme
 // add 200 to have positive numbers
 // range in:  ------------------
 //            -200           -10
@@ -431,6 +434,11 @@ lSignalLevel += 200;
 // range in:    0           95              180
 // range out:   0           30               60
 return lSignalLevel * WLAN_QUAL_MAXLEVEL / 180;
+#endif
+
+// new calculation scheme
+// assume a pohysical receive limit of -95 dbm
+return (lSignalLevel + 95) * 100 / WLAN_QUAL_MAXLEVEL;
 }
 
 // ##########################################################################
