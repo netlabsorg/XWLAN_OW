@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.19 2006-10-01 19:30:46 cla Exp $
+.. $Id: xwlansve.inc,v 1.20 2006-10-01 19:43:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1791,6 +1791,8 @@ _*ètgÑrdat:*_
 - TCP/IP interfacet hos WLAN devicet blir nu riktigt Üterskapat fîr statisk
   konfiguration nÑr radion Üteraktiveras
 .. ### TODO (remove this comment line after translation)
+- the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
+  is now called after the TCP/IP interface is available
 - the calculation scheme of signal strength in percent 
   in the GenMac Driver Interface Module (DIM) has been corrected
 - when TCP/IP address range conflicts occurr during a

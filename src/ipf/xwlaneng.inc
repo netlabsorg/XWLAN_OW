@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.149 2006-10-01 19:30:44 cla Exp $
+.. $Id: xwlaneng.inc,v 1.150 2006-10-01 19:43:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1786,6 +1786,8 @@ _*Fixed:*_
 .ul
 - the TCP/IP interface of the WLAN device is now properly resumed for static
   configuration when radio is reenabled
+- the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
+  is now called after the TCP/IP interface is available
 - the calculation scheme of signal strength in percent 
   in the GenMac Driver Interface Module (DIM) has been corrected
 - when TCP/IP address range conflicts occurr during a

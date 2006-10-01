@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.141 2006-10-01 19:30:41 cla Exp $
+.. $Id: xwlandeu.inc,v 1.142 2006-10-01 19:43:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1875,6 +1875,8 @@ _*Behobene Fehler:*_
 .ul
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird nun auch fÅr statische Konfiguration
   korrekt wieder aktiviert, wenn der Funk wieder eingeschaltet wird
+- der [.IDPNL_CONFIGURE_SCRIPT Aufruf des Skripts bei Verbindungsaufbau]
+  erfolgt nun erst, nachdem die Wireless TCP/IP-Schnittstelle verfÅgbar ist
 - Die Berechnung der gemeldeten SignalstÑrke in Prozent im 
   im GenMac Driver Interface Module (DIM) wurde korrigiert.
 - Bei Addressbereichskonflikten, die bei
