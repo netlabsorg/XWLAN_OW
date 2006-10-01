@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.19 2006-08-06 16:55:19 cla Exp $
+* $Id: selectdlg.c,v 1.20 2006-10-01 20:35:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -255,12 +255,13 @@ switch(msg)
   
             // create profile here
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon       = psdd->hptrSysIcon;
-            pdd.hmodResource      = psdd->hmodResource;
-            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
-            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary     = psdd->pszInfLibrary;
-            pdd.pszTitleUnnamed   = szUnnamedProfile;
+            pdd.hptrSysIcon          = psdd->hptrSysIcon;
+            pdd.hmodResource         = psdd->hmodResource;
+            pdd.fMultipleNetworks    = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary       = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary        = psdd->pszInfLibrary;
+            pdd.pszTitleUnnamed      = szUnnamedProfile;
+            pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
 
             // load default profile
             LoadProfile( NULL, &pdd.pd);
@@ -331,13 +332,14 @@ switch(msg)
             fIsCurrentProfile = (!strcmp( psdd->szProfileName, szProfileName));
 
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon       = psdd->hptrSysIcon;
-            pdd.hmodResource      = psdd->hmodResource;
+            pdd.hptrSysIcon          = psdd->hptrSysIcon;
+            pdd.hmodResource         = psdd->hmodResource;
             strcpy( pdd.szProfileName, szProfileName);
-            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
-            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary     = psdd->pszInfLibrary;
-            pdd.pszTitleUnnamed   = szUnnamedProfile;
+            pdd.fMultipleNetworks    = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary       = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary        = psdd->pszInfLibrary;
+            pdd.pszTitleUnnamed      = szUnnamedProfile;
+            pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);

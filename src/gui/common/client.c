@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.150 2006-10-01 14:10:42 cla Exp $
+* $Id: client.c,v 1.151 2006-10-01 20:35:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -1877,6 +1877,11 @@ do
    // driver coes not provide the binding information
    ulDriverCount = _queryAvailableDrivers( pcd);
 
+   // query capability bits of all available drivers
+   // so that we know if at least one driver supports
+   // WEP or WPA encryption
+   WLanQueryGlobalCapabilities( &pcd->ulGlobalCapabilities);
+
    // get exclusive access to profiles
    // do that before exiting on "no driver" error
    // so that also here the user is aware of having
@@ -2660,10 +2665,11 @@ switch (ulCommandId)
 
       memset( &sdd, 0, sizeof( sdd));
       strcpy( sdd.szProfileName, pcd->pd.szProfileName);
-      sdd.hmodResource      = pcd->hmodResource;
-      sdd.fMultipleNetworks = pcd->fMultipleNetworks;
-      sdd.pszHelpLibrary    = pcd->szHelpLibrary;
-      sdd.hptrSysIcon       = pcd->hptrSysIcon;
+      sdd.hmodResource         = pcd->hmodResource;
+      sdd.fMultipleNetworks    = pcd->fMultipleNetworks;
+      sdd.pszHelpLibrary       = pcd->szHelpLibrary;
+      sdd.hptrSysIcon          = pcd->hptrSysIcon;
+      sdd.ulGlobalCapabilities = pcd->ulGlobalCapabilities;
       strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
       LaunchSelectDialog( hwnd, &sdd);
 

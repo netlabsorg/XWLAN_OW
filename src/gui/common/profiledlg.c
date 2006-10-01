@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.24 2006-09-27 17:33:09 cla Exp $
+* $Id: profiledlg.c,v 1.25 2006-10-01 20:35:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -553,11 +553,27 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGESECURITY:
+      {
+         BOOL           fOfferWPA;
+
+      // check if any driver supports WPA
+      fOfferWPA = ((ppdd->ulGlobalCapabilities & WLAN_CAP_WPA) > 0);
+
+      // if profile is configured to WPA, offer it anyway
+      switch (ppdd->pd.ed.usEncType)
+         {
+         case WLAN_ENC_WPA_PSK:
+         case WLAN_ENC_WPA2_PSK:
+            fOfferWPA = TRUE;
+         }
+
       // setup combobox for WEP modes and execute control code
-      _setupListbox( hwnd, IDCBX_WEP, apszEncMode, ENCMODE_COUNT);
+      _setupListbox( hwnd, IDCBX_WEP, apszEncMode, 
+                     (fOfferWPA) ? ENCMODE_COUNT : ENCMODE_COUNT - 2);
 
       // setup combobox for transmission key
       DLGINITSPIN( hwnd, IDSPB_TXKEY, WLAN_KEY_COUNT, 1);
+      }
       break;
 
    case IDDLG_PROFILE_PAGETCPIP:

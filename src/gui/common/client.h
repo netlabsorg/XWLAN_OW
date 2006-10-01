@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.45 2006-09-27 20:15:30 cla Exp $
+* $Id: client.h,v 1.46 2006-10-01 20:35:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -97,6 +97,7 @@ typedef struct _CLIENTDATA {
          ULONG          ulSignalPercent;
          ULONG          ulTxRate;
          CHAR           szSSID[ WLAN_SSID_MAXLEN + 1];
+         ULONG          ulGlobalCapabilities;
          BOOL           fRadioIsActive;
          BOOL           fScanOnCardInserted;
          ULONG          ulDriverId;
