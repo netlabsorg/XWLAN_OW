@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.149 2006-09-27 21:57:52 cla Exp $
+* $Id: client.c,v 1.150 2006-10-01 14:10:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -2967,6 +2967,11 @@ switch (ulTimerId)
                   ULONG          ulConflictingInterface = pcd->ulConflictingInterface;
                   ULONG          ulResult;
 
+                  ULONG          ulOutdatedInterface;
+                  ULONG          ulRouteCount   = 0;
+                  ULONG          ulRouteDataLen = 0;
+                  PBYTE          pbRouteData    = NULL;
+
          // stop timer for now
          WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH);
 
@@ -2994,14 +2999,37 @@ switch (ulTimerId)
                break;
 
             case TCPIP_CONFLICTRESOLVE_KEEPWLAN:
-               ulResult = MBID_YES;
+               ulResult            = MBID_YES;
+               ulOutdatedInterface = ulConflictingInterface;
                break;
 
             case TCPIP_CONFLICTRESOLVE_KEEPOTHER:
-               ulResult = MBID_NO;
+               ulResult            = MBID_NO;
+               ulOutdatedInterface = pcd->pd.ulIpInterface;
                break;
             }
 
+         // before unconfiguring the outdated interface, backup and then 
+         // remove all routes for it
+         // - first, determine how many routes match the conflicting interface
+         rc = WLanQueryInterfaceRoutes( ulOutdatedInterface, FALSE,
+                                        NULL, &ulRouteDataLen, &ulRouteCount);
+
+         if ((rc == NO_ERROR) && (ulRouteCount))
+            {
+            pbRouteData = malloc( ulRouteDataLen);
+            if (pbRouteData)
+               //  retrieve route data and delete matching routes
+               rc = WLanQueryInterfaceRoutes( ulOutdatedInterface, TRUE,
+                                              pbRouteData, &ulRouteDataLen, &ulRouteCount);
+               if (rc != NO_ERROR)
+                  {
+                  free( pbRouteData);
+                  pbRouteData = NULL;
+                  }
+            }
+
+         // unconfigure interface
          switch (ulResult)
             {
             case MBID_YES:
@@ -3011,6 +3039,14 @@ switch (ulTimerId)
             case MBID_NO:
                _unconfigureWifiInterface( pcd, FALSE, TRUE);
                break;
+            }
+
+         // restore the routes previously stored
+         if (pbRouteData)
+            {
+            WLanSetInterfaceRoutes( pbRouteData, ulRouteCount);
+            free( pbRouteData);
+            pbRouteData = NULL;
             }
          }
 

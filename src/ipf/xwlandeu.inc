@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.139 2006-09-30 15:49:09 cla Exp $
+.. $Id: xwlandeu.inc,v 1.140 2006-10-01 14:10:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1877,6 +1877,10 @@ _*Behobene Fehler:*_
   korrekt wieder aktiviert, wenn der Funk wieder eingeschaltet wird
 - Die Berechnung der gemeldeten SignalstÑrke in Prozent im 
   im GenMac Driver Interface Module (DIM) wurde korrigiert.
+- Bei Addressbereichskonflikten, die bei
+  [.IDPNL_CONFIGURE_HYBRID Wechsel zwischen kabellosen und kabelgebundenen Verbindungen zu demselben Netzwerk]
+  auftreten kînnen, werden nunmehr existierende Routen fÅr die zu dekonfigurierende 
+  TCP/IP-Schnittstelle gelîscht und fÅr die verbleibende TCP/IP-Schnittstelle neu gesetzt.
 
 .. ----------------------------------------
 .3 Version 2.14

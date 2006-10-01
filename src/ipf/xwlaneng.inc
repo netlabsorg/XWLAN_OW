@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.147 2006-09-30 15:49:12 cla Exp $
+.. $Id: xwlaneng.inc,v 1.148 2006-10-01 14:10:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1788,6 +1788,11 @@ _*Fixed:*_
   configuration when radio is reenabled
 - the calculation scheme of signal strength in percent 
   in the GenMac Driver Interface Module (DIM) has been corrected
+- when TCP/IP address range conflicts occurr during a
+  [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
+  the existing routes for the TCP/IP interface to be deconfigured 
+  will now be deleted and afterwards be reconfigured for the
+  remaining TCP/IP interface.
 
 .. ----------------------------------------
 .3 Version 2.14

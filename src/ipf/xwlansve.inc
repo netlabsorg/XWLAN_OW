@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.17 2006-09-30 15:49:13 cla Exp $
+.. $Id: xwlansve.inc,v 1.18 2006-10-01 14:10:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1793,6 +1793,11 @@ _*ètgÑrdat:*_
 .. ### TODO (remove this comment line after translation)
 - the calculation scheme of signal strength in percent 
   in the GenMac Driver Interface Module (DIM) has been corrected
+- when TCP/IP address range conflicts occurr during a
+  [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
+  the existing routes for the TCP/IP interface to be deconfigured 
+  will now be deleted and afterwards be reconfigured for the
+  remaining TCP/IP interface.
 
 .. ----------------------------------------
 .3 Version 2.14
