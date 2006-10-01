@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.140 2006-10-01 14:10:45 cla Exp $
+.. $Id: xwlandeu.inc,v 1.141 2006-10-01 19:30:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1881,6 +1881,17 @@ _*Behobene Fehler:*_
   [.IDPNL_CONFIGURE_HYBRID Wechsel zwischen kabellosen und kabelgebundenen Verbindungen zu demselben Netzwerk]
   auftreten kînnen, werden nunmehr existierende Routen fÅr die zu dekonfigurierende 
   TCP/IP-Schnittstelle gelîscht und fÅr die verbleibende TCP/IP-Schnittstelle neu gesetzt.
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_MAIN]: Hinweis auf WPA supplicant hinzugefÅgt
+- [.IDPNL_PREREQUISITES]: Voraussetzungen fÅr WPA-VerschlÅsselung hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
+- [.IDPNL_CONFIGURE_SECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Informationen Åber Konfiguration der MTU hinzugefÅgt
+- [.IDPNL_CONFIGURE_SCRIPT]: Details bzgl. Aufrufzeitpunkt der Scripte korrigiert
+- [.IDPNL_LIMITATIONS]: Åberarbeitet
+- [.IDPNL_CREDITS_GENERAL]: verschiedene Danksagungen hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 2.14

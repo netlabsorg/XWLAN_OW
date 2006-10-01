@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.148 2006-10-01 14:10:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.149 2006-10-01 19:30:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1173,7 +1173,7 @@ for all stations taking part. This is important as
 
 
 .. ----------------------------------------
-.3 Profile connection Scan
+.3 Profile connection scan
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_PROFILESCAN
 .
@@ -1793,6 +1793,17 @@ _*Fixed:*_
   the existing routes for the TCP/IP interface to be deconfigured 
   will now be deleted and afterwards be reconfigured for the
   remaining TCP/IP interface.
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_MAIN]: added note on WPA supplicant 
+- [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
+- [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
+- [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
+- [.IDPNL_LIMITATIONS]: reworked
+- [.IDPNL_CREDITS_GENERAL]: added several credits
 
 .. ----------------------------------------
 .3 Version 2.14
