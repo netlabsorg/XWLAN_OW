@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.27 2006-09-13 18:30:34 cla Exp $
+* $Id: drvaccess.h,v 1.28 2006-10-01 00:25:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,8 +45,8 @@
 
 /* ----------------------------------------------- */
 
-// NOTE: layout of DRIVERREVDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of DRIVERREVDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _DRIVERREVDATA {
   USHORT         usMajorRev;
@@ -74,8 +74,8 @@ typedef struct _DRIVERREVDATA {
 
 /* ----------------------------------------------- */
 
-// NOTE: layout of SIGNALDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of SIGNALDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _SIGNALDATA {
   USHORT         usStatus;
@@ -111,8 +111,8 @@ typedef struct _SIGNALDATA {
 
 /* ----------------------------------------------- */
 
-// NOTE: layout of SSIDDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of SSIDDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _SSIDDATA {
   USHORT         usStatus;
@@ -142,8 +142,8 @@ typedef struct _SSIDDATA {
 
 /* ----------------------------------------------- */
 
-// NOTE: layout of ENCRYPTIONDATA/WEPDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of ENCRYPTIONDATA/WEPDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _WEPDATA {
   USHORT         usTransmitKey;
@@ -163,8 +163,8 @@ typedef struct _KEYDATA {
   };
 } KEYDATA, *PKEYDATA;
 
-// NOTE: layout of ENCRYPTIONDATA/WEPDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of ENCRYPTIONDATA/WEPDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _ENCRYPTIONDATA {
   USHORT         usEncType;
@@ -194,8 +194,8 @@ typedef struct _ENCRYPTIONDATA {
 
 /* ----------------------------------------------- */
 
-// NOTE: layout of CONNECTIONDATA is 
-//       used by genprism.dim directly !!! 
+// NOTE: layout of CONNECTIONDATA is
+//       used by genprism.dim directly !!!
 
 typedef struct _CONNECTIONDATA {
   USHORT         usConnType;
@@ -293,6 +293,7 @@ typedef struct _SCANINFOLIST {
 /* prototypes */
 APIRET WLanDriverAccessInitialize( VOID);
 APIRET WLanDriverAccessTerminate( VOID);
+APIRET WLanQueryGlobalCapabilities( PULONG pulGlobalCapabilities);
 
 BOOL APIENTRY WLanIsDriverSupported( PSZ pszDriverName);
 APIRET APIENTRY WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.14 2006-09-15 15:55:46 cla Exp $
+* $Id: drvaccess.c,v 1.15 2006-10-01 00:25:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -127,10 +127,11 @@ if (rc != NO_ERROR)                                        \
 #define MAX_DRIVERS 64
 
 // global data
-static   ULONG          ulUsedCount   = 0;
-static   PDIM           padim         = NULL;
-static   ULONG          ulModuleCount = 0;
-static   PDRIVERLIST    pdlGlobal     = NULL;
+static   ULONG          ulUsedCount          = 0;
+static   PDIM           padim                = NULL;
+static   ULONG          ulModuleCount        = 0;
+static   PDRIVERLIST    pdlGlobal            = NULL;
+static   ULONG          ulGlobalCapabilities = 0;
 
 // ##########################################################################
 
@@ -401,6 +402,9 @@ APIRET WLanDriverAccessInitialize( VOID)
          PDRIVERCONFIG  pdcGlobal;
          PDRIVERCONFIG  pdc;
 
+         DRIVERREVDATA  drd;
+         HFILE          hfileDriver;
+
 
 DosEnterCritSec();
 
@@ -510,7 +514,7 @@ do
       // sum up total count of drivers
       ulDriverCount += pdim->ulDriverCount;
 
-      }
+      } // for (i = 0, phmod = ahmod, pdim = padim; i < ulModuleCount; i++, phmod++, pdim++)
 
 #if COMIPLE_DISCARD_UNUSED_DIM
    // if no driver found, exit
@@ -564,12 +568,24 @@ do
       for (j = 0, pdc = pdl->adc; j < pdl->ulDriverCount; j++, pdc++)
          {
          pdc->hmod = pdim->hmod;
-         }
+
+         // determine encryption capabilities of this driver
+         hfileDriver = pdim->pfnod( pdc->szDriverName);
+         if (hfileDriver != WLAN_NODRIVER)
+            {
+            if (pdim->pfngdi( hfileDriver, &drd) == NO_ERROR)
+               ulGlobalCapabilities |= drd.ulCapabilities;
+            pdim->pfncd( hfileDriver);
+            }
+
+         } // for (j = 0, pdc = pdl->adc; j < pdl->ulDriverCount; j++, pdc++)
 
       // copy over data to the global list
       memcpy( pdcGlobal, pdl->adc, pdl->ulDriverCount * sizeof( DRIVERCONFIG));
       pdcGlobal += pdim->ulDriverCount;
-      }
+
+      } // for (i = 0, pdim = padim, pdcGlobal = pdlGlobal->adc; i < ulModuleCount; i++, pdim++)
+
    if (rc != NO_ERROR)
       break;
 
@@ -644,6 +660,26 @@ do
 
 // cleanup
 DosExitCritSec();
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WLanQueryGlobalCapabilities( PULONG pulGlobalCapabilities)
+{
+         APIRET         rc = NO_ERROR;
+do
+   {
+   if (!pulGlobalCapabilities)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // report capabilities 
+   *pulGlobalCapabilities = ulGlobalCapabilities;
+   } while (FALSE);
+
 return rc;
 }
 
