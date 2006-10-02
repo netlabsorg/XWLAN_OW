@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.152 2006-10-02 23:22:47 cla Exp $
+.. $Id: xwlaneng.inc,v 1.153 2006-10-02 23:30:09 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -351,7 +351,7 @@ of the TCP/IP interface of the Wireless LAN device:
   immediately establish a connection over a WAN port (Internet)
   behind the Wireless LAN router.
 .
-  Hereby a dial-up/DSL connection cann be established, which would
+  Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
   from the client side.
 - [=IDT_IDCHB_EXECSETUP]

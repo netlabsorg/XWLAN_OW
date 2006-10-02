@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.22 2006-10-02 23:22:49 cla Exp $
+.. $Id: xwlansve.inc,v 1.23 2006-10-02 23:30:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -352,7 +352,7 @@ hos Wireless LAN device:
   immediately establish a connection over a WAN port (Internet)
   behind the Wireless LAN router.
 .
-  Hereby a dial-up/DSL connection cann be established, which would
+  Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
   from the client side.
 - [=IDT_IDCHB_EXECSETUP]
