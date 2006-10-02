@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.152 2006-10-02 23:12:11 cla Exp $
+* $Id: client.c,v 1.153 2006-10-02 23:28:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -396,7 +396,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static APIRET _triggerWanConnection( VOID)
+static VOID _triggerWanConnection( VOID)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szExecutable[ _MAX_PATH];
