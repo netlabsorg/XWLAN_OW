@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.143 2006-10-02 23:12:17 cla Exp $
+.. $Id: xwlandeu.inc,v 1.144 2006-10-02 23:22:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1878,6 +1878,7 @@ _*Neu:*_
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuell] festgelegt wird, kann im Dialog fÅr
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP weitere TCP/IP-Optionen] die
   Grî·e der MTU, isbesondere fÅr DSL-Verbindungen, konfiguriert werden.
+- neue [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaft] *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt
 
 _*Behobene Fehler:*_
 .ul
@@ -1897,6 +1898,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_MAIN]: Hinweis auf WPA supplicant hinzugefÅgt
 - [.IDPNL_PREREQUISITES]: Voraussetzungen fÅr WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
+- [.IDPNL_PROPERTIES_PAGETCPIP]: Information zur neuen Eigenschaft *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt 
 - [.IDPNL_CONFIGURE_SECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Informationen Åber Konfiguration der MTU hinzugefÅgt
 - [.IDPNL_CONFIGURE_SCRIPT]: Details bzgl. Aufrufzeitpunkt der Scripte korrigiert

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.151 2006-10-02 23:12:20 cla Exp $
+.. $Id: xwlaneng.inc,v 1.152 2006-10-02 23:22:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1789,6 +1789,7 @@ _*New:*_
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for 
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
   of the MTU can be configured, especially for DSL connections
+- new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
 
 _*Fixed:*_
 .ul
@@ -1809,6 +1810,7 @@ _*Online Help:*_
 - [.IDPNL_MAIN]: added note on WPA supplicant 
 - [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
 - [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
 - [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
