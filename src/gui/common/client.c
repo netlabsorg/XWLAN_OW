@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.151 2006-10-01 20:35:19 cla Exp $
+* $Id: client.c,v 1.152 2006-10-02 23:12:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,7 @@
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
 
+#define EXENAME_HELPEREXEC "xwlprf.exe"
 
 // --------------------------------------------------------------------------
 
@@ -395,6 +396,39 @@ return;
 
 // --------------------------------------------------------------------------
 
+static APIRET _triggerWanConnection( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szExecutable[ _MAX_PATH];
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         PID            pid;
+
+do
+   {
+
+   // determine DIM executable path - we load supplicant from that
+   rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
+   if (rc != NO_ERROR)
+      break;
+   strcat( szExecutable, "\\" EXENAME_HELPEREXEC);
+
+   // launch INF viewer - ignore error
+   memset( &stdata, 0, sizeof( stdata));
+   stdata.Length      = sizeof( stdata);
+   stdata.PgmName     = szExecutable;
+   stdata.PgmInputs   = "/trigger";
+   stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+
+   DosStartSession( &stdata, &ulSession, &pid);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
 static APIRET _executeScript( PCLIENTDATA pcd, ULONG ulAction)
 {
 
@@ -434,6 +468,10 @@ do
       {
       case SCRIPT_ACTION_CONNECT:
          pszAction = "CONNECT";
+
+         // trigger WAN connection on connect
+         if (pcd->pd.ulTCPIPTriggerWan)
+            _triggerWanConnection();
          break;
 
       case SCRIPT_ACTION_DISCONNECT:
@@ -447,7 +485,7 @@ do
             }
 
          // execute LAN setup on disconnect
-         if (pcd->pd.fExecuteSetup)
+         if (pcd->pd.fTCPIPExecuteSetup)
             WLanExecuteLANSetup();
       
          break;
@@ -1766,12 +1804,6 @@ do
          _executeScript( pcd, SCRIPT_ACTION_CONNECT);
       }
 
-// // special case for radio enable, as it does not fit all other schemes
-// if ((pcd->fStartScriptPending) && (pcd->fScriptOnRadioEnablePending))
-//    {
-//    _executeScript( pcd, SCRIPT_ACTION_CONNECT);
-//    pcd->fScriptOnRadioEnablePending = FALSE;
-//    }
 
    }  while (FALSE);
 
@@ -3449,7 +3481,6 @@ do
    // use defualt topic if none specified
    if ((!pszTopic) || (!*pszTopic))
       pszTopic = WLAN_INFTOPIC; 
-
 
    // launch INF viewer - ignore error
    strcpy( szParms, pszInfFile);

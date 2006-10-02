@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.60 2006-09-27 20:15:33 cla Exp $
+* $Id: commoneng.rch,v 1.61 2006-10-02 23:12:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -118,6 +118,7 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIP                     "TCP/IP Configuration Properties"
+#define IDT_IDCHB_TRIGGERWAN                "Trigger WAN connection on connect"
 #define IDT_IDCHB_EXECSETUP                 "Execute LAN configuration on disconnect"
 #define IDT_IDTXT_CONFLRESOLVE              "Resolve address range conflicts"
 

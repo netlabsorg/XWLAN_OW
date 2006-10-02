@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.7 2006-09-27 20:15:34 cla Exp $
+* $Id: commonsve.rch,v 1.8 2006-10-02 23:12:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -119,6 +119,8 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIP                     "TCP/IP konfiguration egenskaper"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_TRIGGERWAN                "Trigger WAN connection on connect"
 #define IDT_IDCHB_EXECSETUP                 "Exekvera LAN konfiguration vid nerkoppling"
 #define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomr†deskonflikter"
 

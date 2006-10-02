@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.65 2006-09-27 20:15:32 cla Exp $
+* $Id: commondeu.rch,v 1.66 2006-10-02 23:12:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -119,6 +119,7 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIP                     "Einstellungen fÅr TCP/IP-Konfiguration"
+#define IDT_IDCHB_TRIGGERWAN                "Bei Verbindungsaufbau WAN-Verbindung triggern"
 #define IDT_IDCHB_EXECSETUP                 "Bei Verbindungsabbau LAN Konfiguration ausfÅhren"
 #define IDT_IDTXT_CONFLRESOLVE              "Adressbereichskonflikt auflîsen"
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.20 2006-10-01 19:43:32 cla Exp $
+.. $Id: xwlansve.inc,v 1.21 2006-10-02 23:12:21 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -346,6 +346,15 @@ Den h„r sidan hos [=TITLE] notboken med egenskaper
 best„mmer egenskaperna f”r konfiguration av TCP/IP interfacet
 hos Wireless LAN device:
 .pl [=PARMLIST_PARMS]
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDCHB_TRIGGERWAN]
+= select this option to let [=TITLE], after the wireless connect, 
+  immediately establish a connection over a WAN port (Internet)
+  behind the Wireless LAN router.
+.
+  Hereby a dial-up/DSL connection cann be established, which would
+  otherwise not be established before a first TCP/IP request was put
+  from the client side.
 - [=IDT_IDCHB_EXECSETUP]
 = v„lj detta alternativ f”r att exekvera delar av *TCP/IP LAN konfiguration*
   (setup.cmd), n„r en Wireless LAN anslutning kopplas ner.

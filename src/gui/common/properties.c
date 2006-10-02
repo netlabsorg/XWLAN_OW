@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.25 2006-04-29 15:28:01 cla Exp $
+* $Id: properties.c,v 1.26 2006-10-02 23:12:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -78,6 +78,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_LASTBITMAPDIR                "LastBitmapDir"
 #define INI_KEYNAME_TCPIPEXECUTESETUP            "TCPIPExecuteSetup"
 #define INI_KEYNAME_TCPIPCONFLICTRESOLVE         "TCPIPConflictResolve"
+#define INI_KEYNAME_TRIGGERWAN                   "TCPIPTriggerWan"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -287,11 +288,14 @@ do
        (!WtkDirExists( ppd->szLastBitmapDir)))
       rc = PropertiesGetBitmapPath( ppd->szLastBitmapDir, sizeof(  ppd->szLastBitmapDir));
 
-   if (!READINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP, ppd->fExecuteSetup))
-      ppd->fExecuteSetup = DEFAULT_TCPIPEXECUTESETUP;
+   if (!READINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP, ppd->fTCPIPExecuteSetup))
+      ppd->fTCPIPExecuteSetup = DEFAULT_TCPIPEXECUTESETUP;
 
    if (!READINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE, ppd->ulTCPIPConflictResolve))
       ppd->ulTCPIPConflictResolve = DEFAULT_TCPIPCONFLICTRESOLVE;
+
+   if (!READINITVALUE( INI_KEYNAME_TRIGGERWAN, ppd->ulTCPIPTriggerWan))
+      ppd->ulTCPIPTriggerWan = DEFAULT_TCPIPTRIGGERWAN;
 
    // ------------------------------------------------------------------------------
 
@@ -370,8 +374,9 @@ do
 
    WRITEINITSTRINGNOTEMPTY( INI_KEYNAME_LASTBITMAPDIR,      ppd->szLastBitmapDir);
 
-   WRITEINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP,           ppd->fExecuteSetup);
+   WRITEINITVALUE( INI_KEYNAME_TCPIPEXECUTESETUP,           ppd->fTCPIPExecuteSetup);
    WRITEINITVALUE( INI_KEYNAME_TCPIPCONFLICTRESOLVE,        ppd->ulTCPIPConflictResolve);
+   WRITEINITVALUE( INI_KEYNAME_TRIGGERWAN,                  ppd->ulTCPIPTriggerWan);
 
    fResult = TRUE;
 

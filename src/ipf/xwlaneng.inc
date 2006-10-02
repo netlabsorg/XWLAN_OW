@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.150 2006-10-01 19:43:30 cla Exp $
+.. $Id: xwlaneng.inc,v 1.151 2006-10-02 23:12:20 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -346,6 +346,14 @@ This page of the [=TITLE] properties notebook
 determines the properties for the configuration
 of the TCP/IP interface of the Wireless LAN device:
 .pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_TRIGGERWAN]
+= select this option to let [=TITLE], after the wireless connect, 
+  immediately establish a connection over a WAN port (Internet)
+  behind the Wireless LAN router.
+.
+  Hereby a dial-up/DSL connection cann be established, which would
+  otherwise not be established before a first TCP/IP request was put
+  from the client side.
 - [=IDT_IDCHB_EXECSETUP]
 = select this option to execute parts of the *TCP/IP LAN configuration*
   (setup.cmd), when a Wireless LAN connection is disconnected from.

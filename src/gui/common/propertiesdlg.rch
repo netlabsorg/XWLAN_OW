@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.6 2006-04-29 15:59:10 cla Exp $
+* $Id: propertiesdlg.rch,v 1.7 2006-10-02 23:12:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,9 +58,10 @@
 
 #define IDDLG_PROPERTIES_PAGETCPIP     0x3300
 #define IDGRP_TCPIP                    0x3301
-#define IDCHB_EXECSETUP                0x3302
-#define IDTXT_CONFLRESOLVE             0x3303
-#define IDCBX_CONFLRESOLVE             0x3304
+#define IDCHB_TRIGGERWAN               0x3302
+#define IDCHB_EXECSETUP                0x3303
+#define IDTXT_CONFLRESOLVE             0x3304
+#define IDCBX_CONFLRESOLVE             0x3305
 
 #define IDDLG_PROPERTIES_PAGESCRIPT    0x3400
 #define IDGRP_SCRIPT                   0x3401

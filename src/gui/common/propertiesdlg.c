@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.52 2006-10-01 21:46:54 cla Exp $
+* $Id: propertiesdlg.c,v 1.53 2006-10-02 23:12:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -566,7 +566,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      psdd->pd.fExecuteSetup          = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
+      psdd->pd.ulTCPIPTriggerWan      = QUERYCHECKVALUE( hwnd, IDCHB_TRIGGERWAN);
+      psdd->pd.fTCPIPExecuteSetup     = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       break;
 
@@ -625,6 +626,7 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
+      SETCHECKVALUE( hwnd, IDCHB_TRIGGERWAN, DEFAULT_TCPIPTRIGGERWAN);
       SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, DEFAULT_TCPIPEXECUTESETUP);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
       break;
@@ -699,7 +701,8 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP:
-      SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, psdd->pd.fExecuteSetup);
+      SETCHECKVALUE( hwnd, IDCHB_TRIGGERWAN, psdd->pd.ulTCPIPTriggerWan);
+      SETCHECKVALUE( hwnd, IDCHB_EXECSETUP,  psdd->pd.fTCPIPExecuteSetup);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, psdd->pd.ulTCPIPConflictResolve);
       break;
 

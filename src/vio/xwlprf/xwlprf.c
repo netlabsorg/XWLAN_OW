@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.13 2006-10-02 21:56:32 cla Exp $
+* $Id: xwlprf.c,v 1.14 2006-10-02 23:12:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,6 +23,7 @@
 
 #define INCL_ERRORS
 #define INCL_DOS
+#define INCL_WIN
 #include <os2.h>
 
 #include <string.h>
@@ -61,7 +62,34 @@ typedef FNCB *PFNCB;
 
 // --------------------------------------------------------------------------
 
-APIRET _checkBindings( BOOL fShow)
+static VOID _hideTasklistEntry( VOID)
+{
+
+         PPIB           ppib;
+         PTIB           ptib;
+         HSWITCH        hswitch;
+         SWCNTRL        swcntrl;
+
+
+// query pid
+if (DosGetInfoBlocks( &ptib, &ppib) == NO_ERROR)
+   {
+   // query tasklist entry and hide entry
+   hswitch =  WinQuerySwitchHandle( NULLHANDLE,  ppib->pib_ulpid);
+   
+   if (hswitch)
+      if (!WinQuerySwitchEntry( hswitch, &swcntrl))
+         {
+         swcntrl.uchVisibility = SWL_INVISIBLE;
+         WinChangeSwitchEntry( hswitch, &swcntrl);
+         }
+   }
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _checkBindings( BOOL fShow)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -536,6 +564,7 @@ do
       {
       printf( "- executing DNS request ... ");
       fflush( stdout);
+      _hideTasklistEntry();
       WLanTriggerWanConnection();
       printf( "done\n");
       break;

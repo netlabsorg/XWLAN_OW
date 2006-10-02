@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.142 2006-10-01 19:43:28 cla Exp $
+.. $Id: xwlandeu.inc,v 1.143 2006-10-02 23:12:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -351,6 +351,14 @@ Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 legt die Eigenschaften fÅr die Konfiguration der
 TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_TRIGGERWAN]
+= wÑhlen Sie diese Option, damit [=TITLE] nach dem kabellosen Verbindungsaufbau 
+  sofort eine Verbindung mittels einem am Wireless LAN Router angeschlossenen
+  WAN-Anschluss (Internet) aufbaut.
+.
+  Hiermit kann ggfs. eine WÑhl- bzw. DSL-Verbindung geîffnet werden, die
+  sonst erst nach der ersten TCP/IP-Andorderung durch den Client aufgebaut
+  wird.
 - [=IDT_IDCHB_EXECSETUP]
 = wÑhlen Sie diese Option, damit [=TITLE] Teile der *LAN Konfiguration*
   (setup.cmd) ausfÅhrt, wenn eine Wireless LAN-Verbindung beendet wird.
