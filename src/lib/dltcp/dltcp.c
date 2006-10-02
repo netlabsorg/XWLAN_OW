@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dltcp.c,v 1.2 2006-09-24 17:41:44 cla Exp $
+* $Id: dltcp.c,v 1.3 2006-10-02 21:56:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -351,5 +351,23 @@ if (pfnLSWAP)
    return pfnLSWAP( a);
 else
    return a;
+}
+
+// --------------------------------------------------------------------------
+
+typedef struct hostent * _System FNGETHOSTBYNAME(  char *);
+typedef FNGETHOSTBYNAME *PFNGETHOSTBYNAME;
+
+struct hostent * _System gethostbyname( char * name)
+{
+static   PFNGETHOSTBYNAME pfnGETHOSTBYNAME = NULL;
+
+if (!pfnGETHOSTBYNAME)
+   pfnGETHOSTBYNAME = (PFNGETHOSTBYNAME) _loadFunc( pszNameTCPLIB, "GETHOSTBYNAME");
+
+if (pfnGETHOSTBYNAME)
+   return pfnGETHOSTBYNAME( name);
+else
+   return NULL;
 }
 

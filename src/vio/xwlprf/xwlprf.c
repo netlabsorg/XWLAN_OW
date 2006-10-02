@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.12 2006-09-24 17:44:21 cla Exp $
+* $Id: xwlprf.c,v 1.13 2006-10-02 21:56:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -457,6 +457,7 @@ static   PSZ            pszParmList           = "/LIST";
 static   PSZ            pszParmQuery          = "/QUERY";
 static   PSZ            pszParmCheckBindings  = "/CHECK";
 static   PSZ            pszParmKillSupplicant = "/KILLSUP";
+static   PSZ            pszParmTriggerWan     = "/TRIGGER";
 static   PSZ            pszParmVerbose        = "/VERBOSE";
 static   PSZ            pszParmNoLogo         = "/NOLOGO";
 static   PSZ            pszParmHelp1          = "/HELP";
@@ -466,6 +467,7 @@ static   PSZ            pszParmHelp2          = "/?";
          BOOL           fQuery              = FALSE;
          BOOL           fCheckBindings      = FALSE;
          BOOL           fParmKillSupplicant = FALSE;
+         BOOL           fTriggerWan         = FALSE;
          BOOL           fVerbose            = FALSE;
          BOOL           fNoLogo             = FALSE;
          BOOL           fHelp               = FALSE;
@@ -493,6 +495,8 @@ do
          fCheckBindings = TRUE;
       else if (strstr( pszParmKillSupplicant, *ppszParm) == pszParmKillSupplicant)
          fParmKillSupplicant = TRUE;
+      else if (strstr( pszParmTriggerWan, *ppszParm) == pszParmTriggerWan)
+         fTriggerWan = TRUE;
       else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
          fVerbose = TRUE;
       else if (strstr( pszParmNoLogo, *ppszParm) == pszParmNoLogo)
@@ -509,6 +513,7 @@ do
               "\n");
 
    // kill supplicant
+   // don't display output on success- this is done by the install script
    if (fParmKillSupplicant)
       {
       rc = WpaCliKillSupplicant( &ulInstanceCount);
@@ -523,6 +528,16 @@ do
             break;
          }
 
+      break;
+      }
+
+   // trigger wan connection
+   if (fTriggerWan)
+      {
+      printf( "- executing DNS request ... ");
+      fflush( stdout);
+      WLanTriggerWanConnection();
+      printf( "done\n");
       break;
       }
 
@@ -557,7 +572,8 @@ do
    if (fHelp)
       {
       printf( "Syntax: xwlprf <profilename>\n"
-              "               [/List] [/Query] [/CheckBindings] [/KillSup] [/?|/Help]\n"
+              "               [/List] [/Query] [/CheckBindings]  [/?|/Help]\n"
+              "               [/KillSup] [/Trigger]\n"
               "\n"
               "  profilename    - name of the profile to be activated\n"
               "                   Enclose in double quotes if blanks included.\n"
@@ -565,8 +581,9 @@ do
               "  /Query         - query current profile\n"
               "  /CheckBindings - check TCP/IP binding information for GenPrism style drivers\n"
               "                   (ignored when such drivers are not used on this system\n"
+              "  /Verbose       - display output in verbose mode\n"
               "  /KillSup       - kill all wpa supplicant inscances\n"
-              "  /Verbose       - display output in verbose mode\n");
+              "  /Trigger       - trigger WAN connection by a DNS request\n");
       break;
       }
 

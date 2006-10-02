@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.40 2006-09-24 17:41:21 cla Exp $
+* $Id: drvtcp.c,v 1.41 2006-10-02 21:56:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,6 +51,8 @@
 #include <net/if_arp.h>
 #include <netinet/in.h>
 
+#include <netdb.h>
+
 // flags=3c2a<BROADCAST,LOOPBACK,NOTRAILERS,DEFMTU,MULTICAST,BRIDGE,SNAP>
 #define IFFLAGS_UNUSED                 /* 0x3c2a */ \
         (IFF_BRIDGE | IFF_SNAP |       /* 0x3000 */ \
@@ -70,6 +72,9 @@ typedef RTENTRIES *PRTENTRIES;
 
 typedef struct rtentry RTENTRY;
 typedef RTENTRY *PRTENTRY;
+
+typedef struct hostent HOSTENT;
+typedef HOSTENT *PHOSTENT;
 
 typedef struct ifnet IFNET;
 typedef IFNET *PIFNET;
@@ -1450,5 +1455,14 @@ do
 if (usSocket)
    soclose( usSocket);
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+VOID WLanTriggerWanConnection( VOID)
+{
+         PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
+
+return;
 }
 
