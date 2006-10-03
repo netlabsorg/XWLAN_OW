@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.14 2006-10-02 23:12:25 cla Exp $
+* $Id: xwlprf.c,v 1.15 2006-10-03 14:24:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -59,6 +59,48 @@ typedef struct _CALLBACKDATA {
 typedef BOOL (FNCB)(PCALLBACKDATA pcd);
 typedef FNCB *PFNCB;
 
+// --------------------------------------------------------------------------
+
+static VOID _triggerWanConnectionThread( VOID * pvParm)
+{
+printf( "- executing DNS request ... ");
+fflush( stdout);
+WLanTriggerWanConnection();
+_endthread();
+}
+
+static VOID _triggerWanConnection( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         TID            tid;
+
+do
+   {
+   // start thread
+   tid = _beginthread( _triggerWanConnectionThread, NULL, 32768, NULL);
+   if (tid == (TID) -1)
+      break;
+
+   // give up some time
+   DosSleep( 200);
+
+   // kill thread
+   rc = DosKillThread( tid);
+   // printf( "kill %u ... ", rc);
+
+   // check if thread has finished alreads
+   if (rc == ERROR_INVALID_THREADID)
+      break;
+
+   // wait for thread
+   rc = DosWaitThread( &tid, DCWW_WAIT);
+   // printf( "wait %u ... ", rc);
+
+   } while (FALSE);
+
+printf( "done\n");
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -562,11 +604,12 @@ do
    // trigger wan connection
    if (fTriggerWan)
       {
-      printf( "- executing DNS request ... ");
-      fflush( stdout);
+      // make tasklist entry invisible
       _hideTasklistEntry();
-      WLanTriggerWanConnection();
-      printf( "done\n");
+
+      // execute trigger
+      _triggerWanConnection();
+
       break;
       }
 
