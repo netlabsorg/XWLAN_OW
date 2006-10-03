@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.15 2006-10-03 14:24:31 cla Exp $
+* $Id: xwlprf.c,v 1.16 2006-10-03 14:26:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -104,7 +104,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static VOID _hideTasklistEntry( VOID)
+static VOID _showTasklistEntry( BOOL fShow)
 {
 
          PPIB           ppib;
@@ -122,7 +122,7 @@ if (DosGetInfoBlocks( &ptib, &ppib) == NO_ERROR)
    if (hswitch)
       if (!WinQuerySwitchEntry( hswitch, &swcntrl))
          {
-         swcntrl.uchVisibility = SWL_INVISIBLE;
+         swcntrl.uchVisibility = (fShow) ? SWL_VISIBLE : SWL_INVISIBLE;
          WinChangeSwitchEntry( hswitch, &swcntrl);
          }
    }
@@ -605,10 +605,14 @@ do
    if (fTriggerWan)
       {
       // make tasklist entry invisible
-      _hideTasklistEntry();
+      _showTasklistEntry( FALSE);
 
       // execute trigger
       _triggerWanConnection();
+
+      // make tasklist entry visible again
+      // just in case it is executed manually
+      _showTasklistEntry( TRUE);
 
       break;
       }
