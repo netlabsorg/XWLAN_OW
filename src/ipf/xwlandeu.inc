@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.144 2006-10-02 23:22:45 cla Exp $
+.. $Id: xwlandeu.inc,v 1.145 2006-10-03 16:06:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -358,7 +358,10 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .
   Hiermit kann ggfs. eine WÑhl- bzw. DSL-Verbindung geîffnet werden, die
   sonst erst nach der ersten TCP/IP-Andorderung durch den Client aufgebaut
-  wird.
+  wird. Dies ist nur sinnvoll, wenn eine hinter dem Wireless LAN Router 
+  existierende WÑhl-/DSL-Verbindung keine unnîtigen Kosten verursacht,
+  weil diese Verbindung entweder wirklich sofort benîtigt wird oder
+  per Flatrate abgerechnet wird.
 - [=IDT_IDCHB_EXECSETUP]
 = wÑhlen Sie diese Option, damit [=TITLE] Teile der *LAN Konfiguration*
   (setup.cmd) ausfÅhrt, wenn eine Wireless LAN-Verbindung beendet wird.

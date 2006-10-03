@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.23 2006-10-02 23:30:11 cla Exp $
+.. $Id: xwlansve.inc,v 1.24 2006-10-03 16:06:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -354,7 +354,9 @@ hos Wireless LAN device:
 .
   Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
-  from the client side.
+  from the client side. This is recommended only if a dial-up/DSL connection
+  behind the Wireless LAN router does not cause unnecessary costs, because
+  this connection is required at once or charged by a flatrate.
 - [=IDT_IDCHB_EXECSETUP]
 = v„lj detta alternativ f”r att exekvera delar av *TCP/IP LAN konfiguration*
   (setup.cmd), n„r en Wireless LAN anslutning kopplas ner.

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.153 2006-10-02 23:30:09 cla Exp $
+.. $Id: xwlaneng.inc,v 1.154 2006-10-03 16:06:49 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -353,7 +353,9 @@ of the TCP/IP interface of the Wireless LAN device:
 .
   Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
-  from the client side.
+  from the client side. This is recommended only if a dial-up/DSL connection
+  behind the Wireless LAN router does not cause unnecessary costs, because
+  this connection is required at once or charged by a flatrate.
 - [=IDT_IDCHB_EXECSETUP]
 = select this option to execute parts of the *TCP/IP LAN configuration*
   (setup.cmd), when a Wireless LAN connection is disconnected from.
