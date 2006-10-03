@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.153 2006-10-02 23:28:57 cla Exp $
+* $Id: client.c,v 1.154 2006-10-03 13:33:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -411,7 +411,11 @@ do
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
       break;
+#ifdef DEBUG
    strcat( szExecutable, "\\" EXENAME_HELPEREXEC);
+#else
+   strcat( szExecutable, "\\xwlan\\" EXENAME_HELPEREXEC);
+#endif
 
    // launch INF viewer - ignore error
    memset( &stdata, 0, sizeof( stdata));
@@ -419,8 +423,7 @@ do
    stdata.PgmName     = szExecutable;
    stdata.PgmInputs   = "/trigger";
    stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
-
-   DosStartSession( &stdata, &ulSession, &pid);
+   rc = DosStartSession( &stdata, &ulSession, &pid);
 
    } while (FALSE);
 
