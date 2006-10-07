@@ -1,0 +1,399 @@
+<!-- class=incremental1 -->
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" 
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<title>LAN01 - WPA Security with Wireless LAN Monitor</title>
+<!-- metadata -->
+<meta name="generator" content="S5" />
+<meta name="version" content="S5 1.1" />
+<meta name="presdate" content="20050728" />
+<meta name="author" content="Eric A. Meyer" />
+<meta name="company" content="Complex Spiral Consulting" />
+<!-- configuration parameters -->
+<meta name="defaultView" content="slideshow" />
+<meta name="controlVis" content="hidden" />
+<!-- style sheet links -->
+<link rel="stylesheet" href="ui/default/slides.css" type="text/css" media="projection" id="slideProj" />
+<link rel="stylesheet" href="ui/default/outline.css" type="text/css" media="screen" id="outlineStyle" />
+<link rel="stylesheet" href="ui/default/print.css" type="text/css" media="print" id="slidePrint" />
+<link rel="stylesheet" href="ui/default/opera.css" type="text/css" media="projection" id="operaFix" />
+<!-- S5 JS -->
+<script src="ui/default/slides.js" type="text/javascript"></script>
+</head>
+<body>
+
+<div class="layout">
+<div id="controls"><!-- DO NOT EDIT --></div>
+<div id="currentSlide"><!-- DO NOT EDIT --></div>
+<div id="header"></div>
+<div id="footer" align=right>
+<h1>Warpstock Europe 2006 &#8226; Cologne, Germany</h1>
+<h1>LAN01 - WPA Security with Wireless LAN Monitor</h1>
+</div>
+</div>
+
+
+<div class="presentation">
+
+<div class="slide">
+<h1>LAN01 - WPA Security with <br>Wireless LAN Monitor</h1>
+<h2>Play safe with your private Wireless LAN</h2>
+<h3>Christian Langanke</h3>
+<h4>WLAN Project of netlabs.org</h4>
+</div>
+
+<div class="slide">
+<h1>Overview</h1>
+<ul class=incremental1>
+<li>Wireless LAN Monitor V3.00</li>
+<li>How WEP works</li>
+<li>Why WEP is not secure, WEP attacks</li>
+<li>How WPA/WPA2 works</li>
+<li>WPA for OS/2 / eCS
+<li>Why securing private Wireless LANs</li>
+<li>Public Wireless LANs</li>
+<li>Demo, Q & A
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>WLAN Monitor V3.00 - Features</h1>
+<ul class=incremental1>
+<li>WPA/WPA2 Encryption Support
+  <ul>
+  <li><strong>for Genmac driven devices only!</strong>
+  </ul>
+<li>configuration of MTU for manual TCP/IP configuration
+<li>new TCP/IP property for to trigger WAN connection
+</ul>
+<p>
+</ul>
+</div>
+
+<div class="slide">
+<h1>WLAN Monitor V3.00 - Bugfixes</h1>
+<ul class=incremental1>
+<li>Implemented route handling for switching between a wireless and 
+    a cabled connection to the same network
+  <ul>
+  <li>deletes any route being set for the obsolete interface
+  <li>deletes the obsolete interface
+  <li>reapplies the previously deleted routes for the new interface
+  </ul>
+<p>
+<li>Fixed error in script handling
+  <ul>
+  <li>script call on connect was called before DHCP request had
+      completely configured the WLAN TCP/IP interface
+  </ul>
+<p>
+<li>Reworked signal strength calculation for GenMac driven devices
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>How WEP works</h1>
+<ul class=incremental1>
+<li>WEP (Wired Equivalent Privacy) is defined in IEEE 802.11
+<li>Encryption by a RC4 generator
+  <ul>
+  <li>uses static keys of 40 or 104 bits  and
+  <li>a random initialization vector (IV) of 24 bits
+  </ul>
+<li><strong>Shared Key Authentication</strong> uses the static 
+    part of the key (40 or 104 bits)
+</ul>
+</div>
+
+<div class="slide">
+<h1>WEP encryption scheme</h1>
+<ul class=incremental1>
+<li>WEP encrypts a network frame as follows:
+  <ul>
+  <li>calculates a bitmask from the static key by the RC4 generator, 
+      using the 24-bit initialization vector
+  <li>performs a XOR operation on the data with the bitmask
+<p>
+<div align=center>
+<img src="img/Wep-crypt.png" border=0>
+<br>
+<font size=-2>Source: wikipedia.org</font>
+</div>
+  <li>appends a CRC32 value to the data
+   <li>sends the encrypted data and the IV in clear text to the partner
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Why WEP is not secure</h1>
+<ul class=incremental1>
+<p>
+<li>the <strong>Shared Key Authentication</strong> eases cracking of the key and 
+    therefore should be disabled
+   <ul>  
+     <li>choose <strong>Open System</strong> to disable authentication instead!
+   </ul>
+<p>
+<li>due to the nature of the RC4 algorithm certain IVs are weak
+  <ul>
+  <li>the bitmask for a packet encrypted with a weak IV can be guessed easier
+  <li>as a result such a packet can be decrypted (XOR operation)
+  <li>when enough packets encrypted with the same weak IV are available, 
+     the WEP key can be determined
+  </ul>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Passive WEP attacks</h1>
+<p>
+<ul class=incremental1>
+<li>Collect <strong>packets with the same weak IV</strong> to determine the WEP key
+<p>
+   <ul>
+   <li>depends on the amount of traffic generated
+       in the WLAN with the same key
+   <li>Time required for cracking: from several hours to weeks
+   </ul>
+<p>
+<li>Perform an optimized <strong>dictionary attack</strong> to determine WEP key
+<p>
+    <ul>
+    <li>Time required for complete dictionary test of 2 Mio words: one hour
+    <li>Succeeds on weak ASCII keys (passwords) only, will fail on random hex keys
+    <li>Approx. success rate: 20%
+    </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Active WEP attacks</h1>
+<p>
+<ul class=incremental1>
+<li>Resend <strong>slightly modified packets</strong> to the AP and analyze the response
+<p>
+   <ul>
+   <li>allows to decrypt the packet after enough retries
+   <li>attack can be optimized by modifiying the IV (KoreK attack) 
+   <li>Time required for cracking: less than one hour
+   </ul>
+<p>
+<li>Resend one <strong>valid, encrypted ARP packet</strong> to the AP many times,
+    enforcing responses of the AP
+<p>
+   <ul>
+   <li>dramatically recudes the amount of time required for a passive attak
+   <br>(collection of packets with weak IVs)
+   <li>Time required for cracking: five to ten minutes
+   </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>How WPA/WPA2 works (1/2)</h1>
+<ul class=incremental1>
+<li>WPA/WPA2 is defined in IEEE 802.11i
+<li>uses better encryption methods (RC4 stream cipher/AES block cipher)
+<li>uses the cipher to encrypt data directly, not just for generating a bitmask
+<li>performs initial authentication by
+  <ul>
+  <li>a static pre-shared key (PSK), calculated out of a passphrase
+  <li>the Extensible Authentication Protocol (EAP), providing an interface to external programs 
+       like Radius Server
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>How WPA/WPA2 works (2/2)</h1>
+<ul class=incremental1>
+<li>periodically exchanges the key between the <strong>authenticator</strong> (AP)
+    and the <strong>supplicant</strong> (client), using an additional protocol (TKIP/CCMP)
+<li>the supplicant on the client side can be implemented by
+  <ul>
+  <li>the device driver for the Wireless LAN device
+  <li>a separate process grabbing the frames of the key interchange protocol
+    <ul>
+    Example: Linux <a href="http://hostap.epitest.fi">WPA supplicant</a> of Jouni Malinen
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>WPA for OS/2 / eCS</h1>
+<ul class=incremental1>
+<li>Wireless LAN Monitor requires/uses
+  <ul>
+  <li>an OS/2 /eCS port of the WPA supplicant
+    <ul>
+    <li>first port by Willibald Meyer, port now maintained by netlabs.org
+    </ul>
+  <li>V2.00 of the Generic MAC Wrapper driver (Genmac) of Willibald Meyer
+  <li>the Innotek LIBC 5.1 runtime, already coming with ecomStation V1.2 or better
+  <li>See section <strong>Requirements</strong> of the online help of Wireless LAN Monitor
+      for details
+  </ul>
+<li>the WPA supplicant
+  <ul>
+  <li>is loaded on first initialization of a WPA encrypted connection
+  <li>executes as an invisible, separate process in the background
+  <li>remains in memory and running, to keep the connection working, 
+      when Wireless LAN Monitor is stopped (standalone or e/xCenter)
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Why securing private Wireless LANs</h1>
+<ul class=incremental1>
+<li>private hotspot provider is responsible for illegal misuse by others over 
+  his internet access point
+  <ul>
+  <li>downloads of copyrighted music or movies
+  <li>download of illegal contents
+  </ul>
+<li>private data in your LAN can be captured
+  <ul>
+  <li>passwords and PINs for internet banking 
+  <li>other private or business data
+  </ul>
+<li>trojans and viruses can be placed on your system
+<p>
+<li>SECURE YOUR WIRELESS LAN!
+  <ul>
+  <li>use WPA encryption where available
+  <li>use WEP encryption where WPA is not available
+  <li>Never run your private WLAN unencrypted
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Public Wireless LANs (1/2)</h1>
+<ul class=incremental1>
+<li>always remember: everybody can read your internet/WLAN traffic !!!
+<li>stop all (or better never start) network services
+  <ul>
+  <li>the Internet Super Deamon (INETD),web servers, telnet deamon, FTP deamon
+  <li>File and Print Client (using NetBIOS or NetBIOS over TCP/IP)
+  </ul>
+<li>a safe service could be started on your system, like e.g. OpenSSH and VPN server, where
+  <ul>
+  <li>the authentication data is not transferred in clear text
+  <li>all further traffic is encrypted as well
+  </ul>
+</div>
+
+<div class="slide">
+<h1>Public Wireless LANs (2/2)</h1>
+<ul class=incremental1>
+<li>always use only SSL encrypted web pages (https instead of http) when
+    loggin in to a web frontend providing personal access
+    <ul>
+    <li>mail frontend, internet banking, ...
+    </ul>
+<li>use SSL secured connection for fetching mail
+    <ul>
+    <li>configure your mail program accordingly
+    <li>SSL connection must be supported by your provider
+    <li>if no SSL secured mail fetch possible:
+    <br>better use SSL secured web frontend! 
+    </ul>
+<li>use the firewall of your OS/2 (MCP) or eComStation
+    <ul>
+    <li>drawback: requires detailed knowledge about how to setup firewall rules
+    <li>Zampa GUI (available from <a href="http://hobbes.nmsu.edu/cgi-bin/h-search?key=zampa">hobbes</a>)
+        helps writing the rules, but does not come with prepared rules
+    </ul>
+</div>
+
+
+<div class="slide">
+<h1>Demo</h1>
+<ul>
+<li>Configure WPA on a WLAN router
+<li>Configure a connection profile with WPA on the client
+<li>Show WPA supplicant in the process tree
+<li>Show WPA supplicant visible (rekeying)
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Q & A</h1>
+<ul>
+<li>Your questions
+<li>Your remarks
+<li>Your problems
+<li>Your suggestions
+</ul>
+</div>
+
+<div class="slide">
+<h1>The Author</h1>
+<ul>
+<li>Name: Christian Langanke
+<li>email: cla@clanganke.de
+<li>homepage: <a href="http://www.clanganke.de">http://www.clanganke.de</a>
+  <ul>
+  <li>with free programs for OS/2 and eComStation
+  <li>my PGP key
+  </ul>
+<li>Member of Team OS/2 Germany
+<li>OS/2 user since 1990 with OS/2 V1.2
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>My projects and activities</h1>
+<ul>
+<li>author/inventor of projects
+  <ul>
+  <li><a href="http://wlan.netlabs.org">Wireless LAN Monitor</a>
+  <li><a href="http://wpstk.netlabs.org">Workplace Shell Toolkit</a>
+  <li><a href="http://nepmd.netlabs.org">Netlabs EPM Distribution</a>
+  <li><a href="http://www.teamruhr.de/iaos2/">Internet Assistant for OS/2 and eComStation</a>
+  </ul>
+<li>netlabs.org support activities
+  <ul>
+  <li>Generic MAC Wrapper driver <font size=4>(Release Management)</font>
+  <li>Port of WPA supplicant <font size=4>(Maintenance)</font>
+  <li>Everblue <font size=4>(Build System)</font>
+  <li>ISDNPM a.k.a. eCSCoNet <font size=4>(Online Help, REXX scripts)</font>
+  </ul>
+<li>planning or supporting events of
+  <ul>
+  <li>Team OS/2 Germany local fairs
+  <li>Warpstock Europe events
+  </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>The End</h1>
+<p>
+<br><br><br><br><br>
+<strong><font size=+12 align =center>
+  Thank you very much for your your attention!
+</font></strong>
+</p>
+</div>
+
+</body>
+</html>
