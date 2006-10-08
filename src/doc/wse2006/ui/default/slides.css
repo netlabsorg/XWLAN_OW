@@ -1,3 +1,5 @@
+/* $Id: slides.css,v 1.2 2006-10-08 17:41:33 cla Exp $ */
+
 @import url(s5-core.css); /* required to make the slide show run at all */
 @import url(framing.css); /* sets basic placement and size of slide components */
 @import url(pretty.css);  /* stuff that makes the slides look better than blah */

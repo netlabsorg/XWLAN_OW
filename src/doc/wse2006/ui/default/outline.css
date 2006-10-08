@@ -1,3 +1,5 @@
+/* $Id: outline.css,v 1.2 2006-10-08 17:41:32 cla Exp $ */
+
 /* don't change this unless you want the layout stuff to show up in the outline view! */
 
 .layout div, #footer *, #controlForm * {display: none;}

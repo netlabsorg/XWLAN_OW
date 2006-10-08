@@ -1,3 +1,5 @@
+// $Id: slides.js,v 1.3 2006-10-08 17:41:33 cla Exp $
+
 // S5 v1.2a1 slides.js -- released into the Public Domain
 //
 // Please see http://www.meyerweb.com/eric/tools/s5/credits.html for information 
