@@ -122,11 +122,11 @@ function currentSlide() {
 	} else {
 		cs = document.currentSlide;
 	}
-	cs.innerHTML = '<a id="plink" href="">' + 
+	cs.innerHTML = '' + 
 		'<span id="csHere">' + snum + '<\/span> ' + 
 		'<span id="csSep">\/<\/span> ' + 
 		'<span id="csTotal">' + (smax-1) + '<\/span>' +
-		'<\/a>'
+		''
 		;
 	if (snum == 0) {
 		cs.style.visibility = 'hidden';
