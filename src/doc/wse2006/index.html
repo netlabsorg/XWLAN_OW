@@ -1,4 +1,4 @@
-<!-- class=incremental1 -->
+<!-- class=incremental -->
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" 
 	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
@@ -30,9 +30,17 @@
 <div id="controls"><!-- DO NOT EDIT --></div>
 <div id="currentSlide"><!-- DO NOT EDIT --></div>
 <div id="header"></div>
-<div id="footer" align=right>
-<h1>Warpstock Europe 2006 &#8226; Cologne, Germany</h1>
-<h1>LAN01 - WPA Security with Wireless LAN Monitor</h1>
+<div id="footer" align=center width=100%>
+<table width=100%>
+  <tr>
+    <td valign=bottom align=left width=50%>
+      <h1>LAN01 - WPA Security with Wireless LAN Monitor</h1>
+    </td>
+    <td valign=bottom align=right width=50%>
+      <h1>Warpstock Europe 2006 &#8226; Cologne, Germany</h1>
+    </td>
+  </tr>
+</table>
 </div>
 </div>
 
@@ -48,14 +56,14 @@
 
 <div class="slide">
 <h1>Overview</h1>
-<ul class=incremental1>
-<li>Wireless LAN Monitor V3.00</li>
-<li>How WEP works</li>
-<li>Why WEP is not secure, WEP attacks</li>
-<li>How WPA/WPA2 works</li>
+<ul class=incremental>
+<li>Wireless LAN Monitor V3.00 - Features/Bugfixes</li>
+<li>How WEP works, Why WEP is not secure, WEP attacks</li>
+<li>How WPA/WPA2 works, <br>Where WPA is more/not secure</li>
 <li>WPA for OS/2 / eCS
 <li>Why securing private Wireless LANs</li>
 <li>Public Wireless LANs</li>
+<li>Research Sources
 <li>Demo, Q & A
 </ul>
 </div>
@@ -63,13 +71,20 @@
 
 <div class="slide">
 <h1>WLAN Monitor V3.00 - Features</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>WPA/WPA2 Encryption Support
   <ul>
   <li><strong>for Genmac driven devices only!</strong>
   </ul>
 <li>configuration of MTU for manual TCP/IP configuration
+  <ul>
+  <li>allows configuration for DSL-optimized MTU of 1492
+  </ul>
 <li>new TCP/IP property for to trigger WAN connection
+  <ul>
+  <li>will open a dial-up/DSL connection after the TCP/IP
+      connection is established (sends a DNS request)
+  </ul>
 </ul>
 <p>
 </ul>
@@ -77,7 +92,7 @@
 
 <div class="slide">
 <h1>WLAN Monitor V3.00 - Bugfixes</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>Implemented route handling for switching between a wireless and 
     a cabled connection to the same network
   <ul>
@@ -99,8 +114,8 @@
 
 <div class="slide">
 <h1>How WEP works</h1>
-<ul class=incremental1>
-<li>WEP (Wired Equivalent Privacy) is defined in IEEE 802.11
+<ul class=incremental>
+<li>WEP (Wired Equivalent Privacy) is defined in IEEE 802.11 of 1999
 <li>Encryption by a RC4 generator
   <ul>
   <li>uses static keys of 40 or 104 bits  and
@@ -113,7 +128,7 @@
 
 <div class="slide">
 <h1>WEP encryption scheme</h1>
-<ul class=incremental1>
+<ul>
 <li>WEP encrypts a network frame as follows:
   <ul>
   <li>calculates a bitmask from the static key by the RC4 generator, 
@@ -133,38 +148,59 @@
 
 
 <div class="slide">
-<h1>Why WEP is not secure</h1>
-<ul class=incremental1>
+<h1>Why WEP is not secure (1/2)</h1>
+<ul class=incremental>
 <p>
-<li>the <strong>Shared Key Authentication</strong> eases cracking of the key and 
+<li>the <strong>Shared Key Authentication</strong> allows cracking of the key and 
     therefore should be disabled
    <ul>  
      <li>choose <strong>Open System</strong> to disable authentication instead!
    </ul>
-<p>
-<li>due to the nature of the RC4 algorithm certain IVs are weak
+<li>the CRC32 method cannot ensure integrity of encrypted data
   <ul>
-  <li>the bitmask for a packet encrypted with a weak IV can be guessed easier
-  <li>as a result such a packet can be decrypted (XOR operation)
-  <li>when enough packets encrypted with the same weak IV are available, 
-     the WEP key can be determined
+  <li>modified packets can be send to the AP without being discovered/rejected
   </ul>
 </ul>
 </div>
 
+
+<div class="slide">
+<h1>Why WEP is not secure (2/2)</h1>
+<ul class=incremental>
+<p>
+<li>RC4 is absolutely safe only if each IV is used only once, but
+   <ul>  
+     <li>in a WLAN with 50% probability the same IV will repeat after 5000 packets
+     <li>24 bit width of the IV is insufficient to effectively prevent repetition
+   </ul>
+<li>due to the nature of the RC4 algorithm certain IVs are weak
+  <ul>
+  <li>when enough packets encrypted with the same weak IV are available, 
+     the WEP key can be determined
+  </ul>
+<li>packets can be spoofed, if the bitmask can be guessed
+  <ul>
+  <li>the key is not required for this, as the bitmask is sufficient
+      to perform the XOR operation
+  </ul>
+</ul>
+</div>
+
+<!-- http://en.wikipedia.org/wiki/Wired_Equivalent_Privacy#Flaws          -->
+<!-- http://de.wikipedia.org/wiki/Wired_Equivalent_Privacy#Schwachstellen -->
+
 <div class="slide">
 <h1>Passive WEP attacks</h1>
-<p>
-<ul class=incremental1>
+<ul class=incremental>
 <li>Collect <strong>packets with the same weak IV</strong> to determine the WEP key
 <p>
    <ul>
    <li>depends on the amount of traffic generated
-       in the WLAN with the same key
+       in the WLAN with the same key and IV
    <li>Time required for cracking: from several hours to weeks
    </ul>
 <p>
-<li>Perform an optimized <strong>dictionary attack</strong> to determine WEP key
+<li>Perform an optimized <strong>dictionary attack</strong> to determine the WEP key
 <p>
     <ul>
     <li>Time required for complete dictionary test of 2 Mio words: one hour
@@ -176,9 +212,8 @@
 
 
 <div class="slide">
-<h1>Active WEP attacks</h1>
-<p>
-<ul class=incremental1>
+<h1>Active WEP attacks (1/2)</h1>
+<ul class=incremental>
 <li>Resend <strong>slightly modified packets</strong> to the AP and analyze the response
 <p>
    <ul>
@@ -192,7 +227,7 @@
 <p>
    <ul>
    <li>dramatically recudes the amount of time required for a passive attak
-   <br>(collection of packets with weak IVs)
+       (collection of packets with the same weak IV)
    <li>Time required for cracking: five to ten minutes
    </ul>
 </ul>
@@ -200,40 +235,122 @@
 
 
 <div class="slide">
-<h1>How WPA/WPA2 works (1/2)</h1>
-<ul class=incremental1>
-<li>WPA/WPA2 is defined in IEEE 802.11i
-<li>uses better encryption methods (RC4 stream cipher/AES block cipher)
-<li>uses the cipher to encrypt data directly, not just for generating a bitmask
-<li>performs initial authentication by
+<h1>Active WEP attacks (2/2)</h1>
+<ul class=incremental>
+<li>modify an encrypted frame so that it is send by the AP unencrypted to the
+    attacker via Internet
+   <ul>
+   <li>one packet of any client in the attacked WLAN needs to be decrypted so far
+       that the target IP address can be modified
+   <li>the packet is sent over the AP, so unencrypted, to the attacker via Internet
+       as many times as required to determine the WEP key
+   <li>Time required for cracking: <strong>less than one minute</strong>
+   </ul>
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>Summary on WEP weaknesses</h1>
+<ul class=incremental>
+<li>RC4 can be attacked (static keys, weak IVs)
+<li>modified packets (with a properly mocified CRC32 value) are accepted
+<li>replay attacks are possible
+</ul>
+</div>
+
+
+<!-- http://en.wikipedia.org/wiki/Wi-Fi_Protected_Access -->
+<!-- http://de.wikipedia.org/wiki/Wi-Fi_Protected_Access -->
+<!-- http://de.wikipedia.org/wiki/RC4 -->
+
+
+<div class="slide">
+<h1>How WPA/WPA2 works (1/3)</h1>
+<ul class=incremental>
+<li>WPA/WPA2 is defined in IEEE 802.11i of 2004
+<li>uses better encryption with a 128 bit key and 48 bit IV
   <ul>
-  <li>a static pre-shared key (PSK), calculated out of a passphrase
-  <li>the Extensible Authentication Protocol (EAP), providing an interface to external programs 
-       like Radius Server
+  <li>WPA: RC4 stream cipher (same as WEP ...!)
+  <li>WPA2: CCMP block cipher based on AES
+     <ul>
+     <li>AES is successor to DES and 3DES
+     <li>extremely safe and fast
+     <li>used in SSH, IPsec, PGP/GnuPG, Skype
+     </ul>
+  </ul>
+<li>the MIC (Message Integrity Code) method replaces the CRC32
+    method and prevents from replay attacks
+</ul>
+</div>
+
+
+<div class="slide">
+<h1>How WPA/WPA2 works (2/3)</h1>
+<ul class=incremental>
+<li>WPA performs first authentication using an initial key
+<p>
+<li>for SOHO solutions: key calculated out of a static pre-shared key (PSK)
+  <ul>
+  <li>passphrase must be min. 8 charcters, max. 63 characters long
+  </ul>
+<p>
+<li>for enterprise solutions: key is provided per user
+    by a 802.1x&nbsp;authentication server
+  <ul>
+  <li>widely used solution: Radius Server
+  <li>authentication servers are attached to WPA by the
+      <strong>Extensible Authentication Protocol (EAP)</strong>
   </ul>
 </ul>
 </div>
 
 
 <div class="slide">
-<h1>How WPA/WPA2 works (2/2)</h1>
-<ul class=incremental1>
-<li>periodically exchanges the key between the <strong>authenticator</strong> (AP)
-    and the <strong>supplicant</strong> (client), using an additional protocol (TKIP/CCMP)
+<h1>How WPA/WPA2 works (3/3)</h1>
+<ul class=incremental>
+<li>WPA periodically exchanges the key between the <strong>authenticator</strong> (AP)
+    and the <strong>supplicant</strong> (client), using the Temporal Key Integrity Protocol 
 <li>the supplicant on the client side can be implemented by
   <ul>
+  <li>the firmware of the Wireless LAN device
   <li>the device driver for the Wireless LAN device
   <li>a separate process grabbing the frames of the key interchange protocol
     <ul>
-    Example: Linux <a href="http://hostap.epitest.fi">WPA supplicant</a> of Jouni Malinen
+    <li>requires interface to the NDIS driver
+    <li>Example: Linux <a href="http://hostap.epitest.fi">WPA supplicant</a> of Jouni Malinen
+    </ul>
   </ul>
 </ul>
+</div>
+
+
+<div class="slide">
+<h1>Where WPA is more/not secure</h1>
+<ul class=incremental>
+<li>WPA is safer than WEP
+  <ul>
+  <li>collecting encrypted frames useless due to rekeying
+  <li>WPA (using RC4 like WEP) may currently be safe in combinatin with rekeying
+  <li>WPA2 encryption is safe due to CCMP/AES cipher
+  <li>no replay attack possible due to MIC method instead of CRC32
+  </ul>
+<li>WPA can still be attacked when using the PSK authentication,
+    weak passphrases allow a dictionary attack.
+    <br>
+    Recommendations:
+  <ul>
+  <li>do not use a single word as a passphrase, better a long (nonsense) sentence
+  <li>use as many of the 63 characters as possible
+  <li>where possible, use a free Radius implementation instead
+  <br>Several options are available, even as firmware for DSL routers.
+  </ul>
 </div>
 
 
 <div class="slide">
 <h1>WPA for OS/2 / eCS</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>Wireless LAN Monitor requires/uses
   <ul>
   <li>an OS/2 /eCS port of the WPA supplicant
@@ -258,7 +375,7 @@
 
 <div class="slide">
 <h1>Why securing private Wireless LANs</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>private hotspot provider is responsible for illegal misuse by others over 
   his internet access point
   <ul>
@@ -284,7 +401,7 @@
 
 <div class="slide">
 <h1>Public Wireless LANs (1/2)</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>always remember: everybody can read your internet/WLAN traffic !!!
 <li>stop all (or better never start) network services
   <ul>
@@ -300,7 +417,7 @@
 
 <div class="slide">
 <h1>Public Wireless LANs (2/2)</h1>
-<ul class=incremental1>
+<ul class=incremental>
 <li>always use only SSL encrypted web pages (https instead of http) when
     loggin in to a web frontend providing personal access
     <ul>
@@ -319,6 +436,24 @@
     <li>Zampa GUI (available from <a href="http://hobbes.nmsu.edu/cgi-bin/h-search?key=zampa">hobbes</a>)
         helps writing the rules, but does not come with prepared rules
     </ul>
+</div>
+
+
+<div class="slide">
+<h1>Research Sources</h1>
+<ul>
+<li>See wikipedia.org for the following keywords
+<p>
+    <ul>
+    <li>WEP
+    <li>RC4
+    <li>WPA
+    <li>AES
+    <li>CCMP
+    <li>TKIP
+    <li>WPA supplicant (only in english wikipedia !)
+    </ul>
+</ul>
 </div>
 
 
