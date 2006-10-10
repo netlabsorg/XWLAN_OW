@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.145 2006-10-03 16:06:46 cla Exp $
+.. $Id: xwlandeu.inc,v 1.146 2006-10-10 21:02:23 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1821,7 +1821,7 @@ dem KontextmenÅ des [=TITLE] Widgets/Fensters entweder:
 
 Um daraufhin wieder zur kabellosen Verbindung zurÅckzuschalten
 .ul compact
-- deselektieren Sie *[=IDT_IDMEN_ENABLERADIO]*, um den Funk einzuschalten
+- deselektieren Sie *[=IDT_IDMEN_ENABLERADIO]*, um den Funk auszuschalten
 - *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
 
 Um diesen Schritt zu vereinfachen setzen Sie auf der Eigenschaften-Notizbuchseite
