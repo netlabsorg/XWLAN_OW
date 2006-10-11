@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.61 2006-09-30 23:30:32 cla Exp $
+* $Id: genmac.c,v 1.62 2006-10-11 17:07:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -418,20 +418,26 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+#define GENMAX_MAXLEVEL -35
+#define GENMAX_MINLEVEL -95
+
 static USHORT _getQualityFromLevel( LONG lSignalLevel)
 {
          USHORT         usQuality;
+         LONG           lQuality;
 
 
 // Min/Max calculation with -95 dbm (minimum) to -35 dbm (maximum) 
-// s = -35 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
-// s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 60  =  0   XWLAN   0%
+// s = -30 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
+// s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 65  =  0   XWLAN   0%
 
-// --- this is the complete formula
-// usQuality = (lSignalLevel + 95)  * WLAN_QUAL_MAXLEVEL / 60;
+// adjust signal value to positive - make sure to keep lower/upper boundary
+lQuality = lSignalLevel - GENMAX_MINLEVEL;
+if (lQuality <  0)               lQuality = 0;
+if (lQuality > -GENMAX_MINLEVEL) lQuality = -GENMAX_MINLEVEL;
 
-// -- for WLAN_QUAL_MAXLEVEL == 60 the following is valid as well:
-   usQuality = (lSignalLevel + 95);
+// adjust to XWLAN signal value
+usQuality = lQuality  * WLAN_QUAL_MAXLEVEL / (GENMAX_MAXLEVEL - GENMAX_MINLEVEL);
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
