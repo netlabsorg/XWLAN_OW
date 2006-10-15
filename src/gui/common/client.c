@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.154 2006-10-03 13:33:54 cla Exp $
+* $Id: client.c,v 1.155 2006-10-15 14:16:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -432,7 +432,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static APIRET _executeScript( PCLIENTDATA pcd, ULONG ulAction)
+static APIRET _executeAction( PCLIENTDATA pcd, ULONG ulAction)
 {
 
          APIRET         rc = NO_ERROR;
@@ -453,20 +453,7 @@ do
    if (!pcd)
       break;
 
-   // if sciptsare not enabled, bail out
-   if (!pcd->pd.fEnableScripts)
-      break;
-
-   // no script may be running
-   // exit with error, this will delay execution until later
-   if (pcd->tidScript)
-      {
-      DPRINTF(( "_executeScript: script already running,  tid is %u\n", (pcd->tidScript)));
-      rc = ERROR_ACCESS_DENIED;
-      break;
-      }
-
-   // format some data
+   // take some other action first
    switch (ulAction)
       {
       case SCRIPT_ACTION_CONNECT:
@@ -480,16 +467,16 @@ do
       case SCRIPT_ACTION_DISCONNECT:
          pszAction = "DISCONNECT";
 
+         // execute LAN setup on disconnect
+         if (pcd->pd.fTCPIPExecuteSetup)
+            WLanExecuteLANSetup();
+
          // call disconnect script only if connect script has been run
          if (!pcd->fCallStopScriptOnDisconnect)
             {
             rc = ERROR_INVALID_FUNCTION;
             break;
             }
-
-         // execute LAN setup on disconnect
-         if (pcd->pd.fTCPIPExecuteSetup)
-            WLanExecuteLANSetup();
       
          break;
 
@@ -499,6 +486,19 @@ do
       }
    if (rc!= NO_ERROR)
       break;
+
+   // if sciptsare not enabled, bail out
+   if (!pcd->pd.fEnableScripts)
+      break;
+
+   // script may aleady be running
+   // exit with error, this will delay execution until later
+   if (pcd->tidScript)
+      {
+      DPRINTF(( "_executeAction: script already running,  tid is %u\n", (pcd->tidScript)));
+      rc = ERROR_ACCESS_DENIED;
+      break;
+      }
 
    // load the profile
    rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -553,7 +553,7 @@ do
    pcd->tidScript = -1;
    REDRAW;
 
-   // DPRINTF(( "_executeScript: starting thread for %s\n", pszAction));
+   // DPRINTF(( "_executeAction: starting thread for %s\n", pszAction));
 
    // launch the script
    rc = ExecuteScript( pcd->pd.szScriptPath, &pcd->tidScript, ulAction, szVar);
@@ -920,7 +920,7 @@ rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
 if (rc == NO_ERROR)
    {
    // execute stop script
-   _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
+   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
 
    // unconfigure or take down interface
    if (fDownOnly)
@@ -1202,7 +1202,7 @@ do
       }
 
    // execute stop script
-   _executeScript( pcd, SCRIPT_ACTION_DISCONNECT);
+   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
 
    // save new profile name
    strcpy( pcd->pd.szProfileName, pszNewProfileName);
@@ -1804,7 +1804,7 @@ do
                BOOL           fConnectedNow = _isConnected( pcd->ulSignal);
 
       if ((!fConnectedBefore) && (fConnectedNow) && (CLIENT_RADIOISACTIVE( pcd)))
-         _executeScript( pcd, SCRIPT_ACTION_CONNECT);
+         _executeAction( pcd, SCRIPT_ACTION_CONNECT);
       }
 
 
@@ -2985,7 +2985,7 @@ switch (ulTimerId)
          // run start script here if not DHCP (else it is called later)
          if ((pcd->fStartScriptPending) && 
              ((pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP) || (fCallScriptNow)))
-            _executeScript( pcd, SCRIPT_ACTION_CONNECT);
+            _executeAction( pcd, SCRIPT_ACTION_CONNECT);
          }
 
       if (fUpdateRequired)
