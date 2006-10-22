@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.28 2006-10-20 21:43:55 cla Exp $
+: $Id: setdef.cmd,v 1.29 2006-10-22 13:28:45 cla Exp $
 :
 : ===========================================================================
 :
@@ -44,7 +44,11 @@
 : NETLABS:2.13.021 - 20060408 V2.13 Release
 : NETLABS:2.14.022 - 20060520 V2.14 Release
 : NETLABS:2.99.023 - 20060921 V2.99 Beta ktk
-: NETLABS:3.00.024 - 20061003 V3.00 Beta Hermann Ulrichskoetter - ulrichsk@gmx.de, Thorolf Godawa - Thorolf@Godawa.de
+: NETLABS:3.00.024 - 20061003 V3.00 Beta xwlan300_024.zip
+:                                   Hermann Ulrichskoetter - ulrichsk@gmx.de
+:                                   Thorolf Godawa         - Thorolf@Godawa.de
+:                                   Adrian Gschwendt       - ktk@netlabs.org
+:                                   Paul Smedley           - paul@smedley.info
 
  checkdef.cmd NETLABS:3.00.024 S %TOOLENV_PRJDIR%\work\src
 
