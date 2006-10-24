@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.29 2006-10-22 13:28:45 cla Exp $
+: $Id: setdef.cmd,v 1.30 2006-10-24 20:14:12 cla Exp $
 :
 : ===========================================================================
 :
@@ -49,6 +49,8 @@
 :                                   Thorolf Godawa         - Thorolf@Godawa.de
 :                                   Adrian Gschwendt       - ktk@netlabs.org
 :                                   Paul Smedley           - paul@smedley.info
+: NETLABS:3.00.025 - 20061024 V3.00 genmac300_025.zip (genmac.dim)
+:                                   Hermann Ulrichskoetter - ulrichsk@gmx.de
 
- checkdef.cmd NETLABS:3.00.024 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:3.00.025 S %TOOLENV_PRJDIR%\work\src
 
