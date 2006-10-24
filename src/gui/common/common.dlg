@@ -1,0 +1,52 @@
+/****************************** Module Header *******************************
+*
+* Module Name: common.dlg
+*
+* Wireless LAN Monitor GUI library common dialog resource include file
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: common.dlg,v 1.29 2006-10-24 20:17:27 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+*****************************************************************************/
+
+DLGTEMPLATE IDDLG_ERROR_ENCNOTSUPPORTED
+BEGIN
+  DIALOG IDT_IDDLG_ERROR_ENCNOTSUPPORTED, IDDLG_ERROR_ENCNOTSUPPORTED, 0, 0, 210, 105,
+          FS_MOUSEALIGN | WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR | FCF_CLOSEBUTTON
+  PRESPARAMS PP_FONTNAMESIZE __APPFONT__
+  BEGIN
+    CONTROL             IDICO_XWLAN,             IDICO_XWLAN,             8,  80,  20,  16, WC_STATIC, SS_ICON | WS_GROUP | WS_VISIBLE
+    LTEXT               IDT_IDTXT_ENCNOTSUPP,    IDTXT_ENCNOTSUPP,       35,  76, 165,  21, DT_WORDBREAK
+
+    LTEXT               IDT_IDTXT_CONPROFILE,    IDTXT_CONPROFILE,       35,  65, 165,   8
+    LTEXT               "",                      IDENT_CONPROFILE,       35,  57, 165,   8
+           PRESPARAMS PP_FOREGROUNDCOLOR, 0x00000000L
+           PRESPARAMS PP_FONTNAMESIZE, __APPFONT_BOLD__
+
+    LTEXT               IDT_IDTXT_ENCTYPE,       IDTXT_ENCTYPE,          35,  47, 165,   8
+    LTEXT               "",                      IDENT_ENCTYPE,          35,  39, 165,   8
+           PRESPARAMS PP_FOREGROUNDCOLOR, 0x00000000L
+           PRESPARAMS PP_FONTNAMESIZE, __APPFONT_BOLD__
+
+    LTEXT               IDT_IDTXT_DEVNAME,       IDTXT_DEVNAME,          35,  30, 165,   8
+    LTEXT               "",                      IDENT_DEVNAME,          35,  22, 165,   8
+           PRESPARAMS PP_FOREGROUNDCOLOR, 0x00000000L
+           PRESPARAMS PP_FONTNAMESIZE, __APPFONT_BOLD__
+
+    PUSHBUTTON          IDT_IDPBS_CANCEL,        IDPBS_CANCEL,           80,   4,  50,  12
+
+  END
+END
+
