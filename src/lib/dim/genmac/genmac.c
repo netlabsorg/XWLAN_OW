@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.62 2006-10-11 17:07:45 cla Exp $
+* $Id: genmac.c,v 1.63 2006-10-24 20:12:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -342,7 +342,7 @@ do
    //   WLAN_STATUS_CONNECTEDESS        0x04 * connect bit set, connected to Ndis802_11Infrastructure
    //   WLAN_STATUS_OUTOFRANGE          0x05 * implemented by genmac.dim
    //   WLAN_STATUS_CONNECTEDWDS        0x06 / ignore - not existant in windows NDIS model
-   if (ulLinkStatus & FLAG_NDIS_802_11_CONNECTED)
+   if ((!fRadioDisabled) && (ulLinkStatus & FLAG_NDIS_802_11_CONNECTED))
       {
       // connected: check which type
       switch (ulMode)
@@ -1101,7 +1101,7 @@ do
       break;
 
    // don't take action if not necessary
-   if ((fEnable) && (ulLinkStatus & FLAG_NDIS_802_11_CONNECTED))
+   if ((fEnable) && (!fRadioDisabled) && (ulLinkStatus & FLAG_NDIS_802_11_CONNECTED))
       break;
 
    if (fEnable)
