@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.20 2006-10-01 20:35:24 cla Exp $
+* $Id: selectdlg.c,v 1.21 2006-11-01 17:01:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -298,12 +298,13 @@ switch(msg)
             QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
 
             memset( &pdd, 0,sizeof( pdd));
-            pdd.hptrSysIcon       = psdd->hptrSysIcon;
-            pdd.hmodResource      = psdd->hmodResource;
+            pdd.hptrSysIcon          = psdd->hptrSysIcon;
+            pdd.hmodResource         = psdd->hmodResource;
             strcpy( pdd.szProfileName, szProfileName);
-            pdd.fMultipleNetworks = psdd->fMultipleNetworks;
-            pdd.pszHelpLibrary    = psdd->pszHelpLibrary;
-            pdd.pszInfLibrary     = psdd->pszInfLibrary;
+            pdd.fMultipleNetworks    = psdd->fMultipleNetworks;
+            pdd.pszHelpLibrary       = psdd->pszHelpLibrary;
+            pdd.pszInfLibrary        = psdd->pszInfLibrary;
+            pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_COPY);
