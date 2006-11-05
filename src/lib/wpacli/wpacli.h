@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.4 2006-09-28 21:18:33 cla Exp $
+* $Id: wpacli.h,v 1.5 2006-11-05 19:59:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,7 @@ APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
 
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 APIRET WpaCliDisconnect( VOID);
+APIRET WpaCliTerminate( VOID);
 
 #endif // WPACLI_H
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.6 2006-09-28 21:18:32 cla Exp $
+* $Id: wpacli.c,v 1.7 2006-11-05 19:59:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -726,6 +726,48 @@ do
    _initializeCache( CACHE_REINIT);
 
    } while (FALSE);
+
+// cleanup
+if (hwpa) _closeConnection( hwpa);
+return rc;
+} 
+
+// --------------------------------------------------------------------------
+
+APIRET WpaCliTerminate( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+
+         HWPA           hwpa = NULLHANDLE;
+         CHAR           szCommand[ 64];
+         CHAR           szReply[ 128];
+
+do
+   {
+   // if not active, were done
+   if ((!pidWpaSuplicant) || (!_isSupplicantActive( pidWpaSuplicant)))
+      break;
+
+   // open connection
+   rc = _openConnection( &hwpa);
+   if (rc != NO_ERROR)
+      break;
+
+   // remove network definition with index zero - ignore error
+   EXECUTECOMMAND( "TERMINATE", 0)
+
+   // check for WPA supplicant to really terminate
+   while (_isSupplicantActive( pidWpaSuplicant))
+      {
+      DosSleep( 200);
+      }
+
+   } while (FALSE);
+
+
+// always empty cache to allow reconnection
+_initializeCache( CACHE_REINIT);
 
 // cleanup
 if (hwpa) _closeConnection( hwpa);
