@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.63 2006-10-24 20:12:58 cla Exp $
+* $Id: genmac.c,v 1.64 2006-11-05 20:02:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -875,6 +875,7 @@ APIRET _Export APIENTRY DimSetupConnection( HFILE hfileDriver, PCONNECTIONDATA p
          APIRET         rc = NO_ERROR;
          ULONG          i;
          BOOL           fSkipSetupForWPA = FALSE;
+         BOOL           fTerminateWPA = FALSE;
          BOOL           fEncryptionValid;
 
          ULONG          ulIpInterface;
@@ -921,6 +922,7 @@ do
       }
 
    // determine settings when using WEP encrpytion
+    fTerminateWPA = TRUE;
    if (ped)
       {
       // determine authentication mode
@@ -945,6 +947,7 @@ do
          {
          default:
             fEncryptionValid = FALSE;
+            break;
 
          case WLAN_ENC_DISABLED:
             fEncryptionValid = TRUE;
@@ -977,6 +980,9 @@ do
 
             // skip all following code
             fSkipSetupForWPA = TRUE;
+
+            // don't terminate running WPA supplicant
+            fTerminateWPA = FALSE;
 
             // query ip interface
             rc = DimQueryIpInterface( hfileDriver, &ulIpInterface);
@@ -1014,6 +1020,12 @@ do
    // else, we are done for now
    if (fSkipSetupForWPA)
       break;
+
+   // for non-WPA modes, terminate supplicant
+   // otherwise it will prvent from letting XWLAN
+   // properly control the driver
+   if (fTerminateWPA)
+      WpaCliTerminate();
 
    // --------------------------------------------------
 
@@ -1122,7 +1134,11 @@ do
       {
       // just disconnect (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
-      WpaCliDisconnect();
+
+      // terminate WPA supplicant, otherwise it will keep the
+      // radio alive for Atheros & co.
+      WpaCliTerminate();
+
       fRadioDisabled = TRUE;
       }
 
