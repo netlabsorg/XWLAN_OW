@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.24 2006-10-03 16:06:51 cla Exp $
+.. $Id: xwlansve.inc,v 1.25 2006-11-06 19:22:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -65,7 +65,8 @@ F”ljande f”ruts„ttningar g„ller f”r den aktuella versionen av [=TITLE]
 .. ### TODO (remove this comment line after translation)
 The following prerequisites apply for usage of 
 [.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
-with the [http://hostap.epitest.fi WPA Supplicant]:
+with the [http://hostap.epitest.fi WPA Supplicant],
+which is part of the [=TITLE] package:
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
@@ -350,7 +351,7 @@ hos Wireless LAN device:
 - [=IDT_IDCHB_TRIGGERWAN]
 = select this option to let [=TITLE], after the wireless connect, 
   immediately establish a connection over a WAN port (Internet)
-  behind the Wireless LAN router.
+  behind the Wireless LAN router. This is done by sending a DNS request.
 .
   Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
@@ -388,7 +389,8 @@ hos Wireless LAN device:
 .res 105
 .
 Den h„r sidan hos [=TITLE] notboken med egenskaper
-best„mmer scriptingegenskaperna f”r widgeten:
+best„mmer scriptingegenskaperna f”r [=TITLE] 
+widgeten/f”nstret:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = v„lj detta alternativ f”r att l†ta [=TITLE] exekvera ett
@@ -719,7 +721,7 @@ V„lj detta
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
-.. ### TODO (remove this comment line after translation)
+.. ### TODO (remove this comment line after translation) - apply the next line to your text
 .. = this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
 = Detta l†ter devicet kryptera allt data med WPA, anv„ndande RC4 stream cipher.
   Den tilldelade nyckeln anv„nds f”r att ber„kna en masternyckel. Detta anv„nds av TKIP protokollet
@@ -2316,6 +2318,11 @@ Erk„nnande g†r till:
 .. ### TODO (remove this comment line after translation)
 - Robert Lalla for help in correcting the calculation scheme
   of signal strength in percent in the GenMac Driver Interface Module (DIM)
+- Hermann Ulrichsk”tter for testing the GenMac Driver Interface Module (DIM)
+  and fixing a bug in it, as well as providing suggestions for extension of 
+  the online help
+- Thorolf Godawa for testing the GenMac Driver Interface Module (DIM) and
+  bug reports
 
 .. ----------------------------------------
 .3 Erk„nnanden till ”vers„ttare

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.154 2006-10-03 16:06:49 cla Exp $
+.. $Id: xwlaneng.inc,v 1.155 2006-11-06 19:22:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -63,7 +63,8 @@ The following prerequisites apply to the current version of [=TITLE]
 
 The following prerequisites apply for usage of 
 [.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
-with the [http://hostap.epitest.fi WPA Supplicant]:
+with the [http://hostap.epitest.fi WPA Supplicant],
+which is part of the [=TITLE] package:
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
@@ -349,7 +350,7 @@ of the TCP/IP interface of the Wireless LAN device:
 - [=IDT_IDCHB_TRIGGERWAN]
 = select this option to let [=TITLE], after the wireless connect, 
   immediately establish a connection over a WAN port (Internet)
-  behind the Wireless LAN router.
+  behind the Wireless LAN router. This is done by sending a DNS request.
 .
   Hereby a dial-up/DSL connection can be established, which would
   otherwise not be established before a first TCP/IP request was put
@@ -387,7 +388,8 @@ of the TCP/IP interface of the Wireless LAN device:
 .res 105
 .
 This page of the [=TITLE] properties notebook
-determines the scripting properties for the widget:
+determines the scripting properties for the widget/window
+of the [=TITLE]
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = select this option to let [=TITLE] execute a
@@ -2308,6 +2310,11 @@ Credits go to:
 - Jonas Buys for proof-testing the [=TITLE]
 - Robert Lalla for help in correcting the calculation scheme
   of signal strength in percent in the GenMac Driver Interface Module (DIM)
+- Hermann Ulrichsk”tter for testing the GenMac Driver Interface Module (DIM)
+  and fixing a bug in it, as well as providing suggestions for extension of 
+  the online help
+- Thorolf Godawa for testing the GenMac Driver Interface Module (DIM) and
+  bug reports
 
 .. ----------------------------------------
 .3 Credits to translators

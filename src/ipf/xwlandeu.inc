@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.146 2006-10-10 21:02:23 cla Exp $
+.. $Id: xwlandeu.inc,v 1.147 2006-11-06 19:22:32 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -65,7 +65,8 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 
 Die folgenden Voraussetzungen gelten fÅr die Benutzung der 
 [.IDPNL_CONFIGURE_SECURITY WPA- und WPA2-VerschlÅsselung]
-mit dem [http://hostap.epitest.fi WPA Supplicant]:
+mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
+[=TITLE]-Pakets ist:
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Bibliothek [=__WPA_REQUIRED_LIBC_VERSION__]
@@ -354,7 +355,7 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 - [=IDT_IDCHB_TRIGGERWAN]
 = wÑhlen Sie diese Option, damit [=TITLE] nach dem kabellosen Verbindungsaufbau 
   sofort eine Verbindung mittels einem am Wireless LAN Router angeschlossenen
-  WAN-Anschluss (Internet) aufbaut.
+  WAN-Anschluss (Internet) aufbaut. Dies geschieht mittels eines DNS-Requests.
 .
   Hiermit kann ggfs. eine WÑhl- bzw. DSL-Verbindung geîffnet werden, die
   sonst erst nach der ersten TCP/IP-Andorderung durch den Client aufgebaut
@@ -396,7 +397,8 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .res 105
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-legt die Scriptingeigenschaften fÅr das Widget fest:
+legt die Scriptingeigenschaften fÅr das 
+Widget/Fenster des [=TITLE] fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = wÑhlen Sie diese Option, damit [=TITLE] bei Verbindungsaufbau
@@ -2424,6 +2426,10 @@ Danksagungen gehen an:
 - Jonas Buys fÅr Test des [=TITLE]s
 - Robert Lalla fÅr Hilfe bei der Korrektur der Berechnung der SignalstÑrke
   im GenMac Driver Interface Module (DIM)
+- Hermann Ulrichskîtter fÅr Test des GenMac Driver Interface Module (DIM)
+  und Behebung eines Fehlers sowie VorschlÑge zur Erweiterung der Online-Hilfe
+- Thorolf Godawa fÅr Testen des GenMac Driver Interface Module (DIM) und
+  Fehlerberichte
 
 .. ----------------------------------------
 .3 Danksagungen an öbersetzer
