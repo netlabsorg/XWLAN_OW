@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.147 2006-11-06 19:22:32 cla Exp $
+.. $Id: xwlandeu.inc,v 1.148 2006-11-06 19:27:26 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2426,9 +2426,9 @@ Danksagungen gehen an:
 - Jonas Buys fr Test des [=TITLE]s
 - Robert Lalla fr Hilfe bei der Korrektur der Berechnung der Signalst„rke
   im GenMac Driver Interface Module (DIM)
-- Hermann Ulrichsk”tter fr Test des GenMac Driver Interface Module (DIM)
+- Hermann Ulrichsk”tter fr Test des GenMac Driver Interface Module
   und Behebung eines Fehlers sowie Vorschl„ge zur Erweiterung der Online-Hilfe
-- Thorolf Godawa fr Testen des GenMac Driver Interface Module (DIM) und
+- Thorolf Godawa fr Testen des GenMac Driver Interface Module und
   Fehlerberichte
 
 .. ----------------------------------------

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.155 2006-11-06 19:22:35 cla Exp $
+.. $Id: xwlaneng.inc,v 1.156 2006-11-06 19:27:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2310,10 +2310,10 @@ Credits go to:
 - Jonas Buys for proof-testing the [=TITLE]
 - Robert Lalla for help in correcting the calculation scheme
   of signal strength in percent in the GenMac Driver Interface Module (DIM)
-- Hermann Ulrichsk”tter for testing the GenMac Driver Interface Module (DIM)
+- Hermann Ulrichsk”tter for testing the GenMac Driver Interface Module
   and fixing a bug in it, as well as providing suggestions for extension of 
   the online help
-- Thorolf Godawa for testing the GenMac Driver Interface Module (DIM) and
+- Thorolf Godawa for testing the GenMac Driver Interface Module and
   bug reports
 
 .. ----------------------------------------
