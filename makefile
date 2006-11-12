@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.11 2006-10-03 15:55:25 cla Exp $
+# $Id: makefile,v 1.12 2006-11-12 22:05:36 cla Exp $
 #
 # ===========================================================================
 #
@@ -72,7 +72,7 @@ ALL: DOC GUI VIO
 RUN:
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=RUN
 
-REL: RELDIM RELGUI RELVIO
+REL: DOC RELGUI RELVIO
 
 LEVEL: LEVELGUI
 
