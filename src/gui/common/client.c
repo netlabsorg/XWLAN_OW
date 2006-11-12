@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.156 2006-11-12 22:11:06 cla Exp $
+* $Id: client.c,v 1.157 2006-11-12 22:34:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -3038,6 +3038,9 @@ switch (ulTimerId)
                ulResult = WinMessageBox( HWND_DESKTOP, hwnd, szMessage,
                                          __APPNAME__, -1,
                                          MB_YESNO | MB_ERROR | MB_MOVEABLE);
+               ulOutdatedInterface = (ulResult == MBID_YES) ?
+                                     ulConflictingInterface :
+                                     pcd->pd.ulIpInterface;
                break;
 
             case TCPIP_CONFLICTRESOLVE_KEEPWLAN:
