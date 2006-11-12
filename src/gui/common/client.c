@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.155 2006-10-15 14:16:24 cla Exp $
+* $Id: client.c,v 1.156 2006-11-12 22:11:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -919,9 +919,6 @@ static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd, BOOL fDownOnly, BOOL f
 rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
 if (rc == NO_ERROR)
    {
-   // execute stop script
-   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
-
    // unconfigure or take down interface
    if (fDownOnly)
       {
@@ -941,6 +938,9 @@ if (rc == NO_ERROR)
          DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
          }
       }
+
+   // execute stop script
+   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
 
    // disable radio
    if (fRadioOff)
@@ -1201,8 +1201,9 @@ do
       pcd->usTransmitKey = 1;
       }
 
-   // execute stop script
-   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
+   // if not done before, execute stop script
+   if (fNewProfileGiven)
+      _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
 
    // save new profile name
    strcpy( pcd->pd.szProfileName, pszNewProfileName);
