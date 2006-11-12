@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.26 2006-11-06 19:27:32 cla Exp $
+.. $Id: xwlansve.inc,v 1.27 2006-11-12 18:29:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -34,8 +34,7 @@ funktioner:
 - stîd fîr WEP [.IDPNL_CONFIGURE_SECURITY kryptering]
 - stîd fîr WPA och WPA2 [.IDPNL_CONFIGURE_SECURITY kryptering] anvÑndande
   [http://hostap.epitest.fi WPA Supplicant],
-.. ### TODO (remove this comment line after translation)
-  for [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN devices
+  fîr [.IDPNL_PREREQUISITES GenMac] kompatibla Wireless LAN devicer
 - automatisk generering av WEP nycklar
 - [.IDPNL_HOTSPOT upptÑckt] av publika Wireless LAN
 - exekvering av ett [.IDPNL_CONFIGURE_SCRIPT script] vid (ner)uppkoppling
@@ -62,21 +61,20 @@ Fîljande fîrutsÑttningar gÑller fîr den aktuella versionen av [=TITLE]
 - *OS/2 Warp 4* eller bÑttre
 - *XWorkplace* eller *eWorkplace* (OEM version inkluderad i *eComStation*)
 
-.. ### TODO (remove this comment line after translation)
-The following prerequisites apply for usage of 
-[.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
-with the [http://hostap.epitest.fi WPA Supplicant],
-which is part of the [=TITLE] package:
+Fîljande fîrutsÑttningar gÑller fîr anvÑndning av
+[.IDPNL_CONFIGURE_SECURITY WPA- och WPA2 kryptering]
+med [http://hostap.epitest.fi WPA Supplicant],
+vilket Ñr en del av [=TITLE] paketet:
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
-  of the Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
+  fîr Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
 .
-  This library is automatically installed with eComStation 
-  [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
-  For OS/2 or older versions of eComStation install the 
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
-  in one of the directories of the LIBPATH statement of config.sys.
+  Detta bibliotek installeras automatiskt med eComStation
+  [=__WPA_REQUIRED_LIBC_ECSINST__] eller bÑttre.
+  Fîr OS/2 eller Ñldre versioner av eComStation, installera
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
+  i en av katalogerna i LIBPATH miljîvariabeln hos config.sys.
 
 .. ----------------------------------------
 .2 Installation
@@ -120,7 +118,8 @@ bÑttre integration i anvÑndarinterfacet.
 [=NOTE]
 .ul compact
 - Det rekommenderas pÜ det bestÑmdaste att inte stÑlla in nÜgra vÑrden hos TCP/IP interfacet
-  fîr Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan enbart anvÑnda
+  fîr Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan
+  enbart anvÑnda
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP notboken med egenskaper hos en anslutningsprofil].
 .at
 
@@ -226,7 +225,8 @@ i scanningen) efter en anvÑndar-definierad tidsperiod
 .
 [=TITLE] stîder fîljande musaktioner:
 .ul
-- ett klick med musknapp 2 pÜ widgeten kommer att îppna en kontextmeny
+- ett klick med musknapp 2 pÜ widgeten kommer att
+ îppna en kontextmeny
 - ett dubbel-klick med musknapp 1 pÜ widgeten kommer att exekvera den
   aktion som definierats pÜ sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
   i [.IDPNL_PROPERTIES notboken med egenskaper].
@@ -347,17 +347,16 @@ Den hÑr sidan hos [=TITLE] notboken med egenskaper
 bestÑmmer egenskaperna fîr konfiguration av TCP/IP interfacet
 hos Wireless LAN device:
 .pl [=PARMLIST_PARMS]
-.. ### TODO (remove this comment line after translation)
 - [=IDT_IDCHB_TRIGGERWAN]
-= select this option to let [=TITLE], after the wireless connect, 
-  immediately establish a connection over a WAN port (Internet)
-  behind the Wireless LAN router. This is done by sending a DNS request.
+= vÑlj detta alternativ [=TITLE], fîr att efter en wireless anslutning,
+  omedelbart etablera en uppkoppling îver en WAN port (Internet)
+  bakom en Wireless LAN router. Detta utfîrs genom att skicka en DNS begÑran.
 .
-  Hereby a dial-up/DSL connection can be established, which would
-  otherwise not be established before a first TCP/IP request was put
-  from the client side. This is recommended only if a dial-up/DSL connection
-  behind the Wireless LAN router does not cause unnecessary costs, because
-  this connection is required at once or charged by a flatrate.
+  DÑrmed kan en uppringd/DSL uppkoppling etableras, vilken annars inte
+  kunde etableras fîre en fîrsta TCP/IP begÑran kom frÜn klientsidan.
+  Detta rekommenderas endast om en uppringd/DSL uppkoppling bakom
+  Wireless LAN routern inte orsakar onîdiga kostnader, beroende pÜ att
+  anslutning omedelbart krÑvs eller debiteras med flatrate.
 - [=IDT_IDCHB_EXECSETUP]
 = vÑlj detta alternativ fîr att exekvera delar av *TCP/IP LAN konfiguration*
   (setup.cmd), nÑr en Wireless LAN anslutning kopplas ner.
@@ -389,8 +388,8 @@ hos Wireless LAN device:
 .res 105
 .
 Den hÑr sidan hos [=TITLE] notboken med egenskaper
-bestÑmmer scriptingegenskaperna fîr [=TITLE] 
-widgeten/fînstret:
+bestÑmmer scriptingegenskaperna fîr widgeten/fînstret
+hos [=TITLE]:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = vÑlj detta alternativ fîr att lÜta [=TITLE] exekvera ett
@@ -721,18 +720,16 @@ VÑlj detta
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
-.. ### TODO (remove this comment line after translation) - apply the next line to your text
-.. = this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
-= Detta lÜter devicet kryptera allt data med WPA, anvÑndande RC4 stream cipher.
+.. = detta lÜter ett [.IDPNL_PREREQUISITES GenMac] kompatibelt Wireless LAN device
+  kryptera allt data med WPA, anvÑndande RC4 stream cipher.
   Den tilldelade nyckeln anvÑnds fîr att berÑkna en masternyckel. Detta anvÑnds av TKIP protokollet
   fîr att skapa arbetande nycklar, vilka Ñndras efter en given tidsmÑngd.
 .
   VÑlj detta alternativ fîr alla Wireless LAN, om ingen WPA2 kryptering Ñr tillgÑnglig.
   Fîr mer detaljer lÑs sektionen [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
-.. ### TODO (remove this comment line after translation)
-.. = this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
-= detta lÜter devicet kryptera alla data med WPA2, anvÑndande den sÑkrare AES block cipher.
+.. = detta lÜter ett [.IDPNL_PREREQUISITES GenMac] kompatibelt Wireless LAN device
+  kryptera alla data med WPA2, anvÑndande det sÑkrare AES block cipher.
   Den tilldelade nyckeln anvÑnds fîr att berÑkna en masternyckel. Detta anvÑnds av CCMP protokollet
   fîr att skapa arbetande nycklar, vilka Ñndras efter en given tidsmÑngd.
   VÑlj detta alternativ fîr alla privata Wireless LAN, dÑr WPA2 Ñr tillgÑngligt, eftersom det Ñr
@@ -1178,14 +1175,14 @@ noder som deltar. Detta Ñr viktigt eftersom
 .ul compact
 - ett WPA eller bÑttre WPA2-sÑkrat Wireless LAN Ñr fîr nÑrvarande sÑkert mot kÑnda attacker
   som kan lyckas mot WEP-sÑkrade Wireless LAN.
-.. ### TODO (remove this comment line after translation)
-  WPA/WPA2 encryption is only supported for Wireless LAN devices that are used with
-  the  [.IDPNL_PREREQUISITES GenMac driver].
+  WPA/WPA2 kryptering stîds endast fîr Wireless LAN devicer som anvÑnds med
+  [.IDPNL_PREREQUISITES GenMac driver].
 - ett WEP-sÑkrat Wireless LAN Ñr Ütminstone ett mindre intressant mÜl fîr attacker jÑmfîrt
   med ett osÑkrat, speciellt fîr attackerare som bara vill ha snabb och fri
-  access till Internet. I vilket fall som helst kan det bli hackad.
+  access till Internet. I vilket fall som helst kan det bli hackat.
 - i vissa lÑnder/stater Ñr det i vart fall illegalt att spionera pÜ Wireless LAN som Ñr sÑkrade med
   kryptering
+
 
 .. ----------------------------------------
 .3 Profil anslutningsscanning
@@ -1755,7 +1752,7 @@ att vÑxla mellan kabel och wireless interface.
 .ul compact
 - Se till att hÜlla sig till en metod, antingen (de)aktivera radio
   eller deaktivera och omkonfigurera TCP/IP interface. Om du mixar
-  mellan metoderna, kommer vÑxling fram och tillbaka inte att fungera i all fall..
+  mellan metoderna, kommer vÑxling fram och tillbaka inte att fungera i alla fall..
 
 .. ----------------------------------------
 .2 BegrÑnsningar
@@ -1764,13 +1761,12 @@ att vÑxla mellan kabel och wireless interface.
 .
 Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
 .ul
-.. ### TODO (remove this comment line after translation)
-- When using the [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 encryption] with certain
-  Wireless LAN Access Points, a problem may occurr when an existing connection
-  is terminated and immediately reestablished. In such case the [=TITLE] still
-  displays that the connection is being searched for and it will be reestablished
-  automatically after 30 to 6 seconds. Stopping and starting the [=TITLE] will
-  not speed up this process.
+- Vid anvÑndning av [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 kryptering] med vissa
+  Wireless LAN Accesspunkter, kan ett problem uppstÜ med att en existerande anslutning
+  avslutas och omedelbart ansluts pÜ nytt. I ett sÜdant fall kommer [=TITLE] fortfarande
+  att visa att en uppkoppling eftersîks och kommer att Üteretableras
+  automatiskt efter 30 till 6 sekunder. Att stoppa och starta [=TITLE] kommer
+  inte att snabba upp processen.
 
 .. ################
 .include history.sve
@@ -1788,9 +1784,8 @@ Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
 .
 _*Nytt:*_
 .ul
-- WPA- och WPA2 kryptering har nu stîd
-.. ### TODO (remove this comment line after translation)
-  for [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN devices
+- WPA- och WPA2 kryptering har nu stîd fîr [.IDPNL_PREREQUISITES GenMac]
+  kompatibla Wireless LAN devicer
 - TCP/IP interfacet hos WLAN device Ñr nu okonfigurerat vid starten
   nÑr radion Ñr deaktiverad automatiskt vid starten och TCP/IP
   interfacet Ñr konfigurerat vid den tidpunkten
@@ -1798,35 +1793,33 @@ _*Nytt:*_
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuellt], inom dialogen fîr
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP fler TCP/IP alternativ] kan
   storleken hos MTU konfigureras, speciellt fîr DSL anslutningar
-.. ### TODO (remove this comment line after translation)
-- new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
+- ny [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP egenskap] *[=IDT_IDCHB_TRIGGERWAN]* har lagts till
 
 _*ètgÑrdat:*_
 .ul
 - TCP/IP interfacet hos WLAN devicet blir nu riktigt Üterskapat fîr statisk
   konfiguration nÑr radion Üteraktiveras
-.. ### TODO (remove this comment line after translation)
-- the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
-  is now called after the TCP/IP interface is available
-- the calculation scheme of signal strength in percent 
-  in the GenMac Driver Interface Module (DIM) has been corrected
-- when TCP/IP address range conflicts occurr during a
-  [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
-  the existing routes for the TCP/IP interface to be deconfigured 
-  will now be deleted and afterwards be reconfigured for the
-  remaining TCP/IP interface.
+- [.IDPNL_CONFIGURE_SCRIPT scriptanrop vid uppkopplingshÑndelse]
+  anropas nu efter att TCP/IP interfacet Ñr tillgÑngligt
+- berÑkningsschemat fîr signalstyrka i procent
+  i GenMac Driver Interface Module (DIM) har korrigerats
+- nÑr en TCP/IP adressomrÜdeskonflikt upptrÑder under en
+  [.IDPNL_CONFIGURE_HYBRID vÑxling frÜn wireless till kabelanslutning i samma nÑtverk eller vice versa],
+  kommer de existerande vÑgvalen fîr TCP/IP interfacen som skall omkonfigureras
+  nu att raderas och efterÜt bli omkonfigurerade fîr det
+  ÜterstÜende TCP/IP interfacet.
 
-_*Online Help:*_
+_*OnlinehjÑlp:*_
 .ul compact
-- [.IDPNL_MAIN]: added note on WPA supplicant 
-- [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
-- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
-- [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
-- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
-- [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
-- [.IDPNL_LIMITATIONS]: reworked
-- [.IDPNL_CREDITS_GENERAL]: added several credits
+- [.IDPNL_MAIN]: lade till notering om WPA supplicant
+- [.IDPNL_PREREQUISITES]: lade till information om krav fîr WPA kryptering
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: lade till information om WPA kryptering
+- [.IDPNL_PROPERTIES_PAGETCPIP]: lade till information om ny egenskap *[=IDT_IDCHB_TRIGGERWAN]*
+- [.IDPNL_CONFIGURE_SECURITY]: lade till information om WPA kryptering
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: lade till information om konfiguration av MTU
+- [.IDPNL_CONFIGURE_SCRIPT]: korrigerade information om exekvering av script
+- [.IDPNL_LIMITATIONS]: omarbetad
+- [.IDPNL_CREDITS_GENERAL]: lade till Ütskilliga erkÑnnanden
 
 .. ----------------------------------------
 .3 Version 2.14
@@ -2315,14 +2308,13 @@ ErkÑnnande gÜr till:
 - [http://hostap.epitest.fi WPA Supplicant]
 .el
 - Jonas Buys fîr produkttestning av [=TITLE]
-.. ### TODO (remove this comment line after translation)
-- Robert Lalla for help in correcting the calculation scheme
-  of signal strength in percent in the GenMac Driver Interface Module (DIM)
-- Hermann Ulrichskîtter for testing the GenMac Driver Interface Module
-  and fixing a bug in it, as well as providing suggestions for extension of 
-  the online help
-- Thorolf Godawa for testing the GenMac Driver Interface Module and
-  bug reports
+- Robert Lalla fîr hjÑlp med att korrigera berÑkningsschemat
+  fîr signalstyrka i procent hos GenMac Driver Interface Module (DIM)
+- Hermann Ulrichskîtter fîr test av GenMac Driver Interface Modulen
+  och ÜtgÑrdat en bugg i den, sÜ vÑl som fîrslag till utîkning av
+  onlinehjÑlpen
+- Thorolf Godawa fîr test av GenMac Driver Interface Modulen och
+  buggrapporter
 
 .. ----------------------------------------
 .3 ErkÑnnanden till îversÑttare

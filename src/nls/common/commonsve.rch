@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.8 2006-10-02 23:12:25 cla Exp $
+* $Id: commonsve.rch,v 1.9 2006-11-12 18:29:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -79,13 +79,12 @@
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
-// ### TODO (remove this comment line after translation)
 #define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
-#define IDT_IDTXT_ENCNOTSUPP                "Error: the selected connection profile could not be " \
-                                            "loaded, as the configured encryption is not supported " \
-                                            "for this device:"
-#define IDT_IDTXT_CONPROFILE                "Connection profile:"
-#define IDT_IDTXT_ENCTYPE                   "Encryption:"
+#define IDT_IDTXT_ENCNOTSUPP                "Fel: den valda anslutningsprofilen kunde inte " \
+                                            "laddas, eftersom den konfigurerade krypteringen inte st”ds " \
+                                            "av devicet:"
+#define IDT_IDTXT_CONPROFILE                "Anslutningsprofil:"
+#define IDT_IDTXT_ENCTYPE                   "Kryptering:"
 #define IDT_IDTXT_DEVNAME                   "Device:"
 
 // ---------------- dialog resource strings for selection dialog
@@ -119,8 +118,7 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIP                     "TCP/IP konfiguration egenskaper"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDCHB_TRIGGERWAN                "Trigger WAN connection on connect"
+#define IDT_IDCHB_TRIGGERWAN                "Trigga WAN anslutning vid uppkoppling"
 #define IDT_IDCHB_EXECSETUP                 "Exekvera LAN konfiguration vid nerkoppling"
 #define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomr†deskonflikter"
 
@@ -173,7 +171,7 @@
 #define IDT_IDCHB_INCLUDEINSCAN             "Inkludera i anslutningsscanning"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Anslutning"
-#define IDT_IDGRP_PROFILECONNECTION2        "Ansluting egenskaper 2/2"
+#define IDT_IDGRP_PROFILECONNECTION2        "Anslutning egenskaper 2/2"
 #define IDT_IDTXT_SELNETWORK                "Best„m n„tverkstyp"
 
 #define IDT_IDDLG_PROFILE_PAGESECURITY      "S„kerhet"
@@ -274,10 +272,9 @@
                                             "\015\015"
 #define IDT_IDSTR_IPCONFLICT2               "Tryck Ja f”r att deaktivera interface lan%u, Nej f”r att annulera konfigurationen " \
                                             "av interface hos Wireless LAN device"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDSTR_ENCNOTSUPPORTED           "Error:\015" \
-                                            "%s configured for connection profile '%s' " \
-                                            "is not supported by device '%s'"
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Fel:\015" \
+                                            "%s konfigurationen f”r anslutningsprofil '%s' " \
+                                            "st”ds inte av device '%s'"
 
 #define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
 #define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
