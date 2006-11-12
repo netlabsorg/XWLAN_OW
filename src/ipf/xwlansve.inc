@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.27 2006-11-12 18:29:38 cla Exp $
+.. $Id: xwlansve.inc,v 1.28 2006-11-12 23:42:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -379,6 +379,7 @@ hos Wireless LAN device:
   - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
+  - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
 
 .. ----------------------------------------
@@ -1724,7 +1725,7 @@ inom kontextmenyn hos [=TITLE] widgeten/fînstret.
   om vÑxling av Wireless LAN device, i notboken med egenskaper
   sidan [.IDPNL_PROPERTIES_PAGETCPIP],  stÑll in vÑrdet fîr
   alternativet *[=IDT_IDTXT_CONFLRESOLVE]* till
-  *[=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]*.
+  *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
 
 _*VÑxla till kabelanslutning*_
 
@@ -1794,6 +1795,10 @@ _*Nytt:*_
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP fler TCP/IP alternativ] kan
   storleken hos MTU konfigureras, speciellt fîr DSL anslutningar
 - ny [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP egenskap] *[=IDT_IDCHB_TRIGGERWAN]* har lagts till
+.. ### TODO (remove this comment line after translation)
+- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the 
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
+  This was required for [.IDPNL_CONFIGURE_SWITCH]
 
 _*ètgÑrdat:*_
 .ul
@@ -1815,9 +1820,13 @@ _*OnlinehjÑlp:*_
 - [.IDPNL_PREREQUISITES]: lade till information om krav fîr WPA kryptering
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: lade till information om WPA kryptering
 - [.IDPNL_PROPERTIES_PAGETCPIP]: lade till information om ny egenskap *[=IDT_IDCHB_TRIGGERWAN]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: lade till information om egenskap *[=IDT_IDTXT_CONFLRESOLVE]*
 - [.IDPNL_CONFIGURE_SECURITY]: lade till information om WPA kryptering
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: lade till information om konfiguration av MTU
 - [.IDPNL_CONFIGURE_SCRIPT]: korrigerade information om exekvering av script
+.. ### TODO (remove this comment line after translation)
+- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
+  from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
 - [.IDPNL_LIMITATIONS]: omarbetad
 - [.IDPNL_CREDITS_GENERAL]: lade till Ütskilliga erkÑnnanden
 

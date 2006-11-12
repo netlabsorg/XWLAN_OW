@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.66 2006-10-02 23:12:23 cla Exp $
+* $Id: commondeu.rch,v 1.67 2006-11-12 23:42:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -320,6 +320,7 @@
 #define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Benutzeranfrage"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Konfiguration Wireless LAN-Schnittstelle beibehalten"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Konfiguration andere LAN-Schnittstelle beibehalten"
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatisch"
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Lade Statussymbol-Satz aus Verzeichnis"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Setze Skript-Verzeichnis"

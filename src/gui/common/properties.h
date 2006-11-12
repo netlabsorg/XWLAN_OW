@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.21 2006-10-02 23:12:15 cla Exp $
+* $Id: properties.h,v 1.22 2006-11-12 23:42:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -83,9 +83,10 @@ typedef struct _PROPERTIESDATA {
 #define BITMAPSTYLE_ROTATION_270    3
 
 // values for PROPERTIESDATA.ulTCPIPConflictResolve
-#define TCPIP_CONFLICTRESOLVE_PROMPT      0
-#define TCPIP_CONFLICTRESOLVE_KEEPWLAN    1
-#define TCPIP_CONFLICTRESOLVE_KEEPOTHER   2
+#define TCPIP_CONFLICTRESOLVE_PROMPT    0
+#define TCPIP_CONFLICTRESOLVE_KEEPWLAN  1
+#define TCPIP_CONFLICTRESOLVE_KEEPOTHER 2
+#define TCPIP_CONFLICTRESOLVE_AUTO      3
 
 // range for PROPERTIESDATA.ulScanIntervalSeconds
 #define MIN_SCANINTERVAL  2

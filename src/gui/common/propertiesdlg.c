@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.53 2006-10-02 23:12:15 cla Exp $
+* $Id: propertiesdlg.c,v 1.54 2006-11-12 23:42:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -284,7 +284,7 @@ switch (ulWindowId)
       // fill listbox
       _setupListbox( hwnd, IDCBX_CONFLRESOLVE,
                      psdd->hmodResource, IDSTR_CONFLRESOLVE_PROMPT,
-                     IDSTR_CONFLRESOLVE_KEEPOTHER - IDSTR_CONFLRESOLVE_PROMPT + 1);
+                     IDSTR_CONFLRESOLVE_AUTO - IDSTR_CONFLRESOLVE_PROMPT + 1);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:

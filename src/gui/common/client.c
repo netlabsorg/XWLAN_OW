@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.157 2006-11-12 22:34:37 cla Exp $
+* $Id: client.c,v 1.158 2006-11-12 23:42:33 cla Exp $
 *
 * ===========================================================================
 *
@@ -3052,6 +3052,20 @@ switch (ulTimerId)
                ulResult            = MBID_NO;
                ulOutdatedInterface = pcd->pd.ulIpInterface;
                break;
+
+            case TCPIP_CONFLICTRESOLVE_AUTO:
+               // determine if radio is active
+               if (CLIENT_RADIOISACTIVE( pcd))
+                  {
+                  ulResult            = MBID_YES;
+                  ulOutdatedInterface = ulConflictingInterface;
+                  }
+               else
+                  {
+                  ulResult            = MBID_NO;
+                  ulOutdatedInterface = pcd->pd.ulIpInterface;
+                  }
+               break;
             }
 
          // before unconfiguring the outdated interface, backup and then 
@@ -3093,6 +3107,9 @@ switch (ulTimerId)
             free( pbRouteData);
             pbRouteData = NULL;
             }
+
+         // give a beep to show that the desired interface is avalable
+         DosBeep( 2000, 300);
          }
 
       // start timer again

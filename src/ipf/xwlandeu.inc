@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.148 2006-11-06 19:27:26 cla Exp $
+.. $Id: xwlandeu.inc,v 1.149 2006-11-12 23:42:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -388,6 +388,7 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
   - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
+  - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
 
 .. ----------------------------------------
@@ -1811,7 +1812,7 @@ auf die kabellose Verbindung vollzogen.
   Wireless LAN-Einheit gewechselt werden soll, kînnen Sie auf der
   Eigenschaften-Notizbuchseite [.IDPNL_PROPERTIES_PAGETCPIP] den Wert
   fÅr die Option *[=IDT_IDTXT_CONFLRESOLVE]* auf
-  *[=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]* setzen.
+  *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* setzen.
 
 _*Umschalten zu kabelgebundener Verbindung*_
 
@@ -1884,6 +1885,9 @@ _*Neu:*_
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP weitere TCP/IP-Optionen] die
   Grî·e der MTU, isbesondere fÅr DSL-Verbindungen, konfiguriert werden.
 - neue [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaft] *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt
+- neuer Wert *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* wurde fÅr die
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaft] *[=IDT_IDTXT_CONFLRESOLVE]* hinzugefÅgt.
+  Dies wird benîtigt fÅr das [.IDPNL_CONFIGURE_SWITCH]
 
 _*Behobene Fehler:*_
 .ul
@@ -1904,8 +1908,11 @@ _*Online-Hilfe:*_
 - [.IDPNL_PREREQUISITES]: Voraussetzungen fÅr WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Information zur neuen Eigenschaft *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt 
+  [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zur Eigenschaft *[=IDT_IDTXT_CONFLRESOLVE]* hinzugefÅgt
 - [.IDPNL_CONFIGURE_SECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Informationen Åber Konfiguration der MTU hinzugefÅgt
+- [.IDPNL_CONFIGURE_SWITCH]: Empfehlung zum Setzen der Eigenschaft *[=IDT_IDTXT_CONFLRESOLVE]*
+  von *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* auf *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* geÑndert
 - [.IDPNL_CONFIGURE_SCRIPT]: Details bzgl. Aufrufzeitpunkt der Scripte korrigiert
 - [.IDPNL_LIMITATIONS]: Åberarbeitet
 - [.IDPNL_CREDITS_GENERAL]: verschiedene Danksagungen hinzugefÅgt

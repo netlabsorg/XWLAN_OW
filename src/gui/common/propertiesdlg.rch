@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.7 2006-10-02 23:12:17 cla Exp $
+* $Id: propertiesdlg.rch,v 1.8 2006-11-12 23:42:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -121,6 +121,7 @@
 #define IDSTR_CONFLRESOLVE_PROMPT      0x4230
 #define IDSTR_CONFLRESOLVE_KEEPWLAN    0x4231
 #define IDSTR_CONFLRESOLVE_KEEPOTHER   0x4232
+#define IDSTR_CONFLRESOLVE_AUTO        0x4233
 
 #define IDSTR_TITLE_LOADBITMAPSET      0x4240
 #define IDSTR_TITLE_SETSCRIPTDIR       0x4241

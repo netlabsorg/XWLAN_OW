@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.61 2006-10-02 23:12:24 cla Exp $
+* $Id: commoneng.rch,v 1.62 2006-11-12 23:42:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -318,6 +318,7 @@
 #define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Prompt user"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Keep configuration of Wireless LAN Interface"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Keep configuration of other interface"
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatic"
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Load status symbol set from directory"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Set script directory"

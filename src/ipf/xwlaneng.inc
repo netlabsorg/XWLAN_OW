@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.156 2006-11-06 19:27:30 cla Exp $
+.. $Id: xwlaneng.inc,v 1.157 2006-11-12 23:42:44 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -379,6 +379,7 @@ of the TCP/IP interface of the Wireless LAN device:
   - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
+  - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
 
 .. ----------------------------------------
@@ -1724,7 +1725,7 @@ the switch to the wireless interface has finished.
   about switching to the Wireless LAN device, within the
   properties notebook page [.IDPNL_PROPERTIES_PAGETCPIP]
   set the value for the option *[=IDT_IDTXT_CONFLRESOLVE]* to
-  *[=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]*.
+  *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
 
 _*Switching to cabled connection*_
 
@@ -1794,6 +1795,9 @@ _*New:*_
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
   of the MTU can be configured, especially for DSL connections
 - new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
+- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the 
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
+  This was required for [.IDPNL_CONFIGURE_SWITCH]
 
 _*Fixed:*_
 .ul
@@ -1815,9 +1819,12 @@ _*Online Help:*_
 - [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about property *[=IDT_IDTXT_CONFLRESOLVE]*
 - [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
 - [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
+- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
+  from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
 - [.IDPNL_LIMITATIONS]: reworked
 - [.IDPNL_CREDITS_GENERAL]: added several credits
 

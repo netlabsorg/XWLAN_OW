@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.9 2006-11-12 18:29:41 cla Exp $
+* $Id: commonsve.rch,v 1.10 2006-11-12 23:42:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -318,6 +318,8 @@
 #define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Fr†ga anv„ndaren"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Beh†ll konfiguration hos Wireless LAN interface"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Beh†ll konfiguration hos annat interface"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatic"
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Ladda statussymbolset fr†n katalog"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "St„ll in scriptkatalog"
