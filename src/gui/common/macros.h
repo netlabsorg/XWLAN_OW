@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: macros.h,v 1.4 2006-09-27 20:14:08 cla Exp $
+* $Id: macros.h,v 1.5 2006-11-12 22:07:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,6 +36,7 @@
 #define FUNCENTER  printf( __FUNCNAME__": ->\n")
 #define FUNCEXIT   printf( __FUNCNAME__": <-\n")
 #define FUNCEXITRC printf( __FUNCNAME__": <- rc=%u/0x%p\n", rc, rc)
+#define FUNCEXITBL printf( __FUNCNAME__": <- result=%u\n", fResult)
 #define DPRINTF(p) printf p
 #define DMARK      printf( __FUNCNAME__": (%u)\n", __LINE__)
 
@@ -52,6 +53,7 @@
 #define FUNCENTER
 #define FUNCEXIT
 #define FUNCEXITRC
+#define FUNCEXITBL
 #define DPRINTF(p)
 #define DMARK
 #define CHECKMEM
