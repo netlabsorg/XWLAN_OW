@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.42 2006-11-12 23:41:02 cla Exp $
+* $Id: drvtcp.c,v 1.43 2006-11-13 23:03:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -1260,6 +1260,7 @@ APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface
          ULONG          i;
          ULONG          ulNetAddress;
          ULONG          ulCheckNetAddress;
+
 do
    {
    // check parms
@@ -1308,6 +1309,10 @@ do
 
    } while (FALSE);
 
+if (rc != NO_ERROR)
+   {
+   FUNCEXITRC;
+   }
 return rc;
 }
 
