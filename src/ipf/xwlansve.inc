@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.28 2006-11-12 23:42:46 cla Exp $
+.. $Id: xwlansve.inc,v 1.29 2006-11-14 23:21:04 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1795,10 +1795,9 @@ _*Nytt:*_
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP fler TCP/IP alternativ] kan
   storleken hos MTU konfigureras, speciellt fîr DSL anslutningar
 - ny [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP egenskap] *[=IDT_IDCHB_TRIGGERWAN]* har lagts till
-.. ### TODO (remove this comment line after translation)
-- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the 
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
-  This was required for [.IDPNL_CONFIGURE_SWITCH]
+- nytt vÑrde *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* lades till fîr
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP egenskapen] *[=IDT_IDTXT_CONFLRESOLVE]*.
+  Detta krÑvdes fîr [.IDPNL_CONFIGURE_SWITCH]
 
 _*ètgÑrdat:*_
 .ul
@@ -1824,9 +1823,8 @@ _*OnlinehjÑlp:*_
 - [.IDPNL_CONFIGURE_SECURITY]: lade till information om WPA kryptering
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: lade till information om konfiguration av MTU
 - [.IDPNL_CONFIGURE_SCRIPT]: korrigerade information om exekvering av script
-.. ### TODO (remove this comment line after translation)
-- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
-  from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
+- [.IDPNL_CONFIGURE_SWITCH]: Ñndrade rekommendation fîr instÑllning av egenskapen *[=IDT_IDTXT_CONFLRESOLVE]*
+  frÜn *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* till *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
 - [.IDPNL_LIMITATIONS]: omarbetad
 - [.IDPNL_CREDITS_GENERAL]: lade till Ütskilliga erkÑnnanden
 
