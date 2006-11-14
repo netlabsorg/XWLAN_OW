@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.159 2006-11-14 22:34:31 cla Exp $
+* $Id: client.c,v 1.160 2006-11-14 23:31:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -3112,7 +3112,8 @@ switch (ulTimerId)
             }
 
          // give a beep to show that the desired interface is avalable
-         DosBeep( 2000, 300);
+         if (pcd->pd.ulTCPIPConflictResolve == TCPIP_CONFLICTRESOLVE_AUTO)
+            DosBeep( 2000, 300);
          }
 
       // start timer again
