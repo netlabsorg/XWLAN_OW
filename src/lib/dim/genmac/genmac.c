@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.64 2006-11-05 20:02:50 cla Exp $
+* $Id: genmac.c,v 1.65 2006-11-14 22:13:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,9 +22,11 @@
 ****************************************************************************/
 
 
+#define COMPILE_ENABLEDEBUGOUTPUT         0
+#define COMPILE_LOGLEVELDETAILS           0
+
 #define COMPILE_FAKEDRIVERNAME            0
 #define COMPILE_FAKEDRIVERVERSION         0
-#define COMPILE_LOGLEVELDETAILS           0
 
 #pragma strings(readonly)
 
@@ -378,7 +380,7 @@ do
          psd->usStatus = WLAN_STATUS_SEARCHING;
       }
 
-#ifdef DEBUG
+#if COMPILE_ENABLEDEBUGOUTPUT
    // inn debug mode print status change
    if (ulLastStatus != psd->usStatus)
       {

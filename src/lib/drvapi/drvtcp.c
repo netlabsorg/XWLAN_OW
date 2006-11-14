@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.44 2006-11-14 22:02:15 cla Exp $
+* $Id: drvtcp.c,v 1.45 2006-11-14 22:07:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
  */
 
 #define COMPILE_DETACHCLIENTDAEMON 0
+#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -83,6 +84,9 @@ typedef IFNET *PIFNET;
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
+#if COMPILE_DISABLEDEBUGOUTPUT
+#undef DEBUG
+#endif
 #include <drvapi.h>
 
 #define INCL_WTK

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.15 2006-10-01 00:25:31 cla Exp $
+* $Id: drvaccess.c,v 1.16 2006-11-14 22:10:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,9 +43,9 @@
 #include <init.h>
 
 #define COMIPLE_DISCARD_UNUSED_DIM 1
-#define COMIPLE_PRINTF_DIMCALLS    1
+#define COMIPLE_PRINTF_DIMCALLS    0
 
-#if defined(  COMIPLE_PRINTF_DIMCALLS) && defined( DEBUG)
+#if COMIPLE_PRINTF_DIMCALLS && defined( DEBUG)
 #define DIMENTER        printf( __FUNCNAME__".%s: ->\n", pdim->szModuleBaseName)
 #define DIMENTERPARM(v) printf( __FUNCNAME__".%s: %u ->\n", pdim->szModuleBaseName, v)
 #define DIMEXIT         printf( __FUNCNAME__".%s: <-\n", pdim->szModuleBaseName)
