@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.158 2006-11-12 23:42:33 cla Exp $
+* $Id: client.c,v 1.159 2006-11-14 22:34:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -2692,6 +2692,9 @@ switch (ulCommandId)
          // make sure to execute start script
          pcd->fScriptOnRadioEnablePending = TRUE;
          }
+      else
+         // unconfigure interface
+         _unconfigureWifiInterface( pcd, TRUE, FALSE);
       break;
 
    case IDMEN_EDITPROFILE:
