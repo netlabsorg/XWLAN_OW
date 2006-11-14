@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.22 2006-09-27 22:20:03 cla Exp $
+* $Id: project.h,v 1.23 2006-11-14 23:31:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,8 +43,8 @@
 #define __WPA_REQUIRED_LIBC_GCCVER__        "3.2.2 Beta 4"
 
 /* state minimum genmac version for WPA support */
-#define __WPA_GENMAC_MINVERSION__           0x00010008
-#define __WPA_GENMAC_MINVERSION_LIT__       "V1.08"
+#define __WPA_GENMAC_MINVERSION__           0x00020000
+#define __WPA_GENMAC_MINVERSION_LIT__       "V2.00"
 
 
 
