@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.45 2006-11-14 22:07:52 cla Exp $
+* $Id: drvtcp.c,v 1.46 2006-11-14 22:14:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -103,6 +103,9 @@ typedef IFNET *PIFNET;
 
 static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction)
 {
+#if COMPILE_DISABLEDEBUGOUTPUT
+return;
+#else
          PSZ            pszInterface;
          ULONG          ulItem;
          struct sockaddr_in * psa_in;
@@ -132,8 +135,8 @@ do
 
    } while (FALSE);
 
-
 return;
+#endif
 }
 
 // --------------------------------------------------------------------------
