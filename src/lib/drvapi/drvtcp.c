@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.43 2006-11-13 23:03:25 cla Exp $
+* $Id: drvtcp.c,v 1.44 2006-11-14 22:02:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -277,6 +277,44 @@ if (usSocket)
 FUNCEXITRC;
 return rc;
 }
+// --------------------------------------------------------------------------
+
+static APIRET _killProcess( PSZ pszExeName, ULONG ulLoopWait)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulIndex = 0;
+         HPROCSTAT      hp = NULLHANDLE;
+         PROCESSINFO    pi;
+
+do
+   {
+   // check parms
+   if ((!pszExeName)  ||
+       (!*pszExeName))
+      break;
+
+   rc = WtkInitializeProcessStatus( &hp, 0);
+   if (rc == NO_ERROR)
+      {
+
+      while (WtkQueryProcess( hp, pszExeName, ulIndex, &pi) == NO_ERROR)
+         {
+         DosKillProcess( DKP_PROCESS, pi.pid);
+         ulIndex++;
+         }
+      rc = NO_ERROR;
+
+     WtkTerminateProcessStatus( hp);
+
+     // give up some time
+     DosSleep( ulLoopWait);
+     }
+
+   } while (FALSE);
+
+return rc;
+}
+
 // --------------------------------------------------------------------------
 
 static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
@@ -711,8 +749,6 @@ static BOOL _requestDhcpLease( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
-         HPROCSTAT      hp = NULLHANDLE;
-         PROCESSINFO    pi;
 
 FUNCENTER;
 
@@ -726,18 +762,11 @@ do
 
    // a previous "dhcpmon /t" may not have worked if issued
    // during a dhcpstrt command. Then the client will hang
-   // and do not work anylonger, in suhc cases we explicitely kill it
-   rc = WtkInitializeProcessStatus( &hp, 0);
-   if (rc == NO_ERROR)
-      {
-      rc = WtkQueryProcess( hp, "DHCPCD.EXE", 0, &pi);
-      if (rc == NO_ERROR)
-         DosKillProcess( DKP_PROCESS, pi.pid);
-     WtkTerminateProcessStatus( hp);
+   // and do not work anylonger, in such cases we explicitely kill it
+   _killProcess( "DHCPCD.EXE", WAIT_DHCPCD_STARTSTOP);
 
-     // also here give up some time
-     DosSleep( WAIT_DHCPCD_STARTSTOP);
-     }
+   // kill dhcpstrt.exe as well
+   _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
@@ -1258,8 +1287,15 @@ APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
+
          ULONG          ulNetAddress;
+         ULONG          ulNetMask;
+         ULONG          ulHostPart;
+
          ULONG          ulCheckNetAddress;
+         ULONG          ulCheckNetMask;
+
+         ULONG          ulComonNetMask;
 
 do
    {
@@ -1273,8 +1309,8 @@ do
    *pulConflictingInterface = -1;
 
    // determine net part of address of interface to check
-   ulNetAddress = _getInterfaceAddressItem( ulInterface, SIOCGIFADDR) &
-                  _getInterfaceAddressItem( ulInterface, SIOCGIFNETMASK);
+   ulNetAddress = _getInterfaceAddressItem( ulInterface, SIOCGIFADDR);
+   ulNetMask    = _getInterfaceAddressItem( ulInterface, SIOCGIFNETMASK);
 
    // don't check for an inactive address
    if (!ulNetAddress)
@@ -1292,12 +1328,19 @@ do
          continue;
 
       // determine net address part for interface to check
-      ulCheckNetAddress = _getInterfaceAddressItem( i, SIOCGIFADDR) &
-                          _getInterfaceAddressItem( i, SIOCGIFNETMASK);
+      ulCheckNetAddress = _getInterfaceAddressItem( i, SIOCGIFADDR);
+      ulCheckNetMask    = _getInterfaceAddressItem( i, SIOCGIFNETMASK);
 
       // don't check unconfigured interfaces
       if (!ulCheckNetAddress)
          continue;
+
+      // first, see which netmask to take
+      ulComonNetMask  = MIN( ulNetMask, ulCheckNetMask);
+
+      // mask the labels
+      ulNetAddress      &= ulComonNetMask;
+      ulCheckNetAddress &= ulComonNetMask;
 
       // now check the range
       if (ulNetAddress == ulCheckNetAddress)
