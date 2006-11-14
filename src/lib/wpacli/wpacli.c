@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.7 2006-11-05 19:59:52 cla Exp $
+* $Id: wpacli.c,v 1.8 2006-11-14 22:30:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -396,6 +396,9 @@ static APIRET _launchSupplicant( PSZ pszParms, PPID ppid, BOOL fDebug)
 
 do
    {
+   // check if we need debug output
+   READINITVALUE( "Debug_WPASupplicant", fDebug);
+
    // determine DIM executable path - we load supplicant from that
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
@@ -469,8 +472,9 @@ do
       DosSleep( 500);
 
       pidWpaSuplicant = _getSupplicantPid();
-      DPRINTF(( __FUNCNAME__": launched wpa supplicant rc %u pid %u with %s\n", 
-               rc, pidWpaSuplicant, szParms));
+      if (fDebug)
+         printf( "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n", 
+                 rc, pidWpaSuplicant, szParms);
       }
 
    } while (FALSE);
@@ -558,13 +562,14 @@ return rc;
   if (rc  != NO_ERROR)                                                      \
      break;                                                                 \
 
-#define CHECKREPLY(v)                        \
-  if (stricmp( szReply,v))                   \
-     {                                       \
-     DPRINTF(( "XWLAN.WPACLI: break on error\n")); \
-     rc = ERROR_GEN_FAILURE;                 \
-     break;                                  \
-     }                                       \
+#define CHECKREPLY(v)                              \
+  if (stricmp( szReply,v))                         \
+     {                                             \
+     if (fDebug)                                   \
+        printf( "XWLAN.WPACLI: break on error\n"); \
+     rc = ERROR_GEN_FAILURE;                       \
+     break;                                        \
+     }                                             \
 
 
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
