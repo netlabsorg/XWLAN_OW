@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.47 2006-11-20 16:27:48 cla Exp $
+* $Id: drvtcp.c,v 1.48 2006-11-20 17:44:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -306,7 +306,8 @@ do
 
       while (WtkQueryProcess( hp, pszExeName, ulIndex, &pi) == NO_ERROR)
          {
-         DosKillProcess( DKP_PROCESS, pi.pid);
+         rc = DosKillProcess( DKP_PROCESS, pi.pid);
+         printf( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
          ulIndex++;
          }
       rc = NO_ERROR;
@@ -722,7 +723,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _releaseDhcpLease( ULONG ulInterface)
+BOOL WLanTerminateDhcpClient( VOID)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -750,6 +751,25 @@ do
    // kill dhcpstrt.exe as well
    _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
 
+   } while (FALSE);
+
+FUNCEXITBL;
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _releaseDhcpLease( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+
+FUNCENTER;
+
+do
+   {
+   // terminate client
+   WLanTerminateDhcpClient();
 
    // completely disable interface
    WLanUnconfigureStaticIpInterface( ulInterface, TRUE);

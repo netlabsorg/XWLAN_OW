@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.15 2006-11-12 23:41:04 cla Exp $
+* $Id: drvtcp.h,v 1.16 2006-11-20 17:44:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,6 +72,8 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRou
 BOOL WLanSuspendStaticIpInterface( ULONG ulInterface);
 BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
 BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd);
+
+BOOL WLanTerminateDhcpClient( VOID);
 
 BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
