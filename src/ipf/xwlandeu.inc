@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.149 2006-11-12 23:42:40 cla Exp $
+.. $Id: xwlandeu.inc,v 1.150 2006-11-20 17:01:48 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1868,6 +1868,17 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 .... ----------------------------------------
 ...an IDPNL_REVISION_UNRELEASED
 ...
+.. ----------------------------------------
+.3 Version 3.01
+.. ----------------------------------------
+.an IDPNL_REVISION_301
+.
+_*Behobene Fehler:*_
+.ul
+- Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und
+  die TCP/IP-Schnittstelle der Wireless LAN Einheit mit DHCP konfiguriert wurde.
+  Die erm”glicht eine saubere [.IDPNL_CONFIGURE_SWITCH].
+
 .. ----------------------------------------
 .3 Version 3.00
 .. ----------------------------------------

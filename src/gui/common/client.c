@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.160 2006-11-14 23:31:07 cla Exp $
+* $Id: client.c,v 1.161 2006-11-20 17:01:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -2657,19 +2657,24 @@ if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
 switch (ulCommandId)
    {
    case IDMEN_ENABLERADIO:
+      {
+               APIRET         rc = NO_ERROR;
+               PROFILEDATA    pdTmp;
+
       // enable/disable radio
       pcd->pd.fEnableRadio = (!CLIENT_RADIOISACTIVE( pcd));
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
       WriteProperties( &pcd->pd);
 
+      // load the profile
+      rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+      if (rc != NO_ERROR)
+         break;
+
       if (pcd->pd.fEnableRadio)
          {
-                  APIRET         rc = NO_ERROR;
-                  PROFILEDATA    pdTmp;
-                  BOOL           fIpInterfaceModified;
+                  BOOL           fIpInterfaceModified = FALSE;
 
-         // load the profile
-         rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
 
          // if radio reenabled and IP interface configuration
          // per DHCP is not completed, reinitiate request
@@ -2683,9 +2688,10 @@ switch (ulCommandId)
                   BEEP_ERROR_CONFIG( pcd);
                   DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
                   }
+               pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
                }
-            pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
 
+            // make sure to take care for delayed configuration
             _forceInterfaceConfiguration( pcd);
             }
 
@@ -2694,7 +2700,12 @@ switch (ulCommandId)
          }
       else
          // unconfigure interface
-         _unconfigureWifiInterface( pcd, TRUE, FALSE);
+         // take down interface completely (kills DHCPCD)
+         // if DHCP config is configured
+         _unconfigureWifiInterface( pcd, 
+                                    (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP),
+                                    FALSE);
+      }
       break;
 
    case IDMEN_EDITPROFILE:

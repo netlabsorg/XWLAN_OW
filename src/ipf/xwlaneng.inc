@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.157 2006-11-12 23:42:44 cla Exp $
+.. $Id: xwlaneng.inc,v 1.158 2006-11-20 17:01:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1778,6 +1778,17 @@ The current version of [=TITLE] has the following limitations:
 .... ----------------------------------------
 ...an IDPNL_REVISION_UNRELEASED
 ...
+.. ----------------------------------------
+.3 Version 3.01
+.. ----------------------------------------
+.an IDPNL_REVISION_301
+.
+_*Fixed:*_
+.ul
+- the DHCP client deamon is now stopped when radio is turned
+  off and the TCP/IP interface of the Wireless LAN device was
+  configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
+
 .. ----------------------------------------
 .3 Version 3.00
 .. ----------------------------------------
