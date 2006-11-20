@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.161 2006-11-20 17:01:44 cla Exp $
+* $Id: client.c,v 1.162 2006-11-20 17:45:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -2699,12 +2699,9 @@ switch (ulCommandId)
          pcd->fScriptOnRadioEnablePending = TRUE;
          }
       else
-         // unconfigure interface
-         // take down interface completely (kills DHCPCD)
-         // if DHCP config is configured
-         _unconfigureWifiInterface( pcd, 
-                                    (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP),
-                                    FALSE);
+         // terminate DHCPD client, if WLAN interface is DHCP configured
+         if (pdTmp.tcd.ulCfgType = WLAN_TCPCFG_DHCP)
+            WLanTerminateDhcpClient();
       }
       break;
 
