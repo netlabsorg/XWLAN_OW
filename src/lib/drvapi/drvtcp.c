@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.46 2006-11-14 22:14:57 cla Exp $
+* $Id: drvtcp.c,v 1.47 2006-11-20 16:27:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -739,6 +739,18 @@ do
    // terminate DHCP client
    _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /t");
 
+   // take some time to make sure that DHCPCD is down
+   DosSleep( WAIT_DHCPCD_STARTSTOP);
+
+   // a previous "dhcpmon /t" may not have worked if issued
+   // during a dhcpstrt command. Then the client will hang
+   // and do not work anylonger, in such cases we explicitely kill it
+   _killProcess( "DHCPCD.EXE", WAIT_DHCPCD_STARTSTOP);
+
+   // kill dhcpstrt.exe as well
+   _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
+
+
    // completely disable interface
    WLanUnconfigureStaticIpInterface( ulInterface, TRUE);
 
@@ -763,17 +775,6 @@ do
    {
    // release lease
    _releaseDhcpLease( ulInterface);
-
-   // take some time to make sure that DHCPCD is down
-   DosSleep( WAIT_DHCPCD_STARTSTOP);
-
-   // a previous "dhcpmon /t" may not have worked if issued
-   // during a dhcpstrt command. Then the client will hang
-   // and do not work anylonger, in such cases we explicitely kill it
-   _killProcess( "DHCPCD.EXE", WAIT_DHCPCD_STARTSTOP);
-
-   // kill dhcpstrt.exe as well
-   _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
