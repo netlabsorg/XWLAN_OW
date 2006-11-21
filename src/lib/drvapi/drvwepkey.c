@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvwepkey.c,v 1.1 2004-06-21 20:39:49 warped Exp $
+* $Id: drvwepkey.c,v 1.2 2006-11-21 19:19:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -76,7 +76,7 @@ do
          if (ulStrLen)
             {
             ulCharsConverted = 0;
-            if (!strncmp( pszKey, "0x", 2))
+            if (!strnicmp( pszKey, "0x", 2))
                {
                // check strlen
                if (ulStrLen != ulHexStrMaxlen)

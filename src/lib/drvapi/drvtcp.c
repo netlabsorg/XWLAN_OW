@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.48 2006-11-20 17:44:22 cla Exp $
+* $Id: drvtcp.c,v 1.49 2006-11-21 19:19:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -101,11 +101,9 @@ typedef IFNET *PIFNET;
 
 // --------------------------------------------------------------------------
 
-static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction)
+static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
 {
-#if COMPILE_DISABLEDEBUGOUTPUT
-return;
-#else
+         BOOL           fDebugShowCommands = FALSE;
          PSZ            pszInterface;
          ULONG          ulItem;
          struct sockaddr_in * psa_in;
@@ -113,11 +111,16 @@ return;
          CHAR           szGateway[ 32];
 do
    {
+   // check if we need debug output
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
+   if (!fDebugShowCommands)
+      break;
+
    // check parm
    if (!prte)
       break;
 
-   pszInterface = (PBYTE) prte + sizeof( RTENTRY);
+   pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
 
    psa_in = (struct sockaddr_in *) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
@@ -129,14 +132,14 @@ do
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, WLanGetAscIpLabel( ulItem));
 
-   printf( "%10 s%-20s %-20s %s\n",
-            (pszAction) ? pszAction : "",
-            szDest, szGateway, pszInterface);
+   printf( "XWLAN: %u: %10s %-20s %-20s %s\n",
+           NO_ERROR,
+           (pszAction) ? pszAction : "",
+           szDest, szGateway, pszInterface);
 
    } while (FALSE);
 
 return;
-#endif
 }
 
 // --------------------------------------------------------------------------
@@ -243,8 +246,8 @@ do
       // if requested, delete route
       if (fDelete)
          {
-         _dumpRouteEntry( prte, "- delete");
          ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
+         _dumpRouteEntry( prte, "- delete", TRUE);
          }
 
       // store entry or report error
@@ -1653,8 +1656,8 @@ do
    // loop through all routes
    for (i = 0, prte = (PRTENTRY)pbBuffer; i < ulEntries; i++, prte++)
       {
-      _dumpRouteEntry( prte, "- add");
       ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
+      _dumpRouteEntry( prte, "- add", FALSE);
       }
    if (rc != NO_ERROR)
       break;

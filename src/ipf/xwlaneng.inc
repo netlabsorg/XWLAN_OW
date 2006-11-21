@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.158 2006-11-20 17:01:51 cla Exp $
+.. $Id: xwlaneng.inc,v 1.159 2006-11-21 19:19:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1788,6 +1788,8 @@ _*Fixed:*_
 - the DHCP client deamon is now stopped when radio is turned
   off and the TCP/IP interface of the Wireless LAN device was
   configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
+  may now also begin with *0X* (upercase x character)
 
 .. ----------------------------------------
 .3 Version 3.00

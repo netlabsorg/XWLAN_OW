@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.150 2006-11-20 17:01:48 cla Exp $
+.. $Id: xwlandeu.inc,v 1.151 2006-11-21 19:19:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1878,6 +1878,9 @@ _*Behobene Fehler:*_
 - Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und
   die TCP/IP-Schnittstelle der Wireless LAN Einheit mit DHCP konfiguriert wurde.
   Die ermîglicht eine saubere [.IDPNL_CONFIGURE_SWITCH].
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP-SchlÅssel], die im hexadezimaler 
+  Schreibweise eingegeben werden, kînnen nun auch mit *0X* (also mit grossem X)
+  beginnen
 
 .. ----------------------------------------
 .3 Version 3.00
