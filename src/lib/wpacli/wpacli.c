@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.8 2006-11-14 22:30:06 cla Exp $
+* $Id: wpacli.c,v 1.9 2006-12-11 20:55:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -577,7 +577,7 @@ APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
          APIRET         rc = NO_ERROR;
 
          HWPA           hwpa = NULLHANDLE;
-         CHAR           szCommand[ 64];
+         CHAR           szCommand[ 2 * _MAX_PATH];
          CHAR           szReply[ 256];
          CHAR           szCheckReply[ 128];
 

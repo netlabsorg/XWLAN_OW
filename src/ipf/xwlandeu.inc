@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.151 2006-11-21 19:19:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.152 2006-12-11 20:55:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1881,6 +1881,9 @@ _*Behobene Fehler:*_
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP-SchlÅssel], die im hexadezimaler 
   Schreibweise eingegeben werden, kînnen nun auch mit *0X* (also mit grossem X)
   beginnen
+- das Programm bricht nun nicht mehr ab, wenn die Eigenschaft [=IDT_IDTXT_WPAPSK] 
+  auf der Seite [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] fÅr *[=IDT_IDSTR_WEPMODE_WPA_PSK]*
+  oder *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* lÑnger als 43 Zeichen ist (mîglich sind 63 Zeichen)
 
 .. ----------------------------------------
 .3 Version 3.00

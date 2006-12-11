@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.31 2006-11-21 19:19:33 cla Exp $
+.. $Id: xwlansve.inc,v 1.32 2006-12-11 20:55:51 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1791,6 +1791,10 @@ _*Fixed:*_
   configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
   may now also begin with *0X* (upercase x character)
+- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK] 
+  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page 
+  for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
+  is longer than 43 characters (maximum allowed are 63 characters)
 
 .. ----------------------------------------
 .3 Version 3.00
