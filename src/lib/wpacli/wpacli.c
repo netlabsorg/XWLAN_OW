@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.9 2006-12-11 20:55:44 cla Exp $
+* $Id: wpacli.c,v 1.10 2007-01-07 21:31:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -463,6 +463,18 @@ do
       sprintf( szParms, " -i lan%u -C dummy", ulIpInterface);
       if (!fDebug)
          strcat( szParms, " -B"); // normally run supplicant in background
+
+      // with increased debug level, turn on debug output
+      switch (fDebug)
+         {
+         case 2:
+            strcat( szParms, " -d");
+            break;
+
+         case 3:
+            strcat( szParms, " -dd");
+            break;
+         }
 
       // start session
       rc = _launchSupplicant( szParms, &pidWpaSuplicant, fDebug);
