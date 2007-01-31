@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.10 2007-01-07 21:31:26 cla Exp $
+* $Id: wpacli.c,v 1.11 2007-01-31 20:14:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -428,15 +428,6 @@ do
    } while (FALSE);
 
 return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WpaCliTestSupplicant( VOID)
-{
-         PID            pid;
-// check if supplicant can be launched
-return _launchSupplicant( NULL, &pid, FALSE);
 }
 
 // --------------------------------------------------------------------------
