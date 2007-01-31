@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.12 2007-01-31 20:19:37 cla Exp $
+* $Id: wpacli.c,v 1.13 2007-01-31 21:50:14 cla Exp $
 *
 * ===========================================================================
 *
@@ -779,40 +779,6 @@ _initializeCache( CACHE_REINIT);
 
 // cleanup
 if (hwpa) _closeConnection( hwpa);
-return rc;
-} 
-
-
-// --------------------------------------------------------------------------
-
-#define WPASUPPCTRL_SHOWWINDOW  0x1234
-#define WPASUPPCTRL_HIDEWINDOW  0x4321
-static   PSZ            pszWpaSupplicantQueueName = "\\QUEUES\\WPA_SUPPLICANT\\CONTROL";
-
-APIRET WpaShowSupplicantWindow( BOOL fShow)
-{
-         APIRET         rc = NO_ERROR;
-         HQUEUE         hq = NULLHANDLE;
-         PID            pidQueue;
-
-do
-   {
-   // create queue
-   rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
-   if (rc != NO_ERROR)
-      break;
-
-   // send action item
-   rc = DosWriteQueue( hq,
-                      (fShow) ? 
-                         WPASUPPCTRL_SHOWWINDOW :
-                         WPASUPPCTRL_HIDEWINDOW, 
-                       0, NULL, 0);
-
-   } while (FALSE);
-
-// cleanup
-if (hq) DosCloseQueue( hq);
 return rc;
 } 
 
