@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.46 2006-10-01 20:35:22 cla Exp $
+* $Id: client.h,v 1.47 2007-01-31 23:12:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -161,7 +161,7 @@ VOID ClientPaint(HWND hwnd, PCLIENTDATA pcd);
 BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu);
 BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
 BOOL ClientExecuteTimer( HWND hwnd, PCLIENTDATA pcd, ULONG ulTimerId);
-BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
+BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags);
 
 BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd);
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen);

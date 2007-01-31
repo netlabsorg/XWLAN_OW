@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.16 2005-09-02 19:46:58 cla Exp $
+* $Id: xwlan.c,v 1.17 2007-01-31 23:12:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -271,7 +271,7 @@ switch (msg)
 
    case WM_BUTTON1DBLCLK:
       // execute configured mouse action
-      ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK);
+      ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK, SHORT2FROMMP( mp2));
       break;
 
    // ------------------------

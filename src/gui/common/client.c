@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.162 2006-11-20 17:45:59 cla Exp $
+* $Id: client.c,v 1.163 2007-01-31 23:12:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,6 +135,36 @@ switch (msg)
 
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
+
+// --------------------------------------------------------------------------
+
+#define WPASUPPCTRL_SHOWWINDOW        0x1234
+#define WPASUPPCTRL_HIDEWINDOW        0x4321
+#define WPASUPPCTRL_TOGGLESHOWWINDOW  0x5678
+
+static   PSZ            pszWpaSupplicantQueueName = "\\QUEUES\\WPA_SUPPLICANT\\CONTROL";
+
+APIRET _showSupplicantWindow( ULONG ulAction)
+{
+         APIRET         rc = NO_ERROR;
+         HQUEUE         hq = NULLHANDLE;
+         PID            pidQueue;
+do
+   {
+   // create queue
+   rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
+   if (rc != NO_ERROR)
+      break;
+
+   // send action item
+   rc = DosWriteQueue( hq, ulAction, 0, NULL, 0);
+
+   } while (FALSE);
+
+// cleanup
+if (hq) DosCloseQueue( hq);
+return rc;
+} 
 
 // --------------------------------------------------------------------------
 
@@ -3166,18 +3196,29 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
+BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags)
 {
          BOOL           fExit = FALSE;
          ULONG          ulPostMsg;
 
-
-switch (ulCommandId)
+do
    {
+   // handle double-click event only
+   if (ulCommandId != WM_BUTTON1DBLCLK)
+      break;
 
-   case WM_BUTTON1DBLCLK:
+   // handle double-Click with Ctrl-Alt-Shift keys pressed
+   if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
+      _showSupplicantWindow( WPASUPPCTRL_TOGGLESHOWWINDOW);
+      break;
+      }
 
+   // ------------------------------------------
+
+   // handle double-Click with no key pressed
+   if (usKbdFlags == KC_NONE)
+      {
       // for certain actions, check for radio and available profiles first
       switch (pcd->pd.ulActionMB1DBL)
          {
@@ -3228,10 +3269,10 @@ switch (ulCommandId)
 
          } // switch (pcd->pd.ulActionMB1DBL)
 
-      } // case IDMEN_ENABLERADIO:
       break;
+      }
 
-   } // switch (ulCommandId)
+   } while (FALSE);
 
 return TRUE;
 }

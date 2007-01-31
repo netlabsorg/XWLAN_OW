@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.20 2005-01-29 18:09:06 cla Exp $
+* $Id: wlclient.c,v 1.21 2007-01-31 23:12:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -342,7 +342,7 @@ switch (msg)
       WtkDeactivateBubbleHelp( pcd->hwndBubbleHelp);
 
       // execute configured mouse action
-      ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK);
+      ClientExecuteMouseAction( hwnd, pcd, WM_BUTTON1DBLCLK, SHORT2FROMMP( mp2));
       break; // case WM_BUTTON1DBLCLK
 
    // ---------------------------------
