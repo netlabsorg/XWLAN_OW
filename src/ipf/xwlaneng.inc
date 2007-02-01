@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.160 2006-12-11 20:55:48 cla Exp $
+.. $Id: xwlaneng.inc,v 1.161 2007-02-01 22:23:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -227,9 +227,17 @@ The [=TITLE] supports the following mouse actions:
 .ul
 - a click with mouse button two on the widget will
   launch the context menu
-- a double-click with mouse button one on the widget will
-  execute the action defined on the [.IDPNL_PROPERTIES_PAGEMOUSE]
-  page of the [.IDPNL_PROPERTIES properties notebook].
+- a double-click with mouse button one on the widget 
+  - with no keys pressed will execute the action defined 
+    on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
+    [.IDPNL_PROPERTIES properties notebook].
+  - with the Alt key pressed will launch the 
+    [.IDPNL_PROPERTIES properties notebook].
+  - with the Shift key pressed will launch the 
+    [.IDPNL_PROFILE profile selection dialog]
+  - with the Ctrl key pressed will launch the
+    [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+    not available for GenPrism style drivers.
 - moving the mouse pointer over the widget will show
   a bubble help text, including the current status
   of the widget and selected Wireless LAN device.

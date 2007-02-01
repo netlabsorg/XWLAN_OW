@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.152 2006-12-11 20:55:45 cla Exp $
+.. $Id: xwlandeu.inc,v 1.153 2007-02-01 22:23:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -232,9 +232,16 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
 - ein Klick mit Mausknopf Zwei auf das Widget startet das
   KontextmenÅ
 - ein Doppelklick mit Mausknopf Eins auf das Widget
-  fÅhrt die Aktion aus, die auf der [.IDPNL_PROPERTIES_PAGEMOUSE]
-  Seite des [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs]
-  definiert ist.
+  - ohne Tasten gedrÅckt, fÅhrt die Aktion aus, die auf
+    der [.IDPNL_PROPERTIES_PAGEMOUSE] Seite des
+    [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] definiert ist.
+  - mit der Alt-Taste gedrÅckt, îffnet das
+    [.IDPNL_PROPERTIES Eigenschaften-Notizbuch]
+  - mit der Shift-Taste gedrÅckt, îffnet den
+    [.IDPNL_PROFILE Profil-Auswahldialog]
+  - mit der Strg-Taste gedrÅckt, îffnet den
+    [.IDPNL_HOTSPOT_SCAN Scan-Dialog]. Dieser Dialog ist nicht
+    fÅr GenPrism-kompaible Treiber verfÅgbar.
 - wenn der Mauszeiger Åber das Widget bewegt wird, erscheint eine
   Anzeige mit dem gegenwÑrtigen Status des Widgets bzw. der
   ausgewÑhlten Wireless LAN-Einheit. Die Wireless LAN-Einheit

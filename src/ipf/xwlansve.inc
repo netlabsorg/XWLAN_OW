@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.32 2006-12-11 20:55:51 cla Exp $
+.. $Id: xwlansve.inc,v 1.33 2007-02-01 22:23:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -230,6 +230,26 @@ i scanningen) efter en anv„ndar-definierad tidsperiod
 - ett dubbel-klick med musknapp 1 p† widgeten kommer att exekvera den
   aktion som definierats p† sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
   i [.IDPNL_PROPERTIES notboken med egenskaper].
+.. ### TODO (remove this comment line after translation)
+.. replace above paragraph with new translation
+.. >>> old version starts
+- a double-click with mouse button one on the widget will
+  execute the action defined on the [.IDPNL_PROPERTIES_PAGEMOUSE]
+  page of the [.IDPNL_PROPERTIES properties notebook].
+.. <<< old version ends
+.. >>> new version starts
+- a double-click with mouse button one on the widget 
+  - with no keys pressed will execute the action defined 
+    on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
+    [.IDPNL_PROPERTIES properties notebook].
+  - with the Alt key pressed will launch the 
+    [.IDPNL_PROPERTIES properties notebook].
+  - with the Shift key pressed will launch the 
+    [.IDPNL_PROFILE profile selection dialog]
+  - with the Ctrl key pressed will launch the
+    [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+    not available for GenPrism style drivers.
+.. <<< new verstion ends
 - flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext,
   inkluderande den aktuella statusen hos hos widgeten
   och det valda Wireless LAN devicet.
