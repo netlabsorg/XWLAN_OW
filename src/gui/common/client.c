@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.163 2007-01-31 23:12:55 cla Exp $
+* $Id: client.c,v 1.164 2007-02-01 22:17:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -3210,7 +3210,30 @@ do
    // handle double-Click with Ctrl-Alt-Shift keys pressed
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
-      _showSupplicantWindow( WPASUPPCTRL_TOGGLESHOWWINDOW);
+      if (pcd->fWpaSupported)
+         _showSupplicantWindow( WPASUPPCTRL_TOGGLESHOWWINDOW);
+      break;
+      }
+
+   // launch properties notebook on double-click with Alt key pressed
+   if (usKbdFlags == KC_ALT)
+      {
+      ClientLaunchPropertiesNotebook( hwnd, pcd);
+      break;
+      }
+
+   // launch scan dialog on double-click with Ctrl key pressed
+   if (usKbdFlags == KC_CTRL)
+      {
+      if (pcd->fScanSupported)
+         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_HOTSPOT_SCAN), 0);
+      break;
+      }
+
+   // launch select dialog on double-click with Shift key pressed
+   if (usKbdFlags == KC_SHIFT)
+      {
+      WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_EDITPROFILE), 0);
       break;
       }
 
