@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.65 2006-11-14 22:13:15 cla Exp $
+* $Id: genmac.c,v 1.66 2007-02-04 21:54:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -219,8 +219,9 @@ return rc;
 
 #define MAX_WEPKEYDATALEN   13
 
-static VOID _setWEPKeys( HFILE hfileDriver, PENCRYPTIONDATA ped)
+static APIRET _setWEPKeys( HFILE hfileDriver, PENCRYPTIONDATA ped)
 {
+         APIRET         rc;
          ULONG          i;
          ULONG          ulKeyLength;
          BYTE           bWEPData[ sizeof( NDIS_802_11_WEP) + MAX_WEPKEYDATALEN];
@@ -264,12 +265,14 @@ do
          pwep->KeyIndex |= 1 << 31;
 
       // set the key
-      OIDSET( hfileDriver, OID_802_11_ADD_WEP, bWEPData);
+      rc = OIDSET( hfileDriver, OID_802_11_ADD_WEP, bWEPData);
+      if (rc != NO_ERROR)
+         break;
       }
 
    } while (FALSE);
 
-return;
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -1042,7 +1045,11 @@ do
 
    // set WEP keys
    if (ulEncryptionMode == Ndis802_11Encryption1Enabled)
-      _setWEPKeys( hfileDriver, ped);
+      {
+      rc = _setWEPKeys( hfileDriver, ped);
+      if (rc != NO_ERROR)
+         break;
+      }
 
    // activate new mode and security settings
    rc = OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulAuthenticationMode);
