@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.153 2007-02-01 22:23:30 cla Exp $
+.. $Id: xwlandeu.inc,v 1.154 2007-02-06 20:41:35 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -70,7 +70,7 @@ mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Bibliothek [=__WPA_REQUIRED_LIBC_VERSION__]
-  des Inntotek GCC Compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
+  des Innotek GCC Compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
 .
   Diese Bibliothek wird durch eComStation [=__WPA_REQUIRED_LIBC_ECSINST__]
   oder h”her automatisch mitinstalliert.
