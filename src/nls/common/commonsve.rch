@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.11 2006-11-14 23:21:07 cla Exp $
+* $Id: commonsve.rch,v 1.12 2007-02-09 21:23:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -234,6 +234,8 @@
 #define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
 #define IDT_IDMEN_IPCFG_CONFIG              "(om)~konfigurera"
 #define IDT_IDMEN_IPCFG_UNCONFIG            "~deaktivera"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDMEN_IPCFG_PING                "~ping router"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
 

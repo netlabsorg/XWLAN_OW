@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.164 2007-02-01 22:17:19 cla Exp $
+* $Id: client.c,v 1.165 2007-02-09 21:23:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -454,6 +454,34 @@ do
    stdata.PgmInputs   = "/trigger";
    stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
    rc = DosStartSession( &stdata, &ulSession, &pid);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _pingGateway( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         PID            pid;
+         CHAR           szCommand[ 64];
+
+do
+   {
+   // launch ping
+   sprintf( szCommand, "/c ping %s", "172.32.16.1");
+   memset( &stdata, 0, sizeof( stdata));
+   stdata.Length      = sizeof( stdata);
+   stdata.PgmTitle      = __PROGNAME__ " - Ping";
+   stdata.PgmInputs   = szCommand;
+   rc = DosStartSession( &stdata, &ulSession, &pid);
+
+   // give up some time
+   DosSleep( 100);
 
    } while (FALSE);
 
@@ -2608,6 +2636,7 @@ if (fIpInterfaceUsable)
    {
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, TRUE);
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_UNCONFIG, pcd->fIpInterfaceConfigured);
+   ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG_PING,     pcd->fIpInterfaceConfigured);
    }
 else
    ENABLEMENUITEM( hwndMenu, IDMEN_IPCFG, FALSE);
@@ -2860,6 +2889,10 @@ switch (ulCommandId)
 
    case IDMEN_IPCFG_UNCONFIG:
       _unconfigureWifiInterface( pcd, FALSE, FALSE);
+      break;
+
+   case IDMEN_IPCFG_PING:
+      _pingGateway();
       break;
 
    case IDMEN_SIZEDEF:

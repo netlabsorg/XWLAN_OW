@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.33 2007-02-01 22:23:31 cla Exp $
+.. $Id: xwlansve.inc,v 1.34 2007-02-09 21:23:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1815,6 +1815,7 @@ _*Fixed:*_
   specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page 
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
+- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
 
 .. ----------------------------------------
 .3 Version 3.00

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.13 2005-11-21 20:33:34 cla Exp $
+* $Id: common.men,v 1.14 2007-02-09 21:23:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,6 +56,7 @@ BEGIN
     BEGIN
       MENUITEM IDT_IDMEN_IPCFG_CONFIG,IDMEN_IPCFG_CONFIG
       MENUITEM IDT_IDMEN_IPCFG_UNCONFIG,IDMEN_IPCFG_UNCONFIG
+      MENUITEM IDT_IDMEN_IPCFG_PING,  IDMEN_IPCFG_PING
     END
     SUBMENU  IDT_IDMEN_SELECTDEVICE,  IDMEN_SELECTDEVICE
     BEGIN

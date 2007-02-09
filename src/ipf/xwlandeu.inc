@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.154 2007-02-06 20:41:35 cla Exp $
+.. $Id: xwlandeu.inc,v 1.155 2007-02-09 21:23:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1891,6 +1891,7 @@ _*Behobene Fehler:*_
 - das Programm bricht nun nicht mehr ab, wenn die Eigenschaft [=IDT_IDTXT_WPAPSK] 
   auf der Seite [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] fÅr *[=IDT_IDSTR_WEPMODE_WPA_PSK]*
   oder *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* lÑnger als 43 Zeichen ist (mîglich sind 63 Zeichen)
+- Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 
 .. ----------------------------------------
 .3 Version 3.00
