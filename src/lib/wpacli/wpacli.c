@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.13 2007-01-31 21:50:14 cla Exp $
+* $Id: wpacli.c,v 1.14 2007-02-09 20:58:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -408,7 +408,7 @@ do
    // prepare STARTDATA
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = __PROGNAME__ " - WPA supplicant";
+   stdata.PgmTitle      = __PROGNAME__ " - WPA Supplicant";
    stdata.PgmName       = szExecutable;
    stdata.PgmInputs     = pszParms;
    stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
