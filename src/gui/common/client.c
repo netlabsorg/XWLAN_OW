@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.165 2007-02-09 21:23:15 cla Exp $
+* $Id: client.c,v 1.166 2007-02-10 21:47:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -454,9 +454,16 @@ do
    stdata.PgmInputs   = "/trigger";
    stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
    rc = DosStartSession( &stdata, &ulSession, &pid);
+   if (rc == ERROR_SMG_START_IN_BACKGROUND)
+      rc = NO_ERROR;
+   if (rc != NO_ERROR)
+      break;
 
    } while (FALSE);
 
+// on error provide audible feedback
+if (rc != NO_ERROR)
+      WinAlarm( HWND_DESKTOP, WA_ERROR);
 return;
 }
 
@@ -468,23 +475,36 @@ static VOID _pingGateway( VOID)
          STARTDATA      stdata;
          ULONG          ulSession;
          PID            pid;
-         CHAR           szCommand[ 64];
+         CHAR           szGatewayAddress[ 64];
+         CHAR           szCommand[ 128];
 
 do
    {
+   // determine gateway address
+   rc = WLanQueryDefaultGateway( szGatewayAddress, sizeof( szGatewayAddress));
+   if (rc != NO_ERROR)
+      break;
+
    // launch ping
-   sprintf( szCommand, "/c ping %s", "172.32.16.1");
+   sprintf( szCommand, "/c ping %s", szGatewayAddress);
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length      = sizeof( stdata);
    stdata.PgmTitle      = __PROGNAME__ " - Ping";
    stdata.PgmInputs   = szCommand;
    rc = DosStartSession( &stdata, &ulSession, &pid);
+   if (rc == ERROR_SMG_START_IN_BACKGROUND)
+      rc = NO_ERROR;
+   if (rc != NO_ERROR)
+      break;
 
    // give up some time
    DosSleep( 100);
 
    } while (FALSE);
 
+// on error provide audible feedback
+if (rc != NO_ERROR)
+      WinAlarm( HWND_DESKTOP, WA_ERROR);
 return;
 }
 
