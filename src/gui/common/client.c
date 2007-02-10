@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.166 2007-02-10 21:47:08 cla Exp $
+* $Id: client.c,v 1.167 2007-02-10 22:17:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -489,16 +489,23 @@ do
    sprintf( szCommand, "/c ping %s", szGatewayAddress);
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length      = sizeof( stdata);
+   stdata.Related     = SSF_RELATED_CHILD;
    stdata.PgmTitle      = __PROGNAME__ " - Ping";
    stdata.PgmInputs   = szCommand;
    rc = DosStartSession( &stdata, &ulSession, &pid);
+// printf( "DosStartSession rc=%u\n", rc);
    if (rc == ERROR_SMG_START_IN_BACKGROUND)
       rc = NO_ERROR;
    if (rc != NO_ERROR)
       break;
 
    // give up some time
-   DosSleep( 100);
+   DosSleep( 200);
+
+   // select session
+   rc = DosSelectSession( ulSession);
+   printf( "DosSelectSession rc=%u\n", rc);
+   rc = NO_ERROR;
 
    } while (FALSE);
 
