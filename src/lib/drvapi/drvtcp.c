@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.49 2006-11-21 19:19:35 cla Exp $
+* $Id: drvtcp.c,v 1.50 2007-02-26 17:13:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -684,11 +684,8 @@ do
 
    // set default route
    if (ptcd->fCfgGateway)
-      {
       // add route (has been deleted above)
-      strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulGatewayAddress));
-      WLanSetDefaultRoute( szIpAddress);
-      }
+      WLanSetDefaultRoute( WLanGetAscIpLabel( ptcd->ulGatewayAddress));
 
    // configure naming service
    if (ptcd->fCfgNameserver)
@@ -699,12 +696,11 @@ do
          break;
 
       // assemble data
-      strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulNameserverAddress));
       sprintf( szResolvData,
                "domain %s\r\n"
                "nameserver %s\r\n",
                ptcd->szDomainName,
-               szIpAddress);
+               WLanGetAscIpLabel( ptcd->ulNameserverAddress));
 
       // delete file first - ignore errors
       WtkDeleteFile( szResolvFile);
