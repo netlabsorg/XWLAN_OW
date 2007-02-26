@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.162 2007-02-09 21:23:16 cla Exp $
+.. $Id: xwlaneng.inc,v 1.163 2007-02-26 19:02:33 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -24,15 +24,15 @@
 .an IDPNL_MAIN
 .res 1
 .
-This is the online help for the [=TITLE]. this program provides the
+This is the online help for the [=TITLE]. This program provides the
 following features:
 .ul compact
 - monitoring the status of your Wireless LAN connection
 - support of multipe connection profiles, which can be exported and imported
 - optionally configuring the TCP/IP interface of the Wireless LAN device
 - automatic [.IDPNL_CONFIGURE_PROFILESCAN connection scan] on startup
-- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption] 
-- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the 
+- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption]
+- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the
   [http://hostap.epitest.fi WPA Supplicant], for [.IDPNL_PREREQUISITES GenMac]
   compatible Wireless LAN devices
 - automatic generation of WEP keys
@@ -61,7 +61,7 @@ The following prerequisites apply to the current version of [=TITLE]
 - *OS/2 Warp 4* or better
 - *XWorkplace* or *EWorkplace* (OEM version included in *eComStation*)
 
-The following prerequisites apply for usage of 
+The following prerequisites apply for usage of
 [.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
 with the [http://hostap.epitest.fi WPA Supplicant],
 which is part of the [=TITLE] package:
@@ -70,10 +70,10 @@ which is part of the [=TITLE] package:
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
   of the Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
 .
-  This library is automatically installed with eComStation 
+  This library is automatically installed with eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
-  For OS/2 or older versions of eComStation install the 
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
+  For OS/2 or older versions of eComStation install the
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
   in one of the directories of the LIBPATH statement of config.sys.
 
 .. ----------------------------------------
@@ -227,13 +227,13 @@ The [=TITLE] supports the following mouse actions:
 .ul
 - a click with mouse button two on the widget will
   launch the context menu
-- a double-click with mouse button one on the widget 
-  - with no keys pressed will execute the action defined 
+- a double-click with mouse button one on the widget
+  - with no keys pressed will execute the action defined
     on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
     [.IDPNL_PROPERTIES properties notebook].
-  - with the Alt key pressed will launch the 
+  - with the Alt key pressed will launch the
     [.IDPNL_PROPERTIES properties notebook].
-  - with the Shift key pressed will launch the 
+  - with the Shift key pressed will launch the
     [.IDPNL_PROFILE profile selection dialog]
   - with the Ctrl key pressed will launch the
     [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
@@ -356,7 +356,7 @@ determines the properties for the configuration
 of the TCP/IP interface of the Wireless LAN device:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_TRIGGERWAN]
-= select this option to let [=TITLE], after the wireless connect, 
+= select this option to let [=TITLE], after the wireless connect,
   immediately establish a connection over a WAN port (Internet)
   behind the Wireless LAN router. This is done by sending a DNS request.
 .
@@ -682,8 +682,8 @@ determines the security properties:
   Wireless LAN device should connect to a partner. The protocols in the
   list are ordered from the least to the most secure one.
 .
-  The partner, either an access point or another Wireless LAN device in 
-  another computer, must use the same setting. It is recommended to 
+  The partner, either an access point or another Wireless LAN device in
+  another computer, must use the same setting. It is recommended to
   [.IDPNL_CONFIGURE_SECURITY use WPA or WPA2 encryption] whereever possible.
 .. -----------------
 .pl [=PARMLIST_PARMS]
@@ -835,7 +835,7 @@ for a connection profile:
 - [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
 = select this option to set the MTU to the default value of 1500 bytes for Ethernet networks
 - [=IDT_IDSTR_MTUTYPE_DSL]
-= select this option to set the MTU to the optimized value of 1492 bytes for the 
+= select this option to set the MTU to the optimized value of 1492 bytes for the
   network protocol *PPP over Ethernet*, which is used for DSL connections
 - [=IDT_IDSTR_MTUTYPE_USERDEFINED]
 = select this option to set a user-defined value for the MTU in the range of 128 to 1500 bytes
@@ -1798,11 +1798,11 @@ _*Fixed:*_
   configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
   may now also begin with *0X* (upercase x character)
-- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK] 
-  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page 
+- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK]
+  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
-- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
+- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
 
 .. ----------------------------------------
 .3 Version 3.00
@@ -1814,14 +1814,14 @@ _*New:*_
 - WPA- and WPA2 encryption is now supported for [.IDPNL_PREREQUISITES GenMac]
   compatible Wireless LAN devices
 - the TCP/IP interface of the WLAN device is now unconfigured on startup
-  when radio is being disabled automatically on startup and the TCP/IP 
+  when radio is being disabled automatically on startup and the TCP/IP
   interface is configured at that point of time
 - when the TCP/IP interface of the Wireless LAN device is determined
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
   of the MTU can be configured, especially for DSL connections
 - new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
-- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the 
+- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the
   [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
   This was required for [.IDPNL_CONFIGURE_SWITCH]
 
@@ -1831,17 +1831,17 @@ _*Fixed:*_
   configuration when radio is reenabled
 - the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
   is now called after the TCP/IP interface is available
-- the calculation scheme of signal strength in percent 
+- the calculation scheme of signal strength in percent
   in the GenMac Driver Interface Module (DIM) has been corrected
 - when TCP/IP address range conflicts occurr during a
   [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
-  the existing routes for the TCP/IP interface to be deconfigured 
+  the existing routes for the TCP/IP interface to be deconfigured
   will now be deleted and afterwards be reconfigured for the
   remaining TCP/IP interface.
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_MAIN]: added note on WPA supplicant 
+- [.IDPNL_MAIN]: added note on WPA supplicant
 - [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
@@ -2344,7 +2344,7 @@ Credits go to:
 - Robert Lalla for help in correcting the calculation scheme
   of signal strength in percent in the GenMac Driver Interface Module (DIM)
 - Hermann Ulrichsk”tter for testing the GenMac Driver Interface Module
-  and fixing a bug in it, as well as providing suggestions for extension of 
+  and fixing a bug in it, as well as providing suggestions for extension of
   the online help
 - Thorolf Godawa for testing the GenMac Driver Interface Module and
   bug reports
@@ -2366,6 +2366,8 @@ into the respective language:
 = Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+- Italian
+= Gabriele Gamba [mailto:ggamba@tiscali.it]
 
 .. =============================================================================
 .2 Appendix: Sample scripts
