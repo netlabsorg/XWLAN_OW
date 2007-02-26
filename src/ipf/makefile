@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.8 2006-05-20 13:18:27 cla Exp $
+# $Id: makefile,v 1.9 2007-02-26 19:59:20 cla Exp $
 #
 # ===========================================================================
 #
@@ -21,7 +21,6 @@
 #
 # ***************************************************************************
 
-NLSLIST=eng deu sve
 STEM=xwlan
 
 # include configuration (compiler options),
@@ -82,8 +81,8 @@ INCLUDE=common;..\nls\common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\scri
 ALL:
 !else
 ALL:
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=HLP NLS=%%a CALLED=1
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=HLP NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 !endif
 
@@ -100,12 +99,12 @@ SHOW: BUILD
 SHOWINF: SHOW
 !else
 SHOW:
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo ALL  TYPE=HLP NLS=%%a CALLED=1
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo ALL  TYPE=HLP NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 
 SHOWINF:
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 !endif
 
@@ -124,8 +123,8 @@ INSTALL:
 # --- rebuild outdated, show new HLPs only
 
 NEW:
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo BUILD  SHOWIFNEW=1 NLS=%%a CALLED=1
-  @for %%a in ($(NLSLIST)) do @$(MAKE) $(ARG) /nologo BUILDINF SHOWIFNEW=1 NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD  SHOWIFNEW=1 NLS=%%a CALLED=1
+  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILDINF SHOWIFNEW=1 NLS=%%a CALLED=1
 
 # --- build pseudo subtargets
 
