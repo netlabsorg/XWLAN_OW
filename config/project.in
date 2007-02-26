@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.8 2006-09-24 15:00:20 cla Exp $
+# $Id: project.in,v 1.9 2007-02-26 18:58:29 cla Exp $
 #
 # ===========================================================================
 #
@@ -51,6 +51,9 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 !if [@required]
 !error in project.in: error
 !endif
+
+# --- define other languages than english
+NLSSUPPORTED=deu sve ita
 
 # --- define files provided by separate makefiles
 

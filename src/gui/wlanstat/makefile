@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.14 2006-09-27 20:15:31 cla Exp $
+# $Id: makefile,v 1.15 2007-02-26 18:58:29 cla Exp $
 #
 # ===========================================================================
 #
@@ -23,7 +23,6 @@
 
 STEM=wlanstat
 SHORTSTEM=wlst
-NLSSUPPORTED=deu sve
 
 # --- select between creating a separate NLS DLL
 
