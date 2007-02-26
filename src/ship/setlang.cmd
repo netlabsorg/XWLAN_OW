@@ -20,7 +20,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.3 2006-05-21 20:04:16 cla Exp $
+* $Id: setlang.cmd,v 1.4 2007-02-26 20:00:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -75,7 +75,7 @@
  IniKeyName      = 'ForceLanguage';
  fLanguageSet    = FALSE;
 
- LanguageList    = 'eng deu sve';
+ LanguageList    = 'eng deu sve ita';
 
  /* eventually show help */
  ARG Parm .
@@ -197,7 +197,7 @@ SetAppLanguage: PROCEDURE EXPOSE (GlobalVars)
        DO
           rcx = SysIni( , IniAppName, IniKeyName, 'DELETE:');
           fResult = TRUE;
-          NewLanguage = 'default ('WORD( LanguageList, 1)')';      
+          NewLanguage = 'default ('WORD( LanguageList, 1)')';
        END;
 
        OTHERWISE

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.155 2007-02-09 21:23:15 cla Exp $
+.. $Id: xwlandeu.inc,v 1.156 2007-02-26 20:00:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2480,6 +2480,8 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 = Bjîrn Sîderstrîm [mailto:bjorso@os2ug.se]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+- Italienisch
+= Gabriele Gamba [mailto:ggamba@tiscali.it]
 
 .. =============================================================================
 .2 Anhang: Beispielskripte

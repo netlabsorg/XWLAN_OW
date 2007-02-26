@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.34 2007-02-09 21:23:17 cla Exp $
+.. $Id: xwlansve.inc,v 1.35 2007-02-26 20:00:14 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -45,7 +45,7 @@ eller h”gre) „r installerad, rekommenderas anv„ndningen av XCenter Widget d„rf”r
 den ger en b„ttre integration i anv„ndarinterfacet.
 
 [=TOPICS]
-.su 1
+.su V30 u 1
 
 .. ################
 .include copyright.sve
@@ -2379,6 +2379,8 @@ till respektive spr†k:
 = Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
+- Italiensk
+= Gabriele Gamba [mailto:ggamba@tiscali.it]
 
 .. =============================================================================
 .2 Appendix: Exempelscript

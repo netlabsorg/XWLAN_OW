@@ -1,0 +1,83 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: copyright.ita
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: copyright.ita,v 1.1 2007-02-26 20:00:14 cla Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. copyright V10.00 20.06.2004
+
+.. ----------------------------------------
+.2 Copyright e altro
+.. ----------------------------------------
+.an IDPNL_LEGAL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 Copyright
+.. ----------------------------------------
+.an IDPNL_LEGAL_COPYRIGHT
+.
+[=TITLE]
+.
+Š stato scritto da [=AUTHOR], [=YEAR]
+.
+Tutti i diritti riservati.
+
+I commenti ed i suggerimenti sono benvenuti, come pure le richieste di supporto.
+
+Il team di sviluppo si pu• contattare via posta elettronica, gruppo di discussione o
+via web. Per ulteriori informazioni su come raggiungerci, visitate l'homepage del
+progetto:
+.sl compact
+- [http://wlan.netlabs.org]
+
+.. ----------------------------------------
+.3 licenza freeware
+.. ----------------------------------------
+.an IDPNL_LEGAL_LICENSE
+.
+Questo pacchetto software Š freeware.
+
+E' possibile utilizzarlo liberamente e ridistribuirlo purch‚
+.ul compact
+- il programma o i suoi componenti non siano venduti come parte di un altro programma
+- non sia richiesto un pagamento per il programma al di l… del costo del supporto
+- il pacchetto sia distribuito completo e senza modifiche
+
+.. ----------------------------------------
+.3 Limitazioni di responsabilit…
+.. ----------------------------------------
+.an IDPNL_LEGAL_DISCLAIMER
+.
+.at hilite
+Dato che il programma Š gratuito, non Š prevista alcuna forma di garanzia, n‚ esplicita n‚
+implicita.
+
+L'autore declina ogni responsabilit… per qualunque danno dovesse essere causato, direttamente
+o indirettamente, incidentalmente o meno, dall'uso di questo software.
+
+Il software Š fornito COSI' COME E'. Usate questo software a vostro rischio.
+
+Questo programma non pu• essere utilizzato in paesi che non prevedono le limitazioni di responsabilit…
+predette.
+.at
+

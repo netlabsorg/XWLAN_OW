@@ -1,0 +1,36 @@
+
+                          Upload Information Template for Hobbes.nmsu.edu
+                          ===============================================
+
+        Archive Filename: xwlan300.zip
+       Short Description: Wireless LAN Monitor XCenter Widget
+        Long Description: This XCenter widget allows to monitor the
+                          status of your wireless LAN devices,
+                          providing connection profile support,
+                          automatic connection scan on startup, key
+                          generation, WEP and WPA/WPA2 encryption.
+                          Available as XCenter Widget and standalone
+                          program, Wireless LAN hardware & driver req.
+                          NLS: ENG DEU SVE ITA
+                          Homepage: http://wlan.netlabs.org
+
+      Proposed directory
+           for placement: /pub/os2/util/wps
+
+               Your name: Christian Langanke
+           Email address: cla@clanganke.de
+    Program contact name: (same)
+   Program contact email: (same)
+             Program URL: http://wlan.netlabs.org
+
+      Would you like the
+   contact email address
+    included in listings? yes
+
+Operating System/Version: OS/2 WARP 4 or eComStation
+ Additional requirements: XWorkplace or EWorkplace,
+                          Wireless LAN hardware and either
+                          Genprism 2.0, IBM, Artem or GenMAC
+                          driver installed
+
+                Replaces: /pub/os2/util/wps/xwlan214.zip
