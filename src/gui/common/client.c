@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.167 2007-02-10 22:17:32 cla Exp $
+* $Id: client.c,v 1.168 2007-03-01 18:02:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -50,11 +50,15 @@
 
 // --------------------------------------------------------------------------
 
-#ifdef DEBUG_1
+#if 0
 #define DPRINTF_ACTIVATION(p) printf p
-#define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_ACTIVATION(p)
+#endif
+
+#if 1
+#define DPRINTF_IPCONFIG(p) printf p
+#else
 #define DPRINTF_IPCONFIG(p)
 #endif
 
@@ -2766,17 +2770,23 @@ switch (ulCommandId)
          // per DHCP is not completed, reinitiate request
          if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
             {
-            if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
-               {
-               rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-               if (rc != NO_ERROR)
-                  {
-                  BEEP_ERROR_CONFIG( pcd);
-                  DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
-                  }
-               pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-               }
 
+         // this code disabled for V3.01
+         // - prevent from duplicate dhcpstrt call being executed before WPA supplicant
+         //   has completely established the connection
+         //
+         // if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
+         //    {
+         //    DPRINTF_IPCONFIG(( "WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
+         //    rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         //    if (rc != NO_ERROR)
+         //       {
+         //       BEEP_ERROR_CONFIG( pcd);
+         //       DPRINTF(( "ClientExecuteCommands: error configuring IP interface, rc=%u\n", rc));
+         //       }
+         //    pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
+         //    }
+         //
             // make sure to take care for delayed configuration
             _forceInterfaceConfiguration( pcd);
             }
@@ -3033,6 +3043,7 @@ switch (ulTimerId)
                      }
 
                   // configure TCP/IP interface
+                  DPRINTF_IPCONFIG(( "WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
                   rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
                   if (rc != NO_ERROR)
                      {
@@ -3837,4 +3848,4 @@ do
 printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
-    
+       
