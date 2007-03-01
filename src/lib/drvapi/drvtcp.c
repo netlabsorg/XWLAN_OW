@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.50 2007-02-26 17:13:18 cla Exp $
+* $Id: drvtcp.c,v 1.51 2007-03-01 17:59:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -731,8 +731,12 @@ FUNCENTER;
 
 do
    {
+   // commented out for V3.01
+   // - giving up the lease does not make sense for WLANs
+   // - end of live of te lease is to be controled by the lease TTL
+   // - speeds up reconnection significantly
    // give up current lease
-   _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /l");
+   // _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /l");
 
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 
