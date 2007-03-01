@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.14 2007-02-09 20:58:53 cla Exp $
+* $Id: wpacli.c,v 1.15 2007-03-01 18:07:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,28 +67,8 @@ typedef struct _WPACLIDATA {
   CHAR   szCookie[ _MAX_PATH];
 } WPACLIDATA, *PWPACLIDATA;
 
-// ssid and pid cache
-static   BOOL           fWPASSIDCacheInitialized = FALSE;
-static   CHAR           szWPASSIDCached[ WLAN_SSID_MAXLEN + 1];
 static   PID            pidWpaSuplicant = 0;
 static   BOOL           fDebug = FALSE;
-
-// ==========================================================================
-
-#define CACHE_FIRSTINIT    FALSE
-#define CACHE_REINIT       FALSE
-
-static VOID _initializeCache( BOOL fReInitialize)
-{
-   if ((!fWPASSIDCacheInitialized) || (fReInitialize))
-      {
-      DosEnterCritSec( );
-      memset( szWPASSIDCached, 0, sizeof( szWPASSIDCached));
-      fWPASSIDCacheInitialized = TRUE;
-      DosExitCritSec( );
-      }
-return;
-}
 
 // ==========================================================================
 
@@ -439,9 +419,6 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface)
 
 do
    {
-   // initialize cache
-   _initializeCache( CACHE_FIRSTINIT);
-
    // start WPA if not previously started WPA supplicant
    pidWpaSuplicant = _isSupplicantActive( pidWpaSuplicant);
    if (!pidWpaSuplicant)
@@ -614,16 +591,6 @@ do
    strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
    szSSID[ pcd->usNameLength] = 0;
 
-   // initialize cache
-   _initializeCache( CACHE_FIRSTINIT);
-
-// // check if WPA supplicant is already configured to the desired target
-// if (!strcmp( szWPASSIDCached, szSSID))
-//    {
-//    DPRINTF(( __FUNCNAME__": wpa supplicant already started for: %s (rc %u)\n", szWPASSIDCached, rc));
-//    break;
-//    }
-
    // determine configuration
    switch (ped->usEncType)
       {
@@ -663,8 +630,10 @@ do
       EXECUTECOMMAND( "GET_NETWORK 0 pairwise", 0);     CHECKREPLY( pszPairWise);
       EXECUTECOMMAND( "GET_NETWORK 0 group", 0);        CHECKREPLY( pszGroup);
       EXECUTECOMMAND( "GET_NETWORK 0 key_mgmt", 0);     CHECKREPLY( pszKeyManagement);
-      sprintf( szCheckReply, "\"%s\"", ped->keydata.wpa.szPsk);
-      EXECUTECOMMAND_HIDEQUOTEDVALUE( "GET_NETWORK 0 psk", 0); CHECKREPLY( szCheckReply);
+
+      // disabled this check code, as always only a "*" is returned as the PSK
+//    sprintf( szCheckReply, "\"%s\"", ped->keydata.wpa.szPsk);
+//    EXECUTECOMMAND_HIDEQUOTEDVALUE( "GET_NETWORK 0 psk", 0); CHECKREPLY( szCheckReply);
 
       // make sure network zero is enabled
       EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);          CHECKREPLY( "OK");
@@ -691,13 +660,6 @@ do
    EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);                              CHECKREPLY( "OK");
 
    } while (FALSE);
-
-// cleanup
-if (rc != NO_ERROR)
-   {
-   // setup cache
-   strcpy( szWPASSIDCached, szSSID);
-   }
 
 if (hwpa) _closeConnection( hwpa);
 return rc;
@@ -729,9 +691,6 @@ do
 
    // remove network definition with index zero - ignore error
    EXECUTECOMMAND( "REMOVE_NETWORK %u", 0)
-
-   // empty cache to allow reconnection
-   _initializeCache( CACHE_REINIT);
 
    } while (FALSE);
 
@@ -772,10 +731,6 @@ do
       }
 
    } while (FALSE);
-
-
-// always empty cache to allow reconnection
-_initializeCache( CACHE_REINIT);
 
 // cleanup
 if (hwpa) _closeConnection( hwpa);
