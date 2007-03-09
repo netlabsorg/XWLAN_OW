@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.22 2006-11-12 23:42:37 cla Exp $
+* $Id: properties.h,v 1.23 2007-03-09 20:40:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,8 @@ typedef struct _PROPERTIESDATA {
          BOOL           fTCPIPExecuteSetup;
          ULONG          ulTCPIPConflictResolve;
          ULONG          ulTCPIPTriggerWan;
+         BOOL           fTCPIPSetGatewayName;
+         CHAR           szTCPIPGatewayName[ 32];
 
          STATUSBITMAPFILELIST sbfl;
 
@@ -122,6 +124,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_TCPIPEXECUTESETUP                FALSE
 #define DEFAULT_TCPIPCONFLICTRESOLVE             TCPIP_CONFLICTRESOLVE_PROMPT
 #define DEFAULT_TCPIPTRIGGERWAN                  FALSE
+#define DEFAULT_TCPIPSETGATEWAYNAME              FALSE
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.63 2007-02-09 21:23:17 cla Exp $
+* $Id: commoneng.rch,v 1.64 2007-03-09 20:40:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -121,6 +121,8 @@
 #define IDT_IDCHB_TRIGGERWAN                "Trigger WAN connection on connect"
 #define IDT_IDCHB_EXECSETUP                 "Execute LAN configuration on disconnect"
 #define IDT_IDTXT_CONFLRESOLVE              "Resolve address range conflicts"
+#define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Name for router"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"

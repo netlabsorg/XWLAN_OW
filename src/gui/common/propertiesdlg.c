@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.54 2006-11-12 23:42:37 cla Exp $
+* $Id: propertiesdlg.c,v 1.55 2007-03-09 20:40:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,6 +285,8 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_CONFLRESOLVE,
                      psdd->hmodResource, IDSTR_CONFLRESOLVE_PROMPT,
                      IDSTR_CONFLRESOLVE_AUTO - IDSTR_CONFLRESOLVE_PROMPT + 1);
+      SETTEXTLIMIT( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
+      CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -527,6 +529,17 @@ switch( SHORT1FROMMP( mp1))
       }
       break; // case IDCHB_ENABLESCRIPTS:
 
+   case IDCHB_GATEWAYNAME:
+      {
+               BOOL           fActivate;
+
+      fActivate = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
+      ENABLEWINDOW( hwnd, IDTXT_GATEWAYNAME, fActivate);   
+      ENABLEWINDOW( hwnd, IDENT_GATEWAYNAME, fActivate);
+      }
+      break; // case IDCHB_GATEWAYNAME:
+
+
    } // switch( SHORT1FROMMP( mp1))
 
 return;
@@ -569,6 +582,9 @@ switch (ulWindowId)
       psdd->pd.ulTCPIPTriggerWan      = QUERYCHECKVALUE( hwnd, IDCHB_TRIGGERWAN);
       psdd->pd.fTCPIPExecuteSetup     = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
+      psdd->pd.fTCPIPSetGatewayName   = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
+      QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
+
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -629,6 +645,8 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_TRIGGERWAN, DEFAULT_TCPIPTRIGGERWAN);
       SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, DEFAULT_TCPIPEXECUTESETUP);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
+      SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, DEFAULT_TCPIPSETGATEWAYNAME);
+      CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -704,6 +722,9 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_TRIGGERWAN, psdd->pd.ulTCPIPTriggerWan);
       SETCHECKVALUE( hwnd, IDCHB_EXECSETUP,  psdd->pd.fTCPIPExecuteSetup);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, psdd->pd.ulTCPIPConflictResolve);
+      SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, psdd->pd.fTCPIPSetGatewayName);
+      SETTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
+      CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:

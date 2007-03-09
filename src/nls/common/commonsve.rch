@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.12 2007-02-09 21:23:17 cla Exp $
+* $Id: commonsve.rch,v 1.13 2007-03-09 20:40:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -121,6 +121,9 @@
 #define IDT_IDCHB_TRIGGERWAN                "Trigga WAN anslutning vid uppkoppling"
 #define IDT_IDCHB_EXECSETUP                 "Exekvera LAN konfiguration vid nerkoppling"
 #define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomr†deskonflikter"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Name for router"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script egenskaper"

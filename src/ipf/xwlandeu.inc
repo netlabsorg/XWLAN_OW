@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.156 2007-02-26 20:00:13 cla Exp $
+.. $Id: xwlandeu.inc,v 1.157 2007-03-09 20:40:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -397,6 +397,13 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
   - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
+..
+- [=IDT_IDCHB_GATEWAYNAME]
+= select this option to have the TCP/IP address of the Wireless LAN router
+  being added to the %ETC%\hosts file, when the connection is established.
+- [=IDT_IDTXT_GATEWAYNAME]
+= enter the name that is used to add the TCP/IP address of the Wireless
+  LAN router to the %ETC%\hosts file
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1880,6 +1887,14 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .. ----------------------------------------
 .an IDPNL_REVISION_301
 .
+_*Neu:*_
+.ul
+- Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
+- [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
+  *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*
+  hinzugefÅgt, um den Wireless LAN Router in die Datei %ETC%\hosts einzutragen,
+  sodass er immer unter demselben Namen erreichbar ist
+
 _*Behobene Fehler:*_
 .ul
 - Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und
@@ -1892,6 +1907,12 @@ _*Behobene Fehler:*_
   auf der Seite [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] fÅr *[=IDT_IDSTR_WEPMODE_WPA_PSK]*
   oder *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* lÑnger als 43 Zeichen ist (mîglich sind 63 Zeichen)
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
+- DHCP Behandlung Åberarbeitet, um das mehrmalige Versenden von DHCP-Anfrage zu verhindern
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zu neuen Eigenschaften
+  *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt 
 
 .. ----------------------------------------
 .3 Version 3.00

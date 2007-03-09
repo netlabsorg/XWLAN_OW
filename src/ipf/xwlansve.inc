@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.35 2007-02-26 20:00:14 cla Exp $
+.. $Id: xwlansve.inc,v 1.36 2007-03-09 20:40:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -45,7 +45,7 @@ eller hîgre) Ñr installerad, rekommenderas anvÑndningen av XCenter Widget dÑrfîr
 den ger en bÑttre integration i anvÑndarinterfacet.
 
 [=TOPICS]
-.su V30 u 1
+.su V30
 
 .. ################
 .include copyright.sve
@@ -401,6 +401,14 @@ hos Wireless LAN device:
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
   - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
+..
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDCHB_GATEWAYNAME]
+= select this option to have the TCP/IP address of the Wireless LAN router
+  being added to the %ETC%\hosts file, when the connection is established.
+- [=IDT_IDTXT_GATEWAYNAME]
+= enter the name that is used to add the TCP/IP address of the Wireless
+  LAN router to the %ETC%\hosts file
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1803,7 +1811,16 @@ Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
 .. ----------------------------------------
 .an IDPNL_REVISION_301
 .
-_*Fixed:*_
+_*Nytt:*_
+.ul
+.. TODO - remove this line after translation
+- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
+- added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+  to allow addition of the Wireless LAN router to the %ETC%\hosts file,
+  so that it can always be reached unter the same name.
+
+_*ètgÑrdat:*_
 .ul
 .. TODO - remove this line after translation
 - the DHCP client deamon is now stopped when radio is turned
@@ -1815,7 +1832,13 @@ _*Fixed:*_
   specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page 
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
-- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
+- reworked DHCP handling, preventing from issuing DHCP requests twice
+
+_*OnlinehjÑlp:*_
+.ul compact
+.. TODO - remove this line after translation
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
 
 .. ----------------------------------------
 .3 Version 3.00

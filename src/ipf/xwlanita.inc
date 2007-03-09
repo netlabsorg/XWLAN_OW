@@ -1,4 +1,4 @@
-.. ***************************** Module Header *******************************
+.. *********************0******** Module Header *******************************
 ..
 .. Module Name: xwlanita.inc
 ..
@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.1 2007-02-26 20:00:13 cla Exp $
+.. $Id: xwlanita.inc,v 1.2 2007-03-09 20:40:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -395,6 +395,14 @@ TCP/IP del dispositivo LAN Wireless:
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]
   - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
+..
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDCHB_GATEWAYNAME]
+= select this option to have the TCP/IP address of the Wireless LAN router
+  being added to the %ETC%\hosts file, when the connection is established.
+- [=IDT_IDTXT_GATEWAYNAME]
+= enter the name that is used to add the TCP/IP address of the Wireless
+  LAN router to the %ETC%\hosts file
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1802,6 +1810,15 @@ La versione corrente di [=TITLE] ha le limitazioni seguenti:
 .. ----------------------------------------
 .an IDPNL_REVISION_301
 .
+.. ### TODO (remove this comment line after translation)
+_*New:*_
+.ul
+- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
+- added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+  to allow addition of the Wireless LAN router to the %ETC%\hosts file,
+  so that it can always be reached unter the same name.
+
 _*Fixed:*_
 .ul
 - the DHCP client deamon is now stopped when radio is turned
@@ -1813,7 +1830,12 @@ _*Fixed:*_
   specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
-- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
+- reworked DHCP handling, preventing from issuing DHCP requests twice
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties *[=IDT_IDCHB_GATEWAYNAME]*
+  and *[=IDT_IDTXT_GATEWAYNAME]*
 
 .. ----------------------------------------
 .3 Version 3.00
