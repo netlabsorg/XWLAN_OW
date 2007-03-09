@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.16 2006-10-03 14:26:53 cla Exp $
+* $Id: xwlprf.c,v 1.17 2007-03-09 21:10:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,6 +46,7 @@
 #include <properties.h>
 #include <init.h>
 #include <wpacli.h>
+#include <wpactrl.h>
 
 #define EVENT_WAITTIMEOUT  500
 #define EVENT_WAITMAXCOUNT 60
@@ -58,6 +59,12 @@ typedef struct _CALLBACKDATA {
 
 typedef BOOL (FNCB)(PCALLBACKDATA pcd);
 typedef FNCB *PFNCB;
+
+#define SUPPLICANT_NOACTION 0
+#define SUPPLICANT_KILL     1
+#define SUPPLICANT_SHOW     2
+#define SUPPLICANT_HIDE     3
+
 
 // --------------------------------------------------------------------------
 
@@ -526,8 +533,10 @@ INT main( INT argc, CHAR *argv[])
 static   PSZ            pszParmList           = "/LIST";
 static   PSZ            pszParmQuery          = "/QUERY";
 static   PSZ            pszParmCheckBindings  = "/CHECK";
-static   PSZ            pszParmKillSupplicant = "/KILLSUP";
 static   PSZ            pszParmTriggerWan     = "/TRIGGER";
+static   PSZ            pszParmKillSupplicant = "/KILLSUP";
+static   PSZ            pszParmShowSupplicant = "/SHOWSUP";
+static   PSZ            pszParmHideSupplicant = "/HIDESUP";
 static   PSZ            pszParmVerbose        = "/VERBOSE";
 static   PSZ            pszParmNoLogo         = "/NOLOGO";
 static   PSZ            pszParmHelp1          = "/HELP";
@@ -536,11 +545,12 @@ static   PSZ            pszParmHelp2          = "/?";
          BOOL           fList               = FALSE;
          BOOL           fQuery              = FALSE;
          BOOL           fCheckBindings      = FALSE;
-         BOOL           fParmKillSupplicant = FALSE;
+         ULONG          ulSupplicantAction  = SUPPLICANT_NOACTION;
          BOOL           fTriggerWan         = FALSE;
          BOOL           fVerbose            = FALSE;
          BOOL           fNoLogo             = FALSE;
          BOOL           fHelp               = FALSE;
+
 
          ULONG          ulInstanceCount;
 
@@ -556,25 +566,43 @@ do
       // skip other parms
       if (**ppszParm != '/')
          continue;
+
       strupr( *ppszParm);
+
       if (strstr( pszParmList, *ppszParm) == pszParmList)
          fList = TRUE;
+
       else if (strstr( pszParmQuery, *ppszParm) == pszParmQuery)
          fQuery = TRUE;
+
       else if (strstr( pszParmCheckBindings, *ppszParm) == pszParmCheckBindings)
          fCheckBindings = TRUE;
-      else if (strstr( pszParmKillSupplicant, *ppszParm) == pszParmKillSupplicant)
-         fParmKillSupplicant = TRUE;
+
       else if (strstr( pszParmTriggerWan, *ppszParm) == pszParmTriggerWan)
          fTriggerWan = TRUE;
+
+      else if ((!ulSupplicantAction) && (strstr( pszParmKillSupplicant, *ppszParm) == pszParmKillSupplicant))
+         ulSupplicantAction = SUPPLICANT_KILL;
+      else if ((!ulSupplicantAction) && (strstr( pszParmShowSupplicant, *ppszParm) == pszParmShowSupplicant))
+         ulSupplicantAction = SUPPLICANT_SHOW;
+      else if ((!ulSupplicantAction) && (strstr( pszParmHideSupplicant, *ppszParm) == pszParmHideSupplicant))
+         ulSupplicantAction = SUPPLICANT_HIDE;
+
       else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
          fVerbose = TRUE;
+
       else if (strstr( pszParmNoLogo, *ppszParm) == pszParmNoLogo)
          fNoLogo = TRUE;
+
       else if (strstr( pszParmHelp1, *ppszParm) == pszParmHelp1)
          fHelp = TRUE;
       else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
          fHelp = TRUE;
+      else
+         {
+         printf( "error: invalid parameter specified: %s\n", *ppszParm);
+         rc = ERROR_INVALID_PARAMETER;
+         }
       }
 
    // introduction
@@ -583,21 +611,47 @@ do
               "\n");
 
    // kill supplicant
-   // don't display output on success- this is done by the install script
-   if (fParmKillSupplicant)
+   // don't display output on success - this is done by the install script
+   if (ulSupplicantAction)
       {
-      rc = WpaCliKillSupplicant( &ulInstanceCount);
+      // perform action and setup used case specific err msg
+      switch (ulSupplicantAction)
+         {
+         case SUPPLICANT_KILL:
+            rc = WpaCliKillSupplicant( &ulInstanceCount);
+            pszMsg = "Could not kill WPA supplicant";
+            break;
+
+         case SUPPLICANT_SHOW:
+            rc = WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_SHOWWINDOW);
+            pszMsg = "Could not show WPA supplicant";
+            break;
+
+         case SUPPLICANT_HIDE:
+            rc = WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_HIDEWINDOW);
+            pszMsg = "Could bot hide WPA supplicant";
+            break;
+
+         } // switch (ulSupplicantAction)
+
       switch (rc)
          {
+         case NO_ERROR:
+            // everyhing file, reset error msg
+            pszMsg = NULL;
+            break;
+
          case ERROR_FILE_NOT_FOUND:
-            printf( "error: WPA supplicant is not active.\n");
+            // msg for "no connection"
+            pszMsg = "WPA supplicant is not active";
             break;
 
          default:
-            printf( "Successfully killed  %u instance(s) of WPA supplicant.\n", ulInstanceCount);
+            // use error msg specific to used case
             break;
          }
 
+      // we are done so far
       break;
       }
 
@@ -649,7 +703,7 @@ do
       {
       printf( "Syntax: xwlprf <profilename>\n"
               "               [/List] [/Query] [/CheckBindings]  [/?|/Help]\n"
-              "               [/KillSup] [/Trigger]\n"
+              "               [/KillSup|/Showsup|/Hidesup] [/Trigger]\n"
               "\n"
               "  profilename    - name of the profile to be activated\n"
               "                   Enclose in double quotes if blanks included.\n"
@@ -658,8 +712,10 @@ do
               "  /CheckBindings - check TCP/IP binding information for GenPrism style drivers\n"
               "                   (ignored when such drivers are not used on this system\n"
               "  /Verbose       - display output in verbose mode\n"
-              "  /KillSup       - kill all wpa supplicant inscances\n"
-              "  /Trigger       - trigger WAN connection by a DNS request\n");
+              "  /Trigger       - trigger WAN connection by a DNS request\n"
+              "  /KillSup       - kill all WPA supplicant instances\n"
+              "  /Showsup       - shows active WPA supplicant\n"
+              "  /Hidesup       - hides active WPA supplicant\n");
       break;
       }
 
