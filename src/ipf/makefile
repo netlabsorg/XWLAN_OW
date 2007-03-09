@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.9 2007-02-26 19:59:20 cla Exp $
+# $Id: makefile,v 1.10 2007-03-09 20:39:05 cla Exp $
 #
 # ===========================================================================
 #
@@ -22,6 +22,7 @@
 # ***************************************************************************
 
 STEM=xwlan
+NLSHELPLIST=eng $(NLSSUPPORTED)
 
 # include configuration (compiler options),
 # also defines $(BINDIR), $(INCDIR) etc.
@@ -81,8 +82,8 @@ INCLUDE=common;..\nls\common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\scri
 ALL:
 !else
 ALL:
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=HLP NLS=%%a CALLED=1
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=HLP NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo BUILD TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 !endif
 
@@ -99,12 +100,12 @@ SHOW: BUILD
 SHOWINF: SHOW
 !else
 SHOW:
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo ALL  TYPE=HLP NLS=%%a CALLED=1
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo ALL  TYPE=HLP NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 
 SHOWINF:
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo SHOW TYPE=INF NLS=%%a CALLED=1
   @echo $(ENDMSG)
 !endif
 
@@ -123,8 +124,8 @@ INSTALL:
 # --- rebuild outdated, show new HLPs only
 
 NEW:
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILD  SHOWIFNEW=1 NLS=%%a CALLED=1
-  @for %%a in ($(NLSSUPPORTED)) do @$(MAKE) $(ARG) /nologo BUILDINF SHOWIFNEW=1 NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo BUILD  SHOWIFNEW=1 NLS=%%a CALLED=1
+  @for %%a in ($(NLSHELPLIST)) do @$(MAKE) $(ARG) /nologo BUILDINF SHOWIFNEW=1 NLS=%%a CALLED=1
 
 # --- build pseudo subtargets
 
