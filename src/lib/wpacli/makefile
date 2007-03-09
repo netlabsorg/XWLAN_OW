@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2006-09-21 18:28:31 cla Exp $
+# $Id: makefile,v 1.2 2007-03-09 21:10:30 cla Exp $
 #
 # ===========================================================================
 #
@@ -23,7 +23,8 @@
 
 MT=1
 STEM=wpacli
-OBJS=$(BINDIR)\$(STEM).obj
+OBJS=$(BINDIR)\$(STEM).obj \
+$(BINDIR)\wpactrl.obj
 
 # include main definitions
 BASEDIR=..\..\..

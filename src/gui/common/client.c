@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.171 2007-03-09 21:04:36 cla Exp $
+* $Id: client.c,v 1.172 2007-03-09 21:10:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,6 +45,9 @@
 
 // headers of this dir
 #include <common.h>
+
+// headers of wpacli lib
+#include <wpactrl.h>
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
 
@@ -147,36 +150,6 @@ switch (msg)
 
 return WinDefDlgProc(hwnd,msg,mp1,mp2);
 }
-
-// --------------------------------------------------------------------------
-
-#define WPASUPPCTRL_SHOWWINDOW        0x1234
-#define WPASUPPCTRL_HIDEWINDOW        0x4321
-#define WPASUPPCTRL_TOGGLESHOWWINDOW  0x5678
-
-static   PSZ            pszWpaSupplicantQueueName = "\\QUEUES\\WPA_SUPPLICANT\\CONTROL";
-
-APIRET _showSupplicantWindow( ULONG ulAction)
-{
-         APIRET         rc = NO_ERROR;
-         HQUEUE         hq = NULLHANDLE;
-         PID            pidQueue;
-do
-   {
-   // create queue
-   rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
-   if (rc != NO_ERROR)
-      break;
-
-   // send action item
-   rc = DosWriteQueue( hq, ulAction, 0, NULL, 0);
-
-   } while (FALSE);
-
-// cleanup
-if (hq) DosCloseQueue( hq);
-return rc;
-} 
 
 // --------------------------------------------------------------------------
 
@@ -3405,7 +3378,7 @@ do
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
       if (pcd->fWpaSupported)
-         _showSupplicantWindow( WPASUPPCTRL_TOGGLESHOWWINDOW);
+         WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_TOGGLESHOWWINDOW);
       break;
       }
 

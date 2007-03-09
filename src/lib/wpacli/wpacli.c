@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.15 2007-03-01 18:07:18 cla Exp $
+* $Id: wpacli.c,v 1.16 2007-03-09 21:10:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,7 +40,7 @@
 #include <drvapi.h>
 #include "wpacli.h"
 
-#define __MODULE__ "XWLAN genmac"
+#define __MODULE__ "XWLAN WPACLI"
 #include <macros.h>
 
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
