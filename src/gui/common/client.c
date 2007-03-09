@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.168 2007-03-01 18:02:28 cla Exp $
+* $Id: client.c,v 1.169 2007-03-09 20:40:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,10 +56,16 @@
 #define DPRINTF_ACTIVATION(p)
 #endif
 
-#if 1
+#if 0
 #define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_IPCONFIG(p)
+#endif
+
+#if 0
+#define DPRINTF_SCRIPTACTION(p) printf p
+#else
+#define DPRINTF_SCRIPTACTION(p)
 #endif
 
 #if 0
@@ -551,6 +557,10 @@ do
          // trigger WAN connection on connect
          if (pcd->pd.ulTCPIPTriggerWan)
             _triggerWanConnection();
+
+         // write gateway name to hosts file
+         if (pcd->pd.fTCPIPSetGatewayName)
+            WLanSetGatewayName( pcd->pd.szTCPIPGatewayName);
          break;
 
       case SCRIPT_ACTION_DISCONNECT:
@@ -576,7 +586,7 @@ do
    if (rc!= NO_ERROR)
       break;
 
-   // if sciptsare not enabled, bail out
+   // if scipts are not enabled, bail out
    if (!pcd->pd.fEnableScripts)
       break;
 
@@ -1029,6 +1039,7 @@ if (rc == NO_ERROR)
       }
 
    // execute stop script
+   DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
    _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
 
    // disable radio
@@ -1292,7 +1303,10 @@ do
 
    // if not done before, execute stop script
    if (fNewProfileGiven)
+      {
+      DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
       _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
+      }
 
    // save new profile name
    strcpy( pcd->pd.szProfileName, pszNewProfileName);
@@ -1894,9 +1908,11 @@ do
                BOOL           fConnectedNow = _isConnected( pcd->ulSignal);
 
       if ((!fConnectedBefore) && (fConnectedNow) && (CLIENT_RADIOISACTIVE( pcd)))
+         {
+         DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT CONNECT in %s:%u\n", __FUNCTION__, __LINE__));
          _executeAction( pcd, SCRIPT_ACTION_CONNECT);
+         }
       }
-
 
    }  while (FALSE);
 
@@ -1923,6 +1939,8 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNls
          CHAR           szHlpMask[ _MAX_PATH];
          CHAR           szInfMask[ _MAX_PATH];
          WIDGETDIMENSIONS wd;
+
+         BOOL           fRadioOnStartup;
 
 do
    {
@@ -2123,17 +2141,18 @@ do
          default:
          case RADIO_USESAVEDVALUE:
             // don't modify !
+            fRadioOnStartup = pcd->pd.fEnableRadio;
             break;
 
          case RADIO_ENABLEONSTARTUP:
-            pcd->pd.fEnableRadio = TRUE;
+            fRadioOnStartup = TRUE;
             break;
 
          case RADIO_DISABLEONSTARTUP:
             {
                      PROFILEDATA    pdTmp;
 
-            pcd->pd.fEnableRadio = FALSE;
+            fRadioOnStartup = FALSE;
 
             // unconfigure interface, if configured
             rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -2144,7 +2163,21 @@ do
             break;
          }
 
-      WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
+      // if the setting was changed, act here
+      if (fRadioOnStartup != pcd->pd.fEnableRadio)
+         {
+         // en/disable radio
+         pcd->pd.fEnableRadio = fRadioOnStartup;
+         WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
+         WriteProperties( &pcd->pd);
+
+         // if radio was disabled, execute disconnect script
+         DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
+         _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
+
+         // do not reconfigre IP
+         pcd->fIpConfigPending = FALSE;
+         }
       }
 
    // set default value for IP range conflict detection
@@ -2777,7 +2810,7 @@ switch (ulCommandId)
          //
          // if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
          //    {
-         //    DPRINTF_IPCONFIG(( "WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
+         //    DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
          //    rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
          //    if (rc != NO_ERROR)
          //       {
@@ -3037,13 +3070,13 @@ switch (ulTimerId)
                   fRadioEnabled = CLIENT_RADIOISACTIVE( pcd);
                   if ((fRadioEnabled) && (!fWPAUsed))
                      {
-                     // DPRINTF_IPCONFIG(( "-- disable radio temporarily\n"));
+                     // DPRINTF_IPCONFIG(( "XWLAN: disable radio temporarily\n"));
                      WLanEnableRadio( pcd->hfileDriver, FALSE);
                      fReenableRadio = TRUE;
                      }
 
                   // configure TCP/IP interface
-                  DPRINTF_IPCONFIG(( "WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
+                  DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
                   rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
                   if (rc != NO_ERROR)
                      {
@@ -3053,7 +3086,7 @@ switch (ulTimerId)
 
                   if (fReenableRadio)
                      {
-                     // DPRINTF_IPCONFIG(( "-- reenable radio\n"));
+                     // DPRINTF_IPCONFIG(( "XWLAN: reenable radio\n"));
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
                      }
 
@@ -3067,13 +3100,16 @@ switch (ulTimerId)
                   } // if _isIpConfigurationRequired( pcd)
                else
                   {
-                  // for DHCP, if interface still has the correct label
-                  // resume interface operation
-                  if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
-                     WLanResumeIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-                  else
-                     WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
-                  fCallScriptNow = TRUE;
+                  if (!WLanIsIpInterfaceUp( pcd->pd.ulIpInterface))
+                     {
+                     // for DHCP, if interface still has the correct label
+                     // resume interface operation
+                     if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
+                        WLanResumeIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+                     else
+                        WLanResumeStaticIpInterface( pcd->pd.ulIpInterface);
+                     fCallScriptNow = TRUE;
+                     }
 
                   // if configuration is not required make sure that
                   // - disconnect script will be called
@@ -3095,10 +3131,15 @@ switch (ulTimerId)
          // don't configure again
          pcd->fIpConfigPending = FALSE;
 
-         // run start script here if not DHCP (else it is called later)
-         if ((pcd->fStartScriptPending) && 
-             ((pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP) || (fCallScriptNow)))
-            _executeAction( pcd, SCRIPT_ACTION_CONNECT);
+         // this code disabled for V3.01
+         // - prevent from duplicate CONNECT script call
+      // // run start script here if not DHCP (else it is called later)
+      // if ((pcd->fStartScriptPending) && 
+      //     ((pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP) || (fCallScriptNow)))
+      //    {
+      //    DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT CONNECT in %s:%u\n", __FUNCTION__, __LINE__));
+      //    _executeAction( pcd, SCRIPT_ACTION_CONNECT);
+      //    }
          }
 
       if (fUpdateRequired)
