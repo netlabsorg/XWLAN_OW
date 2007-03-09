@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.16 2006-11-20 17:44:23 cla Exp $
+* $Id: drvtcp.h,v 1.17 2007-03-09 20:39:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -104,6 +104,8 @@ APIRET WLanQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
 APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
 
 VOID WLanTriggerWanConnection( VOID);
+
+APIRET WLanSetGatewayName( PSZ pszName);
 
 #endif // DRVTCP_H
 

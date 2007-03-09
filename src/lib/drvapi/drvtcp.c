@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.51 2007-03-01 17:59:03 cla Exp $
+* $Id: drvtcp.c,v 1.52 2007-03-09 20:39:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,6 +43,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdarg.h>
+#include <ctype.h>
 
 #include <types.h>
 #include <sys/socket.h>
@@ -328,11 +329,10 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
+static APIRET _getTcpIpConfigFile( PSZ pszFileName, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
 
-static   PSZ            pszResolvFileMask = "%s\\resolv2";
          PSZ            pszEnvEtc = getenv( "ETC");
          CHAR           szFile[ _MAX_PATH];
 
@@ -351,7 +351,7 @@ do
       }
 
    // assemble filename
-   sprintf( szFile, pszResolvFileMask, pszEnvEtc);
+   sprintf( szFile, "%s\\%s", pszEnvEtc, pszFileName);
 
    // check buffer
    if (strlen( szFile) + 1 > ulBuflen)
@@ -366,6 +366,16 @@ do
    } while (FALSE);
 
 return rc;
+}
+
+static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
+{
+return _getTcpIpConfigFile( "resolv2", pszBuffer, ulBuflen);
+}
+
+static APIRET _getHostsFile( PSZ pszBuffer, ULONG ulBuflen)
+{
+return _getTcpIpConfigFile( "hosts", pszBuffer, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
@@ -395,8 +405,9 @@ do
    vsprintf( szOrgCommand, pszCommand, arg_ptr);
    va_end (arg_ptr);
 
+#if 0
    // execute command
-   // enclose in bracketsso that we can use output redirection
+   // enclose in brackets so that we can use output redirection
    strcpy( szCommand, "(");
    switch (ulProgType)
       {
@@ -412,6 +423,39 @@ do
 
    if (system( szCommand) == EOS2ERR)
       rc = _doserrno;
+#else
+{
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         PID            pid;
+
+   sprintf( szCommand, "/C %s", szOrgCommand);
+
+   memset( &stdata, 0, sizeof( stdata));
+   stdata.Length      = sizeof( stdata);
+   stdata.Related     = SSF_RELATED_CHILD;
+   stdata.FgBg        = SSF_FGBG_BACK;
+   stdata.PgmInputs   = szCommand;
+   stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+   switch (ulProgType)
+      {
+      default:
+         stdata.SessionType = SSF_TYPE_DEFAULT;
+         break;
+
+      case EXECUTE_PMTYPE_VIO:
+         stdata.SessionType = SSF_TYPE_WINDOWABLEVIO;
+         break;
+
+      case EXECUTE_PMTYPE_PM:
+         stdata.SessionType = SSF_TYPE_PM;
+         break;
+      }
+   rc = DosStartSession( &stdata, &ulSession, &pid);
+   if (rc == ERROR_SMG_START_IN_BACKGROUND)
+      rc = NO_ERROR;
+}
+#endif
 
    // check if we need debug output
    READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
@@ -1626,7 +1670,6 @@ FUNCEXITRC;
 return rc;
 }
 
-
 // --------------------------------------------------------------------------
 
 APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
@@ -1680,3 +1723,145 @@ VOID WLanTriggerWanConnection( VOID)
 return;
 }
 
+
+// --------------------------------------------------------------------------
+
+APIRET WLanSetGatewayName( PSZ pszName)
+{
+         APIRET         rc = NO_ERROR;
+         CHAR           szDefaultGateway[ 64];
+         CHAR           szHostsFile[ _MAX_PATH];
+
+         PSZ            pszHostList = NULL;
+         ULONG          ulHostListLen;
+         PSZ            pszNewHostList = NULL;
+         ULONG          ulNewHostListLen;
+
+         PSZ            pszLine;
+         PSZ            pszEol;
+         PSZ            pszTarget;
+         PSZ            pszLabel;
+         PSZ            pszHostname;
+         CHAR           chBefore;
+         CHAR           chAfter;
+
+do
+   {
+   // check parms
+   if ((!pszName) ||
+       (!*pszName))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // query default interface
+   rc = WLanQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
+   if (rc != NO_ERROR)
+      break;
+
+   // get hosts file
+   rc = _getHostsFile( szHostsFile, sizeof( szHostsFile));
+   if (rc != NO_ERROR)
+      break;
+
+   // read file contents
+   rc = WtkReadFile( szHostsFile, &pszHostList, &ulHostListLen);
+   if (rc != NO_ERROR)
+      break;
+
+   // take out all CRs
+   pszLine = strchr( pszHostList, '\r');
+   while (pszLine)
+      {
+      strcpy( pszLine, pszLine + 1);
+      pszLine = strchr( pszHostList, '\r');
+      }
+
+   // get memory for new list
+   ulNewHostListLen = ulHostListLen + 64;
+   pszNewHostList = malloc( ulNewHostListLen);
+   if (!ulNewHostListLen)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( pszNewHostList, 0, ulNewHostListLen);
+
+   // loop all entries
+   pszLine   = pszHostList;
+   pszEol    = strchr( pszLine, '\n');
+   *pszEol   = 0;
+   pszTarget = pszNewHostList;
+   while (pszLine)
+      {
+      do
+         {
+         // find label
+         pszLabel = strstr( pszLine, szDefaultGateway);
+         if (pszLabel)
+            {
+            // check trailing char
+            // - must not be zero and must be whitespace
+            chAfter = *(pszLabel + strlen( szDefaultGateway));
+            if ((chAfter) && (isspace( chAfter)))
+               {
+               // ignore original line
+               pszLine = NULL;
+               break;
+               }
+            }
+
+         // find name
+         pszHostname = strstr( pszLine, pszName);
+         if (pszHostname)
+            {
+            // check leading and trailing char
+            // - leading char must be whitespace
+            // - trailing char must either be zero or whitespace
+            chBefore = *(pszHostname - 1);
+            chAfter = *(pszHostname + strlen( pszName));
+            if ((isspace( chBefore)) &&
+                ((!chAfter) || (isspace( chAfter))))
+               {
+               // ignore original line
+               pszLine = NULL;
+               break;
+               }
+            }
+
+
+         } while (FALSE);
+
+      // copy over line if not ignored
+      if (pszLine)
+         sprintf( pszTarget, "%s\r\n", pszLine);
+
+      // adjust ptr
+      pszTarget += strlen( pszTarget);
+
+      // next line
+      pszLine = pszEol + 1;
+      if (*pszLine)
+         {
+         pszEol  = strchr( pszLine, '\n');
+         *pszEol = 0;
+         }
+      else
+         break;
+      }
+
+   // add the line for our host
+   sprintf( pszTarget, "%s %s\r\n", szDefaultGateway, pszName);
+
+   // overwrite the host file
+   rc = WtkWriteFile( szHostsFile, pszNewHostList, strlen( pszNewHostList), FALSE);
+
+   } while (FALSE);
+
+// cleanup
+if (pszHostList) free( pszHostList);
+if (pszNewHostList) free( pszNewHostList);
+return rc;
+}
+  
