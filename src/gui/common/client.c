@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.169 2007-03-09 20:40:00 cla Exp $
+* $Id: client.c,v 1.170 2007-03-09 20:56:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,6 +35,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <errno.h>
 
 #define INCL_WTK
 #include <wtk.h>
@@ -436,18 +437,20 @@ return;
 
 // --------------------------------------------------------------------------
 
+// do not call the program im same session, as otherwise
+// the buggy tasklist widget of XCenter (currently xwp V1.0.14)
+// will sometimes display an item of the dead process
+#define TRIGGER_IN_SEPARATE_SESSION 0
+
 static VOID _triggerWanConnection( VOID)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szExecutable[ _MAX_PATH];
-         STARTDATA      stdata;
-         ULONG          ulSession;
-         PID            pid;
 
 do
    {
 
-   // determine DIM executable path - we load supplicant from that
+   // determine DIM executable path - we load utility from that
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
       break;
@@ -457,9 +460,16 @@ do
    strcat( szExecutable, "\\xwlan\\" EXENAME_HELPEREXEC);
 #endif
 
+#if TRIGGER_IN_SEPARATE_SESSION
+{
+         STARTDATA      stdata;
+         ULONG          ulSession;
+         PID            pid;
+
    // launch INF viewer - ignore error
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length      = sizeof( stdata);
+   stdata.Related     = SSF_RELATED_CHILD;
    stdata.PgmName     = szExecutable;
    stdata.PgmInputs   = "/trigger";
    stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
@@ -468,6 +478,17 @@ do
       rc = NO_ERROR;
    if (rc != NO_ERROR)
       break;
+}
+#else
+{
+         CHAR           szCommand[ _MAX_PATH + 30];
+
+   sprintf( szCommand, "%s /trigger", szExecutable);
+   if (system( szCommand) == EOS2ERR)
+      rc = _doserrno;
+}
+#endif
+
 
    } while (FALSE);
 
@@ -1014,40 +1035,48 @@ static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd, BOOL fDownOnly, BOOL f
          PROFILEDATA    pdTmp;
          BOOL           fIpInterfaceModified = FALSE;
 
-// load the profile
-rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-if (rc == NO_ERROR)
+do
    {
-   // unconfigure or take down interface
-   if (fDownOnly)
+   // check if interface is configured at all
+   if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+      break;
+
+   // load the profile
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+   if (rc == NO_ERROR)
       {
-      rc = WLanSuspendIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-      if (rc != NO_ERROR)
+      // unconfigure or take down interface
+      if (fDownOnly)
          {
-         BEEP_ERROR_CONFIG( pcd);
-         DPRINTF(( "_unconfigureWifiInterface: error suspending IP interface, rc=%u\n", rc));
+         rc = WLanSuspendIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         if (rc != NO_ERROR)
+            {
+            BEEP_ERROR_CONFIG( pcd);
+            DPRINTF(( "_unconfigureWifiInterface: error suspending IP interface, rc=%u\n", rc));
+            }
          }
-      }
-   else
-      {
-      rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
-      if (rc != NO_ERROR)
+      else
          {
-         BEEP_ERROR_CONFIG( pcd);
-         DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
+         rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         if (rc != NO_ERROR)
+            {
+            BEEP_ERROR_CONFIG( pcd);
+            DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
+            }
          }
+   
+      // execute stop script
+      DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
+      _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
+   
+      // disable radio
+      if (fRadioOff)
+         WLanEnableRadio( pcd->hfileDriver, FALSE);
+   
+      pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
       }
 
-   // execute stop script
-   DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
-   _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
-
-   // disable radio
-   if (fRadioOff)
-      WLanEnableRadio( pcd->hfileDriver, FALSE);
-
-   pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
-   }
+   } while (FALSE);
 
 return rc;
 }
@@ -1168,6 +1197,7 @@ static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName, PSZ pszNew
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
          ULONG          i;
+         BOOL           fStopScriptExecuted = FALSE;
 
          BOOL           fNewProfileGiven;
          BOOL           fEncryptionSupported;
@@ -1244,7 +1274,10 @@ do
 
    // if a new profile is given, unconfigure the current IP interface first
    if (fNewProfileGiven)
+      {
       _unconfigureWifiInterface( pcd, FALSE, FALSE);
+      fStopScriptExecuted = TRUE;
+      }
 
    // store flag - is any profile selected ?
    pcd->fProfileSelectedByUser = (pcd->pd.szProfileName[ 0] != 0);
@@ -1301,8 +1334,8 @@ do
       pcd->usTransmitKey = 1;
       }
 
-   // if not done before, execute stop script
-   if (fNewProfileGiven)
+   // for new profiles if not done before, execute stop script
+   if ((fNewProfileGiven) && (!fStopScriptExecuted))
       {
       DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
       _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
@@ -2130,9 +2163,6 @@ do
    if (pcd->pd.fScanProfilesOnStartup)
       ClientStartProfilesScan( pcd, 0);
 
-   // activate currrent profile
-   _activateProfile( pcd, NULL, NULL);
-
    // en/disable radio
    if (pcd->fRadioControlable)
       {
@@ -2156,8 +2186,9 @@ do
 
             // unconfigure interface, if configured
             rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-            if ((rc == NO_ERROR) && (!_isIpConfigurationRequired( pcd, &pdTmp.tcd)))
-               // load the profile
+            if ((rc == NO_ERROR) && 
+                (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface)) &&
+                (WLanIsIpInterfaceUp( pcd->pd.ulIpInterface)))
                _unconfigureWifiInterface( pcd, FALSE, FALSE);
             }
             break;
@@ -2171,14 +2202,13 @@ do
          WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
          WriteProperties( &pcd->pd);
 
-         // if radio was disabled, execute disconnect script
-         DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
-         _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
-
-         // do not reconfigre IP
+         // do not reconfigure IP
          pcd->fIpConfigPending = FALSE;
          }
       }
+
+   // activate currrent profile
+   _activateProfile( pcd, NULL, NULL);
 
    // set default value for IP range conflict detection
    pcd->ulConflictingInterface = -1;
