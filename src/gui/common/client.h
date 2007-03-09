@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.47 2007-01-31 23:12:55 cla Exp $
+* $Id: client.h,v 1.48 2007-03-09 21:04:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -142,7 +142,11 @@ typedef struct _WIDGETDIMENSIONS {
 #define WM_USER_PERFORMDOPACTION  (WM_USER + 0x1111)
 
 // prototypes
-VOID  ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResStem, PSZ pszNlsHlpStem);
+
+VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType);
+#define XWLAN_CLIENTTYPE_WGT 0
+#define XWLAN_CLIENTTYPE_EXE 1
+
 HEV ClientGetExclusiveProfilesAccess( VOID);
 HEV ClientGetExclusiveDriverAccess( PSZ pszDriverName);
 VOID ClientReleaseExclusiveAccess( HEV hev);

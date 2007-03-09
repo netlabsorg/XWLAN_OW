@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.170 2007-03-09 20:56:29 cla Exp $
+* $Id: client.c,v 1.171 2007-03-09 21:04:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,6 +34,7 @@
 
 #include <string.h>
 #include <stdio.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <errno.h>
 
@@ -889,26 +890,86 @@ return fItemsAdded;
 
 // --------------------------------------------------------------------------
 
-static VOID _patchMask( PSZ pszBuffer, PSZ pszPath, PSZ pszMask, PSZ pszForceLanguage)
+#define _NLS_PATH_FILETYPE_RESDLL 0
+#define _NLS_PATH_FILETYPE_INF    1
+#define _NLS_PATH_FILETYPE_HLP    2
+
+static APIRET _patchNlsFileMask( ULONG ulResType, ULONG ulProgType, PSZ pszForcedLanguage, PSZ pszBuffer)
 {
-static   CHAR           szTestLanguage[ 6];
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         PSZ            pszFileMask;
+         PSZ            pszFilePathMask;
+         PSZ            pszLanguageCode;
          CHAR           szTmp[ 3 * _MAX_PATH];
 
+         PSZ            apszParm[ 32];
+#define MAX_LANGCODEPARMS (sizeof( apszParm) / sizeof( PSZ))
 
-// add file entry several times for safety
-sprintf( pszBuffer, pszPath,
-         pszMask, pszMask, pszMask, pszMask, pszMask,
-         pszMask, pszMask, pszMask, pszMask, pszMask);
-
-if ((pszForceLanguage) && (*pszForceLanguage))
+do
    {
-   sprintf( szTmp, pszBuffer,
-            pszForceLanguage, pszForceLanguage, pszForceLanguage,
-            pszForceLanguage, pszForceLanguage, pszForceLanguage);
-  strcpy( pszBuffer, szTmp);
-   }
+   // determine filemask
+   switch (ulResType)
+      {
+      case _NLS_PATH_FILETYPE_RESDLL:
+         switch (ulProgType) // defined in client.h for 
+            {                // ClientInitialize:ulProgType
 
-return;
+            case XWLAN_CLIENTTYPE_WGT:
+               pszFileMask = WLAN_DLLMASK_WGT;
+               break;
+
+            case XWLAN_CLIENTTYPE_EXE:
+               pszFileMask = WLAN_DLLMASK_EXE;
+               break;
+
+            default:
+               rc = ERROR_INVALID_PARAMETER;
+               break;
+
+            } // switch (ulProgType)
+
+         break;
+
+      case _NLS_PATH_FILETYPE_INF:
+         pszFileMask = WLAN_INFMASK;
+         break;
+
+      case _NLS_PATH_FILETYPE_HLP:
+         pszFileMask = WLAN_HLPMASK;
+
+         break; // case _NLS_PATH_FILETYPE_HLP:
+
+      default:
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+
+      } // switch (ulResType)
+   if (rc != NO_ERROR)
+      break;
+
+   // assemble path mask
+   for (i = 0; i < MAX_LANGCODEPARMS;i++) { apszParm[ i] = pszFileMask;}
+#ifdef DEBUG
+   pszFilePathMask = WLAN_FILEPATHMASK_DEBUG;
+#else
+   pszFilePathMask = WLAN_FILEPATHMASK;
+#endif
+   vsprintf( szTmp, pszFilePathMask, (va_list)apszParm);
+
+   // select language code
+   // - force to use default language (%d) if specific language is set
+   // - otherwise use system language (%s)
+   pszLanguageCode = ((pszForcedLanguage) && (*pszForcedLanguage)) ? "%d" : "%s";
+
+   // slide in the language code - several times for safety
+   // add file entry several times for safety
+   for (i = 0; i < MAX_LANGCODEPARMS;i++) { apszParm[ i] = pszLanguageCode;}
+   vsprintf( pszBuffer, szTmp, (va_list)apszParm);
+
+   } while (FALSE);
+
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -1954,7 +2015,7 @@ return fUpdateRequired;
 
 // --------------------------------------------------------------------------
 
-VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, PSZ pszNlsResPath, PSZ pszNlsHlpPath)
+VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -1986,48 +2047,39 @@ do
 
    // read forced language
    memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
-   PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage));
+   if (PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage)))
+      pszDefaultLanguage = szForcedLanguage;
 
-   // prepare masks for NLS files
-   if ((pszNlsHlpPath) && (*pszNlsHlpPath))
+   // check for help file
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_HLP, ulProgType, szForcedLanguage, szHlpMask);
+   memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
+   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                  szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
+
+   // check for inf file
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_INF, ulProgType, szForcedLanguage, szHlpMask);
+   memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
+   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                  szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
+
+   // check for other language resource dll
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_RESDLL, ulProgType, szForcedLanguage, szResMask);
+   rc = WtkLoadNlsResourceModule( (PFN)__FUNCTION__, &hmodNls,
+                                  pszDefaultLanguage, NULL, szResMask);
+   if (rc == NO_ERROR)
       {
-
-      // check for help file
-      _patchMask( szHlpMask, pszNlsHlpPath, "%s.hlp", szForcedLanguage);
-      memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
-      rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
-                                     szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
-
-      // check for inf file
-      _patchMask( szHlpMask, pszNlsHlpPath, "%s.inf", szForcedLanguage);
-      memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
-      rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
-                                     szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
-      }
-
-   if ((pszNlsResPath) && (*pszNlsResPath))
-      {
-      _patchMask( szResMask, pszNlsResPath, "%s.nls", szForcedLanguage);
-
-      // check for other language resource dll
-      rc = WtkLoadNlsResourceModule( (PFN)__FUNCTION__, &hmodNls,
-                                     pszDefaultLanguage, NULL, szResMask);
-      if (rc == NO_ERROR)
+      if (pcd->hmodResource == hmodNls)
          {
-         if (pcd->hmodResource == hmodNls)
-            {
-            // decrease load count, if it is the DLL we are already running
-            DosFreeModule(  hmodNls);
-            }
-         else
-            {
-            // keep other DLL loaded
-            pcd->hmodResource          = hmodNls;
-            pcd->fSeparateResourceFile = TRUE;
-            }
+         // decrease load count, if it is the DLL we are already running
+         DosFreeModule(  hmodNls);
          }
-
-      } // if ((pszNlsStem) && (pszNlsStem))
+      else
+         {
+         // keep other DLL loaded
+         pcd->hmodResource          = hmodNls;
+         pcd->fSeparateResourceFile = TRUE;
+         }
+      }
 
    // load icon
    pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);

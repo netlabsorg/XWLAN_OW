@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.17 2007-01-31 23:12:56 cla Exp $
+* $Id: xwlan.c,v 1.18 2007-03-09 21:04:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -159,7 +159,7 @@ switch (msg)
       pcd->hmodResource = g_hResDLL;
 
       // check for driver and start update timer
-      ClientInitialize( hwnd, pcd, "xwlan\\xwlan%s;xwlan%s", "xwlan\\xwlan%s;xwlan%s");
+      ClientInitialize( hwnd, pcd, XWLAN_CLIENTTYPE_WGT);
 
       // let XCenter know about the help file
       if (strlen( pcd->szHelpLibrary))

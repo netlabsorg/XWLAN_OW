@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.21 2007-01-31 23:12:55 cla Exp $
+* $Id: wlclient.c,v 1.22 2007-03-09 21:04:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -171,11 +171,7 @@ switch (msg)
       WinSetWindowPtr( hwnd, QWL_USER, pcd);
 
       // check for driver and start update timer
-#ifdef DEBUG
-      ClientInitialize( hwnd, pcd, "xwlan\\wlst%s;wlst%s", "xwlan\\xwlan%s;xwlan%s;..\\compile\\xwlan%s");
-#else
-      ClientInitialize( hwnd, pcd, "xwlan\\wlst%s;wlst%s", "xwlan\\xwlan%s;xwlan%s");
-#endif
+      ClientInitialize( hwnd, pcd, XWLAN_CLIENTTYPE_EXE);
 
       // initialize bubble help
       WtkInitializeBubbleHelp( hwnd, NULL, &pcd->hwndBubbleHelp);

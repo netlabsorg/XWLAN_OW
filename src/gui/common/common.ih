@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.ih,v 1.8 2005-01-29 18:09:05 cla Exp $
+* $Id: common.ih,v 1.9 2007-03-09 21:04:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,14 @@
 #define WLAN_PROFILE_FILEEXT ".wlp"
 
 #define WLAN_INFTOPIC "Wireless"
+
+// symbols for access of NLS resource files
+#define WLAN_FILEPATHMASK         "xwlan\\%s;%s"
+#define WLAN_FILEPATHMASK_DEBUG   "xwlan\\%s;%s;..\\compile\\%s"
+#define WLAN_HLPMASK              "xwlan%s.hlp"
+#define WLAN_INFMASK              "xwlan%s.inf"
+#define WLAN_DLLMASK_WGT          "xwlan%s.nls"
+#define WLAN_DLLMASK_EXE          "wlst%s.nls"
 
 
 // #definitions for window size
