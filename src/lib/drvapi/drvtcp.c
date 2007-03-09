@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.52 2007-03-09 20:39:32 cla Exp $
+* $Id: drvtcp.c,v 1.53 2007-03-09 20:57:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -133,7 +133,7 @@ do
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, WLanGetAscIpLabel( ulItem));
 
-   printf( "XWLAN: %u: %10s %-20s %-20s %s\n",
+   printf( "XWLAN: %2u: %10s %-20s %-20s %s\n",
            NO_ERROR,
            (pszAction) ? pszAction : "",
            szDest, szGateway, pszInterface);
@@ -380,20 +380,24 @@ return _getTcpIpConfigFile( "hosts", pszBuffer, ulBuflen);
 
 // --------------------------------------------------------------------------
 
+#define EXECUTE_SESSION_SAME     0
+#define EXECUTE_SESSION_SEPARATE 1
+
 #define EXECUTE_PMTYPE_VIO 0
 #define EXECUTE_PMTYPE_PM  1
 
-static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
+static APIRET _execute( ULONG ulSessionType, ULONG ulProgType,
+                        PSZ pszCommand, va_list arg_ptr)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szOrgCommand[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH];
-         va_list        arg_ptr;
 
          BOOL           fDebugShowCommands = FALSE;
 
 do
    {
+   // check parms
    if ((!pszCommand) ||
        (!*pszCommand))
       {
@@ -401,66 +405,81 @@ do
       break;
       }
 
-   va_start (arg_ptr, pszCommand);
+   // assemble command
    vsprintf( szOrgCommand, pszCommand, arg_ptr);
-   va_end (arg_ptr);
 
-#if 0
-   // execute command
-   // enclose in brackets so that we can use output redirection
-   strcpy( szCommand, "(");
-   switch (ulProgType)
+
+   // determine the way to call the command
+   switch (ulSessionType)
       {
-      case EXECUTE_PMTYPE_VIO:
-         break;
 
-      case EXECUTE_PMTYPE_PM:
-         strcpy( szCommand, " start ");
-         break;
-      }
-   strcat( szCommand, szOrgCommand);
-   strcat( szCommand, " >NUL 2>&1)");
+      case EXECUTE_SESSION_SAME:
+         // execute command
+         // enclose in brackets so that we can use output redirection
+         strcpy( szCommand, "(");
+         switch (ulProgType)
+            {
+            case EXECUTE_PMTYPE_VIO:
+               break;
+      
+            case EXECUTE_PMTYPE_PM:
+               strcpy( szCommand, " start ");
+               break;
+            }
+         strcat( szCommand, szOrgCommand);
+         strcat( szCommand, " >NUL 2>&1)");
+      
+         if (system( szCommand) == EOS2ERR)
+            rc = _doserrno;
 
-   if (system( szCommand) == EOS2ERR)
-      rc = _doserrno;
-#else
-{
-         STARTDATA      stdata;
-         ULONG          ulSession;
-         PID            pid;
+         break; // case EXECUTE_SESSION_SAME:
 
-   sprintf( szCommand, "/C %s", szOrgCommand);
+      // - - - - - - - - - - - - - - - - - -
 
-   memset( &stdata, 0, sizeof( stdata));
-   stdata.Length      = sizeof( stdata);
-   stdata.Related     = SSF_RELATED_CHILD;
-   stdata.FgBg        = SSF_FGBG_BACK;
-   stdata.PgmInputs   = szCommand;
-   stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
-   switch (ulProgType)
-      {
-      default:
-         stdata.SessionType = SSF_TYPE_DEFAULT;
-         break;
+      case EXECUTE_SESSION_SEPARATE:
+         {
+                  STARTDATA      stdata;
+                  ULONG          ulSession;
+                  PID            pid;
+         
+            sprintf( szCommand, "/C %s", szOrgCommand);
+         
+            memset( &stdata, 0, sizeof( stdata));
+            stdata.Length      = sizeof( stdata);
+            stdata.Related     = SSF_RELATED_CHILD;
+            stdata.FgBg        = SSF_FGBG_BACK;
+            stdata.PgmInputs   = szCommand;
+            stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+            switch (ulProgType)
+               {
+               default:
+                  stdata.SessionType = SSF_TYPE_DEFAULT;
+                  break;
+         
+               case EXECUTE_PMTYPE_VIO:
+                  stdata.SessionType = SSF_TYPE_WINDOWABLEVIO;
+                  break;
+         
+               case EXECUTE_PMTYPE_PM:
+                  stdata.SessionType = SSF_TYPE_PM;
+                  break;
+               }
+            rc = DosStartSession( &stdata, &ulSession, &pid);
+            if (rc == ERROR_SMG_START_IN_BACKGROUND)
+               rc = NO_ERROR;
+         }
 
-      case EXECUTE_PMTYPE_VIO:
-         stdata.SessionType = SSF_TYPE_WINDOWABLEVIO;
-         break;
+         break; // case EXECUTE_SESSION_SEPARATE:
 
-      case EXECUTE_PMTYPE_PM:
-         stdata.SessionType = SSF_TYPE_PM;
-         break;
-      }
-   rc = DosStartSession( &stdata, &ulSession, &pid);
-   if (rc == ERROR_SMG_START_IN_BACKGROUND)
-      rc = NO_ERROR;
-}
-#endif
+      } // switch (ulSessionType)
+
 
    // check if we need debug output
    READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
    if (fDebugShowCommands)
-      printf( "XWLAN: %3u: %s\n", rc, szOrgCommand);
+      printf( "XWLAN: %3u%c %s\n", rc,
+              (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '#' : ':', 
+              szOrgCommand);
 
    // wait some time for PM calls
    if (ulProgType == EXECUTE_PMTYPE_PM)
@@ -470,6 +489,33 @@ do
 
 return rc;
 }
+
+// - - - - - - - -
+
+static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
+{
+         APIRET         rc = NO_ERROR;
+         va_list        arg_ptr;
+
+va_start (arg_ptr, pszCommand);
+rc = _execute( EXECUTE_SESSION_SAME, ulProgType, pszCommand, arg_ptr);
+va_end (arg_ptr);
+return rc;
+}
+
+// - - - - - - - -
+
+static APIRET _executeCommandSession( ULONG ulProgType, PSZ pszCommand, ...)
+{
+         APIRET         rc = NO_ERROR;
+         va_list        arg_ptr;
+
+va_start (arg_ptr, pszCommand);
+rc = _execute( EXECUTE_SESSION_SEPARATE, ulProgType, pszCommand, arg_ptr);
+va_end (arg_ptr);
+return rc;
+}
+
 
 // --------------------------------------------------------------------------
 
@@ -851,8 +897,8 @@ do
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 #endif
 
-   // request DHCP lease
-   _executeCommand( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
+   // request DHCP lease - mus be executed in separate session
+   _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
 
    fResult = TRUE;
 
