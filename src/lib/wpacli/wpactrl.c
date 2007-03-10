@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.c,v 1.1 2007-03-09 21:10:30 cla Exp $
+* $Id: wpactrl.c,v 1.2 2007-03-10 16:16:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define INCL_DOS
+#define INCL_WIN
 #define INCL_ERRORS
 #include <os2.h>
 
@@ -46,6 +47,8 @@
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
+static   PSZ            pszWpaSupplicantQueueName = "\\QUEUES\\WPA_SUPPLICANT\\CONTROL";
+
 // --------------------------------------------------------------------------
 
 // definitions from eCS related code in WPA supplicant
@@ -53,7 +56,6 @@
 #define WPASUPPCTRL_SHOWWINDOW        0x1234
 #define WPASUPPCTRL_HIDEWINDOW        0x4321
 #define WPASUPPCTRL_TOGGLESHOWWINDOW  0x5678
-static   PSZ            pszWpaSupplicantQueueName = "\\QUEUES\\WPA_SUPPLICANT\\CONTROL";
 
 APIRET WpaCliShowSupplicantWindow( ULONG ulAction)
 {
@@ -76,7 +78,7 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // create queue
+   // open queue
    rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
    if (rc == ERROR_QUE_NAME_NOT_EXIST)
       rc = ERROR_FILE_NOT_FOUND;
@@ -95,4 +97,42 @@ if (hq) DosCloseQueue( hq);
 return rc;
 } 
 
+
+// --------------------------------------------------------------------------
+
+APIRET WpaIsSupplicantVisible( VOID)
+{
+         BOOL           fIsVisible = FALSE;
+         APIRET         rc = NO_ERROR;
+         HQUEUE         hq = NULLHANDLE;
+         PID            pidQueue = 0;
+         HSWITCH        hswitch = NULLHANDLE;
+         SWCNTRL        swcntrl;
+do
+   {
+
+   // open queue
+   rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
+   if (rc != NO_ERROR)
+      break;
+
+   // query handle for tasklist entry
+   hswitch = WinQuerySwitchHandle( NULLHANDLE, pidQueue);
+   if (!hswitch)
+      break;
+
+   // query details of tasklist entry
+   rc = WinQuerySwitchEntry( hswitch, &swcntrl);
+   if (rc != NO_ERROR)
+      break;
+
+   // return visibility state
+   fIsVisible = ((swcntrl.uchVisibility & SWL_VISIBLE) > 0);
+
+   } while (FALSE);
+
+// cleanup
+if (hq) DosCloseQueue( hq);
+return fIsVisible;
+} 
 
