@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.70 2007-03-09 20:40:40 cla Exp $
+* $Id: commondeu.rch,v 1.71 2007-03-10 17:03:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,7 @@
 #define IDT_IDPBS_DEFAULT                   "~Standard"
 #define IDT_IDPBS_HELP                      "~Hilfe"
 #define IDT_IDPBS_CLOSE                     "~Schlie·en"
+#define IDT_IDPBS_SELECTPROFILE             "~AuswÑhlen"
 #define IDT_IDPBS_CREATEPROFILE             "~Neu..."
 #define IDT_IDPBS_COPYPROFILE               "~Kopieren..."
 #define IDT_IDPBS_EDITPROFILE               "~éndern..."
@@ -90,7 +91,7 @@
 
 // ---------------- dialog resource strings for selection dialog
 
-#define IDT_IDDLG_SELECTPRF                 "Profil zum HinzufÅgen/éndern/Lîschen auswÑhlen"
+#define IDT_IDDLG_SELECTPRF                 "Verbindungprofile"
 #define IDT_IDGRP_SELECTPRF                 "Profil-Auswahl"
 
 // ---------------- dialog resource strings for properties notebook

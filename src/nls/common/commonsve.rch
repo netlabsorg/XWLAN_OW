@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.13 2007-03-09 20:40:40 cla Exp $
+* $Id: commonsve.rch,v 1.14 2007-03-10 17:03:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,8 @@
 #define IDT_IDPBS_DEFAULT                   "~Standard"
 #define IDT_IDPBS_HELP                      "~Hj„lp"
 #define IDT_IDPBS_CLOSE                     "~St„ng"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDPBS_SELECTPROFILE             "~Select"
 #define IDT_IDPBS_CREATEPROFILE             "~Ny..."
 #define IDT_IDPBS_COPYPROFILE               "~Kopiera..."
 #define IDT_IDPBS_EDITPROFILE               "~Redigera..."
@@ -89,7 +91,7 @@
 
 // ---------------- dialog resource strings for selection dialog
 
-#define IDT_IDDLG_SELECTPRF                 "V„lj en profil att l„gga till/redigera/radera"
+#define IDT_IDDLG_SELECTPRF                 "Anslutningsprofiler"
 #define IDT_IDGRP_SELECTPRF                 "Profilval"
 
 // ---------------- dialog resource strings for properties notebook

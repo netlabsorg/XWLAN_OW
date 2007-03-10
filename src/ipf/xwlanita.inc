@@ -1,4 +1,4 @@
-.. *********************0******** Module Header *******************************
+.. ***************************** Module Header *******************************
 ..
 .. Module Name: xwlanita.inc
 ..
@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.2 2007-03-09 20:40:39 cla Exp $
+.. $Id: xwlanita.inc,v 1.3 2007-03-10 17:03:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -577,32 +577,63 @@ Questa pagina del blocco appunti impostazioni di [=TITLE]
 controlla la visualizzazione delle informazioni relative al programma.
 
 .. ----------------------------------------
-.3 Modificare un profilo di connessione
+.3 [=IDT_IDDLG_SELECTPRF]
 .. ----------------------------------------
 .an IDPNL_PROFILE
 .res 200
 .
-Questa finestra permette di creare o importare un nuovo profilo di connessione
-oppure di selezionare un profilo esistente per modificarlo, cancellarlo o esportarlo.
+.. ### TODO (remove this comment line after translation)
+.. Please see your previous translation below
+This dialog allows you to maintain the available profiles.
 
-Per creare un nuovo profilo, premere il bottone *[=IDT_IDPBS_CREATEPROFILE]*.
+Press one of the pushbuttons in order to perform the respective action:
+.pl compact break=none tsize=15
+.
+- *[=IDT_IDPBS_SELECTPROFILE]*
+= activate the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_CREATEPROFILE]*
+= create a new profile
+.
+- *[=IDT_IDPBS_COPYPROFILE]*
+= create a new profile from the selected one
+.
+- *[=IDT_IDPBS_EDITPROFILE]*
+= edit the selected profile
+.
+- *[=IDT_IDPBS_DELETEPROFILE]*
+= delete the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_IMPORTPROFILE]*
+= import a profile previously exported with *[=IDT_IDPBS_EXPORTPROFILE]*
+.
+- *[=IDT_IDPBS_EXPORTPROFILE]*
+= export the selected profile
 
-Per copiare un profilo esistente, selezionarlo e premere il bottone
-*[=IDT_IDPBS_COPYPROFILE]*.
-
-Per modificare un profilo esistente, selezionarlo e premere il bottone
-*[=IDT_IDPBS_EDITPROFILE]* oppure cliccarvi sopra due volte.
-
-Per cancellare un profilo esistente, selezionare lo slot e premere il bottone
-*[=IDT_IDPBS_DELETEPROFILE]*.
-Non Š possibile cancellare il profilo di connessione correntemente attivo.
-
-Per esportare un profilo esistente, selezionarlo e premere il bottone *[=IDT_IDPBS_EXPORTPROFILE]*.
-
-Per importare un profilo, selezionare uno slot profilo vuoto e premere il bottone
-*[=IDT_IDPBS_IMPORTPROFILE]* che permetter… di selezionare il file contenente il profilo precedentemente
-esportato. Nel caso non vi fossero slot profilo liberi, bisogner… cancellare uno dei profili di
-connessione esistenti.
+.. ### TODO (your previous translation - please remove)
+.. Questa finestra permette di creare o importare un nuovo profilo di connessione
+.. oppure di selezionare un profilo esistente per modificarlo, cancellarlo o esportarlo.
+.. 
+.. Per creare un nuovo profilo, premere il bottone *[=IDT_IDPBS_CREATEPROFILE]*.
+.. 
+.. Per copiare un profilo esistente, selezionarlo e premere il bottone
+.. *[=IDT_IDPBS_COPYPROFILE]*.
+.. 
+.. Per modificare un profilo esistente, selezionarlo e premere il bottone
+.. *[=IDT_IDPBS_EDITPROFILE]* oppure cliccarvi sopra due volte.
+.. 
+.. Per cancellare un profilo esistente, selezionare lo slot e premere il bottone
+.. *[=IDT_IDPBS_DELETEPROFILE]*.
+.. Non Š possibile cancellare il profilo di connessione correntemente attivo.
+.. 
+.. Per esportare un profilo esistente, selezionarlo e premere il bottone *[=IDT_IDPBS_EXPORTPROFILE]*.
+.. 
+.. Per importare un profilo, selezionare uno slot profilo vuoto e premere il bottone
+.. *[=IDT_IDPBS_IMPORTPROFILE]* che permetter… di selezionare il file contenente il profilo precedentemente
+.. esportato. Nel caso non vi fossero slot profilo liberi, bisogner… cancellare uno dei profili di
+.. connessione esistenti.
 
 .. ----------------------------------------
 .3 Impostazioni profilo
@@ -1818,6 +1849,8 @@ _*New:*_
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
   to allow addition of the Wireless LAN router to the %ETC%\hosts file,
   so that it can always be reached unter the same name.
+- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
+  can be selected from within this dialog.
 
 _*Fixed:*_
 .ul
@@ -1834,8 +1867,10 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties *[=IDT_IDCHB_GATEWAYNAME]*
-  and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROFILE]: reworked panel and added information on new
+  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------
 .3 Version 3.00

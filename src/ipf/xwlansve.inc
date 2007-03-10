@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.36 2007-03-09 20:40:39 cla Exp $
+.. $Id: xwlansve.inc,v 1.37 2007-03-10 17:03:42 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -580,33 +580,64 @@ Den hÑr sidan hos [=TITLE] notboken med egenskaper
 visar programinformation.
 
 .. ----------------------------------------
-.3 Redigera en anslutningsprofil
+.3 [=IDT_IDDLG_SELECTPRF]
 .. ----------------------------------------
 .an IDPNL_PROFILE
 .res 200
 .
-Den hÑr dialogen tillÜter dig att skapa eller importera en ny anslutningsprofil
-eller att vÑlja en existerande anslutningsprofil fîr redigering, radering eller export.
+.. ### TODO (remove this comment line after translation)
+.. Please see your previous translation below
+This dialog allows you to maintain the available profiles.
 
-Fîr att kunna skapa en ny profil, anvÑnda tryckknappen *[=IDT_IDPBS_CREATEPROFILE]*.
+Press one of the pushbuttons in order to perform the respective action:
+.pl compact break=none tsize=15
+.
+- *[=IDT_IDPBS_SELECTPROFILE]*
+= activate the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_CREATEPROFILE]*
+= create a new profile
+.
+- *[=IDT_IDPBS_COPYPROFILE]*
+= create a new profile from the selected one
+.
+- *[=IDT_IDPBS_EDITPROFILE]*
+= edit the selected profile
+.
+- *[=IDT_IDPBS_DELETEPROFILE]*
+= delete the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_IMPORTPROFILE]*
+= import a profile previously exported with *[=IDT_IDPBS_EXPORTPROFILE]*
+.
+- *[=IDT_IDPBS_EXPORTPROFILE]*
+= export the selected profile
 
-Fîr att kunna kopiera en existerande profil, vÑlj profil och anvÑnda
-tryckknappen *[=IDT_IDPBS_COPYPROFILE]*.
-
-Fîr att kunna redigera en existerande profil, vÑlj antingen profilen och
-anvÑnd tryckknappen *[=IDT_IDPBS_EDITPROFILE]* eller dubbel-klicka pÜ profilen.
-
-Fîr att kunna radera en existerande profil, vÑlj slot och tryck pÜ
-knappen *[=IDT_IDPBS_DELETEPROFILE]*.
-Det Ñr inte mîjligt att radera
-den anslutningsprofil som fîr nÑrvarande Ñr aktiv.
-
-Fîr att exportera en existerande profil, vÑlj en och tryck pÜ knappen *[=IDT_IDPBS_EXPORTPROFILE]*.
-
-Fîr att importera en profil, vÑlj ett tomt profilslot och tryck pÜ
-knappen *[=IDT_IDPBS_IMPORTPROFILE]* fîr att vÑlja en fil som innehÜller den
-tidigare exporterade profilen. Om inget profilslot Ñr tomt, mÜste du radera en av
-profilerna fîrst.
+.. ### TODO (your previous translation - please remove)
+.. Den hÑr dialogen tillÜter dig att skapa eller importera en ny anslutningsprofil
+.. eller att vÑlja en existerande anslutningsprofil fîr redigering, radering eller export.
+.. 
+.. Fîr att kunna skapa en ny profil, anvÑnda tryckknappen *[=IDT_IDPBS_CREATEPROFILE]*.
+.. 
+.. Fîr att kunna kopiera en existerande profil, vÑlj profil och anvÑnda
+.. tryckknappen *[=IDT_IDPBS_COPYPROFILE]*.
+.. 
+.. Fîr att kunna redigera en existerande profil, vÑlj antingen profilen och
+.. anvÑnd tryckknappen *[=IDT_IDPBS_EDITPROFILE]* eller dubbel-klicka pÜ profilen.
+.. 
+.. Fîr att kunna radera en existerande profil, vÑlj slot och tryck pÜ
+.. knappen *[=IDT_IDPBS_DELETEPROFILE]*.
+.. Det Ñr inte mîjligt att radera
+.. den anslutningsprofil som fîr nÑrvarande Ñr aktiv.
+.. 
+.. Fîr att exportera en existerande profil, vÑlj en och tryck pÜ knappen *[=IDT_IDPBS_EXPORTPROFILE]*.
+.. 
+.. Fîr att importera en profil, vÑlj ett tomt profilslot och tryck pÜ
+.. knappen *[=IDT_IDPBS_IMPORTPROFILE]* fîr att vÑlja en fil som innehÜller den
+.. tidigare exporterade profilen. Om inget profilslot Ñr tomt, mÜste du radera en av
+.. profilerna fîrst.
 
 .. ----------------------------------------
 .3 Profil egenskaper
@@ -1819,6 +1850,8 @@ _*Nytt:*_
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
   to allow addition of the Wireless LAN router to the %ETC%\hosts file,
   so that it can always be reached unter the same name.
+- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
+  can be selected from within this dialog.
 
 _*ètgÑrdat:*_
 .ul
@@ -1839,6 +1872,8 @@ _*OnlinehjÑlp:*_
 .. TODO - remove this line after translation
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROFILE]: reworked panel and added information on new
+  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------
 .3 Version 3.00

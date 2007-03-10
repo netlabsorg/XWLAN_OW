@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.164 2007-03-09 20:40:39 cla Exp $
+.. $Id: xwlaneng.inc,v 1.165 2007-03-10 17:03:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -567,33 +567,38 @@ This page of the [=TITLE] properties notebook
 displays program information.
 
 .. ----------------------------------------
-.3 Edit a connection profile
+.3 [=IDT_IDDLG_SELECTPRF]
 .. ----------------------------------------
 .an IDPNL_PROFILE
 .res 200
 .
-This dialog allows you to create or import a new connection profile
-or to select an existing connection profile for editing, deletion or export.
+This dialog allows you to maintain the available profiles.
 
-In order to create a new profile, press the pushbutton *[=IDT_IDPBS_CREATEPROFILE]*.
-
-In order to copy an existing profile, select the profile and press the
-pushbutton *[=IDT_IDPBS_COPYPROFILE]*.
-
-In order to edit an existing profile, either select the profile and press the
-pushbutton *[=IDT_IDPBS_EDITPROFILE]* or double-click on the profile.
-
-In order to delete an existing profile, select the slot and press the
-*[=IDT_IDPBS_DELETEPROFILE]* button.
-It is not possible to delete the connection profile currently
-being active.
-
-For to export an existing profile, select one and press the *[=IDT_IDPBS_EXPORTPROFILE]* button.
-
-For to import a profile, select an empty profile slot and press the
-*[=IDT_IDPBS_IMPORTPROFILE]* button to select a file holding a previously exported profile.
-If no profile slot is empty, you will have to delete one of the profiles
-first.
+Press one of the pushbuttons in order to perform the respective action:
+.pl compact break=none tsize=15
+.
+- *[=IDT_IDPBS_SELECTPROFILE]*
+= activate the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_CREATEPROFILE]*
+= create a new profile
+.
+- *[=IDT_IDPBS_COPYPROFILE]*
+= create a new profile from the selected one
+.
+- *[=IDT_IDPBS_EDITPROFILE]*
+= edit the selected profile
+.
+- *[=IDT_IDPBS_DELETEPROFILE]*
+= delete the selected profile.
+  If the selected profile is currently active, this pushbutton is disabled.
+.
+- *[=IDT_IDPBS_IMPORTPROFILE]*
+= import a profile previously exported with *[=IDT_IDPBS_EXPORTPROFILE]*
+.
+- *[=IDT_IDPBS_EXPORTPROFILE]*
+= export the selected profile
 
 .. ----------------------------------------
 .3 Profile Properties
@@ -1805,6 +1810,8 @@ _*New:*_
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
   to allow addition of the Wireless LAN router to the %ETC%\hosts file,
   so that it can always be reached unter the same name.
+- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
+  can be selected from within this dialog.
 
 _*Fixed:*_
 .ul
@@ -1821,8 +1828,10 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties *[=IDT_IDCHB_GATEWAYNAME]*
-  and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROFILE]: reworked panel and added information on new 
+  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------
 .3 Version 3.00

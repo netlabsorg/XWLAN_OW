@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.21 2006-11-01 17:01:40 cla Exp $
+* $Id: selectdlg.c,v 1.22 2007-03-10 17:03:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -173,16 +173,17 @@ switch(msg)
                            BOOL           fCurrentProfileSelected = FALSE;
 
                   // disable buttons if list is empty
-                  ENABLEWINDOW( hwnd, IDPBS_EDITPROFILE, ulItemCount);
+                  ENABLEWINDOW( hwnd, IDPBS_EDITPROFILE,   ulItemCount);
                   ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, ulItemCount);
                   ENABLEWINDOW( hwnd, IDPBS_EXPORTPROFILE, ulItemCount);
                   if (!ulItemCount)
                      break;
 
-                  // disable delete button for current profile
+                  // disable certain buttons for current profile
                   ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
                   QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
                   fCurrentProfileSelected = (!strcmp( szProfileName, psdd->szProfileName));
+                  ENABLEWINDOW( hwnd, IDPBS_SELECTPROFILE, !fCurrentProfileSelected);
                   ENABLEWINDOW( hwnd, IDPBS_DELETEPROFILE, !fCurrentProfileSelected);
 
                   }
@@ -211,6 +212,26 @@ switch(msg)
          case IDPBS_HELP:
             WinPostMsg( hwnd, WM_HELP, 0, 0);
             break;
+
+         // - - - - - - -
+
+         case IDPBS_SELECTPROFILE:
+            {
+                     ULONG          ulItem;
+                     CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+
+            ulItem = QUERYSELECTION( hwnd, IDLBX_SELECTPROFILE, LIT_FIRST);
+            QUERYITEMTEXT( hwnd, IDLBX_SELECTPROFILE, ulItem, szProfileName);
+
+            // mark profile as to be selected
+            strcpy( psdd->szProfileName, szProfileName);
+            psdd->fCurrentProfileChanged = TRUE;
+
+            // close dialog
+            WinDismissDlg( hwnd, LONGFROMMP( mp1));
+
+            }
+            break; // case IDPBS_SELECTPROFILE:
 
          // - - - - - - -
 

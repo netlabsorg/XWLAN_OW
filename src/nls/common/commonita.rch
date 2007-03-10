@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.2 2007-03-09 20:40:40 cla Exp $
+* $Id: commonita.rch,v 1.3 2007-03-10 17:03:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,8 @@
 #define IDT_IDPBS_DEFAULT                   "~Valore assunto"
 #define IDT_IDPBS_HELP                      "A~iuto"
 #define IDT_IDPBS_CLOSE                     "~Chiudi"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDPBS_SELECTPROFILE             "~Select"
 #define IDT_IDPBS_CREATEPROFILE             "~Nuovo"
 #define IDT_IDPBS_COPYPROFILE               "~Copia"
 #define IDT_IDPBS_EDITPROFILE               "~Modifica"
@@ -89,7 +91,7 @@
 
 // ---------------- dialog resource strings for selection dialog
 
-#define IDT_IDDLG_SELECTPRF                 "Selezionare un profile da modificare/cancellare"
+#define IDT_IDDLG_SELECTPRF                 "Profili di connessione"
 #define IDT_IDGRP_SELECTPRF                 "Selezione profilo"
 
 // ---------------- dialog resource strings for properties notebook

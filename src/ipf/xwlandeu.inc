@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.157 2007-03-09 20:40:39 cla Exp $
+.. $Id: xwlandeu.inc,v 1.158 2007-03-10 17:03:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -581,36 +581,38 @@ Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
 zeigt Informationen zum Programm an.
 
 .. ----------------------------------------
-.3 ein Verbindungsprofil editieren
+.3 [=IDT_IDDLG_SELECTPRF]
 .. ----------------------------------------
 .an IDPNL_PROFILE
 .res 200
 .
-Dieser Dialog ermîglicht es, ein neues Verbindungsprofil
-zu erstellen oder zu importieren, oder ein existierendes
-Verbindungsprofil zum éndern, Lîschen oder Exportieren auszuwÑhlen.
+Dieser Dialog ermîglicht es, Verbindungsprofile zu pflegen.
 
-Um ein neues Profil anzulegen, drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_CREATEPROFILE]*.
-
-Um ein existierendes Profil zu kopieren, wÑhlen Sie das entsprechende
-Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_COPYPROFILE]*.
-
-Um ein existierendes Profil zu Ñndern, wÑhlen Sie das entsprechende
-Profil aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EDITPROFILE]*, oder
-klicken Sie doppelt auf das Profil.
-
-Um ein existierendes Profil zu lîschen, wÑhlen Sie den entsprechenden
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_DELETEPROFILE]*.
-Es ist nicht mîglich, das gegenwÑrtig aktive Verbindungsprofil zu lîschen.
-
-Um ein existierendes Profil zu exportieren, wÑhlen Sie den entsprechenden
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_EXPORTPROFILE]*.
-
-Um ein Profil zu importieren, wÑhlen Sie einen leeren
-Speicherplatz aus und drÅcken Sie die SchaltflÑche *[=IDT_IDPBS_IMPORTPROFILE]*.
-um eine Datei auszuwÑhlen, die ein zuvor exportiertes Profil enthalten.
-Wenn kein Speicherplatz leer ist, mÅssen Sie zuvor eines der existierenden
-Profile lîschen.
+DrÅcken sie einer der SchaltflÑchen, um die entsprechende Aktion durchzufÅhren:
+.pl compact break=none tsize=15
+.
+- *[=IDT_IDPBS_SELECTPROFILE]*
+= aktiviert das ausgewÑhlte Profil.
+  Wenn das ausgewÑhlte Profil aktiv ist, so ist diese SchaltflÑche deaktiviert,
+.
+- *[=IDT_IDPBS_CREATEPROFILE]*
+= erstellt ein neues Profil
+.
+- *[=IDT_IDPBS_COPYPROFILE]*
+= erstellt ein neues Profil aus dem ausgewÑhlten Profil
+.
+- *[=IDT_IDPBS_EDITPROFILE]*
+= editiert das ausgewÑhlte Profil
+.
+- *[=IDT_IDPBS_DELETEPROFILE]*
+= lîscht das ausgewÑhlte Profil.
+  Wenn das ausgewÑhlte Profil aktiv ist, so ist diese SchaltflÑche deaktiviert,
+.
+- *[=IDT_IDPBS_IMPORTPROFILE]*
+= importiert ein Profil, das zuvor mit *[=IDT_IDPBS_EXPORTPROFILE]* exportiert wurde.
+.
+- *[=IDT_IDPBS_EXPORTPROFILE]*
+= exportiert das ausgewÑhlte Profil
 
 .. ----------------------------------------
 .3 Profil-Eigenschaften
@@ -1894,6 +1896,8 @@ _*Neu:*_
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*
   hinzugefÅgt, um den Wireless LAN Router in die Datei %ETC%\hosts einzutragen,
   sodass er immer unter demselben Namen erreichbar ist
+- Dialog [.IDPNL_PROFILE] umbenannt und erweitert, nun kann ein Verbindungsprofil
+  aus diesem Dialog heraus aktiviert werden.
 
 _*Behobene Fehler:*_
 .ul
@@ -1913,6 +1917,8 @@ _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zu neuen Eigenschaften
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt 
+- [.IDPNL_PROFILE]: Abschnitt Åberarbeitet und Information Åber neue SchaltflÑche
+  *[=IDT_IDPBS_SELECTPROFILE]* hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 3.00
