@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.3 2007-03-10 17:03:42 cla Exp $
+.. $Id: xwlanita.inc,v 1.4 2007-03-10 17:18:14 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -234,7 +234,7 @@ qui). Tutti i simboli elencati qui possono essere
   - with the Alt key pressed will launch the
     [.IDPNL_PROPERTIES properties notebook].
   - with the Shift key pressed will launch the
-    [.IDPNL_PROFILE profile selection dialog]
+    [.IDPNL_PROFILE profile dialog]
   - with the Ctrl key pressed will launch the
     [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
     not available for GenPrism style drivers.
@@ -1844,6 +1844,9 @@ La versione corrente di [=TITLE] ha le limitazioni seguenti:
 .. ### TODO (remove this comment line after translation)
 _*New:*_
 .ul
+- added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
+  while double-clicking the widget with mouse button one launches certain
+  dialogs or performs certain actions
 - added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
 - added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
@@ -1867,6 +1870,7 @@ _*Fixed:*_
 
 _*Online Help:*_
 .ul compact
+- [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
 - [.IDPNL_PROFILE]: reworked panel and added information on new

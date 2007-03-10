@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.37 2007-03-10 17:03:42 cla Exp $
+.. $Id: xwlansve.inc,v 1.38 2007-03-10 17:18:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -227,9 +227,9 @@ i scanningen) efter en anvÑndar-definierad tidsperiod
 .ul
 - ett klick med musknapp 2 pÜ widgeten kommer att
  îppna en kontextmeny
-- ett dubbel-klick med musknapp 1 pÜ widgeten kommer att exekvera den
-  aktion som definierats pÜ sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
-  i [.IDPNL_PROPERTIES notboken med egenskaper].
+.. - ett dubbel-klick med musknapp 1 pÜ widgeten kommer att exekvera den
+..   aktion som definierats pÜ sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
+..   i [.IDPNL_PROPERTIES notboken med egenskaper].
 .. ### TODO (remove this comment line after translation)
 .. replace above paragraph with new translation
 .. >>> old version starts
@@ -245,7 +245,7 @@ i scanningen) efter en anvÑndar-definierad tidsperiod
   - with the Alt key pressed will launch the 
     [.IDPNL_PROPERTIES properties notebook].
   - with the Shift key pressed will launch the 
-    [.IDPNL_PROFILE profile selection dialog]
+    [.IDPNL_PROFILE profile dialog]
   - with the Ctrl key pressed will launch the
     [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
     not available for GenPrism style drivers.
@@ -1845,6 +1845,9 @@ Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
 _*Nytt:*_
 .ul
 .. TODO - remove this line after translation
+- added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
+  while double-clicking the widget with mouse button one launches certain
+  dialogs or performs certain actions
 - added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
 - added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
@@ -1870,6 +1873,7 @@ _*ètgÑrdat:*_
 _*OnlinehjÑlp:*_
 .ul compact
 .. TODO - remove this line after translation
+- [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
 - [.IDPNL_PROFILE]: reworked panel and added information on new

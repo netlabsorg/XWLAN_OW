@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.158 2007-03-10 17:03:41 cla Exp $
+.. $Id: xwlandeu.inc,v 1.159 2007-03-10 17:18:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -229,8 +229,8 @@ Symbole [.IDPNL_CHANGEBITMAPS ersetzt] werden.
 .
 Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
 .ul
-- ein Klick mit Mausknopf Zwei auf das Widget startet das
-  KontextmenÅ
+- ein Klick mit Mausknopf Mausknopf Zwei auf das Widget
+  startet das KontextmenÅ
 - ein Doppelklick mit Mausknopf Eins auf das Widget
   - ohne Tasten gedrÅckt, fÅhrt die Aktion aus, die auf
     der [.IDPNL_PROPERTIES_PAGEMOUSE] Seite des
@@ -238,7 +238,7 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
   - mit der Alt-Taste gedrÅckt, îffnet das
     [.IDPNL_PROPERTIES Eigenschaften-Notizbuch]
   - mit der Shift-Taste gedrÅckt, îffnet den
-    [.IDPNL_PROFILE Profil-Auswahldialog]
+    [.IDPNL_PROFILE Profildialog]
   - mit der Strg-Taste gedrÅckt, îffnet den
     [.IDPNL_HOTSPOT_SCAN Scan-Dialog]. Dieser Dialog ist nicht
     fÅr GenPrism-kompaible Treiber verfÅgbar.
@@ -1891,6 +1891,9 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
+  wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte
+  Dialoge oder fÅhrt bestimmte Aktionen durch
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*
@@ -1915,6 +1918,7 @@ _*Behobene Fehler:*_
 
 _*Online-Hilfe:*_
 .ul compact
+- [.IDPNL_MOUSEACTIONS]: Informationen Åber neue Mausaktionen hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zu neuen Eigenschaften
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt 
 - [.IDPNL_PROFILE]: Abschnitt Åberarbeitet und Information Åber neue SchaltflÑche
