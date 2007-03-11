@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.172 2007-03-09 21:10:29 cla Exp $
+* $Id: client.c,v 1.173 2007-03-11 18:08:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -1226,6 +1226,33 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
+static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd)
+
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fIsSupplicantVisible;
+
+// show WPA supplicant
+if ((pcd->fWpaSupported) && (pcd->pd.fWpaSupplicantVisible))
+   {
+   // check current status
+   rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+   if (rc == NO_ERROR)
+      {
+      // if supplicant is not yet visible, show it now
+      if (!fIsSupplicantVisible)
+         {
+
+         WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_SHOWWINDOW);
+         }
+      }
+   }
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
 static BOOL _activateProfile( PCLIENTDATA pcd, PSZ pszNewProfileName, PSZ pszNewSSID)
 {
          BOOL           fResult = FALSE;
@@ -1348,6 +1375,9 @@ do
    DPRINTF_ACTIVATION(( "%s WLanSetupConnectionData rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
+
+   // show WPA suppllicant if necessary
+   _setWpaSuplicantVisible( pcd);
 
    // save BSSID if connected to an access point
    ScanStoreNetworkInformation( pcd->hfileDriver);
@@ -2224,13 +2254,15 @@ do
          {
          // en/disable radio
          pcd->pd.fEnableRadio = fRadioOnStartup;
-         WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
          WriteProperties( &pcd->pd);
 
          // do not reconfigure IP
          pcd->fIpConfigPending = FALSE;
          }
       }
+
+   // set radio state
+   WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
 
    // activate currrent profile
    _activateProfile( pcd, NULL, NULL);
@@ -2844,6 +2876,9 @@ switch (ulCommandId)
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
       WriteProperties( &pcd->pd);
 
+      // make WPA supplicant visible
+      _setWpaSuplicantVisible( pcd);
+
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
       if (rc != NO_ERROR)
@@ -3366,7 +3401,9 @@ return TRUE;
 BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags)
 {
          BOOL           fExit = FALSE;
+         APIRET         rc = NO_ERROR;
          ULONG          ulPostMsg;
+         BOOL           fIsSupplicantVisible;
 
 do
    {
@@ -3378,7 +3415,15 @@ do
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
       if (pcd->fWpaSupported)
+         {
+         // determine current status and store it
+         rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+         if (rc == NO_ERROR)
+            pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
+
+         // now toggle the visible status
          WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_TOGGLESHOWWINDOW);
+         }
       break;
       }
 
