@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: project.h,v 1.23 2006-11-14 23:31:40 cla Exp $
+* $Id: project.h,v 1.24 2007-03-11 18:14:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,10 +26,10 @@
 
 #define __PROGNAME__                        "Wireless LAN Monitor"
 #define __PROGSTEM__                        "XWLan"
-#define __VERSION__                         "V3.00"
+#define __VERSION__                         "V3.10"
 #define __AUTHORS__                         "Christian Langanke"
 #define __PROJECT__                         "Netlabs WLan Project"
-#define __YEARS__                           "2003-2006"
+#define __YEARS__                           "2003-2007"
 
 /* details on the runtime DLL required by WPA supplicant */
 /* URL is included in src\ipf\*.inc, panel IDPNL_PREREQUISITES */

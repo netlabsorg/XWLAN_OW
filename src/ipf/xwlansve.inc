@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.38 2007-03-10 17:18:15 cla Exp $
+.. $Id: xwlansve.inc,v 1.39 2007-03-11 18:14:46 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1838,9 +1838,9 @@ Den aktuella versionen av [=TITLE] har f”ljande begr„nsningar:
 ...an IDPNL_REVISION_UNRELEASED
 ...
 .. ----------------------------------------
-.3 Version 3.01
+.3 Version 3.10
 .. ----------------------------------------
-.an IDPNL_REVISION_301
+.an IDPNL_REVISION_310
 .
 _*Nytt:*_
 .ul

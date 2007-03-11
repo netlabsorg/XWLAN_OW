@@ -2,7 +2,7 @@
                           Upload Information Template for Hobbes.nmsu.edu
                           ===============================================
 
-        Archive Filename: xwlan300.zip
+        Archive Filename: xwlan310.zip
        Short Description: Wireless LAN Monitor XCenter Widget
         Long Description: This XCenter widget allows to monitor the
                           status of your wireless LAN devices,
@@ -33,4 +33,4 @@ Operating System/Version: OS/2 WARP 4 or eComStation
                           Genprism 2.0, IBM, Artem or GenMAC
                           driver installed
 
-                Replaces: /pub/os2/util/wps/xwlan214.zip
+                Replaces: /pub/os2/util/wps/xwlan300.zip

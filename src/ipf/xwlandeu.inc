@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.159 2007-03-10 17:18:13 cla Exp $
+.. $Id: xwlandeu.inc,v 1.160 2007-03-11 18:14:45 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1885,9 +1885,9 @@ Die aktuelle Version des [=TITLE]s hat die folgenden Einschr„nkungen:
 ...an IDPNL_REVISION_UNRELEASED
 ...
 .. ----------------------------------------
-.3 Version 3.01
+.3 Version 3.10
 .. ----------------------------------------
-.an IDPNL_REVISION_301
+.an IDPNL_REVISION_310
 .
 _*Neu:*_
 .ul

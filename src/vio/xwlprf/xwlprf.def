@@ -6,10 +6,10 @@
 ;
 ; Copyright (c) WLan Project 2003
 ;
-; $Id: xwlprf.def,v 1.15 2006-11-12 18:31:52 cla Exp $
+; $Id: xwlprf.def,v 1.16 2007-03-11 18:14:47 cla Exp $
 ;
 ;****************************************************************************
 NAME XWLPRF WINDOWCOMPAT
-DESCRIPTION '@#NETLABS:3.00.026#@XWLPRF - Wireless LAN Monitor Profile utility - Copyright WLan Project 2003-2005'
+DESCRIPTION '@#NETLABS:3.10.027#@XWLPRF - Wireless LAN Monitor Profile utility - Copyright WLan Project 2003-2005'
 PROTMODE
 STACKSIZE  65535
