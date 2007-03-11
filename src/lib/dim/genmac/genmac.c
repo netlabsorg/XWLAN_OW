@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.66 2007-02-04 21:54:23 cla Exp $
+* $Id: genmac.c,v 1.67 2007-03-11 18:07:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -994,15 +994,18 @@ do
             if (rc != NO_ERROR)
                break;
 
-            // start supplicant
-            rc = WpaCliStartSupplicant( ulIpInterface);
-            if (rc != NO_ERROR)
-               break;
-
-            // let handle wpa_supplicant the WPA protocol
-            rc = WpaCliConnect( pcd, ped);
-            if (rc != NO_ERROR)
-               break;
+            if (!fRadioDisabled)
+               {
+               // start supplicant
+               rc = WpaCliStartSupplicant( ulIpInterface);
+               if (rc != NO_ERROR)
+                  break;
+   
+               // let handle wpa_supplicant the WPA protocol
+               rc = WpaCliConnect( pcd, ped);
+               if (rc != NO_ERROR)
+                  break;
+               }
 
             break;
          } // switch (ped->usEncType)
