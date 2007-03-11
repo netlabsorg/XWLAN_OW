@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.27 2007-03-09 20:40:38 cla Exp $
+* $Id: properties.c,v 1.28 2007-03-11 18:08:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,6 +81,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_TRIGGERWAN                   "TCPIPTriggerWan"
 #define INI_KEYNAME_SETGATEWAYNAME               "TCPIPSetGatewayName"
 #define INI_KEYNAME_GATEWAYNAME                  "TCPIPGatewayName"
+#define INI_KEYNAME_WPASUPPLICANTVISIBLE         "WPASupplicantVisible"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -304,6 +305,9 @@ do
 
    READINITSTRING( INI_KEYNAME_GATEWAYNAME, ppd->szTCPIPGatewayName);
 
+   if (!READINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE, ppd->fWpaSupplicantVisible))
+      ppd->fWpaSupplicantVisible = DEFAULT_WPASUPPLICANTVISIBLE;
+
    // ------------------------------------------------------------------------------
 
    // correct invalid values
@@ -387,6 +391,8 @@ do
 
    WRITEINITVALUE( INI_KEYNAME_SETGATEWAYNAME,              ppd->fTCPIPSetGatewayName);
    WRITEINITSTRING( INI_KEYNAME_GATEWAYNAME,                ppd->szTCPIPGatewayName);
+
+   WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE,        ppd->fWpaSupplicantVisible);
 
    fResult = TRUE;
 
