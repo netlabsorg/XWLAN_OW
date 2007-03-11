@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.16 2007-03-09 21:10:30 cla Exp $
+* $Id: wpacli.c,v 1.17 2007-03-11 18:06:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -366,7 +366,7 @@ return pidResult;
 
 // --------------------------------------------------------------------------
 
-static APIRET _launchSupplicant( PSZ pszParms, PPID ppid, BOOL fDebug)
+static APIRET _launchSupplicant( PSZ pszParms, PPID ppid)
 {
          APIRET         rc = NO_ERROR;
          STARTDATA      stdata;
@@ -376,9 +376,6 @@ static APIRET _launchSupplicant( PSZ pszParms, PPID ppid, BOOL fDebug)
 
 do
    {
-   // check if we need debug output
-   READINITVALUE( "Debug_WPASupplicant", fDebug);
-
    // determine DIM executable path - we load supplicant from that
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
@@ -392,7 +389,7 @@ do
    stdata.PgmName       = szExecutable;
    stdata.PgmInputs     = pszParms;
    stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
-   stdata.PgmControl    = (fDebug) ? SSF_CONTROL_MAXIMIZE : SSF_CONTROL_INVISIBLE;
+   stdata.PgmControl    = SSF_CONTROL_INVISIBLE;
    stdata.ObjectBuffer  = szError;
    stdata.ObjectBuffLen = sizeof( szError);
    memset( szError, 0, sizeof( szError)); 
@@ -445,7 +442,7 @@ do
          }
 
       // start session
-      rc = _launchSupplicant( szParms, &pidWpaSuplicant, fDebug);
+      rc = _launchSupplicant( szParms, &pidWpaSuplicant);
       if (rc != NO_ERROR)
          break;
       // give up some time
