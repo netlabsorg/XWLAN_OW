@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.c,v 1.2 2007-03-10 16:16:07 cla Exp $
+* $Id: wpactrl.c,v 1.3 2007-03-11 18:05:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -100,9 +100,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WpaIsSupplicantVisible( VOID)
+APIRET WpaIsSupplicantVisible( PBOOL pfIsVisible)
 {
-         BOOL           fIsVisible = FALSE;
          APIRET         rc = NO_ERROR;
          HQUEUE         hq = NULLHANDLE;
          PID            pidQueue = 0;
@@ -110,6 +109,12 @@ APIRET WpaIsSupplicantVisible( VOID)
          SWCNTRL        swcntrl;
 do
    {
+   // check parms
+   if (!pfIsVisible)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
 
    // open queue
    rc = DosOpenQueue( &pidQueue, &hq, pszWpaSupplicantQueueName);
@@ -127,12 +132,12 @@ do
       break;
 
    // return visibility state
-   fIsVisible = ((swcntrl.uchVisibility & SWL_VISIBLE) > 0);
+   *pfIsVisible = ((swcntrl.uchVisibility & SWL_VISIBLE) > 0);
 
    } while (FALSE);
 
 // cleanup
 if (hq) DosCloseQueue( hq);
-return fIsVisible;
+return rc;
 } 
 
