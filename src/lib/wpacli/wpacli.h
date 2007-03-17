@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.8 2007-01-31 21:50:14 cla Exp $
+* $Id: wpacli.h,v 1.9 2007-03-17 17:18:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,8 @@
 #define WPACLI_H
 
 #include <drvapi.h>
+
+#define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 
 /* prototypes */
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.17 2007-03-11 18:06:15 cla Exp $
+* $Id: wpacli.c,v 1.18 2007-03-17 17:18:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -52,7 +52,6 @@
 #include <sys/select.h>
 #include <netinet/in.h>
 
-#define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 #define CFGFIL_BASENAME        "xwlprot.tmp"
 
 #define WPA_CTRL_IFACE_PORT   9877
