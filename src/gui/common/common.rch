@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.35 2007-03-10 17:03:41 cla Exp $
+* $Id: common.rch,v 1.36 2007-03-18 11:58:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -87,6 +87,9 @@
 #define IDMEN_IPCFG_PING               0x1043
 
 #define IDMEN_SELECTDEVICE             0x1050
+
+#define IDMEN_WPASUPP                  0x1060
+#define IDMEN_WPASUPP_SHOW             0x1061
 
 #define IDMEN_HELP                     0x10C0
 

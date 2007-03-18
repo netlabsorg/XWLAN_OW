@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.14 2007-02-09 21:23:15 cla Exp $
+* $Id: common.men,v 1.15 2007-03-18 11:58:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,6 +60,10 @@ BEGIN
     END
     SUBMENU  IDT_IDMEN_SELECTDEVICE,  IDMEN_SELECTDEVICE
     BEGIN
+    END
+    SUBMENU  IDT_IDMEN_WPASUPP,       IDMEN_WPASUPP
+    BEGIN
+      MENUITEM IDT_IDMEN_WPASUPP_SHOW,IDMEN_WPASUPP_SHOW
     END
 
 #if COMPILE_DISPLAYMENU | COMPILE_EXECUTABLE

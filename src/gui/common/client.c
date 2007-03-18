@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.173 2007-03-11 18:08:26 cla Exp $
+* $Id: client.c,v 1.174 2007-03-18 11:58:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -1226,27 +1226,33 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd)
+static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle)
 
 {
          APIRET         rc = NO_ERROR;
-         BOOL           fIsSupplicantVisible;
+         BOOL           fIsSupplicantVisible = FALSE;
 
-// show WPA supplicant
-if ((pcd->fWpaSupported) && (pcd->pd.fWpaSupplicantVisible))
+do
    {
-   // check current status
-   rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
-   if (rc == NO_ERROR)
-      {
-      // if supplicant is not yet visible, show it now
-      if (!fIsSupplicantVisible)
-         {
+   // do nothing if WPA not supported
+   if (!pcd->fWpaSupported)
+      break;
 
-         WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_SHOWWINDOW);
-         }
+   // in toggle mode determine new visibility status
+   if (fToggle)
+      {
+      rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+      if (rc != NO_ERROR)
+         break;
+      pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
       }
-   }
+
+   // set current or toggled visibility status
+   WpaCliShowSupplicantWindow( (pcd->pd.fWpaSupplicantVisible) ?
+                                WPACLI_SUPPCTRL_SHOWWINDOW :
+                                WPACLI_SUPPCTRL_HIDEWINDOW);
+
+   } while (FALSE);
 
 return;
 }
@@ -1376,8 +1382,8 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // show WPA suppllicant if necessary
-   _setWpaSuplicantVisible( pcd);
+   // show WPA supplicant if necessary
+   _setWpaSuplicantVisible( pcd, FALSE);
 
    // save BSSID if connected to an access point
    ScanStoreNetworkInformation( pcd->hfileDriver);
@@ -2702,6 +2708,7 @@ BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
          BOOL           fEnableItem;
          BOOL           fSetItemCheckmark;
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+         BOOL           fIsSupplicantVisible = FALSE;
 
 
 #if COMPILE_DEBUG_ALLOWMONITORACCESS
@@ -2743,6 +2750,20 @@ if ((pcd->pdl) && (pcd->pdl->ulDriverCount > 1))
    }
 else
    DELETEMENUITEM( hwndMenu, IDMEN_SELECTDEVICE);
+
+// maintain WPA supplicant menu
+if (pcd->fWpaSupported)
+   {
+   ENABLEMENUITEM( hwndMenu, IDMEN_WPASUPP, CLIENT_RADIOISACTIVE( pcd));
+   if (CLIENT_RADIOISACTIVE( pcd))
+      {
+      WpaIsSupplicantVisible( &fIsSupplicantVisible);
+      SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW, fIsSupplicantVisible);
+      }
+   }
+else
+   // remove submenu for WPA supplicant if WPA not supported
+   DELETEMENUITEM( hwndMenu, IDMEN_WPASUPP);
 
 // setup radio enable menu item
 ENABLEMENUITEM( hwndMenu, ID_CRMI_PROPERTIES, pcd->hevProfilesAccess);
@@ -2877,7 +2898,7 @@ switch (ulCommandId)
       WriteProperties( &pcd->pd);
 
       // make WPA supplicant visible
-      _setWpaSuplicantVisible( pcd);
+      _setWpaSuplicantVisible( pcd, FALSE);
 
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -3032,6 +3053,10 @@ switch (ulCommandId)
 
    case IDMEN_HOTSPOT_LAUNCHBROWSER:
       LaunchDefaultBrowser( NULL);
+      break;
+
+   case IDMEN_WPASUPP_SHOW:
+      _setWpaSuplicantVisible( pcd, TRUE);
       break;
 
    case IDMEN_IPCFG_CONFIG:
@@ -3414,16 +3439,7 @@ do
    // handle double-Click with Ctrl-Alt-Shift keys pressed
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
-      if (pcd->fWpaSupported)
-         {
-         // determine current status and store it
-         rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
-         if (rc == NO_ERROR)
-            pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
-
-         // now toggle the visible status
-         WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_TOGGLESHOWWINDOW);
-         }
+      _setWpaSuplicantVisible( pcd, TRUE);
       break;
       }
 

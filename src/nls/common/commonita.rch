@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.3 2007-03-10 17:03:43 cla Exp $
+* $Id: commonita.rch,v 1.4 2007-03-18 11:58:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -243,6 +243,9 @@
 #define IDT_IDMEN_IPCFG_PING                "~ping router"
 
 #define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WLAN"
+
+#define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
 
 #define IDT_IDMEN_HELP                      "A~iuto"
 

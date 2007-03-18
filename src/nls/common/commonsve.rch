@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.14 2007-03-10 17:03:43 cla Exp $
+* $Id: commonsve.rch,v 1.15 2007-03-18 11:58:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -243,6 +243,10 @@
 #define IDT_IDMEN_IPCFG_PING                "~ping router"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
+
+// ### TODO (remove this comment line after translation)
+#define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
 
 #define IDT_IDMEN_HELP                      "~Hj„lp"
 

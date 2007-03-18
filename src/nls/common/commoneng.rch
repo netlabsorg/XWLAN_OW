@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.65 2007-03-10 17:03:43 cla Exp $
+* $Id: commoneng.rch,v 1.66 2007-03-18 11:58:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -240,6 +240,9 @@
 #define IDT_IDMEN_IPCFG_PING                "~ping router"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
+
+#define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
 
 #define IDT_IDMEN_HELP                      "~Help"
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.160 2007-03-11 18:14:45 cla Exp $
+.. $Id: xwlandeu.inc,v 1.161 2007-03-18 11:58:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1894,6 +1894,8 @@ _*Neu:*_
 - neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
   wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte
   Dialoge oder fÅhrt bestimmte Aktionen durch
+- UntermenÅ *[=IDT_IDMEN_WPASUPP]* hinzugefÅgt, um den WPA Supplicant sichtbar
+  machen zu kînnen
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*

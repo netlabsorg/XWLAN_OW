@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.71 2007-03-10 17:03:42 cla Exp $
+* $Id: commondeu.rch,v 1.72 2007-03-18 11:58:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -242,6 +242,9 @@
 #define IDT_IDMEN_IPCFG_PING                "~ping Router"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN Einheit"
+
+#define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Sichtbar"
 
 #define IDT_IDMEN_HELP                      "~Hilfe"
 
