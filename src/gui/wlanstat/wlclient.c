@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlclient.c,v 1.22 2007-03-09 21:04:37 cla Exp $
+* $Id: wlclient.c,v 1.23 2007-03-24 00:37:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,13 +285,6 @@ switch (msg)
 
          case IDMEN_EXIT:
             WinPostMsg( hwnd, WM_CLOSE, 0, 0);
-            break;
-
-         case IDMEN_SCANCONNECTION:
-            if (pcd->fProfileScanActive)
-               ClientStopProfilesScan( pcd);
-            else
-               ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
             break;
          }
 

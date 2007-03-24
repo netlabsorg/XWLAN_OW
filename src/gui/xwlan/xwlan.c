@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.18 2007-03-09 21:04:37 cla Exp $
+* $Id: xwlan.c,v 1.19 2007-03-24 00:37:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -242,18 +242,7 @@ switch (msg)
    // ------------------------
 
    case WM_COMMAND:
-
       ClientExecuteCommands( hwnd, pcd, LONGFROMMP( mp1));
-      switch (LONGFROMMP( mp1))
-         {
-         case IDMEN_SCANCONNECTION:
-            if (pcd->fProfileScanActive)
-               ClientStopProfilesScan( pcd);
-            else
-               ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
-            break;
-         }
-
       break;
 
    // ------------------------
