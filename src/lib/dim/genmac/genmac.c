@@ -1,4 +1,4 @@
-/***************Module Header *******************************
+/****************************** Module Header *******************************
 *
 * Module Name: genmac.c
 *
@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.67 2007-03-11 18:07:07 cla Exp $
+* $Id: genmac.c,v 1.68 2007-03-24 00:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,6 +90,10 @@ static   BOOL           fOutOfRange = FALSE;
 // cache handle of currently used driver so it does
 // not accidentally closed by DimQueryDriverTitle
 static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
+
+// debug level for launch of WPA supplicant
+static   ULONG          ulWpaDebugLevel = WLAN_SUPPLICANTDEBUGLEVEL_INFO;
+static   CHAR           szWpaDebugLevelLit[ 2 * _MAX_PATH];
 
 // ##########################################################################
 
@@ -207,7 +211,7 @@ do
    if (rc != NO_ERROR)
       {
       DPRINTF(( "XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x\n",
-                rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3], ulValue));
+                rc, aulParms[ 0], aulParms[ 1], aulParms[ 2], aulParms[ 3], ulValue));
       }
 
    } while (FALSE);
@@ -339,7 +343,7 @@ do
       rc = NO_ERROR;
       }
 
-   // adapt  to link status from the genprism interface
+   // adapt to link status from the genprism interface
    //   WLAN_STATUS_NOCARDDETECTED      0x00 / not needed without PCMCIA
    //   WLAN_STATUS_DISABLED            0x01 * implemented by genmac.dim
    //   WLAN_STATUS_SEARCHING           0x02 * connect bit not set 
@@ -997,7 +1001,7 @@ do
             if (!fRadioDisabled)
                {
                // start supplicant
-               rc = WpaCliStartSupplicant( ulIpInterface);
+               rc = WpaCliStartSupplicant( ulIpInterface, ulWpaDebugLevel, szWpaDebugLevelLit);
                if (rc != NO_ERROR)
                   break;
    
@@ -1438,6 +1442,21 @@ do
 
       case WLAN_DRVMODE_FRAGTHRESHOLD:
          rc = OIDSET( hfileDriver, OID_802_11_FRAGMENTATION_THRESHOLD, ulValue);
+         break;
+
+
+      case WLAN_DRVMODE_WPASUP_DEBUGLEVEL:
+         if ((ulValue >= WLAN_SUPPLICANTDEBUGLEVEL_ERROR) &&
+             (ulValue <= WLAN_SUPPLICANTDEBUGLEVEL_MSGDUMP))
+            ulWpaDebugLevel = ulValue;
+         else
+            rc = ERROR_INVALID_DATA;
+         break;
+
+      case WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT:
+         szWpaDebugLevelLit[ 0] = 0;
+         if ((ulValue) && (strlen( (PSZ)ulValue) < sizeof( szWpaDebugLevelLit)))
+            strcpy( szWpaDebugLevelLit, (PSZ)ulValue);
          break;
 
       default:

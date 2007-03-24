@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.24 2007-03-11 18:08:01 cla Exp $
+* $Id: properties.h,v 1.25 2007-03-24 00:38:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -57,6 +57,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fTCPIPSetGatewayName;
          CHAR           szTCPIPGatewayName[ 32];
          BOOL           fWpaSupplicantVisible;
+         ULONG          ulWpaSupplicantDebuglevel;
          STATUSBITMAPFILELIST sbfl;
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
@@ -102,6 +103,16 @@ typedef struct _PROPERTIESDATA {
 #define MIN_DISABLERADIOONDISCONNECTWAIT   1
 #define MAX_DISABLERADIOONDISCONNECTWAIT  60
 
+// range for PROPERTIESDATA.ulWpaSupplicantDebuglevel
+#define SUPPLICANTDEBUGLEVEL_ERROR      0
+#define SUPPLICANTDEBUGLEVEL_WARNING    1
+#define SUPPLICANTDEBUGLEVEL_INFO       2
+#define SUPPLICANTDEBUGLEVEL_DEBUG      3
+#define SUPPLICANTDEBUGLEVEL_MSGDUMP    4
+
+#define MIN_SUPPLICANTDEBUGLEVEL        SUPPLICANTDEBUGLEVEL_ERROR
+#define MAX_SUPPLICANTDEBUGLEVEL        SUPPLICANTDEBUGLEVEL_MSGDUMP
+
 // defaults for properties
 #define DEFAULT_BEEPPROFILEERR                   TRUE
 #define DEFAULT_BEEPCONFIGERR                    TRUE
@@ -126,6 +137,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_TCPIPTRIGGERWAN                  FALSE
 #define DEFAULT_TCPIPSETGATEWAYNAME              FALSE
 #define DEFAULT_WPASUPPLICANTVISIBLE             FALSE
+#define DEFAULT_WPASUPPLICANTDEBUGLEVEL          SUPPLICANTDEBUGLEVEL_INFO
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

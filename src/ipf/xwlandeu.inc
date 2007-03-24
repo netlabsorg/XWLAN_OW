@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.161 2007-03-18 11:58:54 cla Exp $
+.. $Id: xwlandeu.inc,v 1.162 2007-03-24 00:38:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -404,6 +404,28 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 - [=IDT_IDTXT_GATEWAYNAME]
 = enter the name that is used to add the TCP/IP address of the Wireless
   LAN router to the %ETC%\hosts file
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEWPASUPP
+.res 104
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Eigenschaften fÅr den WPA Supplicant fest.
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_WPASHOW]
+= wÑhlen Sie diese Option, damit [=TITLE] den WPA Supplicant
+  sichtbar startet oder sichtbar macht
+- [=IDT_IDTXT_WPADEBLEVEL]
+= wÑhlen Sie den Debug-Ausgabelevel des WPA Supplicant 
+.ul compact
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
+.el
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1894,8 +1916,9 @@ _*Neu:*_
 - neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
   wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte
   Dialoge oder fÅhrt bestimmte Aktionen durch
-- UntermenÅ *[=IDT_IDMEN_WPASUPP]* hinzugefÅgt, um den WPA Supplicant sichtbar
-  machen zu kînnen
+- neue Eigenschaftenseite [.IDPNL_PROPERTIES_PAGEWPASUPP] und ein entsprechendes
+  UntermenÅ *[=IDT_IDMEN_WPASUPP]* hinzugefÅgt, um den WPA Supplicant sichtbar
+  machen und dessen Debug-Ausgabe festzulegen zu kînnen
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*
@@ -1923,6 +1946,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_MOUSEACTIONS]: Informationen Åber neue Mausaktionen hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zu neuen Eigenschaften
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt 
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: neue Eigenschaftenseite hinzugefÅgt
 - [.IDPNL_PROFILE]: Abschnitt Åberarbeitet und Information Åber neue SchaltflÑche
   *[=IDT_IDPBS_SELECTPROFILE]* hinzugefÅgt
 

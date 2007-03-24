@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.28 2006-10-01 00:25:32 cla Exp $
+* $Id: drvaccess.h,v 1.29 2007-03-24 00:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -267,10 +267,12 @@ typedef struct _SCANINFOLIST {
 /* ----------------------------------------------- */
 
 /* values for WLanGetDriverMode / WLanSetDriverMode */
-#define WLAN_DRVMODE_POWER              0x0001
-#define WLAN_DRVMODE_NETWORKINUSE       0x0002
-#define WLAN_DRVMODE_RTSTHRESHOLD       0x0003
-#define WLAN_DRVMODE_FRAGTHRESHOLD      0x0004
+#define WLAN_DRVMODE_POWER                  0x0001
+#define WLAN_DRVMODE_NETWORKINUSE           0x0002
+#define WLAN_DRVMODE_RTSTHRESHOLD           0x0003
+#define WLAN_DRVMODE_FRAGTHRESHOLD          0x0004
+#define WLAN_DRVMODE_WPASUP_DEBUGLEVEL      0x8000
+#define WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT  0x8001
 
 /* values for WLAN_DRVMODE_POWER */
 #define WLAN_POWERMODE_CAM              0
@@ -282,6 +284,13 @@ typedef struct _SCANINFOLIST {
 #define WLAN_SELNETWORK_80211B_11MBIT  0x0001
 #define WLAN_SELNETWORK_80211G_54MBIT  0x0002
 #define WLAN_SELNETWORK_80211A_54MBIT  0x0003
+
+/* values for WLAN_DRVMODE_WPASUP_DEBUGLEVEL */
+#define WLAN_SUPPLICANTDEBUGLEVEL_ERROR      0
+#define WLAN_SUPPLICANTDEBUGLEVEL_WARNING    1
+#define WLAN_SUPPLICANTDEBUGLEVEL_INFO       2
+#define WLAN_SUPPLICANTDEBUGLEVEL_DEBUG      3
+#define WLAN_SUPPLICANTDEBUGLEVEL_MSGDUMP    4
 
 /* ----------------------------------------------- */
 

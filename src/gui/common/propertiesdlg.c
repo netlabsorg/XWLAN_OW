@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.55 2007-03-09 20:40:39 cla Exp $
+* $Id: propertiesdlg.c,v 1.56 2007-03-24 00:38:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -287,6 +287,12 @@ switch (ulWindowId)
                      IDSTR_CONFLRESOLVE_AUTO - IDSTR_CONFLRESOLVE_PROMPT + 1);
       SETTEXTLIMIT( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEWPASUPP:
+      _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
+                     psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_ERROR,
+                     IDSTR_WPA_DEBUGLEVEL_MSGDUMP - IDSTR_WPA_DEBUGLEVEL_ERROR + 1);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -584,7 +590,11 @@ switch (ulWindowId)
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       psdd->pd.fTCPIPSetGatewayName   = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
       QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
+      break;
 
+   case IDDLG_PROPERTIES_PAGEWPASUPP:
+      psdd->pd.fWpaSupplicantVisible = QUERYCHECKVALUE( hwnd, IDCHB_WPASHOW);
+      psdd->pd.ulWpaSupplicantDebuglevel = QUERYSELECTION( hwnd, IDCBX_WPADEBLEVEL, LIT_FIRST);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -647,6 +657,11 @@ switch (ulWindowId)
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
       SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, DEFAULT_TCPIPSETGATEWAYNAME);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
+      break;
+
+   case IDDLG_PROPERTIES_PAGEWPASUPP:
+      SETCHECKVALUE( hwnd, IDCHB_WPASHOW, DEFAULT_WPASUPPLICANTVISIBLE);
+      SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, DEFAULT_WPASUPPLICANTDEBUGLEVEL);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -727,6 +742,11 @@ switch (ulWindowId)
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       break;
 
+   case IDDLG_PROPERTIES_PAGEWPASUPP:
+      SETCHECKVALUE( hwnd, IDCHB_WPASHOW, psdd->pd.fWpaSupplicantVisible);
+      SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, psdd->pd.ulWpaSupplicantDebuglevel);
+      break;
+
    case IDDLG_PROPERTIES_PAGESCRIPT:
       SETCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS, psdd->pd.fEnableScripts);
       SETTEXTVALUE( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
@@ -763,6 +783,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
                                         IDDLG_PROPERTIES_PAGETCPIP,
+                                        IDDLG_PROPERTIES_PAGEWPASUPP,
                                         IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
                                         IDDLG_PROPERTIES_PAGEERROR,
@@ -774,6 +795,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
                                         IDPNL_PROPERTIES_PAGETCPIP,
+                                        IDPNL_PROPERTIES_PAGEWPASUPP,
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
                                         IDPNL_PROPERTIES_PAGEERROR,
@@ -782,7 +804,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGEINFO};
 
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
-         NOTEBOOKPAGEINFO anpi[NOTEBOOK_PAGECOUNT];
+         NOTEBOOKPAGEINFO anpi[ NOTEBOOK_PAGECOUNT];
 
          ULONG          ulNotebookPageCount = NOTEBOOK_PAGECOUNT;
          BOOL           fInterfacePageRequired = FALSE;
@@ -794,6 +816,13 @@ do
    // check parm
    if (!psdd)
       break;
+
+   // remove WPA page if WPA not supported
+   if (!psdd->fWpaSupported)
+      {
+      _deleteUlongFromList( IDDLG_PROPERTIES_PAGEWPASUPP, aulPageId, NOTEBOOK_PAGECOUNT);
+      _deleteUlongFromList( IDPNL_PROPERTIES_PAGEWPASUPP, aulHelpId, NOTEBOOK_PAGECOUNT);
+      }
 
    // load page status string mask
    // and setup page status strings required

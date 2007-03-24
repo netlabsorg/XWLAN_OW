@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.174 2007-03-18 11:58:53 cla Exp $
+* $Id: client.c,v 1.175 2007-03-24 00:38:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,6 +48,7 @@
 
 // headers of wpacli lib
 #include <wpactrl.h>
+#include <wpacli.h>
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
 
@@ -411,9 +412,6 @@ return;
 
 // --------------------------------------------------------------------------
 
-// do not call the program im same session, as otherwise
-// the buggy tasklist widget of XCenter (currently xwp V1.0.14)
-// will sometimes display an item of the dead process
 #define TRIGGER_IN_SEPARATE_SESSION 0
 
 static VOID _triggerWanConnection( VOID)
@@ -498,7 +496,6 @@ do
    stdata.PgmTitle      = __PROGNAME__ " - Ping";
    stdata.PgmInputs   = szCommand;
    rc = DosStartSession( &stdata, &ulSession, &pid);
-// printf( "DosStartSession rc=%u\n", rc);
    if (rc == ERROR_SMG_START_IN_BACKGROUND)
       rc = NO_ERROR;
    if (rc != NO_ERROR)
@@ -508,9 +505,7 @@ do
    DosSleep( 200);
 
    // select session
-   rc = DosSelectSession( ulSession);
-   printf( "DosSelectSession rc=%u\n", rc);
-   rc = NO_ERROR;
+   DosSelectSession( ulSession);
 
    } while (FALSE);
 
@@ -1241,16 +1236,59 @@ do
    // in toggle mode determine new visibility status
    if (fToggle)
       {
+#if TOGGLE_DETERMINECURRENTVISIBILITY
       rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
       if (rc != NO_ERROR)
          break;
       pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
+#else
+      pcd->pd.fWpaSupplicantVisible = !pcd->pd.fWpaSupplicantVisible;
+#endif
       }
 
    // set current or toggled visibility status
    WpaCliShowSupplicantWindow( (pcd->pd.fWpaSupplicantVisible) ?
                                 WPACLI_SUPPCTRL_SHOWWINDOW :
                                 WPACLI_SUPPCTRL_HIDEWINDOW);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _setWpaSuplicantDebugLevel( PCLIENTDATA pcd)
+
+{
+         APIRET         rc = NO_ERROR;
+         PSZ            p;
+         CHAR           szDebugLevelLit[ _MAX_PATH];
+
+do
+   {
+   // do nothing if WPA not supported
+   if (!pcd->fWpaSupported)
+      break;
+
+   // load description of debug level
+   memset( szDebugLevelLit, 0, sizeof( szDebugLevelLit));
+   LOADSTRING( pcd->hmodResource, 
+               IDSTR_WPA_DEBUGLEVEL_ERROR + pcd->pd.ulWpaSupplicantDebuglevel,
+               szDebugLevelLit);
+
+   // pass value within round brackets to driver
+   p = strchr( szDebugLevelLit, '(');
+   if (p) strcpy( szDebugLevelLit, p + 1);
+   p = strchr( szDebugLevelLit, ')');
+   if (p) *p = 0;
+
+   // set levelvalue and description
+   WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUP_DEBUGLEVEL,
+                      pcd->pd.ulWpaSupplicantDebuglevel);
+   WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT,
+                      (ULONG)szDebugLevelLit);
+
 
    } while (FALSE);
 
@@ -1371,8 +1409,12 @@ do
       READINITVALUE( "Debug_EnableNetworkSelection", fEnableNetworkSelection);
 
       if (fEnableNetworkSelection)
-         rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE, pdTmp.cd2.ulNetworkType);
+         rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE,
+                                 pdTmp.cd2.ulNetworkType);
       }
+
+   // pass WPA debuglevel to driver
+   _setWpaSuplicantDebugLevel( pcd);
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
@@ -2468,6 +2510,7 @@ do
    memcpy( &pdd.sbflOrg, &pcd->pd.sbfl, sizeof( STATUSBITMAPFILELIST));
    pdd.pszHelpLibrary    = pcd->szHelpLibrary;
    pdd.pszInfLibrary     = pcd->szInfLibrary;
+   pdd.fWpaSupported     = pcd->fWpaSupported;
    pdd.pdl               = pcd->pdl;
    pdd.pcd               = pcd;
 
@@ -2503,6 +2546,12 @@ do
    if (pdd.fBitmapsChanged)
       _changeDisplayBitmaps( hwnd, pcd, &pdd.pd.sbfl);
 
+   // make WPA supplicant visible
+   _setWpaSuplicantVisible( pcd, FALSE);
+
+   // set drivermode regarding the WPA debug level
+   _setWpaSuplicantDebugLevel( pcd);
+   
    } while (FALSE);
 
 return;
@@ -2754,12 +2803,12 @@ else
 // maintain WPA supplicant menu
 if (pcd->fWpaSupported)
    {
-   ENABLEMENUITEM( hwndMenu, IDMEN_WPASUPP, CLIENT_RADIOISACTIVE( pcd));
-   if (CLIENT_RADIOISACTIVE( pcd))
-      {
-      WpaIsSupplicantVisible( &fIsSupplicantVisible);
-      SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW, fIsSupplicantVisible);
-      }
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW, pcd->pd.fWpaSupplicantVisible);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_ERROR));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_WARNING));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_INFO));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP));
    }
 else
    // remove submenu for WPA supplicant if WPA not supported
@@ -2887,6 +2936,7 @@ if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
 
 switch (ulCommandId)
    {
+
    case IDMEN_ENABLERADIO:
       {
                APIRET         rc = NO_ERROR;
@@ -2945,6 +2995,17 @@ switch (ulCommandId)
       }
       break;
 
+   // ------------------------------------------------
+
+   case IDMEN_SCANCONNECTION:
+      if (pcd->fProfileScanActive)
+         ClientStopProfilesScan( pcd);
+      else
+         ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
+      break;
+
+   // ------------------------------------------------
+
    case IDMEN_EDITPROFILE:
       {
 
@@ -2981,6 +3042,8 @@ switch (ulCommandId)
       }
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_HOTSPOT_SCAN:
 
       {
@@ -3014,9 +3077,13 @@ switch (ulCommandId)
       }
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_HOTSPOT_CONNECT:
       _connectToHotspot( pcd, NULL);
       break;
+
+   // ------------------------------------------------
 
    case IDMEN_HOTSPOT_COPYPRF:
       {
@@ -3051,13 +3118,34 @@ switch (ulCommandId)
       }
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_HOTSPOT_LAUNCHBROWSER:
       LaunchDefaultBrowser( NULL);
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_WPASUPP_SHOW:
       _setWpaSuplicantVisible( pcd, TRUE);
       break;
+
+   // ------------------------------------------------
+
+   case IDMEN_WPASUPP_DLEVEL_ERROR:
+   case IDMEN_WPASUPP_DLEVEL_WARNING:
+   case IDMEN_WPASUPP_DLEVEL_INFO:  
+   case IDMEN_WPASUPP_DLEVEL_DEBUG:
+   case IDMEN_WPASUPP_DLEVEL_MSGDUMP:
+
+      // determine new debug level
+      pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_ERROR;
+
+      // set drivermode regarding the WPA debug level
+      _setWpaSuplicantDebugLevel( pcd);
+      break;      
+
+   // ------------------------------------------------
 
    case IDMEN_IPCFG_CONFIG:
       {
@@ -3072,13 +3160,19 @@ switch (ulCommandId)
       }
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_IPCFG_UNCONFIG:
       _unconfigureWifiInterface( pcd, FALSE, FALSE);
       break;
 
+   // ------------------------------------------------
+
    case IDMEN_IPCFG_PING:
       _pingGateway();
       break;
+
+   // ------------------------------------------------
 
    case IDMEN_SIZEDEF:
       _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_SYSTEM);

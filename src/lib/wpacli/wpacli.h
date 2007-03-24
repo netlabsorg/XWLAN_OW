@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.9 2007-03-17 17:18:54 cla Exp $
+* $Id: wpacli.h,v 1.10 2007-03-24 00:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,7 +29,13 @@
 #define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 
 /* prototypes */
-APIRET WpaCliStartSupplicant( ULONG ulIpInterface);
+APIRET WpaCliStartSupplicant( ULONG ulIpInterface, ULONG ulDebugLevel, PSZ pszDebugLevel);
+#define WPACLI_SUPPLICANTDEBUGLEVEL_ERROR      0
+#define WPACLI_SUPPLICANTDEBUGLEVEL_WARNING    1
+#define WPACLI_SUPPLICANTDEBUGLEVEL_INFO       2
+#define WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG      3
+#define WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP    4
+
 APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
 
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);

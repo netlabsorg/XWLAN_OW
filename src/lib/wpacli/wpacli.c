@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.18 2007-03-17 17:18:53 cla Exp $
+* $Id: wpacli.c,v 1.19 2007-03-24 00:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -365,7 +365,7 @@ return pidResult;
 
 // --------------------------------------------------------------------------
 
-static APIRET _launchSupplicant( PSZ pszParms, PPID ppid)
+static APIRET _launchSupplicant( PSZ pszTitle, PSZ pszParms, PPID ppid)
 {
          APIRET         rc = NO_ERROR;
          STARTDATA      stdata;
@@ -384,7 +384,7 @@ do
    // prepare STARTDATA
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = __PROGNAME__ " - WPA Supplicant";
+   stdata.PgmTitle      = pszTitle;
    stdata.PgmName       = szExecutable;
    stdata.PgmInputs     = pszParms;
    stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
@@ -408,40 +408,68 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WpaCliStartSupplicant( ULONG ulIpInterface)
+APIRET WpaCliStartSupplicant( ULONG ulIpInterface, ULONG ulDebugLevel, PSZ pszDebugLevel)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szParms[ 2 * _MAX_PATH];
+         CHAR           szTitle[ 2 * _MAX_PATH];
+         PSZ            pszDetailLevel;
 
 do
    {
+   // prepare title
+   strcpy( szTitle, __PROGNAME__ " - WPA Supplicant");
+
    // start WPA if not previously started WPA supplicant
    pidWpaSuplicant = _isSupplicantActive( pidWpaSuplicant);
    if (!pidWpaSuplicant)
       {
-
       // check if we need debug output
       READINITVALUE( "Debug_WPASupplicant", fDebug);
 
-      // assemble parameters
-      sprintf( szParms, " -i lan%u -C dummy", ulIpInterface);
-      if (!fDebug)
-         strcat( szParms, " -B"); // normally run supplicant in background
-
       // with increased debug level, turn on debug output
-      switch (fDebug)
+      switch (ulDebugLevel)
          {
-         case 2:
-            strcat( szParms, " -d");
+         case WPACLI_SUPPLICANTDEBUGLEVEL_ERROR:
+            pszDetailLevel = "-qq";
             break;
 
-         case 3:
-            strcat( szParms, " -dd");
+         case WPACLI_SUPPLICANTDEBUGLEVEL_WARNING:
+            pszDetailLevel = "-q";
+            break;
+
+         default:
+         case WPACLI_SUPPLICANTDEBUGLEVEL_INFO:
+            pszDetailLevel = "";
+            break;
+
+         case WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG:
+            pszDetailLevel = "-d";
+            break;
+
+         case WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP:
+            pszDetailLevel = "-dd";
             break;
          }
 
+      // add info on detail level to session title
+      if ((pszDebugLevel) && (strlen( pszDebugLevel)))
+         {
+         sprintf( &szTitle[ strlen( szTitle)], " - %s", pszDebugLevel);
+         }
+      else
+         {
+         if ((pszDetailLevel) && (*pszDetailLevel))
+            sprintf( &szTitle[ strlen( szTitle)], "   [%s]", pszDetailLevel);
+         }
+
+      // assemble parameters
+      sprintf( szParms, " -i lan%u -C dummy %s", ulIpInterface, pszDetailLevel);
+      if (!fDebug)
+         strcat( szParms, " -B"); // normally run supplicant in background
+
       // start session
-      rc = _launchSupplicant( szParms, &pidWpaSuplicant);
+      rc = _launchSupplicant( szTitle, szParms, &pidWpaSuplicant);
       if (rc != NO_ERROR)
          break;
       // give up some time

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.9 2007-03-09 20:40:39 cla Exp $
+* $Id: propertiesdlg.rch,v 1.10 2007-03-24 00:38:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,35 +66,41 @@
 #define IDTXT_GATEWAYNAME              0x3307
 #define IDENT_GATEWAYNAME              0x3308
 
-#define IDDLG_PROPERTIES_PAGESCRIPT    0x3400
-#define IDGRP_SCRIPT                   0x3401
-#define IDCHB_ENABLESCRIPTS            0x3402
-#define IDTXT_SCRIPTPATH               0x3403
-#define IDENT_SCRIPTPATH               0x3404
-#define IDCHB_WAITFORSCRIPTS           0x3405
+#define IDDLG_PROPERTIES_PAGEWPASUPP   0x3400
+#define IDGRP_WPASUPP                  0x3401
+#define IDCHB_WPASHOW                  0x3402
+#define IDTXT_WPADEBLEVEL              0x3403
+#define IDCBX_WPADEBLEVEL              0x3404
 
-#define IDDLG_PROPERTIES_PAGEMOUSE     0x3500
-#define IDGRP_MASELECT                 0x3501
-#define IDTXT_MB1DBLCLICK              0x3502
-#define IDCBX_MB1DBLCLICK              0x3503
+#define IDDLG_PROPERTIES_PAGESCRIPT    0x3500
+#define IDGRP_SCRIPT                   0x3501
+#define IDCHB_ENABLESCRIPTS            0x3502
+#define IDTXT_SCRIPTPATH               0x3503
+#define IDENT_SCRIPTPATH               0x3504
+#define IDCHB_WAITFORSCRIPTS           0x3505
 
-#define IDDLG_PROPERTIES_PAGEERROR     0x3600
-#define IDGRP_NOTIFYSETUP              0x3601
-#define IDCHB_BEEPPROFILEERR           0x3602
-#define IDCHB_BEEPCONFIGERR            0x3603
-#define IDCHB_BEEPRANGE                0x3604
+#define IDDLG_PROPERTIES_PAGEMOUSE     0x3600
+#define IDGRP_MASELECT                 0x3601
+#define IDTXT_MB1DBLCLICK              0x3602
+#define IDCBX_MB1DBLCLICK              0x3603
 
-#define IDDLG_PROPERTIES_PAGEDISPLAY   0x3700
-#define IDGRP_DISPLAYSETUP             0x3701
-#define IDTXT_BITMAPSIZE               0x3702
-#define IDCBX_BITMAPSIZE               0x3703
-#define IDTXT_BITMAPROTATION           0x3704
-#define IDCBX_BITMAPROTATION           0x3705
+#define IDDLG_PROPERTIES_PAGEERROR     0x3700
+#define IDGRP_NOTIFYSETUP              0x3701
+#define IDCHB_BEEPPROFILEERR           0x3702
+#define IDCHB_BEEPCONFIGERR            0x3703
+#define IDCHB_BEEPRANGE                0x3704
 
-#define IDDLG_PROPERTIES_PAGEDISPLAY2  0x3800
-#define IDGRP_DISPLAYSETUP2            0x3801
-#define IDTXT_BITMAPSET                0x3802
-#define IDCNR_BITMAPSET                0x3803
+#define IDDLG_PROPERTIES_PAGEDISPLAY   0x3800
+#define IDGRP_DISPLAYSETUP             0x3801
+#define IDTXT_BITMAPSIZE               0x3802
+#define IDCBX_BITMAPSIZE               0x3803
+#define IDTXT_BITMAPROTATION           0x3804
+#define IDCBX_BITMAPROTATION           0x3805
+
+#define IDDLG_PROPERTIES_PAGEDISPLAY2  0x3900
+#define IDGRP_DISPLAYSETUP2            0x3901
+#define IDTXT_BITMAPSET                0x3902
+#define IDCNR_BITMAPSET                0x3903
 
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01
@@ -128,6 +134,12 @@
 
 #define IDSTR_TITLE_LOADBITMAPSET      0x4240
 #define IDSTR_TITLE_SETSCRIPTDIR       0x4241
+
+#define IDSTR_WPA_DEBUGLEVEL_ERROR     0x4250
+#define IDSTR_WPA_DEBUGLEVEL_WARNING   0x4251
+#define IDSTR_WPA_DEBUGLEVEL_INFO      0x4252
+#define IDSTR_WPA_DEBUGLEVEL_DEBUG     0x4253
+#define IDSTR_WPA_DEBUGLEVEL_MSGDUMP   0x4254
 
 #endif // PROPERTIESDLG_RCH
 

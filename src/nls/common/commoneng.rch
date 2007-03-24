@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.66 2007-03-18 11:58:55 cla Exp $
+* $Id: commoneng.rch,v 1.67 2007-03-24 00:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -124,6 +124,11 @@
 #define IDT_IDTXT_CONFLRESOLVE              "Resolve address range conflicts"
 #define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
 #define IDT_IDTXT_GATEWAYNAME               "Name for router"
+
+#define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
+#define IDT_IDGRP_WPASUPP                   "WPA Supplicant Properties"
+#define IDT_IDCHB_WPASHOW                   "~Show WPA Supplicant"
+#define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
@@ -243,6 +248,13 @@
 
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
 #define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~Debug level"
+// keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (very verbose)"
 
 #define IDT_IDMEN_HELP                      "~Help"
 
@@ -329,6 +341,13 @@
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Load status symbol set from directory"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Set script directory"
+
+// keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnings (quiet)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (very verbose)"
 
 // ---------------- status strings
 

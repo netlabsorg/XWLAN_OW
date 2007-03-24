@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.72 2007-03-18 11:58:55 cla Exp $
+* $Id: commondeu.rch,v 1.73 2007-03-24 00:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -125,6 +125,11 @@
 #define IDT_IDTXT_CONFLRESOLVE              "Adressbereichskonflikt auflîsen"
 #define IDT_IDCHB_GATEWAYNAME               "Router Name im DNS-Nameeintragen"
 #define IDT_IDTXT_GATEWAYNAME               "Name fÅr Router"
+
+#define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
+#define IDT_IDGRP_WPASUPP                   "Einstellungen fÅr WPA Supplicant"
+#define IDT_IDCHB_WPASHOW                   "~WPA Supplicant anzeigen"
+#define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Skript"
 #define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Skript"
@@ -245,6 +250,13 @@
 
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
 #define IDT_IDMEN_WPASUPP_SHOW              "~Sichtbar"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~Debuglevel"
+// keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fehler (sehr leise)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnungen (leise)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (ausfÅhrlich)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (Sehr ausfÅhrlich)"
 
 #define IDT_IDMEN_HELP                      "~Hilfe"
 
@@ -331,6 +343,13 @@
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Lade Statussymbol-Satz aus Verzeichnis"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Setze Skript-Verzeichnis"
+
+// keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fehler (sehr leise)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnungen (leise)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (ausfÅhrlich)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (Sehr ausfÅhrlich)"
 
 // ---------------- status strings
 

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.40 2007-03-18 11:58:54 cla Exp $
+.. $Id: xwlansve.inc,v 1.41 2007-03-24 00:38:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -45,7 +45,7 @@ eller h”gre) „r installerad, rekommenderas anv„ndningen av XCenter Widget d„rf”r
 den ger en b„ttre integration i anv„ndarinterfacet.
 
 [=TOPICS]
-.su V30
+.su 1
 
 .. ################
 .include copyright.sve
@@ -409,6 +409,29 @@ hos Wireless LAN device:
 - [=IDT_IDTXT_GATEWAYNAME]
 = enter the name that is used to add the TCP/IP address of the Wireless
   LAN router to the %ETC%\hosts file
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGEWPASUPP
+.res 104
+.
+.. ### TODO (remove this comment line after translation)
+This page of the [=TITLE] properties notebook
+determines the properties for the WPA Supplicant.
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_WPASHOW]
+= select this option to let [=TITLE] launch 
+  or turn a currently hidden WPA Supplicant visible 
+- [=IDT_IDTXT_WPADEBLEVEL]
+= select the debug output level of the WPA Supplicant
+.ul compact
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
+.el
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -1848,7 +1871,9 @@ _*Nytt:*_
 - added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
   while double-clicking the widget with mouse button one launches certain
   dialogs or performs certain actions
-- added submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
+- added new properties page [.IDPNL_PROPERTIES_PAGEWPASUPP] and a corresponding
+  submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
+  and to determine the debug output level of it
 - added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
 - added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
@@ -1877,6 +1902,7 @@ _*Onlinehj„lp:*_
 - [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
 - [.IDPNL_PROFILE]: reworked panel and added information on new
   pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
