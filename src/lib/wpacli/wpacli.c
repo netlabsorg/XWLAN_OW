@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.20 2007-03-25 03:27:05 cla Exp $
+* $Id: wpacli.c,v 1.21 2007-03-25 20:50:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define INCL_DOS
+#define INCL_WIN
 #define INCL_ERRORS
 #include <os2.h>
 
@@ -382,16 +383,23 @@ do
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
 
    // prepare STARTDATA
+   // - set the position so that the window is always completely
+   //   visible, as long as it is not larger than the screen
+   memset( szError, 0, sizeof( szError)); 
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
    stdata.PgmTitle      = pszTitle;
    stdata.PgmName       = szExecutable;
    stdata.PgmInputs     = pszParms;
    stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
-   stdata.PgmControl    = SSF_CONTROL_INVISIBLE;
+   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
+   stdata.InitXPos      = 0; 
+   stdata.InitYPos      = 0;
+   stdata.InitXSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
+   stdata.InitYSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN) -
+                          (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR);
    stdata.ObjectBuffer  = szError;
    stdata.ObjectBuffLen = sizeof( szError);
-   memset( szError, 0, sizeof( szError)); 
 
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
