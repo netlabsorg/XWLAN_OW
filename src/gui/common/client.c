@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.175 2007-03-24 00:38:02 cla Exp $
+* $Id: client.c,v 1.176 2007-03-25 03:27:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -1258,12 +1258,13 @@ return;
 
 // --------------------------------------------------------------------------
 
-static VOID _setWpaSuplicantDebugLevel( PCLIENTDATA pcd)
+static VOID _setWpaSuplicantDebugControlData( PCLIENTDATA pcd)
 
 {
          APIRET         rc = NO_ERROR;
          PSZ            p;
-         CHAR           szDebugLevelLit[ _MAX_PATH];
+         WPASUPCTL      wsc;
+         CHAR           szLevelDesc[ 256];
 
 do
    {
@@ -1271,24 +1272,26 @@ do
    if (!pcd->fWpaSupported)
       break;
 
-   // load description of debug level
-   memset( szDebugLevelLit, 0, sizeof( szDebugLevelLit));
+   // load description of output level
    LOADSTRING( pcd->hmodResource, 
                IDSTR_WPA_DEBUGLEVEL_ERROR + pcd->pd.ulWpaSupplicantDebuglevel,
-               szDebugLevelLit);
-
-   // pass value within round brackets to driver
-   p = strchr( szDebugLevelLit, '(');
-   if (p) strcpy( szDebugLevelLit, p + 1);
-   p = strchr( szDebugLevelLit, ')');
+               szLevelDesc);
+   // only pass value within round brackets to driver
+   p = strchr( szLevelDesc, '(');
+   if (p) strcpy( szLevelDesc, p + 1);
+   p = strchr( szLevelDesc, ')');
    if (p) *p = 0;
 
-   // set levelvalue and description
-   WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUP_DEBUGLEVEL,
-                      pcd->pd.ulWpaSupplicantDebuglevel);
-   WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT,
-                      (ULONG)szDebugLevelLit);
+   // setup  control data
+   memset( &wsc, 0, sizeof( wsc));
+   wsc.cbSize          = sizeof( wsc);
+   wsc.ulVersion       = WPASUPCTL_VERSION;
+   wsc.ulOutputLevel   = pcd->pd.ulWpaSupplicantDebuglevel;
+   wsc.ulOutputOptions = WPACLI_SUPPLICANT_STYLE_TIMESTAMPS;
+   strcpy( wsc.szOutputLevelDesc, szLevelDesc);
 
+   // set WPA supplicant control data
+   WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUPCONTROL, (ULONG) &wsc);
 
    } while (FALSE);
 
@@ -1414,7 +1417,7 @@ do
       }
 
    // pass WPA debuglevel to driver
-   _setWpaSuplicantDebugLevel( pcd);
+   _setWpaSuplicantDebugControlData( pcd);
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
@@ -2550,7 +2553,7 @@ do
    _setWpaSuplicantVisible( pcd, FALSE);
 
    // set drivermode regarding the WPA debug level
-   _setWpaSuplicantDebugLevel( pcd);
+   _setWpaSuplicantDebugControlData( pcd);
    
    } while (FALSE);
 
@@ -3142,7 +3145,7 @@ switch (ulCommandId)
       pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_ERROR;
 
       // set drivermode regarding the WPA debug level
-      _setWpaSuplicantDebugLevel( pcd);
+      _setWpaSuplicantDebugControlData( pcd);
       break;      
 
    // ------------------------------------------------

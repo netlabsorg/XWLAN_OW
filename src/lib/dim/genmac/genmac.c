@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.68 2007-03-24 00:38:03 cla Exp $
+* $Id: genmac.c,v 1.69 2007-03-25 03:27:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -91,12 +91,25 @@ static   BOOL           fOutOfRange = FALSE;
 // not accidentally closed by DimQueryDriverTitle
 static   HFILE          hfileDriverUsed = WLAN_NODRIVER;
 
-// debug level for launch of WPA supplicant
-static   ULONG          ulWpaDebugLevel = WLAN_SUPPLICANTDEBUGLEVEL_INFO;
-static   CHAR           szWpaDebugLevelLit[ 2 * _MAX_PATH];
+// control information for launch of WPA supplicant
+static   WPASUPCTL      wsc;
+static   BOOL           fWscInitialized = FALSE;
 
 // ##########################################################################
 
+static VOID _initializeWpaSupplicantControlData( VOID)
+{
+
+if (!fWscInitialized)
+   {
+   memset( &wsc, 0, sizeof( wsc));
+   wsc.ulOutputLevel = WPACLI_SUPPLICANTDEBUGLEVEL_INFO;
+   fWscInitialized = TRUE;
+   }
+return;
+}
+
+// --------------------------------------------------------------------------
 static PSZ _stripQuotesAndBlanks( PSZ pszString)
 {
          PSZ            p;
@@ -427,8 +440,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-#define GENMAX_MAXLEVEL -35
-#define GENMAX_MINLEVEL -95
+#define GENMAC_MAXLEVEL -35
+#define GENMAC_MINLEVEL -95
 
 static USHORT _getQualityFromLevel( LONG lSignalLevel)
 {
@@ -441,12 +454,12 @@ static USHORT _getQualityFromLevel( LONG lSignalLevel)
 // s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 65  =  0   XWLAN   0%
 
 // adjust signal value to positive - make sure to keep lower/upper boundary
-lQuality = lSignalLevel - GENMAX_MINLEVEL;
+lQuality = lSignalLevel - GENMAC_MINLEVEL;
 if (lQuality <  0)               lQuality = 0;
-if (lQuality > -GENMAX_MINLEVEL) lQuality = -GENMAX_MINLEVEL;
+if (lQuality > -GENMAC_MINLEVEL) lQuality = -GENMAC_MINLEVEL;
 
 // adjust to XWLAN signal value
-usQuality = lQuality  * WLAN_QUAL_MAXLEVEL / (GENMAX_MAXLEVEL - GENMAX_MINLEVEL);
+usQuality = lQuality  * WLAN_QUAL_MAXLEVEL / (GENMAC_MAXLEVEL - GENMAC_MINLEVEL);
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
@@ -1001,7 +1014,8 @@ do
             if (!fRadioDisabled)
                {
                // start supplicant
-               rc = WpaCliStartSupplicant( ulIpInterface, ulWpaDebugLevel, szWpaDebugLevelLit);
+               _initializeWpaSupplicantControlData();
+               rc = WpaCliStartSupplicant( ulIpInterface, &wsc);
                if (rc != NO_ERROR)
                   break;
    
@@ -1444,19 +1458,18 @@ do
          rc = OIDSET( hfileDriver, OID_802_11_FRAGMENTATION_THRESHOLD, ulValue);
          break;
 
+      case WLAN_DRVMODE_WPASUPCONTROL:
+         _initializeWpaSupplicantControlData();
+         if (ulValue)
+            {
+                     PWPASUPCTL     pwsc = (PWPASUPCTL) ulValue;
 
-      case WLAN_DRVMODE_WPASUP_DEBUGLEVEL:
-         if ((ulValue >= WLAN_SUPPLICANTDEBUGLEVEL_ERROR) &&
-             (ulValue <= WLAN_SUPPLICANTDEBUGLEVEL_MSGDUMP))
-            ulWpaDebugLevel = ulValue;
+            if ((pwsc->cbSize    == sizeof( WPASUPCTL)) &&
+                (pwsc->ulVersion == WPASUPCTL_VERSION))
+               memcpy( &wsc, pwsc, sizeof( WPASUPCTL));
+            }
          else
             rc = ERROR_INVALID_DATA;
-         break;
-
-      case WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT:
-         szWpaDebugLevelLit[ 0] = 0;
-         if ((ulValue) && (strlen( (PSZ)ulValue) < sizeof( szWpaDebugLevelLit)))
-            strcpy( szWpaDebugLevelLit, (PSZ)ulValue);
          break;
 
       default:

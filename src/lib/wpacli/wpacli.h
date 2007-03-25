@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.10 2007-03-24 00:38:04 cla Exp $
+* $Id: wpacli.h,v 1.11 2007-03-25 03:27:05 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,13 +28,29 @@
 
 #define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 
-/* prototypes */
-APIRET WpaCliStartSupplicant( ULONG ulIpInterface, ULONG ulDebugLevel, PSZ pszDebugLevel);
+typedef struct _WPASUPCTL {
+   ULONG          cbSize;
+   ULONG          ulVersion;
+   ULONG          ulOutputLevel;
+   CHAR           szOutputLevelDesc[ 32];
+   ULONG          ulOutputOptions;
+} WPASUPCTL, *PWPASUPCTL;
+
+#define WPASUPCTL_VERSION 1
+
+/* values for WPASUPCTL.ulOutputLevel */
 #define WPACLI_SUPPLICANTDEBUGLEVEL_ERROR      0
 #define WPACLI_SUPPLICANTDEBUGLEVEL_WARNING    1
 #define WPACLI_SUPPLICANTDEBUGLEVEL_INFO       2
 #define WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG      3
 #define WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP    4
+
+/* bitmask for WPASUPCTL.ulOutputOptions */
+#define WPACLI_SUPPLICANT_STYLE_TIMESTAMPS    0x0001
+#define WPACLI_SUPPLICANT_STYLE_KEYS          0x0002
+
+/* prototypes */
+APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc);
 
 APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
 

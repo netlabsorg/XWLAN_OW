@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.29 2007-03-24 00:38:03 cla Exp $
+* $Id: drvaccess.h,v 1.30 2007-03-25 03:27:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -271,8 +271,7 @@ typedef struct _SCANINFOLIST {
 #define WLAN_DRVMODE_NETWORKINUSE           0x0002
 #define WLAN_DRVMODE_RTSTHRESHOLD           0x0003
 #define WLAN_DRVMODE_FRAGTHRESHOLD          0x0004
-#define WLAN_DRVMODE_WPASUP_DEBUGLEVEL      0x8000
-#define WLAN_DRVMODE_WPASUP_DEBUGLEVEL_LIT  0x8001
+#define WLAN_DRVMODE_WPASUPCONTROL          0x8000
 
 /* values for WLAN_DRVMODE_POWER */
 #define WLAN_POWERMODE_CAM              0
