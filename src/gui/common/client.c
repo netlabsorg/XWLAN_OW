@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.176 2007-03-25 03:27:04 cla Exp $
+* $Id: client.c,v 1.177 2007-03-25 03:28:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -1287,7 +1287,7 @@ do
    wsc.cbSize          = sizeof( wsc);
    wsc.ulVersion       = WPASUPCTL_VERSION;
    wsc.ulOutputLevel   = pcd->pd.ulWpaSupplicantDebuglevel;
-   wsc.ulOutputOptions = WPACLI_SUPPLICANT_STYLE_TIMESTAMPS;
+// wsc.ulOutputOptions = WPACLI_SUPPLICANT_STYLE_TIMESTAMPS;
    strcpy( wsc.szOutputLevelDesc, szLevelDesc);
 
    // set WPA supplicant control data
