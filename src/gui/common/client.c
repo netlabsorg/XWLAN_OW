@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.177 2007-03-25 03:28:08 cla Exp $
+* $Id: client.c,v 1.178 2007-03-25 22:08:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -472,9 +472,11 @@ return;
 
 // --------------------------------------------------------------------------
 
-static VOID _pingGateway( VOID)
+static VOID _pingGateway( PCLIENTDATA pcd)
 {
          APIRET         rc = NO_ERROR;
+         HWND           hwndFrame = WinQueryWindow( pcd->hwnd, QW_PARENT);
+
          STARTDATA      stdata;
          ULONG          ulSession;
          PID            pid;
@@ -487,6 +489,11 @@ do
    rc = WLanQueryDefaultGateway( szGatewayAddress, sizeof( szGatewayAddress));
    if (rc != NO_ERROR)
       break;
+
+   // disable region notification, otherwise the new window
+   // may not get updated
+   if (pcd->wd.fStayOnTop)
+      WinSetVisibleRegionNotify( hwndFrame, FALSE);
 
    // launch ping
    sprintf( szCommand, "/c ping %s", szGatewayAddress);
@@ -501,10 +508,14 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // give up some time
-   DosSleep( 200);
+   // reenable region notification and send notification
+   if (pcd->wd.fStayOnTop)
+      {
+      WinSetVisibleRegionNotify( hwndFrame, TRUE);
+      WinPostMsg( pcd->hwnd, WM_VRNENABLED, 0, 0);
+      }
 
-   // select session
+   // now select session
    DosSelectSession( ulSession);
 
    } while (FALSE);
@@ -3172,7 +3183,7 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_IPCFG_PING:
-      _pingGateway();
+      _pingGateway( pcd);
       break;
 
    // ------------------------------------------------
