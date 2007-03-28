@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.21 2007-03-25 20:50:12 cla Exp $
+* $Id: wpacli.c,v 1.22 2007-03-28 20:56:24 cla Exp $
 *
 * ===========================================================================
 *
@@ -694,6 +694,9 @@ do
    EXECUTECOMMAND( "SET_NETWORK 0 key_mgmt %s", pszKeyManagement);       CHECKREPLY( "OK");
    EXECUTECOMMAND_HIDEQUOTEDVALUE( "SET_NETWORK 0 psk \"%s\"",  ped->keydata.wpa.szPsk); CHECKREPLY( "OK");
    EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);                              CHECKREPLY( "OK");
+
+   // execute new scan
+   EXECUTECOMMAND( "SCAN", 0);                                           CHECKREPLY( "OK");
 
    } while (FALSE);
 
