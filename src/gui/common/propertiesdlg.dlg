@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.13 2007-03-24 00:38:02 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.14 2007-03-29 20:43:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -137,7 +137,7 @@ BEGIN
 
     AUTOCHECKBOX        IDT_IDCHB_WPASHOW,       IDCHB_WPASHOW,          10,  25, 155 + EXTRAWIDTH_PROPNOTEBOOK,  10
     LTEXT               IDT_IDTXT_WPADEBLEVEL,   IDTXT_WPADEBLEVEL,      10,  15, 155 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    COMBOBOX            "",                      IDCBX_WPADEBLEVEL,      10, -16, 155 + EXTRAWIDTH_PROPNOTEBOOK,  31, CBS_DROPDOWNLIST
+    COMBOBOX            "",                      IDCBX_WPADEBLEVEL,      10, -32, 155 + EXTRAWIDTH_PROPNOTEBOOK,  47, CBS_DROPDOWNLIST
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                            12, BS_NOTEBOOKBUTTON | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          61,   4,  51,                            12, BS_NOTEBOOKBUTTON | NOT WS_TABSTOP
