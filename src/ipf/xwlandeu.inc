@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.162 2007-03-24 00:38:03 cla Exp $
+.. $Id: xwlandeu.inc,v 1.163 2007-03-29 20:15:30 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1918,7 +1918,13 @@ _*Neu:*_
   Dialoge oder fÅhrt bestimmte Aktionen durch
 - neue Eigenschaftenseite [.IDPNL_PROPERTIES_PAGEWPASUPP] und ein entsprechendes
   UntermenÅ *[=IDT_IDMEN_WPASUPP]* hinzugefÅgt, um den WPA Supplicant sichtbar
-  machen und dessen Debug-Ausgabe festzulegen zu kînnen
+  machen und dessen Debug-Ausgabe festzulegen zu kînnen.
+- Die PrioritÑt des WPA Supplicant wurde auf "Foreground Server" angehoben, sodass 
+  der periodische WPA SchlÅsselaustausch auch dann funktioniert, wÑhrend CPU-intensive
+  Anwendungen laufen.
+  Der Eintrag *[=IDT_IDMEN_WPASUPP_RECFG]* im MenÅ *[=IDT_IDMEN_WPASUPP]* ermîglicht
+  es, die Verbindung zum WPA Supplicant zu erneuern, wenn der SchlÅsselaustausch
+  dennoch zusammenbricht.
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*

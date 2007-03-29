@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.37 2007-03-24 00:38:02 cla Exp $
+* $Id: common.rch,v 1.38 2007-03-29 20:15:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,12 +90,13 @@
 
 #define IDMEN_WPASUPP                  0x1060
 #define IDMEN_WPASUPP_SHOW             0x1061
-#define IDMEN_WPASUPP_DLEVEL           0x1062
-#define IDMEN_WPASUPP_DLEVEL_ERROR     0x1063
-#define IDMEN_WPASUPP_DLEVEL_WARNING   0x1064
-#define IDMEN_WPASUPP_DLEVEL_INFO      0x1065
-#define IDMEN_WPASUPP_DLEVEL_DEBUG     0x1066
-#define IDMEN_WPASUPP_DLEVEL_MSGDUMP   0x1067
+#define IDMEN_WPASUPP_RECFG            0x1062
+#define IDMEN_WPASUPP_DLEVEL           0x1063
+#define IDMEN_WPASUPP_DLEVEL_ERROR     0x1064
+#define IDMEN_WPASUPP_DLEVEL_WARNING   0x1065
+#define IDMEN_WPASUPP_DLEVEL_INFO      0x1066
+#define IDMEN_WPASUPP_DLEVEL_DEBUG     0x1067
+#define IDMEN_WPASUPP_DLEVEL_MSGDUMP   0x1068
 
 #define IDMEN_HELP                     0x10C0
 

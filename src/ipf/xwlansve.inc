@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.41 2007-03-24 00:38:03 cla Exp $
+.. $Id: xwlansve.inc,v 1.42 2007-03-29 20:15:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1873,7 +1873,13 @@ _*Nytt:*_
   dialogs or performs certain actions
 - added new properties page [.IDPNL_PROPERTIES_PAGEWPASUPP] and a corresponding
   submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
-  and to determine the debug output level of it
+  and to determine the debug output level of it.
+- Priority for WPA Supplicant is raised to "Foreground Server", so that the
+  peridodic WPA key exchange works in most cases even while CPU-intensive
+  applications are active.
+  The item *[=IDT_IDMEN_WPASUPP_RECFG]* in the *[=IDT_IDMEN_WPASUPP]* menu
+  allows to reconnect to the WPA Supplicant, in case that the key exchange
+  still has broken down.
 - added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
 - added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*

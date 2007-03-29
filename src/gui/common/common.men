@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.16 2007-03-24 00:38:02 cla Exp $
+* $Id: common.men,v 1.17 2007-03-29 20:15:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -63,7 +63,8 @@ BEGIN
     END
     SUBMENU  IDT_IDMEN_WPASUPP,       IDMEN_WPASUPP
     BEGIN
-      MENUITEM IDT_IDMEN_WPASUPP_SHOW,IDMEN_WPASUPP_SHOW
+      MENUITEM IDT_IDMEN_WPASUPP_SHOW,    IDMEN_WPASUPP_SHOW
+      MENUITEM IDT_IDMEN_WPASUPP_RECFG,   IDMEN_WPASUPP_RECFG
       SUBMENU  IDT_IDMEN_WPASUPP_DLEVEL,  IDMEN_WPASUPP_DLEVEL
       BEGIN
         MENUITEM IDT_IDMEN_WPASUPP_DLEVEL_ERROR,     IDMEN_WPASUPP_DLEVEL_ERROR

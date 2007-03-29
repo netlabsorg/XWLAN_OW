@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.5 2007-03-24 00:38:04 cla Exp $
+* $Id: commonita.rch,v 1.6 2007-03-29 20:15:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -253,6 +253,7 @@
 // ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
 #define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
+#define IDT_IDMEN_WPASUPP_RECFG             "~Reconnect"
 #define IDT_IDMEN_WPASUPP_DLEVEL            "~Debug level"
 // keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
 #define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"

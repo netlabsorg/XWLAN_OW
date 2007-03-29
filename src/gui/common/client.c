@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.178 2007-03-25 22:08:12 cla Exp $
+* $Id: client.c,v 1.179 2007-03-29 20:15:30 cla Exp $
 *
 * ===========================================================================
 *
@@ -2326,7 +2326,7 @@ do
    // set radio state
    WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
 
-   // activate currrent profile
+   // activate current profile
    _activateProfile( pcd, NULL, NULL);
 
    // set default value for IP range conflict detection
@@ -2817,7 +2817,7 @@ else
 // maintain WPA supplicant menu
 if (pcd->fWpaSupported)
    {
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW, pcd->pd.fWpaSupplicantVisible);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_ERROR));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_WARNING));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_INFO));
@@ -3142,6 +3142,17 @@ switch (ulCommandId)
 
    case IDMEN_WPASUPP_SHOW:
       _setWpaSuplicantVisible( pcd, TRUE);
+      break;
+
+   // ------------------------------------------------
+
+   case IDMEN_WPASUPP_RECFG:
+       // to force reconfiguration, just torun radio of and on again
+       WLanEnableRadio( pcd->hfileDriver, FALSE);
+       WLanEnableRadio( pcd->hfileDriver, TRUE);
+
+       // show WPA supplicant if necessary
+       _setWpaSuplicantVisible( pcd, FALSE);
       break;
 
    // ------------------------------------------------
