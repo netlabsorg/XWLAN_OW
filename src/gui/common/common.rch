@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.38 2007-03-29 20:15:30 cla Exp $
+* $Id: common.rch,v 1.39 2007-03-29 20:34:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -86,17 +86,17 @@
 #define IDMEN_IPCFG_UNCONFIG           0x1042
 #define IDMEN_IPCFG_PING               0x1043
 
-#define IDMEN_SELECTDEVICE             0x1050
+#define IDMEN_WPASUPP                  0x1050
+#define IDMEN_WPASUPP_SHOW             0x1051
+#define IDMEN_WPASUPP_RECFG            0x1052
+#define IDMEN_WPASUPP_DLEVEL           0x1053
+#define IDMEN_WPASUPP_DLEVEL_ERROR     0x1054
+#define IDMEN_WPASUPP_DLEVEL_WARNING   0x1055
+#define IDMEN_WPASUPP_DLEVEL_INFO      0x1056
+#define IDMEN_WPASUPP_DLEVEL_DEBUG     0x1057
+#define IDMEN_WPASUPP_DLEVEL_MSGDUMP   0x1058
 
-#define IDMEN_WPASUPP                  0x1060
-#define IDMEN_WPASUPP_SHOW             0x1061
-#define IDMEN_WPASUPP_RECFG            0x1062
-#define IDMEN_WPASUPP_DLEVEL           0x1063
-#define IDMEN_WPASUPP_DLEVEL_ERROR     0x1064
-#define IDMEN_WPASUPP_DLEVEL_WARNING   0x1065
-#define IDMEN_WPASUPP_DLEVEL_INFO      0x1066
-#define IDMEN_WPASUPP_DLEVEL_DEBUG     0x1067
-#define IDMEN_WPASUPP_DLEVEL_MSGDUMP   0x1068
+#define IDMEN_SELECTDEVICE             0x1060
 
 #define IDMEN_HELP                     0x10C0
 

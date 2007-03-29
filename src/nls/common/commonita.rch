@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.6 2007-03-29 20:15:31 cla Exp $
+* $Id: commonita.rch,v 1.7 2007-03-29 20:34:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -248,8 +248,6 @@
 // ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_IPCFG_PING                "~ping router"
 
-#define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WLAN"
-
 // ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
 #define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
@@ -261,6 +259,8 @@
 #define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (very verbose)"
+
+#define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WLAN"
 
 #define IDT_IDMEN_HELP                      "A~iuto"
 
