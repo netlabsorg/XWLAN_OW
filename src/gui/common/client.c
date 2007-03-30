@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.179 2007-03-29 20:15:30 cla Exp $
+* $Id: client.c,v 1.180 2007-03-30 22:08:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -2766,6 +2766,7 @@ return;
 BOOL ClientMaintainContextMenu( PCLIENTDATA pcd, HWND hwndMenu)
 {
          BOOL           fResult;
+         APIRET         rc = NO_ERROR;
          INT            i;
          ULONG          ulMenuItem;
          BOOL           fEnableItem;
@@ -2818,6 +2819,9 @@ else
 if (pcd->fWpaSupported)
    {
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
+   rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+   if (rc != NO_ERROR)
+      ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, fIsSupplicantVisible);
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_ERROR));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_WARNING));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_INFO));
