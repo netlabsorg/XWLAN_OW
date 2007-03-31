@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.22 2007-03-28 20:56:24 cla Exp $
+* $Id: wpacli.c,v 1.23 2007-03-31 19:22:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -69,6 +69,12 @@ typedef struct _WPACLIDATA {
 
 static   PID            pidWpaSuplicant = 0;
 static   BOOL           fDebug = FALSE;
+
+#if 0
+#define DPRINTF_TCPTIP(p) printf p
+#else
+#define DPRINTF_TCPTIP(p)
+#endif
 
 // ==========================================================================
 
@@ -169,10 +175,11 @@ do
    // send command
    lResult = send( pwcd->usSocket, pszCommand, strlen( pszCommand), 0);
    if (lResult < 0)
-       {
-       rc = ERROR_WRITE_FAULT;
-       break;
-       }
+      {
+      DPRINTF_TCPTIP(( "XWLAN.WPACLI: send failed (%u)\n", __LINE__));
+      rc = ERROR_WRITE_FAULT;
+      break;
+      }
 
    // watch out for reply connection
    for (;;)
@@ -188,6 +195,7 @@ do
          // exit on error
          if (lResult < 0)
             {
+            DPRINTF_TCPTIP(( "XWLAN.WPACLI: recv failed (%u)\n", __LINE__));
             rc = ERROR_READ_FAULT;
             break;
             }
@@ -271,6 +279,7 @@ do
    local.sin_addr.s_addr = htonl( IPADDR_LOCALHOST);
    if (bind( pwcd->usSocket, (struct sockaddr *) &local, sizeof( local)) < 0)
       {
+      DPRINTF_TCPTIP(( "XWLAN.WPACLI: bind failed (%u)\n", __LINE__));
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -282,6 +291,7 @@ do
    dest.sin_port        = htons( WPA_CTRL_IFACE_PORT);
    if (connect( pwcd->usSocket, (struct sockaddr *) &dest, sizeof( dest)) < 0)
       {
+      DPRINTF_TCPTIP(( "XWLAN.WPACLI: connect failed (%u)\n", __LINE__));
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -301,7 +311,10 @@ do
    // attach
    rc = _executeCommand( *phwpa, "ATTACH", szReply, sizeof( szReply), FALSE);
    if (rc != NO_ERROR)
+      {
+      DPRINTF_TCPTIP(( "XWLAN.WPACLI: ATTACH failed (%u)\n", __LINE__));
       break;
+      }
 
    } while (FALSE);
 
@@ -650,8 +663,6 @@ do
    if (rc != NO_ERROR)
       break;
 
-
-
    // setup scan parameter, let wpa supplicant also scan for hidden stations
    EXECUTECOMMAND( "AP_SCAN %u", 2);
    CHECKREPLY( "OK");
@@ -696,7 +707,7 @@ do
    EXECUTECOMMAND( "ENABLE_NETWORK %u", 0);                              CHECKREPLY( "OK");
 
    // execute new scan
-   EXECUTECOMMAND( "SCAN", 0);                                           CHECKREPLY( "OK");
+   EXECUTECOMMAND( "SCAN", 0);
 
    } while (FALSE);
 

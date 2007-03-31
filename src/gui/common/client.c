@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.180 2007-03-30 22:08:41 cla Exp $
+* $Id: client.c,v 1.181 2007-03-31 19:24:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -1434,7 +1434,7 @@ do
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
                              ((pcd->fWepSupported) || (pcd->fWpaSupported))
                                 ? &pdTmp.ed : NULL);
-   DPRINTF_ACTIVATION(( "%s WLanSetupConnectionData rc=%u\n", __FUNCTION__, rc));
+   DPRINTF_ACTIVATION(( "%s WLanSetupConnection rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
       break;
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.69 2007-03-25 03:27:04 cla Exp $
+* $Id: genmac.c,v 1.70 2007-03-31 19:22:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,6 +56,12 @@
 
 #include <wpacli.h>
 #include "project.h"
+
+#if 0
+#define DPRINTF_WPA(p) printf p
+#else
+#define DPRINTF_WPA(p)
+#endif
 
 // --------------------------------------------------
 
@@ -1017,12 +1023,18 @@ do
                _initializeWpaSupplicantControlData();
                rc = WpaCliStartSupplicant( ulIpInterface, &wsc);
                if (rc != NO_ERROR)
+                  {
+                  DPRINTF_WPA(( "XWLAN.GENMAC: WpaCliStartSupplicant rc=%u\n", rc));
                   break;
+                  }
    
                // let handle wpa_supplicant the WPA protocol
                rc = WpaCliConnect( pcd, ped);
                if (rc != NO_ERROR)
+                  {
+                  DPRINTF_WPA(( "XWLAN.GENMAC: WpaCliConnect rc=%u\n", rc));
                   break;
+                  }
                }
 
             break;
@@ -1069,7 +1081,10 @@ do
       {
       rc = _setWEPKeys( hfileDriver, ped);
       if (rc != NO_ERROR)
+         {
+         DPRINTF_WPA(( "XWLAN.GENMAC: _setWEPKeys rc=%u\n", rc));
          break;
+         }
       }
 
    // activate new mode and security settings
