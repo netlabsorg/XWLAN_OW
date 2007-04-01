@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.c,v 1.5 2007-04-01 14:31:38 cla Exp $
+* $Id: wpactrl.c,v 1.6 2007-04-01 14:36:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,7 +53,7 @@ static   PSZ            pszExeName = EXENAME_WPASUPPLICANT;
 
 // --------------------------------------------------------------------------
 
-APIRET WpaCliShowSupplicantWindow( ULONG ulAction)
+APIRET WpaCtlShowSupplicantWindow( ULONG ulAction)
 {
          APIRET         rc = NO_ERROR;
 
@@ -151,7 +151,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WpaIsSupplicantVisible( PBOOL pfIsVisible)
+APIRET WpaCtlIsSupplicantVisible( PBOOL pfIsVisible)
 {
          APIRET         rc = NO_ERROR;
          HPROCSTAT      hp = NULLHANDLE;
@@ -201,7 +201,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WpaCliKillSupplicant( PULONG pulInstanceCount)
+APIRET WpaCtlKillSupplicant( PULONG pulInstanceCount)
 {
          APIRET         rc = NO_ERROR;
          BOOL           fKilled = FALSE;

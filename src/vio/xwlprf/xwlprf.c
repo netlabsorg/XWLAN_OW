@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.17 2007-03-09 21:10:47 cla Exp $
+* $Id: xwlprf.c,v 1.18 2007-04-01 14:36:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -618,18 +618,18 @@ do
       switch (ulSupplicantAction)
          {
          case SUPPLICANT_KILL:
-            rc = WpaCliKillSupplicant( &ulInstanceCount);
+            rc = WpaCtlKillSupplicant( &ulInstanceCount);
             pszMsg = "Could not kill WPA supplicant";
             break;
 
          case SUPPLICANT_SHOW:
-            rc = WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_SHOWWINDOW);
+            rc = WpaCtlShowSupplicantWindow( WPACLI_SUPPCTRL_SHOWWINDOW);
             pszMsg = "Could not show WPA supplicant";
             break;
 
          case SUPPLICANT_HIDE:
-            rc = WpaCliShowSupplicantWindow( WPACLI_SUPPCTRL_HIDEWINDOW);
-            pszMsg = "Could bot hide WPA supplicant";
+            rc = WpaCtlShowSupplicantWindow( WPACLI_SUPPCTRL_HIDEWINDOW);
+            pszMsg = "Could not hide WPA supplicant";
             break;
 
          } // switch (ulSupplicantAction)

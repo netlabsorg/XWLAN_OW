@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.181 2007-03-31 19:24:00 cla Exp $
+* $Id: client.c,v 1.182 2007-04-01 14:36:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -1248,7 +1248,7 @@ do
    if (fToggle)
       {
 #if TOGGLE_DETERMINECURRENTVISIBILITY
-      rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+      rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
       if (rc != NO_ERROR)
          break;
       pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
@@ -1258,7 +1258,7 @@ do
       }
 
    // set current or toggled visibility status
-   WpaCliShowSupplicantWindow( (pcd->pd.fWpaSupplicantVisible) ?
+   WpaCtlShowSupplicantWindow( (pcd->pd.fWpaSupplicantVisible) ?
                                 WPACLI_SUPPCTRL_SHOWWINDOW :
                                 WPACLI_SUPPCTRL_HIDEWINDOW);
 
@@ -2819,7 +2819,7 @@ else
 if (pcd->fWpaSupported)
    {
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
-   rc = WpaIsSupplicantVisible( &fIsSupplicantVisible);
+   rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
    if (rc != NO_ERROR)
       ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, fIsSupplicantVisible);
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_ERROR));
