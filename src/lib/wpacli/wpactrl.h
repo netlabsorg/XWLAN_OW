@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.h,v 1.3 2007-03-11 18:05:52 cla Exp $
+* $Id: wpactrl.h,v 1.4 2007-04-01 14:31:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,7 @@ APIRET WpaCliShowSupplicantWindow( ULONG ulAction);
 #define WPACLI_SUPPCTRL_HIDEWINDOW        1
 #define WPACLI_SUPPCTRL_TOGGLESHOWWINDOW  2
 APIRET WpaIsSupplicantVisible( PBOOL pfIsVisible);
+APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
 
 #endif // WPACTRL_H
 

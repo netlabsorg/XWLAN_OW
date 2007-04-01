@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.11 2007-03-25 03:27:05 cla Exp $
+* $Id: wpacli.h,v 1.12 2007-04-01 14:31:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,9 +51,6 @@ typedef struct _WPASUPCTL {
 
 /* prototypes */
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc);
-
-APIRET WpaCliKillSupplicant( PULONG pulInstanceCount);
-
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 APIRET WpaCliDisconnect( VOID);
 APIRET WpaCliTerminate( VOID);
