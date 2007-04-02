@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.163 2007-03-29 20:15:30 cla Exp $
+.. $Id: xwlandeu.inc,v 1.164 2007-04-02 23:09:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1932,6 +1932,8 @@ _*Neu:*_
   sodass er immer unter demselben Namen erreichbar ist
 - Dialog [.IDPNL_PROFILE] umbenannt und erweitert, nun kann ein Verbindungsprofil
   aus diesem Dialog heraus aktiviert werden.
+- [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert, sodass er nun mit der Escape-Taste 
+  beendet werden kann
 
 _*Behobene Fehler:*_
 .ul

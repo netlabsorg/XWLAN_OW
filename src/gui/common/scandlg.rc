@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.rc,v 1.6 2005-11-23 21:03:26 cla Exp $
+* $Id: scandlg.rc,v 1.7 2007-04-02 23:09:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -53,8 +53,6 @@ END
 ACCELTABLE IDDLG_SCANHOTSPOT
 BEGIN
    VK_ESC,   IDPBS_CANCEL,         AF_VIRTUALKEY
-   "A",      IDCMD_SELECTALL,      AF_CONTROL
-   "a",      IDCMD_SELECTALL,      AF_CONTROL
 END
 
 

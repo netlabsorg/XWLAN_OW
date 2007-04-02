@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.170 2007-03-29 20:15:30 cla Exp $
+.. $Id: xwlaneng.inc,v 1.171 2007-04-02 23:09:31 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1846,6 +1846,8 @@ _*New:*_
   so that it can always be reached unter the same name.
 - renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
   can be selected from within this dialog.
+- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be 
+  closed with the Escape key
 
 _*Fixed:*_
 .ul

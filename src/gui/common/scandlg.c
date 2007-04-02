@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.24 2007-04-02 22:50:56 cla Exp $
+* $Id: scandlg.c,v 1.25 2007-04-02 23:09:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -825,6 +825,7 @@ MRESULT EXPENTRY ScanDlgProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
          PSCANDLGDATA   psdd = WinQueryWindowPtr( hwnd, QWL_USER);
          PSSIDRECORDCORE psrec;
 
+static   HACCEL         haccel = NULLHANDLE;
 static   ULONG          ulDlgMargin;
 static   ULONG          ulButtonXGap;
 static   ULONG          ulButtonRowHeight = 0;
@@ -847,6 +848,7 @@ switch (msg)
    case WM_INITDLG:
       {
                BOOL           fResult;
+               HAB            hab = WinQueryAnchorBlock( hwnd);
                PSZ            pszName;
                CHAR           szHelpTitle[ 64];
                ULONG          ulRefreshPeriod;
@@ -857,6 +859,11 @@ switch (msg)
       // save window data ptr
       psdd = (PSCANDLGDATA) mp2;
       WinSetWindowPtr( hwnd, QWL_USER, psdd);
+
+      // load acceltable
+      haccel = WinLoadAccelTable( hab, psdd->hmodResource, IDDLG_SCANHOTSPOT);
+      if (haccel)
+         WinSetAccelTable( hab, haccel, hwnd);
 
       // determine minimum dialog dimensions
       WinQueryWindowPos( hwnd, &swpDialog);
@@ -1282,10 +1289,11 @@ switch (msg)
          memcpy( &psdd->ppd->swpScanDlg, &swpDialogCurrent, sizeof( SWP));
          }
 
-      // destroy help instance
+      // destroy resources
       if (psdd->pszHelpLibrary)
          WtkDestroyHelpInstance( hwnd);
-
+      if (haccel)
+         WinDestroyAccelTable( haccel);
       _deinitializeContainer( hwnd, psdd->hmodResource, IDCNR_SCANLIST);
       break;
 
