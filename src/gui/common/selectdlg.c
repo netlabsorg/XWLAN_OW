@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.22 2007-03-10 17:03:41 cla Exp $
+* $Id: selectdlg.c,v 1.23 2007-04-02 22:50:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -562,7 +562,8 @@ do
    if (!psdd)
       break;
 
-   ulResult = WinDlgBox( HWND_DESKTOP, hwndOwner, SelectDlgProc, psdd->hmodResource, IDDLG_SELECTPRF, psdd);
+   ulResult = WinDlgBox( HWND_DESKTOP, hwndOwner, SelectDlgProc,
+                         psdd->hmodResource, IDDLG_SELECTPRF, psdd);
 
    } while (FALSE);
 

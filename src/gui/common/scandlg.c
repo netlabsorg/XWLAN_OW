@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.23 2006-04-29 20:40:34 cla Exp $
+* $Id: scandlg.c,v 1.24 2007-04-02 22:50:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -1333,3 +1333,21 @@ do
 return rc;
 }
    
+// --------------------------------------------------------------------------
+
+ULONG LaunchScanDialog( HWND hwndOwner, PSCANDLGDATA psdd)
+{
+         ULONG          ulResult = DID_CANCEL;
+
+do
+   {
+   if (!psdd)
+      break;
+
+   ulResult = WinDlgBox( HWND_DESKTOP, hwndOwner, ScanDlgProc, 
+                         psdd->hmodResource, IDDLG_SCANHOTSPOT, psdd);
+
+   } while (FALSE);
+
+return ulResult;
+}

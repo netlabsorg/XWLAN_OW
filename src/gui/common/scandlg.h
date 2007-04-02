@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.h,v 1.5 2006-04-26 21:23:37 cla Exp $
+* $Id: scandlg.h,v 1.6 2007-04-02 22:50:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,8 +58,8 @@ typedef struct _SCANDLGDATA {
 #define SCAN_ACTION_CONNECT_HOTSPOT 0x0002
 
 
-MRESULT EXPENTRY ScanDlgProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2);
 APIRET ScanStoreNetworkInformation( HFILE hfileDriver);
+ULONG LaunchScanDialog( HWND hwndOwner, PSCANDLGDATA psdd);
 
 #endif // SCANDLG_H
 

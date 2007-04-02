@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.182 2007-04-01 14:36:01 cla Exp $
+* $Id: client.c,v 1.183 2007-04-02 22:50:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -3078,7 +3078,7 @@ switch (ulCommandId)
       sdd.ppd                = &pcd->pd;
       sdd.ulProfileItemCount = _getProfileItemList( &sdd.paspi);
 
-      WinDlgBox( HWND_DESKTOP, hwnd, ScanDlgProc, sdd.hmodResource, IDDLG_SCANHOTSPOT, &sdd);
+      LaunchScanDialog( hwnd, &sdd);
 
       // if requested, connect to selected hotspot
       switch (sdd.ulAction)
