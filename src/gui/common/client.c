@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.183 2007-04-02 22:50:56 cla Exp $
+* $Id: client.c,v 1.184 2007-04-03 23:14:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -1285,7 +1285,7 @@ do
 
    // load description of output level
    LOADSTRING( pcd->hmodResource, 
-               IDSTR_WPA_DEBUGLEVEL_ERROR + pcd->pd.ulWpaSupplicantDebuglevel,
+               IDSTR_WPA_DEBUGLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
                szLevelDesc);
    // only pass value within round brackets to driver
    p = strchr( szLevelDesc, '(');
@@ -2822,11 +2822,11 @@ if (pcd->fWpaSupported)
    rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
    if (rc != NO_ERROR)
       ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, fIsSupplicantVisible);
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_ERROR));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_WARNING));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_INFO));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG,   (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP, (pcd->pd.ulWpaSupplicantDebuglevel == WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_MSGDUMP));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_DEBUG));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_INFO));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_WARNING));
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_ERROR));
    }
 else
    // remove submenu for WPA supplicant if WPA not supported
@@ -3161,14 +3161,14 @@ switch (ulCommandId)
 
    // ------------------------------------------------
 
-   case IDMEN_WPASUPP_DLEVEL_ERROR:
-   case IDMEN_WPASUPP_DLEVEL_WARNING:
-   case IDMEN_WPASUPP_DLEVEL_INFO:  
-   case IDMEN_WPASUPP_DLEVEL_DEBUG:
    case IDMEN_WPASUPP_DLEVEL_MSGDUMP:
+   case IDMEN_WPASUPP_DLEVEL_DEBUG:
+   case IDMEN_WPASUPP_DLEVEL_INFO:  
+   case IDMEN_WPASUPP_DLEVEL_WARNING:
+   case IDMEN_WPASUPP_DLEVEL_ERROR:
 
       // determine new debug level
-      pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_ERROR;
+      pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
 
       // set drivermode regarding the WPA debug level
       _setWpaSuplicantDebugControlData( pcd);

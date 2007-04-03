@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.164 2007-04-02 23:09:31 cla Exp $
+.. $Id: xwlandeu.inc,v 1.165 2007-04-03 23:14:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -420,11 +420,11 @@ legt die Eigenschaften fÅr den WPA Supplicant fest.
 - [=IDT_IDTXT_WPADEBLEVEL]
 = wÑhlen Sie den Debug-Ausgabelevel des WPA Supplicant 
 .ul compact
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
 
 .. ----------------------------------------

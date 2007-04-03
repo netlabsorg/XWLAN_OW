@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.12 2007-04-01 14:31:38 cla Exp $
+* $Id: wpacli.h,v 1.13 2007-04-03 23:14:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,11 +39,11 @@ typedef struct _WPASUPCTL {
 #define WPASUPCTL_VERSION 1
 
 /* values for WPASUPCTL.ulOutputLevel */
-#define WPACLI_SUPPLICANTDEBUGLEVEL_ERROR      0
-#define WPACLI_SUPPLICANTDEBUGLEVEL_WARNING    1
+#define WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP    0
+#define WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG      1
 #define WPACLI_SUPPLICANTDEBUGLEVEL_INFO       2
-#define WPACLI_SUPPLICANTDEBUGLEVEL_DEBUG      3
-#define WPACLI_SUPPLICANTDEBUGLEVEL_MSGDUMP    4
+#define WPACLI_SUPPLICANTDEBUGLEVEL_WARNING    3
+#define WPACLI_SUPPLICANTDEBUGLEVEL_ERROR      4
 
 /* bitmask for WPASUPCTL.ulOutputOptions */
 #define WPACLI_SUPPLICANT_STYLE_TIMESTAMPS    0x0001

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.29 2007-03-24 00:38:02 cla Exp $
+* $Id: properties.c,v 1.30 2007-04-03 23:14:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -309,7 +309,12 @@ do
    if (!READINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE, ppd->fWpaSupplicantVisible))
       ppd->fWpaSupplicantVisible = DEFAULT_WPASUPPLICANTVISIBLE;
 
-   if (!READINITVALUE( INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL, ppd->ulWpaSupplicantDebuglevel))
+   if (READINITVALUE( INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL, ppd->ulWpaSupplicantDebuglevel))
+      {
+      if (ppd->ulWpaSupplicantDebuglevel > MAX_SUPPLICANTDEBUGLEVEL)
+         ppd->ulWpaSupplicantDebuglevel = DEFAULT_WPASUPPLICANTDEBUGLEVEL;
+      }
+   else
       ppd->ulWpaSupplicantDebuglevel = DEFAULT_WPASUPPLICANTDEBUGLEVEL;
 
    // ------------------------------------------------------------------------------

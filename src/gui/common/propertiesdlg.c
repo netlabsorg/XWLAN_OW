@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.56 2007-03-24 00:38:02 cla Exp $
+* $Id: propertiesdlg.c,v 1.57 2007-04-03 23:14:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -291,8 +291,8 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
-                     psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_ERROR,
-                     IDSTR_WPA_DEBUGLEVEL_MSGDUMP - IDSTR_WPA_DEBUGLEVEL_ERROR + 1);
+                     psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
+                     IDSTR_WPA_DEBUGLEVEL_ERROR - IDSTR_WPA_DEBUGLEVEL_MSGDUMP + 1);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:

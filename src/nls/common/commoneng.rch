@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.69 2007-03-29 20:34:27 cla Exp $
+* $Id: commoneng.rch,v 1.70 2007-04-03 23:14:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -249,11 +249,11 @@
 #define IDT_IDMEN_WPASUPP_RECFG             "~Reconnect"
 #define IDT_IDMEN_WPASUPP_DLEVEL            "~Debug level"
 // keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
-#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (very verbose)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN device"
 
@@ -344,11 +344,11 @@
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Set script directory"
 
 // keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
-#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errors (very quiet)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (verbose)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (very verbose)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnings (quiet)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errors (very quiet)"
 
 // ---------------- status strings
 

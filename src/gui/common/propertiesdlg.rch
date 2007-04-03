@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.10 2007-03-24 00:38:03 cla Exp $
+* $Id: propertiesdlg.rch,v 1.11 2007-04-03 23:14:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,11 +135,11 @@
 #define IDSTR_TITLE_LOADBITMAPSET      0x4240
 #define IDSTR_TITLE_SETSCRIPTDIR       0x4241
 
-#define IDSTR_WPA_DEBUGLEVEL_ERROR     0x4250
-#define IDSTR_WPA_DEBUGLEVEL_WARNING   0x4251
+#define IDSTR_WPA_DEBUGLEVEL_MSGDUMP   0x4250
+#define IDSTR_WPA_DEBUGLEVEL_DEBUG     0x4251
 #define IDSTR_WPA_DEBUGLEVEL_INFO      0x4252
-#define IDSTR_WPA_DEBUGLEVEL_DEBUG     0x4253
-#define IDSTR_WPA_DEBUGLEVEL_MSGDUMP   0x4254
+#define IDSTR_WPA_DEBUGLEVEL_WARNING   0x4253
+#define IDSTR_WPA_DEBUGLEVEL_ERROR     0x4254
 
 #endif // PROPERTIESDLG_RCH
 

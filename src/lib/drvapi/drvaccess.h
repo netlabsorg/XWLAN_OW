@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.h,v 1.30 2007-03-25 03:27:04 cla Exp $
+* $Id: drvaccess.h,v 1.31 2007-04-03 23:14:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,11 +285,11 @@ typedef struct _SCANINFOLIST {
 #define WLAN_SELNETWORK_80211A_54MBIT  0x0003
 
 /* values for WLAN_DRVMODE_WPASUP_DEBUGLEVEL */
-#define WLAN_SUPPLICANTDEBUGLEVEL_ERROR      0
-#define WLAN_SUPPLICANTDEBUGLEVEL_WARNING    1
+#define WLAN_SUPPLICANTDEBUGLEVEL_MSGDUMP    0
+#define WLAN_SUPPLICANTDEBUGLEVEL_DEBUG      1
 #define WLAN_SUPPLICANTDEBUGLEVEL_INFO       2
-#define WLAN_SUPPLICANTDEBUGLEVEL_DEBUG      3
-#define WLAN_SUPPLICANTDEBUGLEVEL_MSGDUMP    4
+#define WLAN_SUPPLICANTDEBUGLEVEL_WARNING    3
+#define WLAN_SUPPLICANTDEBUGLEVEL_ERROR      4
 
 /* ----------------------------------------------- */
 

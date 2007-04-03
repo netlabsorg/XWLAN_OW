@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.171 2007-04-02 23:09:31 cla Exp $
+.. $Id: xwlaneng.inc,v 1.172 2007-04-03 23:14:47 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -412,11 +412,11 @@ determines the properties for the WPA Supplicant.
 - [=IDT_IDTXT_WPADEBLEVEL]
 = select the debug output level of the WPA Supplicant
 .ul compact
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
-  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_INFO]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
+  - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
 
 .. ----------------------------------------

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.75 2007-03-29 20:34:27 cla Exp $
+* $Id: commondeu.rch,v 1.76 2007-04-03 23:14:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -251,11 +251,11 @@
 #define IDT_IDMEN_WPASUPP_RECFG             "~Wiederverbinden"
 #define IDT_IDMEN_WPASUPP_DLEVEL            "~Debuglevel"
 // keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
-#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fehler (sehr leise)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnungen (leise)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (ausfÅhrlich)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (Sehr ausfÅhrlich)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (ausfÅhrlich)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnungen (leise)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fehler (sehr leise)"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN Einheit"
 
@@ -346,11 +346,11 @@
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Setze Skript-Verzeichnis"
 
 // keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
-#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fehler (sehr leise)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnungen (leise)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (ausfÅhrlich)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (Sehr ausfÅhrlich)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (ausfÅhrlich)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnungen (leise)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fehler (sehr leise)"
 
 // ---------------- status strings
 
