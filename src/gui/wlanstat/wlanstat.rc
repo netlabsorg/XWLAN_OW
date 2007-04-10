@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.rc,v 1.3 2005-01-01 23:54:12 cla Exp $
+* $Id: wlanstat.rc,v 1.4 2007-04-10 22:46:29 cla Exp $
 *
 ****************************************************************************/
 
@@ -21,7 +21,7 @@ rcinclude "wlanstat.dlg"
     #include <os2.h>
 #endif
 
-ICON IDRES_FRAME               ico\wlanstat.ico
+ICON IDRES_FRAME               "..\\common\\ico\\xwlan.ico"
 
 ACCELTABLE IDRES_FRAME
 BEGIN
