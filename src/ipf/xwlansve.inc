@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.44 2007-04-03 23:14:47 cla Exp $
+.. $Id: xwlansve.inc,v 1.45 2007-11-04 22:19:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1903,6 +1903,8 @@ _*ètgÑrdat:*_
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
 - reworked DHCP handling, preventing from issuing DHCP requests twice
+- fixed error preventing to connect to an access point without encryption using
+  the GenPrism driver interface under certain circumstances
 
 _*OnlinehjÑlp:*_
 .ul compact

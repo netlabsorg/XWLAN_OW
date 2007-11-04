@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.172 2007-04-03 23:14:47 cla Exp $
+.. $Id: xwlaneng.inc,v 1.173 2007-11-04 22:19:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1815,11 +1815,16 @@ The current version of [=TITLE] has the following limitations:
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Fixed:*_
+.ul
+- fixed error preventing to connect to an access point without encryption using
+  the GenPrism interface under certain circumstances
+
 .. ----------------------------------------
 .3 Version 3.10
 .. ----------------------------------------
@@ -1861,6 +1866,8 @@ _*Fixed:*_
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
 - reworked DHCP handling, preventing from issuing DHCP requests twice
+- fixed error preventing to connect to an access point without encryption using
+  the GenPrism driver interface under certain circumstances
 
 _*Online Help:*_
 .ul compact

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.165 2007-04-03 23:14:47 cla Exp $
+.. $Id: xwlandeu.inc,v 1.166 2007-11-04 22:19:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1948,6 +1948,8 @@ _*Behobene Fehler:*_
   oder *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* lÑnger als 43 Zeichen ist (mîglich sind 63 Zeichen)
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - DHCP Behandlung Åberarbeitet, um das mehrmalige Versenden von DHCP-Anfrage zu verhindern
+- Fehlerbehebung fÅr seltene FÑlle, wo eine Verbindung ohne VerschlÅsselung Åber das 
+  GenPrism-Treiberinterface nicht mîglich war
 
 _*Online-Hilfe:*_
 .ul compact

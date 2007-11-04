@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.184 2007-04-03 23:14:46 cla Exp $
+* $Id: client.c,v 1.185 2007-11-04 22:19:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -1432,7 +1432,8 @@ do
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
-                             ((pcd->fWepSupported) || (pcd->fWpaSupported))
+                             ((pdTmp.ed.usEncType != WLAN_ENC_DISABLED) && 
+                             (pcd->fWepSupported) || (pcd->fWpaSupported))
                                 ? &pdTmp.ed : NULL);
    DPRINTF_ACTIVATION(( "%s WLanSetupConnection rc=%u\n", __FUNCTION__, rc));
    if (rc != NO_ERROR)
