@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.54 2007-12-01 15:02:03 cla Exp $
+* $Id: drvtcp.c,v 1.55 2007-12-01 22:10:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -684,7 +684,7 @@ FUNCENTER;
 
 do
    {
-   // delete allroutes and the defualt route for that interface
+   // delete allroutes and the default route for that interface
    if (fDeleteDefaultRoute)
       {
       WLanDeleteDefaultRoute();
@@ -949,6 +949,9 @@ do
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 #endif
+
+   // delete interface just in case a LLA address is set
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
 
    // request DHCP lease - mus be executed in separate session
    _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
