@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.167 2007-12-01 15:02:03 cla Exp $
+.. $Id: xwlandeu.inc,v 1.168 2007-12-01 15:03:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1915,7 +1915,7 @@ _*Neu:*_
 .ul
 - alle unbenutzen TCP/IP-Schnittstellen werden bei Start des [=TITLE]
   und nach Dekonfiguration einer Schnittstelle auf eine LLA-kompatible
-  Adresse konfiguriert. Dies behebt Probleme bei der Verwendung
+  Adresse (169.254/16) konfiguriert. Dies behebt Probleme bei der Verwendung
   des Netzwerkprotokolls *NetBIOS Åber TCP/IP*.
 - neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
   wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte

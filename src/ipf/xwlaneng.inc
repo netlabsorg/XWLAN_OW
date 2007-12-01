@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.174 2007-12-01 15:02:03 cla Exp $
+.. $Id: xwlaneng.inc,v 1.175 2007-12-01 15:03:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1827,10 +1827,10 @@ The current version of [=TITLE] has the following limitations:
 .
 _*New:*_
 .ul
-- added code to set LLA compliant addresses on all (!) unused interfaces
-  of the system during startup of the [=TITLE] and after unconfiguring
-  an interface. This prevents from problems when using the network protocol
-  *NetBIOS over TCP/IP*.
+- added code to set LLA compliant addresses (169.254/16) on all (!) 
+  unused interfaces of the system during startup of the [=TITLE] and 
+  after unconfiguring an interface. This prevents from problems when 
+  using the network protocol *NetBIOS over TCP/IP*.
 - added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
   while double-clicking the widget with mouse button one launches certain
   dialogs or performs certain actions
