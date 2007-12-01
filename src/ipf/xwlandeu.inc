@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.166 2007-11-04 22:19:55 cla Exp $
+.. $Id: xwlandeu.inc,v 1.167 2007-12-01 15:02:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1913,6 +1913,10 @@ Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
 .
 _*Neu:*_
 .ul
+- alle unbenutzen TCP/IP-Schnittstellen werden bei Start des [=TITLE]
+  und nach Dekonfiguration einer Schnittstelle auf eine LLA-kompatible
+  Adresse konfiguriert. Dies behebt Probleme bei der Verwendung
+  des Netzwerkprotokolls *NetBIOS Åber TCP/IP*.
 - neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
   wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte
   Dialoge oder fÅhrt bestimmte Aktionen durch
@@ -1937,6 +1941,8 @@ _*Neu:*_
 
 _*Behobene Fehler:*_
 .ul
+- Fehlerbehebung fÅr Verbindungsprobleme zum Zugangspunkt (Access-Point) mittels
+  GenPrism-Treiber, wenn keine VerschlÅsselung verwendet wurde.
 - Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und
   die TCP/IP-Schnittstelle der Wireless LAN Einheit mit DHCP konfiguriert wurde.
   Die ermîglicht eine saubere [.IDPNL_CONFIGURE_SWITCH].

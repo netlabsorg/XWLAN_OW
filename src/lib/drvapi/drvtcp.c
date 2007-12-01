@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.53 2007-03-09 20:57:17 cla Exp $
+* $Id: drvtcp.c,v 1.54 2007-12-01 15:02:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -624,6 +624,56 @@ return _maintainInterfaceFlags( ulInterface, usNewFlags);
 
 // --------------------------------------------------------------------------
 
+BYTE _getRandomAddressByte( VOID)
+{
+         BYTE           bResult = 0;
+         DATETIME       dt = {0};
+         time_t         now;
+
+while( bResult < 1 || bResult > 252)
+   {
+   DosGetDateTime( &dt);
+   time( &now);
+  	bResult = (now * dt.hundredths) % 254;
+   DosSleep( 50);
+   }
+
+return bResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL _setLLAAdress( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         CHAR           szIpAddress[ 32];
+         BOOL           fDebugShowCommands = FALSE;
+do
+   {
+
+   // don't touch configured interfaces
+   if (WLanIsIpInterfaceConfigured( ulInterface))
+      break;
+
+   // retrieve possible LLA address
+   // assemble adress
+   sprintf( szIpAddress, "169.254.%u.%u", 
+           _getRandomAddressByte(), _getRandomAddressByte());
+
+   // configure interface
+   _executeCommand( EXECUTE_PMTYPE_VIO,
+                    "ifconfig lan%u %s netmask 255.255.255.255", 
+                     ulInterface, szIpAddress); 
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// ==========================================================================
+
 BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute)
 {
 
@@ -646,6 +696,9 @@ do
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
+
+   // set LLA address
+   _setLLAAdress( ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -933,7 +986,7 @@ do
    // get interface
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, SIOCGIFFLAGS , (PSZ)&ifreq, sizeof( ifreq));
+   rc = ioctl( usSocket, SIOCGIFVALID, (PSZ)&ifreq, sizeof( ifreq));
    if (rc != 0)
       break;
 
@@ -1438,7 +1491,7 @@ do
       break;
 
    // now compare with all other interfaces
-   for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
+   for (i = 0; ((i < 10) && (rc == NO_ERROR)); i++)
       {
       // don't check the specified interface
       if (ulInterface == i)
@@ -1539,23 +1592,32 @@ APIRET WLanIpApiInitialize( VOID)
 
 do
    {
-   // loop through all interfaces and find unconfigured ones,
-   // which may cause DHCP client to fail:
-   // due to a bug all interfaces below that one issuing the
-   // DHCP request must be condifured at least once
-   for (i = 0; ((i < 9) && (rc == NO_ERROR)); i++)
+   // loop through all interfaces and complete configurations
+   for (i = 0; ((i < 10) && (rc == NO_ERROR)); i++)
       {
-      usFlags = _getInterfaceFlags( i);
-      if (usFlags == IFFLAGS_UNUSED)
+      if (WLanIsIpInterfaceAvailable( i))
          {
-         // just setting the flags doesnt work, so
+         // set LLA address for available interfaces
+         // if not configured
+         _setLLAAdress( i);
+         }
+      else
+         {
+         // configure unavailable interfaces as
+         // they may cause DHCP client to hag/fail:
+
+         // just setting the flags doesn't work, so
          // configure the interface and delete it
 
          // configure interface
-         _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255", i);
+         _executeCommand( EXECUTE_PMTYPE_VIO,
+                          "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255",
+                          i);
 
          // delete interface
-         _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", i);
+         _executeCommand( EXECUTE_PMTYPE_VIO,
+                          "ifconfig lan%u delete",
+                          i);
          }
       }
 

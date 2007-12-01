@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.45 2007-11-04 22:19:55 cla Exp $
+.. $Id: xwlansve.inc,v 1.46 2007-12-01 15:02:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1868,6 +1868,10 @@ Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
 _*Nytt:*_
 .ul
 .. TODO - remove this line after translation
+- added code to set LLA compliant addresses on all (!) unused interfaces
+  of the system during startup of the [=TITLE] and after unconfiguring
+  an interface. This prevents from problems when using the network protocol
+  *NetBIOS over TCP/IP*.
 - added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
   while double-clicking the widget with mouse button one launches certain
   dialogs or performs certain actions
@@ -1893,6 +1897,8 @@ _*Nytt:*_
 _*ètgÑrdat:*_
 .ul
 .. TODO - remove this line after translation
+- fixed error preventing to connect to an access point with the GenPrism driver,
+  when using no encryption
 - the DHCP client deamon is now stopped when radio is turned
   off and the TCP/IP interface of the Wireless LAN device was
   configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
