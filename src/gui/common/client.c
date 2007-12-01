@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.185 2007-11-04 22:19:54 cla Exp $
+* $Id: client.c,v 1.186 2007-12-01 14:50:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -3009,8 +3009,13 @@ switch (ulCommandId)
          }
       else
          // terminate DHCPD client, if WLAN interface is DHCP configured
-         if (pdTmp.tcd.ulCfgType = WLAN_TCPCFG_DHCP)
+         if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
+            {
             WLanTerminateDhcpClient();
+
+            // make sure to attach LLA address
+            WLanUnconfigureStaticIpInterface( pcd->pd.ulIpInterface, FALSE);
+            }
       }
       break;
 
