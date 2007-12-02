@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.9 2007-12-02 22:21:50 cla Exp $
+* $Id: commonita.rch,v 1.10 2007-12-02 22:33:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,7 @@
 
 #define EXTRAWIDTH_PROPNOTEBOOK       35
 #define EXTRAWIDTH_SELECTPRF          0
+#define EXTRAWIDTH_PRFNOTEBOOK        0
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
 #define EXTRAWIDTH_PBSLOADSET         0
 

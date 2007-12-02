@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.77 2007-12-02 22:21:49 cla Exp $
+* $Id: commondeu.rch,v 1.78 2007-12-02 22:33:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,7 @@
 
 #define EXTRAWIDTH_PROPNOTEBOOK       55
 #define EXTRAWIDTH_SELECTPRF          15
+#define EXTRAWIDTH_PRFNOTEBOOK         0
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 15
 #define EXTRAWIDTH_PBSLOADSET         12
 
