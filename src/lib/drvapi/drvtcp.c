@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.55 2007-12-01 22:10:01 cla Exp $
+* $Id: drvtcp.c,v 1.56 2007-12-02 17:19:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -478,7 +478,7 @@ do
    READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
    if (fDebugShowCommands)
       printf( "XWLAN: %3u%c %s\n", rc,
-              (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '#' : ':', 
+              (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':', 
               szOrgCommand);
 
    // wait some time for PM calls
@@ -643,7 +643,24 @@ return bResult;
 
 // --------------------------------------------------------------------------
 
-BOOL _setLLAAdress( ULONG ulInterface)
+BOOL _isLLAAddressSet( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulAddress;
+
+// get address
+ulAddress = _getInterfaceAddressItem( ulInterface, SIOCGIFADDR);
+
+if ((CHAR1FROMMP( ulAddress) == 169) &&
+    (CHAR2FROMMP( ulAddress) == 254))
+   fResult = TRUE;
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL _setLLAAddress( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
          CHAR           szIpAddress[ 32];
@@ -654,6 +671,13 @@ do
    // don't touch configured interfaces
    if (WLanIsIpInterfaceConfigured( ulInterface))
       break;
+
+   // don't set if LLA address is set
+   if (_isLLAAddressSet( ulInterface))
+      {
+      fResult = TRUE;
+      break;
+      }
 
    // retrieve possible LLA address
    // assemble adress
@@ -692,13 +716,15 @@ do
       }
 
    // delete interface
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
+
+   if (!_isLLAAddressSet( ulInterface))
+      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
 
    // set LLA address
-   _setLLAAdress( ulInterface);
+   _setLLAAddress( ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -720,8 +746,9 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
 FUNCENTER;
 do
    {
-   // delete interface
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u down", ulInterface);
+   // delete interface, if no LLA address is set
+   if (!_isLLAAddressSet( ulInterface))
+      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u down", ulInterface);
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
@@ -905,7 +932,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _releaseDhcpLease( ULONG ulInterface)
+static BOOL _releaseDhcpLease( ULONG ulInterface, BOOL fDeleteInterface)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -918,7 +945,8 @@ do
    WLanTerminateDhcpClient();
 
    // completely disable interface
-   WLanUnconfigureStaticIpInterface( ulInterface, TRUE);
+   if (fDeleteInterface)
+      WLanUnconfigureStaticIpInterface( ulInterface, TRUE);
 
    fResult = TRUE;
 
@@ -940,7 +968,7 @@ FUNCENTER;
 do
    {
    // release lease
-   _releaseDhcpLease( ulInterface);
+   _releaseDhcpLease( ulInterface, FALSE);
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
@@ -1018,6 +1046,10 @@ do
    {
    // check parms
    if (ulInterface > 9)
+      break;
+
+   // if LLA address is set, take interface as not being configured
+   if (_isLLAAddressSet( ulInterface))
       break;
 
    // get label
@@ -1239,7 +1271,7 @@ do
          break;
 
       case WLAN_TCPCFG_DHCP:
-         if (_releaseDhcpLease( ulInterface))
+         if (_releaseDhcpLease( ulInterface, TRUE))
             fInterfaceConfigured = TRUE;
          break;
 
@@ -1602,7 +1634,7 @@ do
          {
          // set LLA address for available interfaces
          // if not configured
-         _setLLAAdress( i);
+         _setLLAAddress( i);
          }
       else
          {
@@ -1830,10 +1862,8 @@ return rc;
 VOID WLanTriggerWanConnection( VOID)
 {
          PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
-
 return;
 }
-
 
 // --------------------------------------------------------------------------
 
@@ -1976,3 +2006,13 @@ if (pszNewHostList) free( pszNewHostList);
 return rc;
 }
   
+// --------------------------------------------------------------------------
+
+BOOL WLanIsLLAAddressSet( ULONG ulIpInterface)
+{
+         BOOL           fResult = FALSE;
+FUNCENTER;
+fResult = _isLLAAddressSet( ulIpInterface);
+FUNCEXITBL;
+return fResult;
+}
