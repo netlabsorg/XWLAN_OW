@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.3 2007-12-02 22:33:32 cla Exp $
+* $Id: commonnld.rch,v 1.4 2007-12-02 22:33:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -192,7 +192,6 @@
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP eigenschappen"
 #define IDT_IDRBT_CONFIGNONE                "niet configureren"
-// ### TODO please shorten string (space ends at "van DH")
 #define IDT_IDRBT_CONFIGDHCP                "configureer automatisch met gebruikmaking van DHCP"
 #define IDT_IDRBT_CONFIGMANUALLY            "configureer handmatig"
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP adres"
