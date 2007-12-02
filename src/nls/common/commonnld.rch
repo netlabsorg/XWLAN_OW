@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.6 2007-12-02 22:46:57 cla Exp $
+* $Id: commonnld.rch,v 1.7 2007-12-02 23:44:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,12 @@
 #define EXTRAWIDTH_PBSLOADSET         12
 #define EXTRAWIDTH_PBSEDITSCRIPT      18
 #define EXTRAWIDTH_PBSVIEWLOG         10
+
+// define line count for text boxes in welcome dialog (wlanstat.dlg)
+
+#define LINES_WELCOMETEXT1             4
+#define LINES_WELCOMETEXT2             4
+#define LINES_WELCOMETEXT3             2
 
 // define button width in subdialogs
 
