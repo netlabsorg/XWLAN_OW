@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.1 2007-12-02 21:58:16 cla Exp $
+.. $Id: xwlannld.inc,v 1.2 2007-12-02 23:48:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -147,7 +147,7 @@ de volgende parameters:
 - #xxx#
 = geeft de identificatie van de te gebruiken taal op.
 .
- Geldige identificaties zijn: eng, deu, sve en dut
+ Geldige identificaties zijn: eng deu sve ita nld
 
 .. ----------------------------------------
 .2 Gebruik

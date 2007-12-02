@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.47 2007-12-01 15:03:54 cla Exp $
+.. $Id: xwlansve.inc,v 1.48 2007-12-02 23:48:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -147,7 +147,7 @@ f”ljande parametrar:
 - #xxx#
 = specificerar identifieraren hos det spr†k som skall anv„ndas.
 .
- Giltiga identifierare „r: eng deu sve
+ Giltiga identifierare „r: eng deu sve ita nld
 
 .. ----------------------------------------
 .2 Anv„ndning

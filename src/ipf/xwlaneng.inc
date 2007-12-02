@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.175 2007-12-01 15:03:53 cla Exp $
+.. $Id: xwlaneng.inc,v 1.176 2007-12-02 23:48:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -147,7 +147,7 @@ following parameters:
 - #xxx#
 = specifies the identifier of the language to be used.
 .
- Valid identifiers are: eng deu sve
+ Valid identifiers are: eng deu sve ita nld
 
 .. ----------------------------------------
 .2 Usage

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.168 2007-12-01 15:03:53 cla Exp $
+.. $Id: xwlandeu.inc,v 1.169 2007-12-02 23:48:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -150,7 +150,7 @@ ausfÅhren. FÅhren Sie es mit den folgenden Parametern aus:
 - #xxx#
 = gibt den Sprachkode fÅr die zu verwendende Sprache an
 .
- GÅltige Kodes sind: eng deu sve
+ GÅltige Kodes sind: eng deu sve ita nld
 
 .. ----------------------------------------
 .2 Benutzung

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.13 2007-12-01 15:03:54 cla Exp $
+.. $Id: xwlanita.inc,v 1.14 2007-12-02 23:48:12 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -146,7 +146,7 @@ seguenti:
 - #xxx#
 = specifica l'identificatore della lingua da usare.
 .
- Identificatori validi sono: eng deu sve
+ Identificatori validi sono: eng deu sve ita nld
 
 .. ----------------------------------------
 .2 Uso
