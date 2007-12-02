@@ -20,7 +20,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.4 2007-02-26 20:00:15 cla Exp $
+* $Id: setlang.cmd,v 1.5 2007-12-02 21:58:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -75,7 +75,7 @@
  IniKeyName      = 'ForceLanguage';
  fLanguageSet    = FALSE;
 
- LanguageList    = 'eng deu sve ita';
+ LanguageList    = 'eng deu sve ita nld';
 
  /* eventually show help */
  ARG Parm .

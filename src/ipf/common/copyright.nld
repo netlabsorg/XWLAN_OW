@@ -1,0 +1,83 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: copyright.nld
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2003
+..
+.. $Id: copyright.nld,v 1.1 2007-12-02 21:58:16 cla Exp $
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. copyright V10.00 20.06.2004
+
+.. ----------------------------------------
+.2 Copyright & Co.
+.. ----------------------------------------
+.an IDPNL_LEGAL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 Copyright
+.. ----------------------------------------
+.an IDPNL_LEGAL_COPYRIGHT
+.
+[=TITLE]
+.
+is geschreven door [=AUTHOR], [=YEAR]
+.
+Alle rechten zijn voorbehouden.
+
+Uw commentaar/suggesties als ook ondersteuningsverzoeken zijn van harte welkom bij het projectteam.
+
+Zij zijn bereikbaar via email, een nieuwsgroep of via een webpagina. Voor meer informatie over
+hoe deze mogelijkheden te gebruiken verwijzen wij u naar de project homepage,
+zijnde:
+.sl compact
+- [http://wlan.netlabs.org]
+
+.. ----------------------------------------
+.3 freeware license
+.. ----------------------------------------
+.an IDPNL_LEGAL_LICENSE
+.
+Deze programmatuur is freeware.
+
+Het is u toegestaan om het programma vrij te gebruiken en te verspreiden zolang:
+.ul compact
+- het programma of onderdelen daarvan niet verkocht worden als onderdeel van een ander programma
+- er geen bedrag voor het programma gevraagd wordt, anders dan de kosten van media
+- het volledige programma ongewijzigd verspreidt wordt
+
+.. ----------------------------------------
+.3 Disclaimer
+.. ----------------------------------------
+.an IDPNL_LEGAL_DISCLAIMER
+.
+.at hilite
+Aangezien dit programma gratis is wordt het zonder garanties geleverd, noch expliciet
+nog impliciet.
+
+Ik vrijwaar mezelf van alle aansprakelijkheid voor elke vorm van schade, inclusief,
+maar niet beperkt tot, incidenteel of volgordelijke schade direct of indirect veroorzaakt
+door deze programmatuur.
+
+Alle programmatuur is geleverd zonder garanties. U mag het programma alleen gebruiken op eigen risico.
+
+Dit programma mag niet gebruikt worden in staten die de bovenstaande beperking van aansprakelijkheid niet toestaan.
+.at
+

@@ -1,0 +1,414 @@
+/****************************** Module Header *******************************
+*
+* Module Name: commonnld.rch
+*
+* Wireless LAN Monitor National Language Support Header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: commonnld.rch,v 1.1 2007-12-02 21:58:17 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+*****************************************************************************/
+
+#ifndef COMMONNLD_RCH
+#define COMMONNLD_RCH
+
+// define how to make controls larger
+
+#define EXTRAWIDTH_PROPNOTEBOOK       0
+#define EXTRAWIDTH_SELECTPRF          0
+#define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
+#define EXTRAWIDTH_PBSLOADSET         0
+
+// define button width in subdialogs
+
+#define DIALOG_BUTTONWIDTH 32
+
+// define dialog modifications
+
+#define MODIFY_IDDLG_CONFIGMORETCPIP 0
+
+// ---------------- dialog resource strings for buttons used by all dialogs
+
+#define IDT_IDPBS_OK                        "~Ok"
+#define IDT_IDPBS_CANCEL                    "~Annuleren"
+#define IDT_IDPBS_UNDO                      "~Beginwaarde"
+#define IDT_IDPBS_DEFAULT                   "Stan~daard"
+#define IDT_IDPBS_HELP                      "~Help"
+#define IDT_IDPBS_SELECTPROFILE             "~Selecteren"
+#define IDT_IDPBS_CLOSE                     "~Sluiten"
+#define IDT_IDPBS_CREATEPROFILE             "~Nieuw..."
+#define IDT_IDPBS_COPYPROFILE               "K~opi‰ren..."
+#define IDT_IDPBS_EDITPROFILE               "B~ewerken..."
+#define IDT_IDPBS_DELETEPROFILE             "Verwij~deren..."
+#define IDT_IDPBS_IMPORTPROFILE             "~Importeren..."
+#define IDT_IDPBS_EXPORTPROFILE             "E~xporteren..."
+#define IDT_IDPBS_GENERATE                  "~Genereren..."
+#define IDT_IDPBS_MOREINFO                  "~Details..."
+#define IDT_IDPBS_BROWSE                    "~Bladeren"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~Meer TCP/IP opties..."
+#define IDT_IDPBS_LOADSET                   "~Laden..."
+#define IDT_IDPBS_APPLY                     "Toep~assen"
+#define IDT_IDPBS_REFRESH                   "Ve~rversen"
+#define IDT_IDPBS_CONNECT                   "~Verbinden"
+#define IDT_IDPBS_EDITSCRIPT                "Scriptb~estand bewerken"
+#define IDT_IDPBS_OPEN                      "~Openen"
+#define IDT_IDPBS_VIEWLOG                   "Logbestand ~bekijken"
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Welkom!"
+#define IDT_IDTXT_WELCOME1                  "Welkom bij de nieuwe zelfstandige versie van " __PROGNAME__ ","   \
+                                            "die, in tegenstelling tot de XCenter widget versie, buiten "   \
+                                            "het XCenter gebruikt wordt."
+#define IDT_IDTXT_WELCOME2                  "Om het vinden van het programmavenster gemakkelijker te maken, "  \
+                                            "zal het knipperen totdat er op geklikt wordt met ‚‚n van de "            \
+                                            "muisknoppen, na het afsluiten van deze dialoog."
+#define IDT_IDTXT_WELCOME3                  "Druk op de knop 'Details' voor meer informatie over  "   \
+                                            "de zelfstandige versie van " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Fout: het geselecteerde verbindingsprofiel kon niet worden " \
+                                            "geladen, omdat de ingestelde versleuteling niet ondersteund wordt " \
+                                            "voor dit apparaat:"
+#define IDT_IDTXT_CONPROFILE                "Verbindingsprofiel:"
+#define IDT_IDTXT_ENCTYPE                   "Versleuteling:"
+#define IDT_IDTXT_DEVNAME                   "Apparaat:"
+
+// ---------------- dialog resource strings for selection dialog
+
+#define IDT_IDDLG_SELECTPRF                 "Verbindingsprofielen"
+#define IDT_IDGRP_SELECTPRF                 "Selecteer profiel"
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Eigenschappen"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "Apparaat"
+#define IDT_IDGRP_DEVSELECT                 "Selecteer apparaat"
+#define IDT_IDTXT_DRVSELECT                 "Draadloos LAN stuurprogramma"
+#define IDT_IDTXT_DEVVERSION                "Stuurprogramma versie"
+#define IDT_IDTXT_DEVCAP                    "Stuurprogramma mogelijkheden"
+
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
+#define IDT_IDGRP_RADIOSELECT               "Radio eigenschappen"
+#define IDT_IDTXT_RADIOSTARTUP              "Activeren bij opstarten programma"
+#define IDT_IDCHB_RADIOSHUTDOWN             "Deactiveren bij het afsluiten van het ~programma"
+#define IDT_IDCHB_RADIOSTOP                 "Deactiveren bij ontbrekende ~verbinding"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Wachttijd voor deactivering in minuten"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCAN       "Verbindingsscan"
+#define IDT_IDGRP_CONNECTIONSCAN            "Verbindingsscan eigenschappen"
+#define IDT_IDCHB_SCANONSTARTUP             "Verbindingen scannen bij opstarten"
+#define IDT_IDCHB_SCANONREINSERT            "Verbindingen scannen bij het opnieuw plaatsen van kaart"
+#define IDT_IDTXT_SCANINTERVAL              "Interval tussen profielwijzigingen in seconden"
+#define IDT_IDTXT_SCANRETRIES               "Aantal pogingen"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
+#define IDT_IDGRP_TCPIP                     "TCP/IP configuratie eigenschappen"
+#define IDT_IDCHB_TRIGGERWAN                "Activeer WAN verbinding bij verbinding"
+#define IDT_IDCHB_EXECSETUP                 "Voer LAN configuratie uit bij verbinding verbreken"
+#define IDT_IDTXT_CONFLRESOLVE              "Los adresbereik conflicten op"
+#define IDT_IDCHB_GATEWAYNAME               "Voeg routernaam toe aan DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Routernaam"
+
+#define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
+#define IDT_IDGRP_WPASUPP                   "WPA Supplicant eigenschappen"
+#define IDT_IDCHB_WPASHOW                   "Toon WPA ~Supplicant"
+#define IDT_IDTXT_WPADEBLEVEL               "Debugniveau"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
+#define IDT_IDGRP_SCRIPT                    "Script eigenschappen"
+#define IDT_IDCHB_ENABLESCRIPTS             "activeer script"
+#define IDT_IDTXT_SCRIPTPATH                "Pad voor scriptbestanden"
+#define IDT_IDCHB_WAITFORSCRIPTS            "wacht op afronding script"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Muisacties"
+#define IDT_IDGRP_MASELECT                  "Muisacties eigenschappen"
+#define IDT_IDTXT_MB1DBLCLICK               "Actie bij dubbelklik van Knop 1"
+
+#define IDT_IDDLG_PROPERTIES_PAGEERROR      "Foutafhandeling"
+#define IDT_IDGRP_NOTIFYSETUP               "Fouten melden"
+#define IDT_IDCHB_BEEPPROFILEERR            "fout toon, als profiel niet geactiveerd kan worden"
+#define IDT_IDCHB_BEEPCONFIGERR             "fout toon, als TCP/IP configuratie mislukt"
+#define IDT_IDCHB_BEEPRANGE                 "fout toon, bij het buiten bereik raken"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Weergave"
+#define IDT_IDGRP_DISPLAYSETUP              "Weergave eigenschappen 1/2"
+#define IDT_IDTXT_BITMAPSIZE                "Status raster afbeelding grootte"
+#define IDT_IDTXT_BITMAPROTATION            "Status raster afbeelding rotatie"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Weergave"
+#define IDT_IDGRP_DISPLAYSETUP2             "Weergave eigenschappen 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Huidige status afbeeldingen:"
+
+#define IDT_IDDLG_PROPERTIES_PAGEINFO       "Informatie"
+#define IDT_IDGRP_PRODINFO                  "Produkt informatie"
+#define IDT_IDTXT_WPSTKVER                  "gemaakt met behulp van de Workplace Shell Toolkit"
+
+#define IDT_IDTXT_PROGNAME                  __PROGNAME__
+#define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
+#define IDT_IDTXT_VERSION                   __VERSION__
+#define IDT_IDTXT_AUTHORS                   "door " __AUTHORS__
+#define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
+
+// ---------------- dialog resource strings for profile notebook
+
+#define IDT_IDDLG_PROFILE                   "Eigenschappen van profiel '%s'"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION    "Verbinding"
+#define IDT_IDGRP_PROFILECONNECTION         "Verbindingseigenschappen 1/2"
+#define IDT_IDTXT_NAMECAPTION               "Profielnaam"
+#define IDT_IDTXT_MODECAPTION               "Verbindt met"
+#define IDT_IDCBX_MODE                      "STA_MODE"
+#define IDT_IDTXT_SSIDCAPTION               "Netwerknaam / Systeem Service ID (SSID)"
+#define IDT_IDCHB_CREATEIBSS                "Maak een netwerk als er geen gevonden wordt"
+#define IDT_IDCHB_INCLUDEINSCAN             "Opnemen in verbindingsscan"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Verbinding"
+#define IDT_IDGRP_PROFILECONNECTION2        "Verbindingseigenschappen 2/2"
+#define IDT_IDTXT_SELNETWORK                "Bepaal netwerktype"
+
+#define IDT_IDDLG_PROFILE_PAGESECURITY      "Beveiliging"
+#define IDT_IDGRP_PROFILESECURITY           "Beveiligingseigenschappen"
+#define IDT_IDTXT_WEPCAPTION                "Versleuteling"
+#define IDT_IDTXT_TXKEYCAPTION              "Gebruikte sleutel voor verzending"
+#define IDT_IDTXT_WPAPSK                    "Gedeelde sleutel"
+
+#define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
+#define IDT_IDGRP_PROFILETCPIP              "TCP/IP eigenschappen"
+#define IDT_IDRBT_CONFIGNONE                "niet configureren"
+#define IDT_IDRBT_CONFIGDHCP                "configureer automatisch met gebruikmaking van DHCP"
+#define IDT_IDRBT_CONFIGMANUALLY            "configureer handmatig"
+#define IDT_IDTXT_TCPIPADDRESS              "TCP/IP adres"
+#define IDT_IDTXT_NETMASK                   "Netmasker (laat leeg voor standaard masker)"
+
+#define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP opties voor profiel '%s'"
+#define IDT_IDTXT_GATEWAY                   "Standaard gateway"
+#define IDT_IDCHB_CONFIGDNS                 "Configureer Domein Naam Server"
+#define IDT_IDTXT_DOMAIN                    "Naam van TCP/IP domein"
+#define IDT_IDTXT_DNS                       "Domein Naam Server"
+#define IDT_IDTXT_MTU                       "Maximale Verzendingseenheid (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "Gebruiker bepaalde waarde"
+
+#define IDT_IDDLG_KEYGEN                    "Genereer WEP sleutels"
+#define IDT_IDTXT_KEYGENTYPE                "Te gebruiken sleutelgenerator"
+#define IDT_IDTXT_PASSPHRASE                "Voer toegangstekst in"
+
+#define IDT_IDDLG_NEWPROFILE                "Maak nieuw profiel op basis van verbinding"
+#define IDT_IDTXT_NEWPRFNAME                "Voer naam in voor nieuwe verbindingsprofiel"
+
+#define IDT_IDDLG_SCANHOTSPOT               "Scan op actieve gebieden"
+#define IDT_IDTXT_NETSELECT                 "Selecteer netwerk toegangstype:"
+
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Selecteer profiel"
+#define IDT_IDTXT_SELPROFILE                "Selecteer profiel voor netwerk:"
+
+// ---------------- dialog resource strings for status bitmap dialog
+
+#define IDT_IDDLG_STATUSBMP                 "Status afbeeldingen"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "Nieuwe status afbeeldingen:"
+
+// ---------------- menu strings
+
+#define IDT_IDMEN_PROPERTIES                "Eigen~schappen"
+#define IDT_IDMEN_ENABLERADIO               "Activeer ~Radio"
+#define IDT_IDMEN_SCANCONNECTION            "S~can voor verbinding"
+
+#define IDT_IDMEN_HOTSPOT                   "Open~baar actief gebied"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~verbindt met actief gebied"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "start standaard web ~browser op"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~maak connectieprofiel..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~scan naar actieve gebieden..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Start web browser op"
+
+#define IDT_IDMEN_EDITPROFILE               "Profiel toevoegen/B~ewerken..."
+#define IDT_IDMEN_SELECTPROFILE             "Se~lecteer profiel"
+
+#define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
+#define IDT_IDMEN_IPCFG_CONFIG              "(opnieuw)~configureren"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~deactiveren"
+#define IDT_IDMEN_IPCFG_PING                "~ping router"
+
+#define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Zichtbaar"
+#define IDT_IDMEN_WPASUPP_RECFG             "Opnieuw ve~rbinden"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~Debugniveau"
+// keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Meldingen dumpen (erg uitgebreid)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (weergeven)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Informatie (normaal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Waarschuwingen (stil)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fouten (erg stil)"
+
+#define IDT_IDMEN_SELECTDEVICE              "~WLAN apparaat"
+
+#define IDT_IDMEN_HELP                      "~Help"
+
+#define IDT_IDMEN_WINDOWCFG                 "~Venster"
+#define IDT_IDMEN_STAYONTOP                 "~Altijd zichtbaar"
+#define IDT_IDMEN_HIDETLENTRY               "~Verberg takenlijst ingang"
+#define IDT_IDMEN_LARGESIZE                 "~Grote venstergrootte"
+
+#define IDT_IDMEN_DISPLAYCFG                "~Weergave"
+#define IDT_IDMEN_SIZEDEF                   "Stan~daard"
+#define IDT_IDMEN_SIZE16                    "~16 Pixel"
+#define IDT_IDMEN_SIZE20                    "~20 Pixel"
+#define IDT_IDMEN_ROTATE0                   "~0ø"
+#define IDT_IDMEN_ROTATE90                  "~90ø"
+#define IDT_IDMEN_ROTATE180                 "1~80ø"
+#define IDT_IDMEN_ROTATE270                 "2~70ø"
+
+#define IDT_IDMEN_EXIT                      "E~inde"
+
+// ---------------- other strings
+
+#define IDT_IDSTR_PROMPTDELETE              "Profiel '%s' verwijderen ?"
+#define IDT_IDSTR_PROMPTOVERWRITE           "Het bestand '%s' bestaat al. Mag het overschreven worden ?"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Fout bij het exporteren van profiel '%s' naar bestand '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERRORIMPORT         "Fout bij het importeren van het profiel vanuit bestand '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Directory '%s' bevat geen enkele status afbeeldingsbestand(en)!"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Niet vermeldt profiel"
+
+#define IDT_IDSTR_HELPTITLE                 "Help"
+#define IDT_IDSTR_PAGEOFPAGES               "Pagina %u van %u"
+
+#define IDT_IDSTR_IPCONFLICT                "Het TP/IP adres dat is toegewezen aan de interface van het draadloze LAN apparaat " \
+                                            "conflicteert met het adres dat is toegewezen aan interface lan%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "Klik op Ja om interface lan%u uit te schakelen, Nee om de configuratie van " \
+                                            "de interface voor het draadloze LAN apparaat af te breken"
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Fout:\015" \
+                                            "%s geconfigureerd voor verbindingsprofiel '%s' " \
+                                            "wordt niet ondersteund door apparaat '%s'"
+
+#define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
+#define IDT_IDSTR_STATIONMODE_ADHOC         "Peer (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<alle netwerken>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 MBit 5 Ghz"
+
+#define IDT_IDSTR_WEPMODE_DISABLED          "Geen versleuteling"
+#define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
+#define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+#define IDT_IDSTR_WEPMODE_WPA_PSK           "Wi-Fi Protected Access (WPA-PSK)"
+#define IDT_IDSTR_WEPMODE_WPA2_PSK          "Wi-Fi Protected Access (WPA2-PSK)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Standaard voor Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Geoptimaliseerd voor DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "Gebruiker bepaald"
+
+#define IDT_IDSTR_RADIOPROFILE              "Behoudt instelling van laatste keer afsluiten"
+#define IDT_IDSTR_RADIOON                   "Activeer radio bij opstarten"
+#define IDT_IDSTR_RADIOOFF                  "Deactiveer radio bij opstarten"
+
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Schakel over op volgende profiel of start verbindingsscan"
+#define IDT_IDSTR_MB1DBL_NEXTPRF            "Schakel over op volgende profiel"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Activeer/deactiveer radio"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Deactiveer/activeer TCP/IP interface"
+
+#define IDT_IDSTR_HOTSPOT_PRFNAME           "<Publiek actief gebied>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "Gebruik systeemwaarde (momenteel 16 pixel)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "gebruik systeemwaarde (momenteel 20 pixel)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Altijd 16 pixel"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Altijd 20 pixel"
+
+#define IDT_IDSTR_ROTATION_0                "0ø"
+#define IDT_IDSTR_ROTATION_90               "90ø"
+#define IDT_IDSTR_ROTATION_180              "180ø"
+#define IDT_IDSTR_ROTATION_270              "270ø"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Vraag gebruiker"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Bewaar configutatie van draadloze LAN Interface"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Bewaar configuratie van andere interface"
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatisch"
+
+#define IDT_IDSTR_TITLE_LOADBITMAPSET       "Laad status symbool serie vanuit directory"
+#define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Stel script directory in"
+
+// keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Meldingen dumpen (erg uitgebreid)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (weergeven)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Informatie (normaal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Waarschuwingen (stil)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fouten (erg stil)"
+
+// ---------------- status strings
+
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "Geen WLAN kaart gevonden:"
+#define IDT_IDSTR_STATUS_DISABLED           "Uitgeschakeld"
+#define IDT_IDSTR_STATUS_SEARCHING          "Zoekende..."
+#define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Verbonden met IBSS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Verbonden met ESS"
+#define IDT_IDSTR_STATUS_OUTOFRANGE         "Buiten bereik!"
+#define IDT_IDSTR_STATUS_CONNECTEDWDS       "Verbonden met WDS"
+#define IDT_IDSTR_STATUS_INTERNALERROR      "Interne fout!"
+#define IDT_IDSTR_STATUS_NOTINSTALLED       "Er is geen WLan stuurprogramma ge‹nstalleerd!"
+#define IDT_IDSTR_STATUS_CONFIGURING        "IP interface wordt geconfigureerd"
+#define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor is al actief!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "IP interface is uitgeschakeld"
+#define IDT_IDSTR_STATUS_SCRIPT             "Script wordt momenteel uitgevoerd..."
+
+// ---------------- status bitmap descriptions
+
+#define IDT_IDSTR_STATUSBITMAP_CONNNONE     "Buiten bereik"
+#define IDT_IDSTR_STATUSBITMAP_CONN20       "20% signaalsterkte"
+#define IDT_IDSTR_STATUSBITMAP_CONN40       "40% signaalsterkte"
+#define IDT_IDSTR_STATUSBITMAP_CONN60       "60% signaalsterkte"
+#define IDT_IDSTR_STATUSBITMAP_CONN80       "80% signaalsterkte"
+#define IDT_IDSTR_STATUSBITMAP_CONN100      "100% signaalsterkte"
+#define IDT_IDSTR_STATUSBITMAP_NOCARD       "Geen WLAN kaart"
+#define IDT_IDSTR_STATUSBITMAP_NODRIVER     "GeenWLAN stuurprogramma"
+#define IDT_IDSTR_STATUSBITMAP_DISABLED     "Radio uitgeschakeld"
+#define IDT_IDSTR_STATUSBITMAP_SEARCHING    "Verbinding aan het nalopen voor huidig profiel"
+#define IDT_IDSTR_STATUSBITMAP_SCANNING     "Verbinding aan het nalopen op profielen"
+#define IDT_IDSTR_STATUSBITMAP_CONFIGURING  "TCP/IP interface aan het configureren"
+#define IDT_IDSTR_STATUSBITMAP_NODATAACCESS "Wireless LAN Monitor is al actief"
+#define IDT_IDSTR_STATUSBITMAP_IPDISABLED   "TCP/IP interface is uitgeschakeld"
+#define IDT_IDSTR_STATUSBITMAP_SCRIPT       "Script aan het uitvoeren"
+
+// ---------------- status bitmap container titles and predefined values
+
+#define IDT_IDSTR_TITLE_16PIXEL             "16 pixel"
+#define IDT_IDSTR_TITLE_20PIXEL             "20 pixel"
+#define IDT_IDSTR_TITLE_DESCRIPTION         "Omschrijving"
+#define IDT_IDSTR_TITLE_RESOURCE            "Bron"
+#define IDT_IDSTR_DEFAULTSOURCE             "-intern-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_TYPE                "Type"
+#define IDT_IDSTR_TITLE_SSID                "Netwerknaam (SSID)"
+#define IDT_IDSTR_TITLE_PROFILES            "Overeenkomende profielen"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Toegangstype"
+#define IDT_IDSTR_TITLE_SIGNAL              "Signaal"
+#define IDT_IDSTR_TITLE_CHANNEL             "Kanaal"
+#define IDT_IDSTR_TITLE_MACADDRESS          "MAC Adres"
+
+#define IDT_IDSTR_ITEM_HIDDEN               "<verborgen>"
+#define IDT_IDSTR_ITEM_PUBLIC               "publiek"
+#define IDT_IDSTR_ITEM_PRIVATE              "priv‚"
+
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alle netwerken"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Publieke netwerken"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Priv‚ netwerken"
+
+#endif // COMMONNLD_RCH
+
