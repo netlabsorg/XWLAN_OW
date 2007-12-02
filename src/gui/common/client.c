@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.186 2007-12-01 14:50:54 cla Exp $
+* $Id: client.c,v 1.187 2007-12-02 17:25:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,9 +21,10 @@
 *
 ****************************************************************************/
 
-#define COMPILE_HOTSPOT_KEEP_CONNECTITEM 1
-#define COMPILE_DRIVERFIXES              1 
-#define COMPILE_DEBUG_ALLOWMONITORACCESS 0
+#define COMPILE_HOTSPOT_KEEP_CONNECTITEM    1
+#define COMPILE_DRIVERFIXES                 1 
+#define COMPILE_DEBUG_ALLOWMONITORACCESS    0
+#define COMPILE_DEBUG_PRINT_IPCHECKREQUIRED 0
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -267,6 +268,50 @@ do
 
 return;
 }
+
+// --------------------------------------------------------------------------
+
+// displays why IP config check is not required
+// see ClientExecuteTimer
+// - conditions checked here must match those for 
+//   determining the value for parameter fCheckRequired
+#if COMPILE_DEBUG_PRINT_IPCHECKREQUIRED
+static VOID _debugPrintIPCheckStatus( PCLIENTDATA pcd, BOOL fCheckRequired)
+{
+         CHAR           szCheckMessage[ _MAX_PATH];
+         ULONG          ulCheckStatus;
+static   ULONG          ulCheckOldStatus = 0;
+
+do
+   {
+   // if check required, reset old status
+   if (fCheckRequired)
+      {
+      ulCheckOldStatus = 0;
+      DPRINTF(( "# WXLAN: IP check required\n")); 
+      break;
+      }
+   
+   // determine if status has changed
+   ulCheckStatus = 0;
+   szCheckMessage[ 0] = 0;
+   if (CLIENT_SEARCHING( pcd))       { ulCheckStatus |=0x0001; strcat( szCheckMessage, " searching ");     }
+   if (CLIENT_EXECUTINGSCRIPT( pcd)) { ulCheckStatus |=0x0002; strcat( szCheckMessage, " run_script");     }
+   if (!CLIENT_CARDDETECTED( pcd))   { ulCheckStatus |=0x0004; strcat( szCheckMessage, " no_card");        }
+   if (!CLIENT_RADIOISACTIVE( pcd))  { ulCheckStatus |=0x0008; strcat( szCheckMessage, " radio_off");      }
+   if (!pcd->fIpConfigPending)       { ulCheckStatus |=0x0010; strcat( szCheckMessage, " no_cfg_pending"); }
+   
+   // display new check status if modified
+   if (ulCheckStatus != ulCheckOldStatus)
+      {
+      DPRINTF(( "# WXLAN: no IP check required: %s\n", szCheckMessage));
+      ulCheckOldStatus = ulCheckStatus;
+      }
+
+   } while (FALSE);
+return;
+}
+#endif
 
 // --------------------------------------------------------------------------
 
@@ -1003,13 +1048,14 @@ do
    if (fForceConfig)
       break;
 
+   // if currently not configured, also force configuration
+   // (includes check for LLA address)
+   if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+      break;
+
    // get current label
    rc = WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szCurrentIpLabel, sizeof( szCurrentIpLabel));
    if (rc != NO_ERROR)
-      break;
-
-   // if currently not configured, also force configuration
-   if (!strcmp( szCurrentIpLabel, "0.0.0.0"))
       break;
 
    // now compare: let configure only if label is not equal
@@ -1838,14 +1884,12 @@ return fConnected;
 static BOOL _checkWLanStatus( PCLIENTDATA pcd)
 {
          BOOL           fUpdateRequired = FALSE;
+         APIRET         rc = NO_ERROR;
          ULONG          ulOldSignal;
          BOOL           fIpInterfaceDisabled;
 
          SSIDDATA       sid;
          SIGNALDATA     sd;
-
-         APIRET         rc = NO_ERROR;
-         PROFILEDATA    pdTmp;
 
 do
    {
@@ -1985,11 +2029,8 @@ do
       if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
 
-         // check if a DHCP request has been fulfilled
-         rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-         if (rc == NO_ERROR)
-            // now check for an IP range conflict
-            rc = WLanCheckRangeConflict( pcd->pd.ulIpInterface, &pcd->ulConflictingInterface);
+         // now check for an IP range conflict
+         rc = WLanCheckRangeConflict( pcd->pd.ulIpInterface, &pcd->ulConflictingInterface);
 
          // store for next check
          if (!pcd->fIpConfigPending)
@@ -2039,7 +2080,6 @@ do
 
    // make sure window is repainted to indicate status change
    fUpdateRequired = (pcd->ulSignal != ulOldSignal);
-
 
    // check if card was just pulled or radio disabled
    // then disable IP interface
@@ -3259,6 +3299,7 @@ switch (ulTimerId)
                APIRET       rc = NO_ERROR;
                BOOL         fUpdateRequired = FALSE;
                BOOL         fCallScriptNow = FALSE;
+               BOOL         fCheckConfigRequired = FALSE;
 
       fUpdateRequired |= _checkWLanStatus( pcd);
 
@@ -3272,12 +3313,23 @@ switch (ulTimerId)
       else
          pcd->fScanOnCardInserted = FALSE;
 
+      // ------------------------------------------------
+
+      // determine if IP config needs to be checked
+      fCheckConfigRequired = ((!CLIENT_SEARCHING( pcd)) &&
+                       (!CLIENT_EXECUTINGSCRIPT( pcd)) &&
+                       (CLIENT_CARDDETECTED( pcd)) &&
+                       (CLIENT_RADIOISACTIVE( pcd)) &&
+                       (pcd->fIpConfigPending));
+
+#if COMPILE_DEBUG_PRINT_IPCHECKREQUIRED
+       _debugPrintIPCheckStatus( pcd, fCheckConfigRequired);
+#endif
+
+      // ------------------------------------------------
+
       // configure IP interface if required
-      if ((!CLIENT_SEARCHING( pcd)) &&
-          (!CLIENT_EXECUTINGSCRIPT( pcd)) &&
-          (CLIENT_CARDDETECTED( pcd)) &&
-          (CLIENT_RADIOISACTIVE( pcd)) &&
-          (pcd->fIpConfigPending))
+      if (fCheckConfigRequired)
          {
                   PROFILEDATA    pdTmp;
                   BOOL           fIpInterfaceModified = FALSE;
@@ -3285,8 +3337,7 @@ switch (ulTimerId)
                   BOOL           fReenableRadio = FALSE;
                   BOOL           fWPAUsed = FALSE;
 
-          // only configure it if
-          // no profile name is given (hotspot mode)
+          // only configure it if  no profile name is given (hotspot mode)
           // - this profile was not the last one configured
           if ((!pcd->pd.szProfileName[ 0]) || (strcmp( pcd->pd.szProfileName, pcd->szConfiguredProfileName)))
             {
