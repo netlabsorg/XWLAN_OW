@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.dlg,v 1.14 2007-03-29 20:43:19 cla Exp $
+* $Id: propertiesdlg.dlg,v 1.15 2007-12-02 22:40:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,6 +23,14 @@
 
 #ifndef EXTRAWIDTH_PROPNOTEBOOK
 #define EXTRAWIDTH_PROPNOTEBOOK 0
+#endif
+
+#ifndef EXTRAWIDTH_PBSEDITSCRIPT
+#define EXTRAWIDTH_PBSEDITSCRIPT 0
+#endif
+
+#ifndef EXTRAWIDTH_PBSVIEWLOG
+#define EXTRAWIDTH_PBSVIEWLOG 0
 #endif
 
 DLGTEMPLATE IDDLG_PROPERTIES
@@ -161,8 +169,8 @@ BEGIN
     PUSHBUTTON          IDT_IDPBS_OPEN,           IDPBS_OPEN,            71,  32, 50,                             12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
 
     AUTOCHECKBOX        IDT_IDCHB_WAITFORSCRIPTS, IDCHB_WAITFORSCRIPTS,  15,  20, 150 + EXTRAWIDTH_PROPNOTEBOOK,  10
-    PUSHBUTTON          IDT_IDPBS_EDITSCRIPT,     IDPBS_EDITSCRIPT,      11,  06, 60,                             12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
-    PUSHBUTTON          IDT_IDPBS_VIEWLOG,        IDPBS_VIEWLOG,         75,  06, 60,                             12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
+    PUSHBUTTON          IDT_IDPBS_EDITSCRIPT,     IDPBS_EDITSCRIPT,      11,  06,  60 + EXTRAWIDTH_PBSEDITSCRIPT,                       12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
+    PUSHBUTTON          IDT_IDPBS_VIEWLOG,        IDPBS_VIEWLOG,         75 + EXTRAWIDTH_PBSEDITSCRIPT, 06, 60 + EXTRAWIDTH_PBSVIEWLOG, 12, BS_NOPOINTERFOCUS | NOT WS_TABSTOP
 
  DEFPUSHBUTTON          IDT_IDPBS_UNDO,          IDPBS_UNDO,              7,   4,  51,                              12, BS_NOTEBOOKBUTTON | WS_GROUP
     PUSHBUTTON          IDT_IDPBS_DEFAULT,       IDPBS_DEFAULT,          61,   4,  51,                              12, BS_NOTEBOOKBUTTON | NOT WS_TABSTOP

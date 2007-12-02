@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.21 2007-12-02 22:33:32 cla Exp $
+* $Id: commonsve.rch,v 1.22 2007-12-02 22:40:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,6 +31,8 @@
 #define EXTRAWIDTH_PRFNOTEBOOK        0
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
 #define EXTRAWIDTH_PBSLOADSET         0
+#define EXTRAWIDTH_PBSEDITSCRIPT      0
+#define EXTRAWIDTH_PBSVIEWLOG         0
 
 // define button width in subdialogs
 
