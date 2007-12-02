@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.1 2007-12-02 21:58:17 cla Exp $
+* $Id: commonnld.rch,v 1.2 2007-12-02 22:21:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,18 +26,18 @@
 
 // define how to make controls larger
 
-#define EXTRAWIDTH_PROPNOTEBOOK       0
-#define EXTRAWIDTH_SELECTPRF          0
-#define EXTRAWIDTH_PBSCONFIGMORETCPIP 0
+#define EXTRAWIDTH_PROPNOTEBOOK       15
+#define EXTRAWIDTH_SELECTPRF          15
+#define EXTRAWIDTH_PBSCONFIGMORETCPIP 15
 #define EXTRAWIDTH_PBSLOADSET         0
 
 // define button width in subdialogs
 
-#define DIALOG_BUTTONWIDTH 32
+#define TCPDLG_BUTTONWIDTH 60
 
 // define dialog modifications
 
-#define MODIFY_IDDLG_CONFIGMORETCPIP 0
+#define MODIFY_IDDLG_CONFIGMORETCPIP 1
 
 // ---------------- dialog resource strings for buttons used by all dialogs
 
@@ -191,6 +191,7 @@
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP eigenschappen"
 #define IDT_IDRBT_CONFIGNONE                "niet configureren"
+// ### TODO please shorten string (space ends at "van DH")
 #define IDT_IDRBT_CONFIGDHCP                "configureer automatisch met gebruikmaking van DHCP"
 #define IDT_IDRBT_CONFIGMANUALLY            "configureer handmatig"
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP adres"

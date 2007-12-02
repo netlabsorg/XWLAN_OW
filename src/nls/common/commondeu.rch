@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.76 2007-04-03 23:14:48 cla Exp $
+* $Id: commondeu.rch,v 1.77 2007-12-02 22:21:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,7 +33,7 @@
 
 // define button width in subdialogs
 
-#define DIALOG_BUTTONWIDTH 60
+#define TCPDLG_BUTTONWIDTH 60
 
 // define dialog modifications
 
