@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.5 2007-12-02 22:40:59 cla Exp $
+* $Id: commonnld.rch,v 1.6 2007-12-02 22:46:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,7 +30,7 @@
 #define EXTRAWIDTH_SELECTPRF          15
 #define EXTRAWIDTH_PRFNOTEBOOK        10
 #define EXTRAWIDTH_PBSCONFIGMORETCPIP 15
-#define EXTRAWIDTH_PBSLOADSET         0
+#define EXTRAWIDTH_PBSLOADSET         12
 #define EXTRAWIDTH_PBSEDITSCRIPT      18
 #define EXTRAWIDTH_PBSVIEWLOG         10
 
