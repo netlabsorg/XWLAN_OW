@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.48 2007-12-02 23:48:12 cla Exp $
+.. $Id: xwlansve.inc,v 1.49 2007-12-03 00:04:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2486,6 +2486,8 @@ till respektive spr†k:
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italiensk
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
+- Dutch
+= Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 
 .. =============================================================================
 .2 Appendix: Exempelscript

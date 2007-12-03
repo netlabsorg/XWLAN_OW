@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.3 2007-12-03 00:02:19 cla Exp $
+.. $Id: xwlannld.inc,v 1.4 2007-12-03 00:04:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1858,12 +1858,12 @@ in de respectievelijke taal:
 = Christian Langanke [mailto:cla@clanganke.de]
 - Zweeds
 = Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
-- Nederlands
-= Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italiaans
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
+- Nederlands
+= Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 
 .. =============================================================================
 .2 Appendix: voorbeeldscripts

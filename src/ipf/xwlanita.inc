@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.14 2007-12-02 23:48:12 cla Exp $
+.. $Id: xwlanita.inc,v 1.15 2007-12-03 00:04:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2483,6 +2483,8 @@ nella loro lingua:
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italiano
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
+- Dutch
+= Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 
 .. =============================================================================
 .2 Appendice: Script di esempio
