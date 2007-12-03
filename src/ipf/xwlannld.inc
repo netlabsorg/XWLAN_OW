@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.4 2007-12-03 00:04:11 cla Exp $
+.. $Id: xwlannld.inc,v 1.5 2007-12-03 00:21:15 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1810,6 +1810,586 @@ De huidige versie van [=TITLE] heeft de volgende beperkingen:
   nog steeds zien dat er naar de verbinding gezocht wordt en wordt de verbinding
   automatisch opnieuw gelegd na 30 a 60 seconden. Het stoppen en starten van [=TITLE]
   zal dit proces niet versnellen.
+
+.. ################
+.include history.nld
+.. ################
+
+.... ----------------------------------------
+...3 Unreleased version
+.... ----------------------------------------
+...an IDPNL_REVISION_UNRELEASED
+...
+.. ----------------------------------------
+.3 Version 3.10
+.. ----------------------------------------
+.an IDPNL_REVISION_310
+.
+_*New:*_
+.ul
+- added code to set LLA compliant addresses (169.254/16) on all (!) 
+  unused interfaces of the system during startup of the [=TITLE] and 
+  after unconfiguring an interface. This prevents from problems when 
+  using the network protocol *NetBIOS over TCP/IP*.
+- added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
+  while double-clicking the widget with mouse button one launches certain
+  dialogs or performs certain actions
+- added new properties page [.IDPNL_PROPERTIES_PAGEWPASUPP] and a corresponding
+  submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
+  and to determine the debug output level of it.
+- Priority for WPA Supplicant is raised to "Foreground Server", so that the
+  peridodic WPA key exchange works in most cases even while CPU-intensive
+  applications are active.
+  The item *[=IDT_IDMEN_WPASUPP_RECFG]* in the *[=IDT_IDMEN_WPASUPP]* menu
+  allows to reconnect to the WPA Supplicant, in case that the key exchange
+  still has broken down.
+- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
+- added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+  to allow addition of the Wireless LAN router to the %ETC%\hosts file,
+  so that it can always be reached unter the same name.
+- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
+  can be selected from within this dialog.
+- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be 
+  closed with the Escape key
+
+_*Fixed:*_
+.ul
+- fixed error preventing to connect to an access point with the GenPrism driver,
+  when using no encryption
+- the DHCP client deamon is now stopped when radio is turned
+  off and the TCP/IP interface of the Wireless LAN device was
+  configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
+  may now also begin with *0X* (upercase x character)
+- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK]
+  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
+  for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
+  is longer than 43 characters (maximum allowed are 63 characters)
+- reworked DHCP handling, preventing from issuing DHCP requests twice
+- fixed error preventing to connect to an access point without encryption using
+  the GenPrism driver interface under certain circumstances
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
+  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
+- [.IDPNL_PROFILE]: reworked panel and added information on new 
+  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
+
+.. ----------------------------------------
+.3 Version 3.00
+.. ----------------------------------------
+.an IDPNL_REVISION_300
+.
+_*New:*_
+.ul
+- WPA- and WPA2 encryption is now supported for [.IDPNL_PREREQUISITES GenMac]
+  compatible Wireless LAN devices
+- the TCP/IP interface of the WLAN device is now unconfigured on startup
+  when radio is being disabled automatically on startup and the TCP/IP
+  interface is configured at that point of time
+- when the TCP/IP interface of the Wireless LAN device is determined
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
+  of the MTU can be configured, especially for DSL connections
+- new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
+- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the
+  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
+  This was required for [.IDPNL_CONFIGURE_SWITCH]
+
+_*Fixed:*_
+.ul
+- the TCP/IP interface of the WLAN device is now properly resumed for static
+  configuration when radio is reenabled
+- the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
+  is now called after the TCP/IP interface is available
+- the calculation scheme of signal strength in percent
+  in the GenMac Driver Interface Module (DIM) has been corrected
+- when TCP/IP address range conflicts occurr during a
+  [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
+  the existing routes for the TCP/IP interface to be deconfigured
+  will now be deleted and afterwards be reconfigured for the
+  remaining TCP/IP interface.
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_MAIN]: added note on WPA supplicant
+- [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about property *[=IDT_IDTXT_CONFLRESOLVE]*
+- [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
+- [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
+- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
+  from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
+- [.IDPNL_LIMITATIONS]: reworked
+- [.IDPNL_CREDITS_GENERAL]: added several credits
+
+.. ----------------------------------------
+.3 Version 2.14
+.. ----------------------------------------
+.an IDPNL_REVISION_214
+.
+_*New:*_
+.ul
+- added [.IDPNL_CREDITS_TRANSLATORS language support] for swedish
+- the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
+  position and size.
+- the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
+  [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
+  if the connection gets lost or cannot be obtained on program startup
+- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package],
+  allowing to [.IDPNL_INSTALL_NLS determine the language used]
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGERADIO]: added new property *[=IDT_IDCHB_RADIOSTOP]*
+
+.. ----------------------------------------
+.3 Version 2.13
+.. ----------------------------------------
+.an IDPNL_REVISION_213
+.
+_*New:*_
+.ul
+- modified [.IDPNL_PROPERTIES_PAGERADIO] properties page:
+  the property for (de)activating radio on program startup
+  is now selectable by a combobox instead of radio buttons.
+- implemented new [.IDPNL_PROPERTIES_PAGERADIO]
+  property *[=IDT_IDCHB_RADIOSHUTDOWN]*
+- added support for MPTS configuration hack of installation
+  program of Injoy Firewall
+
+_*Fixed:*_
+.ul
+- implemented missing code to store property
+  *[=IDT_IDCHB_BEEPRANGE]* of the [.IDPNL_PROPERTIES_PAGEERROR]
+  page of the [=TITLE] properties notebook
+- fixed error in GenMac module preventing from using a WLAN driver
+  if it was not the first and only one
+- fixed error in the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] preventing from
+  activating a public hostspot without a corresponding connection profile
+
+.. ----------------------------------------
+.3 Version 2.12
+.. ----------------------------------------
+.an IDPNL_REVISION_212
+.
+_*Fixed:*_
+.ul
+- fixed error which sporadically prevented the program from
+  querying the TCP/IP interface and lead to the status
+  *[=IDT_IDSTR_STATUS_IPDISABLED]*
+- added code to reconfigue the TP/IP interface with DHCP when
+  radio is turned on again and no default route is set any longer
+  for the given interface.
+.
+.
+  This likely happens if the option *[=IDT_IDCHB_EXECSETUP]*
+  is selected on the [.IDPNL_PROPERTIES_PAGETCPIP] properties
+  page, and the radio was turned off before and therefore a
+  DISCONNECT event took place. The LAN configuration script
+  then is called and normally deletes the default route.
+
+.... ----------------------------------------
+.3 Version 2.11
+.. ----------------------------------------
+.an IDPNL_REVISION_211
+.
+_*New:*_
+.ul
+- reinvented [.IDPNL_PROPERTIES_PAGETCPIP] properties page
+  with new properties
+
+_*Fixed:*_
+.ul
+- fixed an error of V2.10
+.ul compact
+  - lead to overwrite existing profiles when copying or
+    renaming connection profiles
+  - prevented connection scan from starting
+
+_*Online Help:*_
+.ul compact
+- new help panels:
+  - [.IDPNL_CONFIG]
+    - [.IDPNL_CONFIG_CONFIGURE]
+    - [.IDPNL_CONFIGURE_PROFILESCAN]
+    - [.IDPNL_CONFIGURE_HYBRID]
+    - [.IDPNL_CONFIGURE_SWITCH]
+- [.IDPNL_PROPERTIES_PAGETCPIP]: readded help panel for properties page
+
+.. ----------------------------------------
+.3 Version 2.10
+.. ----------------------------------------
+.an IDPNL_REVISION_210
+.
+_*New:*_
+.ul
+- new [.IDPNL_PROPERTIES_PAGEMOUSE action] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+  added for mouse double-click
+- removed code to import connection profiles of an old format, previously exported
+  by [=TITLE] V1.02.
+- added additional stream format for storage of connection profiles
+  that can be extended by more profile properties in the future, while such
+  a stored stream profile remains downwards compatible.
+.
+  The previous format will still be supported for the next versions and profiles will
+  additionally be stored in that format as well, so that older versions
+  can still read profiles stored by this or newer versions.
+- Modification of TCP/IP configuration so that with static configuration of the TCP/IP
+  interface an existing default route is not deleted when within the dialog
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] no default gateway address is specified.
+- extended the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page by the pushbuttons
+.ul compact
+  - [=IDT_IDPBS_OPEN] - opens the script directory
+  - [=IDT_IDPBS_EDITSCRIPT] - loads the scriptfile into the System Editor.
+  - [=IDT_IDPBS_VIEWLOG] - loads the logfile into the System Editor.
+.el
+- implemented second profile page for
+  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 connection properties]
+
+_*Fixed:*_
+.ul
+- when deactivating a connection profile with manual TCP/IP configuration the
+  TCP/IP interface will be unconfigured before e.g. another profile gets activated
+- added code to properly call the [.IDPNL_PROPERTIES_PAGESCRIPT script] for the
+  CONNECT event when radio is reenabled
+- fixed error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the
+  [.IDPNL_PROPERTIES_PAGESCRIPT script] was called on the [.FN_VAR_EVENT CONNECT event].
+- fixed the following errors when on the [.IDPNL_PROPERTIES_PAGESCRIPT script properties page]
+  a new directory is selected via the *[=IDT_IDPBS_BROWSE]* pushbutton:
+.ul compact
+  - the page gets updated correctly
+  - the [=TITLE] does not turn into the status [.IDPNL_STATUS "no WLAN card inserted"]
+- fixed error in GenMac Driver Interface Module preventing from connection to adhoc networks
+- fixed error in GenPrism Driver Interface Module preventing from setting up a connection
+  using the driver *IBM miniPCI Prism V2.5 Wireless Card*
+- fixed errors in [.IDPNL_HOTSPOT_SCAN Scan dialog]
+.ul compact
+  - public access points/hotspots could not be selected
+  - networks with matching connection profiles could not be selected properly
+  - on refresh of a list with multiple items the selection jumped to first entry
+  - under certain circumstances the current profile would be reset to
+    *[=IDT_IDSTR_HOTSPOT_PRFNAME]* when the dialog was cancelled
+.el
+- fixed error in [.IDPNL_CONFIGURE_SCRIPT_ASYNC asynchronous call] of the [=TITLE] script,
+  leading to loss of log data.
+  From now on only one call to the script is being executed at a time.
+  All following calls each wait in a separate thread for the end of the
+  currently executing call. Currently the order or processing for
+  the calls waiting in the background is not guaranteed.
+- modified mnemonics in context menu to avoid conflicts
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new action *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
+  for mouse double-click
+- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: added information on not deleting default gateway
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added information about added pushbuttons
+- [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: added information about new profile property page
+- [.IDPNL_CONFIGURE_SCRIPT_ASYNC]: adapted to new behaviour when calling the script asynchrously
+
+.. ----------------------------------------
+.3 Version 2.02
+.. ----------------------------------------
+.an IDPNL_REVISION_202
+.
+_*New:*_
+.ul
+- extended installation programms *instwgt.cmd* and *instexe.cmd*, so that
+  TCP/IP binding information is checked that may have been previously stored
+- extended [.IDPNL_HOTSPOT_SCAN scan dialog]
+.ul compact
+  - column *Protected*
+    - changed title to *Access type*
+    - changed items from *0* or *1* to *private* and *public*
+  - added column for *Matching Profiles*
+  - if a network is selected, which matches an existing connection profile
+    with its SSID and access type, this profile is activated.
+    If more than one matching connection profile
+    exists, a dialog comes up to select the profile to use
+- for GenMac driver readded item *[=IDT_IDMEN_HOTSPOT_CONNECT]* to menu *[=IDT_IDMEN_HOTSPOT]*
+
+_*Fixed:*_
+.ul
+- fixed trap in [.IDPNL_HOTSPOT_SCAN scan dialog]
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
+- [.IDPNL_HOTSPOT]: added information about readded menu item *[=IDT_IDMEN_HOTSPOT_CONNECT]*
+- [.IDPNL_HOTSPOT]: added information about menu item *[=IDT_IDMEN_HOTSPOT_BROWSER]* added in V2.01
+
+.. ----------------------------------------
+.3 Version 2.01
+.. ----------------------------------------
+.an IDPNL_REVISION_201
+.
+_*New:*_
+.ul
+- added item *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* to menu *[=IDT_IDMEN_HOTSPOT]*
+- modified the [.IDPNL_HOTSPOT_SCAN scan dialog] to display
+  all SSIDs of the network connected to with a tag
+
+_*Fixed:*_
+.ul
+- corrected error handling in GenMac Driver Interface Module, so that
+  Intel cards can be used
+- fixed error in main module and DIM modules, preventing from configuring
+  the TCP/IP interface
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added link to [.IDPNL_CONFIGURE_SCRIPT_FILES]
+- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
+
+.. ----------------------------------------
+.3 Version 2.00
+.. ----------------------------------------
+.an IDPNL_REVISION_200
+.
+_*New:*_
+.ul
+- Implementation of the driver access with the new Driver Interface
+  Modules (DIM), with integration of the GenMac driver of Willibald Meyer.
+- on disconnect the route to the default gateways is deleted
+- configuration of the TCP/IP interface per driver is not longer required
+
+_*Fixed:*_
+.ul
+- adapted size of text fields in welcome dialog
+- when starting the profile selection dialog, the profile being currently
+  active is being preselected
+- the hotspot menu is disabled when radio is deactivated
+- when selecting the menu item *[=IDT_IDMEN_SCANCONNECTION]* after the hotspot mode was
+  activated with *[=IDT_IDMEN_HOTSPOT_CONNECT]*, the [=TITLE] fell into an endless loop
+  using 100% CPU, if no connection profile was activated for the
+  [.IDPNL_CONFIGURE_PROFILESCAN connection scan]. This has been fixed.
+
+_*Online Help:*_
+.ul compact
+- TCP/IP: added comments on automatic TCP/IP interface selection
+
+.. ----------------------------------------
+.3 Version 1.20
+.. ----------------------------------------
+.an IDPNL_REVISION_120
+.
+_*New:*_
+.ul
+- basic skin support
+  - added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
+    the currently used status symbols and allows loading a new set of bitmaps
+  - added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status symbols] with user provided ones. For that
+    a folder containing the bitmap files can be dropped onto the window of the [=TITLE]
+- extensions to status symbol handling
+  - when a user provided bitmap file for a  status symbol does not contain a bitmap in the
+    [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing
+    bitmap will be scaled to the configured size.
+  - the status symbols now can be rotated by determining the rotation on the
+    first [.IDPNL_PROPERTIES_PAGEDISPLAY display] properties page.
+- TCP/IP configuration
+  - modified handling for TCP/IP interfaces configured via DHCP. When radio is disabled
+    or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead
+    of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP
+    interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
+- added pushbutton *[=IDT_IDPBS_BROWSE]* to [.IDPNL_PROPERTIES_PAGESCRIPT Script]
+  properties page for selection of a script directory
+- now on first start of a new version of the standalone executable the welcome dialog is launched.
+  Before, this was only done on the very first start of the program on a given system.
+- the [.IDPNL_INSTALL_WIDGET installation script] *instexe.cmd*
+  for the standalone executable now creates a subfolder within the
+  WPS folder of the [=TITLE], containing a shadow of the supplied status symol
+  set *Smiley*. An additional help icon refers to the online help for to
+  configure the status symbols with Drag&Drop.
+
+_*Fixed:*_
+.ul
+- the modified size of the [.IDPNL_STATUS status symbols] was not correctly read
+  on restart
+- implemented a workaround for a possible trap in Script-Engine, caused by a
+  damaged environment variable C1, being modified by either the Scitech Display Doctor,
+  Scitech Snap driver or any other installed GRADD module in the original CONFIG.SYS
+  environment (it is not yet clear which driver is guilty). This could only
+  happen when more than the default GRADD module was installed, like e.g. an
+  additional WarpOverlay.
+.
+  In the CONFIG.SYS multiple GRADD module names in the value of the C1 variable are still
+  separated by commas, but in the running system they are separated by invalid (!) zero bytes.
+  This had an unexpected impact on the code manipulating the einvironment variables for the
+  script engine.
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: added rotation of the status symbols
+- [.IDPNL_PROPERTIES_PAGEDISPLAY2]: new help panel on new properties page
+- [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
+- [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: added note for pushbutton *[=IDT_IDPBS_BROWSE]*
+
+.. ----------------------------------------
+.3 Version 1.12
+.. ----------------------------------------
+.an IDPNL_REVISION_112
+.
+_*New:*_
+.ul
+- for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
+  within a connection profile [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options]
+  can be set to configure the default gateway and Domain Name service
+- the [.IDPNL_STATUS status symbols] is now
+  - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
+    according to the screen resolution (96dpi or 120 dpi), this can also be
+    [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
+  - (vertically centered also within the XCenter widget
+- on first start of the standalone executable a welcome dialog is launched, and
+  the program window blinks until it is clicked with the mouse. This eases spotting
+  the small program window for beginners.
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: new configuration dialog
+- [.IDPNL_PROPERTIES_PAGEDISPLAY]: new properties page
+
+.. ----------------------------------------
+.3 Version 1.11
+.. ----------------------------------------
+.an IDPNL_REVISION_111
+.
+_*New:*_
+.ul
+- IP address range conflicts are now also dectected,
+  when any other interfaces is configured to a TCP/IP address
+  of the same range of the interface of the Wireless LAN device
+.
+  (before range was checked only at that point of time when
+  TCP/IP interface of the Wireless LAN device got configured)
+
+_*Fixed:*_
+.ul
+- The configuration via DHCP did not work if another TCP/IP interface was previously
+  configured with a *dhcpstrt* command. In such cases the TCP/IP interface of the
+  Wireless LAN device remained deactivated.
+
+
+.. ----------------------------------------
+.3 Version 1.10
+.. ----------------------------------------
+.an IDPNL_REVISION_110
+.
+_*New:*_
+.ul
+- added [.IDPNL_HOTSPOT hotspot mode] and a feature to create a
+  [.IDPNL_HOTSPOT_NEWPROFILE new profile] from a connection to a hotspot
+- added feature to un- or reconfigure the TCP/IP interface
+- added feature to call a script on disconnect and connect events
+- added TCP/IP address range conflict detection for cases, where the TCP/IP
+  interface of the Wireless LAN device is to be configured for the same
+  address range like one of the other TCP/IP interfaces in the system
+- added new property settings:
+.ul compact
+  - new page for [.IDPNL_PROPERTIES_PAGERADIO] settings
+  - new page for [.IDPNL_PROPERTIES_PAGESCRIPT] settings
+  - new property *[=IDT_IDCHB_BEEPRANGE]* on page [.IDPNL_PROPERTIES_PAGEERROR]
+- added new [.IDPNL_STATUS status codes]
+.ul compact
+  -
+.bi wlan-ipdisabled.bmp
+  TCP/IP interface disabled
+  -
+.bi wlan-script.bmp
+  script executing
+- added new menu items
+.ul compact
+  - [=IDT_IDMEN_HOTSPOT]
+  - [=IDT_IDMEN_IPCFG]
+  - [=IDT_IDMEN_SELECTDEVICE]
+- connection profiles can now be [.IDPNL_PROFILE copied]
+- [=TITLE] now appends the default extension ***.wlp* to the names of the files,
+  to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension
+  has been specified. In order to store to a file without a filename extension, specify
+  a dot at the end of the filename.
+- adds Wireless LAN driver title to tooltip text if no card is detected
+
+_*Fixed:*_
+.ul
+- in order to replace the XCenter Widget DLL it is now sufficient to
+  close all XCenter instances. Before, it was required to restart the Workplace Shell.
+- encryption data is now being sent to the Wireless LAN driver only if it reported to support
+  encryption. If it was sent anyway before, this would
+  leave the [=TITLE] in an indefinite state
+- switching between Wireless LAN drivers will now properly work
+- fixed undo error on the properties page [.IDPNL_PROPERTIES_PAGEDEVSELECT]
+- when configuring the TCP/IP interface of the Wireless LAN device, the ARP cache
+  will now be flushed
+- the [.IDPNL_PROFILE connection profile selection dialog] does not anymore allow
+  deletion of the currently active connection profile
+- tooltip text will not longer be modified if mouse pointer is not over widget
+- handling of DHCP configuration and release of DHCP lease reworked and optimized
+- storage of properties data redesigned, preventing incompatibilities between future
+  versions
+- [=TITLE] will now also load status strings in other language than english
+- reworked notificaton beeps on events when getting in range or out of range
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_STATUS]: added information on new status symbols
+- [.IDPNL_PROPERTIES_PAGERADIO]: new property page
+- [.IDPNL_PROPERTIES_PAGEERROR]: added new property for range beeps
+- [.IDPNL_PROPERTIES_PAGESCRIPT]: new property page
+- [.IDPNL_HOTSPOT]: new page on hotspot mode
+- [.IDPNL_MOUSEACTIONS] and
+.
+  [.IDPNL_EXEOPTIONS]: added information on moving the standalone program with mouse button one
+- [.IDPNL_LIMITATIONS]: removed information concerning problems when replacing
+  the XCenter Widget DLL
+
+.. ----------------------------------------
+.3 Version 1.03
+.. ----------------------------------------
+.an IDPNL_REVISION_103
+.
+_*New:*_
+.ul
+- the [=TITLE] now can handle more than four connection profiles.
+.at fc=red
+  Connection profiles read and stored with the [=TITLE] therefore are not anylonger
+  downwards compatible to those of the older application *WifiState*,
+  being part of some Wireless LAN driver packages.
+.at
+- the [=TITLE] executes DHCP configuration only if the TCP/IP interface does
+  not have the same IP address as after the last successful DHCP configuration.
+- the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
+- the tooltip text has been reworked and now also includes the System Service
+  Identifier (SSID) of the WLAN partner as well as the transfer rate
+- the DCHP request handling has been reworked, so that no DHCP request is being put
+  if the last requested address is still configured for the TCP/IP interface
+
+_*Fixed:*_
+.ul
+- the [.IDPNL_INSTALL_WIDGET installation scripts]
+  instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROFILE]: modified to reflect the new handling of connection profiles
+- [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
+- [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
+- [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
+- [.IDPNL_HOTSPOT]: Added information on detection of public Wireless LANs
+
+.. ----------------------------------------
+.3 Version 1.02
+.. ----------------------------------------
+.an IDPNL_REVISION_102
+.
+First public release
 
 .. ################
 .include trademarks.nld
