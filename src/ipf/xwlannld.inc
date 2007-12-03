@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.2 2007-12-02 23:48:12 cla Exp $
+.. $Id: xwlannld.inc,v 1.3 2007-12-03 00:02:19 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -365,7 +365,7 @@ de TCP/IP interface van het draadloze LAN apparaat:
   achter de draadloze LAN router geen onnodige kosten geeft, want
   deze verbinding is direct ‚‚nmalig nodig of verrekend tegen een vast tarief.
 - [=IDT_IDCHB_EXECSETUP]
-= selecteer deze optie om delen van de *TCP/IP LAN configuratie (setup.cmd)
+= selecteer deze optie om delen van de *TCP/IP LAN configuratie* (setup.cmd)
   uit te voeren, als er geen draadloze LAN verbinding is.
 .
   Dit zal de configuratie van TCP/IP interfaces en routes herstellen
@@ -674,7 +674,7 @@ bepaalt de volgende verbindingseigenschappen:
   Deze optie wordt genegeerd voor apparaten die ondersteund worden door het GenMac stuurprogramma,
   omdat Windows stuurprogramma's altijd een peer netwerk maken als die nog niet bestaat.
 - [=IDT_IDCHB_INCLUDEINSCAN]
-- selecteer deze optie als u wilt dat dit verbindingsprofiel opgenomen wordt in de
+= selecteer deze optie als u wilt dat dit verbindingsprofiel opgenomen wordt in de
   [.IDPNL_CONFIGURE_PROFILESCAN verbindingsscan]
 
 .. ----------------------------------------

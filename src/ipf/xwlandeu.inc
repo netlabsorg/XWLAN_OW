@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.169 2007-12-02 23:48:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.170 2007-12-03 00:02:18 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1225,7 +1225,7 @@ TCP/IP-Konfiguration via DHCP stattfindet.
 Wen Heimnetzwerke mit Wireless LAN-Zugangspunkten erweitert werden, tritt oft
 die Frage auf, wie man
 [.IDPNL_CONFIGURE_SWITCH zwischen kabeloser und kabelgebundener Verbindung
-zu demselben Ntzwerk umschalten] kann.
+zu demselben Netzwerk umschalten] kann.
 
 .. ----------------------------------------
 .3 Verwendung von VerschlÅsselung in Wireless LANs
