@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.187 2007-12-02 17:25:16 cla Exp $
+* $Id: client.c,v 1.188 2007-12-05 23:05:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -3053,8 +3053,8 @@ switch (ulCommandId)
             {
             WLanTerminateDhcpClient();
 
-            // make sure to attach LLA address
-            WLanUnconfigureStaticIpInterface( pcd->pd.ulIpInterface, FALSE);
+            // uncofigure interface
+            _unconfigureWifiInterface( pcd, FALSE, FALSE);
             }
       }
       break;
