@@ -9,7 +9,7 @@ EXTPROC CHECKPRG
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: required.cmd,v 1.2 2004-12-13 21:55:59 cla Exp $
+: $Id: required.cmd,v 1.3 2007-12-22 20:05:15 cla Exp $
 :
 : ===========================================================================
 :
@@ -23,8 +23,8 @@ EXTPROC CHECKPRG
 : License for more details.
 :
 : ***************************************************************************
-ENV:PATH  IPFC.EXE      IBM C Compiler
-ENV:PATH  DLGEDIT.EXE   Toolkit for OS/2 Warp
+ENV:PATH  ICC.EXE       IBM Visual Age Compiler
+ENV:PATH  DLGEDIT.EXE   Developers Toolkit for eComStation or OS/2
 ENV:PATH  IPFC.EXE      IPF Compiler
 ENV:PATH  ZIP.EXE       ZIP.EXE of Info-ZIP
 ENV:PATH  UNZIP.EXE     UNZIP.EXE of Info-ZIP
