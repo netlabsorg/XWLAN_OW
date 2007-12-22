@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.188 2007-12-05 23:05:27 cla Exp $
+* $Id: client.c,v 1.189 2007-12-22 20:07:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -1278,7 +1278,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle)
+static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle, BOOL fSaveSettings)
 
 {
          APIRET         rc = NO_ERROR;
@@ -1308,6 +1308,10 @@ do
                                 WPACLI_SUPPCTRL_SHOWWINDOW :
                                 WPACLI_SUPPCTRL_HIDEWINDOW);
 
+   // store current setting
+   if (fSaveSettings)
+      WriteProperties( &pcd->pd);
+
    } while (FALSE);
 
 return;
@@ -1315,7 +1319,7 @@ return;
 
 // --------------------------------------------------------------------------
 
-static VOID _setWpaSuplicantDebugControlData( PCLIENTDATA pcd)
+static VOID _setWpaSuplicantDebugControlData( PCLIENTDATA pcd, BOOL fSaveSettings)
 
 {
          APIRET         rc = NO_ERROR;
@@ -1349,6 +1353,10 @@ do
 
    // set WPA supplicant control data
    WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUPCONTROL, (ULONG) &wsc);
+
+   // store current setting
+   if (fSaveSettings)
+      WriteProperties( &pcd->pd);
 
    } while (FALSE);
 
@@ -1474,7 +1482,7 @@ do
       }
 
    // pass WPA debuglevel to driver
-   _setWpaSuplicantDebugControlData( pcd);
+   _setWpaSuplicantDebugControlData( pcd, FALSE);
 
    // write connection data to card
    rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
@@ -1486,7 +1494,7 @@ do
       break;
 
    // show WPA supplicant if necessary
-   _setWpaSuplicantVisible( pcd, FALSE);
+   _setWpaSuplicantVisible( pcd, FALSE, FALSE);
 
    // save BSSID if connected to an access point
    ScanStoreNetworkInformation( pcd->hfileDriver);
@@ -2602,10 +2610,10 @@ do
       _changeDisplayBitmaps( hwnd, pcd, &pdd.pd.sbfl);
 
    // make WPA supplicant visible
-   _setWpaSuplicantVisible( pcd, FALSE);
+   _setWpaSuplicantVisible( pcd, FALSE, TRUE);
 
    // set drivermode regarding the WPA debug level
-   _setWpaSuplicantDebugControlData( pcd);
+   _setWpaSuplicantDebugControlData( pcd, TRUE);
    
    } while (FALSE);
 
@@ -3007,7 +3015,7 @@ switch (ulCommandId)
       WriteProperties( &pcd->pd);
 
       // make WPA supplicant visible
-      _setWpaSuplicantVisible( pcd, FALSE);
+      _setWpaSuplicantVisible( pcd, FALSE, FALSE);
 
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -3191,7 +3199,7 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_WPASUPP_SHOW:
-      _setWpaSuplicantVisible( pcd, TRUE);
+      _setWpaSuplicantVisible( pcd, TRUE, TRUE);
       break;
 
    // ------------------------------------------------
@@ -3202,7 +3210,7 @@ switch (ulCommandId)
        WLanEnableRadio( pcd->hfileDriver, TRUE);
 
        // show WPA supplicant if necessary
-       _setWpaSuplicantVisible( pcd, FALSE);
+       _setWpaSuplicantVisible( pcd, FALSE, FALSE);
       break;
 
    // ------------------------------------------------
@@ -3217,7 +3225,7 @@ switch (ulCommandId)
       pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
 
       // set drivermode regarding the WPA debug level
-      _setWpaSuplicantDebugControlData( pcd);
+      _setWpaSuplicantDebugControlData( pcd, TRUE);
       break;      
 
    // ------------------------------------------------
@@ -3619,7 +3627,7 @@ do
    // handle double-Click with Ctrl-Alt-Shift keys pressed
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
-      _setWpaSuplicantVisible( pcd, TRUE);
+      _setWpaSuplicantVisible( pcd, TRUE, TRUE);
       break;
       }
 
