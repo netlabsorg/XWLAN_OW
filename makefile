@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.12 2006-11-12 22:05:36 cla Exp $
+# $Id: makefile,v 1.13 2007-12-22 20:16:41 cla Exp $
 #
 # ===========================================================================
 #
@@ -41,6 +41,9 @@ DOCMODULELIST=ipf
 
 INSTALLMODULELIST=$(GUIMODULELIST) $(DOCMODULELIST)
 
+# --- define directories to cleanup in main makefile
+DIRSTOCLEAN=compile debug release
+
 # --- default targets
 
 # - generic default target for building a module
@@ -58,7 +61,7 @@ VERBOSE:
 
 # - default target for normal operation
 
-DEFAULT: HELP
+default: help
 
 !endif
 
@@ -67,62 +70,62 @@ DEFAULT: HELP
 
 # NOTE: DOC must be build before GUI, as it generates header files
 
-ALL: DOC GUI VIO
+all: doc gui vio
 
-RUN:
+run:
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=RUN
 
-REL: DOC RELGUI RELVIO
+rel: doc relgui relvio
 
-LEVEL: LEVELGUI
+level: levelgui
 
-INSTALL: DIM
+install: dim
   @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL
 
-INSTREL: RELDIM
+instrel: reldim
   @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL NDEBUG=1
 
-GUI: DOC DIM
+gui: doc dim
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-VIO: DIM
+vio: dim
   @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-RELGUI: DOC RELDIM
+relgui: doc reldim
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-RELVIO: RELDIM
+relvio: reldim
   @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-DIM: LIB
+dim: lib
   @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-RELDIM: RELLIB
+reldim: rellib
   @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-LIB:
+lib:
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-RELLIB:
+rellib:
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-LEVELGUI: RELDIM
+levelgui: reldim
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=LEVEL
 
-DOC:
+doc:
   @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-VIEW: SHOW
+view: show
 
-SHOW:
+show:
   @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=VIEWINF
 
 
 
-HELP:
+help:
   @type bin\help.txt
 
-CLEAN:
+clean:
   @echo cleaning up directories ...
   @for %%a in ($(DIRSTOCLEAN)) do @bin\kd %%a
 
