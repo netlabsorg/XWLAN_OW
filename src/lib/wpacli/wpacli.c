@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.25 2007-12-27 19:32:17 cla Exp $
+* $Id: wpacli.c,v 1.26 2007-12-27 22:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -404,7 +404,7 @@ do
    stdata.PgmTitle      = pszTitle;
    stdata.PgmName       = szExecutable;
    stdata.PgmInputs     = pszParms;
-   stdata.InheritOpt    = SSF_INHERTOPT_SHELL;
+   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
    stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
    stdata.InitXPos      = 0; 
    stdata.InitYPos      = 0;
