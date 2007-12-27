@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.5 2007-12-03 00:21:15 cla Exp $
+.. $Id: xwlannld.inc,v 1.6 2007-12-27 19:31:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1797,19 +1797,13 @@ om te schakelen tussen bedrade en draadloze interfaces.
   het deactiveren en opnieuw configureren van de TCP/IP interface. Als u deze methodes
   door elkaar gaat gebruiken zal het heen en weer schakelen in veel gevallen niet werken.
 
-.. ----------------------------------------
-.2 Beperkingen
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-De huidige versie van [=TITLE] heeft de volgende beperkingen:
-.ul
-- Bij het gebruik van [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 versleuteling] in combinatie met
-  sommige draadloze LAN toegangspunten, kan zich een probleem voordoen als een bestaande
-  verbinding be‰indigd wordt en direct weer opgebouwd. In zo'n situatie laat [=TITLE]
-  nog steeds zien dat er naar de verbinding gezocht wordt en wordt de verbinding
-  automatisch opnieuw gelegd na 30 a 60 seconden. Het stoppen en starten van [=TITLE]
-  zal dit proces niet versnellen.
+.... ----------------------------------------
+...2 Beperkingen
+.... ----------------------------------------
+...an IDPNL_LIMITATIONS
+...
+..De huidige versie van [=TITLE] heeft de volgende beperkingen:
+...ul
 
 .. ################
 .include history.nld
@@ -1855,6 +1849,8 @@ _*New:*_
 
 _*Fixed:*_
 .ul
+- fixed an error in the WPA Supplicant that would delay the 
+  connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
 - the DHCP client deamon is now stopped when radio is turned

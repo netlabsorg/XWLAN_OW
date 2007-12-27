@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.15 2007-12-03 00:04:11 cla Exp $
+.. $Id: xwlanita.inc,v 1.16 2007-12-27 19:31:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1836,19 +1836,13 @@ Una volta eseguita questa modifica, baster… un doppio clic sull'elemento XCenter
   poi riconfigurando l'interfaccia TCP/IP. Se si usano contemporaneamente i due metodi,
   il passaggio tra i due tipi di connessione non sempre funziona.
 
-.. ----------------------------------------
-.2 Limitazioni
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-La versione corrente di [=TITLE] ha le limitazioni seguenti:
-.ul
-- utilizzando la [.IDPNL_CONFIGURE_SECURITY criptazione WPA/WPA2] con certi tipi di
-  punti di accesso LAN Wireless si possono verificare problemi se si termina una
-  connessione esistente e subito dopo la si ristabilisce.  In questi casi in [=TITLE]
-  la connessione appare come in corso di ricerca e perch‚ la connessione sia
-  automaticamente ristabilita possono passare da 30 a 60 secondi.  Spegnere e riavviare
-  [=TITLE] non riduce il tempo richiesto.
+.... ----------------------------------------
+...2 Limitazioni
+.... ----------------------------------------
+...an IDPNL_LIMITATIONS
+...
+..La versione corrente di [=TITLE] ha le limitazioni seguenti:
+...ul
 
 .. ################
 .include history.ita
@@ -1895,6 +1889,8 @@ _*New:*_
 
 _*Fixed:*_
 .ul
+- fixed an error in the WPA Supplicant that would delay the 
+  connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
 - the DHCP client deamon is now stopped when radio is turned

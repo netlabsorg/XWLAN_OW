@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.171 2007-12-03 00:04:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.172 2007-12-27 19:31:16 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1882,20 +1882,13 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
   TCP/IP-Schnittstelle. Wenn Sie die Methoden mischen, funktioniert
   das Wechselspiel nicht in allen FÑllen.
 
-.. ----------------------------------------
-.2 EinschÑnkungen
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
-.ul
-- Bei Verwendung von [.IDPNL_CONFIGURE_SECURITY WPA/WPA2-VerschlÅsselung]
-  kann es mit einigen Wireless LAN Zugangspunkten zu Problemen kommen, 
-  wenn man eine bestehende Verbindung beendet und sofort wieder aufbaut. 
-  In diesem Fall kann der [=TITLE] weiterhin anzeigen, dass die Verbindung 
-  gesucht wird, und nach 30 bis 60 Sekunden  sollte die Verbindung von selbst 
-  wieder aufgebaut werden. Ein Stoppen und Starten des [=TITLE] beschleunigt 
-  die Lîsung des Problems nicht.
+.... ----------------------------------------
+...2 EinschÑnkungen
+.... ----------------------------------------
+...an IDPNL_LIMITATIONS
+...
+..Die aktuelle Version des [=TITLE]s hat die folgenden EinschrÑnkungen:
+...ul
 
 .. ################
 .include history.deu
@@ -1941,6 +1934,8 @@ _*Neu:*_
 
 _*Behobene Fehler:*_
 .ul
+- Fehler im WPA Supplicant behoben, der bei Verwendung von bestimmten GenMac-Treibern
+  den Verbindungsaufbau zu Zugangspunkten (Access Points) erheblich verzîgerte
 - Fehlerbehebung fÅr Verbindungsprobleme zum Zugangspunkt (Access-Point) mittels
   GenPrism-Treiber, wenn keine VerschlÅsselung verwendet wurde.
 - Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und

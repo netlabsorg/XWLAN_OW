@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.49 2007-12-03 00:04:11 cla Exp $
+.. $Id: xwlansve.inc,v 1.50 2007-12-27 19:31:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1837,19 +1837,13 @@ att vÑxla mellan kabel och wireless interface.
   eller deaktivera och omkonfigurera TCP/IP interface. Om du mixar
   mellan metoderna, kommer vÑxling fram och tillbaka inte att fungera i alla fall..
 
-.. ----------------------------------------
-.2 BegrÑnsningar
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
-.ul
-- Vid anvÑndning av [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 kryptering] med vissa
-  Wireless LAN Accesspunkter, kan ett problem uppstÜ med att en existerande anslutning
-  avslutas och omedelbart ansluts pÜ nytt. I ett sÜdant fall kommer [=TITLE] fortfarande
-  att visa att en uppkoppling eftersîks och kommer att Üteretableras
-  automatiskt efter 30 till 6 sekunder. Att stoppa och starta [=TITLE] kommer
-  inte att snabba upp processen.
+.... ----------------------------------------
+...2 BegrÑnsningar
+.... ----------------------------------------
+...an IDPNL_LIMITATIONS
+...
+..Den aktuella versionen av [=TITLE] har fîljande begrÑnsningar:
+...ul
 
 .. ################
 .include history.sve
@@ -1897,6 +1891,8 @@ _*Nytt:*_
 _*ètgÑrdat:*_
 .ul
 .. TODO - remove this line after translation
+- fixed an error in the WPA Supplicant that would delay the 
+  connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
 - the DHCP client deamon is now stopped when radio is turned

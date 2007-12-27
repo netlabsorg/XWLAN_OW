@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.177 2007-12-03 00:04:11 cla Exp $
+.. $Id: xwlaneng.inc,v 1.178 2007-12-27 19:31:17 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1797,19 +1797,13 @@ will switch between cabled and wireless interface.
   deactivating and reconfiguring the TCP/IP interface. If you mix the methods,
   switching back and forth will not work in all cases.
 
-.. ----------------------------------------
-.2 Limitations
-.. ----------------------------------------
-.an IDPNL_LIMITATIONS
-.
-The current version of [=TITLE] has the following limitations:
-.ul
-- When using the [.IDPNL_CONFIGURE_SECURITY WPA/WPA2 encryption] with certain
-  Wireless LAN Access Points, a problem may occurr when an existing connection
-  is terminated and immediately reestablished. In such case the [=TITLE] still
-  displays that the connection is being searched for and it will be reestablished
-  automatically after 30 to 6 seconds. Stopping and starting the [=TITLE] will
-  not speed up this process.
+.... ----------------------------------------
+...2 Limitations
+.... ----------------------------------------
+...an IDPNL_LIMITATIONS
+...
+..The current version of [=TITLE] has the following limitations:
+...ul
 
 .. ################
 .include history.eng
@@ -1855,6 +1849,8 @@ _*New:*_
 
 _*Fixed:*_
 .ul
+- fixed an error in the WPA Supplicant that would delay the 
+  connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
 - the DHCP client deamon is now stopped when radio is turned
