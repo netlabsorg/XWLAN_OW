@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.24 2007-04-01 14:31:38 cla Exp $
+* $Id: wpacli.c,v 1.25 2007-12-27 19:32:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -494,6 +494,9 @@ do
    READINITVALUE( "Debug_WPASupplicant", fDebug);
    if (!fDebug)
       strcat( szParms, " -B"); // normally run supplicant in background
+
+   if (fDebug)
+      printf( "XWLAN.WPACLI: launch wpa supplicant with parms: %s\n", szParms);
 
    // start session
    rc = _launchSupplicant( szTitle, szParms, &pidWpaSuplicant);
