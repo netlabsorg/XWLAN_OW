@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.189 2007-12-22 20:07:19 cla Exp $
+* $Id: client.c,v 1.190 2007-12-27 23:16:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -2868,9 +2868,10 @@ else
 if (pcd->fWpaSupported)
    {
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
+
    rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
-   if (rc != NO_ERROR)
-      ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, fIsSupplicantVisible);
+   ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, (rc == NO_ERROR));
+
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_MSGDUMP));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_DEBUG));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_INFO));
