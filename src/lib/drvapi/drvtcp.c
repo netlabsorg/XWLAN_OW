@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.56 2007-12-02 17:19:44 cla Exp $
+* $Id: drvtcp.c,v 1.57 2007-12-27 23:13:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -296,6 +296,7 @@ static APIRET _killProcess( PSZ pszExeName, ULONG ulLoopWait)
          ULONG          ulIndex = 0;
          HPROCSTAT      hp = NULLHANDLE;
          PROCESSINFO    pi;
+         BOOL           fDebugShowCommands = FALSE;
 
 do
    {
@@ -304,6 +305,8 @@ do
        (!*pszExeName))
       break;
 
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
+
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc == NO_ERROR)
       {
@@ -311,7 +314,8 @@ do
       while (WtkQueryProcess( hp, pszExeName, ulIndex, &pi) == NO_ERROR)
          {
          rc = DosKillProcess( DKP_PROCESS, pi.pid);
-         printf( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
+         if (fDebugShowCommands)
+            printf( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
          ulIndex++;
          }
       rc = NO_ERROR;
