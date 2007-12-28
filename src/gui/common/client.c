@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.190 2007-12-27 23:16:02 cla Exp $
+* $Id: client.c,v 1.191 2007-12-28 09:40:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -2877,6 +2877,15 @@ if (pcd->fWpaSupported)
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_INFO));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_WARNING));
    SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_ERROR));
+
+   // don't dismiss menu for all menu items of suplicant submenu
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_SHOW);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_RECFG);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING);
+   NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR);
    }
 else
    // remove submenu for WPA supplicant if WPA not supported
@@ -3200,7 +3209,12 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_WPASUPP_SHOW:
+      // act as requested
       _setWpaSuplicantVisible( pcd, TRUE, TRUE);
+
+      // adjust checkmark on men item (menu is not dismissed)
+      SETMENUCHECKVALUE( pcd->hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
+
       break;
 
    // ------------------------------------------------
