@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.191 2007-12-28 09:40:59 cla Exp $
+* $Id: client.c,v 1.192 2007-12-28 09:49:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -2872,11 +2872,10 @@ if (pcd->fWpaSupported)
    rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
    ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, (rc == NO_ERROR));
 
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_MSGDUMP, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_MSGDUMP));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_DEBUG,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_DEBUG));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_INFO,    (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_INFO));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_WARNING, (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_WARNING));
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_DLEVEL_ERROR,   (pcd->pd.ulWpaSupplicantDebuglevel == SUPPLICANTDEBUGLEVEL_ERROR));
+   // check the menuid for the current message level
+   SETMENUCHECKVALUE( pcd->hwndMenu, 
+                      IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
+                      TRUE);
 
    // don't dismiss menu for all menu items of suplicant submenu
    NODISMISSMENUITEM( hwndMenu, IDMEN_WPASUPP_SHOW);
@@ -3236,8 +3235,18 @@ switch (ulCommandId)
    case IDMEN_WPASUPP_DLEVEL_WARNING:
    case IDMEN_WPASUPP_DLEVEL_ERROR:
 
+      // uncheck the current selected menuid
+      SETMENUCHECKVALUE( pcd->hwndMenu, 
+                         IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
+                         FALSE);
+
       // determine new debug level
       pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
+
+      // check the new menu item
+      SETMENUCHECKVALUE( pcd->hwndMenu, 
+                         IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
+                         TRUE);
 
       // set drivermode regarding the WPA debug level
       _setWpaSuplicantDebugControlData( pcd, TRUE);
