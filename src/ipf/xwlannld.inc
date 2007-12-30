@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.6 2007-12-27 19:31:17 cla Exp $
+.. $Id: xwlannld.inc,v 1.7 2007-12-30 18:55:28 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1849,6 +1849,8 @@ _*New:*_
 
 _*Fixed:*_
 .ul
+- fixed an error in the GenMac Driver Interface Module, sometimes reporting more
+  than 100% signal strength 
 - fixed an error in the WPA Supplicant that would delay the 
   connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.172 2007-12-27 19:31:16 cla Exp $
+.. $Id: xwlandeu.inc,v 1.173 2007-12-30 18:55:27 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1934,6 +1934,8 @@ _*Neu:*_
 
 _*Behobene Fehler:*_
 .ul
+- Fehler im GenMac Driver Interface Module behoben, der unter UmstÑnden 
+  mehr als 100% SignalstÑrke ermittelte
 - Fehler im WPA Supplicant behoben, der bei Verwendung von bestimmten GenMac-Treibern
   den Verbindungsaufbau zu Zugangspunkten (Access Points) erheblich verzîgerte
 - Fehlerbehebung fÅr Verbindungsprobleme zum Zugangspunkt (Access-Point) mittels

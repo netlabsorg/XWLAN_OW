@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.70 2007-03-31 19:22:12 cla Exp $
+* $Id: genmac.c,v 1.71 2007-12-30 18:55:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -456,7 +456,7 @@ static USHORT _getQualityFromLevel( LONG lSignalLevel)
 
 
 // Min/Max calculation with -95 dbm (minimum) to -35 dbm (maximum) 
-// s = -30 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
+// s = -35 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
 // s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 65  =  0   XWLAN   0%
 
 // adjust signal value to positive - make sure to keep lower/upper boundary
@@ -467,14 +467,8 @@ if (lQuality > -GENMAC_MINLEVEL) lQuality = -GENMAC_MINLEVEL;
 // adjust to XWLAN signal value
 usQuality = lQuality  * WLAN_QUAL_MAXLEVEL / (GENMAC_MAXLEVEL - GENMAC_MINLEVEL);
 
-#if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
-{
-printf( "XWLAN.GENMAC level %ld dBm +95=%u (%u%%)\n",
-        lSignalLevel,
-        (ULONG) usQuality, 
-        (ULONG) usQuality * 100 / WLAN_QUAL_MAXLEVEL);
-}
-#endif
+// make sure we don't exceed maximum value
+usQuality = MIN( usQuality, WLAN_QUAL_MAXLEVEL);
 
 return usQuality;
 }
@@ -860,6 +854,16 @@ do
    if (rc != NO_ERROR)
       break;
    psd->usQuality = _getQualityFromLevel( lSignalLevel);
+
+#if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
+{
+printf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)\n",
+        lSignalLevel,
+        -GENMAC_MINLEVEL,
+        (ULONG) psd->usQuality, 
+        (ULONG) psd->usQuality * 100 / WLAN_QUAL_MAXLEVEL);
+}
+#endif
 
    // get link speed
    rc = OIDGET( hfileDriver, OID_GEN_LINK_SPEED, ulLinkSpeed);
@@ -1298,13 +1302,24 @@ do
 
       memcpy( psi->achBSSID, pbe->MacAddress, sizeof( psi->achBSSID));
 
-      psi-> ulStationType = pbe->InfrastructureMode;
-      psi->ulNetworkType  = pbe->NetworkTypeInUse;
-      psi->ulChannel      = DimHlpGetChannel( pbe->Configuration.DSConfig);
-      psi->fPrivacy       = pbe->Privacy;
+      psi->ulStationType = pbe->InfrastructureMode;
+      psi->ulNetworkType = pbe->NetworkTypeInUse;
+      psi->ulChannel     = DimHlpGetChannel( pbe->Configuration.DSConfig);
+      psi->fPrivacy      = pbe->Privacy;
+      memcpy( psi->chMacAddress, pbe->MacAddress, sizeof( psi->chMacAddress));
+
       psi->ulQuality     = _getQualityFromLevel( pbe->Rssi);
 
-      memcpy( psi->chMacAddress, pbe->MacAddress, sizeof( psi->chMacAddress));
+#if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
+{
+printf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)\n",
+        psi->szSSID,
+        pbe->Rssi,
+        -GENMAC_MINLEVEL,
+        (ULONG) psi->ulQuality, 
+        (ULONG) psi->ulQuality * 100 / WLAN_QUAL_MAXLEVEL);
+}
+#endif
 
       // count up
       ulItemsCopied++;
