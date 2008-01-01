@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.193 2008-01-01 22:48:51 cla Exp $
+* $Id: client.c,v 1.194 2008-01-01 23:49:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -1296,14 +1296,10 @@ do
    // in toggle mode determine new visibility status
    if (fToggle)
       {
-#if TOGGLE_DETERMINECURRENTVISIBILITY
       rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
       if (rc != NO_ERROR)
          break;
       pcd->pd.fWpaSupplicantVisible = !fIsSupplicantVisible;
-#else
-      pcd->pd.fWpaSupplicantVisible = !pcd->pd.fWpaSupplicantVisible;
-#endif
       }
 
    // set current or toggled visibility status
@@ -2868,9 +2864,8 @@ else
 // maintain WPA supplicant menu
 if (pcd->fWpaSupported)
    {
-   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
-
    rc = WpaCtlIsSupplicantVisible( &fIsSupplicantVisible);
+   SETMENUCHECKVALUE( hwndMenu, IDMEN_WPASUPP_SHOW, ((rc == NO_ERROR) && (fIsSupplicantVisible)));
    ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, (rc == NO_ERROR));
 
    // check the menuid for the current message level
