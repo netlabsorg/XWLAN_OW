@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.192 2007-12-28 09:49:29 cla Exp $
+* $Id: client.c,v 1.193 2008-01-01 22:48:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -607,6 +607,9 @@ do
          // write gateway name to hosts file
          if (pcd->pd.fTCPIPSetGatewayName)
             WLanSetGatewayName( pcd->pd.szTCPIPGatewayName);
+
+         // save BSSID if connected to an access point
+         ScanStoreNetworkInformation( pcd->hfileDriver);
          break;
 
       case SCRIPT_ACTION_DISCONNECT:
@@ -1496,8 +1499,6 @@ do
    // show WPA supplicant if necessary
    _setWpaSuplicantVisible( pcd, FALSE, FALSE);
 
-   // save BSSID if connected to an access point
-   ScanStoreNetworkInformation( pcd->hfileDriver);
 
    // store current encryption settings in client data
    if (pcd->fWepSupported)
