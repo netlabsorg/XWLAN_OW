@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: scandlg.c,v 1.25 2007-04-02 23:09:31 cla Exp $
+* $Id: scandlg.c,v 1.26 2008-01-01 22:48:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -1317,14 +1317,14 @@ do
    DosSleep( 300);
 
    // get connection info
-   rc = WLanGetSSIDInfo( hfileDriver, &sid );
+   rc = WLanGetSSIDInfo( hfileDriver, &sid);
    if (rc != NO_ERROR)
+      break;
+   if (!strlen( sid.szSSID))
       break;
 
    // a connection must be established
    if (sid.usStatus != WLAN_STATUS_CONNECTEDESS)
-      break;
-   if (!strlen( sid.szSSID))
       break;
 
    // determine literal of MAC address
