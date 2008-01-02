@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.179 2007-12-30 18:55:28 cla Exp $
+.. $Id: xwlaneng.inc,v 1.180 2008-01-02 01:03:10 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1072,7 +1072,7 @@ context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widg
 = select this option, if the window of the [=TITLE] is to stay on top of all others,
   so that it is not hidden by any other window
 - [=IDT_IDMEN_HIDETLENTRY]
-= select this option, if the entry of the [=TITLE] is to be hidden witin the window list
+= select this option, if the entry of the [=TITLE] is to be hidden within the window list
 - [=IDT_IDMEN_LARGESIZE]
 = select this option, if the window of the [=TITLE] is to be displayed in larger size
 
