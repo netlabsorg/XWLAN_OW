@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.c,v 1.6 2007-04-01 14:36:02 cla Exp $
+* $Id: wpactrl.c,v 1.7 2008-01-02 00:33:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,7 +66,8 @@ APIRET WpaCtlShowSupplicantWindow( ULONG ulAction)
 
          ULONG          ulEntryAction;
          UCHAR          uchNewVisibility;
-         ULONG          ulWindowCommand;
+         ULONG          ulSetPosCommand;
+         BOOL           fShowWindow;
 
 do
    {
@@ -112,27 +113,37 @@ do
                             WPACLI_SUPPCTRL_SHOWWINDOW;
          else
             ulEntryAction = ulAction;
+
          switch (ulEntryAction)
             {
             case WPACLI_SUPPCTRL_SHOWWINDOW:
                swcntrl.uchVisibility = SWL_VISIBLE;
-               ulWindowCommand       = SC_RESTORE;
+               ulSetPosCommand       = SWP_RESTORE;
+               fShowWindow           = TRUE;
                break;
 
             case WPACLI_SUPPCTRL_HIDEWINDOW:
                swcntrl.uchVisibility = SWL_INVISIBLE;
-               ulWindowCommand       = SC_MINIMIZE;
+               ulSetPosCommand       = SWP_HIDE;
+               fShowWindow           = FALSE;
                break;
 
             } // switch (ulEntryAction)
 
          // perform action on this instance
          WinChangeSwitchEntry( hswitch, &swcntrl);
-         WinPostMsg( swcntrl.hwnd, WM_SYSCOMMAND, MPFROMLONG( ulWindowCommand), 0);
-         if (swcntrl.uchVisibility == SWL_VISIBLE)
+         WinSetWindowPos( swcntrl.hwnd, HWND_BOTTOM, 0, 0, 0, 0, ulSetPosCommand);
+         WinShowWindow( swcntrl.hwnd, fShowWindow);
+
+         // perform additional action
+         switch (ulEntryAction)
             {
-            WinSwitchToProgram( hswitch);
-            WinShowWindow( swcntrl.hwnd, TRUE);
+            case WPACLI_SUPPCTRL_SHOWWINDOW:
+               WinSwitchToProgram( hswitch);
+               break;
+
+            case WPACLI_SUPPCTRL_HIDEWINDOW:
+               break;
             }
 
          } while (FALSE);
