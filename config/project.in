@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.11 2008-01-03 16:59:23 cla Exp $
+# $Id: project.in,v 1.12 2008-01-03 17:53:23 cla Exp $
 #
 # ===========================================================================
 #
@@ -39,7 +39,19 @@ PATH=$(BASEDIR)\bin;$(PATH)
 .SUFFIXES: .rch
 
 # --- extend include path
-!ifndef PROJECT_INCLUDE_EXTENDED
+
+# extend include path in 1st call of sub makefiles
+# not in recursive calls
+!ifndef CALLED
+EXTEND_INCLUDE=YES
+!endif
+
+# never extend include path for main makefile
+!if "$(BASEDIR)" == "."
+EXTEND_INCLUDE=NO
+!endif
+
+!if "$(EXTEND_INCLUDE)" == "YES" 
 INCLUDE=$(BASEDIR)\config;$(INCLUDE)
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\gui\common
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\drvapi
@@ -47,9 +59,7 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dim
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\nls\common;
-PROJECT_INCLUDE_EXTENDED=1
 !endif
-
 
 # --- check for required programs
 !if [@required]
