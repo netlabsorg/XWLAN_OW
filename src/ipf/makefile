@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.10 2007-03-09 20:39:05 cla Exp $
+# $Id: makefile,v 1.11 2008-01-03 17:54:26 cla Exp $
 #
 # ===========================================================================
 #
@@ -37,6 +37,7 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 !endif
 
 INCLUDEDFILES=\
+$(CFGHEADER) \
 *$(NLS).inc \
 title.inc \
 common\*.$(NLS) \
@@ -136,6 +137,11 @@ BUILD: $(TARGET)
 CLEAN:
    @echo cleaning up files ...
    -@for %%a in ($(FILESTOCLEAN)) do @del %%a /N >NUL 2>&1
+    @echo $(ENDMSG)
+
+!include $(BASEDIR)\config\common.in
+
+# --- buld hep and inf files
 
 $(CMPDIR)\$(STEM)$(NLS).hlp: $(STEM)h$(NLS).txt $(INCLUDEDFILES)
    htext /N /H /RCH $(STEM)h$(NLS).txt $(CMPDIR)\$(STEM)h$(NLS).ipf $(TARGET) $(CMPDIR)\$(STEM)ipf.rch
