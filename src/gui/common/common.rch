@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.rch,v 1.40 2007-04-03 23:14:46 cla Exp $
+* $Id: common.rch,v 1.41 2008-01-03 13:48:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,6 +95,7 @@
 #define IDMEN_WPASUPP_DLEVEL_INFO      0x1056
 #define IDMEN_WPASUPP_DLEVEL_WARNING   0x1057
 #define IDMEN_WPASUPP_DLEVEL_ERROR     0x1058
+#define IDMEN_WPASUPP_DISMISS          0x1059
 
 #define IDMEN_SELECTDEVICE             0x1060
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.80 2007-12-02 23:44:15 cla Exp $
+* $Id: commondeu.rch,v 1.81 2008-01-03 13:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -265,6 +265,8 @@
 #define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnungen (leise)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fehler (sehr leise)"
+//
+#define IDT_IDMEN_WPASUPP_DISMISS           "Dieses MenÅ ~beenden"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN Einheit"
 

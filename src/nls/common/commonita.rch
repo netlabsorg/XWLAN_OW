@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.12 2007-12-02 23:44:15 cla Exp $
+* $Id: commonita.rch,v 1.13 2008-01-03 13:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -268,6 +268,8 @@
 #define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
+//
+#define IDT_IDMEN_WPASUPP_DISMISS           "~Dismiss this menu"
 
 #define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WLAN"
 

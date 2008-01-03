@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.men,v 1.19 2007-04-03 23:14:46 cla Exp $
+* $Id: common.men,v 1.20 2008-01-03 13:48:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,6 +70,8 @@ BEGIN
         MENUITEM IDT_IDMEN_WPASUPP_DLEVEL_WARNING,   IDMEN_WPASUPP_DLEVEL_WARNING
         MENUITEM IDT_IDMEN_WPASUPP_DLEVEL_ERROR,     IDMEN_WPASUPP_DLEVEL_ERROR
       END
+      MENUSEPARATOR
+      MENUITEM IDT_IDMEN_WPASUPP_DISMISS,            IDMEN_WPASUPP_DISMISS
     END
     SUBMENU  IDT_IDMEN_SELECTDEVICE,  IDMEN_SELECTDEVICE
     BEGIN

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.7 2007-12-02 23:44:15 cla Exp $
+* $Id: commonnld.rch,v 1.8 2008-01-03 13:48:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -263,6 +263,8 @@
 #define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Informatie (normaal)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Waarschuwingen (stil)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fouten (erg stil)"
+//
+#define IDT_IDMEN_WPASUPP_DISMISS           "Sluit ~dit menu"
 
 #define IDT_IDMEN_SELECTDEVICE              "~WLAN apparaat"
 
