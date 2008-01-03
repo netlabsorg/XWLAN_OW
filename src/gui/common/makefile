@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.11 2005-11-27 01:44:41 cla Exp $
+# $Id: makefile,v 1.12 2008-01-03 16:59:23 cla Exp $
 #
 # ===========================================================================
 #
@@ -53,9 +53,6 @@ DESCRIPTION=Wireless LAN Monitor GUI library makefile
 !endif
 !endif
 
-# --- extend include path for NLS
-INCLUDE=$(BASEDIR)\src\nls\common;$(INCLUDE)
-
 # --- some file definitions for this makefile
 
 DEPENDFILE=$(CMPDIR)\$(STEM).dep
@@ -68,7 +65,7 @@ FILESTOCLEAN= \
 
 # --- general pseudo targets
 
-all: $(IPFHDR) lib pmprintf
+all: $(CFGHEADER) $(IPFHDR) lib pmprintf
    @echo $(ENDMSG)
 
 lib: $(BINDIR)\$(STEM).lst

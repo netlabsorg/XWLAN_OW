@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.18 2008-01-03 15:19:17 cla Exp $
+# $Id: makefile,v 1.19 2008-01-03 16:59:23 cla Exp $
 #
 # ===========================================================================
 #
@@ -66,9 +66,6 @@ DESCRIPTION=Wireless LAN Monitor utility makefile
 !if [@echo $(STARTMSG)]
 !endif
 !endif
-
-# --- extend include path for NLS
-INCLUDE=$(BASEDIR)\src\nls\common;$(INCLUDE)
 
 # --- definitions to create a copy from NLS rch file
 !ifndef NLS
