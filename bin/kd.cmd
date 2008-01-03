@@ -15,7 +15,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: kd.cmd,v 1.1 2004-06-21 20:39:15 warped Exp $
+* $Id: kd.cmd,v 1.2 2008-01-03 15:21:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,7 +92,7 @@
        END;
        IF (Dir.0 \= 1) THEN
        DO
-          SAY 'Warning: cannot find' Dir;
+          /* SAY 'Warning: cannot find' Dir; */
           LEAVE;
        END;
        Dir = Dir.1;
