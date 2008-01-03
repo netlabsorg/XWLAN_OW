@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.17 2007-04-10 22:46:29 cla Exp $
+# $Id: makefile,v 1.18 2008-01-03 15:19:17 cla Exp $
 #
 # ===========================================================================
 #
@@ -70,6 +70,19 @@ DESCRIPTION=Wireless LAN Monitor utility makefile
 # --- extend include path for NLS
 INCLUDE=$(BASEDIR)\src\nls\common;$(INCLUDE)
 
+# --- definitions to create a copy from NLS rch file
+!ifndef NLS
+NLSSRCFILE=$(BASEDIR)\src\nls\common\commoneng.rch
+!else
+NLSSRCFILE=$(BASEDIR)\src\nls\common\common$(NLS).rch
+!endif
+
+NLSFILE=$(CMPDIR)\commonnls.rch
+
+# keep the dependency scanner happy - make sure the file exists
+!if [@if not exist $(NLSFILE) type NUL > $(NLSFILE)]
+!endif
+
 # --- some file definitions for this makefile
 
 DEPENDFILE=$(CMPDIR)\wlanstat.dep
@@ -81,7 +94,9 @@ FILESTOCLEAN=$(DEPENDFILE) \
  $(BINDIR)\$(STEM).map \
  $(CMPDIR)\$(STEM).res \
  $(CMPDIR)\$(SHORTSTEM)*.res \
- $(BINDIR)\resource.obj
+ $(BINDIR)\resource.obj \
+ $(NLSFILE)
+
 
 # --- general pseudo targets
 
@@ -128,17 +143,6 @@ dep:
 !include $(DEPENDFILE)
 
 !include $(LIBDEPENDFILE)
-
-# -----------------------------------------------------------
-
-# --- create copy from NLS rch file
-!ifndef NLS
-NLSSRCFILE=$(BASEDIR)\src\nls\common\commoneng.rch
-!else
-NLSSRCFILE=$(BASEDIR)\src\nls\common\common$(NLS).rch
-!endif
-
-NLSFILE=$(CMPDIR)\commonnls.rch
 
 
 !ifndef NLS
