@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.7 2006-09-24 14:57:57 cla Exp $
+# $Id: common.in,v 1.8 2008-01-03 18:27:23 cla Exp $
 #
 # ===========================================================================
 #
@@ -20,6 +20,18 @@
 # License for more details.
 #
 # ***************************************************************************
+
+
+CFGSRC=$(BASEDIR)\config\config.in
+CFGHEADER=$(CMPDIR)\project.h
+CFGCMD=$(CMPDIR)\project.cmd
+
+$(CFGHEADER): $(CFGSRC)
+   @makeconf $(CFGSRC) $(CFGHEADER)
+   @makeconf $(CFGSRC) $(CFGCMD)
+
+# ----------------------------------------
+
 
 $(IPFHDR):
      @cd $(BASEDIR)\src\ipf

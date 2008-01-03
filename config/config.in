@@ -1,0 +1,63 @@
+# ***************************** Module Header *******************************
+#
+# Module Name: config.in
+#
+# Wireless LAN Monitor global makefile configuration file
+#
+# Copyright (c) WLan Project 2003
+#
+# $Id: config.in,v 1.1 2008-01-03 18:27:23 cla Exp $
+#
+# ===========================================================================
+#
+# This file is part of the WLan Project and is free software.  You can
+# redistribute it and/or modify it under the terms of the GNU Library General
+# Public License as published by the Free Software Foundation, in version 2
+# as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+# This library is distributed in the hope that it will be useful, but WITHOUT
+# ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+# FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+# License for more details.
+#
+# ***************************************************************************
+
+FILESTEM=xwlan
+PROGSTEM=XWLan
+PROGNAME=Wireless LAN Monitor
+VERSION_MAJOR=3
+VERSION_MINOR=10rc2
+VERSIONLIT=V3.10rc2
+REVISION=0
+PATCH=0
+
+AUTHOR=Christian Langanke
+YEARS=2003-2008
+PROJECT=Netlabs WLan Project
+HOMEPAGE=http://wlan.netlabs.org
+
+# details on the runtime DLL required by WPA supplicant
+# URL is included in src\ipf\*.inc, panel IDPNL_PREREQUISITES
+# DLL basename without extension
+__WPA_REQUIRED_LIBC_DLLNAME__=libc05
+
+# library version
+__WPA_REQUIRED_LIBC_VERSION__=V0.5.1
+
+# minimum eComStation coming with this DLL installed
+__WPA_REQUIRED_LIBC_ECSINST__=V1.2
+# gcc compiler version mathing this runtime
+__WPA_REQUIRED_LIBC_GCCVER__=3.2.2 Beta 4
+
+# state minimum genmac version for WPA support
+__WPA_GENMAC_MINVERSION__=0x00020000
+__WPA_GENMAC_MINVERSION_LIT__=V2.00
+
+# translate some symbols to other names
+# being used in the source
+__PROGNAME__=$(PROGNAME)
+__PROGSTEM__=$(PROGSTEM)
+__VERSION__=$(VERSIONLIT)
+__AUTHORS__=$(AUTHOR)
+__PROJECT__=$(PROJECT)
+__YEARS__=$(YEARS)
+
