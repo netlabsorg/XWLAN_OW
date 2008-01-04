@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.8 2008-01-03 18:27:23 cla Exp $
+# $Id: common.in,v 1.9 2008-01-04 01:53:17 cla Exp $
 #
 # ===========================================================================
 #
@@ -28,6 +28,8 @@ CFGCMD=$(CMPDIR)\project.cmd
 
 $(CFGHEADER): $(CFGSRC)
    @makeconf $(CFGSRC) $(CFGHEADER)
+
+$(CFGCMD): $(CFGSRC)
    @makeconf $(CFGSRC) $(CFGCMD)
 
 # ----------------------------------------
