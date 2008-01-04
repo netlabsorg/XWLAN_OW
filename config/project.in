@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.12 2008-01-03 17:53:23 cla Exp $
+# $Id: project.in,v 1.13 2008-01-04 00:06:04 cla Exp $
 #
 # ===========================================================================
 #
@@ -33,6 +33,14 @@ ENDMSG=***** $(DESCRIPTION) ends $(TO_ERR)
 # --- extend path for executables to make helper programs available
 
 PATH=$(BASEDIR)\bin;$(PATH)
+
+# --- check for required programs
+!if [@required]
+!error in project.in: error
+!endif
+
+# --- include project config
+!include $(BASEDIR)\config\config.in
 
 # --- extend suffix list
 
@@ -60,14 +68,6 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\nls\common;
 !endif
-
-# --- check for required programs
-!if [@required]
-!error in project.in: error
-!endif
-
-# --- define other languages than english
-NLSSUPPORTED=deu sve ita nld
 
 # --- define files provided by separate makefiles
 

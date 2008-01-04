@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config.in,v 1.1 2008-01-03 18:27:23 cla Exp $
+# $Id: config.in,v 1.2 2008-01-04 00:06:04 cla Exp $
 #
 # ===========================================================================
 #
@@ -21,19 +21,26 @@
 #
 # ***************************************************************************
 
-FILESTEM=xwlan
-PROGSTEM=XWLan
-PROGNAME=Wireless LAN Monitor
+# --- version information
 VERSION_MAJOR=3
 VERSION_MINOR=10rc2
 VERSIONLIT=V3.10rc2
 REVISION=0
 PATCH=0
-
-AUTHOR=Christian Langanke
 YEARS=2003-2008
+
+# --- other program related definitions
+FILESTEM=xwlan
+PROGSTEM=XWLan
+PROGNAME=Wireless LAN Monitor
+AUTHOR=Christian Langanke
 PROJECT=Netlabs WLan Project
 HOMEPAGE=http://wlan.netlabs.org
+
+# --- define supported languages other than english
+NLSSUPPORTED=deu sve ita nld
+
+# --- definitions for GenMac Driver Interface Module
 
 # details on the runtime DLL required by WPA supplicant
 # URL is included in src\ipf\*.inc, panel IDPNL_PREREQUISITES
@@ -52,8 +59,7 @@ __WPA_REQUIRED_LIBC_GCCVER__=3.2.2 Beta 4
 __WPA_GENMAC_MINVERSION__=0x00020000
 __WPA_GENMAC_MINVERSION_LIT__=V2.00
 
-# translate some symbols to other names
-# being used in the source
+# --- translate some symbols to other names, being used in some C source
 __PROGNAME__=$(PROGNAME)
 __PROGSTEM__=$(PROGSTEM)
 __VERSION__=$(VERSIONLIT)
