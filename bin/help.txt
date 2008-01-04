@@ -21,6 +21,7 @@ available pseudotargets in main makefile:
   nmake rel     - build release (like: nmake all NDEBUG=1)
   nmake run     - run GUI standalone executables
   nmake level   - display BLDLEVEL of all release modules
-  nmake install - builds gui modules and helpfiles, installing them into
-                  directory pointed to by environment variable XWP_PLUGINPATH
-                  (must be set before executing nmake)
+  nmake install - builds gui modules and helpfiles, installs them to plugin
+                  path (set environment variable XWP_PLUGINPATH)
+  nmake nls     - pack NLS files to zip files
+                  (set environment variable XWLAN_BUILD_NLSTARGETDIR)

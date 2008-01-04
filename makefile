@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.14 2008-01-03 14:17:21 cla Exp $
+# $Id: makefile,v 1.15 2008-01-04 01:58:23 cla Exp $
 #
 # ===========================================================================
 #
@@ -122,15 +122,6 @@ show:
   @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=VIEWINF
 
 
-nls:
-!ifndef  XWLAN_BUILD_NLSTARGETDIR
-  @echo error: XWLAN_BUILD_NLSTARGETDIR must be set to execute this target.
-!else
-  @echo creating NLS files ...
-  @for %%a in ($(NLSSUPPORTED)) do @zip -q $(XWLAN_BUILD_NLSTARGETDIR)\xwlan_%%a.zip src\nls\common\*%%a* src\ipf\*%%a*
-  @echo Done.
-!endif
-
 help:
   @type bin\help.txt
 
@@ -138,4 +129,16 @@ clean:
   @echo cleaning up directories ...
   @for %%a in ($(DIRSTOCLEAN)) do @bin\kd %%a
   @echo Done.
+
+
+!include $(BASEDIR)\config\common.in
+
+nls: $(CFGCMD) $(CFGHEADER)
+!ifndef  XWLAN_BUILD_NLSTARGETDIR
+  @echo error: XWLAN_BUILD_NLSTARGETDIR must be set to execute this target.
+!else
+  @echo creating NLS pack files ...
+  @call packnls
+  @echo Done.
+!endif
 
