@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.9 2008-01-04 01:53:17 cla Exp $
+# $Id: common.in,v 1.10 2008-01-04 02:07:53 cla Exp $
 #
 # ===========================================================================
 #
@@ -25,12 +25,16 @@
 CFGSRC=$(BASEDIR)\config\config.in
 CFGHEADER=$(CMPDIR)\project.h
 CFGCMD=$(CMPDIR)\project.cmd
+CFGDIZ=$(CMPDIR)\file_id.diz
 
 $(CFGHEADER): $(CFGSRC)
    @makeconf $(CFGSRC) $(CFGHEADER)
 
 $(CFGCMD): $(CFGSRC)
    @makeconf $(CFGSRC) $(CFGCMD)
+
+$(CFGDIZ): $(CFGSRC)
+   @makeconf $(CFGSRC) $(BASEDIR)\src\diz\file_id.diz $(CFGDIZ)
 
 # ----------------------------------------
 

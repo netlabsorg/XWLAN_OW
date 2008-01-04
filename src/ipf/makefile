@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.11 2008-01-03 17:54:26 cla Exp $
+# $Id: makefile,v 1.12 2008-01-04 02:07:53 cla Exp $
 #
 # ===========================================================================
 #
@@ -38,6 +38,7 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 
 INCLUDEDFILES=\
 $(CFGHEADER) \
+$(CFGDIZ) \
 *$(NLS).inc \
 title.inc \
 common\*.$(NLS) \
@@ -48,6 +49,7 @@ common\*.$(NLS) \
 # --- definitions for this makefile
 
 FILESTOCLEAN= \
+ $(CMPDIR)\file_id.diz\
  $(CMPDIR)\$(STEM)*.ipf\
  $(CMPDIR)\$(STEM)*.hlp\
  $(CMPDIR)\$(STEM)*.inf\
@@ -72,7 +74,7 @@ PANEL=Wireless
 !endif
 
 # --- extend include path for bitmaps etc
-INCLUDE=common;..\nls\common;..\diz;..\gui\common\bmp;..\ship\xcenter\xwlan\script\samples;$(INCLUDE)
+INCLUDE=common;..\nls\common;..\gui\common\bmp;..\ship\xcenter\xwlan\script\samples;$(INCLUDE)
 
 # --- generic pseudotargets
 
