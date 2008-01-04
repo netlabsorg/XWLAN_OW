@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config.in,v 1.2 2008-01-04 00:06:04 cla Exp $
+# $Id: config.in,v 1.3 2008-01-04 01:54:15 cla Exp $
 #
 # ===========================================================================
 #
@@ -66,4 +66,20 @@ __VERSION__=$(VERSIONLIT)
 __AUTHORS__=$(AUTHOR)
 __PROJECT__=$(PROJECT)
 __YEARS__=$(YEARS)
+
+# =========================================================================
+
+# --- file definitions for creating the NLS pack
+NLS_SOURCEFILES= \
+src\ipf\xwlanieng.txt            \
+src\ipf\xwlaneng.inc             \
+src\nls\common\commoneng.rch     \
+src\ipf\common\*.eng
+
+NLS_INCLUDEFILES= \
+compile\project.h                \
+src\gui\common\bmp\*.bmp         \
+src\diz\file_id.diz              \
+src\ipf\title.inc                \
+src\ship\xcenter\xwlan\script\samples\*.cmd
 
