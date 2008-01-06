@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.180 2008-01-02 01:03:10 cla Exp $
+.. $Id: xwlaneng.inc,v 1.181 2008-01-06 13:58:50 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1842,7 +1842,7 @@ _*New:*_
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
   to allow addition of the Wireless LAN router to the %ETC%\hosts file,
   so that it can always be reached unter the same name.
-- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
+- renamed and reworked dialog [.IDPNL_PROFILE], now a connection profile
   can be selected from within this dialog.
 - extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be 
   closed with the Escape key
