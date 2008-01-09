@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.57 2007-12-27 23:13:04 cla Exp $
+* $Id: drvtcp.c,v 1.58 2008-01-09 20:59:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -1638,7 +1638,9 @@ do
          {
          // set LLA address for available interfaces
          // if not configured
-         _setLLAAddress( i);
+         // --- disabled for WXLAN 3.10 GA as it would make the
+         //     LLA addresses being set on LOAD of the widget DLL already
+         // _setLLAAddress( i);
          }
       else
          {
