@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.26 2007-12-27 22:35:38 cla Exp $
+* $Id: wpacli.c,v 1.27 2008-01-12 22:06:27 cla Exp $
 *
 * ===========================================================================
 *
@@ -538,6 +538,15 @@ return rc;
      break;                                        \
      }                                             \
 
+#define CHECKREPLY2(v1,v2)                              \
+  if ((stricmp( szReply,v1)) && (stricmp( szReply,v2))) \
+     {                                                  \
+     if (fDebug)                                        \
+        printf( "XWLAN.WPACLI: break on error\n")     ; \
+     rc = ERROR_GEN_FAILURE;                            \
+     break;                                             \
+     }                                                  \
+
 
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
 {
@@ -611,7 +620,7 @@ do
       rc = NO_ERROR;
       sprintf( szCheckReply, "\"%s\"", szSSID);
       EXECUTECOMMAND( "GET_NETWORK 0 ssid", 0);         CHECKREPLY( szCheckReply);
-      EXECUTECOMMAND( "GET_NETWORK 0 proto", 0);        CHECKREPLY( pszProto);
+      EXECUTECOMMAND( "GET_NETWORK 0 proto", 0);        CHECKREPLY2( pszProto, "RSN");
       EXECUTECOMMAND( "GET_NETWORK 0 pairwise", 0);     CHECKREPLY( pszPairWise);
       EXECUTECOMMAND( "GET_NETWORK 0 group", 0);        CHECKREPLY( pszGroup);
       EXECUTECOMMAND( "GET_NETWORK 0 key_mgmt", 0);     CHECKREPLY( pszKeyManagement);
