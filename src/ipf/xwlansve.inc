@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.53 2008-01-12 23:22:14 cla Exp $
+.. $Id: xwlansve.inc,v 1.54 2008-01-12 23:48:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -396,6 +396,12 @@ hos Wireless LAN device:
 - [=IDT_IDTXT_GATEWAYNAME]
 = ange namnet som anv„nds f”r att l„gga till TCP/IP adressen hos Wireless
   LAN routern till %ETC%\hosts filen
+  apre il menu contestuale
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDCHB_SETLLAADDRESS]
+= select this option to set an LLA Address (169.254/16) for the TCP/IP
+  interface of the wireless network interface, when a Wireless LAN connection
+  is disconnected from.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

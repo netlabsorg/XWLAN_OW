@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.18 2008-01-12 21:03:11 cla Exp $
+.. $Id: xwlanita.inc,v 1.19 2008-01-12 23:48:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -403,6 +403,10 @@ TCP/IP del dispositivo LAN Wireless:
 - [=IDT_IDTXT_GATEWAYNAME]
 = enter the name that is used to add the TCP/IP address of the Wireless
   LAN router to the %ETC%\hosts file
+- [=IDT_IDCHB_SETLLAADDRESS]
+= select this option to set an LLA Address (169.254/16) for the TCP/IP
+  interface of the wireless network interface, when a Wireless LAN connection
+  is disconnected from.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

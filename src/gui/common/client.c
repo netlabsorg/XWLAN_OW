@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.195 2008-01-03 13:31:18 cla Exp $
+* $Id: client.c,v 1.196 2008-01-12 23:48:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -1146,7 +1146,10 @@ do
          }
       else
          {
-         rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         rc = WLanUnconfigureIpInterface( pcd->pd.ulIpInterface,
+                                          &pdTmp.tcd,
+                                          &fIpInterfaceModified,
+                                          pcd->pd.fTCPIPSetLLAAddress);
          if (rc != NO_ERROR)
             {
             BEEP_ERROR_CONFIG( pcd);
@@ -3403,7 +3406,10 @@ switch (ulTimerId)
 
                   // configure TCP/IP interface
                   DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
-                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+                  rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface,
+                                                 &pdTmp.tcd,
+                                                 &fIpInterfaceModified,
+                                                 pcd->pd.fTCPIPSetLLAAddress);
                   if (rc != NO_ERROR)
                      {
                      BEEP_ERROR_CONFIG( pcd);
@@ -3571,7 +3577,9 @@ switch (ulTimerId)
          switch (ulResult)
             {
             case MBID_YES:
-               WLanUnconfigureStaticIpInterface( ulConflictingInterface, FALSE);
+               WLanUnconfigureStaticIpInterface( ulConflictingInterface,
+                                                 FALSE,
+                                                 pcd->pd.fTCPIPSetLLAAddress);
                break;
 
             case MBID_NO:

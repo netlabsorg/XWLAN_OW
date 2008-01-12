@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.30 2007-04-03 23:14:46 cla Exp $
+* $Id: properties.c,v 1.31 2008-01-12 23:48:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -81,6 +81,7 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_TRIGGERWAN                   "TCPIPTriggerWan"
 #define INI_KEYNAME_SETGATEWAYNAME               "TCPIPSetGatewayName"
 #define INI_KEYNAME_GATEWAYNAME                  "TCPIPGatewayName"
+#define INI_KEYNAME_SETLLAADDRESS                "TCPIPSetLLAAddress"
 #define INI_KEYNAME_WPASUPPLICANTVISIBLE         "WPASupplicantVisible"
 #define INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL      "WPASupplicantDebugLevel"
 
@@ -306,6 +307,9 @@ do
 
    READINITSTRING( INI_KEYNAME_GATEWAYNAME, ppd->szTCPIPGatewayName);
 
+   if (!READINITVALUE( INI_KEYNAME_SETLLAADDRESS, ppd->fTCPIPSetLLAAddress))
+      ppd->fTCPIPSetLLAAddress = DEFAULT_TCPIPSETLLAADDRESS;
+
    if (!READINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE, ppd->fWpaSupplicantVisible))
       ppd->fWpaSupplicantVisible = DEFAULT_WPASUPPLICANTVISIBLE;
 
@@ -400,6 +404,8 @@ do
 
    WRITEINITVALUE( INI_KEYNAME_SETGATEWAYNAME,              ppd->fTCPIPSetGatewayName);
    WRITEINITSTRING( INI_KEYNAME_GATEWAYNAME,                ppd->szTCPIPGatewayName);
+   WRITEINITVALUE( INI_KEYNAME_SETLLAADDRESS,               ppd->fTCPIPSetLLAAddress);
+
 
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE,        ppd->fWpaSupplicantVisible);
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL,     ppd->ulWpaSupplicantDebuglevel);

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.174 2008-01-12 21:03:11 cla Exp $
+.. $Id: xwlandeu.inc,v 1.175 2008-01-12 23:48:52 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -399,11 +399,15 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .el
 ..
 - [=IDT_IDCHB_GATEWAYNAME]
-= select this option to have the TCP/IP address of the Wireless LAN router
-  being added to the %ETC%\hosts file, when the connection is established.
+= wÑhlen Sie diese Option, damit die TCP/IP-Adresse des Wireless LAN Routers
+  zur Datei %ETC%\hosts hinzugefÅgt wird, wenn die Verbindung aufgebaut wurde
 - [=IDT_IDTXT_GATEWAYNAME]
-= enter the name that is used to add the TCP/IP address of the Wireless
-  LAN router to the %ETC%\hosts file
+= Gegen Sie den Namen ein, der verwendet wird, um die TCP/IP-Adresse des 
+  Wireless LAN Routers zur Datei %ETC%\hosts hinzuzufÅgen
+- [=IDT_IDCHB_SETLLAADDRESS]
+= wÑhlen Sie diese Option, damit fÅr die TCP/IP-Schnittstelle des
+  Netzwerkadapters eine LLA-Adresse (169.254/16) gesetzt wird, wenn
+  eine Wireless LAN-Verbindung beendet wird.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

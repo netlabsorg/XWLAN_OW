@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.9 2008-01-12 21:09:44 cla Exp $
+.. $Id: xwlannld.inc,v 1.10 2008-01-12 23:48:53 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -395,6 +395,11 @@ de TCP/IP interface van het draadloze LAN apparaat:
 - [=IDT_IDTXT_GATEWAYNAME]
 = geef de naam op die gebruikt moet worden om het TCP/IP adres van de draadloze
    LAN router toe te voegen aan het %ETC%\hosts bestand
+.. ### TODO (remove this comment line after translation)
+- [=IDT_IDCHB_SETLLAADDRESS]
+= select this option to set an LLA Address (169.254/16) for the TCP/IP
+  interface of the wireless network interface, when a Wireless LAN connection
+  is disconnected from.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

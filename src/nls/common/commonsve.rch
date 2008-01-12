@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.25 2008-01-12 20:55:54 cla Exp $
+* $Id: commonsve.rch,v 1.26 2008-01-12 23:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -133,6 +133,8 @@
 #define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomr†deskonflikter"
 #define IDT_IDCHB_GATEWAYNAME               "L„gg routernamn till DNS"
 #define IDT_IDTXT_GATEWAYNAME               "Namn f”r router"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_SETLLAADDRESS             "Set LLA Addresses on disconnect"
 
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "WPA Supplicant egenskaper"

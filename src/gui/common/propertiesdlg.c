@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.57 2007-04-03 23:14:46 cla Exp $
+* $Id: propertiesdlg.c,v 1.58 2008-01-12 23:48:52 cla Exp $
 *
 * ===========================================================================
 *
@@ -287,6 +287,7 @@ switch (ulWindowId)
                      IDSTR_CONFLRESOLVE_AUTO - IDSTR_CONFLRESOLVE_PROMPT + 1);
       SETTEXTLIMIT( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
+      CLICKEDBUTTON( hwnd, IDCHB_SETLLAADDRESS);
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
@@ -589,6 +590,7 @@ switch (ulWindowId)
       psdd->pd.fTCPIPExecuteSetup     = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       psdd->pd.fTCPIPSetGatewayName   = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
+      psdd->pd.fTCPIPSetLLAAddress     = QUERYCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS);
       QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       break;
 
@@ -656,6 +658,7 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_EXECSETUP, DEFAULT_TCPIPEXECUTESETUP);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, DEFAULT_TCPIPCONFLICTRESOLVE);
       SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, DEFAULT_TCPIPSETGATEWAYNAME);
+      SETCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS, DEFAULT_TCPIPSETLLAADDRESS);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       break;
 
@@ -740,6 +743,7 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, psdd->pd.fTCPIPSetGatewayName);
       SETTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
+      SETCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS, psdd->pd.fTCPIPSetLLAAddress);
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:

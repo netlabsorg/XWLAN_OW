@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.18 2007-12-02 17:19:44 cla Exp $
+* $Id: drvtcp.h,v 1.19 2008-01-12 23:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -68,10 +68,12 @@ typedef struct _TCPCFGDATA {
 APIRET WLanIpApiInitialize( VOID);
 APIRET WLanIpApiTerminate( VOID);
 
-BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute);
+BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                     BOOL fSetLLAAddress);
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute,
+                                       BOOL fSetLLAAddress);
 BOOL WLanSuspendStaticIpInterface( ULONG ulInterface);
 BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
-BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd);
 
 BOOL WLanTerminateDhcpClient( VOID);
 
@@ -80,10 +82,14 @@ BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL WLanIsIpInterfaceUp( ULONG ulInterface);
 BOOL WLanIsDefaultRouteSet( ULONG ulInterface);
 
-APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
-APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
-APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
-APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured);
+APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                 PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
+APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                   PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
+APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                               PBOOL pfInterfaceConfigured);
+APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                              PBOOL pfInterfaceConfigured);
 
 PSZ WLanGetAscIpLabel( ULONG ulIpAddress);
 ULONG WLanGetNumIpLabel( PSZ pszIpLabel);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.13 2008-01-03 13:48:54 cla Exp $
+* $Id: commonita.rch,v 1.14 2008-01-12 23:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,6 +135,8 @@
 // ### TODO (remove this comment line after translation)
 #define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
 #define IDT_IDTXT_GATEWAYNAME               "Name for router"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_SETLLAADDRESS             "Set LLA Addresses on disconnect"
 
 // ### TODO (remove this comment line after translation)
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"

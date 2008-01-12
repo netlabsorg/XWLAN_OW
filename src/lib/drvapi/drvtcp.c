@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.58 2008-01-09 20:59:31 cla Exp $
+* $Id: drvtcp.c,v 1.59 2008-01-12 23:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -702,7 +702,112 @@ return fResult;
 
 // ==========================================================================
 
-BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute)
+BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                     BOOL fSetLLAAddress)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szIpAddress[ 32];
+         CHAR           szNetmask[ 32];
+         ULONG          ulMTUSize;
+         UCHAR          uchFirstByte;
+
+         CHAR           szResolvFile[ _MAX_PATH];
+         CHAR           szResolvData[ 128];
+
+FUNCENTER;
+
+do
+   {
+
+   // check parms
+   if ((!ptcd) ||
+       (ptcd->ulIpAddress == -1))
+      break;
+
+   // determine string values
+   strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulIpAddress));
+   strcpy( szNetmask,  WLanGetAscIpLabel( ptcd->ulNetmask));
+
+   if (ptcd->ulNetmask == -1)
+      {
+      uchFirstByte = *((PUCHAR) &ptcd->ulIpAddress);
+      if (uchFirstByte <= 128)
+         strcpy( szNetmask, "255.0.0.0");
+      else if (uchFirstByte < 191)
+         strcpy( szNetmask, "255.255.0.0");
+      else
+         strcpy( szNetmask, "255.255.255.0");
+      }
+
+   // determine MTU value
+   switch (ptcd->ulMTUType)
+      {
+      case WLAN_MTUTYPE_ETHERNETMAX:
+         ulMTUSize = WLAN_MTUSIZE_MAX;
+         break;
+
+      default:
+      case WLAN_MTUTYPE_DSL:
+         ulMTUSize = WLAN_MTUSIZE_DSL;
+         break;
+
+      case WLAN_TCPCFG_MANUALLY:
+         ulMTUSize = ptcd->ulMTUSize;
+         break;
+      }
+
+   // tear interface down
+   // remove default route only if it is to be set afterwards
+   WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway, fSetLLAAddress);
+
+   // set interface address
+   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s mtu %u",
+                    ulInterface, szIpAddress, szNetmask, ulMTUSize);
+
+   // set default route
+   if (ptcd->fCfgGateway)
+      // add route (has been deleted above)
+      WLanSetDefaultRoute( WLanGetAscIpLabel( ptcd->ulGatewayAddress));
+
+   // configure naming service
+   if (ptcd->fCfgNameserver)
+      {
+      // get filename
+      rc = _getResolvFile( szResolvFile, sizeof( szResolvFile));
+      if (rc != NO_ERROR)
+         break;
+
+      // assemble data
+      sprintf( szResolvData,
+               "domain %s\r\n"
+               "nameserver %s\r\n",
+               ptcd->szDomainName,
+               WLanGetAscIpLabel( ptcd->ulNameserverAddress));
+
+      // delete file first - ignore errors
+      WtkDeleteFile( szResolvFile);
+
+      // write file
+      rc = WtkWriteFile( szResolvFile, szResolvData, strlen( szResolvData), FALSE);
+      if (rc != NO_ERROR)
+         break;
+      }
+
+   // interface configured
+   fResult = TRUE;
+
+   } while (FALSE);
+
+FUNCEXITBL;
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute,
+                                       BOOL fSetLLAAddress)
 {
 
          BOOL           fResult = FALSE;
@@ -793,109 +898,6 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd)
-{
-
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         CHAR           szIpAddress[ 32];
-         CHAR           szNetmask[ 32];
-         ULONG          ulMTUSize;
-         UCHAR          uchFirstByte;
-
-         CHAR           szResolvFile[ _MAX_PATH];
-         CHAR           szResolvData[ 128];
-
-FUNCENTER;
-
-do
-   {
-
-   // check parms
-   if ((!ptcd) ||
-       (ptcd->ulIpAddress == -1))
-      break;
-
-   // determine string values
-   strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulIpAddress));
-   strcpy( szNetmask,  WLanGetAscIpLabel( ptcd->ulNetmask));
-
-   if (ptcd->ulNetmask == -1)
-      {
-      uchFirstByte = *((PUCHAR) &ptcd->ulIpAddress);
-      if (uchFirstByte <= 128)
-         strcpy( szNetmask, "255.0.0.0");
-      else if (uchFirstByte < 191)
-         strcpy( szNetmask, "255.255.0.0");
-      else
-         strcpy( szNetmask, "255.255.255.0");
-      }
-
-   // determine MTU value
-   switch (ptcd->ulMTUType)
-      {
-      case WLAN_MTUTYPE_ETHERNETMAX:
-         ulMTUSize = WLAN_MTUSIZE_MAX;
-         break;
-
-      default:
-      case WLAN_MTUTYPE_DSL:
-         ulMTUSize = WLAN_MTUSIZE_DSL;
-         break;
-
-      case WLAN_TCPCFG_MANUALLY:
-         ulMTUSize = ptcd->ulMTUSize;
-         break;
-      }
-
-   // tear interface down
-   // remove default route only if it is to be set afterwards
-   WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway);
-
-   // set interface address
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s mtu %u",
-                    ulInterface, szIpAddress, szNetmask, ulMTUSize);
-
-   // set default route
-   if (ptcd->fCfgGateway)
-      // add route (has been deleted above)
-      WLanSetDefaultRoute( WLanGetAscIpLabel( ptcd->ulGatewayAddress));
-
-   // configure naming service
-   if (ptcd->fCfgNameserver)
-      {
-      // get filename
-      rc = _getResolvFile( szResolvFile, sizeof( szResolvFile));
-      if (rc != NO_ERROR)
-         break;
-
-      // assemble data
-      sprintf( szResolvData,
-               "domain %s\r\n"
-               "nameserver %s\r\n",
-               ptcd->szDomainName,
-               WLanGetAscIpLabel( ptcd->ulNameserverAddress));
-
-      // delete file first - ignore errors
-      WtkDeleteFile( szResolvFile);
-
-      // write file
-      rc = WtkWriteFile( szResolvFile, szResolvData, strlen( szResolvData), FALSE);
-      if (rc != NO_ERROR)
-         break;
-      }
-
-   // interface configured
-   fResult = TRUE;
-
-   } while (FALSE);
-
-FUNCEXITBL;
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
 BOOL WLanTerminateDhcpClient( VOID)
 {
          BOOL           fResult = FALSE;
@@ -936,7 +938,8 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _releaseDhcpLease( ULONG ulInterface, BOOL fDeleteInterface)
+static BOOL _releaseDhcpLease( ULONG ulInterface, BOOL fDeleteInterface,
+                               BOOL fSetLLAAddress)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -950,7 +953,7 @@ do
 
    // completely disable interface
    if (fDeleteInterface)
-      WLanUnconfigureStaticIpInterface( ulInterface, TRUE);
+      WLanUnconfigureStaticIpInterface( ulInterface, TRUE, fSetLLAAddress);
 
    fResult = TRUE;
 
@@ -962,7 +965,7 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static BOOL _requestDhcpLease( ULONG ulInterface)
+static BOOL _requestDhcpLease( ULONG ulInterface, BOOL fSetLLAAddress)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -972,7 +975,7 @@ FUNCENTER;
 do
    {
    // release lease
-   _releaseDhcpLease( ulInterface, FALSE);
+   _releaseDhcpLease( ulInterface, FALSE, fSetLLAAddress);
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
@@ -1175,7 +1178,8 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                 PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress)
 {
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
@@ -1209,7 +1213,7 @@ do
    // check if DHCP configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_DHCP)
       {
-      fInterfaceConfigured = _requestDhcpLease( ulInterface);
+      fInterfaceConfigured = _requestDhcpLease( ulInterface, fSetLLAAddress);
       break;
       }
 
@@ -1218,7 +1222,8 @@ do
    // check if static configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       {
-      fInterfaceConfigured = WLanConfigureStaticIpInterface( ulInterface, ptcd);
+      fInterfaceConfigured = 
+         WLanConfigureStaticIpInterface( ulInterface, ptcd, fSetLLAAddress);
       break;
       }
 
@@ -1234,7 +1239,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInterfaceConfigured)
+APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
+                                   PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress)
 {
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
@@ -1265,17 +1271,21 @@ do
    switch (ptcd->ulCfgType)
       {
       case WLAN_TCPCFG_NONE:
-         if (WLanUnconfigureStaticIpInterface( ulInterface, FALSE))
+         if (WLanUnconfigureStaticIpInterface( ulInterface,
+                                               FALSE,
+                                               fSetLLAAddress))
             fInterfaceConfigured = TRUE;
          break;
 
       case WLAN_TCPCFG_MANUALLY:
-         if (WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway))
+         if (WLanUnconfigureStaticIpInterface( ulInterface,
+                                               ptcd->fCfgGateway,
+                                               fSetLLAAddress))
             fInterfaceConfigured = TRUE;
          break;
 
       case WLAN_TCPCFG_DHCP:
-         if (_releaseDhcpLease( ulInterface, TRUE))
+         if (_releaseDhcpLease( ulInterface, TRUE, fSetLLAAddress))
             fInterfaceConfigured = TRUE;
          break;
 

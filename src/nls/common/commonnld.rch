@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.8 2008-01-03 13:48:55 cla Exp $
+* $Id: commonnld.rch,v 1.9 2008-01-12 23:48:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -133,6 +133,8 @@
 #define IDT_IDTXT_CONFLRESOLVE              "Los adresbereik conflicten op"
 #define IDT_IDCHB_GATEWAYNAME               "Voeg routernaam toe aan DNS"
 #define IDT_IDTXT_GATEWAYNAME               "Routernaam"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDCHB_SETLLAADDRESS             "Set LLA Addresses on disconnect"
 
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "WPA Supplicant eigenschappen"
