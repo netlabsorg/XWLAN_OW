@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.25 2006-09-22 18:59:03 cla Exp $
+* $Id: profile.c,v 1.26 2008-01-12 21:49:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -613,7 +613,8 @@ do
 
       // stream profile read
       fProfileAvailable = TRUE;
-      }
+
+      } // if (rc == NO_ERROR)
 
    // --------------------
 
@@ -664,9 +665,17 @@ do
       ppd->tcd.fCfgNameserver       = pd1000.tcd1000.fCfgNameserver;
       ppd->tcd.ulNameserverAddress  = pd1000.tcd1000.ulNameserverAddress;
       strcpy( ppd->tcd.szDomainName, pd1000.tcd1000.szDomainName);
-      }
+
+      // legacy profile read
+      fProfileAvailable = TRUE;
+
+      } // if (rc == NO_ERROR)
 
    } while (FALSE);
+
+// if profile is available, clear rc
+if (fProfileAvailable)
+   rc = NO_ERROR;
 
 // cleanup
 if (psp) free( psp);
@@ -1095,7 +1104,7 @@ do
       }
 
    // read profile
-   if (!_readProfileData( hini, szProfileName, &pd, NULL))
+   if (_readProfileData( hini, szProfileName, &pd, NULL) != NO_ERROR)
       {
       rc = LASTERROR;
       break;
