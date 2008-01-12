@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.12 2008-01-04 02:07:53 cla Exp $
+# $Id: makefile,v 1.13 2008-01-12 22:28:09 cla Exp $
 #
 # ===========================================================================
 #
@@ -39,6 +39,7 @@ DESCRIPTION=Wireless LAN Monitor helpfiles makefile
 INCLUDEDFILES=\
 $(CFGHEADER) \
 $(CFGDIZ) \
+$(CFGCMD) \
 *$(NLS).inc \
 title.inc \
 common\*.$(NLS) \
