@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.17 2007-12-30 18:55:28 cla Exp $
+.. $Id: xwlanita.inc,v 1.18 2008-01-12 21:03:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2476,7 +2476,7 @@ nella loro lingua:
 - Tedesco
 = Christian Langanke [mailto:cla@clanganke.de]
 - Svedese
-= Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
+= Bj”rn S”derstr”m [mailto:bjorso@bjorso.com]
 .. - Francese
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italiano

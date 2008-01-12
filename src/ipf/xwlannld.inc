@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.7 2007-12-30 18:55:28 cla Exp $
+.. $Id: xwlannld.inc,v 1.8 2008-01-12 21:03:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2435,7 +2435,7 @@ in de respectievelijke taal:
 - Duits
 = Christian Langanke [mailto:cla@clanganke.de]
 - Zweeds
-= Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
+= Bj”rn S”derstr”m [mailto:bjorso@bjorso.com]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italiaans

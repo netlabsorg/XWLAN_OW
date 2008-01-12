@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.173 2007-12-30 18:55:27 cla Exp $
+.. $Id: xwlandeu.inc,v 1.174 2008-01-12 21:03:11 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2547,12 +2547,12 @@ Quellen in die jeweiligen Sprachen unterstÅtzt:
 - Deutsch
 = Christian Langanke [mailto:cla@clanganke.de]
 - Schwedisch
-= Bjîrn Sîderstrîm [mailto:bjorso@os2ug.se]
+= Bjîrn Sîderstrîm [mailto:bjorso@bjorso.com]
 .. - French
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
 - Italienisch
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
-- NiederlÑndsch
+- NiederlÑndisch
 = Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 
 .. =============================================================================
