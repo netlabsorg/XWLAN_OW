@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.24 2008-01-03 13:48:55 cla Exp $
+* $Id: commonsve.rch,v 1.25 2008-01-12 20:55:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,8 +56,7 @@
 #define IDT_IDPBS_DEFAULT                   "~Standard"
 #define IDT_IDPBS_HELP                      "~HjÑlp"
 #define IDT_IDPBS_CLOSE                     "~StÑng"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDPBS_SELECTPROFILE             "~Select"
+#define IDT_IDPBS_SELECTPROFILE             "~VÑlj"
 #define IDT_IDPBS_CREATEPROFILE             "~Ny..."
 #define IDT_IDPBS_COPYPROFILE               "~Kopiera..."
 #define IDT_IDPBS_EDITPROFILE               "~Redigera..."
@@ -132,15 +131,13 @@
 #define IDT_IDCHB_TRIGGERWAN                "Trigga WAN anslutning vid uppkoppling"
 #define IDT_IDCHB_EXECSETUP                 "Exekvera LAN konfiguration vid nerkoppling"
 #define IDT_IDTXT_CONFLRESOLVE              "Analysera adressomrÜdeskonflikter"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
-#define IDT_IDTXT_GATEWAYNAME               "Name for router"
+#define IDT_IDCHB_GATEWAYNAME               "LÑgg routernamn till DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Namn fîr router"
 
-// ### TODO (remove this comment line after translation)
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
-#define IDT_IDGRP_WPASUPP                   "WPA Supplicant Properties"
-#define IDT_IDCHB_WPASHOW                   "~Show WPA Supplicant"
-#define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
+#define IDT_IDGRP_WPASUPP                   "WPA Supplicant egenskaper"
+#define IDT_IDCHB_WPASHOW                   "~Visa WPA Supplicant"
+#define IDT_IDTXT_WPADEBLEVEL               "DebugnivÜ"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script egenskaper"
@@ -254,20 +251,18 @@
 #define IDT_IDMEN_IPCFG                     "~TCP/IP interface"
 #define IDT_IDMEN_IPCFG_CONFIG              "(om)~konfigurera"
 #define IDT_IDMEN_IPCFG_UNCONFIG            "~deaktivera"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDMEN_IPCFG_PING                "~ping router"
+#define IDT_IDMEN_IPCFG_PING                "~pinga router"
 
-// ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
-#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
-#define IDT_IDMEN_WPASUPP_RECFG             "~Reconnect"
-#define IDT_IDMEN_WPASUPP_DLEVEL            "~Debug level"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Synlig"
+#define IDT_IDMEN_WPASUPP_RECFG             "~èteranslut"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~DebugnivÜ"
 // keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
-#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (very verbose)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Meddelandedump (vÑldigt utfîrlig)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (utfîrlig)"
 #define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Varningar (tyst)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Fel (vÑldigt tyst)"
 //
 #define IDT_IDMEN_WPASUPP_DISMISS           "~Ta bort denna meny"
 
@@ -360,12 +355,11 @@
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "StÑll in scriptkatalog"
 
 // keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
-// ### TODO (remove this comment line after translation)
-#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (very verbose)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (verbose)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Meddelandedump (vÑldigt utfîrlig)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (utfîrlig)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Varningar (tyst)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fel (vÑldigt tyst)"
 
 // ---------------- status strings
 

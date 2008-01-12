@@ -1,13 +1,13 @@
 .. ***************************** Module Header *******************************
 ..
-.. Module Name: xwlansve.inc
+.. Module Name: xwlansve.inc Edited by Bj”rn S”derstr”m 4/1-08
 ..
 .. Wireless LAN Monitor help source include file
 .. Requires HyperText/2 package to compile
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.51 2007-12-30 18:55:28 cla Exp $
+.. $Id: xwlansve.inc,v 1.52 2008-01-12 20:55:54 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -120,7 +120,7 @@ b„ttre integration i anv„ndarinterfacet.
 - Det rekommenderas p† det best„mdaste att inte st„lla in n†gra v„rden hos TCP/IP interfacet
   f”r Wireless LAN devicer inom *TCP/IP konfigurationsprogrammet*, utan
   enbart anv„nda
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP notboken med egenskaper hos en anslutningsprofil].
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP anteckningboken med egenskaper hos en anslutningsprofil].
 .at
 
 .. ----------------------------------------
@@ -225,37 +225,25 @@ i scanningen) efter en anv„ndar-definierad tidsperiod
 .
 [=TITLE] st”der f”ljande musaktioner:
 .ul
-- ett klick med musknapp 2 p† widgeten kommer att
- ”ppna en kontextmeny
-.. - ett dubbel-klick med musknapp 1 p† widgeten kommer att exekvera den
-..   aktion som definierats p† sidan med [.IDPNL_PROPERTIES_PAGEMOUSE]
-..   i [.IDPNL_PROPERTIES notboken med egenskaper].
-.. ### TODO (remove this comment line after translation)
-.. replace above paragraph with new translation
-.. >>> old version starts
-- a double-click with mouse button one on the widget will
-  execute the action defined on the [.IDPNL_PROPERTIES_PAGEMOUSE]
-  page of the [.IDPNL_PROPERTIES properties notebook].
-.. <<< old version ends
-.. >>> new version starts
-- a double-click with mouse button one on the widget 
-  - with no keys pressed will execute the action defined 
-    on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
-    [.IDPNL_PROPERTIES properties notebook].
-  - with the Alt key pressed will launch the 
-    [.IDPNL_PROPERTIES properties notebook].
-  - with the Shift key pressed will launch the 
-    [.IDPNL_PROFILE profile dialog]
-  - with the Ctrl key pressed will launch the
-    [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
-    not available for GenPrism style drivers.
-.. <<< new verstion ends
+- ett klick med musknapp 2 p† widgeten kommer
+  att starta kontextmenyn
+- ett dubbel-klick med musknapp 1 p† widgeten
+- utan n†gra nedtrycka tangenter kommer att exekvera den aktion som definierats
+  p† [.IDPNL_PROPERTIES_PAGEMOUSE] sidan hos
+  [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
+- Alt-tangenten nedtryckt kommer att starta
+  [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
+- Shift-tangenten nedtryckt kommer att starta
+  [.IDPNL_PROFILE profildialogen]
+- Ctrl-tangenten nedtryckt kommer att starta
+  [.IDPNL_HOTSPOT_SCAN scanningsdialogen]. Den h„r dialogen „r
+  inte tillg„nglig f”r GenPrism typen av drivrutiner.
 - flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext,
   inkluderande den aktuella statusen hos hos widgeten
   och det valda Wireless LAN devicet.
   Wireless LAN devicet kan v„ljas med sidan
   [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
-  [.IDPNL_PROPERTIES notboken med egenskaper]
+  [.IDPNL_PROPERTIES anteckningboken med egenskaper]
 
 Som till„gg till det kan f”nstret hos det [.IDPNL_EXEOPTIONS frist†ende programmet]
 flyttas med musknapp 1.
@@ -266,7 +254,7 @@ flyttas med musknapp 1.
 .an IDPNL_PROPERTIES
 .res 100
 .
-Notboken med egenskaper hos [=TITLE]
+Anteckningsboken med egenskaper hos [=TITLE]
 inneh†ller f”ljande sidor:
 .su 1 H50
 
@@ -276,7 +264,7 @@ inneh†ller f”ljande sidor:
 .an IDPNL_PROPERTIES_PAGERADIO
 .res 99
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer radioinst„llningarna:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_RADIOSTARTUP]
@@ -312,7 +300,7 @@ best„mmer radioinst„llningarna:
 .an IDPNL_PROPERTIES_PAGESCAN
 .res 101
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer f”ljande anslutningsegenskaper f”r alla
 anslutningsprofiler:
 .pl [=PARMLIST_PARMS]
@@ -348,7 +336,7 @@ anslutningsprofil v„ljs
 .an IDPNL_PROPERTIES_PAGEDEVSELECT
 .res 102
 .
-Den h„r sidan hos [=TITLE] notboken med
+Den h„r sidan hos [=TITLE] anteckningsboken med
 egenskaper best„mmer device som skall
 anv„ndas och visar drivrutinsversion
  s† v„l som m”jligheter hos drivrutinen:
@@ -363,7 +351,7 @@ anv„ndas och visar drivrutinsversion
 .an IDPNL_PROPERTIES_PAGETCPIP
 .res 103
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer egenskaperna f”r konfiguration av TCP/IP interfacet
 hos Wireless LAN device:
 .pl [=PARMLIST_PARMS]
@@ -402,13 +390,12 @@ hos Wireless LAN device:
   - [=IDT_IDSTR_CONFLRESOLVE_AUTO]
 .el
 ..
-.. ### TODO (remove this comment line after translation)
 - [=IDT_IDCHB_GATEWAYNAME]
-= select this option to have the TCP/IP address of the Wireless LAN router
-  being added to the %ETC%\hosts file, when the connection is established.
+= v„lj det h„r alternativet f”r att f† TCP/IP adressen hos Wireless LAN routern
+  tillagd i %ETC%\hosts filen, n„r en anslutning „r etablerad.
 - [=IDT_IDTXT_GATEWAYNAME]
-= enter the name that is used to add the TCP/IP address of the Wireless
-  LAN router to the %ETC%\hosts file
+= ange namnet som anv„nds f”r att l„gga till TCP/IP adressen hos Wireless
+  LAN routern till %ETC%\hosts filen
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -416,15 +403,14 @@ hos Wireless LAN device:
 .an IDPNL_PROPERTIES_PAGEWPASUPP
 .res 104
 .
-.. ### TODO (remove this comment line after translation)
-This page of the [=TITLE] properties notebook
-determines the properties for the WPA Supplicant.
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
+best„mmer egenskaperna f”r WPA Supplicant.
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_WPASHOW]
-= select this option to let [=TITLE] launch 
-  or turn a currently hidden WPA Supplicant visible 
+= v„lj det h„r alternativet f”r att l†ta [=TITLE] starta
+  eller g”ra en f”r n„rvarande dold WPA Supplicant synlig
 - [=IDT_IDTXT_WPADEBLEVEL]
-= select the debug output level of the WPA Supplicant
+= v„lj utniv† f”r debugging av WPA Supplicant
 .ul compact
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
@@ -439,7 +425,7 @@ determines the properties for the WPA Supplicant.
 .an IDPNL_PROPERTIES_PAGESCRIPT
 .res 105
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer scriptingegenskaperna f”r widgeten/f”nstret
 hos [=TITLE]:
 .pl [=PARMLIST_PARMS]
@@ -476,7 +462,7 @@ hos [=TITLE]:
 .an IDPNL_PROPERTIES_PAGEMOUSE
 .res 106
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer musaktioner f”r widgeten:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_MB1DBLCLICK]
@@ -516,7 +502,7 @@ best„mmer musaktioner f”r widgeten:
 .an IDPNL_PROPERTIES_PAGEERROR
 .res 107
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer hur anv„ndaren skall under„ttas vid fel:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_BEEPPROFILEERR]
@@ -538,7 +524,7 @@ konfigurationen inte lyckades.
 .an IDPNL_PROPERTIES_PAGEDISPLAY
 .res 108
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer visningsegenskaperna hos widgeten:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_BITMAPSIZE]
@@ -576,7 +562,7 @@ best„mmer visningsegenskaperna hos widgeten:
 .an IDPNL_PROPERTIES_PAGEDISPLAY2
 .res 109
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 best„mmer de statussymboler som skall anv„ndas av widgeten.
 
 Inom den h„r dialogen kan
@@ -599,7 +585,7 @@ Inom den h„r dialogen kan
 .an IDPNL_PROPERTIES_PAGEINFO
 .res 110
 .
-Den h„r sidan hos [=TITLE] notboken med egenskaper
+Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
 visar programinformation.
 
 .. ----------------------------------------
@@ -608,59 +594,33 @@ visar programinformation.
 .an IDPNL_PROFILE
 .res 200
 .
-.. ### TODO (remove this comment line after translation)
-.. Please see your previous translation below
-This dialog allows you to maintain the available profiles.
+Den h„r dialogen till†ter dig att underh†lla de tillg„ngliga profilerna.
 
-Press one of the pushbuttons in order to perform the respective action:
+Tryck en av tryckknapparna f”r att utf”ra respektive aktion:
 .pl compact break=none tsize=15
 .
 - *[=IDT_IDPBS_SELECTPROFILE]*
-= activate the selected profile.
-  If the selected profile is currently active, this pushbutton is disabled.
+= aktivera den valda profilen.
+  Om den valda profilen redan „r aktiv, „r den h„r tryckknappen avaktiverad.
 .
 - *[=IDT_IDPBS_CREATEPROFILE]*
-= create a new profile
+= skapa en ny profil
 .
 - *[=IDT_IDPBS_COPYPROFILE]*
-= create a new profile from the selected one
+= skapa en ny profil fr†n den valda
 .
 - *[=IDT_IDPBS_EDITPROFILE]*
-= edit the selected profile
+= redigera den valda profilen
 .
 - *[=IDT_IDPBS_DELETEPROFILE]*
-= delete the selected profile.
-  If the selected profile is currently active, this pushbutton is disabled.
+= radera den valda profilen.
+  Om den valda profilen „r aktiv, „r den h„r tryckknappen avaktiverad.
 .
 - *[=IDT_IDPBS_IMPORTPROFILE]*
-= import a profile previously exported with *[=IDT_IDPBS_EXPORTPROFILE]*
+= importera en profil tidigare exporterad med *[=IDT_IDPBS_EXPORTPROFILE]*
 .
 - *[=IDT_IDPBS_EXPORTPROFILE]*
-= export the selected profile
-
-.. ### TODO (your previous translation - please remove)
-.. Den h„r dialogen till†ter dig att skapa eller importera en ny anslutningsprofil
-.. eller att v„lja en existerande anslutningsprofil f”r redigering, radering eller export.
-.. 
-.. F”r att kunna skapa en ny profil, anv„nda tryckknappen *[=IDT_IDPBS_CREATEPROFILE]*.
-.. 
-.. F”r att kunna kopiera en existerande profil, v„lj profil och anv„nda
-.. tryckknappen *[=IDT_IDPBS_COPYPROFILE]*.
-.. 
-.. F”r att kunna redigera en existerande profil, v„lj antingen profilen och
-.. anv„nd tryckknappen *[=IDT_IDPBS_EDITPROFILE]* eller dubbel-klicka p† profilen.
-.. 
-.. F”r att kunna radera en existerande profil, v„lj slot och tryck p†
-.. knappen *[=IDT_IDPBS_DELETEPROFILE]*.
-.. Det „r inte m”jligt att radera
-.. den anslutningsprofil som f”r n„rvarande „r aktiv.
-.. 
-.. F”r att exportera en existerande profil, v„lj en och tryck p† knappen *[=IDT_IDPBS_EXPORTPROFILE]*.
-.. 
-.. F”r att importera en profil, v„lj ett tomt profilslot och tryck p†
-.. knappen *[=IDT_IDPBS_IMPORTPROFILE]* f”r att v„lja en fil som inneh†ller den
-.. tidigare exporterade profilen. Om inget profilslot „r tomt, m†ste du radera en av
-.. profilerna f”rst.
+= exportera den valda profilen
 
 .. ----------------------------------------
 .3 Profil egenskaper
@@ -668,7 +628,7 @@ Press one of the pushbuttons in order to perform the respective action:
 .an IDPNL_PROFILEPROPERTIES
 .res 300
 .
-Notboken med egenskaper f”r en anslutningsprofil
+Anteckningsboken med egenskaper f”r en anslutningsprofil
 hos [=TITLE] inneh†ller f”ljande sidor:
 .su H50 1
 
@@ -678,7 +638,7 @@ hos [=TITLE] inneh†ller f”ljande sidor:
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
 .res 301
 .
-Den h„r sidan i notboken med egenskaper f”r en
+Den h„r sidan i anteckningsboken med egenskaper f”r en
 anslutningsprofil hos [=TITLE]
 best„mmer f”ljande anslutningsegenskaper:
 .pl [=PARMLIST_PARMS]
@@ -723,7 +683,7 @@ best„mmer f”ljande anslutningsegenskaper:
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
 .res 302
 .
-Den h„r sidan i notboken med egenskaper f”r
+Den h„r sidan i anteckningsboken med egenskaper f”r
 en anslutningprofil hos [=TITLE]
 best„mmer f”ljande anslutningsegenskaper:
 .pl [=PARMLIST_PARMS]
@@ -747,7 +707,7 @@ best„mmer f”ljande anslutningsegenskaper:
 .an IDPNL_PROFILEPROPERTIES_PAGESECURITY
 .res 303
 .
-Den h„r sidan i notboken med egenskaper f”r en
+Den h„r sidan i anteckningsboken med egenskaper f”r en
 anslutningsprofil hos [=TITLE] best„mmer
 s„kerhetsegenskaperna:
 .pl [=PARMLIST_PARMS]
@@ -849,7 +809,7 @@ Wireless LAN:
 .an IDPNL_PROFILEPROPERTIES_PAGETCPIP
 .res 304
 .
-Den h„r sidan i notboken med egenskaper f”r en
+Den h„r sidan i anteckningsboken med egenskaper f”r en
 anslutningsprofil hos [=TITLE] best„mmer
 TCP/IP konfigurationens egenskaper:
 .pl [=PARMLIST_PARMS]
@@ -1283,7 +1243,7 @@ till en [.IDPNL_HOTSPOT publik access point/hotspot] - av
 [.IDPNL_CONFIGURE_SECURITY s„kerhetssk„l] skall man ansluta till en publik
 hotspot endast om man „r medveten, och inte oavsiktligt/automatiskt.
 
-Inom sidan [.IDPNL_PROPERTIES_PAGESCAN] i notboken med egenskaper kan
+Inom sidan [.IDPNL_PROPERTIES_PAGESCAN] i anteckningsboken med egenskaper kan
 anslutningsscanningen konfigureras till att starta automatiskt vid programstart
 och/eller vid †terins„ttning av ett PCMCIA-kort.
 
@@ -1649,7 +1609,7 @@ default route to  192.168.1.1/255.255.255.0
 
 [=NOTE]
 .ul
-- i notebooken „r b†de ett kablat och ett wireless TCP/IP interface
+- i anteckningsboken „r b†de ett kablat och ett wireless TCP/IP interface
   konfigurerat f”r samma TCP/IP subn„tverk (192.16.1), eftersom de f†r
   sin konfiguration fr†n samma DHCP server. Detta skulle ocks† vara fallet
   om dessa interface skulle vara konfigurerade med statiska TCP/IP adresser,
@@ -1757,7 +1717,7 @@ givet n„tverk:
 - skapa en anslutningsprofil f”r Wireless LAN n„tverket
   (se [.IDPNL_CONFIG_CONFIGURE] f”r detaljer)
 .ul compact
-  - i notboken med egenskaper f”r [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+  - i anteckningsboken med egenskaper f”r [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
     anslutningsprofilen v„ljs antingen:
     - *[=IDT_IDRBT_CONFIGDHCP]* eller
     - *[=IDT_IDRBT_CONFIGMANUALLY]*
@@ -1766,7 +1726,7 @@ givet n„tverk:
     routerkomponenten i ditt n„tverk vilken ger Internetaccess som standard
     gatewayadress
 
-- i notboken med egenskaper sidan [.IDPNL_PROPERTIES_PAGETCPIP]
+- i anteckningsboken med egenskaper sidan [.IDPNL_PROPERTIES_PAGETCPIP]
  v„lj alternativet *[=IDT_IDCHB_EXECSETUP]*, exekverande delar av
  *TCP/IP LAN konfiguration* (setup.cmd), n„r en Wireless LAN anslutning
  kopplas ner. Detta kommer att †terst„lla TCP/IP interfacen och v„gvalen
@@ -1800,11 +1760,11 @@ du vill deaktivera radion genom att avmarkera *[=IDT_IDMEN_ENABLERADIO]*
 inom kontextmenyn hos [=TITLE] widgeten/f”nstret.
 .
   Du kan ocks† st„lla in programmet f”r att st„nga av radion
-  vid starten, v„lj alternativet i notboken med egenskaper
+  vid starten, v„lj alternativet i anteckningsboken med egenskaper
   sidan [.IDPNL_PROPERTIES_PAGERADIO], v„lj alternativet *[=IDT_IDRBT_RADIOOFF]*.
 ..
 - f”r att f”rhindra [=TITLE] fr†n att fr†ga dig varje g†ng
-  om v„xling av Wireless LAN device, i notboken med egenskaper
+  om v„xling av Wireless LAN device, i anteckningsboken med egenskaper
   sidan [.IDPNL_PROPERTIES_PAGETCPIP],  st„ll in v„rdet f”r
   alternativet *[=IDT_IDTXT_CONFLRESOLVE]* till
   *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
@@ -1822,7 +1782,7 @@ Om du efter detta vill v„xla tillbaka till wireless anslutning, v„lj:
 - avmarkera *[=IDT_IDMEN_ENABLERADIO]* f”r att sl† av radion
 - *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
 
-F”r att f”renkla detta steg, inom notboken med egenskaper
+F”r att f”renkla detta steg, inom anteckningsboken med egenskaper
 sidan [.IDPNL_PROPERTIES_PAGEMOUSE] st„ll in v„rdet f”r alternativ *[=IDT_IDTXT_MB1DBLCLICK]* att antingen
 .ul compact
 - *[=IDT_IDSTR_MB1DBL_ENABLERADIO]*
@@ -1861,64 +1821,61 @@ att v„xla mellan kabel och wireless interface.
 .
 _*Nytt:*_
 .ul
-.. TODO - remove this line after translation
-- added code to set LLA compliant addresses (169.254/16) on all (!) 
-  unused interfaces of the system during startup of the [=TITLE] and 
-  after unconfiguring an interface. This prevents from problems when 
-  using the network protocol *NetBIOS over TCP/IP*.
-- added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
-  while double-clicking the widget with mouse button one launches certain
-  dialogs or performs certain actions
-- added new properties page [.IDPNL_PROPERTIES_PAGEWPASUPP] and a corresponding
-  submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
-  and to determine the debug output level of it.
-- Priority for WPA Supplicant is raised to "Foreground Server", so that the
-  peridodic WPA key exchange works in most cases even while CPU-intensive
-  applications are active.
-  The item *[=IDT_IDMEN_WPASUPP_RECFG]* in the *[=IDT_IDMEN_WPASUPP]* menu
-  allows to reconnect to the WPA Supplicant, in case that the key exchange
-  still has broken down.
-- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]* 
-- added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
-  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
-  to allow addition of the Wireless LAN router to the %ETC%\hosts file,
-  so that it can always be reached unter the same name.
-- renamed and reworked dialog [.IDPNL_PROFILE], now a connection prfile
-  can be selected from within this dialog.
-- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be 
-  closed with the Escape key
+- lade till kod f”r att st„lla in LLA komplianta adresser (169.254/16) hos alla (!)
+  oanv„nda interface hos systemet under starten av [=TITLE] och efter
+  avkonfiguration av ett interface. Detta f”rhindrar problem som uppst†r
+  vid anv„ndning av n„tverksprotokollet *NetBIOS ”ver TCP/IP*.
+- lade till nya [.IDPNL_MOUSEACTIONS], att h†lla en eller flera shift-tangenter
+  under dubbelklick p† widgeten med musknapp 1 startar vissa
+  dialoger eller utf”r vissa aktioner
+- lade till ny sida med egenskaper [.IDPNL_PROPERTIES_PAGEWPASUPP] och en korresponderande
+  submeny *[=IDT_IDMEN_WPASUPP]*, vilken g”r det m”jligt att f† en WPA Supplicant synlig
+  och att best„mma utniv† f”r debugging av den.
+- Prioriteten hos WPA Supplicant „r upph”jd till "F”rgrundsserver", s† att det
+  periodiska WPA nyckelutbytet fungerar i de flesta „ven n„r CPU-intensiva
+  applikationer „r aktiva.
+  Posten *[=IDT_IDMEN_WPASUPP_RECFG]* p† *[=IDT_IDMEN_WPASUPP]* menyn
+  till†ter att †teransluta till WPA Supplicant, i fall d„r nyckelutbytet fortfarande
+  ligger nere.
+- lade till posten *[=IDT_IDMEN_IPCFG_PING]* p† menyn *[=IDT_IDMEN_IPCFG]*
+- lade till [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP egenskaper]
+  *[=IDT_IDCHB_GATEWAYNAME]* och *[=IDT_IDTXT_GATEWAYNAME]*
+  f”r att kunna addera en Wireless LAN router till %ETC%\hosts filen,
+  s† att den alltid kan n†s under samma namn.
+- bytte namn p† och omarbetade dialogen [.IDPNL_PROFILE], nu kan en anslutningsprofil
+  v„ljas inifr†n dialogen.
+- ut”kade [.IDPNL_HOTSPOT_SCAN Scanningsdialogen] s† att den kan st„ngas
+  med Escape-tangenten
 
 _*tg„rdat:*_
 .ul
-.. TODO - remove this line after translation
-- fixed an error in the GenMac Driver Interface Module, sometimes reporting more
-  than 100% signal strength 
-- fixed an error in the WPA Supplicant that would delay the 
-  connection to an accesspoint, when using certain GenMac drivers
-- fixed error preventing to connect to an access point with the GenPrism driver,
-  when using no encryption
-- the DHCP client deamon is now stopped when radio is turned
-  off and the TCP/IP interface of the Wireless LAN device was
-  configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
-- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
-  may now also begin with *0X* (upercase x character)
-- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK] 
-  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page 
-  for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
-  is longer than 43 characters (maximum allowed are 63 characters)
-- reworked DHCP handling, preventing from issuing DHCP requests twice
-- fixed error preventing to connect to an access point without encryption using
-  the GenPrism driver interface under certain circumstances
+- †tg„rdade ett fel i GenMac Driver Interface Module, som ibland rapporterade mer
+  „n 100% signalstyrka
+- †tg„rdade ett fel i WPA Supplicant som f”rdr”jde
+  anslutning till en accesspunkt, vid anv„ndning av vissa GenMac drivrutiner
+- †tg„rdade ett fel som f”rhindrar att ansluta till en accesspunkt med GenPrism drivrutinen,
+  n„r ingen kryptering anv„nds
+- DHCP klient-deamon stoppas nu n„r radion st„ngs av
+  och TCP/IP interfacet hos Wireless LAN devicet
+  konfigurerades av DHCP. Detta m”jligg”r riktig [.IDPNL_CONFIGURE_SWITCH].
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP nycklar] angivna i hexadecimalt format
+  kan nu ocks† inledas med *0X* (versalt x tecken)
+- [=TITLE] kommer inte att avbrytas l„ngre om egenskapen [=IDT_IDTXT_WPAPSK]
+  specificerad p† [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] sidan
+  f”r *[=IDT_IDSTR_WEPMODE_WPA_PSK]* eller *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
+  „r l„ngre „n 43 tecken (maximalt till†tet „r 63 tecken)
+- omarbetad DHCP hantering, f”rhindrande att skicka DHCP beg„ran tv† g†nger
+- †tg„rdade ett fel som f”rhindrar att ansluta till en accesspunkt utan kryptering med anv„ndning
+  av GenPrism drivrutinsinterface under vissa omst„ndigheter
 
 _*Onlinehj„lp:*_
 .ul compact
-.. TODO - remove this line after translation
-- [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
-  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
-- [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
-- [.IDPNL_PROFILE]: reworked panel and added information on new
-  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
+- [.IDPNL_MOUSEACTIONS]: lagt till information om nya musaktioner
+- [.IDPNL_PROPERTIES_PAGETCPIP]: lagt till information om nya egenskaper
+  *[=IDT_IDCHB_GATEWAYNAME]* och *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: lagt till nya sida med egenskaper
+- [.IDPNL_PROFILE]: omarbetat panel och lagt till information om nya
+  tryckknappar *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------
 .3 Version 3.00
@@ -2009,7 +1966,7 @@ _*tg„rdat:*_
 .ul
 - implementerade saknad kod f”r att lagra egenskapen
   *[=IDT_IDCHB_BEEPRANGE]* hos sidan [.IDPNL_PROPERTIES_PAGEERROR]
-  i [=TITLE] notboken med egenskaper
+  i [=TITLE] anteckningsboken med egenskaper
 - †tg„rdade fel i GenMac-modul som hindrade anv„ndning om en WLAN drivrutin inte
   var den f”rsta och enda
 - †tg„rdade drivrutin i *[=IDT_IDMEN_HOTSPOT_SCAN]* dialogen f”rhindrade
@@ -2479,12 +2436,12 @@ till respektive spr†k:
 - Tyska
 = Christian Langanke [mailto:cla@clanganke.de]
 - Svenska
-= Bj”rn S”derstr”m [mailto:bjorso@os2ug.se]
-.. - French
+= Bj”rn S”derstr”m [mailto:bjorso@bjorso.com]
+.. - Franska
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
-- Italiensk
+- Italienska
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
-- Dutch
+- Holl„ndska
 = Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
 
 .. =============================================================================
