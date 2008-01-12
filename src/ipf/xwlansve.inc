@@ -1,13 +1,13 @@
 .. ***************************** Module Header *******************************
 ..
-.. Module Name: xwlansve.inc Edited by Bj”rn S”derstr”m 4/1-08
+.. Module Name: xwlansve.inc
 ..
 .. Wireless LAN Monitor help source include file
 .. Requires HyperText/2 package to compile
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.52 2008-01-12 20:55:54 cla Exp $
+.. $Id: xwlansve.inc,v 1.53 2008-01-12 23:22:14 cla Exp $
 ..
 .. ===========================================================================
 ..
