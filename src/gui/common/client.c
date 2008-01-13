@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.196 2008-01-12 23:48:50 cla Exp $
+* $Id: client.c,v 1.197 2008-01-13 00:21:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -3204,7 +3204,27 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_HOTSPOT_LAUNCHBROWSER:
-      LaunchDefaultBrowser( NULL);
+      {
+               APIRET         rc = NO_ERROR;
+               CHAR           szDefaultGateway[ 32];
+               CHAR           szUrl[ 32];
+static         PSZ            pszUrlMask = "http://%s";
+
+      // determine URL of gateway
+      if (pcd->pd.fTCPIPSetGatewayName)
+         sprintf( szUrl, pszUrlMask, pcd->pd.szTCPIPGatewayName);
+      else
+         {
+         rc = WLanQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
+         if (rc == NO_ERROR)
+            sprintf( szUrl, pszUrlMask, szDefaultGateway);
+         else
+            szUrl[ 0] = 0;
+         }
+
+      // launch the web browser
+      LaunchDefaultBrowser( szUrl);
+      }
       break;
 
    // ------------------------------------------------
