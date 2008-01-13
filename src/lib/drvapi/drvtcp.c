@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.59 2008-01-12 23:48:54 cla Exp $
+* $Id: drvtcp.c,v 1.60 2008-01-13 00:30:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -826,14 +826,15 @@ do
 
    // delete interface
 
-   if (!_isLLAAddressSet( ulInterface))
+   if ((!fSetLLAAddress) || (!_isLLAAddressSet( ulInterface)))
       _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
 
    // set LLA address
-   _setLLAAddress( ulInterface);
+   if (fSetLLAAddress)
+      _setLLAAddress( ulInterface);
 
    // interface configured
    fResult = TRUE;
