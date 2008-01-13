@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.10 2008-01-12 23:48:53 cla Exp $
+.. $Id: xwlannld.inc,v 1.11 2008-01-13 00:39:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1826,10 +1826,17 @@ om te schakelen tussen bedrade en draadloze interfaces.
 .
 _*Nieuw:*_
 .ul
-- code toegevoegd om LLA geldige adressen (169.254/16) in te stellen (!) bij alle
-  niet gebruikte interfaces vanhet systeem tijdens het opstarten van [=TITLE] en
-  na het uitschakelen van een interface. Dit voorkomt problemen bij het
-  gebruik van het *NetBIOS over TCP/IP* netwerkprotocol.
+.. ### TODO (remove this comment line after translation)
+- added code to set a LLA compliant address (169.254/16) for the TCP/IP
+  interface of the wireless network interface, when a Wireless LAN
+  connection is disconnected from. This prevents from problems when 
+  using the network protocol *NetBIOS over TCP/IP*. This feature can be
+  turned off on the [.IDPNL_PROPERTIES_PAGETCPIP] properties page.
+.. ### your previous translation
+.. - code toegevoegd om LLA geldige adressen (169.254/16) in te stellen (!) bij alle
+..   niet gebruikte interfaces vanhet systeem tijdens het opstarten van [=TITLE] en
+..   na het uitschakelen van een interface. Dit voorkomt problemen bij het
+..   gebruik van het *NetBIOS over TCP/IP* netwerkprotocol.
 - nieuwe [.IDPNL_MOUSEACTIONS] toegevoegd, het vasthouden van ‚‚n of
   meerdere shift toetsen tijdens het dubbelklikken van het widget met muisknop
   ‚‚n zal bepaalde dialogen openen of bepaalde acties uitvoeren.

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.175 2008-01-12 23:48:52 cla Exp $
+.. $Id: xwlandeu.inc,v 1.176 2008-01-13 00:39:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -406,8 +406,8 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
   Wireless LAN Routers zur Datei %ETC%\hosts hinzuzufÅgen
 - [=IDT_IDCHB_SETLLAADDRESS]
 = wÑhlen Sie diese Option, damit fÅr die TCP/IP-Schnittstelle des
-  Netzwerkadapters eine LLA-Adresse (169.254/16) gesetzt wird, wenn
-  eine Wireless LAN-Verbindung beendet wird.
+  kabellosen Netzwerkadapters eine LLA-Adresse (169.254/16) gesetzt wird,
+  wenn eine Wireless LAN-Verbindung beendet wird.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -1910,10 +1910,11 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
 .
 _*Neu:*_
 .ul
-- alle unbenutzen TCP/IP-Schnittstellen werden bei Start des [=TITLE]
-  und nach Dekonfiguration einer Schnittstelle auf eine LLA-kompatible
-  Adresse (169.254/16) konfiguriert. Dies behebt Probleme bei der Verwendung
-  des Netzwerkprotokolls *NetBIOS Åber TCP/IP*.
+- nach Verbindungsabbau wird die TCP/IP-Schnittstelle des kabellosen
+  Netzwerkadapters auf eine LLA-Adresse (169.254/16) gesetzt, dies 
+  behebt Probleme bei der Verwendung des Netzwerkprotokolls *NetBIOS
+  Åber TCP/IP*. Dies kann in den [.IDPNL_PROPERTIES_PAGETCPIP]-Eigenschaften
+  abgeschaltet werden.
 - neue [.IDPNL_MOUSEACTIONS] hinzugefÅgt, das DrÅcken von Shift-Tasten
   wÑhrend Doppelklick auf das Widget mit Mausknopf Eins startet bestimmte
   Dialoge oder fÅhrt bestimmte Aktionen durch

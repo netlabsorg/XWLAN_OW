@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.54 2008-01-12 23:48:53 cla Exp $
+.. $Id: xwlansve.inc,v 1.55 2008-01-13 00:39:58 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1827,10 +1827,17 @@ att v„xla mellan kabel och wireless interface.
 .
 _*Nytt:*_
 .ul
-- lade till kod f”r att st„lla in LLA komplianta adresser (169.254/16) hos alla (!)
-  oanv„nda interface hos systemet under starten av [=TITLE] och efter
-  avkonfiguration av ett interface. Detta f”rhindrar problem som uppst†r
-  vid anv„ndning av n„tverksprotokollet *NetBIOS ”ver TCP/IP*.
+.. ### TODO (remove this comment line after translation)
+- added code to set a LLA compliant address (169.254/16) for the TCP/IP
+  interface of the wireless network interface, when a Wireless LAN
+  connection is disconnected from. This prevents from problems when 
+  using the network protocol *NetBIOS over TCP/IP*. This feature can be
+  turned off on the [.IDPNL_PROPERTIES_PAGETCPIP] properties page.
+.. ### your previous translation
+..- lade till kod f”r att st„lla in LLA komplianta adresser (169.254/16) hos alla (!)
+..  oanv„nda interface hos systemet under starten av [=TITLE] och efter
+..  avkonfiguration av ett interface. Detta f”rhindrar problem som uppst†r
+..  vid anv„ndning av n„tverksprotokollet *NetBIOS ”ver TCP/IP*.
 - lade till nya [.IDPNL_MOUSEACTIONS], att h†lla en eller flera shift-tangenter
   under dubbelklick p† widgeten med musknapp 1 startar vissa
   dialoger eller utf”r vissa aktioner
