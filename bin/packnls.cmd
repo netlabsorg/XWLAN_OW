@@ -14,7 +14,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: packnls.cmd,v 1.1 2008-01-04 01:58:23 cla Exp $
+* $Id: packnls.cmd,v 1.2 2008-01-16 20:25:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -164,14 +164,14 @@ CreateNlsPack: PROCEDURE EXPOSE (GlobalVars)
     rc = LINEOUT( ScriptFile, ' CALL HTEXT xwlani'LanguageId'.txt');
     rc = LINEOUT( ScriptFile);
 
-    /* set timestamp */
+    /* set timestamp for files */
     'call touchrel' TmpDir;
 
     /* pack zip file */
     CurrentDir = DIRECTORY();
     rcx = DIRECTORY( TmpDir);
     rcx = SysFileDelete( ZipName);
-    'zip -qr' ZipName '. -i *';
+    'zip -qro' ZipName '. -i *';
     rcx = DIRECTORY( '..');
     rcx = DIRECTORY( CurrentDir);
 
