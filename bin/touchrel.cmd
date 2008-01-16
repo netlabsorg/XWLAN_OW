@@ -64,8 +64,15 @@ TouchFiles: PROCEDURE
  IF (rc = 0) THEN
  DO
     /* process all files */
+    /* - as newer versions of touch don't support  */
+    /*   wildcards we have to expand them here     */
+    /* - to reduce overhead, we collect some files */
+    /*   for each call to touch.exe                */
+    FileList = '';
     DO f = 1 TO Files.0
-       'call touch -t' TimeStamp Files.f;
+       FileList = FileList Files.f;
+       IF ((LENGTH( FileList) > 1024) | (f = Files.0)) THEN
+          'call touch -t' TimeStamp FileList;
     END;
  END;
 
