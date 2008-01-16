@@ -73,7 +73,8 @@ TouchFiles: PROCEDURE
        FileList = FileList Files.f;
        IF ((LENGTH( FileList) > 768) | (f = Files.0)) THEN
        DO
-          Command = 'call touch -t' TimeStamp FileList;
+          /* explicitely call touch.exe to avoid 4os2 internal command */
+          Command = 'call touch.exe -t' TimeStamp FileList;
           '' Command 
           FileList = '';
        END
