@@ -71,8 +71,12 @@ TouchFiles: PROCEDURE
     FileList = '';
     DO f = 1 TO Files.0
        FileList = FileList Files.f;
-       IF ((LENGTH( FileList) > 1024) | (f = Files.0)) THEN
-          'call touch -t' TimeStamp FileList;
+       IF ((LENGTH( FileList) > 768) | (f = Files.0)) THEN
+       DO
+          Command = 'call touch -t' TimeStamp FileList;
+          '' Command 
+          FileList = '';
+       END
     END;
  END;
 
