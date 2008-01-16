@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.14 2008-01-12 23:48:54 cla Exp $
+* $Id: commonita.rch,v 1.15 2008-01-16 19:34:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -56,8 +56,7 @@
 #define IDT_IDPBS_DEFAULT                   "~Valore assunto"
 #define IDT_IDPBS_HELP                      "A~iuto"
 #define IDT_IDPBS_CLOSE                     "~Chiudi"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDPBS_SELECTPROFILE             "~Select"
+#define IDT_IDPBS_SELECTPROFILE             "~Seleziona"
 #define IDT_IDPBS_CREATEPROFILE             "~Nuovo"
 #define IDT_IDPBS_COPYPROFILE               "~Copia"
 #define IDT_IDPBS_EDITPROFILE               "~Modifica"
@@ -74,7 +73,7 @@
 #define IDT_IDPBS_CONNECT                   "~Connetti"
 #define IDT_IDPBS_EDITSCRIPT                "~Modifica file script"
 #define IDT_IDPBS_OPEN                      "~Apri"
-#define IDT_IDPBS_VIEWLOG                   "~Visualiza file log"
+#define IDT_IDPBS_VIEWLOG                   "~Visualizza file log"
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
@@ -115,55 +114,52 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
 #define IDT_IDGRP_RADIOSELECT               "Impostazioni radio"
-#define IDT_IDTXT_RADIOSTARTUP              "Attiva all'avvio del programma"
+#define IDT_IDTXT_RADIOSTARTUP              "Stato all'avvio del programma"
 #define IDT_IDCHB_RADIOSHUTDOWN             "Disattiva al termine del ~programma"
 #define IDT_IDCHB_RADIOSTOP                 "Disattiva in mancanza di ~connessione"
-#define IDT_IDTXT_RADIOSTOPWAIT             "Tempo di attesa prima della disattivazione (in min.)"
+#define IDT_IDTXT_RADIOSTOPWAIT             "tempo di attesa prima della disattivazione (in min.)"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCAN       "Ricerca connessioni"
 #define IDT_IDGRP_CONNECTIONSCAN            "Impostazioni ricerca connessioni"
 #define IDT_IDCHB_SCANONSTARTUP             "ricerca connessioni all'avvio"
-#define IDT_IDCHB_SCANONREINSERT            "ricerca connessioni all'inserimento della carta"
-#define IDT_IDTXT_SCANINTERVAL              "Intervallo in secondi per il cambio profilo"
-#define IDT_IDTXT_SCANRETRIES               "Numero di tentativi"
+#define IDT_IDCHB_SCANONREINSERT            "ricerca connessioni all'inserimento della scheda"
+#define IDT_IDTXT_SCANINTERVAL              "intervallo in secondi prima del cambio profilo"
+#define IDT_IDTXT_SCANRETRIES               "numero di tentativi"
 
 #define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
 #define IDT_IDGRP_TCPIP                     "Propriet… configurazione TCP/IP"
 #define IDT_IDCHB_TRIGGERWAN                "Chiamata WAN al momento della connessione"
-#define IDT_IDCHB_EXECSETUP                 "Esegui configurazione LAN alla disconnessione"
+#define IDT_IDCHB_EXECSETUP                 "Esegui configurazione LAN quando disconnesso"
 #define IDT_IDTXT_CONFLRESOLVE              "Risolvi i conflitti di spazio di indirizzo"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDCHB_GATEWAYNAME               "Add router name to DNS"
-#define IDT_IDTXT_GATEWAYNAME               "Name for router"
-// ### TODO (remove this comment line after translation)
-#define IDT_IDCHB_SETLLAADDRESS             "Set LLA Addresses on disconnect"
+#define IDT_IDCHB_GATEWAYNAME               "Aggiungi nome router al DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Nome router"
+#define IDT_IDCHB_SETLLAADDRESS             "Imposta indirizzo LLA quando disconnesso"
 
-// ### TODO (remove this comment line after translation)
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
-#define IDT_IDGRP_WPASUPP                   "WPA Supplicant Properties"
-#define IDT_IDCHB_WPASHOW                   "~Show WPA Supplicant"
-#define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
+#define IDT_IDGRP_WPASUPP                   "Impostazioni WPA Supplicant"
+#define IDT_IDCHB_WPASHOW                   "~Mostra WPA Supplicant"
+#define IDT_IDTXT_WPADEBLEVEL               "Livello debug"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Propriet… script"
 #define IDT_IDCHB_ENABLESCRIPTS             "attiva script"
-#define IDT_IDTXT_SCRIPTPATH                "Percorso per i file script"
+#define IDT_IDTXT_SCRIPTPATH                "percorso per i file script"
 #define IDT_IDCHB_WAITFORSCRIPTS            "attendi il completamento dello script"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Azioni mouse"
 #define IDT_IDGRP_MASELECT                  "Impostazioni azioni mouse"
-#define IDT_IDTXT_MB1DBLCLICK               "Doppio clic con il tasto 1:"
+#define IDT_IDTXT_MB1DBLCLICK               "Doppio clic tasto uno:"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Gestione errori"
 #define IDT_IDGRP_NOTIFYSETUP               "Notifica errori"
-#define IDT_IDCHB_BEEPPROFILEERR            "bip errore se il profilo non pu• essere attivato"
-#define IDT_IDCHB_BEEPCONFIGERR             "bip errore se la configurazione TCP/IP fallisce"
-#define IDT_IDCHB_BEEPRANGE                 "bip errore quando si esce di portata"
+#define IDT_IDCHB_BEEPPROFILEERR            "bip di errore se il profilo non pu• essere attivato"
+#define IDT_IDCHB_BEEPCONFIGERR             "bip di errore se la configurazione TCP/IP fallisce"
+#define IDT_IDCHB_BEEPRANGE                 "bip di errore quando si esce di portata"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Visualizzazione"
 #define IDT_IDGRP_DISPLAYSETUP              "Impostazioni visualizzazione 1/2"
-#define IDT_IDTXT_BITMAPSIZE                "Dimensioni bitmap stato"
-#define IDT_IDTXT_BITMAPROTATION            "Rotazione bitmap stato"
+#define IDT_IDTXT_BITMAPSIZE                "Dimensioni bitmap di stato"
+#define IDT_IDTXT_BITMAPROTATION            "Rotazione bitmap di stato"
 
 #define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Visualizzazione"
 #define IDT_IDGRP_DISPLAYSETUP2             "Impostazioni visualizzazione 2/2"
@@ -176,7 +172,7 @@
 #define IDT_IDTXT_PROGNAME                  __PROGNAME__
 #define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
 #define IDT_IDTXT_VERSION                   __VERSION__
-#define IDT_IDTXT_AUTHORS                   "by " __AUTHORS__
+#define IDT_IDTXT_AUTHORS                   "di " __AUTHORS__
 #define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
 
 // ---------------- dialog resource strings for profile notebook
@@ -189,7 +185,7 @@
 #define IDT_IDTXT_MODECAPTION               "Connetti a"
 #define IDT_IDCBX_MODE                      "STA_MODE"
 #define IDT_IDTXT_SSIDCAPTION               "Nome rete / System Service ID (SSID)"
-#define IDT_IDCHB_CREATEIBSS                "Crea una rete se non ne se ne trova nessuna"
+#define IDT_IDCHB_CREATEIBSS                "Crea rete se non ne se ne trova nessuna"
 #define IDT_IDCHB_INCLUDEINSCAN             "Includi nella scansione connessioni"
 
 #define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Connessione"
@@ -212,9 +208,9 @@
 
 #define IDT_IDDLG_CONFIGMORETCPIP           "Opzioni TCP/IP per il profilo '%s'"
 #define IDT_IDTXT_GATEWAY                   "Gateway predefinito"
-#define IDT_IDCHB_CONFIGDNS                 "Configura Servizio Nomi Dominio"
+#define IDT_IDCHB_CONFIGDNS                 "Configura servizio nomi dominio"
 #define IDT_IDTXT_DOMAIN                    "Nome dominio TCP/IP"
-#define IDT_IDTXT_DNS                       "Server nomi dominio"
+#define IDT_IDTXT_DNS                       "Server nomi dominio (DNS)"
 #define IDT_IDTXT_MTU                       "Maximum Transmission Unit (MTU)"
 #define IDT_IDTXT_MTUMANUAL                 "Valore definito dall'utente"
 
@@ -226,7 +222,7 @@
 #define IDT_IDTXT_NEWPRFNAME                "Indicare il nome del nuovo profilo di connessione"
 
 #define IDT_IDDLG_SCANHOTSPOT               "Ricerca hotspot"
-#define IDT_IDTXT_NETSELECT                 "Selezionare il tipo di accesso della rete:"
+#define IDT_IDTXT_NETSELECT                 "Selezionare il tipo di accesso alla rete:"
 
 #define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Selezione profilo"
 #define IDT_IDTXT_SELPROFILE                "Selezionare il profilo per la rete:"
@@ -241,37 +237,35 @@
 
 #define IDT_IDMEN_PROPERTIES                "I~mpostazioni"
 #define IDT_IDMEN_ENABLERADIO               "~Abilita radio"
-#define IDT_IDMEN_SCANCONNECTION            "~Ricerca connessione"
+#define IDT_IDMEN_SCANCONNECTION            "~Ricerca connessioni"
 
 #define IDT_IDMEN_HOTSPOT                   "~Hotspot pubblico"
-#define IDT_IDMEN_HOTSPOT_CONNECT           "~connetti hotspot"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~connetti a hotspot"
 #define IDT_IDMEN_HOTSPOT_BROWSER           "lancia ~browser web"
 #define IDT_IDMEN_HOTSPOT_COPYPRF           "crea ~profilo connessione"
 #define IDT_IDMEN_HOTSPOT_SCAN              "~ricerca hotspot..."
-#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Lancio browser web"
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "lancia browser web"
 
-#define IDT_IDMEN_EDITPROFILE               "Aggiungi/~Modifica profilo"
+#define IDT_IDMEN_EDITPROFILE               "Aggiungi/~modifica profilo"
 #define IDT_IDMEN_SELECTPROFILE             "Seleziona ~profilo"
 
 #define IDT_IDMEN_IPCFG                     "Interfaccia ~TCP/IP"
 #define IDT_IDMEN_IPCFG_CONFIG              "(ri)~configura"
 #define IDT_IDMEN_IPCFG_UNCONFIG            "~disabilita"
-// ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_IPCFG_PING                "~ping router"
 
-// ### TODO (remove this comment line after translation)
 #define IDT_IDMEN_WPASUPP                   "WP~A Supplicant"
-#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
-#define IDT_IDMEN_WPASUPP_RECFG             "~Reconnect"
-#define IDT_IDMEN_WPASUPP_DLEVEL            "~Debug level"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Visibile"
+#define IDT_IDMEN_WPASUPP_RECFG             "~Riconnetti"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~Livello debug"
 // keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
-#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Message Dump (very verbose)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (verbose)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Info (normal)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Dump messaggio (molto prolisso)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Debug (prolisso)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Informativo (normale)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Avvisi (discreto)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errori (molto discreto)"
 //
-#define IDT_IDMEN_WPASUPP_DISMISS           "~Dismiss this menu"
+#define IDT_IDMEN_WPASUPP_DISMISS           "~Chiudi questo menu"
 
 #define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WLAN"
 
@@ -362,12 +356,11 @@
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Imposta cartella script"
 
 // keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
-// ### TODO (remove this comment line after translation)
-#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Message Dump (very verbose)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (verbose)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Info (normal)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnings (quiet)"
-#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errors (very quiet)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Dump messaggio (molto prolisso)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Debug (prolisso)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Informativo (normale)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Avvisi (discreto)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errori (molto discreto)"
 
 // ---------------- status strings
 
@@ -375,7 +368,7 @@
 #define IDT_IDSTR_STATUS_DISABLED           "Disabilitato"
 #define IDT_IDSTR_STATUS_SEARCHING          "Ricerca in corso..."
 #define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Connesso a IBSS"
-#define IDT_IDSTR_STATUS_CONNECTEDESS       "Conneso a ESS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Connesso a ESS"
 #define IDT_IDSTR_STATUS_OUTOFRANGE         "Fuori portata!"
 #define IDT_IDSTR_STATUS_CONNECTEDWDS       "Connesso a WDS"
 #define IDT_IDSTR_STATUS_INTERNALERROR      "Errore interno!"
@@ -409,19 +402,19 @@
 #define IDT_IDSTR_TITLE_20PIXEL             "20 pixel"
 #define IDT_IDSTR_TITLE_DESCRIPTION         "Descrizione"
 #define IDT_IDSTR_TITLE_RESOURCE            "Origine"
-#define IDT_IDSTR_DEFAULTSOURCE             "-interna-"
+#define IDT_IDSTR_DEFAULTSOURCE             "-integrata-"
 
 // ---------------- scan dialog container titles
 
 #define IDT_IDSTR_TITLE_TYPE                "Tipo"
-#define IDT_IDSTR_TITLE_SSID                "Nome rete (SSID)"
-#define IDT_IDSTR_TITLE_PROFILES            "Profili corrispondenti"
-#define IDT_IDSTR_TITLE_ACCESSTYPE          "Tipo di accesso"
-#define IDT_IDSTR_TITLE_SIGNAL              "Segnale"
-#define IDT_IDSTR_TITLE_CHANNEL             "Canale"
-#define IDT_IDSTR_TITLE_MACADDRESS          "Indirizzo MAC"
+#define IDT_IDSTR_TITLE_SSID                "nome rete (SSID)"
+#define IDT_IDSTR_TITLE_PROFILES            "profili corrispondenti"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "tipo di accesso"
+#define IDT_IDSTR_TITLE_SIGNAL              "segnale"
+#define IDT_IDSTR_TITLE_CHANNEL             "canale"
+#define IDT_IDSTR_TITLE_MACADDRESS          "indirizzo MAC"
 
-#define IDT_IDSTR_ITEM_HIDDEN               "<nascostA>"
+#define IDT_IDSTR_ITEM_HIDDEN               "<nascosta>"
 #define IDT_IDSTR_ITEM_PUBLIC               "pubblica"
 #define IDT_IDSTR_ITEM_PRIVATE              "privata"
 
