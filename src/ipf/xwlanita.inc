@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.22 2008-01-16 19:39:28 cla Exp $
+.. $Id: xwlanita.inc,v 1.23 2008-01-18 18:03:07 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1830,17 +1830,10 @@ Una volta eseguita questa modifica, baster… un doppio clic sull'elemento XCenter
 .
 _*Nuovo:*_
 .ul
-.. ### TODO (remove this comment line after translation)
-- added code to set a LLA compliant address (169.254/16) for the TCP/IP
-  interface of the wireless network interface, when a Wireless LAN
-  connection is disconnected from. This prevents from problems when 
-  using the network protocol *NetBIOS over TCP/IP*. This feature can be
-  turned off on the [.IDPNL_PROPERTIES_PAGETCPIP] properties page.
-.. ### your previous translation
-..- aggiunto codice per impostare indirizzi LLA compliant (169.254/16) su tutte (!)
-..  le interfacce inutilizzate del sistema durante l'avvio di [=TITLE] e dopo aver
-..  annullato la configurazione di una interfaccia, in modo da prevenire problemi con
-..  il protocollo *NetBIOS over TCP/IP*
+- aggiunto codice per impostare automaticamente un indirizzo "LLA compliant" (169.254/16)
+  per l'interfaccia TCP/IP della scheda di rete wireless nel momento in cui ci si disconnette
+  dalla rete LAN Wireless, in modo da evitare problemi se si sta usando il protocollo *NetBIOS
+  su TCP/IP*. La funzione si pu• disattivare dalla pagina di impostazioni [.IDPNL_PROPERTIES_PAGETCPIP].
 - aggiunte nuove [.IDPNL_MOUSEACTIONS]: premendo uno o pi— tasti
   mentre si clicca sullo widget con il tasto uno del mouse si determinano azioni
   particolari
