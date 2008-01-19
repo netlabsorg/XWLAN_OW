@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.71 2007-12-30 18:55:28 cla Exp $
+* $Id: genmac.c,v 1.72 2008-01-19 10:54:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -1070,6 +1070,16 @@ do
       WpaCliTerminate();
 
    // --------------------------------------------------
+
+   {
+   // reset to automatic authentication selection, (normally
+   // "open" is set), otherwise WEP keys may not be reset
+   // after WPA connection has been used
+   // req. for:
+   //   - GenMac Wrapper Atheros Wlan [168C:1014]
+   ULONG ulDefaultAuthenticationMode = Ndis802_11AuthModeAutoSwitch;
+   OIDSET( hfileDriver, OID_802_11_AUTHENTICATION_MODE, ulDefaultAuthenticationMode);
+   }
 
    // remove WEP keys (according to NDIS docs all keys must
    // be deleted before setting the infrastructure mode )
