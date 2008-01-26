@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.197 2008-01-13 00:21:07 cla Exp $
+* $Id: client.c,v 1.198 2008-01-26 23:00:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -94,11 +94,18 @@
 static   PSZ            pszDefaultLanguage = "eng";
 static   CHAR           szHelpFile[ _MAX_PATH];
 
+// timer definitions
 #define TIMERID_CHECKWLANSTRENGTH        1
 #define TIMEOUT_CHECKWLANSTRENGTH      500
 
 #define TIMERID_CHECKPROFILE             2
+//      TIMEOUT_CHECKPROFILE determined by PROPERTIESDATA.ulScanIntervalSeconds
+
 #define TIMERID_DISABLERADIO             3
+//      TIMEOUT_DISABLERADIO determined by PROPERTIESDATA.ulDisableRadioOnDisconnectWait
+
+#define TIMERID_SCAN                     4
+#define TIMEOUT_SCAN                     5000
 
 // global static data
 static   PSZ            pszSemNameMask = "\\SEM32\\"__PROGSTEM__"\\Access\\%s";
@@ -2107,6 +2114,8 @@ do
          // make sure we reconfigure when card is reinstered
          _forceInterfaceConfiguration( pcd);
 
+         // restart timer for periodic scan
+         WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN, TIMEOUT_SCAN);
          }
       }
 
@@ -2323,8 +2332,12 @@ do
    // update for the first time
    WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
 
-   // start timer to update periodically
+
+   // initially start timer to update periodically
    WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
+
+   // initially start timer to scan periodically
+   WinStartTimer( CURRENTHAB, hwnd, TIMERID_SCAN,  TIMEOUT_SCAN);
 
    // start scan for profiles, which can establish a connection
    if (pcd->pd.fScanProfilesOnStartup)
@@ -3654,6 +3667,23 @@ switch (ulTimerId)
       WLanEnableRadio( pcd->hfileDriver, FALSE);
 
       break; // case TIMERID_DISABLERADIO:
+
+   // ------------------------------------
+
+   case TIMERID_SCAN:
+      {
+
+               ULONG          ulItems;
+
+      if (_isConnected( pcd->ulSignal))
+         // connected, no periodic scan required
+         WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN);
+      else
+         // do a scan
+         WLanScan( pcd->hfileDriver, NULL, &ulItems);
+
+      }
+      break; // case TIMERID_SCAN:
 
    } // switch (LONGFROMMP( mp1))
 
