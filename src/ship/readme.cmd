@@ -1,5 +1,5 @@
 /*
- *      README.CMD - WLAN Monitor Widget Installation - Netlabs WLAN Project 2003-2006
+ *      README.CMD - WLAN Monitor Widget Installation - Netlabs WLAN Project 2003-2008
  */
 /*****************Module Header *******************************
 *
@@ -9,7 +9,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: readme.cmd,v 1.4 2006-05-21 19:37:40 cla Exp $
+* $Id: readme.cmd,v 1.5 2008-01-26 17:10:26 cla Exp $
 *
 * ===========================================================================
 *

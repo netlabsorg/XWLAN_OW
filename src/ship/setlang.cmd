@@ -1,5 +1,5 @@
 /*
- *      SETLANG.CMD - Wireless LAN Monitor Language Setup - Netlabs WLAN Project 2003-2006
+ *      SETLANG.CMD - Wireless LAN Monitor Language Setup - Netlabs WLAN Project 2003-2008
  *
  *      Syntax: SETLANG [*|xxx]
  *
@@ -20,7 +20,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: setlang.cmd,v 1.5 2007-12-02 21:58:17 cla Exp $
+* $Id: setlang.cmd,v 1.6 2008-01-26 17:10:26 cla Exp $
 *
 * ===========================================================================
 *

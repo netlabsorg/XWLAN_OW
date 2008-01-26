@@ -1,5 +1,5 @@
 /*
- *      INSTWGT.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2006
+ *      INSTWGT.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2008
  *
  *      Syntax: INSTWGT
  *
@@ -17,7 +17,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instwgt.cmd,v 1.8 2006-09-24 17:45:11 cla Exp $
+* $Id: instwgt.cmd,v 1.9 2008-01-26 17:10:26 cla Exp $
 *
 * ===========================================================================
 *

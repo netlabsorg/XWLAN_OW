@@ -1,5 +1,5 @@
 /*
- *      INSTEXE.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2006
+ *      INSTEXE.CMD - Wireless LAN Monitor Installation - Netlabs WLAN Project 2003-2008
  *
  *      Syntax: INSTEXE
  *
@@ -21,7 +21,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: instexe.cmd,v 1.9 2006-05-21 19:37:39 cla Exp $
+* $Id: instexe.cmd,v 1.10 2008-01-26 17:10:25 cla Exp $
 *
 * ===========================================================================
 *
