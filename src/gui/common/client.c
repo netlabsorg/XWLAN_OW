@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.198 2008-01-26 23:00:18 cla Exp $
+* $Id: client.c,v 1.199 2008-03-29 23:39:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -389,6 +389,28 @@ do
    } while (FALSE);
 
 return ulDriverId;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _printfTimestamp( PSZ pszMessage)
+{
+
+#ifdef DEBUG
+         PPIB           ppib;
+         PTIB           ptib;
+         DATETIME       dt;
+static   PSZ            pszTimeStampMask = "(0x%08x:%u) %s %02u.%02u.%02u,%02u\n";
+
+if (!pszMessage)
+   pszMessage = "";
+
+DosGetInfoBlocks( &ptib, &ppib);
+DosGetDateTime( &dt);
+printf( pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal,
+        pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
+#endif
+return;
 }
 
 // --------------------------------------------------------------------------
@@ -2160,6 +2182,7 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType)
 
          BOOL           fRadioOnStartup;
 
+// _printfTimestamp( __FUNCTION__ " >>>");
 do
    {
    // check parms
@@ -2400,6 +2423,8 @@ do
 // always check signal status at least once
 // to obtain correct bitmap
 _checkWLanStatus( pcd);
+
+// _printfTimestamp( __FUNCTION__ " <<<");
 return;
 }
 
