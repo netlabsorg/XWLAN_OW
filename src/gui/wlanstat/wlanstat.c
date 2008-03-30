@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.c,v 1.4 2005-10-03 12:39:34 cla Exp $
+* $Id: wlanstat.c,v 1.5 2008-03-30 16:00:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -91,10 +91,6 @@ do
 
    // initialize dynamically linked IP interface for our driver lib
    rc = WLanDriverInitialize();
-
-#ifdef CRASHTEST
-WLanIsIpInterfaceAvailable( 0);
-#endif
 
    // parse the command line: there might be a driver name in argv[1]
    // launch application window
