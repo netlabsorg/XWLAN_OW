@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.6 2008-03-30 23:00:18 cla Exp $
+* $Id: drvtcpcfg.h,v 1.7 2008-03-30 23:02:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -52,7 +52,7 @@ APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULO
 APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
                                   ULONG ulNetmask, ULONG ulMetric);
 APIRET TcpCfgDeleteInterface( ULONG ulInterface);
-APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable)
+APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable);
 
 // macros
 #define TcpCfgGetInterfaceFlags(i) TcpCfgGetInterfaceConfigItem( i, TCPCFG_IF_ITEM_FLAGS)
