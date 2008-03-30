@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.1 2008-03-30 15:58:37 cla Exp $
+* $Id: drvtcpcfg.h,v 1.2 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,10 +44,9 @@ PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode);
 USHORT TcpCfgSetInterfaceFlags( ULONG ulInterface, USHORT usNewFlags);
 USHORT TcpCfgGetInterfaceFlags( ULONG ulInterface);
 
-// TODO: rename IpLabel to Label
-PSZ TcpCfgGetAscIpLabel( ULONG ulIpAddress);
-ULONG TcpCfgGetNumIpLabel( PSZ pszIpLabel);
-BOOL TcpCfgIsIpLabelValid( PSZ pszIpLabel);
+PSZ TcpCfgGetItemLabel( ULONG ulIpAddress);
+ULONG TcpCfgGetItemNum( PSZ pszIpLabel);
+BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel);
 
 BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface);
 BOOL TcpCfgSetLLAAddress( ULONG ulInterface);

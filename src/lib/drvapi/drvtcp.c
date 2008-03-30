@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.62 2008-03-30 15:58:37 cla Exp $
+* $Id: drvtcp.c,v 1.63 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -321,8 +321,8 @@ do
       break;
 
    // determine string values
-   strcpy( szIpAddress, WLanGetAscIpLabel( ptcd->ulIpAddress));
-   strcpy( szNetmask,  WLanGetAscIpLabel( ptcd->ulNetmask));
+   strcpy( szIpAddress, TcpCfgGetItemLabel( ptcd->ulIpAddress));
+   strcpy( szNetmask,  TcpCfgGetItemLabel( ptcd->ulNetmask));
 
    if (ptcd->ulNetmask == -1)
       {
@@ -363,7 +363,7 @@ do
    // set default route
    if (ptcd->fCfgGateway)
       // add route (has been deleted above)
-      WLanSetDefaultRoute( WLanGetAscIpLabel( ptcd->ulGatewayAddress));
+      WLanSetDefaultRoute( TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
 
    // configure naming service
    if (ptcd->fCfgNameserver)
@@ -378,7 +378,7 @@ do
                "domain %s\r\n"
                "nameserver %s\r\n",
                ptcd->szDomainName,
-               WLanGetAscIpLabel( ptcd->ulNameserverAddress));
+               TcpCfgGetItemLabel( ptcd->ulNameserverAddress));
 
       // delete file first - ignore errors
       WtkDeleteFile( szResolvFile);
@@ -614,7 +614,7 @@ do
 
 
    // check if interface is available
-   if (!WLanIsIpInterfaceAvailable( ulInterface))
+   if (!TcpCfgIsIpInterfaceAvailable( ulInterface))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
@@ -678,7 +678,7 @@ do
 
 
    // check if interface is available
-   if (!WLanIsIpInterfaceAvailable( ulInterface))
+   if (!TcpCfgIsIpInterfaceAvailable( ulInterface))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
@@ -740,7 +740,7 @@ do
       fInterfaceConfigured = *pfInterfaceConfigured;
 
    // check if interface is available
-   if (!WLanIsIpInterfaceAvailable( ulInterface))
+   if (!TcpCfgIsIpInterfaceAvailable( ulInterface))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
@@ -782,7 +782,7 @@ do
       fInterfaceConfigured = *pfInterfaceConfigured;
 
    // check if interface is available
-   if (!WLanIsIpInterfaceAvailable( ulInterface))
+   if (!TcpCfgIsIpInterfaceAvailable( ulInterface))
       {
       rc = ERROR_FILE_NOT_FOUND;
       break;
@@ -911,7 +911,7 @@ do
          continue;
 
       // interface must be available
-      if (!WLanIsIpInterfaceAvailable( i))
+      if (!TcpCfgIsIpInterfaceAvailable( i))
          continue;
 
       // determine net address part for interface to check
@@ -1008,7 +1008,7 @@ do
    // loop through all interfaces and complete configurations
    for (i = 0; ((i < 10) && (rc == NO_ERROR)); i++)
       {
-      if (WLanIsIpInterfaceAvailable( i))
+      if (TcpCfgIsIpInterfaceAvailable( i))
          {
          // set LLA address for available interfaces
          // if not configured
@@ -1098,7 +1098,7 @@ do
       }
 
    // query default interface
-   rc = WLanQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
+   rc = TcpCfgQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
    if (rc != NO_ERROR)
       break;
 
@@ -1210,61 +1210,6 @@ return rc;
 // ##########################################################################
 
 
-BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface)
-{
-return  TcpCfgIsIpInterfaceAvailable( ulInterface);
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface)
-{
-return TcpCfgIsIpInterfaceConfigured( ulInterface);
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanIsIpInterfaceUp( ULONG ulInterface)
-{
-return TcpCfgIsIpInterfaceUp( ulInterface);
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanIsDefaultRouteSet( ULONG ulInterface)
-{
-return TcpCfgIsDefaultRouteSet( ulInterface);
-}
-
-
-// --------------------------------------------------------------------------
-
-PSZ WLanGetAscIpLabel( ULONG ulIpAddress)
-{
-return TcpCfgGetAscIpLabel( ulIpAddress);
-}
-
-// --------------------------------------------------------------------------
-
-ULONG WLanGetNumIpLabel( PSZ pszIpLabel)
-{
-return TcpCfgGetNumIpLabel( pszIpLabel);
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanIsIpLabelValid( PSZ pszIpLabel)
-{
-return TcpCfgIsIpLabelValid( pszIpLabel);
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
-{
-return TcpCfgQueryDefaultGateway( pszBuffer, ulBuflen);
-}
-
 // --------------------------------------------------------------------------
 
 APIRET WLanDeleteDefaultRoute( VOID)
@@ -1315,16 +1260,5 @@ VOID WLanTriggerWanConnection( VOID)
 {
 TcpCfgTriggerWanConnection();
 return;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanIsLLAAddressSet( ULONG ulIpInterface)
-{
-         BOOL           fResult = FALSE;
-FUNCENTER;
-fResult = TcpCfgIsLLAAddressSet( ulIpInterface);
-FUNCEXITBL;
-return fResult;
 }
 

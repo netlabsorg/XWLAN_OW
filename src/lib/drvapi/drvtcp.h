@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.19 2008-01-12 23:48:54 cla Exp $
+* $Id: drvtcp.h,v 1.20 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,11 +77,6 @@ BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
 
 BOOL WLanTerminateDhcpClient( VOID);
 
-BOOL WLanIsIpInterfaceAvailable( ULONG ulInterface);
-BOOL WLanIsIpInterfaceConfigured( ULONG ulInterface);
-BOOL WLanIsIpInterfaceUp( ULONG ulInterface);
-BOOL WLanIsDefaultRouteSet( ULONG ulInterface);
-
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
                                  PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
 APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
@@ -91,9 +86,6 @@ APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
 APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
                               PBOOL pfInterfaceConfigured);
 
-PSZ WLanGetAscIpLabel( ULONG ulIpAddress);
-ULONG WLanGetNumIpLabel( PSZ pszIpLabel);
-BOOL WLanIsIpLabelValid( PSZ pszIpLabel);
 APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen);
 APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen);
 
@@ -112,7 +104,6 @@ APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
 VOID WLanTriggerWanConnection( VOID);
 
 APIRET WLanSetGatewayName( PSZ pszName);
-BOOL WLanIsLLAAddressSet( ULONG ulIpInterface);
 
 #endif // DRVTCP_H
 

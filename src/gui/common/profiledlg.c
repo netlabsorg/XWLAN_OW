@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.25 2006-10-01 20:35:22 cla Exp $
+* $Id: profiledlg.c,v 1.26 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -223,9 +223,9 @@ switch (msg)
 
             // --- gateway address
             QUERYTEXTVALUE( hwnd, IDENT_GATEWAY, szTmp);
-            pcmd->tcd.fCfgGateway = WLanIsIpLabelValid( szTmp);
+            pcmd->tcd.fCfgGateway = TcpCfgIsItemLabelValid( szTmp);
             if (pcmd->tcd.fCfgGateway)
-               pcmd->tcd.ulGatewayAddress = WLanGetNumIpLabel( szTmp);
+               pcmd->tcd.ulGatewayAddress = TcpCfgGetItemNum( szTmp);
             else
                pcmd->tcd.ulGatewayAddress = -1;
 
@@ -235,8 +235,8 @@ switch (msg)
                {
                // --- DNS address
                QUERYTEXTVALUE( hwnd, IDENT_DNS, szTmp);
-               if (WLanIsIpLabelValid( szTmp))
-                  pcmd->tcd.ulNameserverAddress = WLanGetNumIpLabel( szTmp);
+               if (TcpCfgIsItemLabelValid( szTmp))
+                  pcmd->tcd.ulNameserverAddress = TcpCfgGetItemNum( szTmp);
                else
                   pcmd->tcd.ulNameserverAddress = -1;
 
@@ -264,7 +264,7 @@ switch (msg)
                 (pcmd->tcd.ulGatewayAddress) &&
                 (pcmd->tcd.ulGatewayAddress != -1))
                {
-               strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulGatewayAddress));
+               strcpy( szTmp, TcpCfgGetItemLabel( pcmd->tcd.ulGatewayAddress));
                SETTEXTVALUE( hwnd, IDENT_GATEWAY, szTmp);
                }
 
@@ -278,7 +278,7 @@ switch (msg)
                if ((pcmd->tcd.ulNameserverAddress) &&
                    (pcmd->tcd.ulNameserverAddress != -1))
                   {
-                  strcpy( szTmp, WLanGetAscIpLabel( pcmd->tcd.ulNameserverAddress));
+                  strcpy( szTmp, TcpCfgGetItemLabel( pcmd->tcd.ulNameserverAddress));
                   SETTEXTVALUE( hwnd, IDENT_DNS, szTmp);
                   }
 
@@ -874,14 +874,14 @@ switch (ulWindowId)
       // cfg type is already retrieved by WM_CONTROL
 
       QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
-      if (WLanIsIpLabelValid( szTmp))
-         ppdd->pd.tcd.ulIpAddress = WLanGetNumIpLabel( szTmp);
+      if (TcpCfgIsItemLabelValid( szTmp))
+         ppdd->pd.tcd.ulIpAddress = TcpCfgGetItemNum( szTmp);
       else
          ppdd->pd.tcd.ulIpAddress = -1;
 
       QUERYTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
-      if (WLanIsIpLabelValid( szTmp))
-         ppdd->pd.tcd.ulNetmask = WLanGetNumIpLabel( szTmp);
+      if (TcpCfgIsItemLabelValid( szTmp))
+         ppdd->pd.tcd.ulNetmask = TcpCfgGetItemNum( szTmp);
       else
          ppdd->pd.tcd.ulNetmask = -1;
       }
@@ -1029,7 +1029,7 @@ switch (ulWindowId)
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
       else
          {
-         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulIpAddress));
+         strcpy( szTmp, TcpCfgGetItemLabel( ppdd->pd.tcd.ulIpAddress));
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
          }
 
@@ -1039,7 +1039,7 @@ switch (ulWindowId)
          SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
       else
          {
-         strcpy( szTmp, WLanGetAscIpLabel( ppdd->pd.tcd.ulNetmask));
+         strcpy( szTmp, TcpCfgGetItemLabel( ppdd->pd.tcd.ulNetmask));
          SETTEXTVALUE( hwnd, IDENT_NETMASK, szTmp);
          }
       }

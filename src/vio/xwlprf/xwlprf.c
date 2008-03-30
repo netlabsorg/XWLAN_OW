@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.19 2008-01-12 23:48:55 cla Exp $
+* $Id: xwlprf.c,v 1.20 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -253,7 +253,7 @@ return fResult;
 
 static BOOL _isIpConfigured( PCALLBACKDATA pcd)
 {
-return WLanIsIpInterfaceConfigured( pcd->ulIpInterface);
+return TcpCfgIsIpInterfaceConfigured( pcd->ulIpInterface);
 }
 
 // --------------------------------------------------------------------------

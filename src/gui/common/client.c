@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.199 2008-03-29 23:39:49 cla Exp $
+* $Id: client.c,v 1.200 2008-03-30 16:25:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -560,7 +560,7 @@ static VOID _pingGateway( PCLIENTDATA pcd)
 do
    {
    // determine gateway address
-   rc = WLanQueryDefaultGateway( szGatewayAddress, sizeof( szGatewayAddress));
+   rc = TcpCfgQueryDefaultGateway( szGatewayAddress, sizeof( szGatewayAddress));
    if (rc != NO_ERROR)
       break;
 
@@ -1060,7 +1060,7 @@ do
       case WLAN_TCPCFG_MANUALLY:
          // compare current label with
          // the desired one
-         strcpy( szLastIpLabel, WLanGetAscIpLabel( ptcd->ulIpAddress));
+         strcpy( szLastIpLabel, TcpCfgGetItemLabel( ptcd->ulIpAddress));
          break;
 
       case WLAN_TCPCFG_DHCP:
@@ -1082,7 +1082,7 @@ do
 
    // if currently not configured, also force configuration
    // (includes check for LLA address)
-   if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+   if (!TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
       break;
 
    // get current label
@@ -1096,7 +1096,7 @@ do
    // if we executed setup.cmd on last disconnect
    // the default route may be missing
    if (!fResult)
-      fResult = !WLanIsDefaultRouteSet( pcd->pd.ulIpInterface);
+      fResult = !TcpCfgIsDefaultRouteSet( pcd->pd.ulIpInterface);
 
    } while (FALSE);
 
@@ -1156,7 +1156,7 @@ static APIRET _unconfigureWifiInterface( PCLIENTDATA pcd, BOOL fDownOnly, BOOL f
 do
    {
    // check if interface is configured at all
-   if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+   if (!TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
       break;
 
    // load the profile
@@ -1855,7 +1855,7 @@ do
          _unconfigureWifiInterface( pcd, FALSE, TRUE);
 
          // load current profile, if interface is configured
-         fIpInterfaceDisabled = WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface);
+         fIpInterfaceDisabled = TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface);
          fReconfigureIpInterface = (fIpInterfaceDisabled) ?
                              FALSE :
                              (LoadProfile( pcd->pd.szProfileName, &pdTmp) == NO_ERROR);
@@ -2059,12 +2059,12 @@ do
       WLanEnableRadio( pcd->hfileDriver, FALSE);
 
    // check status of IP interface
-   fIpInterfaceDisabled = !WLanIsIpInterfaceUp( pcd->pd.ulIpInterface);
+   fIpInterfaceDisabled = !TcpCfgIsIpInterfaceUp( pcd->pd.ulIpInterface);
 
    // check for update of IP interface, if not explicitely disabled
    if ((!pcd->fIpInterfaceConfigured) && (!fIpInterfaceDisabled))
       {
-      if (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+      if (TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
          {
 
          // now check for an IP range conflict
@@ -2086,7 +2086,7 @@ do
    if ((pcd->fIpInterfaceConfigured) && (!fIpInterfaceDisabled))
       {
       // check if inteface is up (and available)
-      if (!WLanIsIpInterfaceUp( pcd->pd.ulIpInterface))
+      if (!TcpCfgIsIpInterfaceUp( pcd->pd.ulIpInterface))
          pcd->fIpInterfaceConfigured = FALSE;
       }
 
@@ -2390,8 +2390,8 @@ do
             // unconfigure interface, if configured
             rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
             if ((rc == NO_ERROR) && 
-                (WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface)) &&
-                (WLanIsIpInterfaceUp( pcd->pd.ulIpInterface)))
+                (TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface)) &&
+                (TcpCfgIsIpInterfaceUp( pcd->pd.ulIpInterface)))
                _unconfigureWifiInterface( pcd, FALSE, FALSE);
             }
             break;
@@ -3078,7 +3078,7 @@ switch (ulCommandId)
 
          // if radio reenabled and IP interface configuration
          // per DHCP is not completed, reinitiate request
-         if (!WLanIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+         if (!TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
             {
 
          // this code disabled for V3.01
@@ -3253,7 +3253,7 @@ static         PSZ            pszUrlMask = "http://%s";
          sprintf( szUrl, pszUrlMask, pcd->pd.szTCPIPGatewayName);
       else
          {
-         rc = WLanQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
+         rc = TcpCfgQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
          if (rc == NO_ERROR)
             sprintf( szUrl, pszUrlMask, szDefaultGateway);
          else
@@ -3490,7 +3490,7 @@ switch (ulTimerId)
                   } // if _isIpConfigurationRequired( pcd)
                else
                   {
-                  if (!WLanIsIpInterfaceUp( pcd->pd.ulIpInterface))
+                  if (!TcpCfgIsIpInterfaceUp( pcd->pd.ulIpInterface))
                      {
                      // for DHCP, if interface still has the correct label
                      // resume interface operation

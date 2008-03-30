@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.1 2008-03-30 15:58:37 cla Exp $
+* $Id: drvtcpcfg.c,v 1.2 2008-03-30 16:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -125,13 +125,13 @@ do
 
    psa_in = (struct sockaddr_in *) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
-   strcpy( szDest, WLanGetAscIpLabel( ulItem));
+   strcpy( szDest, TcpCfgGetItemLabel( ulItem));
    if (!ulItem)
       strcpy( szDest, "default");
 
    psa_in = (struct sockaddr_in *) &prte->rt_gateway;
    ulItem = psa_in->sin_addr.s_addr;
-   strcpy( szGateway, WLanGetAscIpLabel( ulItem));
+   strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
    printf( "XWLAN: %2u: %10s %-20s %-20s %s\n",
            NO_ERROR,
@@ -355,10 +355,10 @@ do
    switch (ulRequestCode)
       {
       case TCPCFG_ITEM_ADDRESS: ulFunc = SIOCGIFADDR;    break;
-      case TCPCFG_ITEM_NETMASK:   ulFunc = SIOCGIFNETMASK; break;
-      default:                    ulItem = -1;                    break;
+      case TCPCFG_ITEM_NETMASK: ulFunc = SIOCGIFNETMASK; break;
+      default:                  ulItem = -1;             break;
       }
-   if (ulItem = -1)
+   if (ulItem == -1)
       break;
 
    // get socket
@@ -390,7 +390,7 @@ return ulItem;
 
 PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
 {
-return TcpCfgGetAscIpLabel( TcpCfgGetInterfaceAddressItem( ulInterface, ulRequestCode));
+return TcpCfgGetItemLabel( TcpCfgGetInterfaceAddressItem( ulInterface, ulRequestCode));
 }
 
 // --------------------------------------------------------------------------
@@ -454,7 +454,7 @@ return _maintainInterfaceFlags( ulInterface, usNewFlags);
 
 // ##########################################################################
 
-PSZ TcpCfgGetAscIpLabel( ULONG ulIpAddress)
+PSZ TcpCfgGetItemLabel( ULONG ulIpAddress)
 {
          PSZ            pszResult = "";
  struct in_addr         in;
@@ -471,7 +471,7 @@ return pszResult;
 
 // --------------------------------------------------------------------------
 
-ULONG TcpCfgGetNumIpLabel( PSZ pszIpLabel)
+ULONG TcpCfgGetItemNum( PSZ pszIpLabel)
 {
          ULONG          ulResult = 0;
 
@@ -487,7 +487,7 @@ return ulResult;
 
 // --------------------------------------------------------------------------
 
-BOOL TcpCfgIsIpLabelValid( PSZ pszIpLabel)
+BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel)
 {
          BOOL           fResult = FALSE;
          ULONG          ulResult = 0;
@@ -534,7 +534,7 @@ do
    {
 
    // don't touch configured interfaces
-   if (WLanIsIpInterfaceConfigured( ulInterface))
+   if (TcpCfgIsIpInterfaceConfigured( ulInterface))
       break;
 
    // don't set if LLA address is set
@@ -806,7 +806,7 @@ do
       // report the gateway address
       psa_in = (struct sockaddr_in *) &prte->rt_gateway;
       ulItem = psa_in->sin_addr.s_addr;
-      strcpy( szGateway, WLanGetAscIpLabel( ulItem));
+      strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
       rc = NO_ERROR;
 
       }
