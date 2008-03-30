@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.3 2008-03-30 16:39:31 cla Exp $
+* $Id: drvtcpcfg.c,v 1.4 2008-03-30 16:41:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -376,331 +376,6 @@ if (usSocket)
 FUNCEXITRC;
 return rc;
 }
-// ##########################################################################
-
-ULONG TcpCfgGetInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode)
-{
-         ULONG          ulItem = 0;
-         ULONG          ulFunc;
-         APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
-         struct sockaddr_in sa_in;
-         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
-
-do
-   {
-   // check parameters
-   // determine ioctl function code
-   switch (ulRequestCode)
-      {
-      case TCPCFG_ITEM_ADDRESS: ulFunc = SIOCGIFADDR;    break;
-      case TCPCFG_ITEM_NETMASK: ulFunc = SIOCGIFNETMASK; break;
-      default:                  ulItem = -1;             break;
-      }
-   if (ulItem == -1)
-      break;
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface address item
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
-   ulItem = psa_in->sin_addr.s_addr;
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-return ulItem;
-}
-
-// --------------------------------------------------------------------------
-
-PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
-{
-return TcpCfgGetItemLabel( TcpCfgGetInterfaceAddressItem( ulInterface, ulRequestCode));
-}
-
-// --------------------------------------------------------------------------
-
-static USHORT _maintainInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
-{
-         USHORT         usFlags = 0;
-         APIRET         rc = NO_ERROR;
-
-         ULONG          ulRequestCode;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-
-do
-   {
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // check action
-   ulRequestCode = (usNewFlags) ?
-                      SIOCSIFFLAGS :
-                      SIOCGIFFLAGS;
-
-   // get interface
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   // return the flags set
-   usFlags = (usNewFlags) ?
-                usNewFlags :
-                ifreq.ifr_flags;
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-return usFlags;
-}
-
-// --------------------------------------------------------------------------
-
-USHORT TcpCfgGetInterfaceFlags( ULONG ulInterface)
-{
-return _maintainInterfaceFlags( ulInterface, 0);
-}
-
-// --------------------------------------------------------------------------
-
-USHORT TcpCfgSetInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
-{
-return _maintainInterfaceFlags( ulInterface, usNewFlags);
-}
-
-// ##########################################################################
-
-PSZ TcpCfgGetItemLabel( ULONG ulIpAddress)
-{
-         PSZ            pszResult = "";
- struct in_addr         in;
-
-do
-   {
-   memcpy( &in, &ulIpAddress, sizeof( ULONG));
-   pszResult = inet_ntoa( in);
-
-   } while (FALSE);
-
-return pszResult;
-}
-
-// --------------------------------------------------------------------------
-
-ULONG TcpCfgGetItemNum( PSZ pszIpLabel)
-{
-         ULONG          ulResult = 0;
-
-do
-   {
-   if (pszIpLabel)
-      ulResult = inet_addr( pszIpLabel);
-
-   } while (FALSE);
-
-return ulResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel)
-{
-         BOOL           fResult = FALSE;
-         ULONG          ulResult = 0;
-
-do
-   {
-   if (pszIpLabel)
-      {
-      ulResult = inet_addr( pszIpLabel);
-      if (ulResult != (ULONG) -1)
-         fResult = TRUE;
-      }
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// ##########################################################################
-
-BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         ULONG          ulAddress;
-
-// get address
-ulAddress = TcpCfgGetInterfaceAddressItem( ulInterface, TCPCFG_ITEM_ADDRESS);
-
-if ((CHAR1FROMMP( ulAddress) == 169) &&
-    (CHAR2FROMMP( ulAddress) == 254))
-   fResult = TRUE;
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         CHAR           szIpAddress[ 32];
-         BOOL           fDebugShowCommands = FALSE;
-do
-   {
-
-   // don't touch configured interfaces
-   if (TcpCfgIsIpInterfaceConfigured( ulInterface))
-      break;
-
-   // don't set if LLA address is set
-   if (TcpCfgIsLLAAddressSet( ulInterface))
-      {
-      fResult = TRUE;
-      break;
-      }
-
-   // retrieve possible LLA address
-   // assemble adress
-   sprintf( szIpAddress, "169.254.%u.%u", 
-           _getRandomAddressByte(), _getRandomAddressByte());
-
-// TODO
-// // configure interface
-// _executeCommand( EXECUTE_PMTYPE_VIO,
-//                  "ifconfig lan%u %s netmask 255.255.255.255", 
-//                   ulInterface, szIpAddress); 
-//
-   fResult = TRUE;
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface)
-{
-
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-
-do
-   {
-   // check parms
-   if (ulInterface > 9)
-      break;
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get interface
-   memset( &ifreq, 0, sizeof( ifreq));
-   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, SIOCGIFVALID, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   // interface is available
-   fResult = TRUE;
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface)
-{
-
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         CHAR           szLabel[ 32];
-
-do
-   {
-   // check parms
-   if (ulInterface > 9)
-      break;
-
-   // if LLA address is set, take interface as not being configured
-   if (TcpCfgIsLLAAddressSet( ulInterface))
-      break;
-
-   // get label
-   rc = WLanGetInterfaceIpLabel( ulInterface, szLabel, sizeof( szLabel));
-   if (rc != NO_ERROR)
-      break;
-
-   // interface is available
-   fResult = (strcmp( szLabel, "0.0.0.0") > 0);
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         USHORT         usFlags;
-
-do
-   {
-   // check parms
-   if (ulInterface > 9)
-      break;
-
-   // get interface flags
-   usFlags = TcpCfgGetInterfaceFlags( ulInterface);
-   if (!usFlags)
-      break;
-
-   // interface is available
-   fResult = ((usFlags & IFF_UP) == IFF_UP);
-
-   } while (FALSE);
-
-return fResult;
-}
 
 // --------------------------------------------------------------------------
 
@@ -871,6 +546,332 @@ if (usSocket)
    soclose( usSocket);
 return rc;
 }
+// ##########################################################################
+
+ULONG TcpCfgGetInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode)
+{
+         ULONG          ulItem = 0;
+         ULONG          ulFunc;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         struct sockaddr_in sa_in;
+         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
+
+do
+   {
+   // check parameters
+   // determine ioctl function code
+   switch (ulRequestCode)
+      {
+      case TCPCFG_ITEM_ADDRESS: ulFunc = SIOCGIFADDR;    break;
+      case TCPCFG_ITEM_NETMASK: ulFunc = SIOCGIFNETMASK; break;
+      default:                  ulItem = -1;             break;
+      }
+   if (ulItem == -1)
+      break;
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get interface address item
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+   rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
+   if (rc != 0)
+      break;
+
+   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+   ulItem = psa_in->sin_addr.s_addr;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
+
+return ulItem;
+}
+
+// --------------------------------------------------------------------------
+
+PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
+{
+return TcpCfgGetItemLabel( TcpCfgGetInterfaceAddressItem( ulInterface, ulRequestCode));
+}
+
+// ##########################################################################
+
+static USHORT _maintainInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
+{
+         USHORT         usFlags = 0;
+         APIRET         rc = NO_ERROR;
+
+         ULONG          ulRequestCode;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+
+do
+   {
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // check action
+   ulRequestCode = (usNewFlags) ?
+                      SIOCSIFFLAGS :
+                      SIOCGIFFLAGS;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
+   if (rc != 0)
+      break;
+
+   // return the flags set
+   usFlags = (usNewFlags) ?
+                usNewFlags :
+                ifreq.ifr_flags;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
+
+return usFlags;
+}
+
+// --------------------------------------------------------------------------
+
+USHORT TcpCfgGetInterfaceFlags( ULONG ulInterface)
+{
+return _maintainInterfaceFlags( ulInterface, 0);
+}
+
+// --------------------------------------------------------------------------
+
+USHORT TcpCfgSetInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
+{
+return _maintainInterfaceFlags( ulInterface, usNewFlags);
+}
+
+// ##########################################################################
+
+PSZ TcpCfgGetItemLabel( ULONG ulIpAddress)
+{
+         PSZ            pszResult = "";
+ struct in_addr         in;
+
+do
+   {
+   memcpy( &in, &ulIpAddress, sizeof( ULONG));
+   pszResult = inet_ntoa( in);
+
+   } while (FALSE);
+
+return pszResult;
+}
+
+// --------------------------------------------------------------------------
+
+ULONG TcpCfgGetItemNum( PSZ pszIpLabel)
+{
+         ULONG          ulResult = 0;
+
+do
+   {
+   if (pszIpLabel)
+      ulResult = inet_addr( pszIpLabel);
+
+   } while (FALSE);
+
+return ulResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulResult = 0;
+
+do
+   {
+   if (pszIpLabel)
+      {
+      ulResult = inet_addr( pszIpLabel);
+      if (ulResult != (ULONG) -1)
+         fResult = TRUE;
+      }
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// ##########################################################################
+
+BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulAddress;
+
+// get address
+ulAddress = TcpCfgGetInterfaceAddressItem( ulInterface, TCPCFG_ITEM_ADDRESS);
+
+if ((CHAR1FROMMP( ulAddress) == 169) &&
+    (CHAR2FROMMP( ulAddress) == 254))
+   fResult = TRUE;
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         CHAR           szIpAddress[ 32];
+         BOOL           fDebugShowCommands = FALSE;
+do
+   {
+
+   // don't touch configured interfaces
+   if (TcpCfgIsIpInterfaceConfigured( ulInterface))
+      break;
+
+   // don't set if LLA address is set
+   if (TcpCfgIsLLAAddressSet( ulInterface))
+      {
+      fResult = TRUE;
+      break;
+      }
+
+   // retrieve possible LLA address
+   // assemble adress
+   sprintf( szIpAddress, "169.254.%u.%u", 
+           _getRandomAddressByte(), _getRandomAddressByte());
+
+// TODO
+// // configure interface
+// _executeCommand( EXECUTE_PMTYPE_VIO,
+//                  "ifconfig lan%u %s netmask 255.255.255.255", 
+//                   ulInterface, szIpAddress); 
+//
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// ##########################################################################
+
+BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         struct ifreq   ifreq;
+
+do
+   {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      break;
+
+   // get interface
+   memset( &ifreq, 0, sizeof( ifreq));
+   sprintf( ifreq.ifr_name, "lan%u", ulInterface);
+   rc = ioctl( usSocket, SIOCGIFVALID, (PSZ)&ifreq, sizeof( ifreq));
+   if (rc != 0)
+      break;
+
+   // interface is available
+   fResult = TRUE;
+
+   } while (FALSE);
+
+// cleanup
+if (usSocket)
+   soclose( usSocket);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szLabel[ 32];
+
+do
+   {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
+   // if LLA address is set, take interface as not being configured
+   if (TcpCfgIsLLAAddressSet( ulInterface))
+      break;
+
+   // get label
+   rc = WLanGetInterfaceIpLabel( ulInterface, szLabel, sizeof( szLabel));
+   if (rc != NO_ERROR)
+      break;
+
+   // interface is available
+   fResult = (strcmp( szLabel, "0.0.0.0") > 0);
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         USHORT         usFlags;
+
+do
+   {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
+   // get interface flags
+   usFlags = TcpCfgGetInterfaceFlags( ulInterface);
+   if (!usFlags)
+      break;
+
+   // interface is available
+   fResult = ((usFlags & IFF_UP) == IFF_UP);
+
+   } while (FALSE);
+
+return fResult;
+}
+
 
 // --------------------------------------------------------------------------
 

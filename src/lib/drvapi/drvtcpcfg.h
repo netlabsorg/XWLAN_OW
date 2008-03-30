@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.3 2008-03-30 16:39:32 cla Exp $
+* $Id: drvtcpcfg.h,v 1.4 2008-03-30 16:41:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,6 +30,8 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface);
 APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
                                    PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
 APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
+BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface);
+APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 
 
 ULONG TcpCfgGetInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode);
@@ -53,8 +55,6 @@ BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface);
 
-BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface);
-APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 
 VOID TcpCfgTriggerWanConnection( VOID);
 
