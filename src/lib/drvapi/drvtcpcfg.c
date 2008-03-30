@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.5 2008-03-30 22:42:13 cla Exp $
+* $Id: drvtcpcfg.c,v 1.6 2008-03-30 23:00:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,6 +44,7 @@
 
 // --- define combinations of flags
 
+// Flags for interfaces after system startp
 // flags=3c2a<BROADCAST,LOOPBACK,NOTRAILERS,DEFMTU,MULTICAST,BRIDGE,SNAP>
 #define TCPCFG_IFFLAGS_UNUSED          /* 0x3c2a */ \
         (IFF_BRIDGE | IFF_SNAP |       /* 0x3000 */ \
@@ -560,44 +561,6 @@ if (usSocket)
 return rc;
 }
 
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
-                                  ULONG ulNetmask, ULONG ulMetric)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          ulFlags;
-
-do
-   {
-   // perform configuration
-   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS , ulAddress);
-   if (rc = NO_ERROR)
-      break;
-   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_NETMASK, ulNetmask);
-   if (rc = NO_ERROR)
-      break;
-   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_METRIC, ulMetric);
-   if (rc = NO_ERROR)
-      break;
-
-   // take interface up
-   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_UPRUNNING);
-   if (rc = NO_ERROR)
-      break;
-
-   } while (FALSE);
-
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgDeleteInterface( ULONG ulInterface)
-{
-return TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_DELETE, 0);
-}
- 
 // ##########################################################################
 
 ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode)
@@ -765,6 +728,95 @@ if (usSocket)
 return ulItem;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
+                                  ULONG ulNetmask, ULONG ulMetric)
+{
+         APIRET         rc = NO_ERROR;
+do
+   {
+   // perform configuration
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS , ulAddress);
+   if (rc = NO_ERROR)
+      break;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_NETMASK, ulNetmask);
+   if (rc = NO_ERROR)
+      break;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_METRIC, ulMetric);
+   if (rc = NO_ERROR)
+      break;
+
+   // set flags accordingly
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_UPRUNNING);
+   if (rc = NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgDeleteInterface( ULONG ulInterface)
+{
+
+         APIRET         rc = NO_ERROR;
+do
+   {
+   // delete interface
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_DELETE, 0);
+   if (rc = NO_ERROR)
+      break;
+
+   // set flags accordingly
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_DELETED);
+   if (rc = NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _modifyInterfaceFlags( ULONG ulInterface, ULONG ulFlag, BOOL fEnable)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulFlags;
+do
+   {
+   // get current flags
+   ulFlags = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS);
+   if (ulFlags == -1)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // modify flag
+   if (fEnable)
+      ulFlags |= ulFlag;
+   else
+      ulFlags &= ~ulFlag;
+
+   // set new flags
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, ulFlags);
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable)
+{
+return _modifyInterfaceFlags( ulInterface, IFF_UP, fEnable);
+}
+ 
 // ##########################################################################
 
 BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
@@ -982,4 +1034,4 @@ VOID TcpCfgTriggerWanConnection( VOID)
          PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
 return;
 }
-
+    

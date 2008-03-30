@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.5 2008-03-30 22:42:13 cla Exp $
+* $Id: drvtcpcfg.h,v 1.6 2008-03-30 23:00:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,13 +37,6 @@ APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 
 // ------------------------------ interface configuration
 
-ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode);
-PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode);
-APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue);
-APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
-                                  ULONG ulNetmask, ULONG ulMetric);
-APIRET TcpCfgDeleteInterface( ULONG ulInterface);
-
 // request codes
 #define TCPCFG_IF_ITEM_ADDRESS    0x0000
 #define TCPCFG_IF_ITEM_NETMASK    0x0001
@@ -52,6 +45,14 @@ APIRET TcpCfgDeleteInterface( ULONG ulInterface);
 #define TCPCFG_IF_ITEM_BCADDRESS  0x0010
 #define TCPCFG_IF_ITEM_DSTADDRESS 0x0020
 #define TCPCFG_IF_DELETE          0x1000
+
+ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode);
+PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode);
+APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue);
+APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
+                                  ULONG ulNetmask, ULONG ulMetric);
+APIRET TcpCfgDeleteInterface( ULONG ulInterface);
+APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable)
 
 // macros
 #define TcpCfgGetInterfaceFlags(i) TcpCfgGetInterfaceConfigItem( i, TCPCFG_IF_ITEM_FLAGS)
