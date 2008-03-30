@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.63 2008-03-30 16:25:29 cla Exp $
+* $Id: drvtcp.c,v 1.64 2008-03-30 16:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -414,8 +414,8 @@ do
    // delete allroutes and the default route for that interface
    if (fDeleteDefaultRoute)
       {
-      WLanDeleteDefaultRoute();
-      WLanDeleteInterfaceRoutes( ulInterface);
+      TcpCfgDeleteDefaultRoute();
+      TcpCfgDeleteInterfaceRoutes( ulInterface);
       }
 
    // delete interface
@@ -1208,46 +1208,6 @@ return rc;
 }
   
 // ##########################################################################
-
-
-// --------------------------------------------------------------------------
-
-APIRET WLanDeleteDefaultRoute( VOID)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = TcpCfgMaintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanDeleteInterfaceRoutes( ULONG ulIpInterface)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = TcpCfgMaintainInterfaceRoutes( ulIpInterface, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                 PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = TcpCfgMaintainInterfaceRoutes( ulIpInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
 
 APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
 {

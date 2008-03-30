@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.2 2008-03-30 16:25:29 cla Exp $
+* $Id: drvtcpcfg.c,v 1.3 2008-03-30 16:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,6 +67,10 @@ typedef HOSTENT *PHOSTENT;
 
 typedef struct ifnet IFNET;
 typedef IFNET *PIFNET;
+
+// dummy interface definition for TcpCfgQueryInterfaceRoutes
+// to enable to delete the default route for all interfaces
+#define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
 
 // --- DRVAPI related
 
@@ -145,16 +149,16 @@ return;
 
 
 
-// --------------------------------------------------------------------------
+// ##########################################################################
 
 // see:
-//   - WLanDeleteDefaultRoute
-//   - WLanDeleteInterfaceRoutes
-//   - WLanQueryInterfaceRoutes
+//   - TcpCfgDeleteDefaultRoute
+//   - TcpCfgDeleteInterfaceRoutes
+//   - TcpCfgQueryInterfaceRoutes
 // for special combinations of parameters
 
-APIRET TcpCfgMaintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                      PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
+static APIRET _maintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+                                        PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
 {                 
          APIRET         rc = NO_ERROR;
          ULONG          i;
@@ -288,6 +292,43 @@ do
 if (usSocket)
    soclose( usSocket);
 
+FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgDeleteDefaultRoute( VOID)
+{
+         APIRET         rc = NO_ERROR;
+
+FUNCENTER;
+rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
+FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface)
+{
+         APIRET         rc = NO_ERROR;
+
+FUNCENTER;
+rc = _maintainInterfaceRoutes( ulIpInterface, TRUE, NULL, NULL, NULL);
+FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+                                   PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
+{
+         APIRET         rc = NO_ERROR;
+
+FUNCENTER;
+rc = _maintainInterfaceRoutes( ulIpInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 FUNCEXITRC;
 return rc;
 }

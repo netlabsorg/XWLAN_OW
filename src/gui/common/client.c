@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.200 2008-03-30 16:25:28 cla Exp $
+* $Id: client.c,v 1.201 2008-03-30 16:39:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -3614,16 +3614,16 @@ switch (ulTimerId)
          // before unconfiguring the outdated interface, backup and then 
          // remove all routes for it
          // - first, determine how many routes match the conflicting interface
-         rc = WLanQueryInterfaceRoutes( ulOutdatedInterface, FALSE,
-                                        NULL, &ulRouteDataLen, &ulRouteCount);
+         rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, FALSE,
+                                          NULL, &ulRouteDataLen, &ulRouteCount);
 
          if ((rc == NO_ERROR) && (ulRouteCount))
             {
             pbRouteData = malloc( ulRouteDataLen);
             if (pbRouteData)
                //  retrieve route data and delete matching routes
-               rc = WLanQueryInterfaceRoutes( ulOutdatedInterface, TRUE,
-                                              pbRouteData, &ulRouteDataLen, &ulRouteCount);
+               rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, TRUE,
+                                                pbRouteData, &ulRouteDataLen, &ulRouteCount);
                if (rc != NO_ERROR)
                   {
                   free( pbRouteData);

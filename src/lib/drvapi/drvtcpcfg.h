@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.2 2008-03-30 16:25:29 cla Exp $
+* $Id: drvtcpcfg.h,v 1.3 2008-03-30 16:39:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,13 +24,11 @@
 #ifndef DRVTCPCFG_H
 #define DRVTCPCFG_H
 
-// dummy interface definition for WLanQueryInterfaceRoutes
-// to enable to delete the default route for all interfaces
-#define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
 
-
-APIRET TcpCfgMaintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                      PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
+APIRET TcpCfgDeleteDefaultRoute( VOID);
+APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface);
+APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+                                   PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
 APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
 
 
