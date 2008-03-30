@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.64 2008-03-30 16:39:31 cla Exp $
+* $Id: drvtcp.c,v 1.65 2008-03-30 22:42:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -820,7 +820,7 @@ do
       }
 
    // determine adddress
-   pszAddr = TcpCfgGetInterfaceAddressItemLabel( ulInterface, TCPCFG_ITEM_ADDRESS);
+   pszAddr = TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
 
    // check buffer, hand over result
    if (strlen( pszAddr) + 1 > ulBuflen)
@@ -853,7 +853,7 @@ do
       }
 
    // determine netmask
-   pszAddr = TcpCfgGetInterfaceAddressItemLabel( ulInterface, TCPCFG_ITEM_NETMASK);
+   pszAddr = TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_NETMASK);
 
    // check buffer, hand over result
    if (strlen( pszAddr) + 1 > ulBuflen)
@@ -896,8 +896,8 @@ do
    *pulConflictingInterface = -1;
 
    // determine net part of address of interface to check
-   ulNetAddress = TcpCfgGetInterfaceAddressItem( ulInterface, TCPCFG_ITEM_ADDRESS);
-   ulNetMask    = TcpCfgGetInterfaceAddressItem( ulInterface, TCPCFG_ITEM_NETMASK);
+   ulNetAddress = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
+   ulNetMask    = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_NETMASK);
 
    // don't check for an inactive address
    if (!ulNetAddress)
@@ -915,8 +915,8 @@ do
          continue;
 
       // determine net address part for interface to check
-      ulCheckNetAddress = TcpCfgGetInterfaceAddressItem( i, TCPCFG_ITEM_ADDRESS);
-      ulCheckNetMask    = TcpCfgGetInterfaceAddressItem( i, TCPCFG_ITEM_NETMASK);
+      ulCheckNetAddress = TcpCfgGetInterfaceConfigItem( i, TCPCFG_IF_ITEM_ADDRESS);
+      ulCheckNetMask    = TcpCfgGetInterfaceConfigItem( i, TCPCFG_IF_ITEM_NETMASK);
 
       // don't check unconfigured interfaces
       if (!ulCheckNetAddress)

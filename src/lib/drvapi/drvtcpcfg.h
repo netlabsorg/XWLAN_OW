@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.4 2008-03-30 16:41:49 cla Exp $
+* $Id: drvtcpcfg.h,v 1.5 2008-03-30 22:42:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,8 @@
 #define DRVTCPCFG_H
 
 
+// ------------------------------ route handling
+
 APIRET TcpCfgDeleteDefaultRoute( VOID);
 APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface);
 APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
@@ -33,28 +35,39 @@ APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
 BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface);
 APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 
+// ------------------------------ interface configuration
 
-ULONG TcpCfgGetInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode);
-PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode);
+ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode);
+PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode);
+APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue);
+APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
+                                  ULONG ulNetmask, ULONG ulMetric);
+APIRET TcpCfgDeleteInterface( ULONG ulInterface);
+
 // request codes
-#define TCPCFG_ITEM_ADDRESS 0x0000
-#define TCPCFG_ITEM_NETMASK 0x0001
+#define TCPCFG_IF_ITEM_ADDRESS    0x0000
+#define TCPCFG_IF_ITEM_NETMASK    0x0001
+#define TCPCFG_IF_ITEM_FLAGS      0x0002
+#define TCPCFG_IF_ITEM_METRIC     0x0004
+#define TCPCFG_IF_ITEM_BCADDRESS  0x0010
+#define TCPCFG_IF_ITEM_DSTADDRESS 0x0020
+#define TCPCFG_IF_DELETE          0x1000
 
+// macros
+#define TcpCfgGetInterfaceFlags(i) TcpCfgGetInterfaceConfigItem( i, TCPCFG_IF_ITEM_FLAGS)
+#define TcpCfgSetInterfaceFlags(i) TcpCfgSetInterfaceConfigItem( i, TCPCFG_IF_ITEM_FLAGS)
 
-USHORT TcpCfgSetInterfaceFlags( ULONG ulInterface, USHORT usNewFlags);
-USHORT TcpCfgGetInterfaceFlags( ULONG ulInterface);
+BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface);
+BOOL TcpCfgSetLLAAddress( ULONG ulInterface);
 
 PSZ TcpCfgGetItemLabel( ULONG ulIpAddress);
 ULONG TcpCfgGetItemNum( PSZ pszIpLabel);
 BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel);
 
-BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface);
-BOOL TcpCfgSetLLAAddress( ULONG ulInterface);
 
 BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface);
-
 
 VOID TcpCfgTriggerWanConnection( VOID);
 

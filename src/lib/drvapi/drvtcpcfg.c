@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.4 2008-03-30 16:41:49 cla Exp $
+* $Id: drvtcpcfg.c,v 1.5 2008-03-30 22:42:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,19 +42,32 @@
 
 #include <netdb.h>
 
+// --- define combinations of flags
+
 // flags=3c2a<BROADCAST,LOOPBACK,NOTRAILERS,DEFMTU,MULTICAST,BRIDGE,SNAP>
-#define IFFLAGS_UNUSED                 /* 0x3c2a */ \
+#define TCPCFG_IFFLAGS_UNUSED          /* 0x3c2a */ \
         (IFF_BRIDGE | IFF_SNAP |       /* 0x3000 */ \
          IFF_DEFMTU | IFF_MULTICAST |  /* 0x0c00 */ \
          IFF_NOTRAILERS |              /* 0x0020 */ \
          IFF_LOOPBACK | IFF_BROADCAST) /* 0x000a */ \
 
+// Flags for interfaces being deleted with ifconfig
 // flags=bc62<BROADCAST,NOTRAILERS,RUNNING,DEFMTU,MULTICAST,BRIDGE,SNAP,LOOPBRD>
-#define IFFLAGS_DELETED                        /* 0xbc62 */ \
+#define TCPCFG_IFFLAGS_DELETED                 /* 0xbc62 */ \
         (IFF_BRIDGE | IFF_SNAP | IFF_LOOPBRD | /* 0xb000 */ \
          IFF_DEFMTU | IFF_MULTICAST |          /* 0x0c00 */ \
          IFF_RUNNING | IFF_NOTRAILERS |        /* 0x0060 */ \
-         IFF_BROADCAST)                        /* 0x000a */ \
+         IFF_BROADCAST)                        /* 0x0002 */ \
+
+// Flags for interfaces being configured with ifconfig
+// flags==8843<UP,BROADCAST,RUNNING,MULTICAST,LOOPBRD>
+#define TCPCFG_IFFLAGS_UPRUNNING               /* 0x8843 */ \
+        (IFF_LOOPBRD |                         /* 0x8000 */ \
+         IFF_MULTICAST |                       /* 0x0800 */ \
+         IFF_RUNNING |                         /* 0x0040 */ \
+         IFF_BROADCAST | IFF_UP)               /* 0x0003 */ \
+
+// structure redefinitions
 
 typedef struct rtentries RTENTRIES;
 typedef RTENTRIES *PRTENTRIES;
@@ -546,9 +559,48 @@ if (usSocket)
    soclose( usSocket);
 return rc;
 }
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
+                                  ULONG ulNetmask, ULONG ulMetric)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          ulFlags;
+
+do
+   {
+   // perform configuration
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS , ulAddress);
+   if (rc = NO_ERROR)
+      break;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_NETMASK, ulNetmask);
+   if (rc = NO_ERROR)
+      break;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_METRIC, ulMetric);
+   if (rc = NO_ERROR)
+      break;
+
+   // take interface up
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_UPRUNNING);
+   if (rc = NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgDeleteInterface( ULONG ulInterface)
+{
+return TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_DELETE, 0);
+}
+ 
 // ##########################################################################
 
-ULONG TcpCfgGetInterfaceAddressItem( ULONG ulInterface, ULONG ulRequestCode)
+ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode)
 {
          ULONG          ulItem = 0;
          ULONG          ulFunc;
@@ -565,9 +617,13 @@ do
    // determine ioctl function code
    switch (ulRequestCode)
       {
-      case TCPCFG_ITEM_ADDRESS: ulFunc = SIOCGIFADDR;    break;
-      case TCPCFG_ITEM_NETMASK: ulFunc = SIOCGIFNETMASK; break;
-      default:                  ulItem = -1;             break;
+      case TCPCFG_IF_ITEM_ADDRESS:    ulFunc = SIOCGIFADDR;    break;
+      case TCPCFG_IF_ITEM_NETMASK:    ulFunc = SIOCGIFNETMASK; break;
+      case TCPCFG_IF_ITEM_FLAGS:      ulFunc = SIOCGIFFLAGS;   break;
+      case TCPCFG_IF_ITEM_METRIC:     ulFunc = SIOCGIFMETRIC;  break;
+      case TCPCFG_IF_ITEM_BCADDRESS:  ulFunc = SIOCGIFBRDADDR; break;
+      case TCPCFG_IF_ITEM_DSTADDRESS: ulFunc = SIOCGIFDSTADDR; break;
+      default:                        ulItem = -1;             break;
       }
    if (ulItem == -1)
       break;
@@ -578,15 +634,32 @@ do
    if (usSocket == -1)
       break;
 
-   // get interface address item
+   // get interface item
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
    if (rc != 0)
       break;
 
-   psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
-   ulItem = psa_in->sin_addr.s_addr;
+   switch (ulRequestCode)
+      {
+      case TCPCFG_IF_ITEM_ADDRESS:
+      case TCPCFG_IF_ITEM_NETMASK:
+      case TCPCFG_IF_ITEM_BCADDRESS:
+      case TCPCFG_IF_ITEM_DSTADDRESS:
+         psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+         ulItem = psa_in->sin_addr.s_addr;
+         break;
+
+      case TCPCFG_IF_ITEM_FLAGS:
+         ulItem = (ULONG) ifreq.ifr_flags;
+         break;
+
+      case TCPCFG_IF_ITEM_METRIC:
+         ulItem = (ULONG) ifreq.ifr_metric;
+         break;
+
+      } // switch (ulRequestCode)
 
    } while (FALSE);
 
@@ -599,46 +672,89 @@ return ulItem;
 
 // --------------------------------------------------------------------------
 
-PSZ TcpCfgGetInterfaceAddressItemLabel( ULONG ulInterface, ULONG ulRequestCode)
+PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode)
 {
-return TcpCfgGetItemLabel( TcpCfgGetInterfaceAddressItem( ulInterface, ulRequestCode));
+// only valid for address items
+switch (ulRequestCode)
+   {
+   case TCPCFG_IF_ITEM_ADDRESS:
+   case TCPCFG_IF_ITEM_NETMASK:
+   case TCPCFG_IF_ITEM_BCADDRESS:
+   case TCPCFG_IF_ITEM_DSTADDRESS: 
+      break;
+   default: 
+      return "";
+   }
+return TcpCfgGetItemLabel( TcpCfgGetInterfaceConfigItem( ulInterface, ulRequestCode));
 }
 
-// ##########################################################################
+// --------------------------------------------------------------------------
 
-static USHORT _maintainInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
+APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue)
 {
-         USHORT         usFlags = 0;
+         ULONG          ulItem = 0;
+         ULONG          ulFunc;
          APIRET         rc = NO_ERROR;
-
-         ULONG          ulRequestCode;
          USHORT         usSocket = 0;
          struct ifreq   ifreq;
+         struct sockaddr_in * psa_in;
+         struct sockaddr_in sa_in;
+         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
 
 do
    {
+   // check parameters
+   // determine ioctl function code
+   switch (ulRequestCode)
+      {
+      case TCPCFG_IF_ITEM_ADDRESS:    ulFunc = SIOCSIFADDR;    break;
+      case TCPCFG_IF_ITEM_NETMASK:    ulFunc = SIOCSIFNETMASK; break;
+      case TCPCFG_IF_ITEM_FLAGS:      ulFunc = SIOCSIFFLAGS;   break;
+      case TCPCFG_IF_ITEM_METRIC:     ulFunc = SIOCSIFMETRIC;  break;
+      case TCPCFG_IF_ITEM_BCADDRESS:  ulFunc = SIOCSIFBRDADDR; break;
+      case TCPCFG_IF_ITEM_DSTADDRESS: ulFunc = SIOCSIFDSTADDR; break;
+      case TCPCFG_IF_DELETE:          ulFunc = SIOCDIFADDR;    break;
+
+      default:
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+      }
+   if (rc != NO_ERROR)
+      break;
+
    // get socket
    sock_init();
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
    if (usSocket == -1)
       break;
 
-   // check action
-   ulRequestCode = (usNewFlags) ?
-                      SIOCSIFFLAGS :
-                      SIOCGIFFLAGS;
-
-   // get interface
+   // prepare interface structure
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
-   rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
+   switch (ulRequestCode)
+      {
+      case TCPCFG_IF_ITEM_ADDRESS:
+      case TCPCFG_IF_ITEM_NETMASK:
+      case TCPCFG_IF_ITEM_BCADDRESS:
+      case TCPCFG_IF_ITEM_DSTADDRESS:
+         psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+         psa_in->sin_addr.s_addr = ulValue;
+         break;
+
+      case TCPCFG_IF_ITEM_FLAGS:
+         ifreq.ifr_flags = (USHORT) ulValue;
+         break;
+
+      case TCPCFG_IF_ITEM_METRIC:
+         ifreq.ifr_metric = (USHORT) ulValue;
+         break;
+
+      } // switch (ulRequestCode)
+
+   // set item
+   rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
    if (rc != 0)
       break;
-
-   // return the flags set
-   usFlags = (usNewFlags) ?
-                usNewFlags :
-                ifreq.ifr_flags;
 
    } while (FALSE);
 
@@ -646,21 +762,63 @@ do
 if (usSocket)
    soclose( usSocket);
 
-return usFlags;
+return ulItem;
+}
+
+// ##########################################################################
+
+BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
+{
+         BOOL           fResult = FALSE;
+         ULONG          ulAddress;
+
+// get address
+ulAddress = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
+
+if ((CHAR1FROMMP( ulAddress) == 169) &&
+    (CHAR2FROMMP( ulAddress) == 254))
+   fResult = TRUE;
+
+return fResult;
 }
 
 // --------------------------------------------------------------------------
 
-USHORT TcpCfgGetInterfaceFlags( ULONG ulInterface)
+BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
 {
-return _maintainInterfaceFlags( ulInterface, 0);
-}
+         BOOL           fResult = FALSE;
+         CHAR           szIpAddress[ 32];
+         BOOL           fDebugShowCommands = FALSE;
+do
+   {
 
-// --------------------------------------------------------------------------
+   // don't touch configured interfaces
+   if (TcpCfgIsIpInterfaceConfigured( ulInterface))
+      break;
 
-USHORT TcpCfgSetInterfaceFlags( ULONG ulInterface, USHORT usNewFlags)
-{
-return _maintainInterfaceFlags( ulInterface, usNewFlags);
+   // don't set if LLA address is set
+   if (TcpCfgIsLLAAddressSet( ulInterface))
+      {
+      fResult = TRUE;
+      break;
+      }
+
+   // retrieve possible LLA address
+   // assemble adress
+   sprintf( szIpAddress, "169.254.%u.%u", 
+           _getRandomAddressByte(), _getRandomAddressByte());
+
+// TODO
+// // configure interface
+// _executeCommand( EXECUTE_PMTYPE_VIO,
+//                  "ifconfig lan%u %s netmask 255.255.255.255", 
+//                   ulInterface, szIpAddress); 
+//
+   fResult = TRUE;
+
+   } while (FALSE);
+
+return fResult;
 }
 
 // ##########################################################################
@@ -711,62 +869,6 @@ do
       if (ulResult != (ULONG) -1)
          fResult = TRUE;
       }
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// ##########################################################################
-
-BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         ULONG          ulAddress;
-
-// get address
-ulAddress = TcpCfgGetInterfaceAddressItem( ulInterface, TCPCFG_ITEM_ADDRESS);
-
-if ((CHAR1FROMMP( ulAddress) == 169) &&
-    (CHAR2FROMMP( ulAddress) == 254))
-   fResult = TRUE;
-
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         CHAR           szIpAddress[ 32];
-         BOOL           fDebugShowCommands = FALSE;
-do
-   {
-
-   // don't touch configured interfaces
-   if (TcpCfgIsIpInterfaceConfigured( ulInterface))
-      break;
-
-   // don't set if LLA address is set
-   if (TcpCfgIsLLAAddressSet( ulInterface))
-      {
-      fResult = TRUE;
-      break;
-      }
-
-   // retrieve possible LLA address
-   // assemble adress
-   sprintf( szIpAddress, "169.254.%u.%u", 
-           _getRandomAddressByte(), _getRandomAddressByte());
-
-// TODO
-// // configure interface
-// _executeCommand( EXECUTE_PMTYPE_VIO,
-//                  "ifconfig lan%u %s netmask 255.255.255.255", 
-//                   ulInterface, szIpAddress); 
-//
-   fResult = TRUE;
 
    } while (FALSE);
 
@@ -880,3 +982,4 @@ VOID TcpCfgTriggerWanConnection( VOID)
          PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
 return;
 }
+
