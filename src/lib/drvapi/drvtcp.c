@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.60 2008-01-13 00:30:42 cla Exp $
+* $Id: drvtcp.c,v 1.61 2008-03-30 15:06:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -227,7 +227,8 @@ do
 
       if (ulIpInterface == ROUTE_ANYINTERFACE)
          {
-         // delete default route, if IP interface not specified
+         // is it the default route ? (IP interface not specified!)
+         // then delete or copy below
          psa_in = (struct sockaddr_in *) &prte->rt_dst;
          ulItem = psa_in->sin_addr.s_addr;
          if (ulItem)
@@ -235,7 +236,7 @@ do
          }
       else
          {
-         // skip other interfaces
+         // skip other interfaces than the specified
          if (strcmp( pszInterface, szCheckInterface))
             continue;
          }
@@ -251,7 +252,7 @@ do
          _dumpRouteEntry( prte, "- delete", TRUE);
          }
 
-      // store entry or report error
+      // if requested, store entry to buffer
       if (pbBuffer)
          {
          if (ulRemainingSize > sizeof( RTENTRY))
@@ -541,7 +542,7 @@ do
    if (usSocket == -1)
       break;
 
-   // get interface address
+   // get interface address item
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
    rc = ioctl( usSocket, ulRequestCode, (PSZ)&ifreq, sizeof( ifreq));
@@ -1128,6 +1129,9 @@ do
        (ulInterface != WLAN_IPINTERFACE_ANY))
       break;
 
+   // prepare for seach
+   sprintf( szInterface, "lan%u", ulInterface);
+
    // get socket
    sock_init();
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
@@ -1157,7 +1161,6 @@ do
       // ignore all routes but for the desired interface
       if (ulInterface != WLAN_IPINTERFACE_ANY)
          {
-         sprintf( szInterface, "lan%u", ulInterface);
          if (strcmp( szInterface, pszInterface))
             continue;
          }
