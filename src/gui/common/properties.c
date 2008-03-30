@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.31 2008-01-12 23:48:51 cla Exp $
+* $Id: properties.c,v 1.32 2008-03-30 22:39:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -42,8 +42,7 @@
 // --------------------------------------------------------------------------
 
 APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLen,
-                                    PCHAR pBuff, ULONG *pOffset, PVOID Address);
-
+                                    PCHAR pBuff, ULONG *pOffset, ULONG Address);
 
 // --------------------------------------------------------------------------
 
@@ -137,7 +136,7 @@ do
       break;
 
    // get name of executable -may be standalone executable or XCenter Widget
-   DosQueryModFromEIP( &hmod, &ulObjNum, sizeof( szDir), szDir, &ulOffs, (PVOID)_getDefaultPath);
+   DosQueryModFromEIP( &hmod, &ulObjNum, sizeof( szDir), szDir, &ulOffs, (ULONG)_getDefaultPath);
    DosQueryModuleName( hmod, sizeof( szDir), szDir);
 
    // cut of executable name
