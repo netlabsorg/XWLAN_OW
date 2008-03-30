@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dltcp.c,v 1.3 2006-10-02 21:56:30 cla Exp $
+* $Id: dltcp.c,v 1.4 2008-03-30 01:38:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,51 +60,71 @@ typedef struct fd_set {
 
 // ----------------------------------------------------------------------
 
+// definitions for handling system DLLs in _loadFunc()
 static   PSZ            pszNameSOCKLIB = "SO32DLL";
 static   PSZ            pszNameTCPLIB  = "TCP32DLL";
+#define  MODULE_COUNT 2
+
+typedef struct _MODULE {
+  PSZ            pszModuleName;
+  HMODULE        hmod;
+} MODULE, PMODULE;
 
 // --------------------------------------------------------------------------
-
-#define LOAD_SOCKLIB 0
-#define LOAD_TCPLIB  1
 
 static PFN _loadFunc( PSZ pszLibName, PSZ pszFuncName)
 {
          PFN            pfnResult = NULL;
          APIRET         rc = NO_ERROR;
          CHAR           szError[ 32];
-         HMODULE        hmod;
+         HMODULE        hmod = NULLHANDLE;
+         ULONG          i;
+
+static  MODULE          amod[ MODULE_COUNT] = {0};
+static  BOOL            fListInitialized = FALSE;
 
 do
    {
-   // determine module handle
-   rc = DosQueryModuleHandle( pszLibName, &hmod);
-   if (rc != NO_ERROR)
+   // setup the list of module names and handles 
+   if (!fListInitialized)
       {
-      // load module into memory
-      // by design of this library it cannot be freed afterwards
-      // but we use it for few system DLLs only !
-      rc = DosLoadModule( szError, sizeof( szError), pszLibName, &hmod);
+      amod[ 0].pszModuleName = pszNameSOCKLIB;
+      amod[ 1].pszModuleName = pszNameTCPLIB;
+
+      for (i = 0; i < MODULE_COUNT; i++)
+         {
+         // load module into memory for this process
+         // by design of this library it cannot be freed afterwards
+         // but we use it for few system DLLs only !
+         rc = DosLoadModule( szError, sizeof( szError),
+                             amod[ i].pszModuleName,
+                             &amod[ i].hmod);
+         if (rc != NO_ERROR)
+            break;
+         }
+
+      fListInitialized = TRUE;
       if (rc != NO_ERROR)
          break;
+      }
+
+   // get module handle from list
+   for (i = 0; i < MODULE_COUNT; i++)
+      {
+      if (!strcmp( pszLibName, amod[ i].pszModuleName))
+         {
+         hmod = amod[ i].hmod;
+         break;
+         }
+      }
+   if (!hmod)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
       }
 
    // determine procedure address
-   rc = DosQueryProcAddr( hmod, 0, pszFuncName, &pfnResult);
-   if (rc != NO_ERROR)
-      {
-      // the DLL is in memory, but not loaded for this process already - load it
-      // by design of this library it cannot be freed afterwards
-      // but we use it for few system DLLs only !
-      rc = DosLoadModule( szError, sizeof( szError), pszLibName, &hmod);
-      if (rc != NO_ERROR)
-         break;
-
-      // once again, try to get func ptr
-      rc = DosQueryProcAddr( hmod, 0, pszFuncName, &pfnResult);
-      }
-
-
+   rc = DosQueryProcAddr( hmod, 0, strupr( pszFuncName), &pfnResult);
    if (rc != NO_ERROR)
       break;
 
@@ -125,7 +145,7 @@ int _System socket( int domain, int type, int protocol)
 static   PFNSOCKET      pfnSOCKET = NULL;
 
 if (!pfnSOCKET)
-   pfnSOCKET = (PFNSOCKET) _loadFunc( pszNameSOCKLIB, "SOCKET");
+   pfnSOCKET = (PFNSOCKET) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnSOCKET)
    return pfnSOCKET( domain, type, protocol);
@@ -143,7 +163,7 @@ int _System soclose( int socket)
 static   PFNSOCLOSE     pfnSOCLOSE = NULL;
 
 if (!pfnSOCLOSE)
-   pfnSOCLOSE = (PFNSOCLOSE) _loadFunc( pszNameSOCKLIB, "SOCLOSE");
+   pfnSOCLOSE = (PFNSOCLOSE) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnSOCLOSE)
    return  pfnSOCLOSE( socket);
@@ -161,7 +181,7 @@ int _System sock_init( void)
 static   PFNSOCK_INIT   pfnSOCK_INIT = NULL;
 
 if (!pfnSOCK_INIT)
-   pfnSOCK_INIT = (PFNSOCK_INIT) _loadFunc( pszNameSOCKLIB, "SOCK_INIT");
+   pfnSOCK_INIT = (PFNSOCK_INIT) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnSOCK_INIT)
    return  pfnSOCK_INIT();
@@ -179,7 +199,7 @@ int _System ioctl( int socket, int cmd, char * data, int lendata)
 static   PFNIOCTL       pfnIOCTL = NULL;
 
 if (!pfnIOCTL)
-   pfnIOCTL = (PFNIOCTL) _loadFunc( pszNameSOCKLIB, "IOCTL");
+   pfnIOCTL = (PFNIOCTL) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnIOCTL)
    return pfnIOCTL( socket, cmd, data, lendata);
@@ -197,7 +217,7 @@ int _System recv( int socket, char * buf, int len, int flags)
 static   PFNRECV        pfnRECV  = NULL;
 
 if (!pfnRECV)
-   pfnRECV = (PFNRECV) _loadFunc( pszNameSOCKLIB, "RECV");
+   pfnRECV = (PFNRECV) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnRECV)
    return pfnRECV( socket, buf, len, flags);
@@ -215,7 +235,7 @@ int _System bind( int socket, struct sockaddr * name, int namelen)
 static   PFNBIND        pfnBIND    = NULL;
 
 if (!pfnBIND)
-   pfnBIND = (PFNBIND) _loadFunc( pszNameSOCKLIB, "BIND");
+   pfnBIND = (PFNBIND) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnBIND)
    return pfnBIND( socket, name, namelen); 
@@ -233,7 +253,7 @@ int _System send( int socket, char * msg, int len, int flags)
 static   PFNSEND        pfnSEND    = NULL;
 
 if (!pfnSEND)
-   pfnSEND = (PFNSEND) _loadFunc( pszNameSOCKLIB, "SEND");
+   pfnSEND = (PFNSEND) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnSEND)
    return pfnSEND( socket, msg, len, flags);  
@@ -251,7 +271,7 @@ int _System connect( int socket, struct sockaddr * name, int namelen)
 static   PFNCONNECT     pfnCONNECT = NULL;
 
 if (!pfnCONNECT)
-   pfnCONNECT = (PFNCONNECT) _loadFunc( pszNameSOCKLIB, "CONNECT");
+   pfnCONNECT = (PFNCONNECT) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnCONNECT)
    return pfnCONNECT( socket, name, namelen);
@@ -271,7 +291,7 @@ int _System bsdselect(int socket, struct fd_set * readfds, struct fd_set * write
 static   PFNBSDSELECT   pfnBSDSELECT = NULL;
 
 if (!pfnBSDSELECT)
-   pfnBSDSELECT = (PFNBSDSELECT) _loadFunc( pszNameSOCKLIB, "BSDSELECT");
+   pfnBSDSELECT = (PFNBSDSELECT) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnBSDSELECT)
    return pfnBSDSELECT( socket, readfds, writefds, exceptfds, timeout);
@@ -291,7 +311,7 @@ unsigned long _System inet_addr( char *cp)
 static   PFNINET_ADDR   pfnINET_ADDR = NULL;
 
 if (!pfnINET_ADDR)
-   pfnINET_ADDR = (PFNINET_ADDR) _loadFunc( pszNameTCPLIB, "INET_ADDR");
+   pfnINET_ADDR = (PFNINET_ADDR) _loadFunc( pszNameTCPLIB, __FUNCTION__);
 
 if (pfnINET_ADDR)
    return pfnINET_ADDR( cp);
@@ -309,7 +329,7 @@ char * _System inet_ntoa(  struct in_addr addr)
 static   PFNINET_NTOA   pfnINET_NTOA = NULL;
 
 if (!pfnINET_NTOA)
-   pfnINET_NTOA = (PFNINET_NTOA) _loadFunc( pszNameTCPLIB, "INET_NTOA");
+   pfnINET_NTOA = (PFNINET_NTOA) _loadFunc( pszNameTCPLIB, __FUNCTION__);
 
 if (pfnINET_NTOA)
    return pfnINET_NTOA( addr);
@@ -327,7 +347,7 @@ unsigned short _System bswap( unsigned short a)
 static   PFNBSWAP       pfnBSWAP  = NULL;
 
 if (!pfnBSWAP)
-   pfnBSWAP = (PFNBSWAP) _loadFunc( pszNameTCPLIB, "BSWAP");
+   pfnBSWAP = (PFNBSWAP) _loadFunc( pszNameTCPLIB, __FUNCTION__);
 
 if (pfnBSWAP)
    return pfnBSWAP( a);
@@ -345,7 +365,7 @@ unsigned long _System lswap( unsigned long a)
 static   PFNLSWAP       pfnLSWAP  = NULL;
 
 if (!pfnLSWAP)
-   pfnLSWAP = (PFNLSWAP) _loadFunc( pszNameTCPLIB, "LSWAP");
+   pfnLSWAP = (PFNLSWAP) _loadFunc( pszNameTCPLIB, __FUNCTION__);
 
 if (pfnLSWAP)
    return pfnLSWAP( a);
@@ -363,7 +383,7 @@ struct hostent * _System gethostbyname( char * name)
 static   PFNGETHOSTBYNAME pfnGETHOSTBYNAME = NULL;
 
 if (!pfnGETHOSTBYNAME)
-   pfnGETHOSTBYNAME = (PFNGETHOSTBYNAME) _loadFunc( pszNameTCPLIB, "GETHOSTBYNAME");
+   pfnGETHOSTBYNAME = (PFNGETHOSTBYNAME) _loadFunc( pszNameTCPLIB, __FUNCTION__);
 
 if (pfnGETHOSTBYNAME)
    return pfnGETHOSTBYNAME( name);
