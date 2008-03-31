@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.c,v 1.3 2008-03-29 23:41:16 cla Exp $
+* $Id: drvapi.c,v 1.4 2008-03-31 00:34:15 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,6 +21,7 @@
 *
 ****************************************************************************/
 
+#define COMPILE_PROFILEINIT 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -64,7 +65,9 @@ APIRET WLanDriverInitialize( VOID)
 {
          APIRET         rc = NO_ERROR;
 
-// _printfTimestamp( __FUNCTION__ " >>>" );
+#if COMPILE_PROFILEINIT
+_printfTimestamp( __FUNCTION__ " >>>" );
+#endif
 
 do
    {
@@ -78,7 +81,9 @@ do
    } while (FALSE);
 
 
-// _printfTimestamp( __FUNCTION__ " <<<" );
+#if COMPILE_PROFILEINIT
+_printfTimestamp( __FUNCTION__ " <<<" );
+#endif
 return rc;
 }
 
