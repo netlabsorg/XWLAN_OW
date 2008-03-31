@@ -1,12 +1,12 @@
 /****************************** Module Header *******************************
 *
-* Module Name: drvtcpcfg.c
+* Module Name: tcpif.c
 *
-* Wireless LAN driver API library TCP/IP configuration module
+* Wireless LAN TCP/IP interface API module
 *
-* Copyright (c) WLan Project 2003
+* Copyright (c) WLan Project 2003-2008
 *
-* $Id: drvtcpcfg.c,v 1.8 2008-03-31 00:32:10 cla Exp $
+* $Id: tcpif.c,v 1.1 2008-03-31 22:47:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -114,7 +114,7 @@ while( bResult < 1 || bResult > 252)
    {
    DosGetDateTime( &dt);
    time( &now);
-  	bResult = (now * dt.hundredths) % 254;
+        bResult = (now * dt.hundredths) % 254;
    DosSleep( 50);
    }
 
@@ -164,407 +164,7 @@ do
 return;
 }
 
-
-
-// ##########################################################################
-
-// see:
-//   - TcpCfgDeleteDefaultRoute
-//   - TcpCfgDeleteInterfaceRoutes
-//   - TcpCfgQueryInterfaceRoutes
-// for special combinations of parameters
-
-static APIRET _maintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                        PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
-{                 
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         ULONG          ulBuflen;
-         CHAR           szCheckInterface[ 20];
-         ULONG          ulRemainingSize;
-         ULONG          ulRequiredSize;
-         ULONG          ulEntriesMatch;
-
-         USHORT         usSocket = 0;
-         PRTENTRIES     prtes = NULL;
-         PRTENTRY       prte;
-         PRTENTRY       prteNext;
-         PSZ            pszInterface;
-         PRTENTRY       prteBackup;
-
-         ULONG          ulRouteCount;
-         struct sockaddr_in * psa_in;
-         ULONG          ulItem;
-
-FUNCENTER;
-
-do
-   {
-   // check parms
-   if ((ulIpInterface > 9) &&
-       (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-   if ((pbBuffer) && (pulBuflen))
-      {
-      ulRemainingSize = *pulBuflen;
-      memset( pbBuffer, 0xAE, ulRemainingSize);
-      }
-
-   // determine 
-   if (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE)
-      sprintf( szCheckInterface, "lan%u", ulIpInterface);
-
-   // get memory
-   prtes = malloc( sizeof( RTENTRIES));
-   if (!prtes)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get routes
-   memset( prtes, 0, sizeof( RTENTRIES));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
-   if (rc != 0)
-      break;
-
-   // loop through all routes
-   ulRouteCount = prtes->hostcount + prtes->netcount;
-   ulRequiredSize  = 0;
-   ulEntriesMatch = 0;
-   for (i = 0, prte = prtes->rttable, prteBackup = (PRTENTRY)pbBuffer;
-        i < ulRouteCount; i++, prte = prteNext)
-      {
-      // address next item
-      pszInterface = (PBYTE) prte + sizeof( RTENTRY);
-      prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
-
-      if (ulIpInterface == TCPCFG_ROUTE_ANYINTERFACE)
-         {
-         // is it the default route ? (IP interface not specified!)
-         // then delete or copy below
-         psa_in = (struct sockaddr_in *) &prte->rt_dst;
-         ulItem = psa_in->sin_addr.s_addr;
-         if (ulItem)
-            continue;
-         }
-      else
-         {
-         // skip other interfaces than the specified
-         if (strcmp( pszInterface, szCheckInterface))
-            continue;
-         }
-
-      // sum up size
-      ulRequiredSize += sizeof( RTENTRY);
-      ulEntriesMatch++;
-
-      // if requested, delete route
-      if (fDelete)
-         {
-         ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
-         _dumpRouteEntry( prte, "- delete", TRUE);
-         }
-
-      // if requested, store entry to buffer
-      if (pbBuffer)
-         {
-         if (ulRemainingSize > sizeof( RTENTRY))
-            {
-            memcpy( prteBackup, prte, sizeof( RTENTRY));
-            prteBackup++;
-
-            }
-         else
-            {
-            rc = ERROR_BUFFER_OVERFLOW;
-            break;
-            }
-         }
-
-      }
-   if (rc != NO_ERROR)
-      break;
-
-   // report copied entries
-   if (pulEntries)
-      *pulEntries = ulEntriesMatch;
-
-   // report size
-   if (pulBuflen)
-      *pulBuflen = ulRequiredSize;
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-FUNCEXITRC;
-return rc;
-}
-
 // --------------------------------------------------------------------------
-
-APIRET TcpCfgDeleteDefaultRoute( VOID)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = _maintainInterfaceRoutes( ulIpInterface, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                   PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = _maintainInterfaceRoutes( ulIpInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         USHORT         usSocket = 0;
-         PRTENTRY       prte;
-
-FUNCENTER;
-
-do
-   {
-   // check parms
-   if (!pbBuffer)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // loop through all routes
-   for (i = 0, prte = (PRTENTRY)pbBuffer; i < ulEntries; i++, prte++)
-      {
-      ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
-      _dumpRouteEntry( prte, "- add", FALSE);
-      }
-   if (rc != NO_ERROR)
-      break;
-
-   } while (FALSE);
-
-
-if (usSocket)
-   soclose( usSocket);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface)
-{
-         BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-
-         USHORT         usSocket = 0;
-
-  struct rtentries     *prtes = malloc( sizeof( struct rtentries));
-  struct rtentry       *prte;
-  struct ifnet         *pin;
-  struct sockaddr_in   *psa_in;
-
-         ULONG         ulRouteCount;
-         ULONG         ulItem;
-         PSZ           pszInterface;
-         CHAR          szInterface[ 10];
-
-FUNCENTER;
-
-do
-   {
-   // check parms
-   if ((ulInterface > 9) &&
-       (ulInterface != WLAN_IPINTERFACE_ANY))
-      break;
-
-   // prepare for seach
-   sprintf( szInterface, "lan%u", ulInterface);
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get routes
-   memset( prtes, 0, sizeof( struct rtentries));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( struct rtentries));
-   if (rc != 0)
-      break;
-
-   // loop through all routes
-   ulRouteCount = prtes->hostcount + prtes->netcount;
-   for (i = 0, prte = prtes->rttable;
-        i < ulRouteCount;
-        i++, prte = (struct rtentry *) ( pszInterface + strlen( pszInterface) + 1))
-      {
-      pszInterface = (PBYTE) prte + sizeof( struct rtentry);
-
-      // ignore all but default route
-      psa_in = (struct sockaddr_in *) &prte->rt_dst;
-      ulItem = psa_in->sin_addr.s_addr;
-      if (ulItem != 0)
-         continue;
-
-      // ignore all routes but for the desired interface
-      if (ulInterface != WLAN_IPINTERFACE_ANY)
-         {
-         if (strcmp( szInterface, pszInterface))
-            continue;
-         }
-
-      // default route found
-      fResult = TRUE;
-      break;
-      }
-
-   } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
-
-FUNCEXITBL;
-return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
-{
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-         USHORT         usSocket = 0;
-         PRTENTRIES     prtes = NULL;
-         PRTENTRY       prte;
-         PRTENTRY       prteNext;
-         PSZ            pszInterface;
-
-         ULONG          ulRouteCount;
-         struct sockaddr_in * psa_in;
-         ULONG          ulItem;
-         CHAR           szGateway[ 32];
-
-do
-   {
-   // check parms
-   if (!pszBuffer)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-   memset( pszBuffer, 0, ulBuflen);
-
-   // get memory
-   prtes = malloc( sizeof( RTENTRIES));
-   if (!prtes)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get routes
-   memset( prtes, 0, sizeof( RTENTRIES));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
-   if (rc != 0)
-      break;
-
-   // loop through all routes
-   rc = ERROR_FILE_NOT_FOUND;
-   ulRouteCount = prtes->hostcount + prtes->netcount;
-   for (i = 0, prte = prtes->rttable; i < ulRouteCount; i++, prte = prteNext)
-      {
-      // address next item
-      pszInterface = (PBYTE) prte + sizeof( RTENTRY);
-      prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
-
-      // search for default route
-      psa_in = (struct sockaddr_in *) &prte->rt_dst;
-      ulItem = psa_in->sin_addr.s_addr;
-      if (ulItem)
-         continue;
-
-      // report the gateway address
-      psa_in = (struct sockaddr_in *) &prte->rt_gateway;
-      ulItem = psa_in->sin_addr.s_addr;
-      strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
-      rc = NO_ERROR;
-
-      }
-   if (rc != NO_ERROR)
-      break;
-
-   // check buffer len
-   if (strlen( pszBuffer) + 1  > ulBuflen)
-      {
-      rc = ERROR_BUFFER_OVERFLOW;
-      break;
-      }
-
-   // hand over result
-   strcpy( pszBuffer, szGateway);
-
-   } while (FALSE);
-
-
-if (usSocket)
-   soclose( usSocket);
-return rc;
-}
-
-// ##########################################################################
 
 ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode)
 {
@@ -646,9 +246,9 @@ switch (ulRequestCode)
    case TCPCFG_IF_ITEM_ADDRESS:
    case TCPCFG_IF_ITEM_NETMASK:
    case TCPCFG_IF_ITEM_BCADDRESS:
-   case TCPCFG_IF_ITEM_DSTADDRESS: 
+   case TCPCFG_IF_ITEM_DSTADDRESS:
       break;
-   default: 
+   default:
       return "";
    }
 return TcpCfgGetItemLabel( TcpCfgGetInterfaceConfigItem( ulInterface, ulRequestCode));
@@ -831,8 +431,8 @@ APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable)
 {
 return _modifyInterfaceFlags( ulInterface, IFF_UP, fEnable);
 }
- 
-// ##########################################################################
+
+// --------------------------------------------------------------------------
 
 BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
 {
@@ -872,14 +472,14 @@ do
 
    // retrieve possible LLA address
    // assemble adress
-   sprintf( szIpAddress, "169.254.%u.%u", 
+   sprintf( szIpAddress, "169.254.%u.%u",
            _getRandomAddressByte(), _getRandomAddressByte());
 
 // TODO
 // // configure interface
 // _executeCommand( EXECUTE_PMTYPE_VIO,
-//                  "ifconfig lan%u %s netmask 255.255.255.255", 
-//                   ulInterface, szIpAddress); 
+//                  "ifconfig lan%u %s netmask 255.255.255.255",
+//                   ulInterface, szIpAddress);
 //
    fResult = TRUE;
 
@@ -888,61 +488,7 @@ do
 return fResult;
 }
 
-// ##########################################################################
-
-PSZ TcpCfgGetItemLabel( ULONG ulIpAddress)
-{
-         PSZ            pszResult = "";
- struct in_addr         in;
-
-do
-   {
-   memcpy( &in, &ulIpAddress, sizeof( ULONG));
-   pszResult = inet_ntoa( in);
-
-   } while (FALSE);
-
-return pszResult;
-}
-
 // --------------------------------------------------------------------------
-
-ULONG TcpCfgGetItemNum( PSZ pszIpLabel)
-{
-         ULONG          ulResult = 0;
-
-do
-   {
-   if (pszIpLabel)
-      ulResult = inet_addr( pszIpLabel);
-
-   } while (FALSE);
-
-return ulResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel)
-{
-         BOOL           fResult = FALSE;
-         ULONG          ulResult = 0;
-
-do
-   {
-   if (pszIpLabel)
-      {
-      ulResult = inet_addr( pszIpLabel);
-      if (ulResult != (ULONG) -1)
-         fResult = TRUE;
-      }
-
-   } while (FALSE);
-
-return fResult;
-}
-
-// ##########################################################################
 
 BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface)
 {
@@ -1042,6 +588,7 @@ return fResult;
 }
 
 
+
 // --------------------------------------------------------------------------
 
 VOID TcpCfgTriggerWanConnection( VOID)
@@ -1049,4 +596,4 @@ VOID TcpCfgTriggerWanConnection( VOID)
          PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
 return;
 }
-    
+

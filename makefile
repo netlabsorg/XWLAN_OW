@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.15 2008-01-04 01:58:23 cla Exp $
+# $Id: makefile,v 1.16 2008-03-31 22:46:59 cla Exp $
 #
 # ===========================================================================
 #
@@ -35,7 +35,7 @@ PRJINC=$(BASEDIR)\config\project.in
 #      - keep module wis last in order to have all required
 #        files available !
 DIMMODULELIST=lib\dim
-LIBMODULELIST=lib\drvapi lib\wpacli lib\dltcp gui\common
+LIBMODULELIST=lib\tcpcfg lib\drvapi lib\wpacli lib\dltcp gui\common
 GUIMODULELIST=gui\xwlan gui\wlanstat gui\xwlbind
 VIOMODULELIST=vio\dimtest vio\xwlprf
 DOCMODULELIST=ipf
@@ -104,10 +104,10 @@ dim: lib
 reldim: rellib
   @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
-lib:
+lib: doc
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
-rellib:
+rellib: doc
   @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 levelgui: reldim

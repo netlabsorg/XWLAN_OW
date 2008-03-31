@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.19 2008-01-03 16:59:23 cla Exp $
+# $Id: makefile,v 1.20 2008-03-31 22:47:00 cla Exp $
 #
 # ===========================================================================
 #
@@ -46,14 +46,12 @@ $(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def
-LIBS=$(DRVLIB) $(COMMONLIB)
+LIBS=$(COMMONLIB) $(DRVLIB) $(TCPCFGLIB) $(WPACLILIB) $(DLTCPLIB)
 !endif
-
 
 LXLITE=1
 #PMPRINTF=1
 
-LIBS=$(COMMONLIB) $(DLTCPLIB) $(DRVLIB) $(WPACLILIB)
 EXTLIBS=wpstk
 
 # include main definitions

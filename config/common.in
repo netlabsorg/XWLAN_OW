@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.10 2008-01-04 02:07:53 cla Exp $
+# $Id: common.in,v 1.11 2008-03-31 22:46:59 cla Exp $
 #
 # ===========================================================================
 #
@@ -54,6 +54,13 @@ $(WPACLILIB):
 !if "$(STEM)" != "dltcp"
 $(DLTCPLIB):
      @cd $(BASEDIR)\src\lib\dltcp
+     @$(MAKE) all
+     @cd $(MAKEDIR)
+!endif
+
+!if "$(STEM)" != "tcpcfg"
+$(TCPCFGLIB):
+     @cd $(BASEDIR)\src\lib\tcpcfg
      @$(MAKE) all
      @cd $(MAKEDIR)
 !endif

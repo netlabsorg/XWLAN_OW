@@ -1,12 +1,12 @@
 /****************************** Module Header *******************************
 *
-* Module Name: drvtcpcfg.h
+* Module Name: tcpif.h
 *
-* Wireless LAN driver API library TCP/IP  configuration m module header
+* Wireless LAN TCP/IP interface API module header
 *
-* Copyright (c) WLan Project 2003
+* Copyright (c) WLan Project 2003-2008
 *
-* $Id: drvtcpcfg.h,v 1.8 2008-03-31 00:13:41 cla Exp $
+* $Id: tcpif.h,v 1.1 2008-03-31 22:47:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,19 +21,8 @@
 *
 ****************************************************************************/
 
-#ifndef DRVTCPCFG_H
-#define DRVTCPCFG_H
-
-
-// ------------------------------ route handling
-
-APIRET TcpCfgDeleteDefaultRoute( VOID);
-APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface);
-APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                   PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
-APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
-BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface);
-APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
+#ifndef TCPIF_H
+#define TCPIF_H
 
 // ------------------------------ interface configuration
 
@@ -54,6 +43,7 @@ APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode);
 PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode);
 APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue);
+
 APIRET TcpCfgSetInterface( ULONG ulInterface, ULONG ulAddress,
                            ULONG ulNetmask, ULONG ulMetric, ULONG ulMtu);
 APIRET TcpCfgDeleteInterface( ULONG ulInterface);
@@ -66,16 +56,11 @@ APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable);
 BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface);
 BOOL TcpCfgSetLLAAddress( ULONG ulInterface);
 
-PSZ TcpCfgGetItemLabel( ULONG ulIpAddress);
-ULONG TcpCfgGetItemNum( PSZ pszIpLabel);
-BOOL TcpCfgIsItemLabelValid( PSZ pszIpLabel);
-
-
 BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface);
 
 VOID TcpCfgTriggerWanConnection( VOID);
 
-#endif // DRVTCPCFG_H
+#endif // TCPIF_H
 
