@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.65 2008-03-30 22:42:13 cla Exp $
+* $Id: drvtcp.c,v 1.66 2008-03-31 00:14:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,7 @@
 
 #define COMPILE_DETACHCLIENTDAEMON 0
 #define COMPILE_DISABLEDEBUGOUTPUT 1
+#define COMPILE_USEIOCTLCONFIG     1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -304,6 +305,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          APIRET         rc = NO_ERROR;
          CHAR           szIpAddress[ 32];
          CHAR           szNetmask[ 32];
+         ULONG          ulNetmask;
          ULONG          ulMTUSize;
          UCHAR          uchFirstByte;
 
@@ -323,7 +325,9 @@ do
    // determine string values
    strcpy( szIpAddress, TcpCfgGetItemLabel( ptcd->ulIpAddress));
    strcpy( szNetmask,  TcpCfgGetItemLabel( ptcd->ulNetmask));
+   ulNetmask = ptcd->ulNetmask;
 
+   // use default netmask, if none specified
    if (ptcd->ulNetmask == -1)
       {
       uchFirstByte = *((PUCHAR) &ptcd->ulIpAddress);
@@ -333,6 +337,7 @@ do
          strcpy( szNetmask, "255.255.0.0");
       else
          strcpy( szNetmask, "255.255.255.0");
+      ulNetmask = TcpCfgGetItemNum( szNetmask);
       }
 
    // determine MTU value
@@ -357,8 +362,16 @@ do
    WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway, fSetLLAAddress);
 
    // set interface address
+#if COMPILE_USEIOCTLCONFIG
+   rc = TcpCfgSetInterface( ulInterface, ptcd->ulIpAddress, ulNetmask,
+                            0, ulMTUSize);
+   printf( "XWLAN: %3u: ifconfig lan%u %s netmask %s mtu %u\n",
+           rc, ulInterface, szIpAddress, szNetmask, ulMTUSize);
+
+#else
    _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s mtu %u",
                     ulInterface, szIpAddress, szNetmask, ulMTUSize);
+#endif
 
    // set default route
    if (ptcd->fCfgGateway)
@@ -421,7 +434,12 @@ do
    // delete interface
 
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
+#if COMPILE_USEIOCTLCONFIG
+      rc = TcpCfgDeleteInterface( ulInterface);
+      printf( "XWLAN: %3u: ifconfig lan%u delete\n", rc, ulInterface);
+#else
       _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
+#endif
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
@@ -452,7 +470,14 @@ do
    {
    // delete interface, if no LLA address is set
    if (!TcpCfgIsLLAAddressSet( ulInterface))
+      {
+#if COMPILE_USEIOCTLCONFIG
+      rc = TcpCfgEnableInterface( ulInterface, FALSE);
+      printf( "XWLAN: %3u: ifconfig lan%u down\n", rc, ulInterface);
+#else
       _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u down", ulInterface);
+#endif
+      }
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
@@ -479,7 +504,12 @@ FUNCENTER;
 do
    {
    // delete interface
+#if COMPILE_USEIOCTLCONFIG
+      rc = TcpCfgEnableInterface( ulInterface, TRUE);
+      printf( "XWLAN: %3u: ifconfig lan%u up\n", rc, ulInterface);
+#else
    _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u up", ulInterface);
+#endif
 
    // interface configured
    fResult = TRUE;
@@ -581,9 +611,14 @@ do
 #endif
 
    // delete interface just in case a LLA address is set
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
+#if COMPILE_USEIOCTLCONFIG
+      rc = TcpCfgDeleteInterface( ulInterface);
+      printf( "XWLAN: %3u: ifconfig lan%u delete\n", rc, ulInterface);
+#else
+      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
+#endif
 
-   // request DHCP lease - mus be executed in separate session
+   // request DHCP lease - must be executed in separate session
    _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
 
    fResult = TRUE;
@@ -997,6 +1032,9 @@ return rc;
 
 // --------------------------------------------------------------------------
 
+#define DUMMY_ADDRESS "192.168.255.255"
+#define DUMMY_NETMASK "255.255.255.255"
+
 APIRET WLanIpApiInitialize( VOID)
 {
          APIRET         rc = NO_ERROR;
@@ -1024,15 +1062,27 @@ do
          // just setting the flags doesn't work, so
          // configure the interface and delete it
 
-         // configure interface
-         _executeCommand( EXECUTE_PMTYPE_VIO,
-                          "ifconfig lan%u 192.168.255.255 netmask 255.255.255.255",
-                          i);
+         // configure and delete interface
+#if COMPILE_USEIOCTLCONFIG
+         rc = TcpCfgSetInterface( i,
+                                  TcpCfgGetItemNum( DUMMY_ADDRESS),
+                                  TcpCfgGetItemNum( DUMMY_NETMASK),
+                                  0, 0);
+         printf( "XWLAN: %3u: ifconfig lan%u %s netmask %s\n",
+                 rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
 
-         // delete interface
+         rc = TcpCfgDeleteInterface( i);
+         printf( "XWLAN: %3u: ifconfig lan%u delete\n", rc, i);
+#else
+         _executeCommand( EXECUTE_PMTYPE_VIO,
+                          "ifconfig lan%u %s netmask %s",
+                          i, DUMMY_ADDRESS, DUMMY_NETMASK);
+
          _executeCommand( EXECUTE_PMTYPE_VIO,
                           "ifconfig lan%u delete",
                           i);
+#endif
+
          }
       }
 
@@ -1221,4 +1271,4 @@ VOID WLanTriggerWanConnection( VOID)
 TcpCfgTriggerWanConnection();
 return;
 }
-
+ 
