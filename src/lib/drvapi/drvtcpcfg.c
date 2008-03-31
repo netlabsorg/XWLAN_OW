@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.6 2008-03-30 23:00:18 cla Exp $
+* $Id: drvtcpcfg.c,v 1.7 2008-03-31 00:13:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
 #include <stdarg.h>
 #include <ctype.h>
 
+#define TCPV40HDRS
 #include <types.h>
 #include <sys/socket.h>
 #include <sys/ioctl.h>
@@ -676,6 +677,7 @@ do
       case TCPCFG_IF_ITEM_METRIC:     ulFunc = SIOCSIFMETRIC;  break;
       case TCPCFG_IF_ITEM_BCADDRESS:  ulFunc = SIOCSIFBRDADDR; break;
       case TCPCFG_IF_ITEM_DSTADDRESS: ulFunc = SIOCSIFDSTADDR; break;
+      case TCPCFG_IF_ITEM_MTU:        ulFunc = SIOCSIFMTU;     break;
       case TCPCFG_IF_DELETE:          ulFunc = SIOCDIFADDR;    break;
 
       default:
@@ -712,6 +714,10 @@ do
          ifreq.ifr_metric = (USHORT) ulValue;
          break;
 
+      case TCPCFG_IF_ITEM_MTU:
+         ifreq.ifr_flags = (USHORT) ulValue;
+         break;
+
       } // switch (ulRequestCode)
 
    // set item
@@ -730,8 +736,8 @@ return ulItem;
 
 // --------------------------------------------------------------------------
 
-APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
-                                  ULONG ulNetmask, ULONG ulMetric)
+APIRET TcpCfgSetInterface( ULONG ulInterface, ULONG ulAddress,
+                           ULONG ulNetmask, ULONG ulMetric, ULONG ulMtu)
 {
          APIRET         rc = NO_ERROR;
 do
@@ -749,6 +755,13 @@ do
 
    // set flags accordingly
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_UPRUNNING);
+   if (rc = NO_ERROR)
+      break;
+
+   // set MTU
+   if ((!ulMtu) || (ulMtu > 1500))
+      ulMtu = 1500;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_MTU, ulMtu);
    if (rc = NO_ERROR)
       break;
 

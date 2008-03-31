@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.h,v 1.7 2008-03-30 23:02:49 cla Exp $
+* $Id: drvtcpcfg.h,v 1.8 2008-03-31 00:13:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,13 +44,18 @@ APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 #define TCPCFG_IF_ITEM_METRIC     0x0004
 #define TCPCFG_IF_ITEM_BCADDRESS  0x0010
 #define TCPCFG_IF_ITEM_DSTADDRESS 0x0020
+#define TCPCFG_IF_ITEM_MTU        0x0040
 #define TCPCFG_IF_DELETE          0x1000
+// NOTE: TCPCFG_IF_ITEM_MTU can only be set
+
+// default MTU
+#define TCPCFG_DEFMTU 0
 
 ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode);
 PSZ TcpCfgGetInterfaceConfigItemLabel( ULONG ulInterface, ULONG ulRequestCode);
 APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULONG ulValue);
-APIRET TcpCfgSetInterfaceAddress( ULONG ulInterface, ULONG ulAddress,
-                                  ULONG ulNetmask, ULONG ulMetric);
+APIRET TcpCfgSetInterface( ULONG ulInterface, ULONG ulAddress,
+                           ULONG ulNetmask, ULONG ulMetric, ULONG ulMtu);
 APIRET TcpCfgDeleteInterface( ULONG ulInterface);
 APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable);
 
