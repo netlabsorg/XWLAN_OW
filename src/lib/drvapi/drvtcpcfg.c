@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcpcfg.c,v 1.7 2008-03-31 00:13:40 cla Exp $
+* $Id: drvtcpcfg.c,v 1.8 2008-03-31 00:32:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS

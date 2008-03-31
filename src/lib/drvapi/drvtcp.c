@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.66 2008-03-31 00:14:11 cla Exp $
+* $Id: drvtcp.c,v 1.67 2008-03-31 00:32:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -1040,9 +1040,12 @@ APIRET WLanIpApiInitialize( VOID)
          APIRET         rc = NO_ERROR;
          ULONG          i;
          USHORT         usFlags;
+         BOOL           fDebugShowCommands = FALSE;
 
 do
    {
+   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
+
    // loop through all interfaces and complete configurations
    for (i = 0; ((i < 10) && (rc == NO_ERROR)); i++)
       {
@@ -1068,11 +1071,13 @@ do
                                   TcpCfgGetItemNum( DUMMY_ADDRESS),
                                   TcpCfgGetItemNum( DUMMY_NETMASK),
                                   0, 0);
-         printf( "XWLAN: %3u: ifconfig lan%u %s netmask %s\n",
-                 rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
+         if (fDebugShowCommands)
+            printf( "XWLAN: %3u: ifconfig lan%u %s netmask %s\n",
+                    rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
 
          rc = TcpCfgDeleteInterface( i);
-         printf( "XWLAN: %3u: ifconfig lan%u delete\n", rc, i);
+         if (fDebugShowCommands)
+            printf( "XWLAN: %3u: ifconfig lan%u delete\n", rc, i);
 #else
          _executeCommand( EXECUTE_PMTYPE_VIO,
                           "ifconfig lan%u %s netmask %s",
