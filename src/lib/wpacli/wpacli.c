@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.27 2008-01-12 22:06:27 cla Exp $
+* $Id: wpacli.c,v 1.28 2008-03-31 21:33:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,7 @@
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
+#define TCPV40HDRS
 #define BSD_SELECT
 #include <types.h>
 #include <sys/socket.h>
@@ -119,7 +120,7 @@ do
 
    // determine quote start end end
    pszQuoteStart = strchr( pszCopy, CHAR_QUOTE);
-   pszQuoteEnd   = strchr( pszQuoteStart + 1, CHAR_QUOTE); 
+   pszQuoteEnd   = strchr( pszQuoteStart + 1, CHAR_QUOTE);
    if (!pszQuoteEnd)
       pszQuoteEnd = pszQuoteStart + strlen( pszQuoteStart);
 
@@ -398,7 +399,7 @@ do
    // prepare STARTDATA
    // - set the position so that the window is always completely
    //   visible, as long as it is not larger than the screen
-   memset( szError, 0, sizeof( szError)); 
+   memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
    stdata.PgmTitle      = pszTitle;
@@ -406,7 +407,7 @@ do
    stdata.PgmInputs     = pszParms;
    stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
    stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
-   stdata.InitXPos      = 0; 
+   stdata.InitXPos      = 0;
    stdata.InitYPos      = 0;
    stdata.InitXSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
    stdata.InitYSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN) -
@@ -489,7 +490,7 @@ do
       strcat( szParms, " -K");
 
    // check for debug option to make supplicant visible by default
-   // NOTE: visibility controled directly by the GUI app is enabled by 
+   // NOTE: visibility controled directly by the GUI app is enabled by
    //       WpaCliShowSupplicantWindow();
    READINITVALUE( "Debug_WPASupplicant", fDebug);
    if (!fDebug)
@@ -507,7 +508,7 @@ do
 
    pidWpaSuplicant = _getSupplicantPid();
    if (fDebug)
-      printf( "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n", 
+      printf( "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n",
               rc, pidWpaSuplicant, szParms);
 
    } while (FALSE);
@@ -694,7 +695,7 @@ do
 // cleanup
 if (hwpa) _closeConnection( hwpa);
 return rc;
-} 
+}
 
 // --------------------------------------------------------------------------
 
@@ -732,5 +733,5 @@ do
 // cleanup
 if (hwpa) _closeConnection( hwpa);
 return rc;
-} 
+}
 

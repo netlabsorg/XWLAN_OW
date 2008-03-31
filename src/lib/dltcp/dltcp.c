@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dltcp.c,v 1.4 2008-03-30 01:38:04 cla Exp $
+* $Id: dltcp.c,v 1.5 2008-03-31 21:30:54 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
 #include <string.h>
 #include <stdarg.h>
 
+#define TCPV40HDRS
 #include <types.h>
 #include <sys/socket.h>
 #include <sys/ioctl.h>
