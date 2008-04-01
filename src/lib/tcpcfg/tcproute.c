@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.3 2008-04-01 20:23:49 cla Exp $
+* $Id: tcproute.c,v 1.4 2008-04-01 20:42:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,8 +92,9 @@ return;
 
 // --------------------------------------------------------------------------
 
-static APIRET _getRouteEntries( ULONG ulIpInterface, BOOL fDeleteMatchingRoutes,
-                                PRTENTRIES* pprtes, PULONG pulEntries, PULONG pulBufsize)
+static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
+                                PRTENTRIES* pprtes, PULONG pulEntries,
+                                PULONG pulBufsize, PBOOL pfIsDefaultRouteSet)
 {                 
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
@@ -109,6 +110,7 @@ static APIRET _getRouteEntries( ULONG ulIpInterface, BOOL fDeleteMatchingRoutes,
          ULONG          ulRequiredSize;
          ULONG          ulRemainingSize;
          ULONG          ulEntriesMatch;
+         BOOL           fIsDefaultRouteSet = FALSE;
 
          CHAR           szCheckInterface[ 20];
          PSZ            pszInterface;
@@ -119,18 +121,16 @@ static APIRET _getRouteEntries( ULONG ulIpInterface, BOOL fDeleteMatchingRoutes,
 do
    {
    // check parms
-   if ((!pprtes)     ||
-       (!pulEntries) ||
-       (!pulBufsize))
+   if ((ulInterface > 9) &&
+       (ulInterface != TCPCFG_IPINTERFACE_ANY))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
 
-
    // determine interface to check for
-   if (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE)
-      sprintf( szCheckInterface, "lan%u", ulIpInterface);
+   if (ulInterface != TCPCFG_ROUTE_ANYINTERFACE)
+      sprintf( szCheckInterface, "lan%u", ulInterface);
 
    // determine size of buffer
    ulSize = sizeof( RTENTRIES);
@@ -173,12 +173,19 @@ do
       pszInterface = (PBYTE) prte + sizeof( RTENTRY);
       prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
 
-      if (ulIpInterface == TCPCFG_ROUTE_ANYINTERFACE)
+      // determine destionation address
+      psa_in = (struct sockaddr_in *) &prte->rt_dst;
+      ulItem = psa_in->sin_addr.s_addr;
+
+      // check if default route is set
+      if (!ulItem)
+         fIsDefaultRouteSet = TRUE;
+
+      if (ulInterface == TCPCFG_ROUTE_ANYINTERFACE)
          {
-         // is it the default route ? (IP interface not specified!)
-         // then delete or copy below
-         psa_in = (struct sockaddr_in *) &prte->rt_dst;
-         ulItem = psa_in->sin_addr.s_addr;
+         // no interface specified =
+         // then only delete or copy default route
+         // (dest address = 0.0.0.0)
          if (ulItem)
             continue;
          }
@@ -209,9 +216,10 @@ do
       break;
 
    // hand over results
-   *pulBufsize = ulRequiredSize;
-   *pulEntries = ulEntriesMatch;
-   *pprtes     = prtesCopy;
+   if (pprtes)              *pprtes              = prtesCopy;
+   if (pulEntries)          *pulEntries          = ulEntriesMatch;
+   if (pulBufsize)          *pulBufsize          = ulRequiredSize;
+   if (pfIsDefaultRouteSet) *pfIsDefaultRouteSet = fIsDefaultRouteSet;
 
    } while (FALSE);
 
@@ -236,7 +244,7 @@ return rc;
 //   - TcpCfgQueryInterfaceRoutes
 // for special combinations of parameters
 
-static APIRET _maintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+static APIRET _maintainInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
                                         PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
 {                 
          APIRET         rc = NO_ERROR;
@@ -252,8 +260,8 @@ FUNCENTER;
 do
    {
    // check parms
-   if ((ulIpInterface > 9) &&
-       (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE))
+   if ((ulInterface > 9) &&
+       (ulInterface != TCPCFG_ROUTE_ANYINTERFACE))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
@@ -262,7 +270,9 @@ do
       memset( pbBuffer, 0xAE, *pulBuflen);
 
    // get route entries
-   rc = _getRouteEntries( ulIpInterface, fDelete, &prtes, &ulEntries, &ulRequiredSize);
+   rc = _getRouteEntries( ulInterface, fDelete,
+                          &prtes, &ulEntries,
+                          &ulRequiredSize, FALSE);
    if (rc != NO_ERROR)
       break;
 
@@ -302,25 +312,25 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface)
+APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
 {
          APIRET         rc = NO_ERROR;
 
 FUNCENTER;
-rc = _maintainInterfaceRoutes( ulIpInterface, TRUE, NULL, NULL, NULL);
+rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
 FUNCEXITRC;
 return rc;
 }
 
 // --------------------------------------------------------------------------
 
-APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
                                    PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
 {
          APIRET         rc = NO_ERROR;
 
 FUNCENTER;
-rc = _maintainInterfaceRoutes( ulIpInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
+rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 FUNCEXITRC;
 return rc;
 }
@@ -374,20 +384,6 @@ return rc;
 BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
-         APIRET         rc = NO_ERROR;
-         ULONG          i;
-
-         USHORT         usSocket = 0;
-
-  struct rtentries     *prtes = malloc( sizeof( struct rtentries));
-  struct rtentry       *prte;
-  struct ifnet         *pin;
-  struct sockaddr_in   *psa_in;
-
-         ULONG         ulRouteCount;
-         ULONG         ulItem;
-         PSZ           pszInterface;
-         CHAR          szInterface[ 10];
 
 FUNCENTER;
 
@@ -395,55 +391,14 @@ do
    {
    // check parms
    if ((ulInterface > 9) &&
-       (ulInterface != TCPCFG_IPINTERFACE_ANY))
+       (ulInterface != TCPCFG_ROUTE_ANYINTERFACE))
       break;
 
-   // prepare for seach
-   sprintf( szInterface, "lan%u", ulInterface);
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get routes
-   memset( prtes, 0, sizeof( struct rtentries));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( struct rtentries));
-   if (rc != 0)
-      break;
-
-   // loop through all routes
-   ulRouteCount = prtes->hostcount + prtes->netcount;
-   for (i = 0, prte = prtes->rttable;
-        i < ulRouteCount;
-        i++, prte = (struct rtentry *) ( pszInterface + strlen( pszInterface) + 1))
-      {
-      pszInterface = (PBYTE) prte + sizeof( struct rtentry);
-
-      // ignore all but default route
-      psa_in = (struct sockaddr_in *) &prte->rt_dst;
-      ulItem = psa_in->sin_addr.s_addr;
-      if (ulItem != 0)
-         continue;
-
-      // ignore all routes but for the desired interface
-      if (ulInterface != TCPCFG_IPINTERFACE_ANY)
-         {
-         if (strcmp( szInterface, pszInterface))
-            continue;
-         }
-
-      // default route found
-      fResult = TRUE;
-      break;
-      }
+   // get route entries
+   _getRouteEntries( ulInterface, FALSE,
+                     NULL, NULL, NULL, &fResult);
 
    } while (FALSE);
-
-// cleanup
-if (usSocket)
-   soclose( usSocket);
 
 FUNCEXITBL;
 return fResult;
