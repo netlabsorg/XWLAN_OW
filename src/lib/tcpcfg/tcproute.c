@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.1 2008-03-31 22:47:02 cla Exp $
+* $Id: tcproute.c,v 1.2 2008-04-01 19:34:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,46 +34,18 @@
 #include <stdarg.h>
 #include <ctype.h>
 
-#define TCPV40HDRS
-#include <types.h>
-#include <sys/socket.h>
-#include <sys/ioctl.h>
-#include <net/route.h>
-#include <net/if.h>
-#include <net/if_arp.h>
-#include <netinet/in.h>
-
-#include <netdb.h>
-
-// structure redefinitions
-typedef struct rtentries RTENTRIES;
-typedef RTENTRIES *PRTENTRIES;
-
-typedef struct rtentry RTENTRY;
-typedef RTENTRY *PRTENTRY;
-
-typedef struct hostent HOSTENT;
-typedef HOSTENT *PHOSTENT;
-
-typedef struct ifnet IFNET;
-typedef IFNET *PIFNET;
-
-// dummy interface definition for TcpCfgQueryInterfaceRoutes
-// to enable to delete the default route for all interfaces
-#define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
-
-// --- TCPCFG related
-
-#define INI_APPNAME "Wireless LAN Monitor:Properties"
-#include <init.h>
+#define INCL_WTK
+#include <wtk.h>
 
 #if COMPILE_DISABLEDEBUGOUTPUT
 #undef DEBUG
 #endif
 #include <tcpcfg.h>
+#include <tcpcfg.ih>
 
-#define INCL_WTK
-#include <wtk.h>
+// dummy interface definition for TcpCfgQueryInterfaceRoutes
+// to enable to delete the default route for all interfaces
+#define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
 
 // --------------------------------------------------------------------------
 

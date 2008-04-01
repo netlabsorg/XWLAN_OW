@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.1 2008-03-31 22:47:01 cla Exp $
+* $Id: tcpif.c,v 1.2 2008-04-01 19:34:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,16 +34,14 @@
 #include <stdarg.h>
 #include <ctype.h>
 
-#define TCPV40HDRS
-#include <types.h>
-#include <sys/socket.h>
-#include <sys/ioctl.h>
-#include <net/route.h>
-#include <net/if.h>
-#include <net/if_arp.h>
-#include <netinet/in.h>
+#define INCL_WTK
+#include <wtk.h>
 
-#include <netdb.h>
+#if COMPILE_DISABLEDEBUGOUTPUT
+#undef DEBUG
+#endif
+#include <tcpcfg.h>
+#include <tcpcfg.ih>
 
 // --- define combinations of flags
 
@@ -70,37 +68,6 @@
          IFF_MULTICAST |                       /* 0x0800 */ \
          IFF_RUNNING |                         /* 0x0040 */ \
          IFF_BROADCAST | IFF_UP)               /* 0x0003 */ \
-
-// structure redefinitions
-
-typedef struct rtentries RTENTRIES;
-typedef RTENTRIES *PRTENTRIES;
-
-typedef struct rtentry RTENTRY;
-typedef RTENTRY *PRTENTRY;
-
-typedef struct hostent HOSTENT;
-typedef HOSTENT *PHOSTENT;
-
-typedef struct ifnet IFNET;
-typedef IFNET *PIFNET;
-
-// dummy interface definition for TcpCfgQueryInterfaceRoutes
-// to enable to delete the default route for all interfaces
-#define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
-
-// --- DRVAPI related
-
-#define INI_APPNAME "Wireless LAN Monitor:Properties"
-#include <init.h>
-
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
-#include <drvapi.h>
-
-#define INCL_WTK
-#include <wtk.h>
 
 // --------------------------------------------------------------------------
 
@@ -549,8 +516,8 @@ do
       break;
 
    // get label
-   rc = WLanGetInterfaceIpLabel( ulInterface, szLabel, sizeof( szLabel));
-   if (rc != NO_ERROR)
+   strcpy( szLabel, TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS));
+   if (!strlen( szLabel))
       break;
 
    // interface is available
