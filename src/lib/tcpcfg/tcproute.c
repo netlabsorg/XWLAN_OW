@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.2 2008-04-01 19:34:35 cla Exp $
+* $Id: tcproute.c,v 1.3 2008-04-01 20:23:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,66 +90,66 @@ do
 return;
 }
 
+// --------------------------------------------------------------------------
 
-
-// ##########################################################################
-
-// see:
-//   - TcpCfgDeleteDefaultRoute
-//   - TcpCfgDeleteInterfaceRoutes
-//   - TcpCfgQueryInterfaceRoutes
-// for special combinations of parameters
-
-static APIRET _maintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                        PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
+static APIRET _getRouteEntries( ULONG ulIpInterface, BOOL fDeleteMatchingRoutes,
+                                PRTENTRIES* pprtes, PULONG pulEntries, PULONG pulBufsize)
 {                 
          APIRET         rc = NO_ERROR;
-         ULONG          i;
-         ULONG          ulBuflen;
-         CHAR           szCheckInterface[ 20];
-         ULONG          ulRemainingSize;
-         ULONG          ulRequiredSize;
-         ULONG          ulEntriesMatch;
-
          USHORT         usSocket = 0;
-         PRTENTRIES     prtes = NULL;
+         ULONG          i;
+
+         ULONG          ulSize;
+         PRTENTRIES     prtesSystem = NULL;
+         PRTENTRIES     prtesCopy = NULL;
          PRTENTRY       prte;
          PRTENTRY       prteNext;
-         PSZ            pszInterface;
-         PRTENTRY       prteBackup;
+         PRTENTRY       prteCopy;
 
+         ULONG          ulRequiredSize;
+         ULONG          ulRemainingSize;
+         ULONG          ulEntriesMatch;
+
+         CHAR           szCheckInterface[ 20];
+         PSZ            pszInterface;
          ULONG          ulRouteCount;
          struct sockaddr_in * psa_in;
          ULONG          ulItem;
 
-FUNCENTER;
-
 do
    {
    // check parms
-   if ((ulIpInterface > 9) &&
-       (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE))
+   if ((!pprtes)     ||
+       (!pulEntries) ||
+       (!pulBufsize))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-   if ((pbBuffer) && (pulBuflen))
-      {
-      ulRemainingSize = *pulBuflen;
-      memset( pbBuffer, 0xAE, ulRemainingSize);
-      }
 
-   // determine 
+
+   // determine interface to check for
    if (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE)
       sprintf( szCheckInterface, "lan%u", ulIpInterface);
 
+   // determine size of buffer
+   ulSize = sizeof( RTENTRIES);
+
    // get memory
-   prtes = malloc( sizeof( RTENTRIES));
-   if (!prtes)
+   prtesSystem = malloc( ulSize);
+   if (!prtesSystem)
       {
       rc = ERROR_NOT_ENOUGH_MEMORY;
       break;
       }
+   memset( prtesSystem, 0, ulSize);
+   prtesCopy = malloc( ulSize);
+   if (!prtesCopy)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( prtesCopy, 0, ulSize);
 
    // get socket
    sock_init();
@@ -158,16 +158,15 @@ do
       break;
 
    // get routes
-   memset( prtes, 0, sizeof( RTENTRIES));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
+   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtesSystem, sizeof( RTENTRIES));
    if (rc != 0)
       break;
 
    // loop through all routes
-   ulRouteCount = prtes->hostcount + prtes->netcount;
+   ulRouteCount = prtesSystem->hostcount + prtesSystem->netcount;
    ulRequiredSize  = 0;
    ulEntriesMatch = 0;
-   for (i = 0, prte = prtes->rttable, prteBackup = (PRTENTRY)pbBuffer;
+   for (i = 0, prte = prtesSystem->rttable, prteCopy = (PRTENTRY)prtesCopy;
         i < ulRouteCount; i++, prte = prteNext)
       {
       // address next item
@@ -195,39 +194,24 @@ do
       ulEntriesMatch++;
 
       // if requested, delete route
-      if (fDelete)
+      if (fDeleteMatchingRoutes)
          {
          ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
          _dumpRouteEntry( prte, "- delete", TRUE);
          }
 
       // if requested, store entry to buffer
-      if (pbBuffer)
-         {
-         if (ulRemainingSize > sizeof( RTENTRY))
-            {
-            memcpy( prteBackup, prte, sizeof( RTENTRY));
-            prteBackup++;
-
-            }
-         else
-            {
-            rc = ERROR_BUFFER_OVERFLOW;
-            break;
-            }
-         }
+      memcpy( prteCopy, prte, sizeof( RTENTRY));
+      prteCopy++;
 
       }
    if (rc != NO_ERROR)
       break;
 
-   // report copied entries
-   if (pulEntries)
-      *pulEntries = ulEntriesMatch;
-
-   // report size
-   if (pulBuflen)
-      *pulBuflen = ulRequiredSize;
+   // hand over results
+   *pulBufsize = ulRequiredSize;
+   *pulEntries = ulEntriesMatch;
+   *pprtes     = prtesCopy;
 
    } while (FALSE);
 
@@ -235,7 +219,72 @@ do
 if (usSocket)
    soclose( usSocket);
 
+if (prtesSystem)
+   free( prtesSystem);
+
+if (rc != NO_ERROR)
+   if (prtesCopy)
+      free( prtesCopy);
+return rc;
+}
+
+// ##########################################################################
+
+// see:
+//   - TcpCfgDeleteDefaultRoute
+//   - TcpCfgDeleteInterfaceRoutes
+//   - TcpCfgQueryInterfaceRoutes
+// for special combinations of parameters
+
+static APIRET _maintainInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
+                                        PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
+{                 
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         ULONG          ulBuflen;
+
+         PRTENTRIES     prtes = NULL;
+         ULONG          ulEntries;
+         ULONG          ulRequiredSize;
+
+FUNCENTER;
+
+do
+   {
+   // check parms
+   if ((ulIpInterface > 9) &&
+       (ulIpInterface != TCPCFG_ROUTE_ANYINTERFACE))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   if ((pbBuffer) && (pulBuflen))
+      memset( pbBuffer, 0xAE, *pulBuflen);
+
+   // get route entries
+   rc = _getRouteEntries( ulIpInterface, fDelete, &prtes, &ulEntries, &ulRequiredSize);
+   if (rc != NO_ERROR)
+      break;
+
+   // ------ copy over requested values
+
+   // report copied entries
+   if (pulEntries)
+      *pulEntries = ulEntries;
+
+   // report size
+   if (pulBuflen)
+      *pulBuflen = ulRequiredSize;
+
+   // copy over buffer
+   if (pbBuffer)
+      memcpy( pbBuffer, prtes, ulRequiredSize);
+
+   } while (FALSE);
+
+
 FUNCEXITRC;
+if (prtes) free( prtes);
 return rc;
 }
 
