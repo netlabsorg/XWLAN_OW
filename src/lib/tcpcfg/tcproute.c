@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.4 2008-04-01 20:42:31 cla Exp $
+* $Id: tcproute.c,v 1.5 2008-04-02 06:28:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -94,7 +94,7 @@ return;
 
 static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
                                 PRTENTRIES* pprtes, PULONG pulEntries,
-                                PULONG pulBufsize, PBOOL pfIsDefaultRouteSet)
+                                PULONG pulBufsize, PULONG pulDefaultGateway)
 {                 
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
@@ -110,7 +110,7 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          ULONG          ulRequiredSize;
          ULONG          ulRemainingSize;
          ULONG          ulEntriesMatch;
-         BOOL           fIsDefaultRouteSet = FALSE;
+         ULONG          ulDefaultGateway = 0;
 
          CHAR           szCheckInterface[ 20];
          PSZ            pszInterface;
@@ -179,7 +179,11 @@ do
 
       // check if default route is set
       if (!ulItem)
-         fIsDefaultRouteSet = TRUE;
+         {
+         // store gateway address
+         psa_in = (struct sockaddr_in *) &prte->rt_gateway;
+         ulDefaultGateway = psa_in->sin_addr.s_addr;
+         }
 
       if (ulInterface == TCPCFG_ROUTE_ANYINTERFACE)
          {
@@ -216,10 +220,10 @@ do
       break;
 
    // hand over results
-   if (pprtes)              *pprtes              = prtesCopy;
-   if (pulEntries)          *pulEntries          = ulEntriesMatch;
-   if (pulBufsize)          *pulBufsize          = ulRequiredSize;
-   if (pfIsDefaultRouteSet) *pfIsDefaultRouteSet = fIsDefaultRouteSet;
+   if (pprtes)              *pprtes            = prtesCopy;
+   if (pulEntries)          *pulEntries        = ulEntriesMatch;
+   if (pulBufsize)          *pulBufsize        = ulRequiredSize;
+   if (pulDefaultGateway)   *pulDefaultGateway = ulDefaultGateway;
 
    } while (FALSE);
 
@@ -230,7 +234,7 @@ if (usSocket)
 if (prtesSystem)
    free( prtesSystem);
 
-if (rc != NO_ERROR)
+if ((!pprtes) || (rc != NO_ERROR))
    if (prtesCopy)
       free( prtesCopy);
 return rc;
@@ -384,6 +388,8 @@ return rc;
 BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         ULONG          ulDefaultGateway = 0;
 
 FUNCENTER;
 
@@ -394,9 +400,14 @@ do
        (ulInterface != TCPCFG_ROUTE_ANYINTERFACE))
       break;
 
-   // get route entries
-   _getRouteEntries( ulInterface, FALSE,
-                     NULL, NULL, NULL, &fResult);
+   // get default gateway from route table
+   rc = _getRouteEntries( ulInterface, FALSE,
+                           NULL, NULL, NULL, &ulDefaultGateway);
+   if (rc != NO_ERROR)
+      break;
+
+   // determine result
+   fResult = (ulDefaultGateway != 0);
 
    } while (FALSE);
 
@@ -409,75 +420,27 @@ return fResult;
 APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          i;
-         USHORT         usSocket = 0;
-         PRTENTRIES     prtes = NULL;
-         PRTENTRY       prte;
-         PRTENTRY       prteNext;
-         PSZ            pszInterface;
-
-         ULONG          ulRouteCount;
-         struct sockaddr_in * psa_in;
-         ULONG          ulItem;
+         ULONG          ulDefaultGateway = 0;
          CHAR           szGateway[ 32];
+
+FUNCENTER;
 
 do
    {
-   // check parms
-   if (!pszBuffer)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-   memset( pszBuffer, 0, ulBuflen);
-
-   // get memory
-   prtes = malloc( sizeof( RTENTRIES));
-   if (!prtes)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-
-   // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
-      break;
-
-   // get routes
-   memset( prtes, 0, sizeof( RTENTRIES));
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtes, sizeof( RTENTRIES));
-   if (rc != 0)
-      break;
-
-   // loop through all routes
-   rc = ERROR_FILE_NOT_FOUND;
-   ulRouteCount = prtes->hostcount + prtes->netcount;
-   for (i = 0, prte = prtes->rttable; i < ulRouteCount; i++, prte = prteNext)
-      {
-      // address next item
-      pszInterface = (PBYTE) prte + sizeof( RTENTRY);
-      prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
-
-      // search for default route
-      psa_in = (struct sockaddr_in *) &prte->rt_dst;
-      ulItem = psa_in->sin_addr.s_addr;
-      if (ulItem)
-         continue;
-
-      // report the gateway address
-      psa_in = (struct sockaddr_in *) &prte->rt_gateway;
-      ulItem = psa_in->sin_addr.s_addr;
-      strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
-      rc = NO_ERROR;
-
-      }
+   // get default gateway from route table
+   rc = _getRouteEntries( TCPCFG_ROUTE_ANYINTERFACE, FALSE,
+                          NULL, NULL, NULL, &ulDefaultGateway);
    if (rc != NO_ERROR)
       break;
+   if (!ulDefaultGateway)
+      {
+      rc = ERROR_FILE_NOT_FOUND;
+      break;
+      }
+   strcpy( szGateway, TcpCfgGetItemLabel( ulDefaultGateway));
 
    // check buffer len
-   if (strlen( pszBuffer) + 1  > ulBuflen)
+   if (strlen( szGateway) + 1  > ulBuflen)
       {
       rc = ERROR_BUFFER_OVERFLOW;
       break;
@@ -489,8 +452,7 @@ do
    } while (FALSE);
 
 
-if (usSocket)
-   soclose( usSocket);
+FUNCEXITBL;
 return rc;
 }
 
