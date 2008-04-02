@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.1 2008-03-31 22:47:01 cla Exp $
+* $Id: tcpcfg.c,v 1.2 2008-04-02 16:50:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,8 +21,46 @@
 *
 ****************************************************************************/
 
-static void dummy( void)
+#define INCL_DOS
+#define INCL_ERRORS
+#include <os2.h>
+
+#include <tcpcfg.ih>
+
+APIRET _libGetSocket( PUSHORT pusSocket)
 {
-return;
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+
+do
+   {
+   if (!pusSocket)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   *pusSocket = -1;
+
+   // get socket
+   sock_init();
+   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
+   if (usSocket == -1)
+      {
+      rc = sock_errno();
+      break;
+      }
+
+   // hand over socket
+   *pusSocket = usSocket;
+   } while (FALSE);
+
+return rc;
 }
 
+// --------------------------------------------------------------------------
+
+APIRET _libCloseSocket( USHORT usSocket)
+{
+if (usSocket) soclose( usSocket);
+return NO_ERROR;
+}

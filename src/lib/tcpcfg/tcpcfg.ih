@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.1 2008-04-01 19:34:35 cla Exp $
+* $Id: tcpcfg.ih,v 1.2 2008-04-02 16:50:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,6 +54,13 @@ typedef ARPREQ *PARPREQ;
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
+/* internal functions */
+APIRET _libGetSocket( PUSHORT pusSocket);
+APIRET _libCloseSocket( USHORT usSocket);
 
-#endif // DRVAPI_IH
+#define GETSOCKET(ps)  _libGetSocket(ps)
+#define CLOSESOCKET(s) _libCloseSocket(s)
+
+
+#endif // TCPCFG_IH
 

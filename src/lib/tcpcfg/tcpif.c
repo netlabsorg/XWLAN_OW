@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.2 2008-04-01 19:34:35 cla Exp $
+* $Id: tcpif.c,v 1.3 2008-04-02 16:50:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -162,9 +162,8 @@ do
       break;
 
    // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
    // get interface item
@@ -197,9 +196,7 @@ do
    } while (FALSE);
 
 // cleanup
-if (usSocket)
-   soclose( usSocket);
-
+CLOSESOCKET( usSocket);
 return ulItem;
 }
 
@@ -257,9 +254,8 @@ do
       break;
 
    // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
    // prepare interface structure
@@ -297,9 +293,7 @@ do
    } while (FALSE);
 
 // cleanup
-if (usSocket)
-   soclose( usSocket);
-
+CLOSESOCKET( usSocket);
 return ulItem;
 }
 
@@ -421,6 +415,7 @@ return fResult;
 BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
          CHAR           szIpAddress[ 32];
          BOOL           fDebugShowCommands = FALSE;
 do
@@ -442,12 +437,14 @@ do
    sprintf( szIpAddress, "169.254.%u.%u",
            _getRandomAddressByte(), _getRandomAddressByte());
 
-// TODO
-// // configure interface
-// _executeCommand( EXECUTE_PMTYPE_VIO,
-//                  "ifconfig lan%u %s netmask 255.255.255.255",
-//                   ulInterface, szIpAddress);
-//
+   // set adress
+   rc = TcpCfgSetInterface( ulInterface,
+                            TcpCfgGetItemNum( szIpAddress),
+                            -1, 0, 0);
+   if (rc = NO_ERROR)
+      break;
+
+   // done
    fResult = TRUE;
 
    } while (FALSE);
@@ -472,9 +469,8 @@ do
       break;
 
    // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
    // get interface
@@ -490,9 +486,7 @@ do
    } while (FALSE);
 
 // cleanup
-if (usSocket)
-   soclose( usSocket);
-
+CLOSESOCKET( usSocket);
 return fResult;
 }
 

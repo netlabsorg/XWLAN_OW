@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.1 2008-04-01 19:35:10 cla Exp $
+* $Id: tcparp.c,v 1.2 2008-04-02 16:50:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -49,7 +49,7 @@
 // SIOCGARP Gets the arp table entries. 
 //          The data parameter is a pointer to an arpreq structure, 
 //          as defined in <NET\IF_ARP.H>. The arp table entry passed 
-//          as an argument is returned from the arp tables if it exists. 
+//          as an argument is returned from the arp tables if it exists.
 
 APIRET TcpCfgFlushArpTable( VOID)
 {
@@ -61,6 +61,11 @@ APIRET TcpCfgFlushArpTable( VOID)
 
 do
    {
+// // get socket
+// rc = GETSOCKET( &usSocket);
+// if (rc != NO_ERROR)
+//    break;
+
    // get socket
    sock_init();
 
@@ -177,7 +182,7 @@ printf( "ARP count: %u\n", ulArpCount);
    } while (FALSE);
 
 // cleanup
-if (usSocket) soclose( usSocket);
+CLOSESOCKET( usSocket);
 if (par)      free( par);
 return rc;
 }

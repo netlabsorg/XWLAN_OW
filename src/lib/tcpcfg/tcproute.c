@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.5 2008-04-02 06:28:48 cla Exp $
+* $Id: tcproute.c,v 1.6 2008-04-02 16:50:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -152,9 +152,8 @@ do
    memset( prtesCopy, 0, ulSize);
 
    // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
    // get routes
@@ -228,8 +227,7 @@ do
    } while (FALSE);
 
 // cleanup
-if (usSocket)
-   soclose( usSocket);
+CLOSESOCKET(usSocket);
 
 if (prtesSystem)
    free( prtesSystem);
@@ -237,6 +235,7 @@ if (prtesSystem)
 if ((!pprtes) || (rc != NO_ERROR))
    if (prtesCopy)
       free( prtesCopy);
+
 return rc;
 }
 
@@ -360,9 +359,8 @@ do
       }
 
    // get socket
-   sock_init();
-   usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
    // loop through all routes
@@ -377,8 +375,8 @@ do
    } while (FALSE);
 
 
-if (usSocket)
-   soclose( usSocket);
+// ceanup
+CLOSESOCKET( usSocket);
 FUNCEXITRC;
 return rc;
 }
@@ -450,7 +448,6 @@ do
    strcpy( pszBuffer, szGateway);
 
    } while (FALSE);
-
 
 FUNCEXITBL;
 return rc;
