@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.6 2008-04-02 16:50:48 cla Exp $
+* $Id: tcproute.c,v 1.7 2008-04-02 16:54:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -54,7 +54,7 @@ static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
          BOOL           fDebugShowCommands = FALSE;
          PSZ            pszInterface;
          ULONG          ulItem;
-         struct sockaddr_in * psa_in;
+         PSOCKADDR_IN   psa_in;
          CHAR           szDest[ 32];
          CHAR           szGateway[ 32];
 do
@@ -70,13 +70,13 @@ do
 
    pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
 
-   psa_in = (struct sockaddr_in *) &prte->rt_dst;
+   psa_in = (PSOCKADDR_IN) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szDest, TcpCfgGetItemLabel( ulItem));
    if (!ulItem)
       strcpy( szDest, "default");
 
-   psa_in = (struct sockaddr_in *) &prte->rt_gateway;
+   psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
@@ -115,7 +115,7 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          CHAR           szCheckInterface[ 20];
          PSZ            pszInterface;
          ULONG          ulRouteCount;
-         struct sockaddr_in * psa_in;
+         PSOCKADDR_IN   psa_in;
          ULONG          ulItem;
 
 do
@@ -158,8 +158,11 @@ do
 
    // get routes
    rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtesSystem, sizeof( RTENTRIES));
-   if (rc != 0)
+   if (rc == -1)
+      {
+      rc = sock_errno();
       break;
+      }
 
    // loop through all routes
    ulRouteCount = prtesSystem->hostcount + prtesSystem->netcount;
@@ -173,14 +176,14 @@ do
       prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
 
       // determine destionation address
-      psa_in = (struct sockaddr_in *) &prte->rt_dst;
+      psa_in = (PSOCKADDR_IN) &prte->rt_dst;
       ulItem = psa_in->sin_addr.s_addr;
 
       // check if default route is set
       if (!ulItem)
          {
          // store gateway address
-         psa_in = (struct sockaddr_in *) &prte->rt_gateway;
+         psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
          ulDefaultGateway = psa_in->sin_addr.s_addr;
          }
 
@@ -367,6 +370,12 @@ do
    for (i = 0, prte = (PRTENTRY)pbBuffer; i < ulEntries; i++, prte++)
       {
       ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
+      if (rc == -1)
+         {
+         rc = sock_errno();
+         break;
+         }
+
       _dumpRouteEntry( prte, "- add", FALSE);
       }
    if (rc != NO_ERROR)

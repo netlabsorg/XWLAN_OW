@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.3 2008-04-02 16:50:48 cla Exp $
+* $Id: tcpif.c,v 1.4 2008-04-02 16:54:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,7 +95,7 @@ static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
          BOOL           fDebugShowCommands = FALSE;
          PSZ            pszInterface;
          ULONG          ulItem;
-         struct sockaddr_in * psa_in;
+         PSOCKADDR_IN   psa_in;
          CHAR           szDest[ 32];
          CHAR           szGateway[ 32];
 do
@@ -111,13 +111,13 @@ do
 
    pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
 
-   psa_in = (struct sockaddr_in *) &prte->rt_dst;
+   psa_in = (PSOCKADDR_IN) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szDest, TcpCfgGetItemLabel( ulItem));
    if (!ulItem)
       strcpy( szDest, "default");
 
-   psa_in = (struct sockaddr_in *) &prte->rt_gateway;
+   psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
@@ -139,10 +139,9 @@ ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode)
          ULONG          ulFunc;
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
-         struct sockaddr_in sa_in;
-         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
+         IFREQ          ifreq;
+         PSOCKADDR_IN   psa_in;
+         ULONG          ulAddrSize = sizeof( SOCKADDR_IN);
 
 do
    {
@@ -170,8 +169,11 @@ do
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
+   if (rc == -1)
+      {
+      rc = sock_errno();
       break;
+      }
 
    switch (ulRequestCode)
       {
@@ -179,7 +181,7 @@ do
       case TCPCFG_IF_ITEM_NETMASK:
       case TCPCFG_IF_ITEM_BCADDRESS:
       case TCPCFG_IF_ITEM_DSTADDRESS:
-         psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+         psa_in = (PSOCKADDR_IN) &ifreq.ifr_addr;
          ulItem = psa_in->sin_addr.s_addr;
          break;
 
@@ -226,10 +228,9 @@ APIRET TcpCfgSetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode, ULO
          ULONG          ulFunc;
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
-         struct ifreq   ifreq;
-         struct sockaddr_in * psa_in;
-         struct sockaddr_in sa_in;
-         ULONG          ulAddrSize = sizeof( struct sockaddr_in);
+         IFREQ          ifreq;
+         PSOCKADDR_IN   psa_in;
+         ULONG          ulAddrSize = sizeof( SOCKADDR_IN);
 
 do
    {
@@ -267,7 +268,7 @@ do
       case TCPCFG_IF_ITEM_NETMASK:
       case TCPCFG_IF_ITEM_BCADDRESS:
       case TCPCFG_IF_ITEM_DSTADDRESS:
-         psa_in = (struct sockaddr_in *) &ifreq.ifr_addr;
+         psa_in = (PSOCKADDR_IN) &ifreq.ifr_addr;
          psa_in->sin_addr.s_addr = ulValue;
          break;
 
@@ -287,8 +288,11 @@ do
 
    // set item
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
+   if (rc == -1)
+      {
+      rc = sock_errno();
       break;
+      }
 
    } while (FALSE);
 
@@ -460,7 +464,7 @@ BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
-         struct ifreq   ifreq;
+         IFREQ          ifreq;
 
 do
    {
@@ -473,15 +477,11 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // get interface
+   // check if interface is available
    memset( &ifreq, 0, sizeof( ifreq));
    sprintf( ifreq.ifr_name, "lan%u", ulInterface);
    rc = ioctl( usSocket, SIOCGIFVALID, (PSZ)&ifreq, sizeof( ifreq));
-   if (rc != 0)
-      break;
-
-   // interface is available
-   fResult = TRUE;
+   fResult = (rc == 0);
 
    } while (FALSE);
 
