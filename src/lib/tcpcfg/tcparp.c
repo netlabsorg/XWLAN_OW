@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.2 2008-04-02 16:50:47 cla Exp $
+* $Id: tcparp.c,v 1.3 2008-04-03 20:03:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_DISABLEDEBUGOUTPUT 1
+#define COMPILE_USEFIXEDBUFFER     1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -58,92 +59,18 @@ APIRET TcpCfgFlushArpTable( VOID)
          ULONG          ulArpCount;
          ULONG          ulSize;
          PARPREQ        par = NULL;
+         PSOCKADDR_IN   psa_in;
 
 do
    {
-// // get socket
-// rc = GETSOCKET( &usSocket);
-// if (rc != NO_ERROR)
-//    break;
-
    // get socket
-   sock_init();
-
-   // int socket(domain, type, protocol)
-
-// fails on SIOCGARP      *
-// fails on SIOSTATCNTAT  #
-
-// #define IPPROTO_IP              0               /* dummy for IP */
-// #define IPPROTO_ICMP            1               /* control message protocol */
-// #define IPPROTO_IGMP            2               /* group mgmt protocol */
-// #define IPPROTO_GGP             3               /* gateway^2 (deprecated) */
-// #define IPPROTO_TCP             6               /* tcp */
-// #define IPPROTO_EGP             8               /* exterior gateway protocol */
-// #define IPPROTO_PUP             12              /* pup */
-// #define IPPROTO_UDP             17              /* user datagram protocol */
-// #define IPPROTO_IDP             22              /* xns idp */
-// #define IPPROTO_TP              29              /* tp-4 w/ class negotiation */
-// #define IPPROTO_EON             80              /* ISO cnlp */
-// #define IPPROTO_ENCAP           98              /* encapsulation header */
-// 
-// #define IPPROTO_RAW             255             /* raw IP packet */
-// #define IPPROTO_MAX             256
-
-// ---  AF_INET
-
-// usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_UDP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);  // * 10047 Address family not supported by protocol family
-// usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_IP);   // * 10047
-
-// usSocket = socket( AF_INET, SOCK_DGRAM,  IPPROTO_UDP);  // # 10047
-// usSocket = socket( AF_INET, SOCK_DGRAM,  IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( AF_INET, SOCK_DGRAM,  IPPROTO_TCP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( AF_INET, SOCK_DGRAM,  IPPROTO_IP);   // * 10047
-
-// usSocket = socket( AF_INET, SOCK_RAW,    IPPROTO_UDP);  // * 10047
-// usSocket = socket( AF_INET, SOCK_RAW,    IPPROTO_ICMP); // * 10047
-// usSocket = socket( AF_INET, SOCK_RAW,    IPPROTO_TCP);  // * 10047
-// usSocket = socket( AF_INET, SOCK_RAW,    IPPROTO_IP);   // * 10047
-
-// ---  PF_INET
-
-// usSocket = socket( PF_INET, SOCK_STREAM, IPPROTO_UDP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_INET, SOCK_STREAM, IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_INET, SOCK_STREAM, IPPROTO_TCP);  // * 10047
-// usSocket = socket( PF_INET, SOCK_STREAM, IPPROTO_IP);   // * 10047
-
-// usSocket = socket( PF_INET, SOCK_DGRAM,  IPPROTO_UDP);  // # 10047
-// usSocket = socket( PF_INET, SOCK_DGRAM,  IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_INET, SOCK_DGRAM,  IPPROTO_TCP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_INET, SOCK_DGRAM,  IPPROTO_IP);   // * 10047
-
-// usSocket = socket( PF_INET, SOCK_RAW,    IPPROTO_UDP);  // * 10047
-// usSocket = socket( PF_INET, SOCK_RAW,    IPPROTO_ICMP); // * 10047
-// usSocket = socket( PF_INET, SOCK_RAW,    IPPROTO_TCP);  // * 10047
-// usSocket = socket( PF_INET, SOCK_RAW,    IPPROTO_IP);   // * 10047
-
-// --- PF_OS2
-
-// usSocket = socket( PF_OS2,  SOCK_STREAM, IPPROTO_UDP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_STREAM, IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_STREAM, IPPROTO_TCP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_STREAM, IPPROTO_IP);   // # 10036 Operation now in progress (on "get ARP count")
-
-// usSocket = socket( PF_OS2,  SOCK_DGRAM,  IPPROTO_UDP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_DGRAM,  IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_DGRAM,  IPPROTO_TCP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_DGRAM,  IPPROTO_IP);   // # 10036 Operation now in progress (on "get ARP count")
-
-// usSocket = socket( PF_OS2,  SOCK_RAW,    IPPROTO_UDP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_RAW,    IPPROTO_ICMP); // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_RAW,    IPPROTO_TCP);  // # 10038 Socket operation on non-socket
-// usSocket = socket( PF_OS2,  SOCK_RAW,    IPPROTO_IP);   // # 10038 Socket operation on non-socket
-
-   if (usSocket == -1)
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
       break;
 
+#if COMPILE_USEFIXEDBUFFER
+   ulArpCount = 1;
+#else
    // get ARP table count
    ulArpCount = 0;
    rc = ioctl( usSocket,  SIOSTATCNTAT, (PSZ)&ulArpCount, sizeof( ulArpCount));
@@ -152,13 +79,12 @@ do
       rc = sock_errno();
       psock_errno( NULL);
       break;
-      }
-
-printf( "ARP count: %u\n", ulArpCount);
-
-   // no entry present, we'Re done
+  
+   // no entry present, we're done
    if (!ulArpCount)
       break;
+      }
+#endif
 
    // get memory
    ulSize = ulArpCount * sizeof( ARPREQ);
@@ -168,10 +94,33 @@ printf( "ARP count: %u\n", ulArpCount);
       rc = ERROR_NOT_ENOUGH_MEMORY;
       break;
       }
-   memset( par, 0, ulSize);
 
-   // get ARP table
+// struct arpreq {
+//         struct  sockaddr arp_pa;                /* protocol address */
+//         struct  sockaddr arp_ha;                /* hardware address */
+//         int     arp_flags;                      /* flags */
+// }
+
+// struct sockaddr_in {
+//         short   sin_family;
+//         u_short sin_port;
+//         struct  in_addr sin_addr;
+//         char    sin_zero[8];
+// };
+
+
+   memset( par, 0, ulSize);
+   par->arp_flags = ATF_PUBL;
+   psa_in = (PSOCKADDR_IN) &par->arp_pa;
+   psa_in->sin_family       = AF_INET;
+   psa_in->sin_addr.s_addr  = TcpCfgGetItemNum( "172.16.32.1");
+   strcpy( psa_in->sin_zero, "lan3");
+
+   // get ARP table entry
    rc = ioctl( usSocket, SIOCGARP, (PSZ)par, sizeof( ARPREQ));
+
+// // delete ARP table entries
+// rc = ioctl( usSocket, SIOCDARP, (PSZ)par, sizeof( ARPREQ));
    if (rc != 0)
       {
       rc = sock_errno();
