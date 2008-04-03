@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.3 2008-04-03 20:01:23 cla Exp $
+* $Id: tcpcfg.c,v 1.4 2008-04-03 21:21:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,6 +47,7 @@ do
    if (usSocket == SOCKET_ERROR)
       {
       rc = sock_errno();
+      psock_errno( NULL);
       break;
       }
 
