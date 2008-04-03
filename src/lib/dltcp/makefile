@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2006-09-24 14:08:23 cla Exp $
+# $Id: makefile,v 1.2 2008-04-03 21:24:38 cla Exp $
 #
 # ===========================================================================
 #
@@ -37,8 +37,7 @@ DESCRIPTION=Wireless LAN TCP/IP dynamic linkage library makefile
 
 
 # --- define APIs and the libs here for to retrieve the ordinals
-DYNAPIS=socket soclose sock_init ioctl inet_addr inet_ntoa
-DYNAPIS=recv bind send bswap lswap connect bsdselect
+DYNAPIS=socket soclose sock_init ioctl recv bind send connect bsdselect sock_errno psock_errno inet_addr inet_ntoa bswap lswap gethostbyname
 DYNLIBS=so32dll tcp32dll
 
 # --- some file definitions for this makefile

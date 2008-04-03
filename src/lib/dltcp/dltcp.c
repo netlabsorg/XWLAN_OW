@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dltcp.c,v 1.5 2008-03-31 21:30:54 cla Exp $
+* $Id: dltcp.c,v 1.6 2008-04-03 21:24:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -299,6 +299,45 @@ if (pfnBSDSELECT)
 else
    return -1;
 }
+
+// --------------------------------------------------------------------------
+
+typedef int _System FNSOCK_ERRNO( void );
+
+typedef FNSOCK_ERRNO *PFNSOCK_ERRNO;
+
+int _System sock_errno( void )
+{
+static   PFNSOCK_ERRNO   pfnSOCK_ERRNO = NULL;
+
+if (!pfnSOCK_ERRNO)
+   pfnSOCK_ERRNO = (PFNSOCK_ERRNO) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
+
+if (pfnSOCK_ERRNO)
+   return pfnSOCK_ERRNO();
+else
+   return -1;
+}
+
+// --------------------------------------------------------------------------
+
+typedef void _System FNPSOCK_ERRNO( char * msg);
+
+typedef FNPSOCK_ERRNO *PFNPSOCK_ERRNO;
+
+void  _System psock_errno( char * msg)
+{
+static   PFNPSOCK_ERRNO   pfnPSOCK_ERRNO = NULL;
+
+if (!pfnPSOCK_ERRNO)
+   pfnPSOCK_ERRNO = (PFNPSOCK_ERRNO) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
+
+if (pfnPSOCK_ERRNO)
+   pfnPSOCK_ERRNO( msg);
+
+return;
+}
+
 
 // ==========================================================================
 //     functions of TCP32DLL.DLL
