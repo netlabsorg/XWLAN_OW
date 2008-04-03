@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.9 2008-04-03 20:45:23 cla Exp $
+* $Id: tcproute.c,v 1.10 2008-04-03 21:23:04 cla Exp $
 *
 * ===========================================================================
 *
@@ -80,7 +80,7 @@ do
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
-   printf( "XWLAN: %2u: %10s %-20s %-20s %s\n",
+   printf( "XWLAN: %3u: em %10s %-20s %-20s %s\n",
            NO_ERROR,
            (pszAction) ? pszAction : "",
            szDest, szGateway, pszInterface);
@@ -172,6 +172,7 @@ do
    if (rc == -1)
       {
       rc = sock_errno();
+      psock_errno( NULL);
       break;
       }
 
@@ -374,6 +375,7 @@ do
       if (rc == -1)
          {
          rc = sock_errno();
+         psock_errno( NULL);
          break;
          }
 
