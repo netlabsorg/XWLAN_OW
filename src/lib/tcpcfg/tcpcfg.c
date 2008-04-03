@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.2 2008-04-02 16:50:47 cla Exp $
+* $Id: tcpcfg.c,v 1.3 2008-04-03 20:01:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,7 +44,7 @@ do
    // get socket
    sock_init();
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
-   if (usSocket == -1)
+   if (usSocket == SOCKET_ERROR)
       {
       rc = sock_errno();
       break;
