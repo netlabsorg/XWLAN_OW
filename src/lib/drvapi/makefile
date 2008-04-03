@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.6 2008-03-31 22:47:01 cla Exp $
+# $Id: makefile,v 1.7 2008-04-03 21:07:42 cla Exp $
 #
 # ===========================================================================
 #
@@ -40,11 +40,6 @@ DESCRIPTION=Wireless LAN driver API library makefile
 !endif
 !endif
 
-
-# --- define APIs and the libs here for to retrieve the ordinals
-DYNAPIS=socket soclose sock_init ioctl inet_addr inet_ntoa
-DYNLIBS=so32dll tcp32dll
-
 # --- some file definitions for this makefile
 
 DEPENDFILE=$(CMPDIR)\$(STEM).dep
@@ -61,9 +56,6 @@ all: lib
    @echo $(ENDMSG)
 
 lib: $(BINDIR)\$(STEM).lst
-
-getord:
-   -@for %%a in ($(DYNAPIS)) do @call getordinal.cmd %%a $(DYNLIBS)
 
 clean:
    @echo cleaning up files ...
