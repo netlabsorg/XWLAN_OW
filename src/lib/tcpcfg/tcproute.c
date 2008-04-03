@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.7 2008-04-02 16:54:03 cla Exp $
+* $Id: tcproute.c,v 1.8 2008-04-03 20:01:02 cla Exp $
 *
 * ===========================================================================
 *
@@ -132,8 +132,24 @@ do
    if (ulInterface != TCPCFG_ROUTE_ANYINTERFACE)
       sprintf( szCheckInterface, "lan%u", ulInterface);
 
-   // determine size of buffer
-   ulSize = sizeof( RTENTRIES);
+   // get socket
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
+      break;
+
+   // get route count
+   ulRouteCount = 0;
+   rc = ioctl( usSocket, SIOSTATCNTRT, (PSZ)&ulRouteCount, sizeof( ulRouteCount));
+   if (rc != 0)
+      {
+      rc = sock_errno();
+      psock_errno( NULL);
+      break;
+      }
+
+   // determine remainng size of RTENTRIES,
+   // if only ulRouteCount entries are used
+   ulSize = sizeof( RTENTRIES) - ((RTENTRY_COUNT - ulRouteCount) * sizeof( RTENTRY));
 
    // get memory
    prtesSystem = malloc( ulSize);
@@ -151,13 +167,8 @@ do
       }
    memset( prtesCopy, 0, ulSize);
 
-   // get socket
-   rc = GETSOCKET( &usSocket);
-   if (rc != NO_ERROR)
-      break;
-
    // get routes
-   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtesSystem, sizeof( RTENTRIES));
+   rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtesSystem, ulSize);
    if (rc == -1)
       {
       rc = sock_errno();
@@ -199,7 +210,9 @@ do
          {
          // skip other interfaces than the specified
          if (strcmp( pszInterface, szCheckInterface))
+            {
             continue;
+            }
          }
 
       // sum up size
