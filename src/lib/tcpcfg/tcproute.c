@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.8 2008-04-03 20:01:02 cla Exp $
+* $Id: tcproute.c,v 1.9 2008-04-03 20:45:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -319,18 +319,6 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET TcpCfgDeleteDefaultRoute( VOID)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
 APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
 {
          APIRET         rc = NO_ERROR;
@@ -399,6 +387,62 @@ do
 
 // ceanup
 CLOSESOCKET( usSocket);
+FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgDeleteDefaultRoute( VOID)
+{
+         APIRET         rc = NO_ERROR;
+
+FUNCENTER;
+rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
+FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgSetDefaultRoute( ULONG ulAddress)
+{
+         APIRET         rc = NO_ERROR;
+         USHORT         usSocket = 0;
+         RTENTRY        rte;
+         PSOCKADDR_IN   psa_in;
+
+FUNCENTER;
+
+do
+   {
+   // get socket
+   rc = GETSOCKET( &usSocket);
+   if (rc != NO_ERROR)
+      break;
+
+   // set route entry
+   memset( &rte, 0, sizeof( rte));
+   rte.rt_flags = RTF_UP | RTF_GATEWAY;
+   psa_in = (PSOCKADDR_IN) &rte.rt_gateway;
+   psa_in->sin_addr.s_addr = ulAddress;
+
+   rc = ioctl( usSocket, SIOCADDRT, (PSZ)&rte, sizeof( rte));
+   if (rc != 0)
+      {
+      rc = sock_errno();
+      psock_errno( NULL);
+      break;
+      }
+
+   if (rc != NO_ERROR)
+      break;
+
+   } while (FALSE);
+
+// ceanup
+CLOSESOCKET( usSocket);
+
 FUNCEXITRC;
 return rc;
 }

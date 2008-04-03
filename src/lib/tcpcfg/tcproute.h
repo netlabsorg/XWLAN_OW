@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.h,v 1.1 2008-03-31 22:47:02 cla Exp $
+* $Id: tcproute.h,v 1.2 2008-04-03 20:45:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -27,11 +27,13 @@
 /* value for TcpCfgIsDefaultRouteSet, parameter ulInterface */
 #define TCPCFG_IPINTERFACE_ANY ((ULONG) -1)
 
-APIRET TcpCfgDeleteDefaultRoute( VOID);
 APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulIpInterface);
 APIRET TcpCfgQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
                                    PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
 APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
+
+APIRET TcpCfgDeleteDefaultRoute( VOID);
+APIRET TcpCfgSetDefaultRoute( ULONG ulAddress);
 BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface);
 APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
 
