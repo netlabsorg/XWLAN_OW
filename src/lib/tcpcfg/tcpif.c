@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.4 2008-04-02 16:54:03 cla Exp $
+* $Id: tcpif.c,v 1.5 2008-04-03 21:22:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -172,6 +172,7 @@ do
    if (rc == -1)
       {
       rc = sock_errno();
+      psock_errno( NULL);
       break;
       }
 
@@ -291,6 +292,7 @@ do
    if (rc == -1)
       {
       rc = sock_errno();
+      psock_errno( NULL);
       break;
       }
 
