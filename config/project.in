@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.14 2008-03-31 22:47:00 cla Exp $
+# $Id: project.in,v 1.15 2008-04-04 22:12:47 cla Exp $
 #
 # ===========================================================================
 #
@@ -63,6 +63,7 @@ EXTEND_INCLUDE=NO
 INCLUDE=$(BASEDIR)\config;$(INCLUDE)
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\gui\common
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\drvapi
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\tcpcfg
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dim
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
