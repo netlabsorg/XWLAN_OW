@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.4 2008-04-04 21:28:37 cla Exp $
+* $Id: tcparp.c,v 1.5 2008-04-04 21:58:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -67,7 +67,7 @@ typedef struct _INDEXDATATABLE {
 //         u_char  at_flags;           1   /* flags */
 //         struct  mbuf *at_hold;      4   /* last packet until resolved/timeout */
 //         u_short at_rcf;             2   /* token ring routing control field */
-//         u_short at_rseg[8];         2   /* token ring routing segments */
+//         u_short at_rseg[8];        16   /* token ring routing segments */
 // #ifdef OS2
 //         u_long  at_millisec;        4   /* TOD milliseconds of last update */
 //         short   at_interface;       2   /* interface index */
@@ -132,7 +132,7 @@ do
       rc = ERROR_NOT_ENOUGH_MEMORY;
       break;
       }
-   memset( pvIndexData, 0xEE, ulSize);
+   memset( pvIndexData, 0, ulSize);
    rc = ioctl( usSocket, SIOSTATAT, (PSZ)pvIndexData, ulSize);
    if (rc != 0)
       {
@@ -188,7 +188,9 @@ do
       }
 
    // get ARP table entry
-   memset( pat, 0, ulSize);
+   memset( pat, 0XEE, ulSize);
+   memset( pat, 0x11, sizeof( ARPTAB));
+
    rc = ioctl( usSocket, SIOSTATARP, (PSZ)pat, ulSize);
    if (rc != 0)
       {
