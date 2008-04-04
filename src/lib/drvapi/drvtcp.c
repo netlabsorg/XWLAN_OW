@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.69 2008-04-04 22:14:19 cla Exp $
+* $Id: drvtcp.c,v 1.70 2008-04-04 22:16:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -489,8 +489,14 @@ do
 #endif
       }
 
+#if COMPILE_USEIOCTLCONFIG
+   // remove arp entries
+   rc = TcpCfgFlushArpTable();
+   printf( "XWLAN: %3u: em arp -f\n", rc);
+#else
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
+#endif
 
    // interface configured
    fResult = TRUE;
