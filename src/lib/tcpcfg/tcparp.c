@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.3 2008-04-03 20:03:39 cla Exp $
+* $Id: tcparp.c,v 1.4 2008-04-04 21:28:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,7 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_DISABLEDEBUGOUTPUT 1
-#define COMPILE_USEFIXEDBUFFER     1
+#define COMPILE_USEFIXEDBUFFER     0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -38,28 +38,84 @@
 #define INCL_WTK
 #include <wtk.h>
 
+#define OS2
 #if COMPILE_DISABLEDEBUGOUTPUT
 #undef DEBUG
 #endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
+typedef struct _INDEXDATA {
+   ULONG   ulAddress;
+   USHORT  usInterfaceIndex;
+   ULONG   ulNetmask;
+   ULONG   ulBroadcastAddess;
+} INDEXDATA, *PINDEXDATA;
+
+typedef struct _INDEXDATATABLE {
+         USHORT         ci;
+         INDEXDATA      aid[1];
+} INDEXDATATABLE, *PINDEXDATATABLE;
+
+
 // --------------------------------------------------------------------------
 
-// SIOCDARP delete arp entry
-// SIOCGARP Gets the arp table entries. 
-//          The data parameter is a pointer to an arpreq structure, 
-//          as defined in <NET\IF_ARP.H>. The arp table entry passed 
-//          as an argument is returned from the arp tables if it exists.
+// struct  arptab {
+//         struct  in_addr at_iaddr;   4   /* internet address */
+//         u_char  at_enaddr[6];       6   /* ethernet address */
+//         u_char  at_timer;           1   /* minutes since last reference */
+//         u_char  at_flags;           1   /* flags */
+//         struct  mbuf *at_hold;      4   /* last packet until resolved/timeout */
+//         u_short at_rcf;             2   /* token ring routing control field */
+//         u_short at_rseg[8];         2   /* token ring routing segments */
+// #ifdef OS2
+//         u_long  at_millisec;        4   /* TOD milliseconds of last update */
+//         short   at_interface;       2   /* interface index */
+// #endif
+// };
+
+// struct arpreq {
+//         struct  sockaddr arp_pa;                /* protocol address */
+//         struct  sockaddr arp_ha;                /* hardware address */
+//         int     arp_flags;                      /* flags */
+// };
+
+// struct sockaddr_in {
+//         short   sin_family;
+//         u_short sin_port;
+//         struct  in_addr sin_addr;
+//         char    sin_zero[8];
+// };
+// 
+// struct sockaddr {
+//         u_short sa_family;
+//         char    sa_data[14];
+// };
+
+// sizeof(ARPTAB) == 40
+// required size 44 !!???
+
+#define ARPTAB_SIZE 44
 
 APIRET TcpCfgFlushArpTable( VOID)
 {
          APIRET         rc = NO_ERROR;
+         ULONG          i;
          USHORT         usSocket = 0;
          ULONG          ulArpCount;
          ULONG          ulSize;
-         PARPREQ        par = NULL;
+         ULONG          ulAddress;
+         ULONG          ulInterfaceIndex;
+
+         PINDEXDATATABLE pidt;
+         PINDEXDATA     pid;
+         PVOID          pvIndexData = NULL;
+
+         PARPTAB        pat = NULL;
+         PARPTAB        patThis;
+         ARPREQ         ar;
          PSOCKADDR_IN   psa_in;
+         PSOCKADDR      psa;
 
 do
    {
@@ -67,6 +123,42 @@ do
    rc = GETSOCKET( &usSocket);
    if (rc != NO_ERROR)
       break;
+
+   // get list of all interfaces
+   ulSize = 128;
+   pvIndexData = malloc( ulSize);
+   if (!pvIndexData)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
+   memset( pvIndexData, 0xEE, ulSize);
+   rc = ioctl( usSocket, SIOSTATAT, (PSZ)pvIndexData, ulSize);
+   if (rc != 0)
+      {
+      rc = sock_errno();
+      psock_errno( NULL);
+      break;
+      }
+   pidt = (PINDEXDATATABLE)pvIndexData;
+   printf( "found interfaces:\n"
+           "-----------------\n");
+   for (i = 0, pid =  pidt->aid; i < pidt->ci; i++, pid++)
+      {
+               CHAR           szAddress[ 15];
+               CHAR           szNetmask[ 15];
+               CHAR           szBroadcastAddess[ 15];
+
+      strcpy( szAddress,         TcpCfgGetItemLabel( pid->ulAddress));
+      strcpy( szNetmask,         TcpCfgGetItemLabel( pid->ulNetmask));
+      strcpy( szBroadcastAddess, TcpCfgGetItemLabel( pid->ulBroadcastAddess));
+      printf( "%3u %15s %15s %15s\n",
+              pid->usInterfaceIndex,
+              szAddress,
+              szNetmask,
+              szBroadcastAddess);
+      }
+
 
 #if COMPILE_USEFIXEDBUFFER
    ulArpCount = 1;
@@ -87,40 +179,17 @@ do
 #endif
 
    // get memory
-   ulSize = ulArpCount * sizeof( ARPREQ);
-   par = malloc( ulSize);
-   if (!par)
+   ulSize = ulArpCount * ARPTAB_SIZE;
+   pat = malloc( ulSize);
+   if (!pat)
       {
       rc = ERROR_NOT_ENOUGH_MEMORY;
       break;
       }
 
-// struct arpreq {
-//         struct  sockaddr arp_pa;                /* protocol address */
-//         struct  sockaddr arp_ha;                /* hardware address */
-//         int     arp_flags;                      /* flags */
-// }
-
-// struct sockaddr_in {
-//         short   sin_family;
-//         u_short sin_port;
-//         struct  in_addr sin_addr;
-//         char    sin_zero[8];
-// };
-
-
-   memset( par, 0, ulSize);
-   par->arp_flags = ATF_PUBL;
-   psa_in = (PSOCKADDR_IN) &par->arp_pa;
-   psa_in->sin_family       = AF_INET;
-   psa_in->sin_addr.s_addr  = TcpCfgGetItemNum( "172.16.32.1");
-   strcpy( psa_in->sin_zero, "lan3");
-
    // get ARP table entry
-   rc = ioctl( usSocket, SIOCGARP, (PSZ)par, sizeof( ARPREQ));
-
-// // delete ARP table entries
-// rc = ioctl( usSocket, SIOCDARP, (PSZ)par, sizeof( ARPREQ));
+   memset( pat, 0, ulSize);
+   rc = ioctl( usSocket, SIOSTATARP, (PSZ)pat, ulSize);
    if (rc != 0)
       {
       rc = sock_errno();
@@ -128,11 +197,46 @@ do
       break;
       }
 
+   // process all route entries
+   for (i = 0, patThis = pat; i < ulArpCount; i++, patThis++)
+      {
+      ulAddress = pat->at_iaddr.s_addr;
+      ulInterfaceIndex =  pat->at_interface;
+      printf( "ARP entry: %s interface index: %u\n", 
+              TcpCfgGetItemLabel( ulAddress),
+              ulInterfaceIndex);
+
+      // get arp entry
+      memset( &ar, 0, sizeof( ar));
+      ar.arp_flags = ATF_PUBL;
+
+      // set internet address
+      psa_in = (PSOCKADDR_IN) &ar.arp_pa;
+      psa_in->sin_family       = AF_INET;
+      psa_in->sin_addr.s_addr  =  ulAddress;
+
+      // set hardware address
+      psa = (PSOCKADDR) &ar.arp_ha;
+      psa_in = (PSOCKADDR_IN) &patThis->at_enaddr;
+      psa->sa_family  = psa_in->sin_family;
+      memcpy( &psa->sa_data, &psa_in->sin_addr.s_addr, 6);
+
+      rc = ioctl( usSocket, SIOCDARP, (PSZ)&ar, sizeof( ar));
+      if (rc != 0)
+         {
+         rc = sock_errno();
+         psock_errno( NULL);
+         break;
+         }
+
+      } // for (i = 0, patThis = pat; i < ulArpCount; i++, patThis++)
+
    } while (FALSE);
 
 // cleanup
 CLOSESOCKET( usSocket);
-if (par)      free( par);
+if (pat) free( pat);
+if (pvIndexData) free( pvIndexData);
 return rc;
 }
 

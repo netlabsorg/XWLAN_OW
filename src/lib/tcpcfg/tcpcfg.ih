@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.4 2008-04-03 20:01:24 cla Exp $
+* $Id: tcpcfg.ih,v 1.5 2008-04-04 21:28:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
 #include <net/if.h>
 #include <net/if_arp.h>
 #include <netinet/in.h>
+#include <netinet\if_ether.h>
 #include <netdb.h>
 
 #ifndef SOCKET_ERROR
@@ -48,6 +49,12 @@ typedef IFNET *PIFNET;
 
 typedef struct arpreq ARPREQ;
 typedef ARPREQ *PARPREQ;
+
+typedef struct arptab ARPTAB;
+typedef ARPTAB *PARPTAB;
+
+typedef struct sockaddr SOCKADDR;
+typedef SOCKADDR *PSOCKADDR;
 
 typedef struct sockaddr_in SOCKADDR_IN;
 typedef SOCKADDR_IN *PSOCKADDR_IN;
