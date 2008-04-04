@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.5 2008-04-04 21:58:17 cla Exp $
+* $Id: tcparp.c,v 1.6 2008-04-04 22:05:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,6 +21,7 @@
 *
 ****************************************************************************/
 
+#define COMPILE_USEEXECUTE         1
 #define COMPILE_DISABLEDEBUGOUTPUT 1
 #define COMPILE_USEFIXEDBUFFER     0
 
@@ -97,9 +98,20 @@ typedef struct _INDEXDATATABLE {
 
 #define ARPTAB_SIZE 44
 
+#if COMPILE_USEEXECUTE
 APIRET TcpCfgFlushArpTable( VOID)
 {
          APIRET         rc = NO_ERROR;
+
+if (system( "arp -f") == -1)
+   rc = _doserrno;
+
+return rc;
+}
+#else
+
+APIRET TcpCfgFlushArpTable( VOID)
+{
          ULONG          i;
          USHORT         usSocket = 0;
          ULONG          ulArpCount;
@@ -241,4 +253,6 @@ if (pat) free( pat);
 if (pvIndexData) free( pvIndexData);
 return rc;
 }
+
+#endif
 
