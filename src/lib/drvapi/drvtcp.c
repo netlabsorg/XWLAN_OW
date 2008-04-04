@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.68 2008-04-03 21:04:49 cla Exp $
+* $Id: drvtcp.c,v 1.69 2008-04-04 22:14:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -435,14 +435,24 @@ do
 
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
 #if COMPILE_USEIOCTLCONFIG
+      {
       rc = TcpCfgDeleteInterface( ulInterface);
       printf( "XWLAN: %3u: em ifconfig lan%u delete\n", rc, ulInterface);
+      }
+
+   // remove arp entries
+   rc = TcpCfgFlushArpTable();
+   printf( "XWLAN: %3u: em arp -f\n", rc);
+
 #else
+      {
       _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
-#endif
+      }
 
    // remove arp entries
    _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
+
+#endif
 
    // set LLA address
    if (fSetLLAAddress)
