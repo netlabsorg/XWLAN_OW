@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.70 2008-04-04 22:16:31 cla Exp $
+* $Id: drvtcp.c,v 1.71 2008-04-09 20:10:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,7 +33,6 @@
 
 #define COMPILE_DETACHCLIENTDAEMON 0
 #define COMPILE_DISABLEDEBUGOUTPUT 1
-#define COMPILE_USEIOCTLCONFIG     1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -362,16 +361,10 @@ do
    WLanUnconfigureStaticIpInterface( ulInterface, ptcd->fCfgGateway, fSetLLAAddress);
 
    // set interface address
-#if COMPILE_USEIOCTLCONFIG
    rc = TcpCfgSetInterface( ulInterface, ptcd->ulIpAddress, ulNetmask,
                             0, ulMTUSize);
-   printf( "XWLAN: %3u: em ifconfig lan%u %s netmask %s mtu %u\n",
+   printf( "XWLAN: %3u: config lan%u to %s netmask %s mtu %u\n",
            rc, ulInterface, szIpAddress, szNetmask, ulMTUSize);
-
-#else
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u %s netmask %s mtu %u",
-                    ulInterface, szIpAddress, szNetmask, ulMTUSize);
-#endif
 
    // set default route
    if (ptcd->fCfgGateway)
@@ -434,25 +427,14 @@ do
    // delete interface
 
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
-#if COMPILE_USEIOCTLCONFIG
       {
       rc = TcpCfgDeleteInterface( ulInterface);
-      printf( "XWLAN: %3u: em ifconfig lan%u delete\n", rc, ulInterface);
+      printf( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   printf( "XWLAN: %3u: em arp -f\n", rc);
-
-#else
-      {
-      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
-      }
-
-   // remove arp entries
-   _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
-
-#endif
+   printf( "XWLAN: %3u: flush ARP table\n", rc);
 
    // set LLA address
    if (fSetLLAAddress)
@@ -481,22 +463,13 @@ do
    // delete interface, if no LLA address is set
    if (!TcpCfgIsLLAAddressSet( ulInterface))
       {
-#if COMPILE_USEIOCTLCONFIG
       rc = TcpCfgEnableInterface( ulInterface, FALSE);
-      printf( "XWLAN: %3u: em ifconfig lan%u down\n", rc, ulInterface);
-#else
-      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u down", ulInterface);
-#endif
+      printf( "XWLAN: %3u: take lan%u down\n", rc, ulInterface);
       }
 
-#if COMPILE_USEIOCTLCONFIG
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   printf( "XWLAN: %3u: em arp -f\n", rc);
-#else
-   // remove arp entries
-   _executeCommand( EXECUTE_PMTYPE_VIO, "arp -f");
-#endif
+   printf( "XWLAN: %3u: flush ARP table\n", rc);
 
    // interface configured
    fResult = TRUE;
@@ -520,12 +493,8 @@ FUNCENTER;
 do
    {
    // delete interface
-#if COMPILE_USEIOCTLCONFIG
-      rc = TcpCfgEnableInterface( ulInterface, TRUE);
-      printf( "XWLAN: %3u: em ifconfig lan%u up\n", rc, ulInterface);
-#else
-   _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u up", ulInterface);
-#endif
+   rc = TcpCfgEnableInterface( ulInterface, TRUE);
+   printf( "XWLAN: %3u: take lan%u up\n", rc, ulInterface);
 
    // interface configured
    fResult = TRUE;
@@ -627,12 +596,8 @@ do
 #endif
 
    // delete interface just in case a LLA address is set
-#if COMPILE_USEIOCTLCONFIG
-      rc = TcpCfgDeleteInterface( ulInterface);
-      printf( "XWLAN: %3u: em ifconfig lan%u delete\n", rc, ulInterface);
-#else
-      _executeCommand( EXECUTE_PMTYPE_VIO, "ifconfig lan%u delete", ulInterface);
-#endif
+   rc = TcpCfgDeleteInterface( ulInterface);
+   printf( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
 
    // request DHCP lease - must be executed in separate session
    _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
@@ -1082,27 +1047,17 @@ do
          // configure the interface and delete it
 
          // configure and delete interface
-#if COMPILE_USEIOCTLCONFIG
          rc = TcpCfgSetInterface( i,
                                   TcpCfgGetItemNum( DUMMY_ADDRESS),
                                   TcpCfgGetItemNum( DUMMY_NETMASK),
                                   0, 0);
          if (fDebugShowCommands)
-            printf( "XWLAN: %3u: em ifconfig lan%u %s netmask %s\n",
+            printf( "XWLAN: %3u: config lan%u to %s netmask %s\n",
                     rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
 
          rc = TcpCfgDeleteInterface( i);
          if (fDebugShowCommands)
-            printf( "XWLAN: %3u: em ifconfig lan%u delete\n", rc, i);
-#else
-         _executeCommand( EXECUTE_PMTYPE_VIO,
-                          "ifconfig lan%u %s netmask %s",
-                          i, DUMMY_ADDRESS, DUMMY_NETMASK);
-
-         _executeCommand( EXECUTE_PMTYPE_VIO,
-                          "ifconfig lan%u delete",
-                          i);
-#endif
+            printf( "XWLAN: %3u: delete lan%u\n", rc, i);
 
          }
       }
@@ -1141,13 +1096,9 @@ do
       break;
       }
 
-#if COMPILE_USEIOCTLCONFIG
    // set gateway
    rc = TcpCfgSetDefaultRoute( TcpCfgGetItemNum( pszGateway));
-   printf( "XWLAN: %3u: em route add default %s\n", rc, pszGateway);
-#else
-   rc = _executeCommand( EXECUTE_PMTYPE_VIO, "route add default %s", pszGateway);
-#endif
+   printf( "XWLAN: %3u: add default route to %s\n", rc, pszGateway);
 
    } while (FALSE);
 
