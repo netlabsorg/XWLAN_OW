@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.202 2008-04-10 22:00:23 cla Exp $
+* $Id: client.c,v 1.203 2008-04-10 23:14:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -512,7 +512,7 @@ do
          ULONG          ulSession;
          PID            pid;
 
-   // launch INF viewer - ignore error
+   // launch separate executable
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length      = sizeof( stdata);
    stdata.Related     = SSF_RELATED_CHILD;
