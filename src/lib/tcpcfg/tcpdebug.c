@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdebug.c,v 1.1 2008-04-10 23:28:11 cla Exp $
+* $Id: tcpdebug.c,v 1.2 2008-04-10 23:32:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,6 +31,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
+
+/* define INI section */
+#define INI_APPNAME "Wireless LAN Monitor:Properties"
+#include <init.h>
 
 // --------------------------------------------------------------------------
 
