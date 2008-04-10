@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.73 2008-04-10 22:00:23 cla Exp $
+* $Id: drvtcp.c,v 1.74 2008-04-10 22:21:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -175,7 +175,8 @@ do
       // add route (has been deleted above)
       {
       rc = TcpCfgSetDefaultRoute( ptcd->ulGatewayAddress);
-      printf( "XWLAN: %3u: add default route to %s\n", rc, TcpCfgGetItemNum( ptcd->ulGatewayAddress));
+      printf( "XWLAN: %3u: add default route to %s\n", 
+              rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
       }
 
    // configure naming service
