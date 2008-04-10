@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.1 2008-04-09 20:44:33 cla Exp $
+* $Id: tcpdhcp.c,v 1.2 2008-04-10 21:56:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,6 +33,7 @@
 
 
 #define COMPILE_DISABLEDEBUGOUTPUT 1
+#define COMPILE_DETACHCLIENTDAEMON 0
 
 #define INCL_DOS
 #define INCL_ERRORS
