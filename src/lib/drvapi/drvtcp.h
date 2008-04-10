@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.20 2008-03-30 16:25:29 cla Exp $
+* $Id: drvtcp.h,v 1.21 2008-04-10 22:00:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -75,8 +75,6 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRou
 BOOL WLanSuspendStaticIpInterface( ULONG ulInterface);
 BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
 
-BOOL WLanTerminateDhcpClient( VOID);
-
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
                                  PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
 APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
@@ -92,16 +90,7 @@ APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBufl
 APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface);
 APIRET WLanExecuteLANSetup( VOID);
 
-APIRET WLanQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen);
-APIRET WLanSetDefaultRoute( PSZ pszGateway);
-
-APIRET WLanDeleteDefaultRoute( VOID);
-APIRET WLanDeleteInterfaceRoutes( ULONG ulIpInterface);
-APIRET WLanQueryInterfaceRoutes( ULONG ulIpInterface, BOOL fDelete,
-                                 PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries);
 APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries);
-
-VOID WLanTriggerWanConnection( VOID);
 
 APIRET WLanSetGatewayName( PSZ pszName);
 

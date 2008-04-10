@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.201 2008-03-30 16:39:31 cla Exp $
+* $Id: client.c,v 1.202 2008-04-10 22:00:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -3108,7 +3108,7 @@ switch (ulCommandId)
          // terminate DHCPD client, if WLAN interface is DHCP configured
          if (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP)
             {
-            WLanTerminateDhcpClient();
+            TcpCfgTerminateDHCPClient();
 
             // uncofigure interface
             _unconfigureWifiInterface( pcd, FALSE, FALSE);
@@ -3648,7 +3648,7 @@ switch (ulTimerId)
          // restore the routes previously stored
          if (pbRouteData)
             {
-            WLanSetInterfaceRoutes( pbRouteData, ulRouteCount);
+            TcpCfgSetInterfaceRoutes( pbRouteData, ulRouteCount);
             free( pbRouteData);
             pbRouteData = NULL;
             }

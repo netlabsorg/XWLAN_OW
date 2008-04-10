@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.20 2008-03-30 16:25:29 cla Exp $
+* $Id: xwlprf.c,v 1.21 2008-04-10 22:00:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -72,7 +72,7 @@ static VOID _triggerWanConnectionThread( VOID * pvParm)
 {
 printf( "- executing DNS request ... ");
 fflush( stdout);
-WLanTriggerWanConnection();
+TcpCfgTriggerWanConnection();
 _endthread();
 }
 

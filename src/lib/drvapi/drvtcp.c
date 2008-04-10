@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.72 2008-04-09 20:44:33 cla Exp $
+* $Id: drvtcp.c,v 1.73 2008-04-10 22:00:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,8 +21,6 @@
 *
 ****************************************************************************/
 
-
-#define COMPILE_DETACHCLIENTDAEMON 0
 #define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
@@ -48,7 +46,6 @@
 
 #define INCL_WTK
 #include <wtk.h>
-
 
 // --------------------------------------------------------------------------
 
@@ -176,7 +173,10 @@ do
    // set default route
    if (ptcd->fCfgGateway)
       // add route (has been deleted above)
-      WLanSetDefaultRoute( TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
+      {
+      rc = TcpCfgSetDefaultRoute( ptcd->ulGatewayAddress);
+      printf( "XWLAN: %3u: add default route to %s\n", rc, TcpCfgGetItemNum( ptcd->ulGatewayAddress));
+      }
 
    // configure naming service
    if (ptcd->fCfgNameserver)
@@ -310,13 +310,6 @@ do
 
 FUNCEXITBL;
 return fResult;
-}
-
-// --------------------------------------------------------------------------
-
-BOOL WLanTerminateDhcpClient( VOID)
-{
-return TcpCfgTerminateDHCPClient();
 }
 
 // --------------------------------------------------------------------------
@@ -530,7 +523,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
+static APIRET _getInterfaceItemLabel( ULONG ulInterface, ULONG ulInterfaceItem,
+                                      PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
          PSZ            pszAddr;
@@ -545,7 +539,7 @@ do
       }
 
    // determine adddress
-   pszAddr = TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
+   pszAddr = TcpCfgGetInterfaceConfigItemLabel( ulInterface, ulInterfaceItem);
 
    // check buffer, hand over result
    if (strlen( pszAddr) + 1 > ulBuflen)
@@ -561,36 +555,14 @@ do
 return rc;
 }
 
-// --------------------------------------------------------------------------
+APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
+{
+return  _getInterfaceItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS, pszBuffer, ulBuflen);
+}
 
 APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen)
 {
-         APIRET         rc = NO_ERROR;
-         PSZ            pszAddr;
-
-do
-   {
-   // checkparms
-   if (ulInterface > 9)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // determine netmask
-   pszAddr = TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_NETMASK);
-
-   // check buffer, hand over result
-   if (strlen( pszAddr) + 1 > ulBuflen)
-      {
-      rc = ERROR_BUFFER_OVERFLOW;
-      break;
-      }
-   strcpy( pszBuffer, pszAddr);
-
-   } while (FALSE);
-
-return rc;
+return  _getInterfaceItemLabel( ulInterface, TCPCFG_IF_ITEM_NETMASK, pszBuffer, ulBuflen);
 }
 
 // --------------------------------------------------------------------------
@@ -789,34 +761,6 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET WLanSetDefaultRoute( PSZ pszGateway)
-{
-         APIRET         rc = NO_ERROR;
-
-FUNCENTER;
-
-do
-   {
-   // check parms
-   if ((!pszGateway) ||
-       (!*pszGateway))
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   // set gateway
-   rc = TcpCfgSetDefaultRoute( TcpCfgGetItemNum( pszGateway));
-   printf( "XWLAN: %3u: add default route to %s\n", rc, pszGateway);
-
-   } while (FALSE);
-
-FUNCEXITRC;
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
 APIRET WLanSetGatewayName( PSZ pszName)
 {
          APIRET         rc = NO_ERROR;
@@ -956,18 +900,3 @@ if (pszNewHostList) free( pszNewHostList);
 return rc;
 }
   
-// ##########################################################################
-
-APIRET WLanSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
-{
-return TcpCfgSetInterfaceRoutes( pbBuffer, ulEntries);
-}
-
-// --------------------------------------------------------------------------
-
-VOID WLanTriggerWanConnection( VOID)
-{
-TcpCfgTriggerWanConnection();
-return;
-}
- 
