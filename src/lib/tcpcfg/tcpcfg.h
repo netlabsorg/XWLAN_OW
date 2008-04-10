@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.h,v 1.3 2008-04-09 20:44:33 cla Exp $
+* $Id: tcpcfg.h,v 1.4 2008-04-10 22:28:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,5 +32,5 @@
 
 #include <macros.h>
 
-#endif // DRVAPI_H
+#endif // TCPCFG_H
 
