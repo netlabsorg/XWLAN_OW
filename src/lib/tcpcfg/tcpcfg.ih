@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.5 2008-04-04 21:28:37 cla Exp $
+* $Id: tcpcfg.ih,v 1.6 2008-04-10 23:28:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -76,10 +76,11 @@ typedef HOSTENT *PHOSTENT;
 /* internal functions */
 APIRET _libGetSocket( PUSHORT pusSocket);
 APIRET _libCloseSocket( USHORT usSocket);
+APIRET _getSocketError( VOID);
 
 #define GETSOCKET(ps)  _libGetSocket(ps)
 #define CLOSESOCKET(s) _libCloseSocket(s)
-
+#define SOCKETERROR()  _getSocketError()
 
 #endif // TCPCFG_IH
 

@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003-2008
 #
-# $Id: makefile,v 1.3 2008-04-09 20:44:33 cla Exp $
+# $Id: makefile,v 1.4 2008-04-10 23:28:10 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,6 +29,7 @@ $(BINDIR)\tcplabel.obj \
 $(BINDIR)\tcproute.obj \
 $(BINDIR)\tcparp.obj \
 $(BINDIR)\tcpdhcp.obj \
+$(BINDIR)\tcpdebug.obj \
 
 # include main definitions
 BASEDIR=..\..\..

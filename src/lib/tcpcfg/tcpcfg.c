@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.4 2008-04-03 21:21:02 cla Exp $
+* $Id: tcpcfg.c,v 1.5 2008-04-10 23:28:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -46,8 +46,7 @@ do
    usSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_TCP);
    if (usSocket == SOCKET_ERROR)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = _getSocketError();
       break;
       }
 
@@ -64,4 +63,12 @@ APIRET _libCloseSocket( USHORT usSocket)
 {
 if (usSocket) soclose( usSocket);
 return NO_ERROR;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET _getSocketError( VOID)
+{
+// psock_errno( NULL);
+return sock_errno();
 }

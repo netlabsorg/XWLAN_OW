@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.11 2008-04-09 20:16:31 cla Exp $
+* $Id: tcproute.c,v 1.12 2008-04-10 23:28:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,7 +51,6 @@
 
 static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
 {
-         BOOL           fDebugShowCommands = FALSE;
          PSZ            pszInterface;
          ULONG          ulItem;
          PSOCKADDR_IN   psa_in;
@@ -59,16 +58,10 @@ static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
          CHAR           szGateway[ 32];
 do
    {
-   // check if we need debug output
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
-   if (!fDebugShowCommands)
-      break;
-
    // check parm
    if (!prte)
       break;
 
-   pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
 
    psa_in = (PSOCKADDR_IN) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
@@ -80,10 +73,11 @@ do
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
-   printf( "XWLAN: %3u: %10s route %-16s %-16s %s\n",
-           NO_ERROR,
-           (pszAction) ? pszAction : "",
-           szDest, szGateway, pszInterface);
+   pszInterface = (PBYTE) prte + sizeof( RTENTRY);
+   TcpDebugMsg( "XWLAN: %3u: %10s route %-16s %-16s %s\n",
+                NO_ERROR,
+                (pszAction) ? pszAction : "",
+                szDest, szGateway, pszInterface);
 
    } while (FALSE);
 
@@ -142,8 +136,7 @@ do
    rc = ioctl( usSocket, SIOSTATCNTRT, (PSZ)&ulRouteCount, sizeof( ulRouteCount));
    if (rc != 0)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
@@ -171,8 +164,7 @@ do
    rc = ioctl( usSocket,  SIOSTATRT, (PSZ)prtesSystem, ulSize);
    if (rc == -1)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
@@ -374,8 +366,7 @@ do
       ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
       if (rc == -1)
          {
-         rc = sock_errno();
-         psock_errno( NULL);
+         rc = SOCKETERROR();
          break;
          }
 
@@ -432,8 +423,7 @@ do
    rc = ioctl( usSocket, SIOCADDRT, (PSZ)&rte, sizeof( rte));
    if (rc != 0)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 

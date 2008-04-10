@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.74 2008-04-10 22:21:45 cla Exp $
+* $Id: drvtcp.c,v 1.75 2008-04-10 23:28:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -167,16 +167,20 @@ do
    // set interface address
    rc = TcpCfgSetInterface( ulInterface, ptcd->ulIpAddress, ulNetmask,
                             0, ulMTUSize);
-   printf( "XWLAN: %3u: config lan%u to %s netmask %s mtu %u\n",
-           rc, ulInterface, szIpAddress, szNetmask, ulMTUSize);
+   TcpDebugMsg( "XWLAN: %3u: config lan%u to %s netmask %s mtu %u\n",
+                rc, ulInterface, szIpAddress, szNetmask, ulMTUSize);
+   if (rc != NO_ERROR)
+      break;
 
    // set default route
    if (ptcd->fCfgGateway)
       // add route (has been deleted above)
       {
       rc = TcpCfgSetDefaultRoute( ptcd->ulGatewayAddress);
-      printf( "XWLAN: %3u: add default route to %s\n", 
-              rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
+      TcpDebugMsg( "XWLAN: %3u: add default route to %s\n", 
+                   rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
+      if (rc != NO_ERROR)
+         break;
       }
 
    // configure naming service
@@ -236,12 +240,16 @@ do
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
       {
       rc = TcpCfgDeleteInterface( ulInterface);
-      printf( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+      TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+      if (rc != NO_ERROR)
+         break;
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   printf( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
+   if (rc != NO_ERROR)
+      break;
 
    // set LLA address
    if (fSetLLAAddress)
@@ -271,12 +279,16 @@ do
    if (!TcpCfgIsLLAAddressSet( ulInterface))
       {
       rc = TcpCfgEnableInterface( ulInterface, FALSE);
-      printf( "XWLAN: %3u: take lan%u down\n", rc, ulInterface);
+      TcpDebugMsg( "XWLAN: %3u: take lan%u down\n", rc, ulInterface);
+      if (rc != NO_ERROR)
+         break;
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   printf( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
+   if (rc != NO_ERROR)
+      break;
 
    // interface configured
    fResult = TRUE;
@@ -301,7 +313,9 @@ do
    {
    // delete interface
    rc = TcpCfgEnableInterface( ulInterface, TRUE);
-   printf( "XWLAN: %3u: take lan%u up\n", rc, ulInterface);
+   TcpDebugMsg( "XWLAN: %3u: take lan%u up\n", rc, ulInterface);
+   if (rc != NO_ERROR)
+      break;
 
    // interface configured
    fResult = TRUE;
@@ -683,13 +697,10 @@ do
       rc = _doserrno;
    DosSleep( 100);
 
-   // check if we need debug output
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
-   if (fDebugShowCommands)
-      printf( "XWLAN: %3u: executed LAN startup script\n", rc);
 
    } while (FALSE);
 
+TcpDebugMsg( "XWLAN: %3u: executed LAN startup script\n", rc);
 return rc;
 }
 
@@ -703,11 +714,9 @@ APIRET WLanIpApiInitialize( VOID)
          APIRET         rc = NO_ERROR;
          ULONG          i;
          USHORT         usFlags;
-         BOOL           fDebugShowCommands = FALSE;
 
 do
    {
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
 
    // loop through all interfaces and complete configurations
    for (i = 0; ((i < 10) && (rc == NO_ERROR)); i++)
@@ -733,23 +742,19 @@ do
                                   TcpCfgGetItemNum( DUMMY_ADDRESS),
                                   TcpCfgGetItemNum( DUMMY_NETMASK),
                                   0, 0);
-         if (fDebugShowCommands)
-            printf( "XWLAN: %3u: config lan%u to %s netmask %s\n",
-                    rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
+         TcpDebugMsg( "XWLAN: %3u: config lan%u to %s netmask %s\n",
+                      rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
 
          rc = TcpCfgDeleteInterface( i);
-         if (fDebugShowCommands)
-            printf( "XWLAN: %3u: delete lan%u\n", rc, i);
+         TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, i);
 
+         rc = NO_ERROR;
          }
       }
 
    } while (FALSE);
 
-// cleanup
-DosExitCritSec();
 return rc;
-
 }
 
 // --------------------------------------------------------------------------

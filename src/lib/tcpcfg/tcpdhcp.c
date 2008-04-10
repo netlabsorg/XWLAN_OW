@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.2 2008-04-10 21:56:13 cla Exp $
+* $Id: tcpdhcp.c,v 1.3 2008-04-10 23:28:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,16 +66,12 @@ static APIRET _killProcess( PSZ pszExeName, ULONG ulLoopWait)
          ULONG          ulIndex = 0;
          HPROCSTAT      hp = NULLHANDLE;
          PROCESSINFO    pi;
-         BOOL           fDebugShowCommands = FALSE;
-
 do
    {
    // check parms
    if ((!pszExeName)  ||
        (!*pszExeName))
       break;
-
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
 
    rc = WtkInitializeProcessStatus( &hp, 0);
    if (rc == NO_ERROR)
@@ -84,8 +80,7 @@ do
       while (WtkQueryProcess( hp, pszExeName, ulIndex, &pi) == NO_ERROR)
          {
          rc = DosKillProcess( DKP_PROCESS, pi.pid);
-         if (fDebugShowCommands)
-            printf( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
+         TcpDebugMsg( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
          ulIndex++;
          }
       rc = NO_ERROR;
@@ -115,8 +110,6 @@ static APIRET _execute( ULONG ulSessionType, ULONG ulProgType,
          APIRET         rc = NO_ERROR;
          CHAR           szOrgCommand[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH];
-
-         BOOL           fDebugShowCommands = FALSE;
 
 do
    {
@@ -196,13 +189,10 @@ do
 
       } // switch (ulSessionType)
 
-
-   // check if we need debug output
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
-   if (fDebugShowCommands)
-      printf( "XWLAN: %3u%c %s\n", rc,
-              (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':', 
-              szOrgCommand);
+   // provide message
+   TcpDebugMsg( "XWLAN: %3u%c %s\n", rc,
+                (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':', 
+                szOrgCommand);
 
    // wait some time for PM calls
    if (ulProgType == EXECUTE_PMTYPE_PM)
@@ -303,7 +293,7 @@ do
 
    // delete interface just in case a LLA address is set
    rc = TcpCfgDeleteInterface( ulInterface);
-   printf( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+   TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
 
    // request DHCP lease - must be executed in separate session
    _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
@@ -342,12 +332,12 @@ do
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
       {
       rc = TcpCfgDeleteInterface( ulInterface);
-      printf( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+      TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   printf( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
 
    // set LLA address
    if (fSetLLAAddress)

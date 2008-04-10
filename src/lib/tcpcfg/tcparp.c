@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.7 2008-04-09 19:55:03 cla Exp $
+* $Id: tcparp.c,v 1.8 2008-04-10 23:28:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,8 +77,7 @@ do
    rc = ioctl( usSocket,  SIOSTATCNTAT, (PSZ)&ulArpCount, sizeof( ulArpCount));
    if (rc != 0)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
@@ -100,8 +99,7 @@ do
    rc = ioctl( usSocket, SIOSTATARP, (PSZ)pat, ulSize);
    if (rc != 0)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
@@ -121,8 +119,7 @@ do
       rc = ioctl( usSocket, SIOCDARP, (PSZ)&ar, sizeof( ar));
       if (rc != 0)
          {
-         rc = sock_errno();
-         psock_errno( NULL);
+         rc = SOCKETERROR();
          break;
          }
 

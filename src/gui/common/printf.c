@@ -1,4 +1,4 @@
-/* $Id: printf.c,v 1.1 2004-06-21 20:39:23 warped Exp $ */
+/* $Id: printf.c,v 1.2 2008-04-10 23:28:10 cla Exp $ */
 
 /* ----------------------------------------------------------------- */
 /* PRINTF: diverts PRINTF calls to an OS/2 Named Queue               */
@@ -133,6 +133,19 @@ static int printf_(struct perthread *);
 /* arguments.                                                        */
 /* ----------------------------------------------------------------- */
 int printf(const unsigned char *f, ...)
+{
+   int rc;
+   va_list argptr;                /* -> variable argument list */
+   va_start(argptr, f);           /* get pointer to argument list */
+   rc = vprintf(f, argptr);
+   va_end(argptr);                /* done with variable arguments */
+   return rc;
+}
+
+/* ----------------------------------------------------------------- */
+/* The "vprintf" function.                                           */
+/* ----------------------------------------------------------------- */
+int vprintf(const char *f, va_list argptr)
   {
   TIB    *ptib;                    /* process/thread id structures */
   PIB    *ppib;                    /* .. */
@@ -172,11 +185,8 @@ int printf(const unsigned char *f, ...)
     UCHAR buffer[PRINTFMAXLEN+1];  /* formatting area */
     LONG  i, newind;               /* work */
     UCHAR ch;                      /* .. */
-    va_list argptr;                /* -> variable argument list */
 
-    va_start(argptr, f);           /* get pointer to argument list */
     count=vsprintf(buffer, f, argptr);
-    va_end(argptr);                /* done with variable arguments */
 
     if (count<0) return count-1000;/* bad start */
 

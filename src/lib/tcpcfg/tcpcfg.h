@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.h,v 1.4 2008-04-10 22:28:50 cla Exp $
+* $Id: tcpcfg.h,v 1.5 2008-04-10 23:28:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -29,6 +29,7 @@
 #include <tcpif.h>
 #include <tcparp.h>
 #include <tcpdhcp.h>
+#include <tcpdebug.h>
 
 #include <macros.h>
 

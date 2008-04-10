@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.5 2008-04-03 21:22:01 cla Exp $
+* $Id: tcpif.c,v 1.6 2008-04-10 23:28:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -90,49 +90,6 @@ return bResult;
 
 // --------------------------------------------------------------------------
 
-static VOID _dumpRouteEntry( PRTENTRY prte, PSZ pszAction, BOOL fShowInterface)
-{
-         BOOL           fDebugShowCommands = FALSE;
-         PSZ            pszInterface;
-         ULONG          ulItem;
-         PSOCKADDR_IN   psa_in;
-         CHAR           szDest[ 32];
-         CHAR           szGateway[ 32];
-do
-   {
-   // check if we need debug output
-   READINITVALUE( "Debug_TcpConfigCommands", fDebugShowCommands);
-   if (!fDebugShowCommands)
-      break;
-
-   // check parm
-   if (!prte)
-      break;
-
-   pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
-
-   psa_in = (PSOCKADDR_IN) &prte->rt_dst;
-   ulItem = psa_in->sin_addr.s_addr;
-   strcpy( szDest, TcpCfgGetItemLabel( ulItem));
-   if (!ulItem)
-      strcpy( szDest, "default");
-
-   psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
-   ulItem = psa_in->sin_addr.s_addr;
-   strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
-
-   printf( "XWLAN: %2u: %10s %-20s %-20s %s\n",
-           NO_ERROR,
-           (pszAction) ? pszAction : "",
-           szDest, szGateway, pszInterface);
-
-   } while (FALSE);
-
-return;
-}
-
-// --------------------------------------------------------------------------
-
 ULONG TcpCfgGetInterfaceConfigItem( ULONG ulInterface, ULONG ulRequestCode)
 {
          ULONG          ulItem = 0;
@@ -171,8 +128,7 @@ do
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
    if (rc == -1)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
@@ -291,8 +247,7 @@ do
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
    if (rc == -1)
       {
-      rc = sock_errno();
-      psock_errno( NULL);
+      rc = SOCKETERROR();
       break;
       }
 
