@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.6 2008-04-10 23:28:11 cla Exp $
+* $Id: tcpif.c,v 1.7 2008-04-11 00:17:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -268,25 +268,25 @@ do
    {
    // perform configuration
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS , ulAddress);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_NETMASK, ulNetmask);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_METRIC, ulMetric);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    // set flags accordingly
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_UPRUNNING);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    // set MTU
    if ((!ulMtu) || (ulMtu > 1500))
       ulMtu = 1500;
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_MTU, ulMtu);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    } while (FALSE);
@@ -304,12 +304,12 @@ do
    {
    // delete interface
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_DELETE, 0);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    // set flags accordingly
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS, TCPCFG_IFFLAGS_DELETED);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    } while (FALSE);
@@ -402,7 +402,7 @@ do
    rc = TcpCfgSetInterface( ulInterface,
                             TcpCfgGetItemNum( szIpAddress),
                             -1, 0, 0);
-   if (rc = NO_ERROR)
+   if (rc == NO_ERROR)
       break;
 
    // done
