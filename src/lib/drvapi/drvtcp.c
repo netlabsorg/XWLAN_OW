@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.75 2008-04-10 23:28:10 cla Exp $
+* $Id: drvtcp.c,v 1.76 2008-04-11 00:16:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -232,8 +232,11 @@ do
    // delete allroutes and the default route for that interface
    if (fDeleteDefaultRoute)
       {
-      TcpCfgDeleteDefaultRoute();
-      TcpCfgDeleteInterfaceRoutes( ulInterface);
+      rc = TcpCfgDeleteDefaultRoute();
+      TcpDebugMsg( "XWLAN: %3u: delete default route\n", rc);
+      rc = TcpCfgDeleteInterfaceRoutes( ulInterface);
+      TcpDebugMsg( "XWLAN: %3u: delete interface routes for lan%u \n", rc, ulInterface);
+      rc = NO_ERROR;
       }
 
    // delete interface
