@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003-2008
 #
-# $Id: makefile,v 1.4 2008-04-10 23:28:10 cla Exp $
+# $Id: makefile,v 1.5 2008-04-11 19:00:33 cla Exp $
 #
 # ===========================================================================
 #
@@ -24,12 +24,14 @@
 MT=1
 STEM=tcpcfg
 OBJS=$(BINDIR)\$(STEM).obj \
+$(BINDIR)\tcparp.obj \
+$(BINDIR)\tcpdebug.obj \
+$(BINDIR)\tcpdhcp.obj \
+$(BINDIR)\tcpdns.obj \
+$(BINDIR)\tcphosts.obj \
 $(BINDIR)\tcpif.obj \
 $(BINDIR)\tcplabel.obj \
 $(BINDIR)\tcproute.obj \
-$(BINDIR)\tcparp.obj \
-$(BINDIR)\tcpdhcp.obj \
-$(BINDIR)\tcpdebug.obj \
 
 # include main definitions
 BASEDIR=..\..\..

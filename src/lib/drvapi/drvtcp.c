@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.76 2008-04-11 00:16:56 cla Exp $
+* $Id: drvtcp.c,v 1.77 2008-04-11 19:00:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,56 +47,6 @@
 #define INCL_WTK
 #include <wtk.h>
 
-// --------------------------------------------------------------------------
-
-static APIRET _getTcpIpConfigFile( PSZ pszFileName, PSZ pszBuffer, ULONG ulBuflen)
-{
-         APIRET         rc = NO_ERROR;
-
-         PSZ            pszEnvEtc = getenv( "ETC");
-         CHAR           szFile[ _MAX_PATH];
-
-do
-   {
-   if (!pszBuffer)
-      {
-      rc = ERROR_INVALID_PARAMETER;
-      break;
-      }
-
-   if (!pszEnvEtc)
-      {
-      rc = ERROR_ENVVAR_NOT_FOUND;
-      break;
-      }
-
-   // assemble filename
-   sprintf( szFile, "%s\\%s", pszEnvEtc, pszFileName);
-
-   // check buffer
-   if (strlen( szFile) + 1 > ulBuflen)
-      {
-      rc = ERROR_BUFFER_OVERFLOW;
-      break;
-      }
-
-   // hand over result
-   strcpy( pszBuffer, szFile);
-
-   } while (FALSE);
-
-return rc;
-}
-
-static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
-{
-return _getTcpIpConfigFile( "resolv2", pszBuffer, ulBuflen);
-}
-
-static APIRET _getHostsFile( PSZ pszBuffer, ULONG ulBuflen)
-{
-return _getTcpIpConfigFile( "hosts", pszBuffer, ulBuflen);
-}
 
 // ==========================================================================
 
@@ -112,8 +62,6 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          ULONG          ulMTUSize;
          UCHAR          uchFirstByte;
 
-         CHAR           szResolvFile[ _MAX_PATH];
-         CHAR           szResolvData[ 128];
 
 FUNCENTER;
 
@@ -186,23 +134,7 @@ do
    // configure naming service
    if (ptcd->fCfgNameserver)
       {
-      // get filename
-      rc = _getResolvFile( szResolvFile, sizeof( szResolvFile));
-      if (rc != NO_ERROR)
-         break;
-
-      // assemble data
-      sprintf( szResolvData,
-               "domain %s\r\n"
-               "nameserver %s\r\n",
-               ptcd->szDomainName,
-               TcpCfgGetItemLabel( ptcd->ulNameserverAddress));
-
-      // delete file first - ignore errors
-      WtkDeleteFile( szResolvFile);
-
-      // write file
-      rc = WtkWriteFile( szResolvFile, szResolvData, strlen( szResolvData), FALSE);
+      rc = TcpCfgSetDNS( ptcd->szDomainName, ptcd->ulNameserverAddress, 0, 0);
       if (rc != NO_ERROR)
          break;
       }
@@ -774,20 +706,6 @@ APIRET WLanSetGatewayName( PSZ pszName)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szDefaultGateway[ 64];
-         CHAR           szHostsFile[ _MAX_PATH];
-
-         PSZ            pszHostList = NULL;
-         ULONG          ulHostListLen;
-         PSZ            pszNewHostList = NULL;
-         ULONG          ulNewHostListLen;
-
-         PSZ            pszLine;
-         PSZ            pszEol;
-         PSZ            pszTarget;
-         PSZ            pszLabel;
-         PSZ            pszHostname;
-         CHAR           chBefore;
-         CHAR           chAfter;
 
 do
    {
@@ -804,108 +722,11 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // get hosts file
-   rc = _getHostsFile( szHostsFile, sizeof( szHostsFile));
-   if (rc != NO_ERROR)
-      break;
-
-   // read file contents
-   rc = WtkReadFile( szHostsFile, &pszHostList, &ulHostListLen);
-   if (rc != NO_ERROR)
-      break;
-
-   // take out all CRs
-   pszLine = strchr( pszHostList, '\r');
-   while (pszLine)
-      {
-      strcpy( pszLine, pszLine + 1);
-      pszLine = strchr( pszHostList, '\r');
-      }
-
-   // get memory for new list
-   ulNewHostListLen = ulHostListLen + 64;
-   pszNewHostList = malloc( ulNewHostListLen);
-   if (!ulNewHostListLen)
-      {
-      rc = ERROR_NOT_ENOUGH_MEMORY;
-      break;
-      }
-   memset( pszNewHostList, 0, ulNewHostListLen);
-
-   // loop all entries
-   pszLine   = pszHostList;
-   pszEol    = strchr( pszLine, '\n');
-   *pszEol   = 0;
-   pszTarget = pszNewHostList;
-   while (pszLine)
-      {
-      do
-         {
-         // find label
-         pszLabel = strstr( pszLine, szDefaultGateway);
-         if (pszLabel)
-            {
-            // check trailing char
-            // - must not be zero and must be whitespace
-            chAfter = *(pszLabel + strlen( szDefaultGateway));
-            if ((chAfter) && (isspace( chAfter)))
-               {
-               // ignore original line
-               pszLine = NULL;
-               break;
-               }
-            }
-
-         // find name
-         pszHostname = strstr( pszLine, pszName);
-         if (pszHostname)
-            {
-            // check leading and trailing char
-            // - leading char must be whitespace
-            // - trailing char must either be zero or whitespace
-            chBefore = *(pszHostname - 1);
-            chAfter = *(pszHostname + strlen( pszName));
-            if ((isspace( chBefore)) &&
-                ((!chAfter) || (isspace( chAfter))))
-               {
-               // ignore original line
-               pszLine = NULL;
-               break;
-               }
-            }
-
-
-         } while (FALSE);
-
-      // copy over line if not ignored
-      if (pszLine)
-         sprintf( pszTarget, "%s\r\n", pszLine);
-
-      // adjust ptr
-      pszTarget += strlen( pszTarget);
-
-      // next line
-      pszLine = pszEol + 1;
-      if (*pszLine)
-         {
-         pszEol  = strchr( pszLine, '\n');
-         *pszEol = 0;
-         }
-      else
-         break;
-      }
-
-   // add the line for our host
-   sprintf( pszTarget, "%s %s\r\n", szDefaultGateway, pszName);
-
-   // overwrite the host file
-   rc = WtkWriteFile( szHostsFile, pszNewHostList, strlen( pszNewHostList), FALSE);
+   // add to hosts list
+   rc = TcpCfgAddHost( pszName, TcpCfgGetItemNum( szDefaultGateway));
 
    } while (FALSE);
 
-// cleanup
-if (pszHostList) free( pszHostList);
-if (pszNewHostList) free( pszNewHostList);
 return rc;
 }
   
