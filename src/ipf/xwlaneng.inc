@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.184 2008-01-13 00:39:57 cla Exp $
+.. $Id: xwlaneng.inc,v 1.185 2008-04-12 18:42:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1813,11 +1813,17 @@ will switch between cabled and wireless interface.
 .include history.eng
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*New:*_
+.ul
+- modified code to not check for a TCP/IP address range conflict,
+  while the TCP/IP interface of the Wireless LAN device is set to
+  a LLA compliant address (169.254/16)
+
 .. ----------------------------------------
 .3 Version 3.10
 .. ----------------------------------------

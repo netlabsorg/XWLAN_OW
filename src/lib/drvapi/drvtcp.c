@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.78 2008-04-12 00:32:42 cla Exp $
+* $Id: drvtcp.c,v 1.79 2008-04-12 18:42:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -548,6 +548,10 @@ do
 
    // don't check for an inactive address
    if (!ulNetAddress)
+      break;
+
+   // don't check if it is an LLA address
+   if (TcpCfgIsLLAAddressSet( ulNetAddress))
       break;
 
    // now compare with all other interfaces

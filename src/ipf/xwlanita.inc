@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.23 2008-01-18 18:03:07 cla Exp $
+.. $Id: xwlanita.inc,v 1.24 2008-04-12 18:42:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1818,11 +1818,17 @@ Una volta eseguita questa modifica, baster… un doppio clic sull'elemento XCenter
 .include history.ita
 .. ################
 
-.... ----------------------------------------
-...3 Versioni non rilasciate
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Versioni non rilasciate
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+.ul
+.. ### TODO (remove this comment line after translation)
+- modified code to not check for a TCP/IP address range conflict,
+  while the TCP/IP interface of the Wireless LAN device is set to
+  a LLA compliant address (169.254/16)
+
 .. ----------------------------------------
 .3 Versione 3.10
 .. ----------------------------------------

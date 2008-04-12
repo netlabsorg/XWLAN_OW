@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.12 2008-01-18 18:03:07 cla Exp $
+.. $Id: xwlannld.inc,v 1.13 2008-04-12 18:42:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1813,11 +1813,18 @@ om te schakelen tussen bedrade en draadloze interfaces.
 .include history.nld
 .. ################
 
-.... ----------------------------------------
-...3 Unreleased version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unreleased version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Nieuw:*_
+.ul
+.. ### TODO (remove this comment line after translation)
+- modified code to not check for a TCP/IP address range conflict,
+  while the TCP/IP interface of the Wireless LAN device is set to
+  a LLA compliant address (169.254/16)
+
 .. ----------------------------------------
 .3 Versie 3.10
 .. ----------------------------------------

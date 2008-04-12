@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.56 2008-01-18 18:03:07 cla Exp $
+.. $Id: xwlansve.inc,v 1.57 2008-04-12 18:42:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1814,11 +1814,18 @@ att v„xla mellan kabel och wireless interface.
 .include history.sve
 .. ################
 
-.... ----------------------------------------
-...3 Outgiven version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Outgiven version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Nytt:*_
+.ul
+.. ### TODO (remove this comment line after translation)
+- modified code to not check for a TCP/IP address range conflict,
+  while the TCP/IP interface of the Wireless LAN device is set to
+  a LLA compliant address (169.254/16)
+
 .. ----------------------------------------
 .3 Version 3.10
 .. ----------------------------------------

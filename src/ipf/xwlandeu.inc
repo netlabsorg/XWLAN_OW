@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.176 2008-01-13 00:39:57 cla Exp $
+.. $Id: xwlandeu.inc,v 1.177 2008-04-12 18:42:55 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1898,11 +1898,17 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
 .include history.deu
 .. ################
 
-.... ----------------------------------------
-...3 Unverîffentlichte Version
-.... ----------------------------------------
-...an IDPNL_REVISION_UNRELEASED
-...
+.. ----------------------------------------
+.3 Unverîffentlichte Version
+.. ----------------------------------------
+.an IDPNL_REVISION_UNRELEASED
+.
+_*Neu:*_
+.ul
+- die PrÅfung auf Konflikte zwischen TCP/IP-Adressbereichen werden nicht mehr
+  durchgefÅhrt, solange die TCP/IP-Schnittstelle des kabellosen Netzwerkadapters
+  auf eine LLA-Adresse (169.254/16) konfiguriert ist.
+
 .. ----------------------------------------
 .3 Version 3.10
 .. ----------------------------------------
