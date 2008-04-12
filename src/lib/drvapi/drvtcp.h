@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.23 2008-04-12 00:32:43 cla Exp $
+* $Id: drvtcp.h,v 1.24 2008-04-12 00:35:00 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,9 +60,6 @@ typedef struct _TCPCFGDATA {
 #define WLAN_MTUSIZE_MIN 128
 #define WLAN_MTUSIZE_MAX 1500
 #define WLAN_MTUSIZE_DSL 1492
-
-/* value for WLanIsDefaultRouteSet, parameter ulInterface */
-#define WLAN_IPINTERFACE_ANY ((ULONG) -1)
 
 /* prototypes */
 APIRET WLanIpApiInitialize( VOID);
