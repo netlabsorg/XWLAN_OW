@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdns.c,v 1.1 2008-04-11 19:00:33 cla Exp $
+* $Id: tcpdns.c,v 1.2 2008-04-12 00:20:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,11 +44,6 @@
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
-static APIRET _getResolvFile( PSZ pszBuffer, ULONG ulBuflen)
-{
-return _getTcpIpConfigFile( "resolv2", pszBuffer, ulBuflen);
-}
-
 // --------------------------------------------------------------------------
 
 // all parms except ulDNS1 are optional (so ulDNS1 must be > 0)
@@ -73,7 +68,7 @@ do
       pszDomainName = "";
 
    // get filename
-   rc = _getResolvFile( szResolvFile, sizeof( szResolvFile));
+   rc = _getTcpIpConfigFile( TCPCFG_CONFIG_RESOLV2, szResolvFile, sizeof( szResolvFile));
    if (rc != NO_ERROR)
       break;
 

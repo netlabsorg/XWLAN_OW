@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.8 2008-04-11 19:00:33 cla Exp $
+* $Id: tcpcfg.ih,v 1.9 2008-04-12 00:20:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,7 +77,10 @@ APIRET _getSocketError( VOID);
 #define CLOSESOCKET(s) _libCloseSocket(s)
 #define SOCKETERROR()  _getSocketError()
 
-APIRET _getTcpIpConfigFile( PSZ pszFileName, PSZ pszBuffer, ULONG ulBuflen);
+APIRET _getTcpIpConfigFile( ULONG ulConfigFileType, PSZ pszBuffer, ULONG ulBuflen);
+#define TCPCFG_CONFIG_SETUP    0
+#define TCPCFG_CONFIG_RESOLV2  1
+#define TCPCFG_CONFIG_HOSTS    2
 
 #endif // TCPCFG_IH
 

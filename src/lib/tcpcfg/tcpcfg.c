@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.6 2008-04-11 19:00:33 cla Exp $
+* $Id: tcpcfg.c,v 1.7 2008-04-12 00:20:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -80,29 +80,52 @@ return sock_errno();
 
 // --------------------------------------------------------------------------
 
-APIRET _getTcpIpConfigFile( PSZ pszFileName, PSZ pszBuffer, ULONG ulBuflen)
+APIRET _getTcpIpConfigFile( ULONG ulConfigFileType, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
+static   PSZ            pszExecutable = "DHCPCD.EXE";
 
          PSZ            pszEnvEtc = getenv( "ETC");
          CHAR           szFile[ _MAX_PATH];
 
 do
    {
-   if (!pszBuffer)
+   // check parms
+   if ((!pszBuffer) ||
+       (!ulBuflen))
       {
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
-
-   if (!pszEnvEtc)
+   switch (ulConfigFileType)
       {
-      rc = ERROR_ENVVAR_NOT_FOUND;
-      break;
-      }
+      case TCPCFG_CONFIG_SETUP:
+         // check for location of MPTS
+         rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
+                             "PATH",
+                             pszExecutable,
+                             szFile,
+                             sizeof( szFile));
+         if (rc != NO_ERROR)
+            break;
+         strcpy( strrchr( szFile, '\\'), "");
+         strcat( szFile , "\\setup.cmd");
+         break;
 
-   // assemble filename
-   sprintf( szFile, "%s\\%s", pszEnvEtc, pszFileName);
+      case TCPCFG_CONFIG_RESOLV2:
+         sprintf( szFile, "%s\\resolv2", pszEnvEtc);
+         break;
+
+      case TCPCFG_CONFIG_HOSTS:
+         sprintf( szFile, "%s\\hosts", pszEnvEtc);
+         break;
+
+      default:
+         rc = ERROR_INVALID_PARAMETER;
+         break;
+      }
+   if (rc != NO_ERROR)
+      break;
 
    // check buffer
    if (strlen( szFile) + 1 > ulBuflen)
@@ -118,5 +141,4 @@ do
 
 return rc;
 }
-
 

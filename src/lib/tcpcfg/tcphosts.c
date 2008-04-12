@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcphosts.c,v 1.1 2008-04-11 19:00:33 cla Exp $
+* $Id: tcphosts.c,v 1.2 2008-04-12 00:20:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -44,11 +44,6 @@
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
-static APIRET _getHostsFile( PSZ pszBuffer, ULONG ulBuflen)
-{
-return _getTcpIpConfigFile( "hosts", pszBuffer, ulBuflen);
-}
-
 // --------------------------------------------------------------------------
 
 APIRET TcpCfgAddHost( PSZ pszNewHostname, ULONG ulAddress)
@@ -58,7 +53,7 @@ APIRET TcpCfgAddHost( PSZ pszNewHostname, ULONG ulAddress)
          CHAR           szHostsFile[ _MAX_PATH];
 
          PSZ            pszHostList = NULL;
-         ULONG          ulHostListLen;
+         ULONG          ulHostListLen = 0;
          PSZ            pszNewHostList = NULL;
          ULONG          ulNewHostListLen;
 
@@ -85,22 +80,15 @@ do
    strcpy( szNewHostLabel, TcpCfgGetItemLabel( ulAddress));
 
    // get hosts file
-   rc = _getHostsFile( szHostsFile, sizeof( szHostsFile));
+   rc = _getTcpIpConfigFile( TCPCFG_CONFIG_HOSTS, szHostsFile, sizeof( szHostsFile));
    if (rc != NO_ERROR)
       break;
 
    // read file contents
    rc = WtkReadFile( szHostsFile, &pszHostList, &ulHostListLen);
-   if (rc != NO_ERROR)
+   if ((rc != NO_ERROR) &&
+       (rc != ERROR_OPEN_FAILED))
       break;
-
-   // take out all CRs
-   pszLine = strchr( pszHostList, '\r');
-   while (pszLine)
-      {
-      strcpy( pszLine, pszLine + 1);
-      pszLine = strchr( pszHostList, '\r');
-      }
 
    // get memory for new list
    ulNewHostListLen = ulHostListLen + 64;
@@ -111,68 +99,80 @@ do
       break;
       }
    memset( pszNewHostList, 0, ulNewHostListLen);
-
-   // loop all entries
-   pszLine   = pszHostList;
-   pszEol    = strchr( pszLine, '\n');
-   *pszEol   = 0;
    pszTarget = pszNewHostList;
-   while (pszLine)
+
+   // process current list
+   if (pszHostList)
       {
-      do
+      // take out all CRs
+      pszLine = strchr( pszHostList, '\r');
+      while (pszLine)
          {
-         // filter line if label of new host is contained
-         pszLabel = strstr( pszLine, szNewHostLabel);
-         if (pszLabel)
-            {
-            // check trailing char
-            // - must not be zero and must be whitespace
-            chAfter = *(pszLabel + strlen( szNewHostLabel));
-            if ((chAfter) && (isspace( chAfter)))
-               {
-               // ignore original line
-               pszLine = NULL;
-               break;
-               }
-            }
-
-         // filter line if name of new host is contained
-         pszHostname = strstr( pszLine, pszNewHostname);
-         if (pszHostname)
-            {
-            // check leading and trailing char
-            // - leading char must be whitespace
-            // - trailing char must either be zero or whitespace
-            chBefore = *(pszHostname - 1);
-            chAfter = *(pszHostname + strlen( pszNewHostname));
-            if ((isspace( chBefore)) &&
-                ((!chAfter) || (isspace( chAfter))))
-               {
-               // ignore original line
-               pszLine = NULL;
-               break;
-               }
-            }
-
-         } while (FALSE);
-
-      // copy over line if not ignored
-      if (pszLine)
-         sprintf( pszTarget, "%s\r\n", pszLine);
-
-      // adjust ptr
-      pszTarget += strlen( pszTarget);
-
-      // next line
-      pszLine = pszEol + 1;
-      if (*pszLine)
-         {
-         pszEol  = strchr( pszLine, '\n');
-         *pszEol = 0;
+         strcpy( pszLine, pszLine + 1);
+         pszLine = strchr( pszHostList, '\r');
          }
-      else
-         break;
-      }
+
+      // loop all entries
+      pszLine   = pszHostList;
+      pszEol    = strchr( pszLine, '\n');
+      *pszEol   = 0;
+      while (pszLine)
+         {
+         do
+            {
+            // filter line if label of new host is contained
+            pszLabel = strstr( pszLine, szNewHostLabel);
+            if (pszLabel)
+               {
+               // check trailing char
+               // - must not be zero and must be whitespace
+               chAfter = *(pszLabel + strlen( szNewHostLabel));
+               if ((chAfter) && (isspace( chAfter)))
+                  {
+                  // ignore original line
+                  pszLine = NULL;
+                  break;
+                  }
+               }
+   
+            // filter line if name of new host is contained
+            pszHostname = strstr( pszLine, pszNewHostname);
+            if (pszHostname)
+               {
+               // check leading and trailing char
+               // - leading char must be whitespace
+               // - trailing char must either be zero or whitespace
+               chBefore = *(pszHostname - 1);
+               chAfter = *(pszHostname + strlen( pszNewHostname));
+               if ((isspace( chBefore)) &&
+                   ((!chAfter) || (isspace( chAfter))))
+                  {
+                  // ignore original line
+                  pszLine = NULL;
+                  break;
+                  }
+               }
+   
+            } while (FALSE);
+   
+         // copy over line if not ignored
+         if (pszLine)
+            sprintf( pszTarget, "%s\r\n", pszLine);
+   
+         // adjust ptr
+         pszTarget += strlen( pszTarget);
+   
+         // next line
+         pszLine = pszEol + 1;
+         if (*pszLine)
+            {
+            pszEol  = strchr( pszLine, '\n');
+            *pszEol = 0;
+            }
+         else
+            break;
+         }
+      } // if (pszHostList)
 
    // add the line for our host
    sprintf( pszTarget, "%s %s\r\n", szNewHostLabel, pszNewHostname);
