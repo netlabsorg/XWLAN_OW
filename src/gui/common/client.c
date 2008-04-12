@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.203 2008-04-10 23:14:13 cla Exp $
+* $Id: client.c,v 1.204 2008-04-12 00:32:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -646,7 +646,7 @@ do
 
          // execute LAN setup on disconnect
          if (pcd->pd.fTCPIPExecuteSetup)
-            WLanExecuteLANSetup();
+            TcpCfgExecuteSetup();
 
          // call disconnect script only if connect script has been run
          if (!pcd->fCallStopScriptOnDisconnect)

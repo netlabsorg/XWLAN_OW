@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.22 2008-04-11 19:00:33 cla Exp $
+* $Id: drvtcp.h,v 1.23 2008-04-12 00:32:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,7 +88,6 @@ APIRET WLanGetInterfaceIpLabel( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen
 APIRET WLanGetInterfaceIpNetmask( ULONG ulInterface, PSZ pszBuffer, ULONG ulBuflen);
 
 APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface);
-APIRET WLanExecuteLANSetup( VOID);
 
 APIRET WLanSetGatewayName( PSZ pszName);
 

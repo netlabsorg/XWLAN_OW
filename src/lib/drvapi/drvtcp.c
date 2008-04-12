@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.77 2008-04-11 19:00:32 cla Exp $
+* $Id: drvtcp.c,v 1.78 2008-04-12 00:32:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -590,52 +590,6 @@ if (rc != NO_ERROR)
    {
    FUNCEXITRC;
    }
-return rc;
-}
-
-// --------------------------------------------------------------------------
-
-APIRET WLanExecuteLANSetup( VOID)
-{
-         APIRET         rc = NO_ERROR;
-
-static   PSZ            pszExecutable = "DHCPCD.EXE";
-         CHAR           szBasePath[ _MAX_PATH];
-         CHAR           szSetupFile[ _MAX_PATH];
-         CHAR           szCommand[ _MAX_PATH + 20];
-         BOOL           fDebugShowCommands;
-
-do
-   {
-
-   // check for location of MPTS and PROTOCOL.INI
-   rc = DosSearchPath( SEARCH_IGNORENETERRS | SEARCH_ENVIRONMENT,
-                       "PATH",
-                       pszExecutable,
-                       szBasePath,
-                       sizeof( szBasePath));
-   if (rc != NO_ERROR)
-      break;
-   strcpy( strrchr( szBasePath, '\\'), "");
-   sprintf( szSetupFile, "%s\\SETUP.CMD", szBasePath);
-
-   // check if it exists
-   if (!WtkFileExists( szSetupFile))
-      {
-      rc = ERROR_FILE_NOT_FOUND;
-      break;
-      }
-
-   // execute it in background
-   sprintf( szCommand, "detach %s", szSetupFile);
-   if (system( szCommand) == -1)
-      rc = _doserrno;
-   DosSleep( 100);
-
-
-   } while (FALSE);
-
-TcpDebugMsg( "XWLAN: %3u: executed LAN startup script\n", rc);
 return rc;
 }
 
