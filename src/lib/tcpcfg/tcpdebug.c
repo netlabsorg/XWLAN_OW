@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdebug.c,v 1.3 2008-04-13 20:32:05 cla Exp $
+* $Id: tcpdebug.c,v 1.4 2008-04-13 21:10:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,7 @@
 #define INCL_ERRORS
 #include <os2.h>
 
+#include <tcpcfg.h>
 #include <tcpcfg.ih>
 
 // C library headers
