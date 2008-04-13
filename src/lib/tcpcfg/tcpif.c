@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.7 2008-04-11 00:17:32 cla Exp $
+* $Id: tcpif.c,v 1.8 2008-04-13 20:41:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -393,10 +393,9 @@ do
       break;
       }
 
-   // retrieve possible LLA address
-   // assemble adress
+   // assemble address
    sprintf( szIpAddress, "169.254.%u.%u",
-           _getRandomAddressByte(), _getRandomAddressByte());
+            240 + ulInterface, _getRandomAddressByte());
 
    // set adress
    rc = TcpCfgSetInterface( ulInterface,
