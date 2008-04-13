@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.16 2006-11-14 22:10:43 cla Exp $
+* $Id: drvaccess.c,v 1.17 2008-04-13 20:32:05 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,11 +36,10 @@
 #include <wtk.h>
 
 #include <drvapi.h>
+#include <trcapi.h>
 #include <dim.h>
 
 #define __MODULE__    "XWLAN.DRVAPI"
-#define INI_APPNAME "Wireless LAN Monitor:Properties"
-#include <init.h>
 
 #define COMIPLE_DISCARD_UNUSED_DIM 1
 #define COMIPLE_PRINTF_DIMCALLS    0
@@ -113,7 +112,7 @@ typedef struct _DIM {
   PFNS           pfns;
   PFNGDM         pfngdm;
   PFNSDM         pfnsdm;
-} DIM, *PDIM;    
+} DIM, *PDIM;
 
 // internal macro
 #define LOADFUNCPTR(p)                                     \
@@ -135,7 +134,7 @@ static   ULONG          ulGlobalCapabilities = 0;
 
 // ##########################################################################
 
-static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen, 
+static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen,
                                  PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
 {
 memset( pszBuffer, 0, ulBuflen);
@@ -481,7 +480,7 @@ do
          pdim->pfnqad( NULL, &pdim->ulDriverCount);
 #endif
 
-      // check module identifier - prevent from 
+      // check module identifier - prevent from
       // loading same module twice
       pdim->ulModuleId = pdim->pfnqmi();
       for (pdimCheckId = padim; pdimCheckId < pdim; pdimCheckId++)
@@ -676,7 +675,7 @@ do
       break;
       }
 
-   // report capabilities 
+   // report capabilities
    *pulGlobalCapabilities = ulGlobalCapabilities;
    } while (FALSE);
 
@@ -902,7 +901,7 @@ APIRET WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIOND
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
-         BOOL           fDebug = FALSE;
+
 do
    {
    // get module info
@@ -919,8 +918,7 @@ do
    DIMEXITRC;
 
    // check if we need debug output
-   READINITVALUE( "Debug_ConnectionData", fDebug); 
-   if (fDebug)
+   if (TrcIsMsgTraceActive( TRCMSG_CONNECTIONDATA))
       _dumpConnectionData( __FUNCTION__, rc, pdim->szModuleBaseName, pcd, ped);
 
    } while (FALSE);

@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.1 2005-10-07 21:46:24 cla Exp $
+# $Id: makefile,v 1.2 2008-04-13 20:32:06 cla Exp $
 #
 # ===========================================================================
 #
@@ -26,11 +26,10 @@ STEM=dimtest
 # - create program
 OBJS=$(BINDIR)\$(STEM).obj
 DEF=$(STEM).def
-LIBS=$(DRVLIB)
 
 LXLITE=1
 
-LIBS=$(DRVLIB) $(COMMONLIB)
+LIBS=$(DRVLIB) $(COMMONLIB) $(TRCAPILIB)
 EXTLIBS=wpstk
 
 # include main definitions

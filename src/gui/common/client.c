@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.204 2008-04-12 00:32:42 cla Exp $
+* $Id: client.c,v 1.205 2008-04-13 20:32:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,9 +47,10 @@
 // headers of this dir
 #include <common.h>
 
-// headers of wpacli lib
+// headers of XWLAN libraries
 #include <wpactrl.h>
 #include <wpacli.h>
+#include <trcapi.h>
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
 
@@ -1503,12 +1504,8 @@ do
    // restrict to specific network type
    if (pcd->fMultipleNetworks)
       {
-               BOOL           fEnableNetworkSelection = FALSE;
-
       // check debug settings
-      READINITVALUE( "Debug_EnableNetworkSelection", fEnableNetworkSelection);
-
-      if (fEnableNetworkSelection)
+      if (TrcIsMsgTraceActive( TRCMSG_NETWORKSELECTION))
          rc = WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_NETWORKINUSE,
                                  pdTmp.cd2.ulNetworkType);
       }

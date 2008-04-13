@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.26 2008-03-30 16:25:29 cla Exp $
+* $Id: profiledlg.c,v 1.27 2008-04-13 20:32:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -33,13 +33,12 @@
 #define INCL_WTK
 #include <wtk.h>
 
-#define INI_APPNAME "Wireless LAN Monitor:Properties"
-
 // headers of this dir
 #include <common.h>
 
-// headers of drvapi lib
+// headers of XWLAN libraries
 #include <drvapi.h>
+#include <trcapi.h>
 
 #define __MODULE__ __APPNAME__ " Profile Dialog"    // macros
 #include "macros.h"
@@ -1098,8 +1097,8 @@ do
    LOADSTRING( ppdd->hmodResource, IDSTR_HELPTITLE, szHelpTitle);
    LOADSTRING( ppdd->hmodResource, IDSTR_PAGEOFPAGES, szPageOfPages);
 
-   // check debug settings
-   READINITVALUE( "Debug_EnableNetworkSelection", fEnableNetworkSelection);
+   // check debug setting
+   fEnableNetworkSelection = TrcIsMsgTraceActive( TRCMSG_NETWORKSELECTION);
 
    // prepare notebook page info
    memset( anpi, 0, sizeof( anpi));

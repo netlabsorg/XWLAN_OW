@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.15 2008-04-04 22:12:47 cla Exp $
+# $Id: project.in,v 1.16 2008-04-13 20:32:03 cla Exp $
 #
 # ===========================================================================
 #
@@ -68,7 +68,8 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dim
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\tcpcfg
-INCLUDE=$(INCLUDE);$(BASEDIR)\src\nls\common;
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\trcapi
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\nls\common
 !endif
 
 # --- define files provided by separate makefiles
@@ -80,3 +81,4 @@ DIMLIB=$(BINDIR)\dim.lib
 WPACLILIB=$(BINDIR)\wpacli.lib
 DLTCPLIB=$(BINDIR)\dltcp.lib
 TCPCFGLIB=$(BINDIR)\tcpcfg.lib
+TRCAPILIB=$(BINDIR)\trcapi.lib

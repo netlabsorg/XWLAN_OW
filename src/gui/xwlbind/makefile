@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2005-10-03 13:37:47 cla Exp $
+# $Id: makefile,v 1.3 2008-04-13 20:32:04 cla Exp $
 #
 # ===========================================================================
 #
@@ -28,7 +28,7 @@ MT=1
 OBJS=$(BINDIR)\$(STEM).obj \
 
 DEF=$(STEM).def
-LIBS=$(DRVLIB) $(COMMONLIB)
+LIBS=$(DRVLIB) $(TRCAPILIB) $(COMMONLIB)
 
 DLL=1
 PMPRINTF=1

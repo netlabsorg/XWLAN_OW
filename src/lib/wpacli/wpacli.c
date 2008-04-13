@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.28 2008-03-31 21:33:54 cla Exp $
+* $Id: wpacli.c,v 1.29 2008-04-13 20:32:06 cla Exp $
 *
 * ===========================================================================
 *
@@ -39,13 +39,11 @@
 // include own header
 #include <project.h>
 #include <drvapi.h>
+#include <trcapi.h>
 #include "wpacli.h"
 
 #define __MODULE__ "XWLAN WPACLI"
 #include <macros.h>
-
-#define INI_APPNAME "Wireless LAN Monitor:Properties"
-#include <init.h>
 
 #define TCPV40HDRS
 #define BSD_SELECT
@@ -69,7 +67,6 @@ typedef struct _WPACLIDATA {
 } WPACLIDATA, *PWPACLIDATA;
 
 static   PID            pidWpaSuplicant = 0;
-static   BOOL           fDebug = FALSE;
 
 #if 0
 #define DPRINTF_TCPTIP(p) printf p
@@ -162,9 +159,9 @@ do
    memset( pszBuffer, 0, ulBuflen);
 
    // display command
-   if (fDebug)
-      printf( "XWLAN.WPACLI: REQ: %s\n",
-              (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
+   TrcMsg( TRCMSG_WPASUPPLICANT,
+           "XWLAN.WPACLI: REQ: %s\n",
+           (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd->szCookie[ 0])
@@ -218,10 +215,10 @@ do
 
       } // for (;;)
 
-   // debug display command
-   if (fDebug)
-      printf( "XWLAN.WPACLI: REP: %s\n",
-              (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
+   // show reply
+   TrcMsg( TRCMSG_WPASUPPLICANT,
+           "XWLAN.WPACLI: REP: %s\n",
+           (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -489,15 +486,12 @@ do
    if (pwsc->ulOutputOptions & WPACLI_SUPPLICANT_STYLE_KEYS)
       strcat( szParms, " -K");
 
-   // check for debug option to make supplicant visible by default
    // NOTE: visibility controled directly by the GUI app is enabled by
    //       WpaCliShowSupplicantWindow();
-   READINITVALUE( "Debug_WPASupplicant", fDebug);
-   if (!fDebug)
+   if (!TrcIsMsgTraceActive( TRCMSG_WPASUPPLICANT))
       strcat( szParms, " -B"); // normally run supplicant in background
 
-   if (fDebug)
-      printf( "XWLAN.WPACLI: launch wpa supplicant with parms: %s\n", szParms);
+   TrcMsg( TRCMSG_WPASUPPLICANT, "XWLAN.WPACLI: launch wpa supplicant with parms: %s\n", szParms);
 
    // start session
    rc = _launchSupplicant( szTitle, szParms, &pidWpaSuplicant);
@@ -507,9 +501,9 @@ do
    DosSleep( 500);
 
    pidWpaSuplicant = _getSupplicantPid();
-   if (fDebug)
-      printf( "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n",
-              rc, pidWpaSuplicant, szParms);
+   TrcMsg( TRCMSG_WPASUPPLICANT,
+           "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n",
+           rc, pidWpaSuplicant, szParms);
 
    } while (FALSE);
 
@@ -533,8 +527,8 @@ return rc;
 #define CHECKREPLY(v)                              \
   if (stricmp( szReply,v))                         \
      {                                             \
-     if (fDebug)                                   \
-        printf( "XWLAN.WPACLI: break on error\n"); \
+     TrcMsg( TRCMSG_WPASUPPLICANT,                 \
+             "XWLAN.WPACLI: break on error\n");    \
      rc = ERROR_GEN_FAILURE;                       \
      break;                                        \
      }                                             \
@@ -542,8 +536,8 @@ return rc;
 #define CHECKREPLY2(v1,v2)                              \
   if ((stricmp( szReply,v1)) && (stricmp( szReply,v2))) \
      {                                                  \
-     if (fDebug)                                        \
-        printf( "XWLAN.WPACLI: break on error\n")     ; \
+     TrcMsg( TRCMSG_WPASUPPLICANT,                      \
+             "XWLAN.WPACLI: break on error\n");         \
      rc = ERROR_GEN_FAILURE;                            \
      break;                                             \
      }                                                  \
@@ -580,9 +574,6 @@ do
       rc = ERROR_INVALID_FUNCTION;
       break;
       }
-
-   // check if we need debug output
-   READINITVALUE( "Debug_WPASupplicant", fDebug);
 
    // determine ssid to be connected
    strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);

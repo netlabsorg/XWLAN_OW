@@ -1,0 +1,160 @@
+/****************************** Module Header *******************************
+*
+* Module Name: debugmsg.c
+*
+* Wireless LAN Monitor trace library debug message module
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: trcmsg.c,v 1.1 2008-04-13 20:32:05 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU Library General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+* This library is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+* License for more details.
+*
+****************************************************************************/
+
+#define INCL_ERRORS
+#define INCL_WIN
+#include <os2.h>
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <trcapi.h>
+#include <trcapi.ih>
+
+// structure to hold message type definitions
+typedef struct _MSGTYPE {
+  PSZ            pszKey;
+  BOOL           fShowMessage;
+  UCHAR          uchLastSec;
+} MSGTYPE, *PMSGTYPE, MSGTYPELIST[];
+
+// global data
+#define  MSGTYPE_COUNT (TRCMSG__MAX + 1)
+static   MSGTYPE        amt[ MSGTYPE_COUNT];
+
+// --------------------------------------------------------------------------
+
+static PMSGTYPE _getMessageType( ULONG ulMsgType)
+{
+         PMSGTYPE       pmtResult = NULL;
+static   BOOL           fInitialized = FALSE;
+
+do
+   {
+   // initialize
+   if (!fInitialized)
+      {
+      memset( amt, 0, sizeof( amt));
+
+      amt[ TRCMSG_TCPIPCMDS].pszKey              = "Debug_TcpConfigCommands";
+      amt[ TRCMSG_TCPIPCMDS].fShowMessage        = FALSE;
+      amt[ TRCMSG_TCPIPCMDS].uchLastSec          = -1;
+
+      amt[ TRCMSG_CONNECTIONDATA].pszKey         = "Debug_ConnectionData";
+      amt[ TRCMSG_CONNECTIONDATA].fShowMessage   = FALSE;
+      amt[ TRCMSG_CONNECTIONDATA].uchLastSec     = -1;
+
+      amt[ TRCMSG_NETWORKSELECTION].pszKey       = "Debug_EnableNetworkSelection";
+      amt[ TRCMSG_NETWORKSELECTION].fShowMessage = FALSE;
+      amt[ TRCMSG_NETWORKSELECTION].uchLastSec   = -1;
+
+      amt[ TRCMSG_WPASUPPLICANT].pszKey          = "Debug_WPASupplicant";
+      amt[ TRCMSG_WPASUPPLICANT].fShowMessage    = FALSE;
+      amt[ TRCMSG_WPASUPPLICANT].uchLastSec      = -1;
+
+      fInitialized = TRUE;
+      }
+
+   // check upper limit
+   if (ulMsgType > TRCMSG__MAX)
+      break;
+
+   // check entry - may not be empty
+   pmtResult = &amt[ ulMsgType];
+   if (!pmtResult->pszKey)
+      pmtResult = NULL;
+
+   } while (FALSE);
+
+return pmtResult;
+}
+// --------------------------------------------------------------------------
+
+VOID TrcMsg( ULONG ulMsgType, PSZ pszMessage, ...)
+{
+         va_list        arg_ptr;
+
+va_start( arg_ptr, pszMessage);
+TrcMsgV( ulMsgType, pszMessage, arg_ptr);
+va_end( arg_ptr);
+return;
+}
+
+// --------------------------------------------------------------------------
+
+VOID TrcMsgV( ULONG ulMsgType, PSZ pszMessage, va_list arg_ptr)
+{
+         APIRET         rc = NO_ERROR;
+         ULONG          i;
+         DATETIME       dt;
+         PMSGTYPE       pmt;
+
+do
+   {
+   // check parameters
+   if ((!pszMessage) ||
+       (!arg_ptr))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // determine message type
+   pmt = _getMessageType( ulMsgType);
+   if (!pmt)
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // on every new second, check if we
+   // need debug output for the message type
+   DosGetDateTime( &dt);
+   if (dt.seconds != pmt->uchLastSec)
+      {
+      READINITVALUE( pmt->pszKey, pmt->fShowMessage);
+      pmt->uchLastSec = dt.seconds;
+      }
+
+   // bail out if messages are not activated
+   if (!pmt->fShowMessage)
+      break;
+
+   // produce output
+   vprintf( pszMessage, arg_ptr);
+
+   } while (FALSE);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TrcIsMsgTraceActive( ULONG ulMsgType)
+{
+         PMSGTYPE       pmt;
+
+return (_getMessageType( ulMsgType) != NULL);
+}
+

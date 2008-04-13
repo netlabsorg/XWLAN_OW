@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.7 2006-09-24 14:09:44 cla Exp $
+# $Id: makefile,v 1.8 2008-04-13 20:32:04 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,7 +29,7 @@ DEF=$(STEM).def
 DLL=1
 DLLEXT=.dim
 LXLITE=1
-LIBS=$(DIMLIB) $(DRVLIB) $(WPACLILIB) $(DLTCPLIB) $(COMMONLIB)
+LIBS=$(DIMLIB) $(DRVLIB) $(TRCAPILIB) $(WPACLILIB) $(DLTCPLIB) $(COMMONLIB)
 EXTLIBS=wpstk
 PMPRINTF=1
 
