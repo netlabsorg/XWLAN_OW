@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.21 2008-04-10 22:00:23 cla Exp $
+* $Id: xwlprf.c,v 1.22 2008-04-13 20:36:36 cla Exp $
 *
 * ===========================================================================
 *
@@ -205,7 +205,7 @@ do
    else
       {
       rc = NO_ERROR;
-      printf( "- current TCP/IP binding information maches\n");
+      printf( "- current TCP/IP binding information matches\n");
       }
 
    } while (FALSE);
