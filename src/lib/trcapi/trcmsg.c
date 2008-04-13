@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.2 2008-04-13 21:06:58 cla Exp $
+* $Id: trcmsg.c,v 1.3 2008-04-13 21:17:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -70,7 +70,7 @@ do
    if (!pmtList)
       {
       // get memory
-      pmtList = calloc( TRCMSG__MAX, sizeof( PMSGTYPE));
+      pmtList = calloc( TRCMSG__MAX, sizeof( MSGTYPE));
       if (!pmtList)
          break;
 

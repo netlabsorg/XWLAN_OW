@@ -8,4 +8,3 @@
  SET PMDPATH=..\..\lib\dim\genprism;%PMDPATH%
  SET PMDPATH=..\..\src\xwlbind;%PMDPATH%
  SET PMDPATH=..\..\src\common;%PMDPATH%
-様様 End of File 様様
