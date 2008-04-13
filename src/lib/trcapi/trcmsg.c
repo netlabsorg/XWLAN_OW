@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.1 2008-04-13 20:32:05 cla Exp $
+* $Id: trcmsg.c,v 1.2 2008-04-13 21:06:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,8 @@
 #include <trcapi.h>
 #include <trcapi.ih>
 
+// --------------------------------------------------------------------------
+
 // structure to hold message type definitions
 typedef struct _MSGTYPE {
   PSZ            pszKey;
@@ -39,41 +41,44 @@ typedef struct _MSGTYPE {
   UCHAR          uchLastSec;
 } MSGTYPE, *PMSGTYPE, MSGTYPELIST[];
 
-// global data
-#define  MSGTYPE_COUNT (TRCMSG__MAX + 1)
-static   MSGTYPE        amt[ MSGTYPE_COUNT];
-
 // --------------------------------------------------------------------------
+
+static VOID __initEntry( PMSGTYPE pmt, ULONG ulMsgType, PSZ pszKey)
+{
+if (pmt)
+   {
+   pmt += ulMsgType;
+   pmt->pszKey       = pszKey;
+   pmt->fShowMessage = FALSE;
+   pmt->uchLastSec   = -1;
+   }
+return;
+}
+
+// - - - - - - - - - - - - - - - - - - -
+
+#define INITENTRY(t,k)  __initEntry( pmtList,t,k)
 
 static PMSGTYPE _getMessageType( ULONG ulMsgType)
 {
          PMSGTYPE       pmtResult = NULL;
-static   BOOL           fInitialized = FALSE;
+static   PMSGTYPE       pmtList = NULL;
 
 do
    {
    // initialize
-   if (!fInitialized)
+   if (!pmtList)
       {
-      memset( amt, 0, sizeof( amt));
+      // get memory
+      pmtList = calloc( TRCMSG__MAX, sizeof( PMSGTYPE));
+      if (!pmtList)
+         break;
 
-      amt[ TRCMSG_TCPIPCMDS].pszKey              = "Debug_TcpConfigCommands";
-      amt[ TRCMSG_TCPIPCMDS].fShowMessage        = FALSE;
-      amt[ TRCMSG_TCPIPCMDS].uchLastSec          = -1;
-
-      amt[ TRCMSG_CONNECTIONDATA].pszKey         = "Debug_ConnectionData";
-      amt[ TRCMSG_CONNECTIONDATA].fShowMessage   = FALSE;
-      amt[ TRCMSG_CONNECTIONDATA].uchLastSec     = -1;
-
-      amt[ TRCMSG_NETWORKSELECTION].pszKey       = "Debug_EnableNetworkSelection";
-      amt[ TRCMSG_NETWORKSELECTION].fShowMessage = FALSE;
-      amt[ TRCMSG_NETWORKSELECTION].uchLastSec   = -1;
-
-      amt[ TRCMSG_WPASUPPLICANT].pszKey          = "Debug_WPASupplicant";
-      amt[ TRCMSG_WPASUPPLICANT].fShowMessage    = FALSE;
-      amt[ TRCMSG_WPASUPPLICANT].uchLastSec      = -1;
-
-      fInitialized = TRUE;
+      // initialize table entries
+      INITENTRY( TRCMSG_TCPIPCMDS,        "Debug_TcpConfigCommands");
+      INITENTRY( TRCMSG_CONNECTIONDATA,   "Debug_ConnectionData");
+      INITENTRY( TRCMSG_NETWORKSELECTION, "Debug_EnableNetworkSelection");
+      INITENTRY( TRCMSG_WPASUPPLICANT,    "Debug_WPASupplicant");
       }
 
    // check upper limit
@@ -81,7 +86,7 @@ do
       break;
 
    // check entry - may not be empty
-   pmtResult = &amt[ ulMsgType];
+   pmtResult = pmtList + ulMsgType;
    if (!pmtResult->pszKey)
       pmtResult = NULL;
 
@@ -89,6 +94,7 @@ do
 
 return pmtResult;
 }
+
 // --------------------------------------------------------------------------
 
 VOID TrcMsg( ULONG ulMsgType, PSZ pszMessage, ...)
