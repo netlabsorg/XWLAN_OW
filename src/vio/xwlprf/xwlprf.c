@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.22 2008-04-13 20:36:36 cla Exp $
+* $Id: xwlprf.c,v 1.23 2008-04-13 20:38:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -710,7 +710,7 @@ do
               "  /List          - list available profiles\n"
               "  /Query         - query current profile\n"
               "  /CheckBindings - check TCP/IP binding information for GenPrism style drivers\n"
-              "                   (ignored when such drivers are not used on this system\n"
+              "                   (ignored when such drivers are not used on this system)\n"
               "  /Verbose       - display output in verbose mode\n"
               "  /Trigger       - trigger WAN connection by a DNS request\n"
               "  /KillSup       - kill all WPA supplicant instances\n"
