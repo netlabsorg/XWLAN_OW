@@ -1,0 +1,48 @@
+# ***************************** Module Header *******************************
+#
+# Module Name: config_llaecs.in
+#
+# Wireless LAN Monitor global makefile configuration file
+#
+# Copyright (c) WLan Project 2003
+#
+# $Id: config_llaecs.in,v 1.1 2008-04-16 23:14:27 cla Exp $
+#
+# ===========================================================================
+#
+# This file is part of the WLan Project and is free software.  You can
+# redistribute it and/or modify it under the terms of the GNU Library General
+# Public License as published by the Free Software Foundation, in version 2
+# as it comes in the "COPYING.LIB" file of the WLan Project CVS tree.
+# This library is distributed in the hope that it will be useful, but WITHOUT
+# ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+# FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Library General Public
+# License for more details.
+#
+# ***************************************************************************
+
+# --- version information
+VERSION_MAJOR=1
+VERSION_MINOR=00
+VERSIONLIT=V1.00
+REVISION=0
+BUILD=1000
+PATCH=0
+YEARS=2007-2008
+VENDOR=NETLABS
+
+# --- other program related definitions
+FILESTEM=llaecs
+PROGSTEM=LLAECS
+PROGNAME=LLAECS
+AUTHOR=Christian Langanke
+HOMEPAGE=http://wlan.netlabs.org
+
+# --- translate some symbols to other names, being used in some C source
+__PROGNAME__=$(PROGNAME)
+__PROGSTEM__=$(PROGSTEM)
+__VERSION__=$(VERSIONLIT)
+__AUTHORS__=$(AUTHOR)
+__VENDOR__=$(VENDOR)
+__YEARS__=$(YEARS)
+
