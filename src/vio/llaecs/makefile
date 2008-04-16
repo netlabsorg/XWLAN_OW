@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2008
 #
-# $Id: makefile,v 1.1 2008-04-16 21:45:21 cla Exp $
+# $Id: makefile,v 1.2 2008-04-16 23:17:47 cla Exp $
 #
 # ===========================================================================
 #
@@ -101,7 +101,7 @@ dep:
 
 
 # --- create executable
-$(BINDIR)\$(STEM).exe: $(LIBS) $(OBJS) $(DEF) $(PMPRINTF) $(COMMONLIB)
+$(BINDIR)\$(STEM).exe:  $(LLAECS_CFGHEADER) $(LLAECS_CFGCMD) $(COMMONLIB) $(LIBS) $(OBJS) $(DEF)
 
 # --- create def file - we can't use a precreated one as the version info would be overwritten
 $(DEF): 

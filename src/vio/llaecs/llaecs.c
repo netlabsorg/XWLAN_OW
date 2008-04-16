@@ -2,11 +2,11 @@
 *
 * Module Name: llaecs.c
 *
-; Wireless LAN Monitor LLA Address Initialization Utility 
+* Wireless LAN Monitor LLA Address Initialization Utility
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.1 2008-04-16 21:45:21 cla Exp $
+* $Id: llaecs.c,v 1.2 2008-04-16 23:17:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -30,12 +30,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <project.h>
+#include <config_llaecs.h>
 #include <tcpcfg.h>
 
-static   PSZ            pszHelpText = 
+static   PSZ            pszHelpText =
 
-              "\n" LLAECS_PROGNAME " " LLAECS_VERSIONLIT " - " LLAECS_VENDOR " " LLAECS_YEARS "\n\n"
+              "\n" __PROGNAME__ " " __VERSION__ " - " __VENDOR__ " " __YEARS__ "\n\n"
               "  Syntax: llaecs <lan_interface> [/Verbose] [/Reset] [?/|/Help]\n"
               "\n"
               "     <lan_interface>   - interface to act on (Default: act on all interfaces)\n"
@@ -124,7 +124,7 @@ do
                strcpy( szIpLabel, TcpCfgGetInterfaceConfigItemLabel( i, TCPCFG_IF_ITEM_ADDRESS));
             else
                strcpy( szIpLabel, "<unconfigured>");
-      
+
             // display address, mark all LLA addresses with '>'
             printf("lan%u %c %s\n", i, (fAddressChanged) ? '>' : ':', szIpLabel);
 
