@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config_llaecs.in,v 1.2 2008-04-16 23:21:05 cla Exp $
+# $Id: config_llaecs.in,v 1.3 2008-04-16 23:27:28 cla Exp $
 #
 # ===========================================================================
 #
@@ -35,7 +35,7 @@ VENDOR=NETLABS
 FILESTEM=llaec
 PROGSTEM=LLAECS
 PROGNAME=LLAECS
-AUTHOR=Christian Langanke
+AUTHOR=Christian Langanke, netlabs.org
 HOMEPAGE=http://wlan.netlabs.org
 
 # --- translate some symbols to other names, being used in some C source
