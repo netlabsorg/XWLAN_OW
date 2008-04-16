@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.35 2008-01-26 17:12:06 cla Exp $
+: $Id: setdef.cmd,v 1.36 2008-04-16 21:13:08 cla Exp $
 :
 : ===========================================================================
 :
@@ -52,8 +52,8 @@
 : NETLABS:3.00.025 - 20061024 V3.00 genmac300_025.zip (genmac.dim)
 :                                   Hermann Ulrichskoetter - ulrichsk@gmx.de
 : NETLABS:3.00.026 - 20061112 V3.00 Release
-: NETLABS:3.10.027 - 20071224 V3.10 V2.10 RC1 release
-: NETLABS:3.10.028 - 20080126 V3.10 V2.10 GA release
+: NETLABS:3.10.027 - 20071224 V3.10 V3.10 RC1 release
+: NETLABS:3.10.028 - 20080126 V3.10 V3.10 GA release
 
  checkdef.cmd NETLABS:3.10.028 S %TOOLENV_PRJDIR%\work\src
 
