@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.18 2008-04-16 21:43:06 cla Exp $
+# $Id: makefile,v 1.19 2008-04-16 23:15:36 cla Exp $
 #
 # ===========================================================================
 #
@@ -39,6 +39,7 @@ LIBMODULELIST=lib\trcapi lib\tcpcfg lib\drvapi lib\wpacli lib\dltcp gui\common
 GUIMODULELIST=gui\xwlan gui\wlanstat gui\xwlbind
 VIOMODULELIST=vio\dimtest vio\xwlprf
 DOCMODULELIST=ipf
+LLAECSODULELIST=gui\common vio\llaecs
 
 INSTALLMODULELIST=$(GUIMODULELIST) $(DOCMODULELIST)
 
@@ -113,6 +114,12 @@ rellib: doc
 levelgui: reldim
   @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=LEVEL
 
+llaecs:
+  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+
+relllaecs:
+  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+
 doc:
   @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
 
@@ -142,5 +149,5 @@ nls: $(CFGCMD) $(CFGHEADER)
   @echo Done.
 !endif
 
-cfg: $(CFGHEADER) $(CFGCMD) $(CFGDIZ)
+cfg: $(CFGHEADER) $(CFGCMD) $(CFGDIZ) $(LLAECS_CFGHEADER) $(LLAECS_CFGCMD)
 
