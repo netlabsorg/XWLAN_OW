@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.2 2008-04-16 23:17:47 cla Exp $
+* $Id: llaecs.c,v 1.3 2008-04-16 23:25:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,9 +36,8 @@
 static   PSZ            pszHelpText =
 
               "\n" __PROGNAME__ " " __VERSION__ " - " __VENDOR__ " " __YEARS__ "\n\n"
-              "  Syntax: llaecs <lan_interface> [/Verbose] [/Reset] [?/|/Help]\n"
+              "  Syntax: llaecs [/Verbose] [/Reset] [?/|/Help]\n"
               "\n"
-              "     <lan_interface>   - interface to act on (Default: act on all interfaces)\n"
               "     /V[erbose]        - display addresses\n"
               "     /R[eset]          - remove LLA addresses where set\n"
               "     /? or /H[elp]     - display this help\n";
