@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config.in,v 1.5 2008-01-26 23:01:09 cla Exp $
+# $Id: config.in,v 1.6 2008-04-16 21:45:20 cla Exp $
 #
 # ===========================================================================
 #
@@ -36,6 +36,20 @@ PROGNAME=Wireless LAN Monitor
 AUTHOR=Christian Langanke
 PROJECT=Netlabs WLan Project
 HOMEPAGE=http://wlan.netlabs.org
+
+# --- LLAECS program related definitions
+LLAECS_VERSION_MAJOR=1
+LLAECS_VERSION_MINOR=00
+LLAECS_VERSIONLIT=V1.00
+LLAECS_REVISION=0
+LLAECS_PATCH=0
+LLAECS_BUILD=1000
+LLAECS_YEARS=2007-2008
+LLAECS_FILESTEM=llaecs
+LLAECS_PROGSTEM=LLAECS
+LLAECS_PROGNAME=LLAECS
+LLAECS_VENDOR=netlabs.org
+LLAECS_BLDLEVEL=NETLABS:$(LLAECS_VERSION_MAJOR).$(LLAECS_VERSION_MINOR).$(LLAECS_BUILD)
 
 # --- define supported languages other than english
 NLSSUPPORTED=deu sve ita nld
