@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.17 2008-04-13 21:17:55 cla Exp $
+# $Id: makefile,v 1.18 2008-04-16 21:43:06 cla Exp $
 #
 # ===========================================================================
 #
@@ -141,4 +141,6 @@ nls: $(CFGCMD) $(CFGHEADER)
   @call packnls
   @echo Done.
 !endif
+
+cfg: $(CFGHEADER) $(CFGCMD) $(CFGDIZ)
 
