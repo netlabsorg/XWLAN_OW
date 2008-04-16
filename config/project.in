@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.16 2008-04-13 20:32:03 cla Exp $
+# $Id: project.in,v 1.17 2008-04-16 23:42:03 cla Exp $
 #
 # ===========================================================================
 #
@@ -40,7 +40,12 @@ PATH=$(BASEDIR)\bin;$(PATH)
 !endif
 
 # --- include project config
+#if STEM=llaecs
+!if "$(STEM)" == "llaecs"
+!include $(BASEDIR)\config\config_llaecs.in
+!else
 !include $(BASEDIR)\config\config.in
+!endif
 
 # --- extend suffix list
 

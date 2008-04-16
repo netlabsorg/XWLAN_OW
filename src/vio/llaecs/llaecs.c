@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.3 2008-04-16 23:25:29 cla Exp $
+* $Id: llaecs.c,v 1.4 2008-04-16 23:42:03 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,7 +35,7 @@
 
 static   PSZ            pszHelpText =
 
-              "\n" __PROGNAME__ " " __VERSION__ " - " __VENDOR__ " " __YEARS__ "\n\n"
+              "\n" __PROGNAME__ " " __VERSION__ " - " __AUTHOR__ " " __YEARS__ "\n\n"
               "  Syntax: llaecs [/Verbose] [/Reset] [?/|/Help]\n"
               "\n"
               "     /V[erbose]        - display addresses\n"

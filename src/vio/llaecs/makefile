@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2008
 #
-# $Id: makefile,v 1.2 2008-04-16 23:17:47 cla Exp $
+# $Id: makefile,v 1.3 2008-04-16 23:42:04 cla Exp $
 #
 # ===========================================================================
 #
@@ -106,7 +106,7 @@ $(BINDIR)\$(STEM).exe:  $(LLAECS_CFGHEADER) $(LLAECS_CFGCMD) $(COMMONLIB) $(LIBS
 # --- create def file - we can't use a precreated one as the version info would be overwritten
 $(DEF): 
    @echo NAME LLAECS WINDOWCOMPAT>$(DEF)
-   @echo DESCRIPTION '@#$(LLAECS_BLDLEVEL)#@LLAECS - LLA Address Initialization Module - Copyright $(LLAECS_VENDOR) $(LLAECS_YEARS)'>>$(DEF)
+   @echo DESCRIPTION '@#$(__BLDLEVEL__)#@LLAECS - LLA Address Initialization Module - Copyright $(__AUTHOR__) $(__YEARS__)'>>$(DEF)
    @echo PROTMODE>>$(DEF)
    @echo STACKSIZE  65535>>$(DEF) 
 

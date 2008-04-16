@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config_llaecs.in,v 1.3 2008-04-16 23:27:28 cla Exp $
+# $Id: config_llaecs.in,v 1.4 2008-04-16 23:42:03 cla Exp $
 #
 # ===========================================================================
 #
@@ -42,7 +42,8 @@ HOMEPAGE=http://wlan.netlabs.org
 __PROGNAME__=$(PROGNAME)
 __PROGSTEM__=$(PROGSTEM)
 __VERSION__=$(VERSIONLIT)
-__AUTHORS__=$(AUTHOR)
+__AUTHOR__=$(AUTHOR)
 __VENDOR__=$(VENDOR)
 __YEARS__=$(YEARS)
+__BLDLEVEL__=$(VENDOR):$(VERSION_MAJOR).$(VERSION_MINOR).$(BUILD)
 
