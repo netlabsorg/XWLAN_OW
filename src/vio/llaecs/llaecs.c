@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.4 2008-04-16 23:42:03 cla Exp $
+* $Id: llaecs.c,v 1.5 2008-04-17 21:02:45 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,10 +36,10 @@
 static   PSZ            pszHelpText =
 
               "\n" __PROGNAME__ " " __VERSION__ " - " __AUTHOR__ " " __YEARS__ "\n\n"
-              "  Syntax: llaecs [/Verbose] [/Reset] [?/|/Help]\n"
+              "  Syntax: llaecs [/Reset] [/Quiet] [?/|/Help]\n"
               "\n"
-              "     /V[erbose]        - display addresses\n"
               "     /R[eset]          - remove LLA addresses where set\n"
+              "     /Q[uiet]          - suppress output\n"
               "     /? or /H[elp]     - display this help\n";
 
 // --------------------------------------------------------------------------
@@ -52,11 +52,11 @@ INT main( INT argc, CHAR *argv[])
          CHAR           szIpLabel[ 32];
 
          PSZ           *ppszParm;
-static   PSZ            pszParmVerbose        = "/VERBOSE";
+static   PSZ            pszParmQuiet          = "/QUIET";
 static   PSZ            pszParmReset          = "/RESET";
 static   PSZ            pszParmHelp1          = "/HELP";
 static   PSZ            pszParmHelp2          = "/?";
-         BOOL           fVerbose              = FALSE;
+         BOOL           fQuiet                = FALSE;
          BOOL           fReset                = FALSE;
          BOOL           fHelp                 = FALSE;
          PSZ            pszMsg = NULL;
@@ -78,16 +78,19 @@ do
          fHelp = TRUE;
       else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
          fHelp = TRUE;
-      else if (strstr( pszParmVerbose, *ppszParm) == pszParmVerbose)
-         fVerbose = TRUE;
+      else if (strstr( pszParmQuiet, *ppszParm) == pszParmQuiet)
+         fQuiet = TRUE;
       else if (strstr( pszParmReset, *ppszParm) == pszParmReset)
          fReset = TRUE;
       else
          {
          printf( "error: invalid parameter specified: %s\n", *ppszParm);
          rc = ERROR_INVALID_PARAMETER;
+         break;
          }
       }
+   if (rc != NO_ERROR)
+      break;
 
    // --- special features --------------------------------
 
@@ -116,7 +119,7 @@ do
             fAddressChanged = TcpCfgSetLLAAddress( i);
             }
 
-         if (fVerbose)
+         if (!fQuiet)
             {
             // get label
             if (TcpCfgIsIpInterfaceUp( i))
@@ -127,7 +130,7 @@ do
             // display address, mark all LLA addresses with '>'
             printf("lan%u %c %s\n", i, (fAddressChanged) ? '>' : ':', szIpLabel);
 
-            } // if (fVerbose)
+            } // if (fQuiet)
 
          } // if (TcpCfgIsIpInterfaceAvailable( i))
 
