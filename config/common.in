@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: common.in,v 1.13 2008-04-16 23:14:26 cla Exp $
+# $Id: common.in,v 1.14 2008-04-17 20:55:16 cla Exp $
 #
 # ===========================================================================
 #
@@ -26,6 +26,8 @@ CFGHEADER=$(CMPDIR)\project.h
 CFGCMD=$(CMPDIR)\project.cmd
 CFGDIZ=$(CMPDIR)\file_id.diz
 
+CFGFILES=$(CFGHEADER) $(CFGCMD) $(CFGDIZ)
+
 $(CFGHEADER): $(CFGSRC)
    @makeconf $(CFGSRC) $(CFGHEADER)
 
@@ -40,12 +42,18 @@ $(CFGDIZ): $(CFGSRC)
 LLAECS_CFGSRC=$(BASEDIR)\config\config_llaecs.in
 LLAECS_CFGHEADER=$(CMPDIR)\config_llaecs.h
 LLAECS_CFGCMD=$(CMPDIR)\config_llaecs.cmd
+LLAECS_CFGDIZ=$(CMPDIR)\file_id_llaecs.diz
+
+LLAECS_CFGFILES=$(LLAECS_CFGHEADER) $(LLAECS_CFGCMD) $(LLAECS_CFGDIZ)
 
 $(LLAECS_CFGHEADER): $(LLAECS_CFGSRC)
    @makeconf $(LLAECS_CFGSRC) $(LLAECS_CFGHEADER)
 
 $(LLAECS_CFGCMD): $(LLAECS_CFGSRC)
    @makeconf $(LLAECS_CFGSRC) $(LLAECS_CFGCMD)
+
+$(LLAECS_CFGDIZ): $(LLAECS_CFGSRC)
+   @makeconf $(LLAECS_CFGSRC) $(BASEDIR)\src\diz\file_id_llaecs.diz $(LLAECS_CFGDIZ)
 
 # ----------------------------------------
 

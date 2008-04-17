@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2008
 #
-# $Id: makefile,v 1.3 2008-04-16 23:42:04 cla Exp $
+# $Id: makefile,v 1.4 2008-04-17 20:55:17 cla Exp $
 #
 # ===========================================================================
 #
@@ -50,11 +50,6 @@ DESCRIPTION=LLAECS utility makefile
 DEPENDFILE=$(CMPDIR)\$(STEM).dep
 LIBDEPENDFILE=$(CMPDIR)\common.dep
 
-FILESTOCLEAN=$(DEPENDFILE) \
- $(OBJS) \
- $(BINDIR)\$(STEM).obj \
- $(BINDIR)\$(STEM).map \
- $(CMPDIR)\$(STEM).def \
 
 # --- general pseudo targets
 
@@ -70,9 +65,8 @@ level: exe
    @bldlevel $(BINDIR)\$(STEM).exe
    @echo $(ENDMSG)
 
-clean:
-   @echo cleaning up files ...
-   -@for %%a in ($(FILESTOCLEAN)) do @del %%a /N >NUL 2>&1
+cfg: $(LLAECS_CFGFILES)
+   @echo writing config for $(PROGNAME) $(VERSIONLIT)
    @echo $(ENDMSG)
 
 # --- special pseudo targets
@@ -97,16 +91,30 @@ dep:
 
 !include $(LIBDEPENDFILE)
 
+# --- define files to delete - after inclusion of common.in !
+
+FILESTOCLEAN=$(DEPENDFILE) \
+ $(OBJS) \
+ $(BINDIR)\$(STEM).obj \
+ $(BINDIR)\$(STEM).map \
+ $(CMPDIR)\$(STEM).def \
+ $(LLAECS_CFGFILES)
+
+clean:
+   @echo cleaning up files ...
+   -@for %%a in ($(FILESTOCLEAN)) do @del %%a /N >NUL 2>&1
+   @echo $(ENDMSG)
+
 # -----------------------------------------------------------
 
 
 # --- create executable
-$(BINDIR)\$(STEM).exe:  $(LLAECS_CFGHEADER) $(LLAECS_CFGCMD) $(COMMONLIB) $(LIBS) $(OBJS) $(DEF)
+$(BINDIR)\$(STEM).exe: $(LLAECS_CFGFILES) $(COMMONLIB) $(LIBS) $(OBJS) $(DEF)
 
 # --- create def file - we can't use a precreated one as the version info would be overwritten
-$(DEF): 
+$(DEF):
    @echo NAME LLAECS WINDOWCOMPAT>$(DEF)
    @echo DESCRIPTION '@#$(__BLDLEVEL__)#@LLAECS - LLA Address Initialization Module - Copyright $(__AUTHOR__) $(__YEARS__)'>>$(DEF)
    @echo PROTMODE>>$(DEF)
-   @echo STACKSIZE  65535>>$(DEF) 
+   @echo STACKSIZE  65535>>$(DEF)
 

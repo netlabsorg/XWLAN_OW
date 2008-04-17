@@ -1,0 +1,8 @@
+(vx.xx) LLAECS - LLA Address Init Utility
+LLAECS will configure all unused lan
+interfaces to LLA addresses and is to be
+used in the TCP/IP setup routine setup.cmd.
+This avoids problems with software relying
+on interfaces that require any valid
+configuration.
+Author: Christian Langanke, netlabs.org
