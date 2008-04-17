@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config.in,v 1.7 2008-04-16 23:14:26 cla Exp $
+# $Id: config.in,v 1.8 2008-04-17 22:22:47 cla Exp $
 #
 # ===========================================================================
 #
@@ -23,8 +23,8 @@
 
 # --- version information
 VERSION_MAJOR=3
-VERSION_MINOR=11b
-VERSIONLIT=V3.11b
+VERSION_MINOR=11b1
+VERSIONLIT=V3.11b1
 REVISION=0
 PATCH=0
 YEARS=2003-2008
