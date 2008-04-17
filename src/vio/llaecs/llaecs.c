@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.5 2008-04-17 21:02:45 cla Exp $
+* $Id: llaecs.c,v 1.6 2008-04-17 21:30:44 cla Exp $
 *
 * ===========================================================================
 *
@@ -36,11 +36,12 @@
 static   PSZ            pszHelpText =
 
               "\n" __PROGNAME__ " " __VERSION__ " - " __AUTHOR__ " " __YEARS__ "\n\n"
-              "  Syntax: llaecs [/Reset] [/Quiet] [?/|/Help]\n"
+              " Syntax: llaecs [/Set|/Reset] [/Quiet] [?/|/Help]\n"
               "\n"
-              "     /R[eset]          - remove LLA addresses where set\n"
-              "     /Q[uiet]          - suppress output\n"
-              "     /? or /H[elp]     - display this help\n";
+              "  /S[et]     - configure unconfigured lan interfaces to a LLA address\n"
+              "  /R[eset]   - delete lan interfaces which have a LLA address configured\n"
+              "  /Q[uiet]   - suppress output\n"
+              "  /?|/H[elp] - display this help\n";
 
 // --------------------------------------------------------------------------
 
@@ -50,14 +51,17 @@ INT main( INT argc, CHAR *argv[])
          ULONG          i;
          BOOL           fAddressChanged;
          CHAR           szIpLabel[ 32];
+         PSZ            pszAction = NULL;
 
          PSZ           *ppszParm;
-static   PSZ            pszParmQuiet          = "/QUIET";
+static   PSZ            pszParmSet            = "/SET";
 static   PSZ            pszParmReset          = "/RESET";
+static   PSZ            pszParmQuiet          = "/QUIET";
 static   PSZ            pszParmHelp1          = "/HELP";
 static   PSZ            pszParmHelp2          = "/?";
-         BOOL           fQuiet                = FALSE;
+         BOOL           fSet                  = FALSE;
          BOOL           fReset                = FALSE;
+         BOOL           fQuiet                = FALSE;
          BOOL           fHelp                 = FALSE;
          PSZ            pszMsg = NULL;
          PSZ            pszProfileName = NULL;
@@ -78,10 +82,18 @@ do
          fHelp = TRUE;
       else if (strstr( pszParmHelp2, *ppszParm) == pszParmHelp2)
          fHelp = TRUE;
+      else if (strstr( pszParmSet, *ppszParm) == pszParmSet)
+         {
+         pszAction = "Setting LLA addresses";
+         fSet = TRUE;
+         }
+      else if (strstr( pszParmReset, *ppszParm) == pszParmReset)
+         {
+         pszAction = "Resetting LLA addresses";
+         fReset = TRUE;
+         }
       else if (strstr( pszParmQuiet, *ppszParm) == pszParmQuiet)
          fQuiet = TRUE;
-      else if (strstr( pszParmReset, *ppszParm) == pszParmReset)
-         fReset = TRUE;
       else
          {
          printf( "error: invalid parameter specified: %s\n", *ppszParm);
@@ -92,6 +104,18 @@ do
    if (rc != NO_ERROR)
       break;
 
+   // check exclusions
+   if ((fSet) && (fReset))
+      {
+      printf( "error: %s and %s may not be specified together.\n", pszParmSet, pszParmReset);
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+
+   // if no action specified, display help
+   if (!pszAction)
+      fHelp = TRUE;
+
    // --- special features --------------------------------
 
    if (fHelp)
@@ -101,40 +125,52 @@ do
       }
 
    // --- default case ------------------------------------
-   for (i = 0; i < 10; i++)
+
+   if ((fSet) || (fReset))
       {
-      if (TcpCfgIsIpInterfaceAvailable( i))
+      printf( "%s:\n", pszAction);
+      for (i = 0; i < 10; i++)
          {
-         if (fReset)
+         fAddressChanged = FALSE;
+         if (TcpCfgIsIpInterfaceAvailable( i))
             {
-            fAddressChanged = FALSE;
-            if (TcpCfgIsLLAAddressSet( i))
-               TcpCfgDeleteInterface( i);
-            }
-         else
-            {
-            // change address, if necessary
-            // - TcpCfgSetLLAAddress configures only if no
-            //   adddress is set for that interface
-            fAddressChanged = TcpCfgSetLLAAddress( i);
-            }
-
-         if (!fQuiet)
-            {
-            // get label
-            if (TcpCfgIsIpInterfaceUp( i))
-               strcpy( szIpLabel, TcpCfgGetInterfaceConfigItemLabel( i, TCPCFG_IF_ITEM_ADDRESS));
+            if (fReset)
+               {
+               if (TcpCfgIsLLAAddressSet( i))
+                  {
+                  fAddressChanged = TRUE;
+                  TcpCfgDeleteInterface( i);
+                  }
+               }
             else
-               strcpy( szIpLabel, "<unconfigured>");
+               {
+               if (!TcpCfgIsLLAAddressSet( i))
+                  {
+                  // change address, if necessary
+                  // - TcpCfgSetLLAAddress configures only if no
+                  //   adddress is set for that interface
+                  fAddressChanged = TcpCfgSetLLAAddress( i);
+                  }
+               }
+   
+            if (!fQuiet)
+               {
+               // get label
+               if (TcpCfgIsIpInterfaceUp( i))
+                  strcpy( szIpLabel, TcpCfgGetInterfaceConfigItemLabel( i, TCPCFG_IF_ITEM_ADDRESS));
+               else
+                  strcpy( szIpLabel, "<unconfigured>");
+   
+               // display address, mark all LLA addresses with '>'
+               printf("lan%u %c %s\n", i, (fAddressChanged) ? '>' : ':', szIpLabel);
+   
+               } // if (fQuiet)
+   
+            } // if (TcpCfgIsIpInterfaceAvailable( i))
+   
+         } // for (i = 0; i < 10; i++)
 
-            // display address, mark all LLA addresses with '>'
-            printf("lan%u %c %s\n", i, (fAddressChanged) ? '>' : ':', szIpLabel);
-
-            } // if (fQuiet)
-
-         } // if (TcpCfgIsIpInterfaceAvailable( i))
-
-      } // for (i = 0; i < 10; i++)
+      } // if ((fSet) || (fReset))
 
    } while (FALSE);
 
