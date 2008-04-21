@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.8 2008-04-13 21:10:29 cla Exp $
+* $Id: tcpcfg.c,v 1.9 2008-04-21 21:38:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -109,8 +109,7 @@ do
                              sizeof( szFile));
          if (rc != NO_ERROR)
             break;
-         strcpy( strrchr( szFile, '\\'), "");
-         strcat( szFile , "\\setup.cmd");
+         strcpy( strrchr( szFile, '\\'), "\\setup.cmd");
          break;
 
       case TCPCFG_CONFIG_RESOLV2:
