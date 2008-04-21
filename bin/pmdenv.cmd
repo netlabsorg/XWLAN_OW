@@ -6,5 +6,5 @@
  SET PMDPATH=..\..\lib\dim;%PMDPATH%
  SET PMDPATH=..\..\lib\dim\genmac;%PMDPATH%
  SET PMDPATH=..\..\lib\dim\genprism;%PMDPATH%
- SET PMDPATH=..\..\src\xwlbind;%PMDPATH%
- SET PMDPATH=..\..\src\common;%PMDPATH%
+ SET PMDPATH=..\..\vio\xwlbind;%PMDPATH%
+ SET PMDPATH=..\..\gui\common;%PMDPATH%
