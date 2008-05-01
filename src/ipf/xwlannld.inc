@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.13 2008-04-12 18:42:56 cla Exp $
+.. $Id: xwlannld.inc,v 1.14 2008-05-01 00:55:06 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2074,7 +2074,7 @@ verder dienen de raster afbeeldingen de volgende bestandsnamen te hebben om gebr
 = Configuring.bmp
 -
 .bi wlan-script.bmp
-= Scanning.bmp
+= Script.bmp
 -
 .bi wlan-100.bmp
 = Connected100.bmp

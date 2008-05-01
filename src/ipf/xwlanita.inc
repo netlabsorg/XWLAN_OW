@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.24 2008-04-12 18:42:56 cla Exp $
+.. $Id: xwlanita.inc,v 1.25 2008-05-01 00:55:06 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2522,7 +2522,7 @@ Inoltre, i file bitmap per poter essere caricati devono i nomi seguenti:
 = Configuring.bmp
 -
 .bi wlan-script.bmp
-= Scanning.bmp
+= Script.bmp
 -
 .bi wlan-100.bmp
 = Connected100.bmp

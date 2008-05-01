@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.57 2008-04-12 18:42:56 cla Exp $
+.. $Id: xwlansve.inc,v 1.58 2008-05-01 00:55:06 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2537,7 +2537,7 @@ Dessutom, m†ste bitmappsfilerna ha f”ljande filnamn f”r att kunna anv„ndas
 = Configuring.bmp
 -
 .bi wlan-script.bmp
-= Scanning.bmp
+= Script.bmp
 -
 .bi wlan-100.bmp
 = Connected100.bmp

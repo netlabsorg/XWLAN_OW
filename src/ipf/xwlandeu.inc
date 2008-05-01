@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.177 2008-04-12 18:42:55 cla Exp $
+.. $Id: xwlandeu.inc,v 1.178 2008-05-01 00:55:05 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2649,7 +2649,7 @@ Ausserdem mÅssen die Bitmapdateien folgende Dateinamen haben, um verwendet zu we
 = Configuring.bmp
 -
 .bi wlan-script.bmp
-= Scanning.bmp
+= Script.bmp
 -
 .bi wlan-100.bmp
 = Connected100.bmp
