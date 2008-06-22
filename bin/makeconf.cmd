@@ -1,9 +1,9 @@
 /*
- *  MAKECONV.CMD - V1.0 C.Langanke 2007
+ *  MAKECONV.CMD - V1.1 C.Langanke 2007
  *
- *  Syntax: cfgconv.cmd <mkinfile> [sourcefile] <outfile>
+ *  Syntax: makeconv.cmd <mkinfile> [sourcefile] <outfile>
  *
- *  cfgconv.cmd takes simple maefiles containing symbol definitons
+ *  cfgconv.cmd takes simple makefiles containing symbol definitons
  *  and either
  *   - converts them to other formats (like e.g. C-header files)
  *   - applies the values to other files
@@ -19,6 +19,7 @@
  *  *.cmd  - CMD file:         convert to: SET NAME=VALUE
  *  *.inc  - HyperText/2 file: convert to: .SET NAME=VALUE
  *  *.diz  - DIZ file:         apply first version value 'Vx.xx'
+ *                             and apply macros
  */
 /* The first comment is used as online help text */
 /****************************** Module Header *******************************
@@ -30,7 +31,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: makeconf.cmd,v 1.1 2008-01-03 18:27:23 cla Exp $
+* $Id: makeconf.cmd,v 1.2 2008-06-22 15:20:01 cla Exp $
 *
 * ===========================================================================
 *
@@ -149,7 +150,7 @@
        LEAVE;
     END;
 
-    /* read input file, and conveert, if requird */
+    /* read input file, and convert, if required */
     VersionValue = '';
     DO WHILE (LINES( ConfigFile) > 0)
        NewLine = '';
@@ -172,7 +173,7 @@
        PARSE VAR ThisLine VarName'='VarValue;
        VarName  = STRIP( VarName);
        VarValue = STRIP( VarValue);
-       VarValue = ReplaceMacros( FileExt, VarValue);
+       VarValue = ReplaceMacros( VarValue);
 
        SELECT
           WHEN (FileExt = '.H')   THEN
@@ -185,12 +186,21 @@
              END;
              NewLine = '#define' VarName CValue;
           END
-          WHEN (FileExt = '.INC') THEN NewLine = '.SET' VarName'='VarValue;
+
+          WHEN (FileExt = '.INC') THEN
+          DO
+             IF (VarValue = '') THEN
+                NewLine = '';
+             ELSE
+                NewLine = '.SET' VarName'='VarValue;
+          END;
+
           WHEN (FileExt = '.CMD') THEN
           DO
              NewLine = 'SET' VarName'='EscapeCmdChars( VarValue);
           END;
-          WHEN (FileExt = '.DIZ') THEN
+
+          WHEN ((FileExt = '.DIZ') & (VersionValue = '')) THEN
           DO
              IF (LEFT( TRANSLATE( VarValue), 1) = 'V') THEN
              DO
@@ -237,7 +247,8 @@
        /* append rest of file */
        DO WHILE (LINES( SourceFile) > 0)
           ThisLine = LINEIN( SourceFile);
-          rcx = LINEOUT( OutFile, ThisLine);
+          NewLine = ReplaceMacros( ThisLine);
+          rcx = LINEOUT( OutFile, NewLine);
        END;
     END;
 
@@ -300,7 +311,7 @@ EscapeCmdChars: PROCEDURE
 
 /* ========================================================================= */
 ReplaceMacros: PROCEDURE EXPOSE (GlobalVars)
- PARSE ARG FileExt, Line
+ PARSE ARG Line
 
  NewLine = '';
 
