@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.32 2008-03-30 22:39:34 cla Exp $
+* $Id: properties.c,v 1.33 2008-08-04 22:26:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -65,6 +65,9 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_DISABLERADIOONDISCONNECT     "DisableRadioOnDisconnect"
 #define INI_KEYNAME_DISABLERADIOONDISCONNECTWAIT "DisableRadioOnDisconnectWait"
 #define INI_KEYNAME_ACTIONMB1DBL                 "ActionMB1DBL"
+#define INI_KEYNAME_ACTIONMB1SDBL                "ActionSMB1DBL"
+#define INI_KEYNAME_ACTIONMB1CDBL                "ActionCMB1DBL"
+#define INI_KEYNAME_ACTIONMB1ADBL                "ActionAMB1DBL"
 #define INI_KEYNAME_IPINTERFACE                  "IpInterface"
 #define INI_KEYNAME_DRIVERNAME                   "DriverName"
 #define INI_KEYNAME_PROFILENAME                  "ProfileName"
@@ -232,6 +235,15 @@ do
       if (!READINITVALUE( INI_KEYNAME_ACTIONMB1DBL, ppd->ulActionMB1DBL))
          ppd->ulActionMB1DBL = DEFAULT_MB1DBLCLICK;
 
+      if (!READINITVALUE( INI_KEYNAME_ACTIONMB1SDBL, ppd->ulActionSMB1DBL))
+         ppd->ulActionSMB1DBL = DEFAULT_SMB1DBLCLICK;
+
+      if (!READINITVALUE( INI_KEYNAME_ACTIONMB1CDBL, ppd->ulActionCMB1DBL))
+         ppd->ulActionCMB1DBL = DEFAULT_CMB1DBLCLICK;
+
+      if (!READINITVALUE( INI_KEYNAME_ACTIONMB1ADBL, ppd->ulActionAMB1DBL))
+         ppd->ulActionAMB1DBL = DEFAULT_AMB1DBLCLICK;
+
       if (!READINITVALUE( INI_KEYNAME_IPINTERFACE, ppd->ulIpInterface))
          ppd->ulIpInterface = DEFAULT_IPINTERFACE;
 
@@ -362,6 +374,10 @@ do
    WRITEINITVALUE( INI_KEYNAME_DISABLERADIOONDISCONNECTWAIT,    ppd->ulDisableRadioOnDisconnectWait);
 
    WRITEINITVALUE( INI_KEYNAME_ACTIONMB1DBL,                    ppd->ulActionMB1DBL);
+   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1SDBL,                   ppd->ulActionSMB1DBL);
+   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1CDBL,                   ppd->ulActionCMB1DBL);
+   WRITEINITVALUE( INI_KEYNAME_ACTIONMB1ADBL,                   ppd->ulActionAMB1DBL);
+
    WRITEINITVALUE( INI_KEYNAME_IPINTERFACE,                     ppd->ulIpInterface);
 
    WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,                     ppd->szDriverName);

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.14 2008-05-01 00:55:06 cla Exp $
+.. $Id: xwlannld.inc,v 1.15 2008-08-04 22:26:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -228,16 +228,9 @@ die hier getoond worden). Deze symbolen
 - een klik met muisknop twee op de widget zal het
   context menu starten
 - een dubbelklik met muisknop ‚‚n op de widget zal
-  - zonder toetsen ingedrukt de actie starten die opgegeven
-     is op de [.IDPNL_PROPERTIES_PAGEMOUSE] pagina van het
-     [.IDPNL_PROPERTIES instellingennotitieblok].
-  - met de Alt-toets ingedrukt zal het het
-     [.IDPNL_PROPERTIES instellingennotitieblok] openen.
-  - met de Shift-toets ingedrukt zal het de
-     [.IDPNL_PROFILE dialoog] starten.
-  - met de Ctrl-toets ingedrukt zal het de
-     [.IDPNL_HOTSPOT_SCAN scandialoog] starten. Deze dialoog is
-     niet beschikbaar voor de GenPrism type stuurprogramma's.
+  de actie starten die opgegeven is op de
+  [.IDPNL_PROPERTIES_PAGEMOUSE] pagina van het
+  [.IDPNL_PROPERTIES instellingennotitieblok].
 - het verplaatsen van de muisaanwijzer boven de widget zal een
   helpwolkje met tekst laten zien, inclusief de huidige status
   van de widget en het geselecteerde draadloze LAN apparaat.
@@ -465,39 +458,95 @@ van [=TITLE]
 .an IDPNL_PROPERTIES_PAGEMOUSE
 .res 106
 .
-Deze pagina van het [=TITLE] instellingennotitieblok
-bepaalt de muisacties voor de widget:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= selecteer de te nemen actie, als er gedubbelklikt wordt met
-  muisknop ‚‚n op de widget:
+.. ### TODO (remove this comment line after translation)
+This page of the [=TITLE] properties notebook
+determines the action for the following mouse events:
+.ul compact
+- *[=IDT_IDTXT_MB1DBLCLICK]*
+- *[=IDT_IDTXT_SMB1DBLCLICK]*
+- *[=IDT_IDTXT_CMB1DBLCLICK]*
+- *[=IDT_IDTXT_AMB1DBLCLICK]*
+
+The following actions can be selected:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
-= dit laat de widget ofwel
+= this lets the widget either
 .ul compact
-  - schakelen naar het volgende verbindingsprofiel, als er een actieve verbinding is of
-  - activeert de [.IDPNL_CONFIGURE_PROFILESCAN verbindingsscan], als er voor het huidige
-    profiel nog geen verbinding gelegd kon worden
+  - switch to the next connection profile, if a connection is active  or
+  - activate the [.IDPNL_CONFIGURE_PROFILESCAN connection scan], if for the current
+    profile a connection could not yet be established
 .el
 - [=IDT_IDSTR_MB1DBL_NEXTPRF]
-= schakel naar het volgende verbindingsprofiel.
+= switch to the next connection profile.
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
-= activeer of deactiveer de radio
+= enable or disable the radio
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
-= schakel de TCP/IP interface in of uit
+= disable or enable the TCP/IP interface
 ...
-..  Dit is handig als u wilt schakelen tussen een draadloze en
-..  een vaste netwerk interface.
+..  This is useful when you want to switch between the wireless and
+..  a cabled network interface.
+- [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
+= launch the [.IDPNL_PROPERTIES properties notebook]
+- [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
+= launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+  not available for GenPrism style drivers.
+- [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
+= launch the [.IDPNL_PROFILE profile dialog]
 .el
-.. -----------------
-
 .at fc=red
 [=NOTE]
 .ul compact
-- als de radio uitgeschakeld is, kan er geen verbindingsprofiel schakeling of
-  verbindingsscan gestart worden met de muis. Een foutsignaal zal dan gegeneerd worden.
+- If radio is disabled, no connection profile switch or connection scan
+  can be initiated with the mouse. An error beep is generated instead.
 .at fc
+............. previous translated section starts
+............. (remove this paragraph after translation)
+.. 
+.. Deze pagina van het [=TITLE] instellingennotitieblok
+.. bepaalt de muisacties voor de widget:
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDTXT_MB1DBLCLICK]
+.. = selecteer de te nemen actie, als er gedubbelklikt wordt met
+..   muisknop ‚‚n op de widget:
+.. .. -----------------
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
+.. = dit laat de widget ofwel
+.. .ul compact
+..   - schakelen naar het volgende verbindingsprofiel, als er een actieve verbinding is of
+..   - activeert de [.IDPNL_CONFIGURE_PROFILESCAN verbindingsscan], als er voor het huidige
+..     profiel nog geen verbinding gelegd kon worden
+.. .el
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRF]
+.. = schakel naar het volgende verbindingsprofiel.
+.. - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
+.. = activeer of deactiveer de radio
+.. - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
+.. = schakel de TCP/IP interface in of uit
+.. ...
+.. ..  Dit is handig als u wilt schakelen tussen een draadloze en
+.. ..  een vaste netwerk interface.
+.. .el
+.. .. -----------------
+.. 
+.. .at fc=red
+.. [=NOTE]
+.. .ul compact
+.. - als de radio uitgeschakeld is, kan er geen verbindingsprofiel schakeling of
+..   verbindingsscan gestart worden met de muis. Een foutsignaal zal dan gegeneerd worden.
+.. .at fc
+.. 
+...... removed from panel IDPNL_MOUSEACTIONS:
+..
+..  - met de Alt-toets ingedrukt zal het het
+..     [.IDPNL_PROPERTIES instellingennotitieblok] openen.
+..  - met de Shift-toets ingedrukt zal het de
+..     [.IDPNL_PROFILE dialoog] starten.
+..  - met de Ctrl-toets ingedrukt zal het de
+..     [.IDPNL_HOTSPOT_SCAN scandialoog] starten. Deze dialoog is
+..     niet beschikbaar voor de GenPrism type stuurprogramma's.
+............. previous translated section ends
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
@@ -1824,6 +1873,15 @@ _*Nieuw:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+  properties notebook, the scan or the profile dialog.
+- added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
+  the mouse actions for double-click events when Shift-, Ctrl- or
+  Alt-Key is pressed
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
 
 .. ----------------------------------------
 .3 Versie 3.10

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.27 2008-01-12 23:48:52 cla Exp $
+* $Id: properties.h,v 1.28 2008-08-04 22:26:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -41,6 +41,9 @@ typedef struct _PROPERTIESDATA {
          BOOL           fDisableRadioOnDisconnect;
          ULONG          ulDisableRadioOnDisconnectWait;
          ULONG          ulActionMB1DBL;
+         ULONG          ulActionSMB1DBL;
+         ULONG          ulActionCMB1DBL;
+         ULONG          ulActionAMB1DBL;
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
@@ -68,7 +71,10 @@ typedef struct _PROPERTIESDATA {
 #define MOUSE_MB1DBL_NEXTPRF          1
 #define MOUSE_MB1DBL_ENABLERADIO      2
 #define MOUSE_MB1DBL_DISABLETCPIP     3
-#define MOUSE__MAX_MB1DBL MOUSE_MB1DBL_DISABLETCPIP + 1
+#define MOUSE_MB1DBL_DLGPROPERTIES    4
+#define MOUSE_MB1DBL_DLGHOTSPOTSCAN   5
+#define MOUSE_MB1DBL_DLGEDITPROFILE   6
+#define MOUSE__MAX_MB1DBL MOUSE_MB1DBL_DLGEDITPROFILE + 1
 
 // values for PROPERTIESDATA.ulEnableRadioOnStartup
 #define RADIO_USESAVEDVALUE    0
@@ -127,7 +133,10 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_DISABLERADIOONSHUTDOWN           FALSE
 #define DEFAULT_DISABLERADIOONDISCONNECT         FALSE
 #define DEFAULT_DISABLERADIOONDISCONNECTWAIT     MIN_DISABLERADIOONDISCONNECTWAIT
-#define DEFAULT_MB1DBLCLICK                      MOUSE_MB1DBL_NEXTPRFSCAN
+#define DEFAULT_MB1DBLCLICK                      MOUSE_MB1DBL_ENABLERADIO
+#define DEFAULT_SMB1DBLCLICK                     MOUSE_MB1DBL_DLGPROPERTIES
+#define DEFAULT_CMB1DBLCLICK                     MOUSE_MB1DBL_DLGHOTSPOTSCAN
+#define DEFAULT_AMB1DBLCLICK                     MOUSE_MB1DBL_DLGEDITPROFILE
 #define DEFAULT_IPINTERFACE                      -1
 #define DEFAULT_ENABLESCRIPTS                    TRUE
 #define DEFAULT_WAITFORSCRIPTS                   TRUE

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.12 2008-01-12 23:48:52 cla Exp $
+* $Id: propertiesdlg.rch,v 1.13 2008-08-04 22:26:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -84,6 +84,12 @@
 #define IDGRP_MASELECT                 0x3601
 #define IDTXT_MB1DBLCLICK              0x3602
 #define IDCBX_MB1DBLCLICK              0x3603
+#define IDTXT_SMB1DBLCLICK             0x3604
+#define IDCBX_SMB1DBLCLICK             0x3605
+#define IDTXT_CMB1DBLCLICK             0x3606
+#define IDCBX_CMB1DBLCLICK             0x3607
+#define IDTXT_AMB1DBLCLICK             0x3608
+#define IDCBX_AMB1DBLCLICK             0x3609
 
 #define IDDLG_PROPERTIES_PAGEERROR     0x3700
 #define IDGRP_NOTIFYSETUP              0x3701
@@ -117,6 +123,9 @@
 #define IDSTR_MB1DBL_NEXTPRF           0x4201
 #define IDSTR_MB1DBL_ENABLERADIO       0x4202
 #define IDSTR_MB1DBL_DISABLETCPIP      0x4203
+#define IDSTR_MB1DBL_DLGPROPERTIES     0x4204
+#define IDSTR_MB1DBL_DLGHOTSPOTSCAN    0x4205
+#define IDSTR_MB1DBL_DLGEDITPROFILE    0x4206
 
 #define IDSTR_DISPLAY_DEFAULT_16       0x4210
 #define IDSTR_DISPLAY_DEFAULT_20       0x4211

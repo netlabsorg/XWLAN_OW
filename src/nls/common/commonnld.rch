@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonnld.rch,v 1.10 2008-01-18 18:03:08 cla Exp $
+* $Id: commonnld.rch,v 1.11 2008-08-04 22:26:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -149,6 +149,10 @@
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Muisacties"
 #define IDT_IDGRP_MASELECT                  "Muisacties eigenschappen"
 #define IDT_IDTXT_MB1DBLCLICK               "Actie bij dubbelklik van Knop 1"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDTXT_SMB1DBLCLICK              "Action on Shift-Double-click of Button 1"
+#define IDT_IDTXT_CMB1DBLCLICK              "Action on Ctrl-Double-click of Button 1"
+#define IDT_IDTXT_AMB1DBLCLICK              "Action on Alt-Double-click of Button 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Foutafhandeling"
 #define IDT_IDGRP_NOTIFYSETUP               "Fouten melden"
@@ -240,10 +244,10 @@
 #define IDT_IDMEN_SCANCONNECTION            "S~can voor verbinding"
 
 #define IDT_IDMEN_HOTSPOT                   "Open~baar actief gebied"
-#define IDT_IDMEN_HOTSPOT_CONNECT           "~verbindt met actief gebied"
-#define IDT_IDMEN_HOTSPOT_BROWSER           "start standaard web ~browser op"
-#define IDT_IDMEN_HOTSPOT_COPYPRF           "~maak connectieprofiel..."
-#define IDT_IDMEN_HOTSPOT_SCAN              "~scan naar actieve gebieden..."
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Verbindt met actief gebied"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Start standaard web ~browser op"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~Maak connectieprofiel..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~Scan naar actieve gebieden..."
 #define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Start web browser op"
 
 #define IDT_IDMEN_EDITPROFILE               "Profiel toevoegen/B~ewerken..."
@@ -334,6 +338,9 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Schakel over op volgende profiel"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Activeer/deactiveer radio"
 #define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Deactiveer/activeer TCP/IP interface"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Eigenschappen"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Scan naar actieve gebieden"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "Profiel toevoegen/Bewerken"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Publiek actief gebied>"
 

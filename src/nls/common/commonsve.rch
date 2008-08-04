@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.27 2008-01-18 18:03:08 cla Exp $
+* $Id: commonsve.rch,v 1.28 2008-08-04 22:26:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -149,6 +149,10 @@
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Musaktioner"
 #define IDT_IDGRP_MASELECT                  "Musaktioner egenskaper"
 #define IDT_IDTXT_MB1DBLCLICK               "Aktion vid dubbel-klick p† knapp 1"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDTXT_SMB1DBLCLICK              "Action on Shift-Double-click of Button 1"
+#define IDT_IDTXT_CMB1DBLCLICK              "Action on Ctrl-Double-click of Button 1"
+#define IDT_IDTXT_AMB1DBLCLICK              "Action on Alt-Double-click of Button 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Felhantering"
 #define IDT_IDGRP_NOTIFYSETUP               "Felnotering"
@@ -334,6 +338,9 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "V„xla till n„sta profil"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Aktivera/deaktivera radio"
 #define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Aktivera/deaktivera TCP/IP interface"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Egenskaper"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Scanna efter hotspots"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "L„gg till/Redigera profil"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Publik hotspot>"
 

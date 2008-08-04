@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.178 2008-05-01 00:55:05 cla Exp $
+.. $Id: xwlandeu.inc,v 1.179 2008-08-04 22:26:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -232,16 +232,8 @@ Der [=TITLE] unterstÅtzt die folgenden Mausaktionen:
 - ein Klick mit Mausknopf Mausknopf Zwei auf das Widget
   startet das KontextmenÅ
 - ein Doppelklick mit Mausknopf Eins auf das Widget
-  - ohne Tasten gedrÅckt, fÅhrt die Aktion aus, die auf
-    der [.IDPNL_PROPERTIES_PAGEMOUSE] Seite des
-    [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] definiert ist.
-  - mit der Alt-Taste gedrÅckt, îffnet das
-    [.IDPNL_PROPERTIES Eigenschaften-Notizbuch]
-  - mit der Shift-Taste gedrÅckt, îffnet den
-    [.IDPNL_PROFILE Profildialog]
-  - mit der Strg-Taste gedrÅckt, îffnet den
-    [.IDPNL_HOTSPOT_SCAN Scan-Dialog]. Dieser Dialog ist nicht
-    fÅr GenPrism-kompaible Treiber verfÅgbar.
+  fÅhrt die Aktion aus, die auf der [.IDPNL_PROPERTIES_PAGEMOUSE]
+  Seite des [.IDPNL_PROPERTIES Eigenschaften-Notizbuchs] definiert ist.
 - wenn der Mauszeiger Åber das Widget bewegt wird, erscheint eine
   Anzeige mit dem gegenwÑrtigen Status des Widgets bzw. der
   ausgewÑhlten Wireless LAN-Einheit. Die Wireless LAN-Einheit
@@ -477,12 +469,14 @@ Widget/Fenster des [=TITLE] fest:
 .res 106
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-legt die Mausaktionen fÅr das Widget fest:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= wÑhlt die Aktion aus, die bei einem Doppelklick auf das Widget
-  mit Mausknopf Eins ausgefÅhrt wird:
-.. -----------------
+legt die Aktionen fÅr die folgenden Mausereignisse fest:
+.ul compact
+- *[=IDT_IDTXT_MB1DBLCLICK]*
+- *[=IDT_IDTXT_SMB1DBLCLICK]*
+- *[=IDT_IDTXT_CMB1DBLCLICK]*
+- *[=IDT_IDTXT_AMB1DBLCLICK]*
+
+De folgenden Aktionen kînnen ausgewÑhlt werden:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
 = dies lÑsst das Widget entweder
@@ -500,6 +494,13 @@ legt die Mausaktionen fÅr das Widget fest:
 ...
 ..  Dies ist hilfreich, wenn Sie zwischen der kabellosen und einer
 ..  kabelgebundenen Netzwerkschnittstelle umschalten mîchten.
+- [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
+= îffnet das [.IDPNL_PROPERTIES Eigenschaften-Notizbuch]
+- [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
+= îffnet den [.IDPNL_HOTSPOT_SCAN Scan-Dialog]. Dieser Dialog
+  ist nicht fÅr GenPrism-kompatible Treiber verfÅgbar.
+- [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
+= îffnet den [.IDPNL_PROFILE Profildialog]
 .el
 .. -----------------
 
@@ -1908,6 +1909,16 @@ _*Neu:*_
 - die PrÅfung auf Konflikte zwischen TCP/IP-Adressbereichen werden nicht mehr
   durchgefÅhrt, solange die TCP/IP-Schnittstelle des kabellosen Netzwerkadapters
   auf eine LLA-Adresse (169.254/16) konfiguriert ist.
+- [.IDPNL_MOUSEACTIONS Mausaktionen] zum ôffnen
+  des Eigenschaften-Notizbuchs sowie der Dialoge zur Zugangssuche
+  und zum Erstellen bzw. éndern von Profilen hinzugefÅgt
+- [.IDPNL_PROPERTIES_PAGEMOUSE Mauseigenschaften] hinzugefÅgt,
+  um die Aktionen fÅr das Doppelklicken bei gehaltener Shift, Steuerungs- oder
+  Alt-Taste zu definieren
+
+_*Online-Hilfe:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: Informationen Åber neue Mauseigenschaften und -aktionen hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 3.10

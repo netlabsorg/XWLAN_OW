@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.76 2008-01-12 23:48:54 cla Exp $
+* $Id: commoneng.rch,v 1.77 2008-08-04 22:26:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -149,6 +149,9 @@
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Mouse Actions"
 #define IDT_IDGRP_MASELECT                  "Mouse Action Properties"
 #define IDT_IDTXT_MB1DBLCLICK               "Action on Double-click of Button 1"
+#define IDT_IDTXT_SMB1DBLCLICK              "Action on Shift-Double-click of Button 1"
+#define IDT_IDTXT_CMB1DBLCLICK              "Action on Ctrl-Double-click of Button 1"
+#define IDT_IDTXT_AMB1DBLCLICK              "Action on Alt-Double-click of Button 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Errorhandling"
 #define IDT_IDGRP_NOTIFYSETUP               "Error Notification"
@@ -240,10 +243,10 @@
 #define IDT_IDMEN_SCANCONNECTION            "S~can for Connection"
 
 #define IDT_IDMEN_HOTSPOT                   "Pu~blic hotspot"
-#define IDT_IDMEN_HOTSPOT_CONNECT           "~connect to hotspot"
-#define IDT_IDMEN_HOTSPOT_BROWSER           "launch standard web ~browser"
-#define IDT_IDMEN_HOTSPOT_COPYPRF           "~create connection profile..."
-#define IDT_IDMEN_HOTSPOT_SCAN              "~scan for hotspots..."
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Connect to hotspot"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Launch standard web ~browser"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~Create connection profile..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~Scan for hotspots..."
 #define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Launch web browser"
 
 #define IDT_IDMEN_EDITPROFILE               "Add/~Edit Profile..."
@@ -334,6 +337,9 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Switch to next profile"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Enable/disable radio"
 #define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Disable/enable TCP/IP interface"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Properties"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Scan for hotspots"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "Add/Edit Profile"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Public hotspot>"
 

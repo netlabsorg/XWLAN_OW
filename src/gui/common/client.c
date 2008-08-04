@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.205 2008-04-13 20:32:03 cla Exp $
+* $Id: client.c,v 1.206 2008-08-04 22:26:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -3720,12 +3720,17 @@ BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, US
          APIRET         rc = NO_ERROR;
          ULONG          ulPostMsg;
          BOOL           fIsSupplicantVisible;
+         ULONG          ulAction;
 
 do
    {
    // handle double-click event only
    if (ulCommandId != WM_BUTTON1DBLCLK)
       break;
+
+   // ------------------------------------------
+
+   // hoard coded action for WPA-Supplicant
 
    // handle double-Click with Ctrl-Alt-Shift keys pressed
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
@@ -3734,85 +3739,85 @@ do
       break;
       }
 
-   // launch properties notebook on double-click with Alt key pressed
-   if (usKbdFlags == KC_ALT)
-      {
-      ClientLaunchPropertiesNotebook( hwnd, pcd);
-      break;
-      }
+   // ------------------------------------------
 
-   // launch scan dialog on double-click with Ctrl key pressed
-   if (usKbdFlags == KC_CTRL)
-      {
-      if (pcd->fScanSupported)
-         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_HOTSPOT_SCAN), 0);
-      break;
-      }
-
-   // launch select dialog on double-click with Shift key pressed
-   if (usKbdFlags == KC_SHIFT)
-      {
-      WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_EDITPROFILE), 0);
-      break;
-      }
+   // determine which action to take
+   switch (usKbdFlags)
+     {
+     default:
+     case KC_NONE:  ulAction = pcd->pd.ulActionMB1DBL;  break;
+     case KC_SHIFT: ulAction = pcd->pd.ulActionSMB1DBL; break;
+     case KC_CTRL:  ulAction = pcd->pd.ulActionCMB1DBL; break;
+     case KC_ALT:   ulAction = pcd->pd.ulActionAMB1DBL; break;
+     }
 
    // ------------------------------------------
 
-   // handle double-Click with no key pressed
-   if (usKbdFlags == KC_NONE)
+   // handle double-click action
+
+   // for certain actions, check for radio and available profiles first
+   switch (ulAction)
       {
-      // for certain actions, check for radio and available profiles first
-      switch (pcd->pd.ulActionMB1DBL)
-         {
-         case MOUSE_MB1DBL_NEXTPRFSCAN:
-         case MOUSE_MB1DBL_NEXTPRF:
-            if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
-               {
-               WinAlarm( HWND_DESKTOP, WA_ERROR);
-               fExit = TRUE;
-               }
-            break;
-         }
-      if (fExit)
+      case MOUSE_MB1DBL_NEXTPRFSCAN:
+      case MOUSE_MB1DBL_NEXTPRF:
+         if ((!CLIENT_RADIOISACTIVE( pcd)) || (!IsProfileAvailable( ANYPROFILE)))
+            {
+            WinAlarm( HWND_DESKTOP, WA_ERROR);
+            fExit = TRUE;
+            }
+         break;
+      }
+   if (fExit)
+      break;
+
+   switch (ulAction)
+      {
+
+      case MOUSE_MB1DBL_NEXTPRFSCAN:
+         // emulate "scan now menu item"
+         if (CLIENT_SEARCHING(pcd))
+            WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
+         else
+            _activateNextProfile( pcd, FALSE);
          break;
 
-      switch (pcd->pd.ulActionMB1DBL)
-         {
-         case MOUSE_MB1DBL_NEXTPRFSCAN:
-            // emulate "scan now menu item"
-            if (CLIENT_SEARCHING(pcd))
-               WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
-            else
-               _activateNextProfile( pcd, FALSE);
+      case MOUSE_MB1DBL_NEXTPRF:
+         if (CLIENT_SCANNING(pcd))
+            ClientStopProfilesScan( pcd);
+         _activateNextProfile( pcd, FALSE);
+         break;
+
+      case MOUSE_MB1DBL_ENABLERADIO:
+         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
+         break;
+
+      case MOUSE_MB1DBL_DISABLETCPIP:
+         if (!_isIpInterfaceUsable( pcd))
+            {
+            WinAlarm( HWND_DESKTOP, WA_ERROR);
             break;
+            }
+         if (pcd->fIpInterfaceConfigured)
+            ulPostMsg = IDMEN_IPCFG_UNCONFIG;
+         else
+            ulPostMsg = IDMEN_IPCFG_CONFIG;
+         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( ulPostMsg), 0);
+         break;
 
-         case MOUSE_MB1DBL_NEXTPRF:
-            if (CLIENT_SCANNING(pcd))
-               ClientStopProfilesScan( pcd);
-            _activateNextProfile( pcd, FALSE);
-            break;
+      case MOUSE_MB1DBL_DLGPROPERTIES:
+         ClientLaunchPropertiesNotebook( hwnd, pcd);
+         break;
 
-         case MOUSE_MB1DBL_ENABLERADIO:
-            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
-            break;
+      case MOUSE_MB1DBL_DLGHOTSPOTSCAN:
+         if (pcd->fScanSupported)
+            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_HOTSPOT_SCAN), 0);
+         break;
 
-         case MOUSE_MB1DBL_DISABLETCPIP:
-            if (!_isIpInterfaceUsable( pcd))
-               {
-               WinAlarm( HWND_DESKTOP, WA_ERROR);
-               break;
-               }
-            if (pcd->fIpInterfaceConfigured)
-               ulPostMsg = IDMEN_IPCFG_UNCONFIG;
-            else
-               ulPostMsg = IDMEN_IPCFG_CONFIG;
-            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( ulPostMsg), 0);
-            break;
+      case MOUSE_MB1DBL_DLGEDITPROFILE:
+         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_EDITPROFILE), 0);
+         break;
 
-         } // switch (pcd->pd.ulActionMB1DBL)
-
-      break;
-      }
+      } // switch (ulAction)
 
    } while (FALSE);
 

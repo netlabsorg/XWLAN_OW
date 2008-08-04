@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.58 2008-01-12 23:48:52 cla Exp $
+* $Id: propertiesdlg.c,v 1.59 2008-08-04 22:26:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -131,6 +131,9 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
+#define STRIPCHAR '~'
+#define CUTSTRING "..."
+
 static BOOL _setupListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource,
                            ULONG ulBaseId, ULONG ulCount)
 {
@@ -138,12 +141,37 @@ static BOOL _setupListbox( HWND hwnd, ULONG ulListboxId, HMODULE hmodResource,
          ULONG          i;
          CHAR           szItem[ 256];
 
+         BOOL           fIsMenuItemText = FALSE;
+         PSZ            p;
+         ULONG          ulStripLen = strlen( CUTSTRING);
+
 // add items to list
 for (i = 0; i < ulCount; i++)
    {
    // load string
    if (!LOADSTRING( hmodResource, ulBaseId + i, szItem))
       continue;
+
+   // if entry text is taken from a menu item
+   // --- strip of all tilde chars
+   fIsMenuItemText = FALSE;
+   p = szItem;
+   while (*p)
+      {
+      if (*p == STRIPCHAR)
+         {
+         strcpy( p, p+1);
+         fIsMenuItemText = TRUE;
+         }
+      p++;
+      }
+   // --- cut off trailing three dots "..."
+   if ((fIsMenuItemText) && (strlen( szItem) > ulStripLen))
+      {
+      p = &szItem[ strlen( szItem) - ulStripLen];
+      if (!strcmp( p, CUTSTRING))
+         *p = 0;
+      }
 
    // insert item
    INSERTITEM( hwnd, ulListboxId, szItem);
@@ -303,6 +331,18 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
       _setupListbox( hwnd, IDCBX_MB1DBLCLICK, 
+                     psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
+                     MOUSE__MAX_MB1DBL);
+
+      _setupListbox( hwnd, IDCBX_SMB1DBLCLICK, 
+                     psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
+                     MOUSE__MAX_MB1DBL);
+
+      _setupListbox( hwnd, IDCBX_CMB1DBLCLICK, 
+                     psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
+                     MOUSE__MAX_MB1DBL);
+
+      _setupListbox( hwnd, IDCBX_AMB1DBLCLICK, 
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
                      MOUSE__MAX_MB1DBL);
       break;
@@ -577,7 +617,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
-      psdd->pd.ulActionMB1DBL = QUERYSELECTION( hwnd, IDCBX_MB1DBLCLICK, LIT_FIRST);
+      psdd->pd.ulActionMB1DBL  = QUERYSELECTION( hwnd, IDCBX_MB1DBLCLICK,  LIT_FIRST);
+      psdd->pd.ulActionSMB1DBL = QUERYSELECTION( hwnd, IDCBX_SMB1DBLCLICK, LIT_FIRST);
+      psdd->pd.ulActionCMB1DBL = QUERYSELECTION( hwnd, IDCBX_CMB1DBLCLICK, LIT_FIRST);
+      psdd->pd.ulActionAMB1DBL = QUERYSELECTION( hwnd, IDCBX_AMB1DBLCLICK, LIT_FIRST);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
@@ -590,7 +633,7 @@ switch (ulWindowId)
       psdd->pd.fTCPIPExecuteSetup     = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
       psdd->pd.fTCPIPSetGatewayName   = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
-      psdd->pd.fTCPIPSetLLAAddress     = QUERYCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS);
+      psdd->pd.fTCPIPSetLLAAddress    = QUERYCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS);
       QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       break;
 
@@ -640,7 +683,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
-      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, DEFAULT_MB1DBLCLICK);
+      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK,  DEFAULT_MB1DBLCLICK);
+      SETSELECTION( hwnd, IDCBX_SMB1DBLCLICK, DEFAULT_SMB1DBLCLICK);
+      SETSELECTION( hwnd, IDCBX_CMB1DBLCLICK, DEFAULT_CMB1DBLCLICK);
+      SETSELECTION( hwnd, IDCBX_AMB1DBLCLICK, DEFAULT_AMB1DBLCLICK);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
@@ -723,7 +769,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
-      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK, psdd->pd.ulActionMB1DBL);
+      SETSELECTION( hwnd, IDCBX_MB1DBLCLICK,  psdd->pd.ulActionMB1DBL);
+      SETSELECTION( hwnd, IDCBX_SMB1DBLCLICK, psdd->pd.ulActionSMB1DBL);
+      SETSELECTION( hwnd, IDCBX_CMB1DBLCLICK, psdd->pd.ulActionCMB1DBL);
+      SETSELECTION( hwnd, IDCBX_AMB1DBLCLICK, psdd->pd.ulActionAMB1DBL);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:

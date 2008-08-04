@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.15 2008-01-16 19:34:49 cla Exp $
+* $Id: commonita.rch,v 1.16 2008-08-04 22:26:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -148,7 +148,12 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Azioni mouse"
 #define IDT_IDGRP_MASELECT                  "Impostazioni azioni mouse"
-#define IDT_IDTXT_MB1DBLCLICK               "Doppio clic tasto uno:"
+#define IDT_IDTXT_MB1DBLCLICK               "Doppio clic tasto uno"
+// ### TODO (remove this comment line after translation)
+// ### please do not append a colon to the text
+#define IDT_IDTXT_SMB1DBLCLICK              "Action on Shift-Double-click of Button 1"
+#define IDT_IDTXT_CMB1DBLCLICK              "Action on Ctrl-Double-click of Button 1"
+#define IDT_IDTXT_AMB1DBLCLICK              "Action on Alt-Double-click of Button 1"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Gestione errori"
 #define IDT_IDGRP_NOTIFYSETUP               "Notifica errori"
@@ -240,11 +245,11 @@
 #define IDT_IDMEN_SCANCONNECTION            "~Ricerca connessioni"
 
 #define IDT_IDMEN_HOTSPOT                   "~Hotspot pubblico"
-#define IDT_IDMEN_HOTSPOT_CONNECT           "~connetti a hotspot"
-#define IDT_IDMEN_HOTSPOT_BROWSER           "lancia ~browser web"
-#define IDT_IDMEN_HOTSPOT_COPYPRF           "crea ~profilo connessione"
-#define IDT_IDMEN_HOTSPOT_SCAN              "~ricerca hotspot..."
-#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "lancia browser web"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Connetti a hotspot"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Lancia ~browser web"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "Crea ~profilo connessione"
+#define IDT_IDMEN_HOTSPOT_SCAN              "~Ricerca hotspot..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Lancia browser web"
 
 #define IDT_IDMEN_EDITPROFILE               "Aggiungi/~modifica profilo"
 #define IDT_IDMEN_SELECTPROFILE             "Seleziona ~profilo"
@@ -334,6 +339,9 @@
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Passa al prossimo profilo"
 #define IDT_IDSTR_MB1DBL_ENABLERADIO        "Abilita/disabilita radio"
 #define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Disabilita/abilita interfaccia TCP/IP"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Impostazioni"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Ricerca hotspot"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "Aggiungi/modifica profilo"
 
 #define IDT_IDSTR_HOTSPOT_PRFNAME           "<Hotspot pubblico>"
 

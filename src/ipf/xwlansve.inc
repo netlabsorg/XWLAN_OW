@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.58 2008-05-01 00:55:06 cla Exp $
+.. $Id: xwlansve.inc,v 1.59 2008-08-04 22:26:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -223,30 +223,51 @@ i scanningen) efter en anv„ndar-definierad tidsperiod
 .. ----------------------------------------
 .an IDPNL_MOUSEACTIONS
 .
-[=TITLE] st”der f”ljande musaktioner:
+.. ### TODO (remove this comment line after translation)
+The [=TITLE] supports the following mouse actions:
 .ul
-- ett klick med musknapp 2 p† widgeten kommer
-  att starta kontextmenyn
-- ett dubbel-klick med musknapp 1 p† widgeten
-- utan n†gra nedtrycka tangenter kommer att exekvera den aktion som definierats
-  p† [.IDPNL_PROPERTIES_PAGEMOUSE] sidan hos
-  [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
-- Alt-tangenten nedtryckt kommer att starta
-  [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
-- Shift-tangenten nedtryckt kommer att starta
-  [.IDPNL_PROFILE profildialogen]
-- Ctrl-tangenten nedtryckt kommer att starta
-  [.IDPNL_HOTSPOT_SCAN scanningsdialogen]. Den h„r dialogen „r
-  inte tillg„nglig f”r GenPrism typen av drivrutiner.
-- flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext,
-  inkluderande den aktuella statusen hos hos widgeten
-  och det valda Wireless LAN devicet.
-  Wireless LAN devicet kan v„ljas med sidan
-  [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
-  [.IDPNL_PROPERTIES anteckningboken med egenskaper]
+- a click with mouse button two on the widget will
+  launch the context menu
+- a double-click with mouse button one on the widget
+  will execute the action defined
+  on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
+  [.IDPNL_PROPERTIES properties notebook].
+- moving the mouse pointer over the widget will show
+  a bubble help text, including the current status
+  of the widget and selected Wireless LAN device.
+  The Wireless LAN device can be selected within the
+  [.IDPNL_PROPERTIES_PAGEDEVSELECT] page of the [=TITLE]
+  [.IDPNL_PROPERTIES properties notebook]
 
-Som till„gg till det kan f”nstret hos det [.IDPNL_EXEOPTIONS frist†ende programmet]
-flyttas med musknapp 1.
+In addition to that the window of the [.IDPNL_EXEOPTIONS standalone program]
+can be moved with mouse button one.
+............. previous translated section starts
+............. (remove this paragraph after translation)
+.. [=TITLE] st”der f”ljande musaktioner:
+.. .ul
+.. - ett klick med musknapp 2 p† widgeten kommer
+..   att starta kontextmenyn
+.. - ett dubbel-klick med musknapp 1 p† widgeten
+.. - utan n†gra nedtrycka tangenter kommer att exekvera den aktion som definierats
+..   p† [.IDPNL_PROPERTIES_PAGEMOUSE] sidan hos
+..   [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
+.. - Alt-tangenten nedtryckt kommer att starta
+..   [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
+.. - Shift-tangenten nedtryckt kommer att starta
+..   [.IDPNL_PROFILE profildialogen]
+.. - Ctrl-tangenten nedtryckt kommer att starta
+..   [.IDPNL_HOTSPOT_SCAN scanningsdialogen]. Den h„r dialogen „r
+..   inte tillg„nglig f”r GenPrism typen av drivrutiner.
+.. - flytta muspekaren ”ver widgeten kommer att visa bubbelhj„lptext,
+..   inkluderande den aktuella statusen hos hos widgeten
+..   och det valda Wireless LAN devicet.
+..   Wireless LAN devicet kan v„ljas med sidan
+..   [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
+..   [.IDPNL_PROPERTIES anteckningboken med egenskaper]
+.. 
+.. Som till„gg till det kan f”nstret hos det [.IDPNL_EXEOPTIONS frist†ende programmet]
+.. flyttas med musknapp 1.
+............. previous translated section ends
 
 .. ----------------------------------------
 .3 Monitor egenskaper
@@ -467,39 +488,95 @@ hos [=TITLE]:
 .an IDPNL_PROPERTIES_PAGEMOUSE
 .res 106
 .
-Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
-best„mmer musaktioner f”r widgeten:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= v„lj vilken aktion som skall tas, om widgeten dubbel-klickas
-  med musknapp 1:
+This page of the [=TITLE] properties notebook
+determines the action for the following mouse events:mouse actions for the widget:
+.ul compact
+- *[=IDT_IDTXT_MB1DBLCLICK]*
+- *[=IDT_IDTXT_SMB1DBLCLICK]*
+- *[=IDT_IDTXT_CMB1DBLCLICK]*
+- *[=IDT_IDTXT_AMB1DBLCLICK]*
+
+The following actions can be selected:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
-= detta l†ter widgeten antingen
+= this lets the widget either
 .ul compact
- - v„xla till n„sta anslutningsprofil, om en anslutning „r aktiv eller
- - aktivera [.IDPNL_CONFIGURE_PROFILESCAN anslutningsscanning], om den aktuella
-   profilen inte kunde anslutas
+  - switch to the next connection profile, if a connection is active  or
+  - activate the [.IDPNL_CONFIGURE_PROFILESCAN connection scan], if for the current
+    profile a connection could not yet be established
 .el
 - [=IDT_IDSTR_MB1DBL_NEXTPRF]
-= v„xlar till n„sta anslutningsprofil.
+= switch to the next connection profile.
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
-= aktiverar eller deaktiverar radion
+= enable or disable the radio
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
-= aktiverar eller deaktiverar TCP/IP interface
+= disable or enable the TCP/IP interface
 ...
-..  Detta „r anv„ndbart n„r du vill v„xla mellan wireless och ett
-..  kabel n„tverksinterface.
+..  This is useful when you want to switch between the wireless and
+..  a cabled network interface.
+- [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
+= launch the [.IDPNL_PROPERTIES properties notebook]
+- [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
+= launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+  not available for GenPrism style drivers.
+- [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
+= launch the [.IDPNL_PROFILE profile dialog]
 .el
-.. -----------------
-
 .at fc=red
 [=NOTE]
 .ul compact
-- Om radion „r deaktiverad, kan ingen v„xling av anslutningsprofil eller anslutningsscanning initieras med musen. Ett pip f”r att markera ett fel
-  kommer att genereras ist„llet.
+- If radio is disabled, no connection profile switch or connection scan
+  can be initiated with the mouse. An error beep is generated instead.
 .at fc
+
+............. previous translated section starts
+............. (remove this paragraph after translation)
+.. Den h„r sidan hos [=TITLE] anteckningsboken med egenskaper
+.. best„mmer musaktioner f”r widgeten:
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDTXT_MB1DBLCLICK]
+.. = v„lj vilken aktion som skall tas, om widgeten dubbel-klickas
+..   med musknapp 1:
+.. .. -----------------
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
+.. = detta l†ter widgeten antingen
+.. .ul compact
+..  - v„xla till n„sta anslutningsprofil, om en anslutning „r aktiv eller
+..  - aktivera [.IDPNL_CONFIGURE_PROFILESCAN anslutningsscanning], om den aktuella
+..    profilen inte kunde anslutas
+.. .el
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRF]
+.. = v„xlar till n„sta anslutningsprofil.
+.. - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
+.. = aktiverar eller deaktiverar radion
+.. - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
+.. = aktiverar eller deaktiverar TCP/IP interface
+.. ...
+.. ..  Detta „r anv„ndbart n„r du vill v„xla mellan wireless och ett
+.. ..  kabel n„tverksinterface.
+.. .el
+.. .. -----------------
+.. 
+.. .at fc=red
+.. [=NOTE]
+.. .ul compact
+.. - Om radion „r deaktiverad, kan ingen v„xling av anslutningsprofil eller anslutningsscanning initieras med musen. Ett pip f”r att markera ett fel
+..   kommer att genereras ist„llet.
+.. .at fc
+..
+...... to be taken from  panel IDPNL_MOUSEACTIONS:
+..
+.. - Alt-tangenten nedtryckt kommer att starta
+..   [.IDPNL_PROPERTIES anteckningsboken med egenskaper].
+.. - Shift-tangenten nedtryckt kommer att starta
+..   [.IDPNL_PROFILE profildialogen]
+.. - Ctrl-tangenten nedtryckt kommer att starta
+..   [.IDPNL_HOTSPOT_SCAN scanningsdialogen]. Den h„r dialogen „r
+..   inte tillg„nglig f”r GenPrism typen av drivrutiner.
+..
+............. previous translated section ends
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
@@ -1825,6 +1902,15 @@ _*Nytt:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+  properties notebook, the scan or the profile dialog.
+- added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
+  the mouse actions for double-click events when Shift-, Ctrl- or
+  Alt-Key is pressed
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
 
 .. ----------------------------------------
 .3 Version 3.10

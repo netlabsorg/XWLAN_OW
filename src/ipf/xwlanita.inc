@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.25 2008-05-01 00:55:06 cla Exp $
+.. $Id: xwlanita.inc,v 1.26 2008-08-04 22:26:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -227,16 +227,8 @@ qui). Tutti i simboli elencati qui possono essere
 - un clic del tasto due del mouse sull'elemento XCenter
   apre il menu contestuale
 - un doppio clic del tasto uno del mouse sull'elemento XCenter:
-  - se non si stanno premendo tasti, esegue l'azione definita
-    alla pagina [.IDPNL_PROPERTIES_PAGEMOUSE] del
-    [.IDPNL_PROPERTIES blocco appunti impostazioni];
-  - con il tasto Alt premuto, apre il
-    [.IDPNL_PROPERTIES blocco appunti impostazioni];
-  - con il tasto Maiusc premuto, apre la finestra di dialogo
-    [.IDPNL_PROFILE gestione profili];
-  - con il tasto Ctrl premuto, apre la
-    [.IDPNL_HOTSPOT_SCAN finestra di scansione]. Tale finestra non Š
-    disponibile se si sta usando un driver GenPrism.
+  esegue l'azione definita alla pagina [.IDPNL_PROPERTIES_PAGEMOUSE]
+  del [.IDPNL_PROPERTIES blocco appunti impostazioni]
 - spostando il puntatore del mouse sull'elemento XCenter viene
   visualizzato un testo informativo comprensivo dello stato corrente
   dell'elemento e del dispositivo LAN Wireless selezionato.
@@ -465,40 +457,95 @@ finestra di [=TITLE]:
 .an IDPNL_PROPERTIES_PAGEMOUSE
 .res 106
 .
-Questa pagina del blocco appunti impostazioni di [=TITLE]
-controlla le azioni mouse dell'elemento XCenter:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= selezionare l'azione da eseguire quando si clicca due volte
-  con il tasto uno del mouse sull'elemento XCenter:
+.. ### TODO (remove this comment line after translation)
+This page of the [=TITLE] properties notebook
+determines the action for the following mouse events:
+.ul compact
+- *[=IDT_IDTXT_MB1DBLCLICK]*
+- *[=IDT_IDTXT_SMB1DBLCLICK]*
+- *[=IDT_IDTXT_CMB1DBLCLICK]*
+- *[=IDT_IDTXT_AMB1DBLCLICK]*
+
+The following actions can be selected:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
-= l'elemento
+= this lets the widget either
 .ul compact
-  - se vi Š una connessione attiva passa al successivo profilo di connessione, oppure,
-  - se non Š possibile stabilire un collegamento utilizzando il profilo di connessione
-    corrente, attiva la [.IDPNL_CONFIGURE_PROFILESCAN ricerca connessioni]
+  - switch to the next connection profile, if a connection is active  or
+  - activate the [.IDPNL_CONFIGURE_PROFILESCAN connection scan], if for the current
+    profile a connection could not yet be established
 .el
 - [=IDT_IDSTR_MB1DBL_NEXTPRF]
-= passa al profilo di connessione successivo
+= switch to the next connection profile.
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
-= abilita o disabilita la radio
+= enable or disable the radio
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
-= disabilita o abilita l'interfaccia TCP/IP
-...
-..  Quest'opzione utile se si vuole passare dall'interfaccia di rete wireless
-..  a quella via cavo.
+= disable or enable the TCP/IP interface
+..  This is useful when you want to switch between the wireless and
+..  a cabled network interface.
+- [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
+= launch the [.IDPNL_PROPERTIES properties notebook]
+- [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
+= launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+  not available for GenPrism style drivers.
+- [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
+= launch the [.IDPNL_PROFILE profile dialog]
 .el
-.. -----------------
-
 .at fc=red
 [=NOTE]
 .ul compact
-- se la radio Š disabilitata, non Š possibile cambiare profilo di connessione
-  o attivare la ricerca connessione usando il mouse. Si avr… invece un bip di
-  errore.
+- If radio is disabled, no connection profile switch or connection scan
+  can be initiated with the mouse. An error beep is generated instead.
 .at fc
+............. previous translated section starts
+............. (remove this paragraph after translation)
+.. Questa pagina del blocco appunti impostazioni di [=TITLE]
+.. controlla le azioni mouse dell'elemento XCenter:
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDTXT_MB1DBLCLICK]
+.. = selezionare l'azione da eseguire quando si clicca due volte
+..   con il tasto uno del mouse sull'elemento XCenter:
+.. .. -----------------
+.. .pl [=PARMLIST_PARMS]
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
+.. = l'elemento
+.. .ul compact
+..   - se vi Š una connessione attiva passa al successivo profilo di connessione, oppure,
+..   - se non Š possibile stabilire un collegamento utilizzando il profilo di connessione
+..     corrente, attiva la [.IDPNL_CONFIGURE_PROFILESCAN ricerca connessioni]
+.. .el
+.. - [=IDT_IDSTR_MB1DBL_NEXTPRF]
+.. = passa al profilo di connessione successivo
+.. - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
+.. = abilita o disabilita la radio
+.. - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
+.. = disabilita o abilita l'interfaccia TCP/IP
+.. ...
+.. ..  Quest'opzione utile se si vuole passare dall'interfaccia di rete wireless
+.. ..  a quella via cavo.
+.. .el
+.. .. -----------------
+.. 
+.. .at fc=red
+.. [=NOTE]
+.. .ul compact
+.. - se la radio Š disabilitata, non Š possibile cambiare profilo di connessione
+..   o attivare la ricerca connessione usando il mouse. Si avr… invece un bip di
+..   errore.
+.. .at fc
+..
+...... removed from panel IDPNL_MOUSEACTIONS:
+..
+..   - con il tasto Alt premuto, apre il
+..     [.IDPNL_PROPERTIES blocco appunti impostazioni];
+..   - con il tasto Maiusc premuto, apre la finestra di dialogo
+..     [.IDPNL_PROFILE gestione profili];
+..   - con il tasto Ctrl premuto, apre la
+..     [.IDPNL_HOTSPOT_SCAN finestra di scansione]. Tale finestra non Š
+..     disponibile se si sta usando un driver GenPrism.
+..
+............. previous translated section ends
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEERROR]
@@ -1828,6 +1875,15 @@ Una volta eseguita questa modifica, baster… un doppio clic sull'elemento XCenter
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+  properties notebook, the scan or the profile dialog.
+- added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
+  the mouse actions for double-click events when Shift-, Ctrl- or
+  Alt-Key is pressed
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
 
 .. ----------------------------------------
 .3 Versione 3.10

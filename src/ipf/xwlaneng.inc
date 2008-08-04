@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.186 2008-05-01 00:55:06 cla Exp $
+.. $Id: xwlaneng.inc,v 1.187 2008-08-04 22:26:38 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -228,16 +228,9 @@ The [=TITLE] supports the following mouse actions:
 - a click with mouse button two on the widget will
   launch the context menu
 - a double-click with mouse button one on the widget
-  - with no keys pressed will execute the action defined
-    on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
-    [.IDPNL_PROPERTIES properties notebook].
-  - with the Alt key pressed will launch the
-    [.IDPNL_PROPERTIES properties notebook].
-  - with the Shift key pressed will launch the
-    [.IDPNL_PROFILE profile dialog]
-  - with the Ctrl key pressed will launch the
-    [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
-    not available for GenPrism style drivers.
+  will execute the action defined
+  on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
+  [.IDPNL_PROPERTIES properties notebook].
 - moving the mouse pointer over the widget will show
   a bubble help text, including the current status
   of the widget and selected Wireless LAN device.
@@ -467,11 +460,14 @@ of the [=TITLE]
 .res 106
 .
 This page of the [=TITLE] properties notebook
-determines the mouse actions for the widget:
-.pl [=PARMLIST_PARMS]
-- [=IDT_IDTXT_MB1DBLCLICK]
-= select the action to take, if the widget is double-clicked
-  with mouse button one:
+determines the action for the following mouse events:
+.ul compact
+- *[=IDT_IDTXT_MB1DBLCLICK]*
+- *[=IDT_IDTXT_SMB1DBLCLICK]*
+- *[=IDT_IDTXT_CMB1DBLCLICK]*
+- *[=IDT_IDTXT_AMB1DBLCLICK]*
+
+The following actions can be selected:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
@@ -490,9 +486,14 @@ determines the mouse actions for the widget:
 ...
 ..  This is useful when you want to switch between the wireless and
 ..  a cabled network interface.
+- [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
+= launch the [.IDPNL_PROPERTIES properties notebook
+- [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
+= launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
+  not available for GenPrism style drivers.
+- [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
+= launch the [.IDPNL_PROFILE profile dialog]
 .el
-.. -----------------
-
 .at fc=red
 [=NOTE]
 .ul compact
@@ -1823,6 +1824,15 @@ _*New:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+  properties notebook, the scan or the profile dialog.
+- added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
+  the mouse actions for double-click events when Shift-, Ctrl- or
+  Alt-Key is pressed
+
+_*Online Help:*_
+.ul compact
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
 
 .. ----------------------------------------
 .3 Version 3.10
