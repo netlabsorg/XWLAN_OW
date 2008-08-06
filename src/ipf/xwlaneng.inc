@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.187 2008-08-04 22:26:38 cla Exp $
+.. $Id: xwlaneng.inc,v 1.188 2008-08-06 17:34:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -487,7 +487,7 @@ The following actions can be selected:
 ..  This is useful when you want to switch between the wireless and
 ..  a cabled network interface.
 - [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
-= launch the [.IDPNL_PROPERTIES properties notebook
+= launch the [.IDPNL_PROPERTIES properties notebook]
 - [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
 = launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
   not available for GenPrism style drivers.
