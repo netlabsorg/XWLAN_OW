@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.4 2008-04-13 21:20:36 cla Exp $
+* $Id: trcmsg.c,v 1.5 2008-08-16 14:33:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,12 +45,15 @@ typedef struct _MSGTYPE {
 
 static VOID __initEntry( PMSGTYPE pmt, ULONG ulMsgType, PSZ pszKey)
 {
+         DATETIME       dt;
+
 if (pmt)
    {
    pmt += ulMsgType;
    pmt->pszKey       = pszKey;
-   pmt->fShowMessage = FALSE;
-   pmt->uchLastSec   = -1;
+   READINITVALUE( pmt->pszKey, pmt->fShowMessage);
+   DosGetDateTime( &dt);
+   pmt->uchLastSec   = dt.seconds;
    }
 return;
 }
@@ -161,6 +164,7 @@ BOOL TrcIsMsgTraceActive( ULONG ulMsgType)
 {
          PMSGTYPE       pmt;
 
-return (_getMessageType( ulMsgType) != NULL);
+pmt = _getMessageType( ulMsgType);
+return (pmt) ? pmt->fShowMessage : FALSE;
 }
 
