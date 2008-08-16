@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: makedep.cmd,v 1.1 2004-06-21 20:39:15 warped Exp $
+* $Id: makedep.cmd,v 1.2 2008-08-16 15:37:19 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,5 +23,5 @@
 
  PARSE ARG OutDir DepFileName;
 
- '@fastdep -o' OutDir '-d' DepFileName '-a- *.c *.h *.rc'
+ '@fastdep -o' OutDir '-d' DepFileName '-a- *.c *.h *.rc 2>&1 | find /v "warning include file"'
 
