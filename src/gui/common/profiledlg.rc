@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rc,v 1.4 2006-09-13 21:33:30 cla Exp $
+* $Id: profiledlg.rc,v 1.5 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,5 +43,10 @@ BEGIN
   IDSTR_MTUTYPE_ETHERNETMAX      IDT_IDSTR_MTUTYPE_ETHERNETMAX
   IDSTR_MTUTYPE_DSL              IDT_IDSTR_MTUTYPE_DSL
   IDSTR_MTUTYPE_USERDEFINED      IDT_IDSTR_MTUTYPE_USERDEFINED
+
+  IDSTR_CONFIGTYPE_NONE          IDT_IDSTR_CONFIGTYPE_NONE
+  IDSTR_CONFIGTYPE_DHCP          IDT_IDSTR_CONFIGTYPE_DHCP
+  IDSTR_CONFIGTYPE_MANUALLY      IDT_IDSTR_CONFIGTYPE_MANUALLY
+
 
 END

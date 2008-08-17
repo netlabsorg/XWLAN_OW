@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.10 2008-04-13 20:32:05 cla Exp $
+* $Id: tcpcfg.ih,v 1.11 2008-08-17 21:35:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -26,6 +26,9 @@
 
 /* include other XLWAN library headers */
 #include <trcapi.h>
+
+/* include project main definitions */
+#include <project.h>
 
 /* include TCP/IP headers */
 #define TCPV40HDRS
@@ -82,9 +85,11 @@ APIRET _getSocketError( VOID);
 #define SOCKETERROR()  _getSocketError()
 
 APIRET _getTcpIpConfigFile( ULONG ulConfigFileType, PSZ pszBuffer, ULONG ulBuflen);
-#define TCPCFG_CONFIG_SETUP    0
-#define TCPCFG_CONFIG_RESOLV2  1
-#define TCPCFG_CONFIG_HOSTS    2
+#define TCPCFG_CONFIG_SETUP     0
+#define TCPCFG_CONFIG_RESOLV2   1
+#define TCPCFG_CONFIG_HOSTS     2
+#define TCPCFG_CONFIG_DHCPCDCFG 3
+#define TCPCFG_CONFIG_DHCPCDDB  4
 
 #endif // TCPCFG_IH
 

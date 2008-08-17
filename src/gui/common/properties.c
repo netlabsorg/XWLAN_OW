@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.c,v 1.33 2008-08-04 22:26:37 cla Exp $
+* $Id: properties.c,v 1.34 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -86,6 +86,13 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_SETLLAADDRESS                "TCPIPSetLLAAddress"
 #define INI_KEYNAME_WPASUPPLICANTVISIBLE         "WPASupplicantVisible"
 #define INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL      "WPASupplicantDebugLevel"
+#define INI_KEYNAME_DHCPCFG_ENABLECONFIGURE      "DHCPEnableConfigure"
+#define INI_KEYNAME_DHCPCFG_RESETCLIENTDB        "DHCPResetClientDb"
+#define INI_KEYNAME_DHCPCFG_ENABLELOG            "DHCPEnableLog"
+#define INI_KEYNAME_DHCPCFG_LOGFILE              "DHCPLogfile"
+#define INI_KEYNAME_DHCPCFG_NUMLOGFILES          "DHCPNumLogfiles"
+#define INI_KEYNAME_DHCPCFG_LOGFILESIZEKB        "DHCPLogfileSizeKb"
+#define INI_KEYNAME_DHCPCFG_RESETLOG             "DHCPResetLog"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -332,11 +339,34 @@ do
    else
       ppd->ulWpaSupplicantDebuglevel = DEFAULT_WPASUPPLICANTDEBUGLEVEL;
 
+   // ------ DHCP properties
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_ENABLECONFIGURE, ppd->fEnableConfigure))
+      ppd->fEnableConfigure = DEFAULT_DHCPCFG_ENABLECONFIGURE;
+
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_RESETCLIENTDB, ppd->fResetClientDb))
+      ppd->fResetClientDb = DEFAULT_DHCPCFG_RESETCLIENTDB;
+
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG, ppd->fEnableLog))
+      ppd->fEnableLog = DEFAULT_DHCPCFG_ENABLELOG;
+
+   if (!READINITSTRING( INI_KEYNAME_DHCPCFG_LOGFILE, ppd->szLogfile))
+      GetDefaultDHCPLogFile( ppd->szLogfile, sizeof( ppd->szLogfile));
+
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_NUMLOGFILES, ppd->ulNumLogfiles))
+      ppd->ulNumLogfiles = DEFAULT_DHCPCFG_NUMLOGFILES;
+
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_LOGFILESIZEKB, ppd->ulLogfileSizeKb))
+      ppd->ulLogfileSizeKb = DEFAULT_DHCPCFG_LOGFILESIZEKB;
+
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_RESETLOG, ppd->fResetLog))
+      ppd->fResetLog = DEFAULT_DHCPCFG_RESETLOG;
+
    // ------------------------------------------------------------------------------
 
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
 
+   // done
    fResult = TRUE;
 
    } while (FALSE);
@@ -425,6 +455,15 @@ do
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE,        ppd->fWpaSupplicantVisible);
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL,     ppd->ulWpaSupplicantDebuglevel);
 
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLECONFIGURE,     ppd->fEnableConfigure);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_RESETCLIENTDB,       ppd->fResetClientDb);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG,           ppd->fEnableLog);
+   WRITEINITSTRING( INI_KEYNAME_DHCPCFG_LOGFILE,            ppd->szLogfile);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_NUMLOGFILES,         ppd->ulNumLogfiles);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_LOGFILESIZEKB,       ppd->ulLogfileSizeKb);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_RESETLOG,            ppd->fResetLog);
+
+   // done
    fResult = TRUE;
 
    } while (FALSE);

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.c,v 1.9 2008-04-21 21:38:46 cla Exp $
+* $Id: tcpcfg.c,v 1.10 2008-08-17 21:35:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,6 +88,7 @@ static   PSZ            pszExecutable = "DHCPCD.EXE";
 
          PSZ            pszEnvEtc = getenv( "ETC");
          CHAR           szFile[ _MAX_PATH];
+         PSZ            pszEtcFilename = NULL;
 
 do
    {
@@ -112,13 +113,10 @@ do
          strcpy( strrchr( szFile, '\\'), "\\setup.cmd");
          break;
 
-      case TCPCFG_CONFIG_RESOLV2:
-         sprintf( szFile, "%s\\resolv2", pszEnvEtc);
-         break;
-
-      case TCPCFG_CONFIG_HOSTS:
-         sprintf( szFile, "%s\\hosts", pszEnvEtc);
-         break;
+      case TCPCFG_CONFIG_RESOLV2:   pszEtcFilename = "resolv2";    break;
+      case TCPCFG_CONFIG_HOSTS:     pszEtcFilename = "hosts";      break;
+      case TCPCFG_CONFIG_DHCPCDDB:  pszEtcFilename = "dhcpc.db";   break;
+      case TCPCFG_CONFIG_DHCPCDCFG: pszEtcFilename = "dhcpcd.cfg"; break;
 
       default:
          rc = ERROR_INVALID_PARAMETER;
@@ -126,6 +124,10 @@ do
       }
    if (rc != NO_ERROR)
       break;
+
+   // assemble etc filename here
+   if (pszEtcFilename)
+      sprintf( szFile, "%s\\%s", pszEnvEtc, pszEtcFilename);
 
    // check buffer
    if (strlen( szFile) + 1 > ulBuflen)

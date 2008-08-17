@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.h,v 1.48 2007-03-09 21:04:37 cla Exp $
+* $Id: client.h,v 1.49 2008-08-17 21:35:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -178,6 +178,7 @@ BOOL ClientDetermineNewBitmapSet( PCLIENTDATA pcd, PSZ pszSource,
                                   PSTATUSBITMAPFILELIST psbflCurrent,
                                   PSTATUSBITMAPFILELIST psbflNew);
 BOOL ClientPerformManipulationAction( PCLIENTDATA pcd, PSZ pszSource);
+VOID ClientMergeDhcpProperties( PPROFILEDATA pprf, PPROPERTIESDATA pprop);
 
 #endif // CLIENT_H
 

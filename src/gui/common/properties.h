@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: properties.h,v 1.28 2008-08-04 22:26:37 cla Exp $
+* $Id: properties.h,v 1.29 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -62,6 +62,14 @@ typedef struct _PROPERTIESDATA {
          BOOL           fTCPIPSetLLAAddress;
          BOOL           fWpaSupplicantVisible;
          ULONG          ulWpaSupplicantDebuglevel;
+         /* global DHCP configuration options from struct DHCPCFG */
+         BOOL           fEnableConfigure;
+         BOOL           fResetClientDb;
+         BOOL           fEnableLog;
+         CHAR           szLogfile[ CCHMAXPATH];
+         ULONG          ulNumLogfiles;
+         ULONG          ulLogfileSizeKb;
+         BOOL           fResetLog;
          STATUSBITMAPFILELIST sbfl;
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
@@ -149,6 +157,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_TCPIPSETLLAADDRESS               TRUE
 #define DEFAULT_WPASUPPLICANTVISIBLE             FALSE
 #define DEFAULT_WPASUPPLICANTDEBUGLEVEL          SUPPLICANTDEBUGLEVEL_INFO
+// defaults or DHCP Config values see tcpdhcp.h
 
 // prototypes
 BOOL ReadProperties( PPROPERTIESDATA ppd);

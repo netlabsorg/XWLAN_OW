@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.83 2008-08-04 22:26:40 cla Exp $
+* $Id: commondeu.rch,v 1.84 2008-08-17 21:35:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,7 +77,7 @@
 
 // ---------------- dialog resource strings for standalone executable welcome dialog
 
-#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Wilkommen!"
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Willkommen!"
 #define IDT_IDTXT_WELCOME1                  "Wilkommen zu der neuen alleinstehenden Version des " __PROGNAME__ ", " \
                                             "die, im Gegensatz zum XCenter Widget, ausserhalb des "        \
                                             "XCenters verwendet wird."
@@ -135,6 +135,14 @@
 #define IDT_IDCHB_GATEWAYNAME               "Router Name im DNS-Nameeintragen"
 #define IDT_IDTXT_GATEWAYNAME               "Name fÅr Router"
 #define IDT_IDCHB_SETLLAADDRESS             "Setze LLA-Adressen bei Verbindungsabbau"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP2     "TCP/IP"
+#define IDT_IDGRP_DHCP                      "Einstellungen fÅr DHCP Client"
+#define IDT_IDCHB_DHCPCONFIGURE             "DHCP Client konfigurieren"
+#define IDT_IDCHB_DHCPRESETCLIENTDB         "Datenbank vor Anfrage zurÅcksetzen"
+#define IDT_IDCHB_DHCPLOG                   "Log aktivieren"
+#define IDT_IDTXT_DHCPLOGFILE               "Logdatei"
+#define IDT_IDCHB_DHCPRESETLOG              "Logdatei vor Anfrage zurÅcksetzen"
 
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "Einstellungen fÅr WPA Supplicant"
@@ -205,9 +213,15 @@
 
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP-Einstellungen"
-#define IDT_IDRBT_CONFIGNONE                "Nicht konfigurieren"
-#define IDT_IDRBT_CONFIGDHCP                "Automatisch mit DHCP konfigurieren"
-#define IDT_IDRBT_CONFIGMANUALLY            "Manuell konfigurieren"
+#define IDT_IDTXT_CONFIGTYPE                "Konfiguationsart"
+#define IDT_IDCHB_OPTIONDNS                 "DNS Optionen anfordern"
+#define IDT_IDCHB_OPTIONSTATICROUTES        "Statische Routen anfordern"
+#define IDT_IDCHB_OPTIONHOSTNAME            "Hostname angeben"
+#define IDT_IDCHB_OPTIONREJECTOTHER         "Andere Optionen zurÅckweisen"
+#define IDT_IDTXT_DHCPNOTACTIVE             "Die Konfiguration des DHCP-Clients ist nicht aktiv." \
+                                            "\015\015" \
+                                            "Aktivieren Sie diese in den TCP/IP-Seiten der Einstellungen "\
+                                            "des " __PROGNAME__ ", um hier weitere Einstellungen vornehmen zu kînnen!"
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP-Adresse"
 #define IDT_IDTXT_NETMASK                   "Netzwerkmaske (leer fÅr Standardmaske)"
 
@@ -330,6 +344,10 @@
 #define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Standard fÅr Ethernet"
 #define IDT_IDSTR_MTUTYPE_DSL               "Optimiert fÅr DSL"
 #define IDT_IDSTR_MTUTYPE_USERDEFINED       "Benutzerdefiniert"
+
+#define IDT_IDSTR_CONFIGTYPE_NONE           "Nicht konfigurieren"
+#define IDT_IDSTR_CONFIGTYPE_DHCP           "Automatisch mit DHCP konfigurieren"
+#define IDT_IDSTR_CONFIGTYPE_MANUALLY       "Manuell konfigurieren"
 
 #define IDT_IDSTR_RADIOPROFILE              "letzte Einstellung beibehalten"
 #define IDT_IDSTR_RADIOON                   "Bei Start aktivieren"

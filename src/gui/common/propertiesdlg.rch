@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.rch,v 1.13 2008-08-04 22:26:38 cla Exp $
+* $Id: propertiesdlg.rch,v 1.14 2008-08-17 21:35:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,6 +66,15 @@
 #define IDTXT_GATEWAYNAME              0x3307
 #define IDENT_GATEWAYNAME              0x3308
 #define IDCHB_SETLLAADDRESS            0x3309
+
+#define IDDLG_PROPERTIES_PAGETCPIP2    0x3320
+#define IDGRP_DHCP                     0x3321
+#define IDCHB_DHCPCONFIGURE            0x3322
+#define IDCHB_DHCPRESETCLIENTDB        0x3323
+#define IDCHB_DHCPLOG                  0x3324
+#define IDTXT_DHCPLOGFILE              0x3325
+#define IDENT_DHCPLOGFILE              0x3326
+#define IDCHB_DHCPRESETLOG             0x3327
 
 #define IDDLG_PROPERTIES_PAGEWPASUPP   0x3400
 #define IDGRP_WPASUPP                  0x3401

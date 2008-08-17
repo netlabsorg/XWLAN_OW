@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.188 2008-08-06 17:34:13 cla Exp $
+.. $Id: xwlaneng.inc,v 1.189 2008-08-17 21:35:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -339,7 +339,7 @@ well as capabilities of the driver:
   the Wireless LAN devices in the system
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP] 1/2
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGETCPIP
 .res 103
@@ -393,6 +393,34 @@ of the TCP/IP interface of the Wireless LAN device:
 = select this option to set an LLA Address (169.254/16) for the TCP/IP
   interface of the wireless network interface, when a Wireless LAN connection
   is disconnected from.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP2] 2/2
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP2
+.res 1031
+.
+This page of the [=TITLE] properties notebook
+determines the properties for the configuration
+of the DHCP client:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_DHCPCONFIGURE]
+= select this option to let the [=TITLE] configure the DHCP
+  client. This rewrites the
+  [.IDPNL_CONFIGURE_DHCP DHCP Client configuration file]
+  before every DHCP lease request
+- [=IDT_IDCHB_DHCPRESETCLIENTDB]
+= select this option to reset the DHCP Client database before
+  putting a DHCP lease request. In some cases this helps 
+  preventing from problems when a DHCP lease cannot be refreshed,
+  and only a new request works
+- [=IDT_IDCHB_DHCPLOG]
+= select this option to let the DHCP client create a logfile
+- [=IDT_IDTXT_DHCPLOGFILE]
+= select this option to determine the logfile
+- [=IDT_IDCHB_DHCPRESETLOG]
+= select this option to reset the logfile before putting a new
+  DHCP lease request
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -818,10 +846,10 @@ This page of the properties notebook for a
 connection profile of the [=TITLE]
 determines the TCP/IP configuration properties:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDRBT_CONFIGNONE]
+- [=IDT_IDSTR_CONFIGTYPE_NONE]
 = select this option to let the [=TITLE] not configure the
   TCP/IP interface of your Wireless LAN device
-- [=IDT_IDRBT_CONFIGDHCP]
+- [=IDT_IDSTR_CONFIGTYPE_DHCP]
 = select this option to let the [=TITLE] configure the
   TCP/IP interface of your Wireless LAN
   device automatically using DHCP.
@@ -832,9 +860,27 @@ determines the TCP/IP configuration properties:
   The DHCP configuration can be forced by executing *ifconfig #lanx# down*
   on the command line for the respective TCP/IP interface before selecting the
   connection profile set to DHCP configuration.
-- [=IDT_IDRBT_CONFIGMANUALLY]
+.
+.
+  Select the following options in order to configure the respective 
+  [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP options]:
+.. ---------------
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_OPTIONDNS]
+= select to request DNS related values from the DHCP server
+- [=IDT_IDCHB_OPTIONSTATICROUTES]
+= select to request static routes provided by the DHCP server
+- [=IDT_IDCHB_OPTIONHOSTNAME]
+= select to provide the DHCP server with the hostname of your system
+- [=IDT_IDCHB_OPTIONREJECTOTHER]
+= select this option to reject all other options but the requested ones
+.el
+.. ---------------
+- [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
 = select this option to determine the TCP/IP address and network mask for the
   TCP/IP interface of your Wireless LAN device manually
+.. ---------------
+.pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TCPIPADDRESS]
 = specifies the address for the TCP/IP interface
   of your Wireless LAN device, if configured manually
@@ -845,6 +891,8 @@ determines the TCP/IP configuration properties:
   is used.
 - [=IDT_IDPBS_CONFIGMORETCPIP]
 = allows the [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
+.el
+.. ---------------
 
 .. ----------------------------------------
 .5 Configuration of more TCP/IP options
@@ -1162,9 +1210,9 @@ Within a self-created [.IDPNL_PROFILEPROPERTIES connection profile],
 three types of [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration]
 can be selected:
 .ul compact
-- [=IDT_IDRBT_CONFIGNONE]
-- [=IDT_IDRBT_CONFIGDHCP]
-- [=IDT_IDRBT_CONFIGMANUALLY]
+- [=IDT_IDSTR_CONFIGTYPE_NONE]
+- [=IDT_IDSTR_CONFIGTYPE_DHCP]
+- [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
 
 When connecting to a hotspot, a default built-in connection profile is being used,
 assuming that no security (no encryption) and automatic TCP/IP configuration via DHCP
@@ -1724,8 +1772,8 @@ connection to one given network:
 .ul compact
   - on the properties notebook [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
     for this connection profile select either:
-    - *[=IDT_IDRBT_CONFIGDHCP]* or
-    - *[=IDT_IDRBT_CONFIGMANUALLY]*
+    - *[=IDT_IDSTR_CONFIGTYPE_DHCP]* or
+    - *[=IDT_IDSTR_CONFIGTYPE_MANUALLY]*
     for the TCP/IP interface of the Wireless LAN device. If you choose manual
     configuration, don't forget to configue the TCP/IP address of the
     router component of your network providing internet access as the
@@ -1802,6 +1850,97 @@ will switch between cabled and wireless interface.
   deactivating and reconfiguring the TCP/IP interface. If you mix the methods,
   switching back and forth will not work in all cases.
 
+.. ----------------------------------------
+.3 Configuring the DHCP Client 
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP
+.
+The DHCP client is configured by the [=TITLE],
+when
+.ol compact
+- configuration of the DHCP client is activated
+  in the [.IDPNL_PROPERTIES_PAGETCPIP2 properties] of the program and
+- the corresponding options are selected within the 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]
+
+[=TOPICS]
+.su H50
+
+.. ----------------------------------------
+.4 DHCP Options
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP_OPTIONS
+.
+The following DHCP options are configured by 
+the [=TITLE], when the respective configuration is
+activated:
+
+*[=IDT_IDCHB_OPTIONDNS]*
+.fo off
+option 6          ## request Domain Name Server
+option 15         ## request Domain Name
+.fo on
+..
+*[=IDT_IDCHB_OPTIONSTATICROUTES]*
+.fo off
+option 33         ## request Static Routes
+.fo on
+..
+*[=IDT_IDCHB_OPTIONHOSTNAME]*
+.fo off
+option 12 "hostname" ## provide hostname
+.fo on
+where #hostname# is replaced with the value of the evironment variable HOSTNAME.
+
+Always requested are the following options:
+.fo off
+option 1          ## request Subnet Mask
+option 3          ## request Router (Gateway)
+option 26         ## request MTU size
+option 28         ## request Broadcast Address
+.fo on
+
+*[=IDT_IDCHB_OPTIONREJECTOTHER]*
+.fo off
+otherOptions reject
+.fo on
+This option lets the DHCP Client reject all options but the requested ones.
+Otherwise all options provided by the DHCP server are processed.
+
+.. ----------------------------------------
+.4 writing the DHCP client configuration file
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP_WRITE
+.
+Before every request of a DHCP lease, the [=TITLE] restarts
+the DHCP Client Deamon.
+
+Before that, and if the configuration of the DHCP client is
+enabled in the properties of the [=TITLE], the DHCP client
+configuration file *%etc%\dhcpcd.cfg* is being checked,
+and, if not containing the exact required content,
+gets overwritten. All changes that may have been applied
+before manually, get lost by that.
+
+When writing the file, the [=TITLE] attaches an extended attribute
+named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating 
+a backup is required before overwriting it.
+.
+On the first write of the file, the file will not carry the extended
+attribute. Then a backup copy is stored under the name of 
+*%etc%\dhcpcd.bak*, overwriting an existing file with that name.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- if the configuration of the DHCP client is not enabled,
+  the DHCP client is used with the currently existing
+  configuration file.
+- the backup file is not restored automatically, if the
+  configuration by the [=TITLE] was activated and then
+  is deactivated.
+.at
+
 .... ----------------------------------------
 ...2 Limitations
 .... ----------------------------------------
@@ -1829,10 +1968,16 @@ _*New:*_
 - added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
   the mouse actions for double-click events when Shift-, Ctrl- or
   Alt-Key is pressed
+- added new [.IDPNL_PROPERTIES_PAGETCPIP2 global] and
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP profile] properties for
+  configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
 
 _*Online Help:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
+- [.IDPNL_PROPERTIES_PAGETCPIP2]: added new panel for DHCP properties
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added new panel for DHCP properties
+- [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
 
 .. ----------------------------------------
 .3 Version 3.10

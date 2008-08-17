@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.23 2008-04-13 20:38:17 cla Exp $
+* $Id: xwlprf.c,v 1.24 2008-08-17 21:35:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -437,7 +437,9 @@ do
 
    // configure TCP/IP interface
    printf( "- configuring TCP/IP interface lan%u\n", ulIpInterface);
-   rc = WLanConfigureIpInterface( ulIpInterface, &pdTmp.tcd, NULL, pd.fTCPIPSetLLAAddress);
+   ClientMergeDhcpProperties( &pdTmp, &pd);
+   rc = WLanConfigureIpInterface( ulIpInterface, &pdTmp.tcd, &pdTmp.dhcpcfg,
+                                  NULL, pd.fTCPIPSetLLAAddress);
    if (rc != NO_ERROR)
       break;
 

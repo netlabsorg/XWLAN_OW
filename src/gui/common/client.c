@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.206 2008-08-04 22:26:37 cla Exp $
+* $Id: client.c,v 1.207 2008-08-17 21:35:37 cla Exp $
 *
 * ===========================================================================
 *
@@ -3085,7 +3085,8 @@ switch (ulCommandId)
          // if ((rc == NO_ERROR) && (pdTmp.tcd.ulCfgType == WLAN_TCPCFG_DHCP))
          //    {
          //    DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
-         //    rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
+         //    // note for 3.11: add code to setup dhcpcfg before reactivating code
+         //    rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &pdTmp.dhcpcfg, &fIpInterfaceModified);
          //    if (rc != NO_ERROR)
          //       {
          //       BEEP_ERROR_CONFIG( pcd);
@@ -3137,6 +3138,7 @@ switch (ulCommandId)
       sdd.hptrSysIcon          = pcd->hptrSysIcon;
       sdd.ulGlobalCapabilities = pcd->ulGlobalCapabilities;
       strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
+      sdd.fDHCPClientCfgActive = pcd->pd.fEnableConfigure;
       LaunchSelectDialog( hwnd, &sdd);
 
       strcpy( pcd->pd.szProfilePath, sdd.szProfilePath);
@@ -3461,8 +3463,10 @@ switch (ulTimerId)
 
                   // configure TCP/IP interface
                   DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
+                  ClientMergeDhcpProperties( &pdTmp, &pcd->pd);
                   rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface,
                                                  &pdTmp.tcd,
+                                                 &pdTmp.dhcpcfg,
                                                  &fIpInterfaceModified,
                                                  pcd->pd.fTCPIPSetLLAAddress);
                   if (rc != NO_ERROR)
@@ -4302,3 +4306,27 @@ printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
        
+// --------------------------------------------------------------------------
+
+VOID ClientMergeDhcpProperties( PPROFILEDATA pprf, PPROPERTIESDATA pprop)
+{
+do
+   {
+   // check parms
+   if ((!pprf) || (!pprop))
+      break;
+
+   // copy DHCP related properties values to profile
+   pprf->dhcpcfg.fEnableConfigure  = pprop->fEnableConfigure;
+   pprf->dhcpcfg.fResetClientDb    = pprop->fResetClientDb;
+   pprf->dhcpcfg.fEnableLog        = pprop->fEnableLog;
+   pprf->dhcpcfg.ulNumLogfiles     = pprop->ulNumLogfiles;
+   pprf->dhcpcfg.ulLogfileSizeKb   = pprop->ulLogfileSizeKb;
+   pprf->dhcpcfg.fResetLog         = pprop->fResetLog;
+   strcpy( pprf->dhcpcfg.szLogfile,       pprop->szLogfile);
+
+   } while (FALSE);
+
+return;
+}
+

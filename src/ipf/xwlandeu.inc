@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.179 2008-08-04 22:26:38 cla Exp $
+.. $Id: xwlandeu.inc,v 1.180 2008-08-17 21:35:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -342,7 +342,7 @@ des Treibers an:
   die die vorhandenen Wireless LAN Einheiten steuern.
 
 .. ----------------------------------------
-.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP]
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP] 1/2
 .. ----------------------------------------
 .an IDPNL_PROPERTIES_PAGETCPIP
 .res 103
@@ -400,6 +400,33 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 = wÑhlen Sie diese Option, damit fÅr die TCP/IP-Schnittstelle des
   kabellosen Netzwerkadapters eine LLA-Adresse (169.254/16) gesetzt wird,
   wenn eine Wireless LAN-Verbindung beendet wird.
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP2] 2/2
+.. ----------------------------------------
+.an IDPNL_PROPERTIES_PAGETCPIP2
+.res 1031
+.
+Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
+legt die Eigenschaften fÅr die Konfiguration des
+DHCP-Clients fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_DHCPCONFIGURE]
+= wÑhlen Sie diese Option, damit der [=TITLE] den DHCP Client konfiguriert.
+  Damit wird  die [.IDPNL_CONFIGURE_DHCP DHCP Client Konfigurationsdatei]
+  vor jeder Anforderung eines DHCP-Lease neu geschrieben
+- [=IDT_IDCHB_DHCPRESETCLIENTDB]
+= wÑhlen Sie diese Option, um die DHCP Client Datenbank vor jeder
+  Anforderung eines DHCP-Lease zurÅckzusetzen. Dies kann bei Problemen helfen,
+  wenn der DPCH-Lease nicht erneuert werden kann, und nur eine Neuanforderung
+  funktioniert
+- [=IDT_IDCHB_DHCPLOG]
+= wÑhlen Sie diese Option, damit der DHCP Client eine Logdatei anlegt.
+- [=IDT_IDTXT_DHCPLOGFILE]
+= wÑhlen Sie diese Option, um die Logdatei festzulegen
+- [=IDT_IDCHB_DHCPRESETLOG]
+= wÑhlen Sie diese Option, um die Logdatei vor jeder Anforderung eines
+  DHCP-Lease zurÅckzusetzen
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -850,11 +877,11 @@ Diese Seite des Eigenschaften-Notizbuchs
 fÅr Verbindungsprofile des [=TITLE]s
 legt die TCP/IP-Konfigurationseigenschaften fest:
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDRBT_CONFIGNONE]
+- [=IDT_IDSTR_CONFIGTYPE_NONE]
 = wÑhlen Sie diese Option, damit der [=TITLE] die
   TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit
   nicht konfiguriert.
-- [=IDT_IDRBT_CONFIGDHCP]
+- [=IDT_IDSTR_CONFIGTYPE_DHCP]
 = wÑhlen Sie diese Option, damit der [=TITLE] die
   TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit automatisch
   mittels DHCP konfiguriert.
@@ -866,10 +893,27 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   Verbindungsprofiles, welches auf DHCP-Konfiguration gesetzt ist, auf der
   Kommandozeile der Befehl *ifconfig #lanx# down* fÅr die entsprechende
   TCP/IP-Schnittstelle ausgefÅhrt wird.
-- [=IDT_IDRBT_CONFIGMANUALLY]
+.
+.
+  WÑhlen Sie die folgenden Optionen, um die jeweils
+  notwendigen [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP Optionen] zu konfigurieren:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_OPTIONDNS]
+= wÑhlen Sie diese Option, um DNS-bezogene Werte vom DHCP-Server abzufragen
+- [=IDT_IDCHB_OPTIONSTATICROUTES]
+= wÑhlen Sie diese Option, um statische Routen vom DHCP-Server abzufragen
+- [=IDT_IDCHB_OPTIONHOSTNAME]
+= wÑhlen Sie diese Option, um den Hostnamen des Systems an den DHCP Server zu geben
+- [=IDT_IDCHB_OPTIONREJECTOTHER]
+= wÑhlen Sie diese Option, um alle anderen Optionen bis auf diejenigen
+  zurÅckzuweisen, die abgefragt werden
+.el
+.. ---------------
+- [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
 = wÑhlen Sie diese Option, um die Werte zur Konfiguration der
-  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit manuell
-  vorgeben zu kînnen
+  TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit manuell vorgeben zu kînnen
+.. ---------------
+.pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TCPIPADDRESS]
 = legt die Adresse fÅr die
   TCP/IP-Schnittstelle Ihrer Wireless LAN-Einheit fest, wenn diese
@@ -881,6 +925,8 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   passende Standard-Netzwerkmaske verwendet.
 - [=IDT_IDPBS_CONFIGMORETCPIP]
 = erlaubt die [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
+.el
+.. ---------------
 
 .. ----------------------------------------
 .5 Konfiguration von weiteren TCP/IP-Optionen
@@ -1218,9 +1264,9 @@ In einem selbsterstellen [.IDPNL_PROFILEPROPERTIES Verbindungspofil]
 kînnen drei Arten der [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP-Konfiguration]
 ausgewÑhlt werden:
 .ul compact
-- [=IDT_IDRBT_CONFIGNONE]
-- [=IDT_IDRBT_CONFIGDHCP]
-- [=IDT_IDRBT_CONFIGMANUALLY]
+- [=IDT_IDSTR_CONFIGTYPE_NONE]
+- [=IDT_IDSTR_CONFIGTYPE_DHCP]
+- [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
 
 Wenn eine Verbindung zu einem [.IDPNL_HOTSPOT îffentlichen Zugang/hotspot]
 hergestellt wird, kommt ein eingebautes Standardprofil zum Einsatz,
@@ -1804,8 +1850,8 @@ Verbindung zu einem bestimmten Netzwerk umschalten zu kînen:
   - wÑhlen Sie auf der Eigenschaften-Notizbuchseite
     [.IDPNL_PROFILEPROPERTIES_PAGETCPIP] fÅr dieses Verbindungsprofil
     entweder
-    - *[=IDT_IDRBT_CONFIGDHCP]* oder
-    - *[=IDT_IDRBT_CONFIGMANUALLY]*
+    - *[=IDT_IDSTR_CONFIGTYPE_DHCP]* oder
+    - *[=IDT_IDSTR_CONFIGTYPE_MANUALLY]*
 .el
     fÅr die TCP/IP-Schnittstelle der Wireless LAN-Einheit.
     Wenn Sie manuelle Konfiguration wÑhlen, vergessen Sie nicht,
@@ -1887,6 +1933,101 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
   TCP/IP-Schnittstelle. Wenn Sie die Methoden mischen, funktioniert
   das Wechselspiel nicht in allen FÑllen.
 
+.. ----------------------------------------
+.3 Konfiguration des DHCP Clients
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP
+.
+Der DHCP Client wird durch den [=TITLE] konfiguriert, wenn
+.ol compact
+- die Konfiguration des DHCP Client in den
+  [.IDPNL_PROPERTIES_PAGETCPIP2 Eigenschaften] des Programms 
+  aktiviert ist und
+- die entsprechenden Optionen im 
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Verbindungsprofil]
+  ausgewÑhlt sind
+
+[=TOPICS]
+.su H50
+
+.. ----------------------------------------
+.4 DHCP Optionen
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP_OPTIONS
+.
+Die folgenden DHCP Optionen werden durch den [=TITLE]
+konfiguriert, wenn die entsprechende Konfiguration aktiviert ist:
+
+*[=IDT_IDCHB_OPTIONDNS]*
+.fo off
+option 6          ## request Domain Name Server
+option 15         ## request Domain Name
+.fo on
+..
+*[=IDT_IDCHB_OPTIONSTATICROUTES]*
+.fo off
+option 33         ## request Static Routes
+.fo on
+..
+*[=IDT_IDCHB_OPTIONHOSTNAME]*
+.fo off
+option 12 "hostname" ## provide hostname
+.fo on
+wobei #hostname# durch den Wert der Umgebngsvariable HOSTNAME ersetzt wird
+
+Folgende Optionen werden immer abgefragt:
+.fo off
+option 1          ## request Subnet Mask
+option 3          ## request Router (Gateway)
+option 26         ## request MTU size
+option 28         ## request Broadcast Address
+.fo on
+
+*[=IDT_IDCHB_OPTIONREJECTOTHER]*
+.fo off
+otherOptions reject
+.fo on
+Diese Option lÑsst den DHCP-Client alle anderen als die konfigurierten
+Optionen zurÅckweisen. Andernfalls werden alle Optionen verarbeitet,
+die der DHCP-Server zurÅckgibt.
+
+.. ----------------------------------------
+.4 Schreiben der DHCP Client Konfigurationsdatei
+.. ----------------------------------------
+.an IDPNL_CONFIGURE_DHCP_WRITE
+.
+Vor jeder Anforderung eines DHCP-Lease startet der
+[=TITLE] den DHCP Client Deamon neu.
+
+Davor, und wenn die Konfiguration des DHCP Clients
+in den Einstellungen des [=TITLE] aktiviert ist,
+so wird die DHCP Client-Konfigurationsdatei
+*%etc%\dhcpcd.cfg* ÅberprÅft. Falls sie nicht dem
+benîtigten Inhalt entspricht, wird sie Åberschrieben.
+Dabei gehen alle ggf. manuell zuvor gemachten énderungen
+verloren.
+
+Wenn die Datei geschrieben wird, hÑngt der [=TITLE] ein
+erweitertes Attribut namens *XWLAN.DHCPCFG* an. Damit kann
+entschieden werden, ob eine Sicherheitskopie benîtigt wird,
+bevor die Datei Åberschrieben wird.
+.
+Beim ersten Schreiben der Datei trÑgt damit die Datei das
+erweiterte Attribute nicht. Dann wird eine Sicherungskopie mit 
+dem Namen *%etc%\dhcpcd.bak* erstellt, wobei eine bereits
+mit diesem Namen existierende Datei Åberschrieben wird.
+
+.at fc=red
+[=NOTE]
+.ul compact
+- wenn die Konfiguration des DHCP Clients nicht aktiviert ist, 
+  so wird der DHCP Client mit der gegenwÑrtig vorhandenen
+  Konfigurationsdatei verwendet.
+- die Sicherungsdatei wird nicht zurÅckgesichert, wenn die 
+  Konfiguration durch den [=TITLE] zuvor aktiviert wurde und dann
+  deaktiviert wird.
+.at
+
 .... ----------------------------------------
 ...2 EinschÑnkungen
 .... ----------------------------------------
@@ -1915,10 +2056,16 @@ _*Neu:*_
 - [.IDPNL_PROPERTIES_PAGEMOUSE Mauseigenschaften] hinzugefÅgt,
   um die Aktionen fÅr das Doppelklicken bei gehaltener Shift, Steuerungs- oder
   Alt-Taste zu definieren
+- [.IDPNL_PROPERTIES_PAGETCPIP2 globale] und
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Profil-]Eigenschaften zur Konfiguration
+  des [.IDPNL_CONFIGURE_DHCP DHCP Clients]
 
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: Informationen Åber neue Mauseigenschaften und -aktionen hinzugefÅgt
+- [.IDPNL_PROPERTIES_PAGETCPIP2]: neue Seite fÅr DHCP-Eigenschaften hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: neue Seite fÅr DHCP-Eigenschaften hinzugefÅgt
+- [.IDPNL_CONFIGURE_DHCP]: neue Seite Åber DHCP-Konfiguration hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 3.10

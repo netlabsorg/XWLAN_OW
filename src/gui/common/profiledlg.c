@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.27 2008-04-13 20:32:03 cla Exp $
+* $Id: profiledlg.c,v 1.28 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,6 +43,10 @@
 #define __MODULE__ __APPNAME__ " Profile Dialog"    // macros
 #include "macros.h"
 
+// ----------------------------------------
+
+// --- define strings for comboboxes
+
 // station mode (keep this order !!!)
 static   ULONG          aulStationModeStrId[] = { IDSTR_STATIONMODE_BSS, IDSTR_STATIONMODE_ADHOC};
 #define STATIONMODE_COUNT (sizeof( aulStationModeStrId) / sizeof( ULONG))
@@ -64,6 +68,45 @@ static   PSZ            apszEncMode[ ENCMODE_COUNT];
 static   ULONG          aulMTUTypeStrId[] = { IDSTR_MTUTYPE_ETHERNETMAX, IDSTR_MTUTYPE_DSL, IDSTR_MTUTYPE_USERDEFINED};
 #define MTUTYPE_COUNT (sizeof( aulMTUTypeStrId) / sizeof( ULONG))
 static   PSZ            apszMTUType[ MTUTYPE_COUNT];
+
+// config types (keep in this order)
+static   ULONG          aulConfigTypeStrId[] = { IDSTR_CONFIGTYPE_NONE, IDSTR_CONFIGTYPE_DHCP, IDSTR_CONFIGTYPE_MANUALLY};
+#define CONFIGTYPE_COUNT (sizeof( aulConfigTypeStrId) / sizeof( ULONG))
+static   PSZ            apszConfigType[ CONFIGTYPE_COUNT];
+
+// ----------------------------------------
+
+// --- define control lists for profile security dialog
+
+static  ULONG          aulWepControl[] = {IDTXT_TXKEYCAPTION,
+                                          IDSPB_TXKEY,
+                                          IDPBS_GENERATE,
+                                          IDTXT_KEY1CAPTION,
+                                          IDTXT_KEY2CAPTION,
+                                          IDTXT_KEY3CAPTION,
+                                          IDTXT_KEY4CAPTION,
+                                          IDENT_KEY1,
+                                          IDENT_KEY2,
+                                          IDENT_KEY3,
+                                          IDENT_KEY4};
+static  ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
+                                          IDENT_WPAPSK};
+
+// ----------------------------------------
+
+// --- define control lists for profile TCP/IP dialog
+
+static  ULONG          aulDHCPCfgControl[] = {IDCHB_OPTIONDNS,
+                                              IDCHB_OPTIONSTATICROUTES, 
+                                              IDCHB_OPTIONHOSTNAME,     
+                                              IDCHB_OPTIONREJECTOTHER};
+static  ULONG          aulManCfgControl[]  = {IDTXT_TCPIPADDRESS,
+                                              IDENT_TCPIPADDRESS,
+                                              IDTXT_NETMASK,    
+                                              IDENT_NETMASK,    
+                                              IDPBS_CONFIGMORETCPIP};
+
+// ----------------------------------------
 
 
 // global flag to enable network selection property
@@ -514,10 +557,6 @@ static VOID _initGuiControls( HWND hwnd, PVOID pvData)
 switch (ulWindowId)
    {
    case IDDLG_PROFILE_PAGECONNECTION:
-      // load strings
-      _loadStrings( ppdd->hmodResource, STATIONMODE_COUNT, apszStationMode, aulStationModeStrId);
-      _loadStrings( ppdd->hmodResource, ENCMODE_COUNT,     apszEncMode,     aulEncModeStrId);
-
       // setup profile name entryfield
       SETTEXTLIMITA( hwnd, IDENT_NAME, PROFILE_NAME_MAXLEN);
 
@@ -525,6 +564,7 @@ switch (ulWindowId)
       SETTEXTLIMITA( hwnd, IDENT_SSID, WLAN_SSID_MAXLEN);
 
       // setup combobox for station modes
+      _loadStrings( ppdd->hmodResource, STATIONMODE_COUNT, apszStationMode, aulStationModeStrId);
       _setupListbox( hwnd, IDCBX_MODE, apszStationMode, STATIONMODE_COUNT);
 
       SETFOCUS( hwnd, IDENT_NAME);
@@ -567,6 +607,7 @@ switch (ulWindowId)
          }
 
       // setup combobox for WEP modes and execute control code
+      _loadStrings( ppdd->hmodResource, ENCMODE_COUNT, apszEncMode, aulEncModeStrId);
       _setupListbox( hwnd, IDCBX_WEP, apszEncMode, 
                      (fOfferWPA) ? ENCMODE_COUNT : ENCMODE_COUNT - 2);
 
@@ -576,9 +617,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROFILE_PAGETCPIP:
-      // init radio buttons
-      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+      // setup combobox for config types and execute control code
+      _loadStrings( ppdd->hmodResource, CONFIGTYPE_COUNT, apszConfigType, aulConfigTypeStrId);
+      _setupListbox( hwnd, IDCBX_CONFIGTYPE, apszConfigType, 
+                     CONFIGTYPE_COUNT);
 
       break;
    }
@@ -662,19 +704,6 @@ switch (ulWindowId)
                         BOOL           fWepEnabled = FALSE;
                         BOOL           fWpaEnabled = FALSE;
                         ULONG          ulKeyLen    = 0;
-                        ULONG          aulWepControl[] = {IDTXT_TXKEYCAPTION,
-                                                          IDSPB_TXKEY,
-                                                          IDPBS_GENERATE,
-                                                          IDTXT_KEY1CAPTION,
-                                                          IDTXT_KEY2CAPTION,
-                                                          IDTXT_KEY3CAPTION,
-                                                          IDTXT_KEY4CAPTION,
-                                                          IDENT_KEY1,
-                                                          IDENT_KEY2,
-                                                          IDENT_KEY3,
-                                                          IDENT_KEY4};
-                        ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
-                                                          IDENT_WPAPSK};
 
 
                usEncType = QUERYSELECTION( hwnd, IDCBX_WEP, LIT_FIRST);
@@ -751,24 +780,42 @@ switch (ulWindowId)
 
       switch( SHORT1FROMMP( mp1))
          {
-         case IDRBT_CONFIGNONE:
-         case IDRBT_CONFIGDHCP:
-         case IDRBT_CONFIGMANUALLY:
-            if ((SHORT2FROMMP( mp1) == BN_CLICKED)    ||
-                (SHORT2FROMMP( mp1) == BN_DBLCLICKED))
+         case IDCBX_CONFIGTYPE:
+            if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
+                (SHORT2FROMMP( mp1) == CBN_ENTER))
                {
-                        BOOL           fConfigureManually;
+                        BOOL           fShowDHCPCfgControls;
+                        BOOL           fShowNoDhcpControls;
+                        BOOL           fShowManCfgControls;
 
-               fConfigureManually = (SHORT1FROMMP( mp1) == IDRBT_CONFIGMANUALLY);
-               ENABLEWINDOW( hwnd, IDTXT_TCPIPADDRESS,    fConfigureManually);
-               ENABLEWINDOW( hwnd, IDENT_TCPIPADDRESS,    fConfigureManually);
-               ENABLEWINDOW( hwnd, IDTXT_NETMASK,         fConfigureManually);
-               ENABLEWINDOW( hwnd, IDENT_NETMASK,         fConfigureManually);
-               ENABLEWINDOW( hwnd, IDPBS_CONFIGMORETCPIP, fConfigureManually);
+               ppdd->pd.tcd.ulCfgType = QUERYSELECTION( hwnd, IDCBX_CONFIGTYPE, LIT_FIRST);
+               switch (ppdd->pd.tcd.ulCfgType)
+                  {
+                  case WLAN_TCPCFG_NONE:
+                     fShowDHCPCfgControls = FALSE;
+                     fShowNoDhcpControls  = FALSE;
+                     fShowManCfgControls  = FALSE;
+                     break;
 
-               ppdd->pd.tcd.ulCfgType = SHORT1FROMMP( mp1) - IDRBT_CONFIGNONE;
+                  case WLAN_TCPCFG_DHCP:
+                     fShowDHCPCfgControls = ppdd->fDHCPClientCfgActive;
+                     fShowNoDhcpControls  = !fShowDHCPCfgControls;
+                     fShowManCfgControls  = FALSE;
+                     break;
+
+                  case WLAN_TCPCFG_MANUALLY:
+                     fShowDHCPCfgControls = FALSE;
+                     fShowNoDhcpControls  = FALSE;
+                     fShowManCfgControls  = TRUE;
+                     break;
+                  }
+
+               // show / hide controls
+               SHOWWINDOWLIST( hwnd, aulDHCPCfgControl, fShowDHCPCfgControls);
+               SHOWWINDOW( hwnd, IDTXT_DHCPNOTACTIVE,   fShowNoDhcpControls);
+               SHOWWINDOWLIST( hwnd, aulManCfgControl,  fShowManCfgControls);
                }
-            break; // case IDRBT_CONFIG*
+            break; // case IDCBX_CONFIGTYPE:
 
          case IDPBS_CONFIGMORETCPIP:
             _configMoreDialog( HWND_DESKTOP, hwnd, ppdd->hmodResource, ppdd->hptrSysIcon,
@@ -871,6 +918,10 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGETCPIP:
       {
       // cfg type is already retrieved by WM_CONTROL
+      ppdd->pd.dhcpcfg.fOptionDNS          = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONDNS);
+      ppdd->pd.dhcpcfg.fOptionStaticRoutes = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME);
+      ppdd->pd.dhcpcfg.fOptionHostname     = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES);
+      ppdd->pd.dhcpcfg.fRejectOtherOptions = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER);
 
       QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
       if (TcpCfgIsItemLabelValid( szTmp))
@@ -930,9 +981,13 @@ switch (ulWindowId)
 
    case IDDLG_PROFILE_PAGETCPIP:
       {
-      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE, TRUE);
-      SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, "");
-      SETTEXTVALUE( hwnd, IDENT_NETMASK, "");
+      SETSELECTION( hwnd,  IDCBX_CONFIGTYPE,         WLAN_TCPCFG_DHCP);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          DEFAULT_DHCPCFG_OPTION_DNS);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_STATICROUTES);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  DEFAULT_DHCPCFG_REJECTOTHEROPTIONS);
+      SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS,        "");
+      SETTEXTVALUE( hwnd, IDENT_NETMASK,             "");
       }
       break;
 
@@ -1020,8 +1075,12 @@ switch (ulWindowId)
 
    case IDDLG_PROFILE_PAGETCPIP:
       {
-      SETCHECKVALUE( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType, TRUE);
-      CLICKEDBUTTON( hwnd, IDRBT_CONFIGNONE + ppdd->pd.tcd.ulCfgType);
+      SETSELECTION( hwnd,  IDCBX_CONFIGTYPE,         ppdd->pd.tcd.ulCfgType);
+
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          ppdd->pd.dhcpcfg.fOptionDNS);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     ppdd->pd.dhcpcfg.fOptionStaticRoutes);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, ppdd->pd.dhcpcfg.fOptionHostname);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  ppdd->pd.dhcpcfg.fRejectOtherOptions);
 
       if ((!ppdd->pd.tcd.ulIpAddress) ||
           (ppdd->pd.tcd.ulIpAddress == -1))
@@ -1031,7 +1090,6 @@ switch (ulWindowId)
          strcpy( szTmp, TcpCfgGetItemLabel( ppdd->pd.tcd.ulIpAddress));
          SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
          }
-
 
       if ((!ppdd->pd.tcd.ulNetmask) ||
           (ppdd->pd.tcd.ulNetmask == -1))

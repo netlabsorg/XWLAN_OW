@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.79 2008-04-12 18:42:57 cla Exp $
+* $Id: drvtcp.c,v 1.80 2008-08-17 21:35:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -265,10 +265,12 @@ return fResult;
 // --------------------------------------------------------------------------
 
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
-                                 PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress)
+                                 PDHCPCFG pdhcpcfg, PBOOL pfInterfaceConfigured,
+                                 BOOL fSetLLAAddress)
 {
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
+         DHCPCFG        dhcpcfg;
 
 FUNCENTER;
 
@@ -299,7 +301,10 @@ do
    // check if DHCP configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_DHCP)
       {
-      fInterfaceConfigured = TcpCfgRequestDhcpLease( ulInterface, fSetLLAAddress);
+
+      fInterfaceConfigured = TcpCfgRequestDhcpLease( ulInterface,
+                                                     pdhcpcfg,
+                                                     fSetLLAAddress);
       break;
       }
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.h,v 1.24 2008-04-12 00:35:00 cla Exp $
+* $Id: drvtcp.h,v 1.25 2008-08-17 21:35:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -23,6 +23,8 @@
 
 #ifndef DRVTCP_H
 #define DRVTCP_H
+
+#include <tcpcfg.h>
 
 #pragma pack( 1)
 
@@ -73,7 +75,8 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface);
 BOOL WLanResumeStaticIpInterface( ULONG ulInterface);
 
 APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
-                                 PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
+                                 PDHCPCFG pdhcpcfg, PBOOL pfInterfaceConfigured,
+                                 BOOL fSetLLAAddress);
 APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
                                    PBOOL pfInterfaceConfigured, BOOL fSetLLAAddress);
 APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,

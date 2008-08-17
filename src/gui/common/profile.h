@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.15 2006-08-06 16:55:18 cla Exp $
+* $Id: profile.h,v 1.16 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,7 @@
 #define PROFILE_H
 
 #include <drvapi.h>
+#include <tcpcfg.h>
 
 /* default values for connection profile properties */
 #define DEFAULT_TCPCFG   WLAN_TCPCFG_DHCP
@@ -57,6 +58,7 @@ typedef struct _PROFILEDATA {
          ENCRYPTIONDATA ed;         /* drvaccess.h */
          CONFIGDATA     cfgd;       /* this header */
          TCPCFGDATA     tcd;        /*  drvtcp.h   */
+         DHCPCFG        dhcpcfg;    /* tcpdhcp.h   */
 } PROFILEDATA, *PPROFILEDATA;
 
 // prototypes

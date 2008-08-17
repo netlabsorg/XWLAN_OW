@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.3 2008-04-10 23:28:11 cla Exp $
+* $Id: tcpdhcp.c,v 1.4 2008-08-17 21:35:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,8 +32,8 @@
  */
 
 
-#define COMPILE_DISABLEDEBUGOUTPUT 1
-#define COMPILE_DETACHCLIENTDAEMON 0
+#define COMPILE_DISABLEDEBUGOUTPUT   1
+#define COMPILE_DETACHCLIENTDAEMON   0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -57,6 +57,36 @@
 
 // time to giv up when startin/stopping the DHCP client daemon
 #define WAIT_DHCPCD_STARTSTOP     50
+
+// defines for handling updtae of client deamon CFG file
+#define DHCP_CONFIG_BACKUPFILEEXT ".bak"
+#define DHCP_CONFIG_BUFFERSIZE    8192
+
+// structure to hold DHCP client deamon config
+
+#define DHCP_LOGITEM_SYSERR    0x0001
+#define DHCP_LOGITEM_OBJERR    0x0002
+#define DHCP_LOGITEM_PROTERR   0x0004
+#define DHCP_LOGITEM_WARNING   0x0008
+#define DHCP_LOGITEM_EVENT     0x0010
+#define DHCP_LOGITEM_ACTION    0x0020
+#define DHCP_LOGITEM_INFO      0x0040
+#define DHCP_LOGITEM_ACNTING   0x0080
+#define DHCP_LOGITEM_TRACE     0x1000
+
+#define MAXOPTIONS 64
+
+typedef struct _DHCPCDCFG {
+  CHAR           szClientId[16];
+  ULONG          ulInterface;
+  ULONG          ulNumLogFiles;
+  ULONG          ulLogFileSize;
+  CHAR           szLogFileName[ CCHMAXPATH];
+  ULONG          ulLogItems;
+  PSZ            pszOptionList;
+  BOOL           fAcceptOtherOptions;
+  CHAR           szDnsUpdateCommand[ CCHMAXPATH];
+} DHCPCDCFG, *PDHCPCDCFG;
 
 // --------------------------------------------------------------------------
 
@@ -137,14 +167,14 @@ do
             {
             case EXECUTE_PMTYPE_VIO:
                break;
-      
+
             case EXECUTE_PMTYPE_PM:
                strcpy( szCommand, " start ");
                break;
             }
          strcat( szCommand, szOrgCommand);
          strcat( szCommand, " >NUL 2>&1)");
-      
+
          if (system( szCommand) == -1)
             rc = _doserrno;
 
@@ -157,9 +187,9 @@ do
                   STARTDATA      stdata;
                   ULONG          ulSession;
                   PID            pid;
-         
+
             sprintf( szCommand, "/C %s", szOrgCommand);
-         
+
             memset( &stdata, 0, sizeof( stdata));
             stdata.Length      = sizeof( stdata);
             stdata.Related     = SSF_RELATED_CHILD;
@@ -171,11 +201,11 @@ do
                default:
                   stdata.SessionType = SSF_TYPE_DEFAULT;
                   break;
-         
+
                case EXECUTE_PMTYPE_VIO:
                   stdata.SessionType = SSF_TYPE_WINDOWABLEVIO;
                   break;
-         
+
                case EXECUTE_PMTYPE_PM:
                   stdata.SessionType = SSF_TYPE_PM;
                   break;
@@ -191,7 +221,7 @@ do
 
    // provide message
    TcpDebugMsg( "XWLAN: %3u%c %s\n", rc,
-                (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':', 
+                (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':',
                 szOrgCommand);
 
    // wait some time for PM calls
@@ -227,6 +257,297 @@ va_start (arg_ptr, pszCommand);
 rc = _execute( EXECUTE_SESSION_SEPARATE, ulProgType, pszCommand, arg_ptr);
 va_end (arg_ptr);
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+#define COMMENT_SPACE 14
+
+BOOL _setDhcpClientConfig( ULONG ulInterface, PDHCPCFG pdhcpcfg)
+{
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         ULONG          ulSpaceLen;
+
+         BOOL           fUpdateConfigFile = TRUE;
+         BOOL           fBackupConfigFile = FALSE;
+
+         CHAR           szConfigFile[ CCHMAXPATH];
+         CHAR           szConfigBackupFile[ CCHMAXPATH];
+
+static   PSZ            szEaName = "XWLAN.DHCPCFG";
+         CHAR           szEaValue[ 32];
+         ULONG          ulValueLen;
+
+         PSZ            pszCurrentCfgData = NULL;
+         ULONG          ulCurrentCfgDataLen;
+
+         PSZ            pszRequiredCfgData = NULL;
+         PSZ            pszHostname;
+
+FUNCENTER;
+
+do
+   {
+   // check parms
+   if (!pdhcpcfg)
+      break;
+
+   // is DHCP client to be configured
+   if (!pdhcpcfg->fEnableConfigure)
+      break;
+
+   // delete DHCP logfile
+   if (pdhcpcfg->fResetLog)
+      WtkDeleteFile( pdhcpcfg->szLogfile);
+
+   // delete DHCP client DB file, if requested
+   if (pdhcpcfg->fResetClientDb)
+      {
+      rc = _getTcpIpConfigFile( TCPCFG_CONFIG_DHCPCDDB,
+                                szConfigFile, sizeof( szConfigFile));
+      if (rc != NO_ERROR)
+         break;
+      WtkDeleteFile( szConfigFile);
+      }
+
+   // determine config file
+   rc = _getTcpIpConfigFile( TCPCFG_CONFIG_DHCPCDCFG,
+                             szConfigFile, sizeof( szConfigFile));
+   if (rc != NO_ERROR)
+      break;
+
+   // determine EA value to be used
+   strcpy( szEaValue, VERSIONLIT);
+
+   // --------------------------------------------------------
+
+   // determine required content
+
+   // determine hostname
+   pszHostname = getenv( "HOSTNAME");
+   if (!pszHostname)
+      pszHostname = "";
+
+   // get memory and assemble data
+   pszRequiredCfgData = malloc( DHCP_CONFIG_BUFFERSIZE);
+   if (!pszRequiredCfgData)
+      break;
+
+   // ---------------------
+
+   // write header
+   strcpy( pszRequiredCfgData,
+           "#\n"
+           "#   DHCP Client Deamon Configuration file  - generated by\n"
+           "#\n"
+           "#   " PROGNAME " " VERSIONLIT "\n"
+           "#   Copyright (c) " AUTHOR ", " YEARS "\n"
+           "#   for " PROJECT " - " HOMEPAGE "\n"
+           "#\n"
+           "#   IMPORTANT NOTE:\n"
+           "#     While " PROGNAME " is configured to maintain this file,\n"
+           "#     do not modify it manually, otherwise your changes will\n"
+           "#     be overwritten on the next request for a DHCP lease !\n"
+           "#\n"
+           "\n");
+
+   // ---------------------
+
+   // write host settings
+   sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+            "# define host settings\n"
+            "clientid  MAC\n"
+            "interface lan%u\n"
+            "\n",
+            ulInterface);
+
+   // ---------------------
+
+   // write logging settings
+   if (pdhcpcfg->fEnableLog)
+      sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+               "# define logging\n"
+               "numLogFiles   %u\n"
+               "logFileSize   %u\n"
+               "logFileName   %s\n"
+               "logItem       SYSERR\n"
+               "logItem       OBJERR\n"
+               "logItem       PROTERR\n"
+               "logItem       WARNING\n"
+               "logItem       EVENT\n"
+               "logItem       ACTION\n"
+               "logItem       INFO\n"
+               "logItem       ACNTING\n"
+               "logItem       TRACE\n"
+               "\n",
+               pdhcpcfg->ulNumLogfiles,
+               pdhcpcfg->ulLogfileSizeKb,
+               pdhcpcfg->szLogfile);
+
+   // ---------------------
+
+   // start options section
+   strcat( pszRequiredCfgData, 
+           "# define DHCP options\n");
+
+   // general option
+   if (TRUE)
+      strcat( pszRequiredCfgData, 
+              "option 1                  # request Subnet Mask\n"
+              "option 3                  # request Router (Gateway)\n");
+
+   // DNS option
+   if (pdhcpcfg->fOptionDNS)
+      strcat( pszRequiredCfgData, 
+              "option 6                  # request Domain Name Server\n");
+
+   // hostname option
+   if (pdhcpcfg->fOptionHostname)
+      {
+      // make sure that comment tarts always on same column
+      if (strlen( pszHostname) >= COMMENT_SPACE )
+         ulSpaceLen = 1;
+      else
+         ulSpaceLen = COMMENT_SPACE  - strlen( pszHostname);
+
+      sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+               "option 12 \"%s\"%*s# provide hostname\n",
+               pszHostname, ulSpaceLen, "");
+      }
+
+   // DNS option
+   if (pdhcpcfg->fOptionDNS)
+      strcat( pszRequiredCfgData, 
+              "option 15                 # request Domain Name\n");
+
+   // general option
+   if (TRUE)
+      strcat( pszRequiredCfgData, 
+              "option 26                 # request MTU size\n"
+              "option 28                 # request Broadcast Address\n");
+
+   // DNS option
+   if (pdhcpcfg->fOptionStaticRoutes)
+      strcat( pszRequiredCfgData, 
+              "option 33                 # request Static Routes\n");
+
+
+// // class option
+// if (pdhcpcfg->fOptionClassOptions)
+//    strcat( pszRequiredCfgData, 
+//            "option 60 \"IBMWARP_V4.1\"  # provide Vendor Class\n"
+//            "option 77 \"IBMWARP_V4.1\"  # provide User Class\n");
+
+   // end options section
+   strcat( pszRequiredCfgData, "\n");
+
+   // ---------------------
+
+   if (pdhcpcfg->fRejectOtherOptions)
+      strcat( pszRequiredCfgData,
+              "# reject all other options not specified above\n"
+              "otherOptions reject\n"
+              "\n");
+
+   // ---------------------
+
+// if (pdhcpcfg->fExecDnsaUpdate)
+//    strcat( pszRequiredCfgData, 
+//            "\r\n"
+//            "# execute command to update IBM DDNS server\r\n"
+//            "updateDNSA \"nsupdate -h%s -d%s -s\"d;a;*;a;a;%s;s;%s;3110400;q\" -q\"\r\n"
+//            "\r\n");
+
+
+
+   // --------------------------------------------------------
+
+   // if file exists, back it up if it was not written by us
+   if (WtkFileExists( szConfigFile))
+      {
+      // read current file
+      rc = WtkReadFile( szConfigFile, &pszCurrentCfgData, &ulCurrentCfgDataLen);
+      if (rc != NO_ERROR)
+         fUpdateConfigFile = TRUE;
+      else
+         {
+         // check if it does carry the EA
+         ulValueLen = sizeof( szEaValue);
+         memset( szEaValue, 0, ulValueLen);
+         rc = WtkReadStringEa( szConfigFile,
+                               szEaName,
+                               szEaValue,
+                               &ulValueLen);
+
+         switch (rc)
+            {
+            // EA found, lets check if timestamp is ok
+            case NO_ERROR:
+               fBackupConfigFile = FALSE;
+   
+               // update the config file if content is different
+               fUpdateConfigFile = strcmp( pszCurrentCfgData,
+                                           pszRequiredCfgData);
+               break;
+   
+            // no matching EA found or any other error
+            default:
+               fBackupConfigFile = TRUE;
+               fUpdateConfigFile = TRUE;
+               break;
+   
+            } // switch (rc)
+
+         } // else if (rc != NO_ERROR)
+
+      } // if (WtkFileExists( szConfigFile))
+
+   // --------------------------------------------------------
+
+   // create backup file if necessary
+   if (fBackupConfigFile)
+      {
+      // determine name of backup file
+      strcpy( szConfigBackupFile, szConfigFile);
+      strcpy( strrchr( szConfigBackupFile, '.'), DHCP_CONFIG_BACKUPFILEEXT);
+
+      // delete file if exists
+      WtkDeleteFile( szConfigBackupFile);
+
+      // create the backup copy
+      DosCopy( szConfigFile, szConfigBackupFile, DCPY_EXISTING);
+
+      } // if (fBackupConfigFile)
+
+   // --------------------------------------------------------
+
+   if (fUpdateConfigFile)
+      {
+      // make sure to delete the file (in case of attrs being set)
+      WtkDeleteFile( szConfigFile);
+
+      // write file
+      rc = WtkWriteFile( szConfigFile, pszRequiredCfgData, strlen( pszRequiredCfgData), FALSE);
+      fResult = (rc == NO_ERROR);
+      if (!fResult)
+         break;
+
+      // append timestamp as EA, so that we do make a backup copy of it
+      WtkWriteStringEa( szConfigFile, szEaName, szEaValue);
+
+      } // if (fUpdateConfigFile)
+
+   fResult = TRUE;
+
+   } while (FALSE);
+
+// cleanup
+if (pszRequiredCfgData) free( pszRequiredCfgData);
+if (pszCurrentCfgData)  free( pszCurrentCfgData);
+
+FUNCEXITBL;
+return fResult;
 }
 
 // --------------------------------------------------------------------------
@@ -271,7 +592,8 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, BOOL fSetLLAAddress)
+BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
+                             BOOL fSetLLAAddress)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
@@ -294,6 +616,9 @@ do
    // delete interface just in case a LLA address is set
    rc = TcpCfgDeleteInterface( ulInterface);
    TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+
+   // set DHCP config
+   _setDhcpClientConfig( ulInterface, pdhcpcfg);
 
    // request DHCP lease - must be executed in separate session
    _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);

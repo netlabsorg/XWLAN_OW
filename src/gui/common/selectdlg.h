@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.h,v 1.5 2006-10-01 20:35:24 cla Exp $
+* $Id: selectdlg.h,v 1.6 2008-08-17 21:35:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,7 @@ typedef struct _SELECTDLGDATA {
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
          CHAR           szProfilePath[ _MAX_PATH];
+         BOOL           fDHCPClientCfgActive;
 } SELECTDLGDATA, *PSELECTDLGDATA;
 
 ULONG LaunchSelectDialog( HWND hwndOwner, PSELECTDLGDATA psdd);

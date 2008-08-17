@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.h,v 1.1 2008-04-09 20:44:33 cla Exp $
+* $Id: tcpdhcp.h,v 1.2 2008-08-17 21:35:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,8 +24,43 @@
 #ifndef TCPDHCP_H
 #define TCPDHCP_H
 
+typedef struct _DHCPCFG {
+         BOOL           fEnableConfigure;              /* global */
+         BOOL           fResetClientDb;                /* global */
+         BOOL           fEnableLog;                    /* global */
+         CHAR           szLogfile[ CCHMAXPATH];        /* global */
+         ULONG          ulNumLogfiles;                 /* global */
+         ULONG          ulLogfileSizeKb;               /* global */
+         BOOL           fResetLog;                     /* global */
+         ULONG          fOptionDNS;
+         ULONG          fOptionStaticRoutes;
+         ULONG          fOptionHostname;
+         ULONG          fOptionClassOptions;           /* currently not supported */
+         ULONG          fExecDnsaUpdate;               /* currently not supported */
+         CHAR           szDnsaUpdateCmd[ CCHMAXPATH];  /* currently not supported */
+         ULONG          fRejectOtherOptions;
+} DHCPCFG, *PDHCPCFG;
+
+
+#define DEFAULT_DHCPCFG_ENABLECONFIGURE     FALSE
+#define DEFAULT_DHCPCFG_RESETCLIENTDB       FALSE
+#define DEFAULT_DHCPCFG_ENABLELOG           FALSE
+#define DEFAULT_DHCPCFG_LOGFILEMASK         "%s\\dhcpcd.log"
+#define DEFAULT_DHCPCFG_NUMLOGFILES         4
+#define DEFAULT_DHCPCFG_RESETLOG            FALSE
+#define DEFAULT_DHCPCFG_LOGFILESIZEKB       100
+#define DEFAULT_DHCPCFG_OPTION_DNS          TRUE
+#define DEFAULT_DHCPCFG_STATICROUTES        FALSE
+#define DEFAULT_DHCPCFG_OPTIONS_HOSTNAME    FALSE
+#define DEFAULT_DHCPCFG_CLASSOPTIONS        FALSE
+#define DEFAULT_DHCPCFG_EXECDNSAUPDATE      FALSE
+#define DEFAULT_DHCPCFG_DNSAUPDATECMD       "nsupdate -h%s -d%s -s\"d;a;*;a;a;%s;s;%s;3110400;q\" -q"
+#define DEFAULT_DHCPCFG_REJECTOTHEROPTIONS  FALSE
+
+
 BOOL TcpCfgTerminateDHCPClient( VOID);
-BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, BOOL fSetLLAAddress);
+BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
+                             BOOL fSetLLAAddress);
 BOOL TcpCfgReleaseDhcpLease( ULONG ulInterface, BOOL fDeleteRoutes,
                              BOOL fDeleteInterface, BOOL fSetLLAAddress);
 

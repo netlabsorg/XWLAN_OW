@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonsve.rch,v 1.28 2008-08-04 22:26:40 cla Exp $
+* $Id: commonsve.rch,v 1.29 2008-08-17 21:35:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -135,6 +135,15 @@
 #define IDT_IDTXT_GATEWAYNAME               "Namn f”r router"
 #define IDT_IDCHB_SETLLAADDRESS             "St„ll in LLA adresser vid nerkoppling"
 
+// ### TODO (remove this comment line after translation)
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP2     "TCP/IP"
+#define IDT_IDGRP_DHCP                      "DHCP Client Configuration Properties"
+#define IDT_IDCHB_DHCPCONFIGURE             "Configure DHCP Client"
+#define IDT_IDCHB_DHCPRESETCLIENTDB         "Reset Database before Request"
+#define IDT_IDCHB_DHCPLOG                   "Activate logging"
+#define IDT_IDTXT_DHCPLOGFILE               "Logfile"
+#define IDT_IDCHB_DHCPRESETLOG              "Reset Logfile before Request"
+
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "WPA Supplicant egenskaper"
 #define IDT_IDCHB_WPASHOW                   "~Visa WPA Supplicant"
@@ -204,9 +213,16 @@
 
 #define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
 #define IDT_IDGRP_PROFILETCPIP              "TCP/IP egenskaper"
-#define IDT_IDRBT_CONFIGNONE                "Konfigurera inte"
-#define IDT_IDRBT_CONFIGDHCP                "Konfigurera automatiskt med DHCP"
-#define IDT_IDRBT_CONFIGMANUALLY            "Konfigurera manuellt"
+// ### TODO (remove this comment line after translation)
+#define IDT_IDTXT_CONFIGTYPE                "Configuration type"
+#define IDT_IDCHB_OPTIONDNS                 "request DNS options"
+#define IDT_IDCHB_OPTIONSTATICROUTES        "request static routes"
+#define IDT_IDCHB_OPTIONHOSTNAME            "provide hostname"
+#define IDT_IDCHB_OPTIONREJECTOTHER         "reject other options"
+#define IDT_IDTXT_DHCPNOTACTIVE             "The configuration of the DHCP Client is not active." \
+                                            "\015\015" \
+                                            "Activate this on the TCP/IP Pages in the properties " \
+                                            "of the " __PROGNAME__ ", in order to configure more values here."
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP adress"
 #define IDT_IDTXT_NETMASK                   "N„tmask (l„mna tomt f”r standardmask)"
 
@@ -330,6 +346,10 @@
 #define IDT_IDSTR_MTUTYPE_DSL               "Optimerad f”r DSL"
 #define IDT_IDSTR_MTUTYPE_USERDEFINED       "Anv„ndar-definierad"
 
+#define IDT_IDSTR_CONFIGTYPE_NONE           "Konfigurera inte"
+#define IDT_IDSTR_CONFIGTYPE_DHCP           "Konfigurera automatiskt med DHCP"
+#define IDT_IDSTR_CONFIGTYPE_MANUALLY       "Konfigurera manuellt"
+
 #define IDT_IDSTR_RADIOPROFILE              "Bevara inst„llningarna fr†n senaste avst„ngning"
 #define IDT_IDSTR_RADIOON                   "Aktivera radion vid startup"
 #define IDT_IDSTR_RADIOOFF                  "Deaktivera radio vid start"
@@ -428,6 +448,7 @@
 #define IDT_IDSTR_FILTER_NETTYPE_ALL        "Alla n„tverk"
 #define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Publika n„tverk"
 #define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Privata n„tverk"
+
 
 #endif // COMMONSVE_RCH
 

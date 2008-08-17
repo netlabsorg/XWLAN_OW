@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.26 2008-01-12 21:49:12 cla Exp $
+* $Id: profile.c,v 1.27 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -103,6 +103,20 @@ typedef struct _STREAMPROFILE {
 #define SPID_TCPCFGDATA_DOMAIN                        0x01507
 #define SPID_TCPCFGDATA_MTUTYPE                       0x01508
 #define SPID_TCPCFGDATA_MTUSIZE                       0x01509
+
+#define SPID_DHCPCFGDATA_ENABLECONFIGURE              0x01600
+#define SPID_DHCPCFGDATA_RESETLOG                     0x01601
+#define SPID_DHCPCFGDATA_RESETCLIENTDB                0x01602
+#define SPID_DHCPCFGDATA_ENABLELOG                    0x01603
+#define SPID_DHCPCFGDATA_LOGFILE                      0x01604
+#define SPID_DHCPCFGDATA_NUMLOGFILES                  0x01605
+#define SPID_DHCPCFGDATA_LOGFILESIZEKB                0x01606
+#define SPID_DHCPCFGDATA_OPTION_DNS                   0x01607
+#define SPID_DHCPCFGDATA_OPTION_HOSTNAME              0x01608
+#define SPID_DHCPCFGDATA_OPTION_STATICROUTES          0x01609
+#define SPID_DHCPCFGDATA_EXECDNSAUPDATE               0x01610
+#define SPID_DHCPCFGDATA_DNSAUPDATECMD                0x01611
+#define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01612
 
 //  // --------------------------------------------------------------------------
 //  
@@ -414,24 +428,40 @@ do
 
    // init all vars to defaults
    memset( ppd, 0, sizeof( PROFILEDATA));
+
+   ppd->cd.usConnType                  = WLAN_STATIONMODE_BSS;
+   ppd->ed.usEncType                   = WLAN_ENC_DISABLED;
+   ppd->ed.usExcludeUnencrypted        = WLAN_FILTER_EXCLUDEUNENC;
+   ppd->ed.usAuthType                  = WLAN_AUTHMODE_ANY;
+
+   ppd->tcd.ulCfgType                  = DEFAULT_TCPCFG;
+   ppd->tcd.ulMTUSize                  = DEFAULT_MTUSIZE;
+   ppd->tcd.ulMTUType                  = DEFAULT_MTUTYPE;
+
+   ppd->dhcpcfg.fEnableConfigure       = DEFAULT_DHCPCFG_ENABLECONFIGURE;
+   ppd->dhcpcfg.fResetClientDb         = DEFAULT_DHCPCFG_RESETCLIENTDB;
+   ppd->dhcpcfg.fEnableLog             = DEFAULT_DHCPCFG_ENABLELOG;
+   GetDefaultDHCPLogFile( ppd->dhcpcfg.szLogfile, sizeof( ppd->dhcpcfg.szLogfile));
+   ppd->dhcpcfg.ulNumLogfiles          = DEFAULT_DHCPCFG_NUMLOGFILES;
+   ppd->dhcpcfg.ulLogfileSizeKb        = DEFAULT_DHCPCFG_LOGFILESIZEKB;
+   ppd->dhcpcfg.fResetLog              = DEFAULT_DHCPCFG_RESETLOG;
+   ppd->dhcpcfg.fOptionDNS             = DEFAULT_DHCPCFG_OPTION_DNS;
+   ppd->dhcpcfg.fOptionHostname        = DEFAULT_DHCPCFG_OPTIONS_HOSTNAME;
+   ppd->dhcpcfg.fOptionStaticRoutes    = DEFAULT_DHCPCFG_STATICROUTES;
+   ppd->dhcpcfg.fOptionClassOptions    = DEFAULT_DHCPCFG_CLASSOPTIONS;
+   ppd->dhcpcfg.fExecDnsaUpdate        = DEFAULT_DHCPCFG_EXECDNSAUPDATE;
+   strcpy( ppd->dhcpcfg.szDnsaUpdateCmd, DEFAULT_DHCPCFG_DNSAUPDATECMD);
+   ppd->dhcpcfg.fRejectOtherOptions    = DEFAULT_DHCPCFG_REJECTOTHEROPTIONS;
+
+
    // if no profilename given, return "built-in" profile
    // to detect a hospot with DHCP
    if ((!pszProfileName) ||
        (!*pszProfileName))
       {
-      memset( &ppd->tcd, 0, sizeof( ppd->tcd));
-      ppd->tcd.ulCfgType = DEFAULT_TCPCFG;
-      ppd->tcd.ulMTUSize = DEFAULT_MTUSIZE;
-      ppd->tcd.ulMTUType = DEFAULT_MTUTYPE;
       fProfileAvailable  = TRUE;
       break;
       }
-
-   // set some defaults
-   ppd->cd.usConnType                = WLAN_STATIONMODE_BSS;
-   ppd->ed.usEncType                 = WLAN_ENC_DISABLED;
-   ppd->ed.usExcludeUnencrypted      = WLAN_FILTER_EXCLUDEUNENC;
-   ppd->ed.usAuthType                = WLAN_AUTHMODE_ANY;
 
    // --------------------
 
@@ -550,8 +580,6 @@ do
 
             case SPID_TCPCFGDATA_CFGTYPE:
                fValueValid  = PEEKVAL( pv, ppd->tcd.ulCfgType);
-               if (!fValueValid)
-                  ppd->tcd.ulCfgType = DEFAULT_TCPCFG;
                break;
 
             case SPID_TCPCFGDATA_IPADDRESS:
@@ -584,14 +612,64 @@ do
 
             case SPID_TCPCFGDATA_MTUTYPE:
                fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUType);
-               if (!fValueValid)
-                  ppd->tcd.ulMTUType = DEFAULT_MTUTYPE;
                break;
 
             case SPID_TCPCFGDATA_MTUSIZE:
                fValueValid  = PEEKSTR( pv, ppd->tcd.ulMTUSize);
-               if (!fValueValid)
-                  ppd->tcd.ulMTUSize = DEFAULT_MTUSIZE;
+               break;
+
+            /* ==== DHCPCFGDATA values ==== */
+
+            case SPID_DHCPCFGDATA_ENABLECONFIGURE:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fEnableConfigure);
+               break;
+
+            case SPID_DHCPCFGDATA_RESETCLIENTDB:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fResetClientDb);
+               break;
+
+            case SPID_DHCPCFGDATA_ENABLELOG:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fEnableLog);
+               break;
+
+            case SPID_DHCPCFGDATA_LOGFILE:
+               fValueValid  = PEEKSTR( pv, ppd->dhcpcfg.szLogfile);
+               break;
+
+            case SPID_DHCPCFGDATA_NUMLOGFILES:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.ulNumLogfiles);
+               break;
+
+            case SPID_DHCPCFGDATA_LOGFILESIZEKB:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.ulLogfileSizeKb);
+               break;
+
+            case SPID_DHCPCFGDATA_RESETLOG:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fResetLog);
+               break;
+
+            case SPID_DHCPCFGDATA_OPTION_DNS:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fOptionDNS);
+               break;
+
+            case SPID_DHCPCFGDATA_OPTION_HOSTNAME:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fOptionHostname);
+               break;
+
+            case SPID_DHCPCFGDATA_OPTION_STATICROUTES:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fOptionStaticRoutes);
+               break;
+
+            case SPID_DHCPCFGDATA_EXECDNSAUPDATE:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fExecDnsaUpdate);
+               break;
+
+            case SPID_DHCPCFGDATA_DNSAUPDATECMD:
+               fValueValid  = PEEKSTR( pv, ppd->dhcpcfg.szDnsaUpdateCmd); 
+               break;
+
+            case SPID_DHCPCFGDATA_REJECTOTHEROPTIONS:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fRejectOtherOptions);
                break;
 
             /* ==== unknown values ==== */
@@ -805,6 +883,20 @@ do
    pv = ADDSTR( pv, psp->ulValueCount, SPID_TCPCFGDATA_DOMAIN,                 ppd->tcd.szDomainName);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_MTUTYPE,                ppd->tcd.ulMTUType);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_MTUSIZE,                ppd->tcd.ulMTUSize);
+
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLECONFIGURE,       ppd->dhcpcfg.fEnableConfigure);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_RESETCLIENTDB,         ppd->dhcpcfg.fResetClientDb);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLELOG,             ppd->dhcpcfg.fEnableLog);
+   pv = ADDSTR( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILE,               ppd->dhcpcfg.szLogfile);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_NUMLOGFILES,           ppd->dhcpcfg.ulNumLogfiles);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILESIZEKB,         ppd->dhcpcfg.ulLogfileSizeKb);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_RESETLOG,              ppd->dhcpcfg.fResetLog);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_OPTION_DNS,            ppd->dhcpcfg.fOptionDNS);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_OPTION_HOSTNAME,       ppd->dhcpcfg.fOptionHostname);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_OPTION_STATICROUTES,   ppd->dhcpcfg.fOptionStaticRoutes);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_EXECDNSAUPDATE,        ppd->dhcpcfg.fExecDnsaUpdate);
+   pv = ADDSTR( pv, psp->ulValueCount, SPID_DHCPCFGDATA_DNSAUPDATECMD,         ppd->dhcpcfg.szDnsaUpdateCmd);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_REJECTOTHEROPTIONS,    ppd->dhcpcfg.fRejectOtherOptions);
 
    // add newer values
    if ((fMergeNewValues) && 

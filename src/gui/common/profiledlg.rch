@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rch,v 1.5 2006-09-13 21:33:31 cla Exp $
+* $Id: profiledlg.rch,v 1.6 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -66,13 +66,17 @@
 
 #define IDDLG_PROFILE_PAGETCPIP        0x2400
 #define IDGRP_PROFILETCPIP             0x2401
-#define IDRBT_CONFIGNONE               0x2403
-#define IDRBT_CONFIGDHCP               0x2404
-#define IDRBT_CONFIGMANUALLY           0x2405
-#define IDTXT_TCPIPADDRESS             0x2406
-#define IDENT_TCPIPADDRESS             0x2407
-#define IDTXT_NETMASK                  0x2408
-#define IDENT_NETMASK                  0x2409
+#define IDTXT_CONFIGTYPE               0x2402
+#define IDCBX_CONFIGTYPE               0x2403
+#define IDCHB_OPTIONDNS                0x2404
+#define IDCHB_OPTIONSTATICROUTES       0x2405
+#define IDCHB_OPTIONHOSTNAME           0x2406
+#define IDCHB_OPTIONREJECTOTHER        0x2407
+#define IDTXT_DHCPNOTACTIVE            0x2408
+#define IDTXT_TCPIPADDRESS             0x2409
+#define IDENT_TCPIPADDRESS             0x240A
+#define IDTXT_NETMASK                  0x240B
+#define IDENT_NETMASK                  0x240C
 
 #define IDDLG_CONFIGMORETCPIP          0x2D00
 #define IDTXT_GATEWAY                  0x2D01
@@ -117,6 +121,9 @@
 #define IDSTR_MTUTYPE_DSL              0x4319
 #define IDSTR_MTUTYPE_USERDEFINED      0x431A
 
+#define IDSTR_CONFIGTYPE_NONE          0x4320
+#define IDSTR_CONFIGTYPE_DHCP          0x4321
+#define IDSTR_CONFIGTYPE_MANUALLY      0x4322
 
 #endif // PROFILEDLG_RCH
 

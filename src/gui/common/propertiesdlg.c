@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: propertiesdlg.c,v 1.59 2008-08-04 22:26:37 cla Exp $
+* $Id: propertiesdlg.c,v 1.60 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -318,6 +318,12 @@ switch (ulWindowId)
       CLICKEDBUTTON( hwnd, IDCHB_SETLLAADDRESS);
       break;
 
+   case IDDLG_PROPERTIES_PAGETCPIP2:
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
+      SETTEXTLIMIT( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
+      break;
+
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
                      psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
@@ -586,6 +592,32 @@ switch( SHORT1FROMMP( mp1))
       }
       break; // case IDCHB_GATEWAYNAME:
 
+   case IDCHB_DHCPCONFIGURE:
+      {
+               BOOL           fConfigEnable;
+               BOOL           fLoggingEnable;
+
+      fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
+      fLoggingEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG) && fConfigEnable;
+
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, fConfigEnable);
+      ENABLEWINDOW( hwnd, IDCHB_DHCPLOG,           fConfigEnable);
+      ENABLEWINDOW( hwnd, IDTXT_DHCPLOGFILE,       fLoggingEnable);
+      ENABLEWINDOW( hwnd, IDENT_DHCPLOGFILE,       fLoggingEnable);
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETLOG,      fLoggingEnable);
+      }
+      break; // case IDCHB_CONFIGURE:
+
+   case IDCHB_DHCPLOG:
+      {
+               BOOL           fLoggingEnable;
+
+      fLoggingEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
+      ENABLEWINDOW( hwnd, IDTXT_DHCPLOGFILE,       fLoggingEnable);
+      ENABLEWINDOW( hwnd, IDENT_DHCPLOGFILE,       fLoggingEnable);
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETLOG,      fLoggingEnable);
+      }
+      break; // case IDCHB_LOG:
 
    } // switch( SHORT1FROMMP( mp1))
 
@@ -637,6 +669,14 @@ switch (ulWindowId)
       QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       break;
 
+   case IDDLG_PROPERTIES_PAGETCPIP2:
+      psdd->pd.fEnableConfigure = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
+      psdd->pd.fResetClientDb   = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB);
+      psdd->pd.fEnableLog       = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
+      QUERYTEXTVALUE( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
+      psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
+      break;
+
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       psdd->pd.fWpaSupplicantVisible = QUERYCHECKVALUE( hwnd, IDCHB_WPASHOW);
       psdd->pd.ulWpaSupplicantDebuglevel = QUERYSELECTION( hwnd, IDCBX_WPADEBLEVEL, LIT_FIRST);
@@ -664,6 +704,7 @@ static VOID _defaultGuiValues( HWND hwnd, PVOID pvData)
 {
          PPROPERTIESDLGDATA  psdd = pvData;
          ULONG             ulWindowId =  WINDOWID(hwnd);
+         CHAR              szFilename[ CCHMAXPATH];
 
 switch (ulWindowId)
    {
@@ -706,6 +747,17 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, DEFAULT_TCPIPSETGATEWAYNAME);
       SETCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS, DEFAULT_TCPIPSETLLAADDRESS);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
+      break;
+
+   case IDDLG_PROPERTIES_PAGETCPIP2:
+      SETCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE ,    DEFAULT_DHCPCFG_ENABLECONFIGURE);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, DEFAULT_DHCPCFG_RESETCLIENTDB);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           DEFAULT_DHCPCFG_ENABLELOG);
+      GetDefaultDHCPLogFile( szFilename, sizeof( szFilename));
+      SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        szFilename);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      DEFAULT_DHCPCFG_RESETLOG);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
@@ -795,6 +847,16 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS, psdd->pd.fTCPIPSetLLAAddress);
       break;
 
+   case IDDLG_PROPERTIES_PAGETCPIP2:
+      SETCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE,     psdd->pd.fEnableConfigure);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, psdd->pd.fResetClientDb);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           psdd->pd.fEnableLog);
+      SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        psdd->pd.szLogfile);
+      SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      psdd->pd.fResetLog);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
+      break;
+
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       SETCHECKVALUE( hwnd, IDCHB_WPASHOW, psdd->pd.fWpaSupplicantVisible);
       SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, psdd->pd.ulWpaSupplicantDebuglevel);
@@ -836,6 +898,7 @@ static   ULONG          aulPageId[] = { IDDLG_PROPERTIES_PAGERADIO,
                                         IDDLG_PROPERTIES_PAGESCAN,
                                         IDDLG_PROPERTIES_PAGEDEVSELECT,
                                         IDDLG_PROPERTIES_PAGETCPIP,
+                                        IDDLG_PROPERTIES_PAGETCPIP2,
                                         IDDLG_PROPERTIES_PAGEWPASUPP,
                                         IDDLG_PROPERTIES_PAGESCRIPT,
                                         IDDLG_PROPERTIES_PAGEMOUSE,
@@ -848,6 +911,7 @@ static   ULONG          aulHelpId[] = { IDPNL_PROPERTIES_PAGERADIO,
                                         IDPNL_PROPERTIES_PAGESCAN,
                                         IDPNL_PROPERTIES_PAGEDEVSELECT,
                                         IDPNL_PROPERTIES_PAGETCPIP,
+                                        IDPNL_PROPERTIES_PAGETCPIP2,
                                         IDPNL_PROPERTIES_PAGEWPASUPP,
                                         IDPNL_PROPERTIES_PAGESCRIPT,
                                         IDPNL_PROPERTIES_PAGEMOUSE,
@@ -902,6 +966,7 @@ do
             anpi[ i].usPageStyle   = BKA_MAJOR;
             break;
 
+         case IDDLG_PROPERTIES_PAGETCPIP2:
          case IDDLG_PROPERTIES_PAGEDISPLAY2:
             anpi[ i].usPageStyle   = BKA_MINOR;
             break;

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.h,v 1.6 2006-10-01 20:35:23 cla Exp $
+* $Id: profiledlg.h,v 1.7 2008-08-17 21:35:38 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,7 @@ typedef struct _PROFILEDLGDATA {
          PSZ            pszHelpLibrary;
          PSZ            pszInfLibrary;
          PROFILEDATA    pd;
+         BOOL           fDHCPClientCfgActive;
          PSZ            pszTitleUnnamed;
 } PROFILEDLGDATA, *PPROFILEDLGDATA;
 

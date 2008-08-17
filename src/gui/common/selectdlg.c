@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: selectdlg.c,v 1.23 2007-04-02 22:50:56 cla Exp $
+* $Id: selectdlg.c,v 1.24 2008-08-17 21:35:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -278,11 +278,13 @@ switch(msg)
             memset( &pdd, 0,sizeof( pdd));
             pdd.hptrSysIcon          = psdd->hptrSysIcon;
             pdd.hmodResource         = psdd->hmodResource;
+            // pdd.szProfileName - no profile name yet
             pdd.fMultipleNetworks    = psdd->fMultipleNetworks;
             pdd.pszHelpLibrary       = psdd->pszHelpLibrary;
             pdd.pszInfLibrary        = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed      = szUnnamedProfile;
             pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
+            pdd.fDHCPClientCfgActive = psdd->fDHCPClientCfgActive;
 
             // load default profile
             LoadProfile( NULL, &pdd.pd);
@@ -325,7 +327,11 @@ switch(msg)
             pdd.fMultipleNetworks    = psdd->fMultipleNetworks;
             pdd.pszHelpLibrary       = psdd->pszHelpLibrary;
             pdd.pszInfLibrary        = psdd->pszInfLibrary;
+            // pdd.pszTitleUnnamed - no unnamed title req.
             pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
+            pdd.fDHCPClientCfgActive = psdd->fDHCPClientCfgActive;
+
+            // load profile
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_COPY);
@@ -362,6 +368,9 @@ switch(msg)
             pdd.pszInfLibrary        = psdd->pszInfLibrary;
             pdd.pszTitleUnnamed      = szUnnamedProfile;
             pdd.ulGlobalCapabilities = psdd->ulGlobalCapabilities;
+            pdd.fDHCPClientCfgActive = psdd->fDHCPClientCfgActive;
+
+            // load profile
             LoadProfile( pdd.szProfileName, &pdd.pd);
   
             ulResult = LaunchProfileNotebook( hwnd, &pdd, PROFILE_ACTION_EDIT);
