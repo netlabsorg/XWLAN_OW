@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.4 2008-08-17 21:35:41 cla Exp $
+* $Id: tcpdhcp.c,v 1.5 2008-08-18 20:00:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,8 +32,9 @@
  */
 
 
-#define COMPILE_DISABLEDEBUGOUTPUT   1
-#define COMPILE_DETACHCLIENTDAEMON   0
+#define COMPILE_DISABLEDEBUGOUTPUT     1
+#define COMPILE_DETACHCLIENTDAEMON     0
+#define COMPILE_BUG_REJECTOTHEROPTIONS 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -76,7 +77,7 @@
 
 #define MAXOPTIONS 64
 
-typedef struct _DHCPCDCFG {
+typedef struct _DHCPCDCFGDATA {
   CHAR           szClientId[16];
   ULONG          ulInterface;
   ULONG          ulNumLogFiles;
@@ -86,7 +87,9 @@ typedef struct _DHCPCDCFG {
   PSZ            pszOptionList;
   BOOL           fAcceptOtherOptions;
   CHAR           szDnsUpdateCommand[ CCHMAXPATH];
-} DHCPCDCFG, *PDHCPCDCFG;
+} DHCPCDCFGDATA, *PDHCPCDCFGDATA;
+
+static CHAR  achRejectDhcpOption[ 255];
 
 // --------------------------------------------------------------------------
 
@@ -267,13 +270,15 @@ BOOL _setDhcpClientConfig( ULONG ulInterface, PDHCPCFG pdhcpcfg)
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
-         ULONG          ulSpaceLen;
+         ULONG          i;
 
          BOOL           fUpdateConfigFile = TRUE;
          BOOL           fBackupConfigFile = FALSE;
 
          CHAR           szConfigFile[ CCHMAXPATH];
          CHAR           szConfigBackupFile[ CCHMAXPATH];
+
+         ULONG          ulSpaceLen;
 
 static   PSZ            szEaName = "XWLAN.DHCPCFG";
          CHAR           szEaValue[ 32];
@@ -317,8 +322,15 @@ do
    if (rc != NO_ERROR)
       break;
 
+   // --------------------------------------------------------
+
+   // initialize data
+
    // determine EA value to be used
    strcpy( szEaValue, VERSIONLIT);
+
+   // set all options to inactive
+   memset( achRejectDhcpOption, TRUE, sizeof( achRejectDhcpOption));
 
    // --------------------------------------------------------
 
@@ -393,14 +405,22 @@ do
 
    // general option
    if (TRUE)
+      {
       strcat( pszRequiredCfgData, 
               "option 1                  # request Subnet Mask\n"
               "option 3                  # request Router (Gateway)\n");
 
+      achRejectDhcpOption[ 1] = FALSE;
+      achRejectDhcpOption[ 3] = FALSE;
+      }
+
    // DNS option
    if (pdhcpcfg->fOptionDNS)
+      {
       strcat( pszRequiredCfgData, 
               "option 6                  # request Domain Name Server\n");
+      achRejectDhcpOption[ 6] = FALSE;
+      }
 
    // hostname option
    if (pdhcpcfg->fOptionHostname)
@@ -414,30 +434,46 @@ do
       sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
                "option 12 \"%s\"%*s# provide hostname\n",
                pszHostname, ulSpaceLen, "");
+
+      achRejectDhcpOption[ 12] = FALSE;
       }
 
    // DNS option
    if (pdhcpcfg->fOptionDNS)
+      {
       strcat( pszRequiredCfgData, 
               "option 15                 # request Domain Name\n");
+      achRejectDhcpOption[ 15] = FALSE;
+      }
 
    // general option
    if (TRUE)
+      {
       strcat( pszRequiredCfgData, 
               "option 26                 # request MTU size\n"
               "option 28                 # request Broadcast Address\n");
+      achRejectDhcpOption[ 26] = FALSE;
+      achRejectDhcpOption[ 28] = FALSE;
+      }
 
    // DNS option
    if (pdhcpcfg->fOptionStaticRoutes)
+      {
       strcat( pszRequiredCfgData, 
               "option 33                 # request Static Routes\n");
+      achRejectDhcpOption[ 33] = FALSE;
+      }
 
-
+// currently not supported by GUI
 // // class option
 // if (pdhcpcfg->fOptionClassOptions)
+//    {
 //    strcat( pszRequiredCfgData, 
 //            "option 60 \"IBMWARP_V4.1\"  # provide Vendor Class\n"
 //            "option 77 \"IBMWARP_V4.1\"  # provide User Class\n");
+//    achRejectDhcpOption[ 60] = FALSE;
+//    achRejectDhcpOption[ 77] = FALSE;
+//    }
 
    // end options section
    strcat( pszRequiredCfgData, "\n");
@@ -445,13 +481,28 @@ do
    // ---------------------
 
    if (pdhcpcfg->fRejectOtherOptions)
+      {
+#if COMPILE_BUG_REJECTOTHEROPTIONS
+      strcat( pszRequiredCfgData,
+              "# explicitely reject all other options not specified above\n"
+              "# (Workaround for statement 'otherOptions' not working\n");
+      for (i = 1; i <= 255; i++)
+         {
+         if ( achRejectDhcpOption[ i])
+            sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+                     "reject %u\n", i);
+         }
+#else
       strcat( pszRequiredCfgData,
               "# reject all other options not specified above\n"
               "otherOptions reject\n"
               "\n");
+#endif
+      } // if (pdhcpcfg->fRejectOtherOptions)
 
    // ---------------------
 
+// currently not supported by GUI
 // if (pdhcpcfg->fExecDnsaUpdate)
 //    strcat( pszRequiredCfgData, 
 //            "\r\n"
