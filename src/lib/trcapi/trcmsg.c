@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.6 2008-08-19 20:42:51 cla Exp $
+* $Id: trcmsg.c,v 1.7 2008-08-19 21:04:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,15 +45,13 @@ typedef struct _MSGTYPE {
 
 static VOID __initEntry( PMSGTYPE pmt, ULONG ulMsgType, PSZ pszKey)
 {
-         DATETIME       dt;
 
 if (pmt)
    {
    pmt += ulMsgType;
    pmt->pszKey       = pszKey;
-   READINITVALUE( pmt->pszKey, pmt->fShowMessage);
-   DosGetDateTime( &dt);
-   pmt->uchLastSec   = dt.seconds;
+   pmt->fShowMessage = FALSE;
+   pmt->uchLastSec   = -1;
    }
 return;
 }
@@ -66,6 +64,7 @@ static PMSGTYPE _getMessageType( ULONG ulMsgType)
 {
          PMSGTYPE       pmtResult = NULL;
 static   PMSGTYPE       pmtList = NULL;
+         DATETIME       dt;
 
 do
    {
@@ -92,7 +91,19 @@ do
    // check entry - may not be empty
    pmtResult = pmtList + ulMsgType;
    if (!pmtResult->pszKey)
+      {
       pmtResult = NULL;
+      break;
+      }
+
+   // on every new second, check if we
+   // need debug output for the message type
+   DosGetDateTime( &dt);
+   if (dt.seconds != pmtResult->uchLastSec)
+      {
+      READINITVALUE( pmtResult->pszKey, pmtResult->fShowMessage);
+      pmtResult->uchLastSec = dt.seconds;
+      }
 
    } while (FALSE);
 
@@ -117,7 +128,6 @@ VOID TrcMsgV( ULONG ulMsgType, PSZ pszMessage, va_list arg_ptr)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
-         DATETIME       dt;
          PMSGTYPE       pmt;
 
 do
@@ -138,14 +148,6 @@ do
       break;
       }
 
-   // on every new second, check if we
-   // need debug output for the message type
-   DosGetDateTime( &dt);
-   if (dt.seconds != pmt->uchLastSec)
-      {
-      READINITVALUE( pmt->pszKey, pmt->fShowMessage);
-      pmt->uchLastSec = dt.seconds;
-      }
 
    // bail out if messages are not activated
    if (!pmt->fShowMessage)
