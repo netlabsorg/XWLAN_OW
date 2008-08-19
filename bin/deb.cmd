@@ -7,11 +7,11 @@
  rc         = 0;
 
  IniAppname = 'Wireless LAN Monitor:Properties';
- OptionList = 'Debug_TcpConfigCommands',
-              'Debug_ConnectionData',
-              'Debug_EnableNetworkSelection',
-              'Debug_WPASupplicant',
-              'Debug_DHCPRejectOptions';
+ OptionList = 'Debug_TcpConfigCommands',         /* configure TCP/IP        */
+              'Debug_ConnectionData',            /* change profile          */
+              'Debug_EnableNetworkSelection',    /* enables profile page    */
+              'Debug_WPASupplicant',             /* setup WPA connection    */
+              'Debug_DHCPRejectOptions';         /* enables DHCP workaround */
 
  fShow      = 0;
  fDebug     = 0;
