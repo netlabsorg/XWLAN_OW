@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.5 2008-08-18 20:00:08 cla Exp $
+* $Id: tcpdhcp.c,v 1.6 2008-08-19 20:42:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,7 +34,6 @@
 
 #define COMPILE_DISABLEDEBUGOUTPUT     1
 #define COMPILE_DETACHCLIENTDAEMON     0
-#define COMPILE_BUG_REJECTOTHEROPTIONS 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -482,22 +481,28 @@ do
 
    if (pdhcpcfg->fRejectOtherOptions)
       {
-#if COMPILE_BUG_REJECTOTHEROPTIONS
-      strcat( pszRequiredCfgData,
-              "# explicitely reject all other options not specified above\n"
-              "# (Workaround for statement 'otherOptions' not working\n");
-      for (i = 1; i <= 255; i++)
+      if (TrcIsMsgTraceActive( TRCMSG_DHCPREJECTOPTIONS))
          {
-         if ( achRejectDhcpOption[ i])
-            sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
-                     "reject %u\n", i);
-         }
-#else
-      strcat( pszRequiredCfgData,
-              "# reject all other options not specified above\n"
-              "otherOptions reject\n"
-              "\n");
-#endif
+         strcat( pszRequiredCfgData,
+                 "# explicitely reject all other options not specified above\n"
+                 "# (Workaround for statement 'otherOptions' not working\n");
+         for (i = 1; i <= 255; i++)
+            {
+            if ( achRejectDhcpOption[ i])
+               sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+                        "reject %u\n", i);
+            }
+
+         } // if (TrcIsMsgTraceActive( TRCMSG_DHCPREJECTOPTIONS))
+      else
+         {
+         strcat( pszRequiredCfgData,
+                 "# reject all other options not specified above\n"
+                 "otherOptions reject\n"
+                 "\n");
+
+         } // else if (TrcIsMsgTraceActive( TRCMSG_DHCPREJECTOPTIONS))
+
       } // if (pdhcpcfg->fRejectOtherOptions)
 
    // ---------------------

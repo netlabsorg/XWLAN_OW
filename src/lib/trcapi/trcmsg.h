@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.h,v 1.1 2008-04-13 20:32:05 cla Exp $
+* $Id: trcmsg.h,v 1.2 2008-08-19 20:42:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,7 +32,8 @@
 #define TRCMSG_CONNECTIONDATA       1
 #define TRCMSG_NETWORKSELECTION     2
 #define TRCMSG_WPASUPPLICANT        3
-#define TRCMSG__MAX                 TRCMSG_WPASUPPLICANT
+#define TRCMSG_DHCPREJECTOPTIONS    4
+#define TRCMSG__MAX                 TRCMSG_DHCPREJECTOPTIONS
 
 VOID TrcMsg( ULONG ulMsgType, PSZ pszMessage, ...);
 VOID TrcMsgV( ULONG ulMsgType, PSZ pszMessage, va_list arg_ptr);

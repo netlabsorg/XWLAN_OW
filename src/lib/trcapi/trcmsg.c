@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.5 2008-08-16 14:33:40 cla Exp $
+* $Id: trcmsg.c,v 1.6 2008-08-19 20:42:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -78,10 +78,11 @@ do
          break;
 
       // initialize table entries
-      INITENTRY( TRCMSG_TCPIPCMDS,        "Debug_TcpConfigCommands");
-      INITENTRY( TRCMSG_CONNECTIONDATA,   "Debug_ConnectionData");
-      INITENTRY( TRCMSG_NETWORKSELECTION, "Debug_EnableNetworkSelection");
-      INITENTRY( TRCMSG_WPASUPPLICANT,    "Debug_WPASupplicant");
+      INITENTRY( TRCMSG_TCPIPCMDS,               "Debug_TcpConfigCommands");
+      INITENTRY( TRCMSG_CONNECTIONDATA,          "Debug_ConnectionData");
+      INITENTRY( TRCMSG_NETWORKSELECTION,        "Debug_EnableNetworkSelection");
+      INITENTRY( TRCMSG_WPASUPPLICANT,           "Debug_WPASupplicant");
+      INITENTRY( TRCMSG_DHCPREJECTOPTIONS,       "Debug_DHCPRejectOptions");
       }
 
    // check upper limit
