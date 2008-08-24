@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.60 2008-08-17 21:35:40 cla Exp $
+.. $Id: xwlansve.inc,v 1.61 2008-08-24 15:31:41 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -947,13 +947,13 @@ TCP/IP konfigurationens egenskaper:
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= select to request DNS related values from the DHCP server
+= select to request selected DNS related values from the DHCP server. 
+  If this option is deselected, the returned DNS values are ignored.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
-= select to request static routes provided by the DHCP server
+= select to request the static routes provided by the DHCP server
+  If this option is deselected, any returned static route will be ignored.
 - [=IDT_IDCHB_OPTIONHOSTNAME]
-= select to provide the DHCP server with the hostname of your system
-- [=IDT_IDCHB_OPTIONREJECTOTHER]
-= select this option to reject all other options but the requested ones
+= select to provide the DHCP server with the hostname of your system.
 .el
 .. ---------------
 - [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
@@ -1952,10 +1952,25 @@ when
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
-.. DO NOT translate the comments for the DHCP options!
+.. NOTE: Please DO NOT translate the comments for the DHCP options!
 The following DHCP options are configured by 
-the [=TITLE], when the respective configuration is
-activated:
+the [=TITLE], when the configuration of the
+DHCP Client is activated in the
+[.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP Properties].
+
+Always requested are the following options:
+.fo off
+option 1          ## request Subnet Mask
+option 3          ## request Router (Gateway)
+option 26         ## request MTU size
+option 28         ## request Broadcast Address
+.fo on
+
+The following options are either requested with
+the statement *option*, or rejected witht the statement
+*reject*, depending on the value of the respective 
+TCP/IP property of the
+[.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
 
 *[=IDT_IDCHB_OPTIONDNS]*
 .fo off
@@ -1967,27 +1982,16 @@ option 15         ## request Domain Name
 .fo off
 option 33         ## request Static Routes
 .fo on
-..
+
 *[=IDT_IDCHB_OPTIONHOSTNAME]*
 .fo off
 option 12 "hostname" ## provide hostname
 .fo on
-where #hostname# is replaced with the value of the evironment variable HOSTNAME.
-
-Always requested are the following options:
-.fo off
-option 1          ## request Subnet Mask
-option 3          ## request Router (Gateway)
-option 26         ## request MTU size
-option 28         ## request Broadcast Address
-.fo on
-
-*[=IDT_IDCHB_OPTIONREJECTOTHER]*
-.fo off
-otherOptions reject
-.fo on
-This option lets the DHCP Client reject all options but the requested ones.
-Otherwise all options provided by the DHCP server are processed.
+where #hostname# is replaced with the value of the
+evironment variable HOSTNAME. As this option is only
+provided to the DHCP Server, and never returned to the
+client, it is either requested, or does not appear at all
+in the configuration file.
 
 .. ----------------------------------------
 .4 writing the DHCP client configuration file

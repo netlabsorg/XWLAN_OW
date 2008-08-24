@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.180 2008-08-17 21:35:39 cla Exp $
+.. $Id: xwlandeu.inc,v 1.181 2008-08-24 15:31:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -899,14 +899,15 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
   notwendigen [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP Optionen] zu konfigurieren:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= wÑhlen Sie diese Option, um DNS-bezogene Werte vom DHCP-Server abzufragen
+= wÑhlen Sie diese Option, um DNS-bezogene Werte vom DHCP-Server abzufragen.
+  Wenn  diese Option dekativiert ist, werden die zurÅckgegebenen DNS-Werte
+  ignoriert.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
-= wÑhlen Sie diese Option, um statische Routen vom DHCP-Server abzufragen
+= wÑhlen Sie diese Option, um statische Routen vom DHCP-Server abzufragen.
+  Wenn  diese Option dekativiert ist, werden alle zurÅckgegebenen statischen Routen
+  ignoriert.
 - [=IDT_IDCHB_OPTIONHOSTNAME]
 = wÑhlen Sie diese Option, um den Hostnamen des Systems an den DHCP Server zu geben
-- [=IDT_IDCHB_OPTIONREJECTOTHER]
-= wÑhlen Sie diese Option, um alle anderen Optionen bis auf diejenigen
-  zurÅckzuweisen, die abgefragt werden
 .el
 .. ---------------
 - [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
@@ -1955,8 +1956,25 @@ Der DHCP Client wird durch den [=TITLE] konfiguriert, wenn
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
-Die folgenden DHCP Optionen werden durch den [=TITLE]
-konfiguriert, wenn die entsprechende Konfiguration aktiviert ist:
+Die folgenden DHCP Optionen werden durch den 
+[=TITLE] konfiguriert, wenn die Konfiguration
+des DHCP Clients in den 
+[.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP-Eigenschaften].
+aktiviert ist.
+
+Folgende Optionen werden immer abgefragt:
+.fo off
+option 1          ## request Subnet Mask
+option 3          ## request Router (Gateway)
+option 26         ## request MTU size
+option 28         ## request Broadcast Address
+.fo on
+
+Die folgenden Optionen werden entweder mit der Anweisung 
+*option* abgefragt, oder mit der Anweisung *reject* zurÅckgewiesen,
+je nachdem, wie der Wert der entsprechenden TCP/IP-Eigenschaft
+in dem [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Verbindungsprofil]
+lautet:
 
 *[=IDT_IDCHB_OPTIONDNS]*
 .fo off
@@ -1973,23 +1991,11 @@ option 33         ## request Static Routes
 .fo off
 option 12 "hostname" ## provide hostname
 .fo on
-wobei #hostname# durch den Wert der Umgebngsvariable HOSTNAME ersetzt wird
-
-Folgende Optionen werden immer abgefragt:
-.fo off
-option 1          ## request Subnet Mask
-option 3          ## request Router (Gateway)
-option 26         ## request MTU size
-option 28         ## request Broadcast Address
-.fo on
-
-*[=IDT_IDCHB_OPTIONREJECTOTHER]*
-.fo off
-otherOptions reject
-.fo on
-Diese Option lÑsst den DHCP-Client alle anderen als die konfigurierten
-Optionen zurÅckweisen. Andernfalls werden alle Optionen verarbeitet,
-die der DHCP-Server zurÅckgibt.
+wobei #hostname# durch den Wert der Umgebungsvariable
+HOSTNAME ersetzt wird. Da diese Option dem DHCP Server 
+lediglich zur VerfÅgung gestellt wird, und nicht von dort 
+zurÅchgegeben wird, so wird sie entweder abgefragt,
+oder erscheint gar nicht in der Konfigurarionsdatei.
 
 .. ----------------------------------------
 .4 Schreiben der DHCP Client Konfigurationsdatei

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.84 2008-08-17 21:35:41 cla Exp $
+* $Id: commondeu.rch,v 1.85 2008-08-24 15:31:41 cla Exp $
 *
 * ===========================================================================
 *
@@ -217,7 +217,6 @@
 #define IDT_IDCHB_OPTIONDNS                 "DNS Optionen anfordern"
 #define IDT_IDCHB_OPTIONSTATICROUTES        "Statische Routen anfordern"
 #define IDT_IDCHB_OPTIONHOSTNAME            "Hostname angeben"
-#define IDT_IDCHB_OPTIONREJECTOTHER         "Andere Optionen zurÅckweisen"
 #define IDT_IDTXT_DHCPNOTACTIVE             "Die Konfiguration des DHCP-Clients ist nicht aktiv." \
                                             "\015\015" \
                                             "Aktivieren Sie diese in den TCP/IP-Seiten der Einstellungen "\

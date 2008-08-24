@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.30 2008-08-24 12:12:53 cla Exp $
+* $Id: profiledlg.c,v 1.31 2008-08-24 15:31:39 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,16 +95,18 @@ static  ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
 // ----------------------------------------
 
 // --- define control lists for profile TCP/IP dialog
-
+                       
 static  ULONG          aulDHCPCfgControl[] = {IDCHB_OPTIONDNS,
                                               IDCHB_OPTIONSTATICROUTES, 
                                               IDCHB_OPTIONHOSTNAME,     
-                                              IDCHB_OPTIONREJECTOTHER};
+                                              NULL};
+
 static  ULONG          aulManCfgControl[]  = {IDTXT_TCPIPADDRESS,
                                               IDENT_TCPIPADDRESS,
                                               IDTXT_NETMASK,    
                                               IDENT_NETMASK,    
-                                              IDPBS_CONFIGMORETCPIP};
+                                              IDPBS_CONFIGMORETCPIP,
+                                              NULL};
 
 // ----------------------------------------
 
@@ -170,7 +172,8 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-#define SHOWWINDOWLIST(h,l,f)  _showWindowList(h,l,(sizeof(l)/sizeof(ULONG)), f)
+// don't process the last entry in the control list
+#define SHOWWINDOWLIST(h,l,f)  _showWindowList(h,l,((sizeof(l)/sizeof(ULONG)) -1), f)
 
 static VOID _showWindowList( HWND hwnd, PULONG pulControlList, ULONG ulControlCount, BOOL fShow)
 {
@@ -921,7 +924,6 @@ switch (ulWindowId)
       ppdd->pd.dhcpcfg.fOptionDNS          = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONDNS);
       ppdd->pd.dhcpcfg.fOptionStaticRoutes = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES);
       ppdd->pd.dhcpcfg.fOptionHostname     = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME);
-      ppdd->pd.dhcpcfg.fRejectOtherOptions = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER);
 
       QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
       if (TcpCfgIsItemLabelValid( szTmp))
@@ -985,7 +987,6 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          DEFAULT_DHCPCFG_OPTION_DNS);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);  
       SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_STATICROUTES); 
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  DEFAULT_DHCPCFG_REJECTOTHEROPTIONS);
       SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS,        "");
       SETTEXTVALUE( hwnd, IDENT_NETMASK,             "");
       }
@@ -1080,7 +1081,6 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          ppdd->pd.dhcpcfg.fOptionDNS);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     ppdd->pd.dhcpcfg.fOptionHostname);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, ppdd->pd.dhcpcfg.fOptionStaticRoutes);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  ppdd->pd.dhcpcfg.fRejectOtherOptions);
 
       if ((!ppdd->pd.tcd.ulIpAddress) ||
           (ppdd->pd.tcd.ulIpAddress == -1))
