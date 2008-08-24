@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.29 2008-08-24 12:07:21 cla Exp $
+* $Id: profiledlg.c,v 1.30 2008-08-24 12:12:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -983,8 +983,8 @@ switch (ulWindowId)
       {
       SETSELECTION( hwnd,  IDCBX_CONFIGTYPE,         WLAN_TCPCFG_DHCP);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          DEFAULT_DHCPCFG_OPTION_DNS);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_STATICROUTES);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);  
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_STATICROUTES); 
       SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  DEFAULT_DHCPCFG_REJECTOTHEROPTIONS);
       SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS,        "");
       SETTEXTVALUE( hwnd, IDENT_NETMASK,             "");
@@ -1078,8 +1078,8 @@ switch (ulWindowId)
       SETSELECTION( hwnd,  IDCBX_CONFIGTYPE,         ppdd->pd.tcd.ulCfgType);
 
       SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          ppdd->pd.dhcpcfg.fOptionDNS);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     ppdd->pd.dhcpcfg.fOptionStaticRoutes);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, ppdd->pd.dhcpcfg.fOptionHostname);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     ppdd->pd.dhcpcfg.fOptionHostname);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, ppdd->pd.dhcpcfg.fOptionStaticRoutes);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER,  ppdd->pd.dhcpcfg.fRejectOtherOptions);
 
       if ((!ppdd->pd.tcd.ulIpAddress) ||
