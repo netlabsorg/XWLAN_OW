@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.6 2008-08-19 20:42:51 cla Exp $
+* $Id: tcpdhcp.c,v 1.7 2008-08-24 15:01:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,7 +88,12 @@ typedef struct _DHCPCDCFGDATA {
   CHAR           szDnsUpdateCommand[ CCHMAXPATH];
 } DHCPCDCFGDATA, *PDHCPCDCFGDATA;
 
-static CHAR  achRejectDhcpOption[ 255];
+typedef struct _DHCPOPTION {
+  BOOL           fProcessed;
+  BOOL           fRequest;
+  PSZ            pszValue;
+  PSZ            pszComment;
+} DHCPOPTION, *PDHCPOPTION;
 
 // --------------------------------------------------------------------------
 
@@ -265,6 +270,9 @@ return rc;
 
 #define COMMENT_SPACE 14
 
+#define PTR_DHCPOPTION(i) (padoTable + i)
+#define MAX_DHCPOPTIONS 255
+
 BOOL _setDhcpClientConfig( ULONG ulInterface, PDHCPCFG pdhcpcfg)
 {
          BOOL           fResult = FALSE;
@@ -286,8 +294,14 @@ static   PSZ            szEaName = "XWLAN.DHCPCFG";
          PSZ            pszCurrentCfgData = NULL;
          ULONG          ulCurrentCfgDataLen;
 
+         PDHCPOPTION    padoTable = NULL;
+         PDHCPOPTION    pdo;
+         ULONG          ulOptionValueLen;
+
          PSZ            pszRequiredCfgData = NULL;
-         PSZ            pszHostname;
+
+static   PSZ            pszRequest = "option";
+static   PSZ            pszReject  = "reject";
 
 FUNCENTER;
 
@@ -328,17 +342,78 @@ do
    // determine EA value to be used
    strcpy( szEaValue, VERSIONLIT);
 
-   // set all options to inactive
-   memset( achRejectDhcpOption, TRUE, sizeof( achRejectDhcpOption));
+   // get memory for and setup option table
+   // for 255 optios, but 1-based table !
+   padoTable = calloc( MAX_DHCPOPTIONS + 1, sizeof( DHCPOPTION));
+   if (!padoTable)
+      break;
+
+   // ----- setup general options
+
+   pdo = PTR_DHCPOPTION( 1);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = TRUE;
+   pdo->pszComment = "request Subnet Mask";
+
+   pdo = PTR_DHCPOPTION( 3);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = TRUE;
+   pdo->pszComment = "request Router (Gateway)";
+
+   pdo = PTR_DHCPOPTION( 26);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = TRUE;
+   pdo->pszComment = "request MTU size";
+
+   pdo = PTR_DHCPOPTION( 28);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = TRUE;
+   pdo->pszComment = "request Broadcast Address";
+
+   // ----- setup DNS options
+
+   pdo = PTR_DHCPOPTION( 6);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionDNS;
+   pdo->pszComment = "request Domain Name Server";
+
+   pdo = PTR_DHCPOPTION( 15);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionDNS;
+   pdo->pszComment = "request Domain Name";
+
+   pdo = PTR_DHCPOPTION( 33);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionDNS;
+   pdo->pszComment = "request Static Routes";
+
+
+   // ----- setup hostname option
+
+   pdo = PTR_DHCPOPTION( 12);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionHostname;
+   pdo->pszValue   = getenv( "HOSTNAME");
+   pdo->pszComment = "provide hostname";
+
+   // ----- setup class options
+   // NOTE: currently not supported by GUI, hencse always inactive
+
+   pdo = PTR_DHCPOPTION( 60);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionClassOptions;
+   pdo->pszValue   = "IBMWARP_V4.1";
+   pdo->pszComment = "provide Vendor Class";
+
+   pdo = PTR_DHCPOPTION( 77);
+   pdo->fProcessed = TRUE;
+   pdo->fRequest   = pdhcpcfg->fOptionClassOptions;
+   pdo->pszValue   = "IBMWARP_V4.1";
+   pdo->pszComment = "provide User Class";
 
    // --------------------------------------------------------
 
    // determine required content
-
-   // determine hostname
-   pszHostname = getenv( "HOSTNAME");
-   if (!pszHostname)
-      pszHostname = "";
 
    // get memory and assemble data
    pszRequiredCfgData = malloc( DHCP_CONFIG_BUFFERSIZE);
@@ -402,77 +477,49 @@ do
    strcat( pszRequiredCfgData, 
            "# define DHCP options\n");
 
-   // general option
-   if (TRUE)
+   // determine longest value
+   ulOptionValueLen = 0;
+   for ( i = 1, pdo = PTR_DHCPOPTION( 1); i <= MAX_DHCPOPTIONS; i++, pdo++)
       {
-      strcat( pszRequiredCfgData, 
-              "option 1                  # request Subnet Mask\n"
-              "option 3                  # request Router (Gateway)\n");
+      // check values of processed options only
+      if ((!pdo->fProcessed) || (!pdo->pszValue))
+         continue;
 
-      achRejectDhcpOption[ 1] = FALSE;
-      achRejectDhcpOption[ 3] = FALSE;
+      ulOptionValueLen = MAX( ulOptionValueLen,  strlen( pdo->pszValue));
       }
 
-   // DNS option
-   if (pdhcpcfg->fOptionDNS)
+   // process all options in table (1-based !)
+   for ( i = 1, pdo = PTR_DHCPOPTION( 1); i <= MAX_DHCPOPTIONS; i++, pdo++)
       {
-      strcat( pszRequiredCfgData, 
-              "option 6                  # request Domain Name Server\n");
-      achRejectDhcpOption[ 6] = FALSE;
-      }
+      // here list processed options only
+      if (!pdo->fProcessed)
+         continue;
 
-   // hostname option
-   if (pdhcpcfg->fOptionHostname)
-      {
-      // make sure that comment tarts always on same column
-      if (strlen( pszHostname) >= COMMENT_SPACE )
-         ulSpaceLen = 1;
+      if (pdo->pszValue)
+         {
+         // options with values are only _provided_ to the DHC Server
+         // so there is no need in rejecting them
+         if (pdo->fRequest)
+            sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+                     "%s %-3u \"%s\" % *s %s\n",
+                     pszRequest,
+                     i,
+                     pdo->pszValue,
+                     ulOptionValueLen - strlen( pdo->pszValue) + 1,
+                     "#",
+                     pdo->pszComment);
+
+         }
       else
-         ulSpaceLen = COMMENT_SPACE  - strlen( pszHostname);
-
-      sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
-               "option 12 \"%s\"%*s# provide hostname\n",
-               pszHostname, ulSpaceLen, "");
-
-      achRejectDhcpOption[ 12] = FALSE;
+         sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
+                  "%s %-3u % *s %s\n",
+                  (pdo->fRequest) ? pszRequest : pszReject,
+                  i,
+                  ulOptionValueLen + 4,
+                  "#",
+                  pdo->pszComment);
       }
 
-   // DNS option
-   if (pdhcpcfg->fOptionDNS)
-      {
-      strcat( pszRequiredCfgData, 
-              "option 15                 # request Domain Name\n");
-      achRejectDhcpOption[ 15] = FALSE;
-      }
-
-   // general option
-   if (TRUE)
-      {
-      strcat( pszRequiredCfgData, 
-              "option 26                 # request MTU size\n"
-              "option 28                 # request Broadcast Address\n");
-      achRejectDhcpOption[ 26] = FALSE;
-      achRejectDhcpOption[ 28] = FALSE;
-      }
-
-   // DNS option
-   if (pdhcpcfg->fOptionStaticRoutes)
-      {
-      strcat( pszRequiredCfgData, 
-              "option 33                 # request Static Routes\n");
-      achRejectDhcpOption[ 33] = FALSE;
-      }
-
-// currently not supported by GUI
-// // class option
-// if (pdhcpcfg->fOptionClassOptions)
-//    {
-//    strcat( pszRequiredCfgData, 
-//            "option 60 \"IBMWARP_V4.1\"  # provide Vendor Class\n"
-//            "option 77 \"IBMWARP_V4.1\"  # provide User Class\n");
-//    achRejectDhcpOption[ 60] = FALSE;
-//    achRejectDhcpOption[ 77] = FALSE;
-//    }
 
    // end options section
    strcat( pszRequiredCfgData, "\n");
@@ -485,10 +532,13 @@ do
          {
          strcat( pszRequiredCfgData,
                  "# explicitely reject all other options not specified above\n"
-                 "# (Workaround for statement 'otherOptions' not working\n");
-         for (i = 1; i <= 255; i++)
+                 "# This is a workaround for the problem that the statement\n"
+                 "# 'otherOptions' may reject all options!\n");
+         // do not reject option 255, this is just the end marker
+         for ( i = 1, pdo = PTR_DHCPOPTION( 1); i < MAX_DHCPOPTIONS; i++, pdo++)
             {
-            if ( achRejectDhcpOption[ i])
+            // here list unprocessed options only
+            if (!pdo->fProcessed)
                sprintf( &pszRequiredCfgData[ strlen( pszRequiredCfgData)],
                         "reject %u\n", i);
             }
@@ -601,6 +651,7 @@ do
 // cleanup
 if (pszRequiredCfgData) free( pszRequiredCfgData);
 if (pszCurrentCfgData)  free( pszCurrentCfgData);
+if (padoTable)          free( padoTable);
 
 FUNCEXITBL;
 return fResult;
