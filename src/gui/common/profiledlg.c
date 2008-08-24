@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.28 2008-08-17 21:35:38 cla Exp $
+* $Id: profiledlg.c,v 1.29 2008-08-24 12:07:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -919,8 +919,8 @@ switch (ulWindowId)
       {
       // cfg type is already retrieved by WM_CONTROL
       ppdd->pd.dhcpcfg.fOptionDNS          = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONDNS);
-      ppdd->pd.dhcpcfg.fOptionStaticRoutes = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME);
-      ppdd->pd.dhcpcfg.fOptionHostname     = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES);
+      ppdd->pd.dhcpcfg.fOptionStaticRoutes = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES);
+      ppdd->pd.dhcpcfg.fOptionHostname     = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME);
       ppdd->pd.dhcpcfg.fRejectOtherOptions = QUERYCHECKVALUE( hwnd, IDCHB_OPTIONREJECTOTHER);
 
       QUERYTEXTVALUE( hwnd, IDENT_TCPIPADDRESS, szTmp);
