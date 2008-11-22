@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.208 2008-11-22 17:33:46 cla Exp $
+* $Id: client.c,v 1.209 2008-11-22 18:09:20 cla Exp $
 *
 * ===========================================================================
 *
@@ -3711,7 +3711,6 @@ switch (ulTimerId)
          WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN);
       else
          {
-         printf (" ---- timer\n");
          // do a scan
          WLanScan( pcd->hfileDriver, NULL, &ulItems);
          }
