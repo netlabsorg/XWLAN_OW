@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.181 2008-08-24 15:31:40 cla Exp $
+.. $Id: xwlandeu.inc,v 1.182 2008-11-22 17:36:39 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2065,6 +2065,8 @@ _*Neu:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP2 globale] und
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Profil-]Eigenschaften zur Konfiguration
   des [.IDPNL_CONFIGURE_DHCP DHCP Clients]
+- Fehler im GenMac Driver Interface Module behoben, der mit bestimmten Treibern
+  die Benutzung von WPA-VerschlÅsselung verhindert
 
 _*Online-Hilfe:*_
 .ul compact

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.28 2008-08-24 15:31:40 cla Exp $
+.. $Id: xwlanita.inc,v 1.29 2008-11-22 17:36:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2016,6 +2016,7 @@ attribute. Then a backup copy is stored under the name of
 .. ----------------------------------------
 .an IDPNL_REVISION_UNRELEASED
 .
+_*Nuovo:*_
 .ul
 .. ### TODO (remove this comment line after translation)
 - modified code to not check for a TCP/IP address range conflict,
@@ -2029,6 +2030,8 @@ attribute. Then a backup copy is stored under the name of
 - added new [.IDPNL_PROPERTIES_PAGETCPIP2 global] and
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP profile] properties for
   configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
+- fixed error in GenMac module preventing from using WPA encryption
+  with certain drivers
 
 _*Online Help:*_
 .ul compact

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.72 2008-01-19 10:54:56 cla Exp $
+* $Id: genmac.c,v 1.73 2008-11-22 17:36:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -365,7 +365,7 @@ do
    // adapt to link status from the genprism interface
    //   WLAN_STATUS_NOCARDDETECTED      0x00 / not needed without PCMCIA
    //   WLAN_STATUS_DISABLED            0x01 * implemented by genmac.dim
-   //   WLAN_STATUS_SEARCHING           0x02 * connect bit not set 
+   //   WLAN_STATUS_SEARCHING           0x02 * connect bit not set
    //   WLAN_STATUS_CONNECTEDIBBS       0x03 * connect bit set, connected to Ndis802_11IBSS
    //   WLAN_STATUS_CONNECTEDESS        0x04 * connect bit set, connected to Ndis802_11Infrastructure
    //   WLAN_STATUS_OUTOFRANGE          0x05 * implemented by genmac.dim
@@ -384,7 +384,7 @@ do
             break;
          } // switch (ulMode)
 
-         // if encryption status is missing a key, 
+         // if encryption status is missing a key,
          // act if supplicant has not yet connected
          switch (ulEncryptionStatus)
             {
@@ -393,7 +393,7 @@ do
                psd->usStatus = WLAN_STATUS_SEARCHING;
                break;
             }
-      
+
        }
    else
       {
@@ -410,7 +410,7 @@ do
    // inn debug mode print status change
    if (ulLastStatus != psd->usStatus)
       {
-      DPRINTF(( "%s: %s -> %s (encrypt %s)\n", 
+      DPRINTF(( "%s: %s -> %s (encrypt %s)\n",
                   __FUNCNAME__,
                   DimHlpGetStatusLit( ulLastStatus),
                   DimHlpGetStatusLit( psd->usStatus),
@@ -455,8 +455,8 @@ static USHORT _getQualityFromLevel( LONG lSignalLevel)
          LONG           lQuality;
 
 
-// Min/Max calculation with -95 dbm (minimum) to -35 dbm (maximum) 
-// s = -35 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%  
+// Min/Max calculation with -95 dbm (minimum) to -35 dbm (maximum)
+// s = -35 -> 100%      -35 + 95  = 60     60 * 60 / 60  = 60   XWLAN 100%
 // s = -95 ->   0%      -95 + 95  =  0      0 * 60 / 65  =  0   XWLAN   0%
 
 // adjust signal value to positive - make sure to keep lower/upper boundary
@@ -795,6 +795,9 @@ do
 
    pdrd->ulCapabilities |= WLAN_CAP_MULTNETWORKS;
 
+   // ignore OID errors
+   rc = NO_ERROR;
+
    } while (FALSE);
 
 return rc;
@@ -860,7 +863,7 @@ do
 printf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)\n",
         lSignalLevel,
         -GENMAC_MINLEVEL,
-        (ULONG) psd->usQuality, 
+        (ULONG) psd->usQuality,
         (ULONG) psd->usQuality * 100 / WLAN_QUAL_MAXLEVEL);
 }
 #endif
@@ -1031,7 +1034,7 @@ do
                   DPRINTF_WPA(( "XWLAN.GENMAC: WpaCliStartSupplicant rc=%u\n", rc));
                   break;
                   }
-   
+
                // let handle wpa_supplicant the WPA protocol
                rc = WpaCliConnect( pcd, ped);
                if (rc != NO_ERROR)
@@ -1058,7 +1061,7 @@ do
       ulPrivacyFilter      = Ndis802_11PrivFilterAcceptAll;
       }
 
-   // if WPA supplicant is to handle everything 
+   // if WPA supplicant is to handle everything
    // else, we are done for now
    if (fSkipSetupForWPA)
       break;
@@ -1326,7 +1329,7 @@ printf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)\n",
         psi->szSSID,
         pbe->Rssi,
         -GENMAC_MINLEVEL,
-        (ULONG) psi->ulQuality, 
+        (ULONG) psi->ulQuality,
         (ULONG) psi->ulQuality * 100 / WLAN_QUAL_MAXLEVEL);
 }
 #endif
@@ -1521,4 +1524,4 @@ do
 
 return rc;
 }
-  
+

@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.190 2008-08-24 15:31:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.191 2008-11-22 17:36:40 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1975,6 +1975,8 @@ _*New:*_
 - added new [.IDPNL_PROPERTIES_PAGETCPIP2 global] and
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP profile] properties for
   configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
+- fixed error in GenMac module preventing from using WPA encryption
+  with certain drivers
 
 _*Online Help:*_
 .ul compact
