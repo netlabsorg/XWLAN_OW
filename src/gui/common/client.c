@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.207 2008-08-17 21:35:37 cla Exp $
+* $Id: client.c,v 1.208 2008-11-22 17:33:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,7 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_HOTSPOT_KEEP_CONNECTITEM    1
-#define COMPILE_DRIVERFIXES                 1 
+#define COMPILE_DRIVERFIXES                 1
 #define COMPILE_DEBUG_ALLOWMONITORACCESS    0
 #define COMPILE_DEBUG_PRINT_IPCHECKREQUIRED 0
 
@@ -86,7 +86,7 @@
 
 // error sound definitions
 #define WLAN_SOUND_INRANGE  WinAlarm( HWND_DESKTOP, WA_NOTE)
-#define WLAN_SOUND_OUTRANGE WinAlarm( HWND_DESKTOP, WA_ERROR) 
+#define WLAN_SOUND_OUTRANGE WinAlarm( HWND_DESKTOP, WA_ERROR)
 
 // #definitions for INI settings
 #define INI_KEYNAME_DEBUG_FORCEDATAACCESS  "DebugForceDataAccess"
@@ -165,7 +165,7 @@ return WinDefDlgProc(hwnd,msg,mp1,mp2);
 
 // removing either menu entry "connect to hotspot" or
 // "scan for hotspot", depending on the drivers capability
-// NOTE: in widget mode, we must readd the other item 
+// NOTE: in widget mode, we must readd the other item
 //       as the menu is not reloaded every time !
 
 #define MAX_ITEMTEXT 256
@@ -175,7 +175,7 @@ static VOID _modifyHotspotMenu( HWND hwndMenu, BOOL fScanSupported)
          ULONG          ulMenuIdDelete;
          ULONG          ulMenuIdAdd;
          BOOL           fMenuItemAvailable;
-   
+
          PSZ            pszMenuItemAdd;
          PSZ            pszMenuItemDelete;
 
@@ -213,7 +213,7 @@ if (fDeleteItem)
    {
    // first, handle item of unsupported operation
    // save item text and delete it
-   WinSendMsg( hwndMenu, MM_QUERYITEMTEXT, 
+   WinSendMsg( hwndMenu, MM_QUERYITEMTEXT,
                MPFROM2SHORT( ulMenuIdDelete, MAX_ITEMTEXT),
                MPFROMP( pszMenuItemDelete));
    DELETEMENUITEM( hwndMenu, ulMenuIdDelete);
@@ -221,7 +221,7 @@ if (fDeleteItem)
 
 // if menu item for supported operation is not available
 // (in widget mode !) we have to readdded
-fMenuItemAvailable = (BOOL) WinSendMsg( hwndMenu, MM_QUERYITEM, 
+fMenuItemAvailable = (BOOL) WinSendMsg( hwndMenu, MM_QUERYITEM,
                                         MPFROM2SHORT( ulMenuIdAdd, TRUE),
                                         MPFROMP( &mi));
 if ((!fMenuItemAvailable) &&
@@ -281,7 +281,7 @@ return;
 
 // displays why IP config check is not required
 // see ClientExecuteTimer
-// - conditions checked here must match those for 
+// - conditions checked here must match those for
 //   determining the value for parameter fCheckRequired
 #if COMPILE_DEBUG_PRINT_IPCHECKREQUIRED
 static VOID _debugPrintIPCheckStatus( PCLIENTDATA pcd, BOOL fCheckRequired)
@@ -296,10 +296,10 @@ do
    if (fCheckRequired)
       {
       ulCheckOldStatus = 0;
-      DPRINTF(( "# WXLAN: IP check required\n")); 
+      DPRINTF(( "# WXLAN: IP check required\n"));
       break;
       }
-   
+
    // determine if status has changed
    ulCheckStatus = 0;
    szCheckMessage[ 0] = 0;
@@ -308,7 +308,7 @@ do
    if (!CLIENT_CARDDETECTED( pcd))   { ulCheckStatus |=0x0004; strcat( szCheckMessage, " no_card");        }
    if (!CLIENT_RADIOISACTIVE( pcd))  { ulCheckStatus |=0x0008; strcat( szCheckMessage, " radio_off");      }
    if (!pcd->fIpConfigPending)       { ulCheckStatus |=0x0010; strcat( szCheckMessage, " no_cfg_pending"); }
-   
+
    // display new check status if modified
    if (ulCheckStatus != ulCheckOldStatus)
       {
@@ -433,7 +433,7 @@ do
    // determine new layout
    ClientDetermineWidgetDimensions( pcd, &wd);
    LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, TRUE);
-   
+
    if (pcd->hwndBubbleHelp)
       // resize standalone widget
       ClientSizeStandaloneWidget( hwnd, pcd);
@@ -443,7 +443,7 @@ do
       hwndXCenter = WinQueryWindow( hwnd, QW_PARENT); // always parent, as XWLAN is not trayable
       WinPostMsg( hwndXCenter, XCM_SETWIDGETSIZE, MPFROMLONG( hwnd), MPFROMLONG( wd.ulWidgetSize));
       }
-   
+
    REDRAW;
    } while (FALSE);
 
@@ -478,7 +478,7 @@ do
    // reload bitmaps
    ClientDetermineWidgetDimensions( pcd, &wd);
    LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, TRUE);
-   
+
    REDRAW;
    } while (FALSE);
 
@@ -655,7 +655,7 @@ do
             rc = ERROR_INVALID_FUNCTION;
             break;
             }
-      
+
          break;
 
       default:
@@ -969,7 +969,7 @@ do
    switch (ulResType)
       {
       case _NLS_PATH_FILETYPE_RESDLL:
-         switch (ulProgType) // defined in client.h for 
+         switch (ulProgType) // defined in client.h for
             {                // ClientInitialize:ulProgType
 
             case XWLAN_CLIENTTYPE_WGT:
@@ -1186,15 +1186,15 @@ do
             DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
             }
          }
-   
+
       // execute stop script
       DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT DISCONNECT in %s:%u\n", __FUNCTION__, __LINE__));
       _executeAction( pcd, SCRIPT_ACTION_DISCONNECT);
-   
+
       // disable radio
       if (fRadioOff)
          WLanEnableRadio( pcd->hfileDriver, FALSE);
-   
+
       pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
       }
 
@@ -1297,7 +1297,7 @@ do
       default:
          fResult = FALSE;
          break;
-   
+
       case WLAN_STATUS_CONNECTEDIBBS:
       case WLAN_STATUS_CONNECTEDESS:
       case WLAN_STATUS_CONNECTEDWDS:
@@ -1367,7 +1367,7 @@ do
       break;
 
    // load description of output level
-   LOADSTRING( pcd->hmodResource, 
+   LOADSTRING( pcd->hmodResource,
                IDSTR_WPA_DEBUGLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
                szLevelDesc);
    // only pass value within round brackets to driver
@@ -1446,31 +1446,31 @@ do
          case WLAN_ENC_WEP128:
             fEncryptionSupported = pcd->fWepSupported;
             break;
-   
+
          case WLAN_ENC_WPA_PSK:
          case WLAN_ENC_WPA2_PSK:
             fEncryptionSupported = pcd->fWpaSupported;
             break;
-   
+
          default:
             fEncryptionSupported = FALSE;
             break;
          }
-   
+
       if (!fEncryptionSupported)
          {
                   CHAR           szEncryptionMode[ 64];
                   ERRORDLGDATA   edd;
-   
+
          // determine encryption mode
          LOADSTRING( pcd->hmodResource, ulEncryptionResId, szEncryptionMode);
-   
+
          memset( &edd, 0, sizeof( edd));
          edd.hptrSysIcon       = pcd->hptrSysIcon;
          edd.pszEncryptionMode = szEncryptionMode;
          edd.pszDriverTitle    = _getDriverTitleFromName( pcd->pdl, pcd->pd.szDriverName);
          edd.pszProfileName    = pszNewProfileName;
-   
+
          WinDlgBox( HWND_DESKTOP, pcd->hwnd, _errorDlgProc,
                     pcd->hmodResource, IDDLG_ERROR_ENCNOTSUPPORTED, &edd);
          break;
@@ -1514,8 +1514,8 @@ do
    _setWpaSuplicantDebugControlData( pcd, FALSE);
 
    // write connection data to card
-   rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd, 
-                             ((pdTmp.ed.usEncType != WLAN_ENC_DISABLED) && 
+   rc = WLanSetupConnection( pcd->hfileDriver, &pdTmp.cd,
+                             ((pdTmp.ed.usEncType != WLAN_ENC_DISABLED) &&
                              (pcd->fWepSupported) || (pcd->fWpaSupported))
                                 ? &pdTmp.ed : NULL);
    DPRINTF_ACTIVATION(( "%s WLanSetupConnection rc=%u\n", __FUNCTION__, rc));
@@ -2166,6 +2166,7 @@ VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType)
 
          PSZ            pszDriverName;
          ULONG          ulDriverCount;
+         ULONG          ulItems;
 
          PDRIVERCONFIG  pdc;
 
@@ -2349,6 +2350,9 @@ do
    // check capabilities
    _getDriverInfo( pcd);
 
+   // initiale a first scan
+   WLanScan( pcd->hfileDriver, NULL, &ulItems);
+
    // update for the first time
    WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
 
@@ -2386,7 +2390,7 @@ do
 
             // unconfigure interface, if configured
             rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-            if ((rc == NO_ERROR) && 
+            if ((rc == NO_ERROR) &&
                 (TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface)) &&
                 (TcpCfgIsIpInterfaceUp( pcd->pd.ulIpInterface)))
                _unconfigureWifiInterface( pcd, FALSE, FALSE);
@@ -2515,7 +2519,7 @@ do
    // determine default bitmap size from system, if not given
    switch (ulBitmapStyle)
       {
-      default: 
+      default:
       case BITMAPSTYLE_WIDTH_SYSTEM:
          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
          break;
@@ -2566,9 +2570,9 @@ do
    WinSetMultWindowPos( CURRENTHAB, &pcd->wd.swp, 1);
 
    // size and position client window
-   WinSetWindowPos( hwnd, HWNDFRAME, 
-                    wd.ulBorderWidth, wd.ulBorderWidth, 
-                    wd.ulWidgetSize, wd.ulWidgetSize, 
+   WinSetWindowPos( hwnd, HWNDFRAME,
+                    wd.ulBorderWidth, wd.ulBorderWidth,
+                    wd.ulWidgetSize, wd.ulWidgetSize,
                     SWP_MOVE | SWP_SIZE);
 
    } while (FALSE);
@@ -2599,7 +2603,7 @@ do
       break;
 
    // save old status bitmap value
-   ulBitmapStyleTmp    = pcd->pd.ulBitmapStyle; 
+   ulBitmapStyleTmp    = pcd->pd.ulBitmapStyle;
    ulBitmapRotationTmp = pcd->pd.ulBitmapRotation;
 
    // load settings notebook
@@ -2650,7 +2654,7 @@ do
 
    // set drivermode regarding the WPA debug level
    _setWpaSuplicantDebugControlData( pcd, TRUE);
-   
+
    } while (FALSE);
 
 return;
@@ -2810,7 +2814,7 @@ if (hps)
    switch (pcd->pd.ulBitmapStyle)
       {
       case BITMAPSTYLE_WIDTH_SYSTEM:
-      default: 
+      default:
          ulBitmapSize = WinQuerySysValue( HWND_DESKTOP, SV_CXICON) / 2;
          bih2.cx = ulBitmapSize * pcd->wd.ulWindowScale;
          bih2.cy = ulBitmapSize * pcd->wd.ulWindowScale;
@@ -2910,7 +2914,7 @@ if (pcd->fWpaSupported)
    ENABLEMENUITEM( hwndMenu,  IDMEN_WPASUPP_RECFG, (rc == NO_ERROR));
 
    // check the menuid for the current message level
-   SETMENUCHECKVALUE( pcd->hwndMenu, 
+   SETMENUCHECKVALUE( pcd->hwndMenu,
                       IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
                       TRUE);
 
@@ -2962,7 +2966,7 @@ ENABLEMENUITEM( hwndMenu, IDMEN_HOTSPOT_LAUNCHBROWSER, IsDefaultBrowserConfigure
 
 // allow access to TCP/IP interface menu items
 fIpInterfaceUsable = _isIpInterfaceUsable( pcd);
-if (fIpInterfaceUsable) 
+if (fIpInterfaceUsable)
    fIpInterfaceUsable = fAccessMonitorData;
 
 // turn on/off items of menu for TCP/IP interface
@@ -3213,7 +3217,7 @@ switch (ulCommandId)
 
       if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource, pcd->szHelpLibrary,
                              pcd->hptrSysIcon, szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
-         {                     
+         {
          // create copy of hotspot profile
          rc = LoadProfile( "", &pdTmp);
          if (rc != NO_ERROR)
@@ -3290,12 +3294,12 @@ static         PSZ            pszUrlMask = "http://%s";
 
    case IDMEN_WPASUPP_DLEVEL_MSGDUMP:
    case IDMEN_WPASUPP_DLEVEL_DEBUG:
-   case IDMEN_WPASUPP_DLEVEL_INFO:  
+   case IDMEN_WPASUPP_DLEVEL_INFO:
    case IDMEN_WPASUPP_DLEVEL_WARNING:
    case IDMEN_WPASUPP_DLEVEL_ERROR:
 
       // uncheck the current selected menuid
-      SETMENUCHECKVALUE( pcd->hwndMenu, 
+      SETMENUCHECKVALUE( pcd->hwndMenu,
                          IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
                          FALSE);
 
@@ -3303,13 +3307,13 @@ static         PSZ            pszUrlMask = "http://%s";
       pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
 
       // check the new menu item
-      SETMENUCHECKVALUE( pcd->hwndMenu, 
+      SETMENUCHECKVALUE( pcd->hwndMenu,
                          IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
                          TRUE);
 
       // set drivermode regarding the WPA debug level
       _setWpaSuplicantDebugControlData( pcd, TRUE);
-      break;      
+      break;
 
    // ------------------------------------------------
 
@@ -3525,7 +3529,7 @@ switch (ulTimerId)
          // this code disabled for V3.01
          // - prevent from duplicate CONNECT script call
       // // run start script here if not DHCP (else it is called later)
-      // if ((pcd->fStartScriptPending) && 
+      // if ((pcd->fStartScriptPending) &&
       //     ((pdTmp.tcd.ulCfgType != WLAN_TCPCFG_DHCP) || (fCallScriptNow)))
       //    {
       //    DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT CONNECT in %s:%u\n", __FUNCTION__, __LINE__));
@@ -3612,7 +3616,7 @@ switch (ulTimerId)
                break;
             }
 
-         // before unconfiguring the outdated interface, backup and then 
+         // before unconfiguring the outdated interface, backup and then
          // remove all routes for it
          // - first, determine how many routes match the conflicting interface
          rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, FALSE,
@@ -3701,12 +3705,16 @@ switch (ulTimerId)
 
                ULONG          ulItems;
 
-      if (_isConnected( pcd->ulSignal))
+      if (((CLIENT_RADIOISACTIVE( pcd))) &&
+           (_isConnected( pcd->ulSignal)))
          // connected, no periodic scan required
          WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN);
       else
+         {
+         printf (" ---- timer\n");
          // do a scan
          WLanScan( pcd->hfileDriver, NULL, &ulItems);
+         }
 
       }
       break; // case TIMERID_SCAN:
@@ -4108,7 +4116,7 @@ do
 
    // use defualt topic if none specified
    if ((!pszTopic) || (!*pszTopic))
-      pszTopic = WLAN_INFTOPIC; 
+      pszTopic = WLAN_INFTOPIC;
 
    // launch INF viewer - ignore error
    strcpy( szParms, pszInfFile);
@@ -4205,8 +4213,8 @@ do
    memset( szSourceName, 0, sizeof( szSourceName));
    if (!DrgQueryStrName( pdt->hstrContainerName, sizeof( szSourceName), szSourceName))
       break;
-   if (!DrgQueryStrName( pdt->hstrSourceName, 
-                         sizeof( szSourceName) - strlen( szSourceName), 
+   if (!DrgQueryStrName( pdt->hstrSourceName,
+                         sizeof( szSourceName) - strlen( szSourceName),
                          &szSourceName[ strlen( szSourceName)]))
       break;
 
@@ -4266,7 +4274,7 @@ do
       }
 
    // launch dialog
-   ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource, 
+   ulResult = LaunchStatusBitmapsDialog( pcd->hwnd, pcd->hmodResource,
                                          pcd->hptrSysIcon, pcd->szHelpLibrary,
                                          psbflCurrent, pszSource, psbflNew);
 
@@ -4305,7 +4313,7 @@ do
 printf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
-       
+
 // --------------------------------------------------------------------------
 
 VOID ClientMergeDhcpProperties( PPROFILEDATA pprf, PPROPERTIESDATA pprop)

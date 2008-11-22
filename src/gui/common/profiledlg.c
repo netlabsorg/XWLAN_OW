@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.31 2008-08-24 15:31:39 cla Exp $
+* $Id: profiledlg.c,v 1.32 2008-11-22 17:33:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -99,14 +99,14 @@ static  ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
 static  ULONG          aulDHCPCfgControl[] = {IDCHB_OPTIONDNS,
                                               IDCHB_OPTIONSTATICROUTES, 
                                               IDCHB_OPTIONHOSTNAME,     
-                                              NULL};
+                                              0};
 
 static  ULONG          aulManCfgControl[]  = {IDTXT_TCPIPADDRESS,
                                               IDENT_TCPIPADDRESS,
                                               IDTXT_NETMASK,    
                                               IDENT_NETMASK,    
                                               IDPBS_CONFIGMORETCPIP,
-                                              NULL};
+                                              0};
 
 // ----------------------------------------
 
@@ -173,13 +173,16 @@ return rc;
 // --------------------------------------------------------------------------
 
 // don't process the last entry in the control list
-#define SHOWWINDOWLIST(h,l,f)  _showWindowList(h,l,((sizeof(l)/sizeof(ULONG)) -1), f)
+#define SHOWWINDOWLIST(h,l,f)  _showWindowList(h,l,((sizeof(l)/sizeof(ULONG))), f)
 
 static VOID _showWindowList( HWND hwnd, PULONG pulControlList, ULONG ulControlCount, BOOL fShow)
 {
          ULONG          i;
 for (i = 0; i < ulControlCount; i++)
    {
+   DPRINTF(( "%s: %s window 0x%08x\n", __FUNCTION__,
+             (fShow) ? "show" : "hide",  *(pulControlList + i)));
+
    SHOWWINDOW( hwnd, *(pulControlList + i), fShow);
    }
 return;
@@ -1290,4 +1293,4 @@ do
 
 return ulResult;
 }
-  
+      
