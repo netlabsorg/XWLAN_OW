@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.12 2008-04-10 23:28:11 cla Exp $
+* $Id: tcproute.c,v 1.13 2009-02-13 21:20:28 cla Exp $
 *
 * ===========================================================================
 *
@@ -73,7 +73,7 @@ do
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
-   pszInterface = (PBYTE) prte + sizeof( RTENTRY);
+   pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
    TcpDebugMsg( "XWLAN: %3u: %10s route %-16s %-16s %s\n",
                 NO_ERROR,
                 (pszAction) ? pszAction : "",
@@ -89,7 +89,7 @@ return;
 static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
                                 PRTENTRIES* pprtes, PULONG pulEntries,
                                 PULONG pulBufsize, PULONG pulDefaultGateway)
-{                 
+{
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
          ULONG          i;
@@ -258,7 +258,7 @@ return rc;
 
 static APIRET _maintainInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
                                         PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
-{                 
+{
          APIRET         rc = NO_ERROR;
          ULONG          i;
          ULONG          ulBuflen;
@@ -372,6 +372,9 @@ do
 
       _dumpRouteEntry( prte, "- add", FALSE);
       }
+
+   TcpDebugMsg( "XWLAN: %3u: interface routes set\n", rc);
+
    if (rc != NO_ERROR)
       break;
 
@@ -459,8 +462,10 @@ do
    // get default gateway from route table
    rc = _getRouteEntries( ulInterface, FALSE,
                            NULL, NULL, NULL, &ulDefaultGateway);
+   TcpDebugMsg( "XWLAN: %3u: checked for default route for lan%u\n", rc, ulInterface);
    if (rc != NO_ERROR)
       break;
+
 
    // determine result
    fResult = (ulDefaultGateway != 0);
@@ -486,6 +491,7 @@ do
    // get default gateway from route table
    rc = _getRouteEntries( TCPCFG_ROUTE_ANYINTERFACE, FALSE,
                           NULL, NULL, NULL, &ulDefaultGateway);
+   TcpDebugMsg( "XWLAN: %3u: determined default route\n", rc);
    if (rc != NO_ERROR)
       break;
    if (!ulDefaultGateway)

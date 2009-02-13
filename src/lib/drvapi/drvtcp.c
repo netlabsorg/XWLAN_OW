@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.80 2008-08-17 21:35:40 cla Exp $
+* $Id: drvtcp.c,v 1.81 2009-02-13 21:19:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -125,8 +125,8 @@ do
       // add route (has been deleted above)
       {
       rc = TcpCfgSetDefaultRoute( ptcd->ulGatewayAddress);
-      TcpDebugMsg( "XWLAN: %3u: add default route to %s\n", 
-                   rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress));
+      TcpDebugMsg( "XWLAN: %3u: add default route to %s for interface %u\n",
+                   rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress), ulInterface);
       if (rc != NO_ERROR)
          break;
       }
@@ -313,7 +313,7 @@ do
    // check if static configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_MANUALLY)
       {
-      fInterfaceConfigured = 
+      fInterfaceConfigured =
          WLanConfigureStaticIpInterface( ulInterface, ptcd, fSetLLAAddress);
       break;
       }
@@ -692,4 +692,4 @@ do
 
 return rc;
 }
-  
+
