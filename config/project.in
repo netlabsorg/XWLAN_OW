@@ -10,7 +10,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: project.in,v 1.17 2008-04-16 23:42:03 cla Exp $
+# $Id: project.in,v 1.18 2009-03-01 19:58:17 cla Exp $
 #
 # ===========================================================================
 #
@@ -74,6 +74,7 @@ INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\wpacli
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\dltcp
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\tcpcfg
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\trcapi
+INCLUDE=$(INCLUDE);$(BASEDIR)\src\lib\cprofile
 INCLUDE=$(INCLUDE);$(BASEDIR)\src\nls\common
 !endif
 
@@ -87,3 +88,4 @@ WPACLILIB=$(BINDIR)\wpacli.lib
 DLTCPLIB=$(BINDIR)\dltcp.lib
 TCPCFGLIB=$(BINDIR)\tcpcfg.lib
 TRCAPILIB=$(BINDIR)\trcapi.lib
+CPRFLIB=$(BINDIR)\cprofile.lib

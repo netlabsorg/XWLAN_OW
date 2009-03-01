@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.13 2009-02-13 21:20:28 cla Exp $
+* $Id: tcproute.c,v 1.14 2009-03-01 19:58:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -37,9 +35,6 @@
 #define INCL_WTK
 #include <wtk.h>
 
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -74,7 +69,7 @@ do
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
    pszInterface = (fShowInterface) ? (PBYTE) prte + sizeof( RTENTRY) : "";
-   TcpDebugMsg( "XWLAN: %3u: %10s route %-16s %-16s %s\n",
+   TcpDebugMsg( "%3u: %10s route %-16s %-16s %s",
                 NO_ERROR,
                 (pszAction) ? pszAction : "",
                 szDest, szGateway, pszInterface);
@@ -267,7 +262,7 @@ static APIRET _maintainInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
          ULONG          ulEntries;
          ULONG          ulRequiredSize;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -305,7 +300,7 @@ do
    } while (FALSE);
 
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 if (prtes) free( prtes);
 return rc;
 }
@@ -316,9 +311,9 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
 {
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -329,9 +324,9 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
 {
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -344,7 +339,7 @@ APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
          USHORT         usSocket = 0;
          PRTENTRY       prte;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -373,7 +368,7 @@ do
       _dumpRouteEntry( prte, "- add", FALSE);
       }
 
-   TcpDebugMsg( "XWLAN: %3u: interface routes set\n", rc);
+   TcpDebugMsg( "%3u: interface routes set", rc);
 
    if (rc != NO_ERROR)
       break;
@@ -383,7 +378,7 @@ do
 
 // ceanup
 CLOSESOCKET( usSocket);
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -393,9 +388,9 @@ APIRET TcpCfgDeleteDefaultRoute( VOID)
 {
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -408,7 +403,7 @@ APIRET TcpCfgSetDefaultRoute( ULONG ulAddress)
          RTENTRY        rte;
          PSOCKADDR_IN   psa_in;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -438,7 +433,7 @@ do
 // ceanup
 CLOSESOCKET( usSocket);
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -450,7 +445,7 @@ BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
          ULONG          ulDefaultGateway = 0;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -462,7 +457,7 @@ do
    // get default gateway from route table
    rc = _getRouteEntries( ulInterface, FALSE,
                            NULL, NULL, NULL, &ulDefaultGateway);
-   TcpDebugMsg( "XWLAN: %3u: checked for default route for lan%u\n", rc, ulInterface);
+   TcpDebugMsg( "%3u: checked for default route for lan%u", rc, ulInterface);
    if (rc != NO_ERROR)
       break;
 
@@ -472,7 +467,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -484,14 +479,14 @@ APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
          ULONG          ulDefaultGateway = 0;
          CHAR           szGateway[ 32];
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
    // get default gateway from route table
    rc = _getRouteEntries( TCPCFG_ROUTE_ANYINTERFACE, FALSE,
                           NULL, NULL, NULL, &ulDefaultGateway);
-   TcpDebugMsg( "XWLAN: %3u: determined default route\n", rc);
+   TcpDebugMsg( "%3u: determined default route", rc);
    if (rc != NO_ERROR)
       break;
    if (!ulDefaultGateway)
@@ -513,7 +508,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITRC;
 return rc;
 }
 

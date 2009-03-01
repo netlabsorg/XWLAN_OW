@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2008
 #
-# $Id: makefile,v 1.4 2008-04-17 20:55:17 cla Exp $
+# $Id: makefile,v 1.5 2009-03-01 19:58:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -31,7 +31,7 @@ LIBS=$(DRVLIB)
 MT=1
 LXLITE=1
 
-LIBS=$(COMMONLIB) $(TCPCFGLIB) $(TRCAPILIB)
+LIBS=$(COMMONLIB) $(TCPCFGLIB) $(TRCAPILIB)  $(CPRFLIB)
 EXTLIBS=wpstk tcp32dll so32dll
 
 # include main definitions

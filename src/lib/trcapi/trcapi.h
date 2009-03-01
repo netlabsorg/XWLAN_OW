@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcapi.h,v 1.1 2008-04-13 20:32:05 cla Exp $
+* $Id: trcapi.h,v 1.2 2009-03-01 19:58:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,10 @@
 #define TRCAPI_H
 
 #include <trcmsg.h>
+
+#define DEBUG_CODEPROFILE 1
+#define CPRF_STEM "XWLAN"
+#include <cprofile.h>
 
 #endif // TRCAPI_H
 

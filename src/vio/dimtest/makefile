@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: makefile,v 1.2 2008-04-13 20:32:06 cla Exp $
+# $Id: makefile,v 1.3 2009-03-01 19:58:24 cla Exp $
 #
 # ===========================================================================
 #
@@ -29,7 +29,7 @@ DEF=$(STEM).def
 
 LXLITE=1
 
-LIBS=$(DRVLIB) $(COMMONLIB) $(TRCAPILIB)
+LIBS=$(DRVLIB) $(COMMONLIB) $(TRCAPILIB)  $(CPRFLIB)
 EXTLIBS=wpstk
 
 # include main definitions

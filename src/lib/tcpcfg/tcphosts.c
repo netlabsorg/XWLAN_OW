@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcphosts.c,v 1.2 2008-04-12 00:20:07 cla Exp $
+* $Id: tcphosts.c,v 1.3 2009-03-01 19:58:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -38,9 +36,6 @@
 #include <wtk.h>
 
 #define OS2
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -64,6 +59,8 @@ APIRET TcpCfgAddHost( PSZ pszNewHostname, ULONG ulAddress)
          PSZ            pszHostname;
          CHAR           chBefore;
          CHAR           chAfter;
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -134,7 +131,7 @@ do
                   break;
                   }
                }
-   
+
             // filter line if name of new host is contained
             pszHostname = strstr( pszLine, pszNewHostname);
             if (pszHostname)
@@ -152,16 +149,16 @@ do
                   break;
                   }
                }
-   
+
             } while (FALSE);
-   
+
          // copy over line if not ignored
          if (pszLine)
             sprintf( pszTarget, "%s\r\n", pszLine);
-   
+
          // adjust ptr
          pszTarget += strlen( pszTarget);
-   
+
          // next line
          pszLine = pszEol + 1;
          if (*pszLine)
@@ -185,6 +182,7 @@ do
 // cleanup
 if (pszHostList) free( pszHostList);
 if (pszNewHostList) free( pszNewHostList);
+CPRF_FUNCEXITRC;
 return rc;
 }
 

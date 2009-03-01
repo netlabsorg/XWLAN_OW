@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpsetup.c,v 1.1 2008-04-12 00:32:43 cla Exp $
+* $Id: tcpsetup.c,v 1.2 2009-03-01 19:58:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -38,9 +36,6 @@
 #include <wtk.h>
 
 #define OS2
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -51,6 +46,8 @@ APIRET TcpCfgExecuteSetup( VOID)
          APIRET         rc = NO_ERROR;
          CHAR           szSetupFile[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH + 20];
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -74,7 +71,7 @@ do
 
    } while (FALSE);
 
-TcpDebugMsg( "XWLAN: %3u: executed LAN startup script\n", rc);
+CPRF_FUNCEXITRC;
 return rc;
 }
 

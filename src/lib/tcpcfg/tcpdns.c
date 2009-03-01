@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdns.c,v 1.2 2008-04-12 00:20:07 cla Exp $
+* $Id: tcpdns.c,v 1.3 2009-03-01 19:58:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -38,9 +36,6 @@
 #include <wtk.h>
 
 #define OS2
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -55,6 +50,8 @@ APIRET TcpCfgSetDNS( PSZ pszDomainName, ULONG ulDNS1, ULONG ulDNS2, ULONG ulDNS3
          CHAR           szResolvData[ 128];
 static   PSZ            pszMaskDomain = "domain %s\r\n";
 static   PSZ            pszMaskServer = "nameserver %s\r\n";
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -95,6 +92,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITRC;
 return rc;
 }
 

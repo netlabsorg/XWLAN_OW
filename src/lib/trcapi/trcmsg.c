@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.7 2008-08-19 21:04:12 cla Exp $
+* $Id: trcmsg.c,v 1.8 2009-03-01 19:58:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -154,7 +154,15 @@ do
       break;
 
    // produce output
-   vprintf( pszMessage, arg_ptr);
+   // vprintf( pszMessage, arg_ptr);
+
+{
+   ULONG ulCurrentFlags = CPrfGetOutputFlags();
+   CPrfSetOutputStem( "XWLAN");
+   CPrfSetOutputFlags( CPROFILE_FLAGS_INDENT);
+   CPrfWriteLineV( NULL,  0, NULL, pszMessage, arg_ptr);
+   CPrfSetOutputFlags( ulCurrentFlags);
+}
 
    } while (FALSE);
 

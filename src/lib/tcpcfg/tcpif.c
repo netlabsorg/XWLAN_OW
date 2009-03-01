@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.9 2008-04-16 21:44:55 cla Exp $
+* $Id: tcpif.c,v 1.10 2009-03-01 19:58:23 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,9 +37,6 @@
 #define INCL_WTK
 #include <wtk.h>
 
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -264,6 +261,9 @@ APIRET TcpCfgSetInterface( ULONG ulInterface, ULONG ulAddress,
                            ULONG ulNetmask, ULONG ulMetric, ULONG ulMtu)
 {
          APIRET         rc = NO_ERROR;
+
+CPRF_FUNCENTER;
+
 do
    {
    // perform configuration
@@ -291,6 +291,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -300,6 +301,9 @@ APIRET TcpCfgDeleteInterface( ULONG ulInterface)
 {
 
          APIRET         rc = NO_ERROR;
+
+CPRF_FUNCENTER;
+
 do
    {
    // delete interface
@@ -314,6 +318,8 @@ do
 
    } while (FALSE);
 
+
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -351,7 +357,12 @@ return rc;
 
 APIRET TcpCfgEnableInterface( ULONG ulInterface, BOOL fEnable)
 {
-return _modifyInterfaceFlags( ulInterface, IFF_UP, fEnable);
+         APIRET         rc = NO_ERROR;
+
+CPRF_FUNCENTER;
+rc = _modifyInterfaceFlags( ulInterface, IFF_UP, fEnable);
+CPRF_FUNCEXITRC;
+return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -361,6 +372,8 @@ BOOL TcpCfgIsLLAAddressSet( ULONG ulInterface)
          BOOL           fResult = FALSE;
          ULONG          ulAddress;
 
+CPRF_FUNCENTER;
+
 // get address
 ulAddress = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
 
@@ -368,6 +381,7 @@ if ((CHAR1FROMMP( ulAddress) == 169) &&
     (CHAR2FROMMP( ulAddress) == 254))
    fResult = TRUE;
 
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -379,6 +393,9 @@ BOOL TcpCfgSetLLAAddress( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
          CHAR           szIpAddress[ 32];
          BOOL           fDebugShowCommands = FALSE;
+
+CPRF_FUNCENTER;
+
 do
    {
 
@@ -409,6 +426,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -421,6 +439,8 @@ BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
          IFREQ          ifreq;
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -443,6 +463,7 @@ do
 
 // cleanup
 CLOSESOCKET( usSocket);
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -454,6 +475,8 @@ BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
          CHAR           szLabel[ 32];
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -475,6 +498,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -484,6 +508,8 @@ BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface)
 {
          BOOL           fResult = FALSE;
          USHORT         usFlags;
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -501,6 +527,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -510,7 +537,11 @@ return fResult;
 
 VOID TcpCfgTriggerWanConnection( VOID)
 {
-         PHOSTENT       phostend = gethostbyname( "wlan.netlabs.org");
+         PHOSTENT       phostend;
+
+CPRF_FUNCENTER;
+phostend = gethostbyname( "wlan.netlabs.org");
+CPRF_FUNCEXIT;
 return;
 }
 

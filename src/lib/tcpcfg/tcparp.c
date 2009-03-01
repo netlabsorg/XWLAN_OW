@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.8 2008-04-10 23:28:10 cla Exp $
+* $Id: tcparp.c,v 1.9 2009-03-01 19:58:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -38,9 +36,6 @@
 #include <wtk.h>
 
 #define OS2
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -63,6 +58,8 @@ APIRET TcpCfgFlushArpTable( VOID)
          PARPTAB        patThis;
          ARPREQ         ar;
          PSOCKADDR_IN   psa_in;
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -130,6 +127,7 @@ do
 // cleanup
 CLOSESOCKET( usSocket);
 if (pat) free( pat);
+CPRF_FUNCEXITRC;;
 return rc;
 }
 

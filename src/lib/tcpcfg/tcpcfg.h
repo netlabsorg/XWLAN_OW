@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.h,v 1.7 2008-04-12 00:32:43 cla Exp $
+* $Id: tcpcfg.h,v 1.8 2009-03-01 19:58:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,6 +35,12 @@
 #include <tcpsetup.h>
 
 #include <macros.h>
+
+#ifndef COMPILE_DISABLEDEBUGOUTPUT
+#define DEBUG_CODEPROFILE 1
+#define CPRF_STEM "XWLAN"
+#endif
+#include <cprofile.h>
 
 #endif // TCPCFG_H
 

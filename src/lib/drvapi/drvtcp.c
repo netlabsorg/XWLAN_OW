@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.81 2009-02-13 21:19:43 cla Exp $
+* $Id: drvtcp.c,v 1.82 2009-03-01 19:58:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,8 +20,6 @@
 * License for more details.
 *
 ****************************************************************************/
-
-#define COMPILE_DISABLEDEBUGOUTPUT 1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -39,9 +37,6 @@
 #define INI_APPNAME "Wireless LAN Monitor:Properties"
 #include <init.h>
 
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <drvapi.h>
 
 #define INCL_WTK
@@ -63,7 +58,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          UCHAR          uchFirstByte;
 
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -115,7 +110,7 @@ do
    // set interface address
    rc = TcpCfgSetInterface( ulInterface, ptcd->ulIpAddress, ulNetmask,
                             0, ulMTUSize);
-   TcpDebugMsg( "XWLAN: %3u: config lan%u to %s netmask %s mtu %u\n",
+   TcpDebugMsg( "%3u: config lan%u to %s netmask %s mtu %u",
                 rc, ulInterface, szIpAddress, szNetmask, ulMTUSize);
    if (rc != NO_ERROR)
       break;
@@ -125,7 +120,7 @@ do
       // add route (has been deleted above)
       {
       rc = TcpCfgSetDefaultRoute( ptcd->ulGatewayAddress);
-      TcpDebugMsg( "XWLAN: %3u: add default route to %s for interface %u\n",
+      TcpDebugMsg( "%3u: add default route to %s for interface %u",
                    rc, TcpCfgGetItemLabel( ptcd->ulGatewayAddress), ulInterface);
       if (rc != NO_ERROR)
          break;
@@ -144,7 +139,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -157,7 +152,7 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRou
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -165,9 +160,9 @@ do
    if (fDeleteDefaultRoute)
       {
       rc = TcpCfgDeleteDefaultRoute();
-      TcpDebugMsg( "XWLAN: %3u: delete default route\n", rc);
+      TcpDebugMsg( "%3u: delete default route", rc);
       rc = TcpCfgDeleteInterfaceRoutes( ulInterface);
-      TcpDebugMsg( "XWLAN: %3u: delete interface routes for lan%u \n", rc, ulInterface);
+      TcpDebugMsg( "%3u: delete interface routes for lan%u", rc, ulInterface);
       rc = NO_ERROR;
       }
 
@@ -175,14 +170,14 @@ do
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
       {
       rc = TcpCfgDeleteInterface( ulInterface);
-      TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+      TcpDebugMsg( "%3u: delete lan%u", rc, ulInterface);
       if (rc != NO_ERROR)
          break;
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "%3u: flush ARP table", rc);
    if (rc != NO_ERROR)
       break;
 
@@ -195,7 +190,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -207,21 +202,21 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 do
    {
    // delete interface, if no LLA address is set
    if (!TcpCfgIsLLAAddressSet( ulInterface))
       {
       rc = TcpCfgEnableInterface( ulInterface, FALSE);
-      TcpDebugMsg( "XWLAN: %3u: take lan%u down\n", rc, ulInterface);
+      TcpDebugMsg( "%3u: take lan%u down", rc, ulInterface);
       if (rc != NO_ERROR)
          break;
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "%3u: flush ARP table", rc);
    if (rc != NO_ERROR)
       break;
 
@@ -230,7 +225,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -242,13 +237,13 @@ BOOL WLanResumeStaticIpInterface( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
    // delete interface
    rc = TcpCfgEnableInterface( ulInterface, TRUE);
-   TcpDebugMsg( "XWLAN: %3u: take lan%u up\n", rc, ulInterface);
+   TcpDebugMsg( "%3u: take lan%u up", rc, ulInterface);
    if (rc != NO_ERROR)
       break;
 
@@ -258,7 +253,7 @@ do
    } while (FALSE);
 
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -272,7 +267,7 @@ APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          BOOL           fInterfaceConfigured = FALSE;
          DHCPCFG        dhcpcfg;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -324,7 +319,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -336,7 +331,7 @@ APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -388,7 +383,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -399,7 +394,7 @@ APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInte
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -430,7 +425,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -441,7 +436,7 @@ APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInter
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -472,7 +467,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-FUNCEXITRC;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -536,6 +531,9 @@ APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface
 
          ULONG          ulComonNetMask;
 
+// disable profiling for this API, since it is called very often!
+// CPRF_FUNCENTER;
+
 do
    {
    // check parms
@@ -595,10 +593,7 @@ do
 
    } while (FALSE);
 
-if (rc != NO_ERROR)
-   {
-   FUNCEXITRC;
-   }
+// CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -612,6 +607,8 @@ APIRET WLanIpApiInitialize( VOID)
          APIRET         rc = NO_ERROR;
          ULONG          i;
          USHORT         usFlags;
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -640,11 +637,11 @@ do
                                   TcpCfgGetItemNum( DUMMY_ADDRESS),
                                   TcpCfgGetItemNum( DUMMY_NETMASK),
                                   0, 0);
-         TcpDebugMsg( "XWLAN: %3u: config lan%u to %s netmask %s\n",
+         TcpDebugMsg( "%3u: config lan%u to %s netmask %s",
                       rc, i, DUMMY_ADDRESS, DUMMY_NETMASK);
 
          rc = TcpCfgDeleteInterface( i);
-         TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, i);
+         TcpDebugMsg( "%3u: delete lan%u", rc, i);
 
          rc = NO_ERROR;
          }
@@ -652,6 +649,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -660,6 +658,9 @@ return rc;
 APIRET WLanIpApiTerminate( VOID)
 {
          APIRET         rc = NO_ERROR;
+
+CPRF_FUNCENTER;
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -669,6 +670,9 @@ APIRET WLanSetGatewayName( PSZ pszName)
 {
          APIRET         rc = NO_ERROR;
          CHAR           szDefaultGateway[ 64];
+
+
+CPRF_FUNCENTER;
 
 do
    {
@@ -690,6 +694,7 @@ do
 
    } while (FALSE);
 
+CPRF_FUNCEXITRC;
 return rc;
 }
 

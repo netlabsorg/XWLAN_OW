@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.7 2008-08-24 15:01:17 cla Exp $
+* $Id: tcpdhcp.c,v 1.8 2009-03-01 19:58:22 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,7 +32,6 @@
  */
 
 
-#define COMPILE_DISABLEDEBUGOUTPUT     1
 #define COMPILE_DETACHCLIENTDAEMON     0
 
 #define INCL_DOS
@@ -49,9 +48,6 @@
 #define INCL_WTK
 #include <wtk.h>
 
-#if COMPILE_DISABLEDEBUGOUTPUT
-#undef DEBUG
-#endif
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
@@ -117,7 +113,7 @@ do
       while (WtkQueryProcess( hp, pszExeName, ulIndex, &pi) == NO_ERROR)
          {
          rc = DosKillProcess( DKP_PROCESS, pi.pid);
-         TcpDebugMsg( "XWLAN: %3u: kill %s - %u/0x%04x\n", rc, pszExeName, pi.pid, pi.pid);
+         TcpDebugMsg( "%3u: kill %s - %u/0x%04x", rc, pszExeName, pi.pid, pi.pid);
          ulIndex++;
          }
       rc = NO_ERROR;
@@ -227,7 +223,7 @@ do
       } // switch (ulSessionType)
 
    // provide message
-   TcpDebugMsg( "XWLAN: %3u%c %s\n", rc,
+   TcpDebugMsg( "%3u%c %s", rc,
                 (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':',
                 szOrgCommand);
 
@@ -303,7 +299,7 @@ static   PSZ            szEaName = "XWLAN.DHCPCFG";
 static   PSZ            pszRequest = "option";
 static   PSZ            pszReject  = "reject";
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -474,7 +470,7 @@ do
    // ---------------------
 
    // start options section
-   strcat( pszRequiredCfgData, 
+   strcat( pszRequiredCfgData,
            "# define DHCP options\n");
 
    // determine longest value
@@ -559,7 +555,7 @@ do
 
 // currently not supported by GUI
 // if (pdhcpcfg->fExecDnsaUpdate)
-//    strcat( pszRequiredCfgData, 
+//    strcat( pszRequiredCfgData,
 //            "\r\n"
 //            "# execute command to update IBM DDNS server\r\n"
 //            "updateDNSA \"nsupdate -h%s -d%s -s\"d;a;*;a;a;%s;s;%s;3110400;q\" -q\"\r\n"
@@ -591,18 +587,18 @@ do
             // EA found, lets check if timestamp is ok
             case NO_ERROR:
                fBackupConfigFile = FALSE;
-   
+
                // update the config file if content is different
                fUpdateConfigFile = strcmp( pszCurrentCfgData,
                                            pszRequiredCfgData);
                break;
-   
+
             // no matching EA found or any other error
             default:
                fBackupConfigFile = TRUE;
                fUpdateConfigFile = TRUE;
                break;
-   
+
             } // switch (rc)
 
          } // else if (rc != NO_ERROR)
@@ -653,7 +649,7 @@ if (pszRequiredCfgData) free( pszRequiredCfgData);
 if (pszCurrentCfgData)  free( pszCurrentCfgData);
 if (padoTable)          free( padoTable);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -664,7 +660,7 @@ BOOL TcpCfgTerminateDHCPClient( VOID)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -693,7 +689,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -705,7 +701,7 @@ BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -722,7 +718,7 @@ do
 
    // delete interface just in case a LLA address is set
    rc = TcpCfgDeleteInterface( ulInterface);
-   TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+   TcpDebugMsg( "%3u: delete lan%u", rc, ulInterface);
 
    // set DHCP config
    _setDhcpClientConfig( ulInterface, pdhcpcfg);
@@ -734,7 +730,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
@@ -746,7 +742,7 @@ BOOL TcpCfgReleaseDhcpLease( ULONG ulInterface, BOOL fDeleteRoutes,
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-FUNCENTER;
+CPRF_FUNCENTER;
 
 do
    {
@@ -764,12 +760,12 @@ do
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
       {
       rc = TcpCfgDeleteInterface( ulInterface);
-      TcpDebugMsg( "XWLAN: %3u: delete lan%u\n", rc, ulInterface);
+      TcpDebugMsg( "%3u: delete lan%u", rc, ulInterface);
       }
 
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "XWLAN: %3u: flush ARP table\n", rc);
+   TcpDebugMsg( "%3u: flush ARP table", rc);
 
    // set LLA address
    if (fSetLLAAddress)
@@ -779,7 +775,7 @@ do
 
    } while (FALSE);
 
-FUNCEXITBL;
+CPRF_FUNCEXITBL;
 return fResult;
 }
 
