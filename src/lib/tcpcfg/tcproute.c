@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.16 2009-03-10 22:37:35 cla Exp $
+* $Id: tcproute.c,v 1.17 2009-03-10 23:18:47 cla Exp $
 *
 * ===========================================================================
 *
@@ -260,7 +260,6 @@ do
          // store gateway address
          psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
          ulDefaultGateway = psa_in->sin_addr.s_addr;
-         TcpDebugMsg( " --- !!! default gateway found ", 0);
          }
 
       if (ulInterface == TCPCFG_ROUTE_ANYINTERFACE)
@@ -395,6 +394,8 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
 
 CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
+// display current routes
+DUMPNETSTAT;
 CPRF_FUNCEXITRC;
 return rc;
 }
@@ -408,6 +409,12 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
 
 CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
+if (fDelete)
+   {
+   // display current routes
+   DUMPNETSTAT;
+   }
+
 CPRF_FUNCEXITRC;
 return rc;
 }
@@ -420,6 +427,8 @@ APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
          ULONG          i;
          USHORT         usSocket = 0;
          PRTENTRY       prte;
+         ULONG          ulItem;
+         PSOCKADDR_IN   psa_in;
 
 CPRF_FUNCENTER;
 
@@ -440,6 +449,14 @@ do
    // loop through all routes
    for (i = 0, prte = (PRTENTRY)pbBuffer; i < ulEntries; i++, prte++)
       {
+      // check if is default route
+      psa_in = (PSOCKADDR_IN) &prte->rt_dst;
+      ulItem = psa_in->sin_addr.s_addr;
+      if (!ulItem)
+         {
+         prte->rt_flags = RTF_UP | RTF_GATEWAY | RTF_STATIC;
+         }
+
       ioctl( usSocket,  SIOCADDRT, (PSZ)prte, sizeof( RTENTRY));
       if (rc == -1)
          {
