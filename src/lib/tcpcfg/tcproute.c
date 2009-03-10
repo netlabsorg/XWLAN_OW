@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.15 2009-03-10 22:28:53 cla Exp $
+* $Id: tcproute.c,v 1.16 2009-03-10 22:37:35 cla Exp $
 *
 * ===========================================================================
 *
@@ -500,7 +500,7 @@ do
 
    // set route entry
    memset( &rte, 0, sizeof( rte));
-   rte.rt_flags = RTF_UP | RTF_GATEWAY;
+   rte.rt_flags = RTF_UP | RTF_GATEWAY | RTF_STATIC;
    psa_in = (PSOCKADDR_IN) &rte.rt_gateway;
    psa_in->sin_addr.s_addr = ulAddress;
 
