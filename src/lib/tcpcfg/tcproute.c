@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.14 2009-03-01 19:58:23 cla Exp $
+* $Id: tcproute.c,v 1.15 2009-03-10 22:28:53 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_DEBUG_DISPLAYNETSTAT 0
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -41,6 +43,67 @@
 // dummy interface definition for TcpCfgQueryInterfaceRoutes
 // to enable to delete the default route for all interfaces
 #define TCPCFG_ROUTE_ANYINTERFACE ((ULONG) -1)
+
+// enable additional debug output
+#if COMPILE_DEBUG_DISPLAYNETSTAT
+#define DUMPNETSTAT _dumpNetstat()
+#else
+#define DUMPNETSTAT
+#endif
+
+// --------------------------------------------------------------------------
+
+static VOID _dumpNetstat( VOID)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fTmpFileCreated = FALSE;
+
+         CHAR           szOutputFile[ CCHMAXPATH];
+         CHAR           szCommand[ 2 * CCHMAXPATH];
+         PSZ            pszData = NULL;
+         ULONG          ulDataLen = 0;
+         PSZ            pszLine;
+
+do
+   {
+   // create temp file
+   rc = WtkCreateTmpFile( "xwlan.???", szOutputFile, sizeof( szOutputFile));
+   if (rc != NO_ERROR)
+      break;
+   fTmpFileCreated = TRUE;
+
+   // call netstat
+   sprintf( szCommand, "cmd.exe /c netstat -r > %s", szOutputFile);
+   system( szCommand);
+
+   // read contents
+   rc = WtkReadFile( szOutputFile, &pszData, &ulDataLen);
+   if (rc != NO_ERROR)
+      break;
+
+   // increase debug output identation level
+   CPrfModifyIndent( 2);
+
+   pszLine = strtok( pszData, "\r\n");
+   while (pszLine)
+      {
+      // display line
+      TcpDebugMsg( "%s", pszLine);
+
+      // next line
+      pszLine = strtok( NULL, "\r\n");
+      }
+
+   // decrease debug output identation level
+   CPrfModifyIndent( -2);
+
+   } while (FALSE);
+
+// cleanup
+if (pszData) free( pszData);
+if (fTmpFileCreated) WtkDeleteFile( szOutputFile);
+return;
+}
 
 // --------------------------------------------------------------------------
 
@@ -107,6 +170,8 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          PSOCKADDR_IN   psa_in;
          ULONG          ulItem;
 
+CPRF_FUNCENTER;
+
 do
    {
    // check parms
@@ -116,6 +181,9 @@ do
       rc = ERROR_INVALID_PARAMETER;
       break;
       }
+
+   // display current routes
+   DUMPNETSTAT;
 
    // determine interface to check for
    if (ulInterface != TCPCFG_ROUTE_ANYINTERFACE)
@@ -163,10 +231,16 @@ do
       break;
       }
 
+   // increase debug output identation level
+   CPrfModifyIndent( 1);
+
    // loop through all routes
    ulRouteCount = prtesSystem->hostcount + prtesSystem->netcount;
    ulRequiredSize  = 0;
    ulEntriesMatch = 0;
+   TcpDebugMsg( "%3u: %u route entries found - host routes %u - net routes %u",
+                0, ulRouteCount, prtesSystem->hostcount, prtesSystem->netcount);
+
    for (i = 0, prte = prtesSystem->rttable, prteCopy = (PRTENTRY)prtesCopy;
         i < ulRouteCount; i++, prte = prteNext)
       {
@@ -178,12 +252,15 @@ do
       psa_in = (PSOCKADDR_IN) &prte->rt_dst;
       ulItem = psa_in->sin_addr.s_addr;
 
+      _dumpRouteEntry( prte, "read", TRUE);
+
       // check if default route is set
       if (!ulItem)
          {
          // store gateway address
          psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
          ulDefaultGateway = psa_in->sin_addr.s_addr;
+         TcpDebugMsg( " --- !!! default gateway found ", 0);
          }
 
       if (ulInterface == TCPCFG_ROUTE_ANYINTERFACE)
@@ -219,6 +296,10 @@ do
       prteCopy++;
 
       }
+
+   // decrease debug output identation level
+   CPrfModifyIndent( -1);
+
    if (rc != NO_ERROR)
       break;
 
@@ -240,6 +321,7 @@ if ((!pprtes) || (rc != NO_ERROR))
    if (prtesCopy)
       free( prtesCopy);
 
+CPRF_FUNCEXITRC;
 return rc;
 }
 
@@ -378,6 +460,8 @@ do
 
 // ceanup
 CLOSESOCKET( usSocket);
+// display current routes
+DUMPNETSTAT;
 CPRF_FUNCEXITRC;
 return rc;
 }
@@ -390,6 +474,8 @@ APIRET TcpCfgDeleteDefaultRoute( VOID)
 
 CPRF_FUNCENTER;
 rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
+// display current routes
+DUMPNETSTAT;
 CPRF_FUNCEXITRC;
 return rc;
 }
@@ -433,6 +519,8 @@ do
 // ceanup
 CLOSESOCKET( usSocket);
 
+// display current routes
+DUMPNETSTAT;
 CPRF_FUNCEXITRC;
 return rc;
 }
@@ -457,10 +545,8 @@ do
    // get default gateway from route table
    rc = _getRouteEntries( ulInterface, FALSE,
                            NULL, NULL, NULL, &ulDefaultGateway);
-   TcpDebugMsg( "%3u: checked for default route for lan%u", rc, ulInterface);
    if (rc != NO_ERROR)
       break;
-
 
    // determine result
    fResult = (ulDefaultGateway != 0);
@@ -508,6 +594,9 @@ do
 
    } while (FALSE);
 
+
+// display current routes
+DUMPNETSTAT;
 CPRF_FUNCEXITRC;
 return rc;
 }
