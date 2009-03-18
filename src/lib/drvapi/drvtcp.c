@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.83 2009-03-18 21:32:57 cla Exp $
+* $Id: drvtcp.c,v 1.84 2009-03-18 22:30:26 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,7 +21,7 @@
 *
 ****************************************************************************/
 
-#define COMILE_RESETROUTEWITHEXE    1
+#define COMILE_RESETROUTEWITHEXE    0
 
 #define INCL_DOS
 #define INCL_ERRORS
