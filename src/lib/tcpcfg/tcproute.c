@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.18 2009-03-18 14:54:16 cla Exp $
+* $Id: tcproute.c,v 1.19 2009-03-18 15:37:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -192,6 +192,7 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
          ULONG          i;
+         ULONG          ulInterfaceAddr = 0;
 
          ULONG          ulSize;
          PRTENTRIES     prtesSystem = NULL;
@@ -204,12 +205,14 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          ULONG          ulRemainingSize;
          ULONG          ulEntriesMatch;
          ULONG          ulDefaultGateway = 0;
+         BOOL           fCopyEntry;
 
          CHAR           szCheckInterface[ 20];
          PSZ            pszInterface;
          ULONG          ulRouteCount;
          PSOCKADDR_IN   psa_in;
-         ULONG          ulItem;
+         ULONG          ulGatewayAddr;
+         ULONG          ulDestAddr;
 
 CPRF_FUNCENTER;
 
@@ -228,7 +231,10 @@ do
 
    // determine interface to check for
    if (ulInterface != TCPCFG_ROUTE_ANYINTERFACE)
+      {
       sprintf( szCheckInterface, "lan%u", ulInterface);
+      ulInterfaceAddr = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS);
+      }
 
    // get socket
    rc = GETSOCKET( &usSocket);
@@ -291,22 +297,28 @@ do
    for (i = 0, prte = prtesSystem->rttable, prteCopy = (PRTENTRY)prtesCopy;
         i < ulRouteCount; i++, prte = prteNext)
       {
+      // copy matchign entries by default
+      fCopyEntry = TRUE;
+
       // address next item
       pszInterface = (PBYTE) prte + sizeof( RTENTRY);
       prteNext = (PRTENTRY) ( pszInterface + strlen( pszInterface) + 1);
 
-      // determine destionation address
+      // determine destination address
       psa_in = (PSOCKADDR_IN) &prte->rt_dst;
-      ulItem = psa_in->sin_addr.s_addr;
+      ulDestAddr = psa_in->sin_addr.s_addr;
+
+      // determine gateway address
+      psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
+      ulGatewayAddr= psa_in->sin_addr.s_addr;
 
       _dumpRouteEntry( prte, "read", TRUE);
 
       // check if default route is set
-      if (!ulItem)
+      if (!ulDestAddr)
          {
          // store gateway address
-         psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
-         ulDefaultGateway = psa_in->sin_addr.s_addr;
+         ulDefaultGateway = ulGatewayAddr;
          }
 
       if (ulInterface == TCPCFG_ROUTE_ANYINTERFACE)
@@ -314,7 +326,7 @@ do
          // no interface specified =
          // then only delete or copy default route
          // (dest address = 0.0.0.0)
-         if (ulItem)
+         if (ulDestAddr)
             continue;
          }
       else
@@ -324,11 +336,17 @@ do
             {
             continue;
             }
+
+         // delete, but don't save route entry pointing
+         // to the interface itself
+         if (ulInterfaceAddr == ulGatewayAddr)
+            {
+            fCopyEntry = FALSE;
+            continue;
+            }
+
          }
 
-      // sum up size
-      ulRequiredSize += sizeof( RTENTRY);
-      ulEntriesMatch++;
 
       // if requested, delete route
       if (fDeleteMatchingRoutes)
@@ -341,9 +359,17 @@ do
          _dumpRouteEntry( prte, "delete", TRUE);
          }
 
-      // if requested, store entry to buffer
-      memcpy( prteCopy, prte, sizeof( RTENTRY));
-      prteCopy++;
+      // copy entry
+      if (fCopyEntry)
+         {
+         // sum up size
+         ulRequiredSize += sizeof( RTENTRY);
+         ulEntriesMatch++;
+
+         // if requested, store entry to buffer
+         memcpy( prteCopy, prte, sizeof( RTENTRY));
+         prteCopy++;
+         }
 
       }
 
