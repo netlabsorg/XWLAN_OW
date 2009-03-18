@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.210 2009-03-18 22:25:59 cla Exp $
+* $Id: client.c,v 1.211 2009-03-18 23:24:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -3082,7 +3082,8 @@ switch (ulCommandId)
 
          // if radio reenabled and IP interface configuration
          // per DHCP is not completed, reinitiate request
-         if (!TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+//       if (!TcpCfgIsIpInterfaceConfigured( pcd->pd.ulIpInterface))
+         if (_isIpConfigurationRequired( pcd, &pdTmp.tcd))
             {
 
          // this code disabled for V3.01
