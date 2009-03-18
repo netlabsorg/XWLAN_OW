@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.8 2009-03-01 19:58:22 cla Exp $
+* $Id: tcpdhcp.c,v 1.9 2009-03-18 14:48:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -746,6 +746,10 @@ CPRF_FUNCENTER;
 
 do
    {
+   // delete all routes to this interface
+   rc = TcpCfgDeleteInterfaceRoutes( ulInterface);
+   TcpDebugMsg( "%3u: delete interface routes for lan%u", rc, ulInterface);
+
    // terminate client
    TcpCfgTerminateDHCPClient();
 
