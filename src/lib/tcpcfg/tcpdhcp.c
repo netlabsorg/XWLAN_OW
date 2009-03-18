@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.10 2009-03-18 21:35:01 cla Exp $
+* $Id: tcpdhcp.c,v 1.11 2009-03-18 21:36:49 cla Exp $
 *
 * ===========================================================================
 *
@@ -749,8 +749,8 @@ do
    // delete the default route all routes and for that interface
    if (fDeleteRoutes)
       {
-      TcpCfgDeleteDefaultRoute();
       TcpCfgDeleteInterfaceRoutes( ulInterface);
+      TcpCfgDeleteDefaultRoute();
       }
 
    // terminate client
