@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.82 2009-03-01 19:58:21 cla Exp $
+* $Id: drvtcp.c,v 1.83 2009-03-18 21:32:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMILE_RESETROUTEWITHEXE    1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -42,6 +44,39 @@
 #define INCL_WTK
 #include <wtk.h>
 
+// ==========================================================================
+
+static APIRET _resetForInterface( ULONG ulInterface, BOOL fDeleteDefaultRoute)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   // remove arp entries
+   rc = TcpCfgFlushArpTable();
+   TcpDebugMsg( "%3u: flush ARP table", rc);
+   if (rc != NO_ERROR)
+      break;
+
+   // delete all routes and the default route for that interface
+   if (fDeleteDefaultRoute)
+      {
+#if COMILE_RESETROUTEWITHEXE
+       rc = system( "route -fh");
+      TcpDebugMsg( "%3u: delete routes (EXE)", rc);
+#else
+      rc = TcpCfgDeleteInterfaceRoutes( ulInterface);
+      TcpDebugMsg( "%3u: delete interface routes for lan%u", rc, ulInterface);
+#endif
+      rc = TcpCfgDeleteDefaultRoute();
+      TcpDebugMsg( "%3u: delete default route", rc);
+      rc = NO_ERROR;
+      }
+
+   } while (FALSE);
+
+return rc;
+}
 
 // ==========================================================================
 
@@ -156,15 +191,10 @@ CPRF_FUNCENTER;
 
 do
    {
-   // delete allroutes and the default route for that interface
-   if (fDeleteDefaultRoute)
-      {
-      rc = TcpCfgDeleteDefaultRoute();
-      TcpDebugMsg( "%3u: delete default route", rc);
-      rc = TcpCfgDeleteInterfaceRoutes( ulInterface);
-      TcpDebugMsg( "%3u: delete interface routes for lan%u", rc, ulInterface);
-      rc = NO_ERROR;
-      }
+   // reset arp table and default) routes
+   rc = _resetForInterface( ulInterface, fDeleteDefaultRoute);
+   if (rc != NO_ERROR)
+      break;
 
    // delete interface
    if ((!fSetLLAAddress) || (!TcpCfgIsLLAAddressSet( ulInterface)))
@@ -174,12 +204,6 @@ do
       if (rc != NO_ERROR)
          break;
       }
-
-   // remove arp entries
-   rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "%3u: flush ARP table", rc);
-   if (rc != NO_ERROR)
-      break;
 
    // set LLA address
    if (fSetLLAAddress)
@@ -205,6 +229,11 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
 CPRF_FUNCENTER;
 do
    {
+   // reset arp table and default) routes
+   rc = _resetForInterface( ulInterface, TRUE);
+   if (rc != NO_ERROR)
+      break;
+
    // delete interface, if no LLA address is set
    if (!TcpCfgIsLLAAddressSet( ulInterface))
       {
@@ -213,12 +242,6 @@ do
       if (rc != NO_ERROR)
          break;
       }
-
-   // remove arp entries
-   rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "%3u: flush ARP table", rc);
-   if (rc != NO_ERROR)
-      break;
 
    // interface configured
    fResult = TRUE;
