@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.84 2009-03-18 22:30:26 cla Exp $
+* $Id: drvtcp.c,v 1.85 2009-03-18 22:44:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -394,7 +394,7 @@ do
          break;
 
       case WLAN_TCPCFG_DHCP:
-         if (TcpCfgReleaseDhcpLease( ulInterface, FALSE, TRUE, fSetLLAAddress))
+         if (TcpCfgReleaseDhcpLease( ulInterface, TRUE, TRUE, fSetLLAAddress))
             fInterfaceConfigured = TRUE;
          break;
 
