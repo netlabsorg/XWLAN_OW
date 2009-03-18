@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.17 2009-03-10 23:18:47 cla Exp $
+* $Id: tcproute.c,v 1.18 2009-03-18 14:54:16 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_DEBUG_DISPLAYNETSTAT 0
+#define COMILE_DELETEROUTEWITHEXE    1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -144,6 +145,46 @@ return;
 
 // --------------------------------------------------------------------------
 
+#if COMILE_DELETEROUTEWITHEXE
+
+static VOID _deleteRouteEntry( PRTENTRY prte)
+{
+         PSZ            pszInterface;
+         ULONG          ulItem;
+         PSOCKADDR_IN   psa_in;
+         CHAR           szDest[ 32];
+         CHAR           szGateway[ 32];
+         CHAR           szCommand[ 2 * CCHMAXPATH];
+do
+   {
+   // check parm
+   if (!prte)
+      break;
+
+
+   psa_in = (PSOCKADDR_IN) &prte->rt_dst;
+   ulItem = psa_in->sin_addr.s_addr;
+   strcpy( szDest, TcpCfgGetItemLabel( ulItem));
+   if (!ulItem)
+      strcpy( szDest, "default");
+
+   psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
+   ulItem = psa_in->sin_addr.s_addr;
+   strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
+
+   sprintf( szCommand, "route delete %s %s", szDest, szGateway);
+
+   system( szCommand);
+
+   } while (FALSE);
+
+return;
+}
+
+#endif
+
+// --------------------------------------------------------------------------
+
 static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
                                 PRTENTRIES* pprtes, PULONG pulEntries,
                                 PULONG pulBufsize, PULONG pulDefaultGateway)
@@ -203,9 +244,15 @@ do
       break;
       }
 
-   // determine remainng size of RTENTRIES,
-   // if only ulRouteCount entries are used
-   ulSize = sizeof( RTENTRIES) - ((RTENTRY_COUNT - ulRouteCount) * sizeof( RTENTRY));
+   // disabled code - lets ioctl return 1 - 2 entries less
+   // reason unknown :-(
+
+      // determine remaining size of RTENTRIES,
+      // if only ulRouteCount entries are used
+      // ulSize = sizeof( RTENTRIES) - ((RTENTRY_COUNT - ulRouteCount) * sizeof( RTENTRY));
+
+   // offer buffer for maximum of 512 possible entries
+   ulSize = sizeof( RTENTRIES);
 
    // get memory
    prtesSystem = malloc( ulSize);
@@ -286,8 +333,12 @@ do
       // if requested, delete route
       if (fDeleteMatchingRoutes)
          {
-         ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
-         _dumpRouteEntry( prte, "- delete", TRUE);
+#if COMILE_DELETEROUTEWITHEXE
+         _deleteRouteEntry( prte);
+#else
+         rc = ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
+#endif
+         _dumpRouteEntry( prte, "delete", TRUE);
          }
 
       // if requested, store entry to buffer
@@ -393,6 +444,7 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
 
 CPRF_FUNCENTER;
+TcpDebugMsg( "interface: %u", ulInterface);
 rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
 // display current routes
 DUMPNETSTAT;
@@ -408,6 +460,7 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
          APIRET         rc = NO_ERROR;
 
 CPRF_FUNCENTER;
+TcpDebugMsg( "interface: %u", ulInterface);
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 if (fDelete)
    {
