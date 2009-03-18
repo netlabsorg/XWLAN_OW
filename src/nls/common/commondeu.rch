@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.85 2008-08-24 15:31:41 cla Exp $
+* $Id: commondeu.rch,v 1.86 2009-03-18 18:08:18 cla Exp $
 *
 * ===========================================================================
 *
@@ -132,7 +132,7 @@
 #define IDT_IDCHB_TRIGGERWAN                "Bei Verbindungsaufbau WAN-Verbindung triggern"
 #define IDT_IDCHB_EXECSETUP                 "Bei Verbindungsabbau LAN Konfiguration ausfÅhren"
 #define IDT_IDTXT_CONFLRESOLVE              "Adressbereichskonflikt auflîsen"
-#define IDT_IDCHB_GATEWAYNAME               "Router Name im DNS-Nameeintragen"
+#define IDT_IDCHB_GATEWAYNAME               "Router Name im DNS-Name eintragen"
 #define IDT_IDTXT_GATEWAYNAME               "Name fÅr Router"
 #define IDT_IDCHB_SETLLAADDRESS             "Setze LLA-Adressen bei Verbindungsabbau"
 
