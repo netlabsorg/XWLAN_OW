@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.209 2008-11-22 18:09:20 cla Exp $
+* $Id: client.c,v 1.210 2009-03-18 22:25:59 cla Exp $
 *
 * ===========================================================================
 *
@@ -1165,7 +1165,10 @@ do
    if (rc == NO_ERROR)
       {
       // unconfigure or take down interface
-      if (fDownOnly)
+      // -- only downing the interface is problematic if
+      //    the LAN setup is to be called (route add default may
+      //    set the default route to the disabled interface!!!)
+      if ((fDownOnly) && (!pcd->pd.fTCPIPExecuteSetup))
          {
          rc = WLanSuspendIpInterface( pcd->pd.ulIpInterface, &pdTmp.tcd, &fIpInterfaceModified);
          if (rc != NO_ERROR)
@@ -3112,8 +3115,9 @@ switch (ulCommandId)
             {
             TcpCfgTerminateDHCPClient();
 
-            // uncofigure interface
-            _unconfigureWifiInterface( pcd, FALSE, FALSE);
+            // unconfigure interface for setting LLA address
+            // else only down it
+            _unconfigureWifiInterface( pcd, (!pcd->pd.fTCPIPSetLLAAddress), FALSE);
             }
       }
       break;
