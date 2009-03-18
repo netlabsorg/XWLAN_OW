@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.19 2009-03-18 15:37:07 cla Exp $
+* $Id: tcproute.c,v 1.20 2009-03-18 21:33:43 cla Exp $
 *
 * ===========================================================================
 *
@@ -342,21 +342,19 @@ do
          if (ulInterfaceAddr == ulGatewayAddr)
             {
             fCopyEntry = FALSE;
-            continue;
             }
-
          }
-
 
       // if requested, delete route
       if (fDeleteMatchingRoutes)
          {
 #if COMILE_DELETEROUTEWITHEXE
          _deleteRouteEntry( prte);
+         _dumpRouteEntry( prte, "delete (EXE)", TRUE);
 #else
          rc = ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
-#endif
          _dumpRouteEntry( prte, "delete", TRUE);
+#endif
          }
 
       // copy entry
@@ -370,7 +368,6 @@ do
          memcpy( prteCopy, prte, sizeof( RTENTRY));
          prteCopy++;
          }
-
       }
 
    // decrease debug output identation level
@@ -486,7 +483,7 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
          APIRET         rc = NO_ERROR;
 
 CPRF_FUNCENTER;
-TcpDebugMsg( "interface: %u", ulInterface);
+TcpDebugMsg( "interface: %u, delete: %u", ulInterface, fDelete);
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 if (fDelete)
    {
