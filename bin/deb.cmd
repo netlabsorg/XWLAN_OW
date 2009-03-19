@@ -7,7 +7,8 @@
  rc         = 0;
 
  IniAppname = 'Wireless LAN Monitor:Properties';
- OptionList = 'Debug_TcpConfigCommands',         /* configure TCP/IP        */
+ OptionList = 'Debug_Functions',                 /* show function enter/exit*/
+              'Debug_TcpConfigCommands',         /* configure TCP/IP        */
               'Debug_ConnectionData',            /* change profile          */
               'Debug_EnableNetworkSelection',    /* enables profile page    */
               'Debug_WPASupplicant',             /* setup WPA connection    */

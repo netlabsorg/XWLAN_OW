@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.h,v 1.2 2008-08-19 20:42:51 cla Exp $
+* $Id: trcmsg.h,v 1.3 2009-03-19 22:51:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,11 +28,12 @@
 #include <stdarg.h>
 #endif
 
-#define TRCMSG_TCPIPCMDS            0
-#define TRCMSG_CONNECTIONDATA       1
-#define TRCMSG_NETWORKSELECTION     2
-#define TRCMSG_WPASUPPLICANT        3
-#define TRCMSG_DHCPREJECTOPTIONS    4
+#define TRCMSG_FUNCTIONS            0
+#define TRCMSG_TCPIPCMDS            1
+#define TRCMSG_CONNECTIONDATA       2
+#define TRCMSG_NETWORKSELECTION     3
+#define TRCMSG_WPASUPPLICANT        4
+#define TRCMSG_DHCPREJECTOPTIONS    5
 #define TRCMSG__MAX                 TRCMSG_DHCPREJECTOPTIONS
 
 VOID TrcMsg( ULONG ulMsgType, PSZ pszMessage, ...);

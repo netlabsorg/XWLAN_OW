@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.8 2009-03-01 19:58:23 cla Exp $
+* $Id: trcmsg.c,v 1.9 2009-03-19 22:51:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -77,6 +77,7 @@ do
          break;
 
       // initialize table entries
+      INITENTRY( TRCMSG_FUNCTIONS,               "Debug_Functions");
       INITENTRY( TRCMSG_TCPIPCMDS,               "Debug_TcpConfigCommands");
       INITENTRY( TRCMSG_CONNECTIONDATA,          "Debug_ConnectionData");
       INITENTRY( TRCMSG_NETWORKSELECTION,        "Debug_EnableNetworkSelection");

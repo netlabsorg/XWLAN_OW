@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: cprofile.c,v 1.1 2009-03-01 19:58:18 cla Exp $
+* $Id: cprofile.c,v 1.2 2009-03-19 22:51:07 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
 #include <string.h>
 
 #include "cprofile.h"
+#include "trcmsg.h"
 
 // some macro
 #define  EOS(s)  (s + strlen( s))
@@ -46,25 +47,35 @@ static   PSZ            pszStem = NULL;
 
 VOID CPrfSetOutputFlags( ULONG ulNewOutputFlags)
 {
+DosEnterCritSec();
 ulOutputFlags = ulNewOutputFlags;
+DosExitCritSec();
 }
 
 ULONG CPrfGetOutputFlags( VOID)
 {
-return ulOutputFlags;
+         ULONG          ulResult;
+
+DosEnterCritSec();
+ulResult= ulOutputFlags;
+DosExitCritSec();
+return ulResult;
 }
 
 // --------------------------------------------------------------------------
 
 VOID CPrfSetOutputStem( PSZ pszNewStem)
 {
+DosEnterCritSec();
 pszStem = pszNewStem;
+DosExitCritSec();
 }
 
 // --------------------------------------------------------------------------
 
 VOID CPrfModifyIndent( LONG lIndentModify)
 {
+DosEnterCritSec();
 if (lIndentModify != 0)
    {
    if (lIndentModify > 0)
@@ -77,6 +88,7 @@ if (lIndentModify != 0)
          ulIndentLevel = 0;
       }
    }
+DosExitCritSec();
 return;
 }
 
@@ -102,10 +114,21 @@ APIRET CPrfWriteLineV( PSZ pszFileName, ULONG ulLineNo,
          APIRET         rc = NO_ERROR;
          PSZ            pszBuffer = NULL;
 
+         BOOL           fDisplayFunctionMessages = TRUE;
          ULONG          ulCurrentOutputFlags;
 
 do
    {
+   // if it is a function enter/exit message,
+   // check if we should call query function
+   fDisplayFunctionMessages = TrcIsMsgTraceActive( TRCMSG_FUNCTIONS);
+   if ((pszFileName) || (ulLineNo) || (pszFunctionName))
+      {
+      if (!fDisplayFunctionMessages)
+         break;
+      }
+
+   // get buffer
    pszBuffer = malloc( CPRF_MAXBUF);
    if (!pszBuffer)
       {
@@ -115,16 +138,23 @@ do
 
    // create log entry header
    *pszBuffer = 0;
+
+   DosEnterCritSec();
    if ((pszStem) && (pszStem))
       {
       sprintf( pszBuffer, "%s:", pszStem);
       }
+   DosExitCritSec();
+
    strcat( pszBuffer, " ");
    ulCurrentOutputFlags = CPrfGetOutputFlags();
-   if (ulCurrentOutputFlags & CPROFILE_FLAGS_INDENT)
-      {
-      sprintf( EOS( pszBuffer), "%*s", CPRF_INDENTLEN * ulIndentLevel, "");
-      }
+
+   // determine indentation
+   if (fDisplayFunctionMessages)
+      if (ulCurrentOutputFlags & CPROFILE_FLAGS_INDENT)
+         {
+         sprintf( EOS( pszBuffer), "%*s", CPRF_INDENTLEN * ulIndentLevel, "");
+         }
 
    // create log entry
    vsprintf( EOS( pszBuffer), pszLine, arg_ptr);
