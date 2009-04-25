@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.86 2009-04-25 20:16:11 cla Exp $
+* $Id: drvtcp.c,v 1.87 2009-04-25 21:59:32 cla Exp $
 *
 * ===========================================================================
 *
@@ -294,6 +294,7 @@ APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
 {
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
+         ULONG          i;
          DHCPCFG        dhcpcfg;
 
 TRC_FUNCENTER;
@@ -319,6 +320,26 @@ do
    // check if configuration is required
    if (ptcd->ulCfgType == WLAN_TCPCFG_NONE)
       break;
+
+
+   // ----------------------------------------------------------
+
+   // for all other configuration options, first reset
+   // interfaces currently waiting for a DHCP request
+
+   for (i = 0; i < 10; i++)
+      {
+      if (TcpCfgIsIpInterfaceAvailable( i))
+         {
+         if (TcpCfgIsIpInterfaceWaitingForDHCPConfig( i))
+            {
+            if (fSetLLAAddress)
+               TcpCfgSetLLAAddress( i);
+            else
+               TcpCfgDeleteInterface( i);
+            }
+         }
+      }
 
    // ----------------------------------------------------------
 
