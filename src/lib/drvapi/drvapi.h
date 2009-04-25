@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.h,v 1.5 2008-03-31 22:47:00 cla Exp $
+* $Id: drvapi.h,v 1.6 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,10 +28,6 @@
 #include <drvwepkey.h>
 #include <drvtcp.h>
 #include <drvbindings.h>
-
-#include <tcpcfg.h>
-
-#include <macros.h>
 
 /* prototypes */
 APIRET WLanDriverInitialize( VOID);

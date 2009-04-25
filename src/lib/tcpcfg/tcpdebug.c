@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdebug.c,v 1.4 2008-04-13 21:10:29 cla Exp $
+* $Id: tcpdebug.c,v 1.5 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,7 +40,7 @@ VOID TcpDebugMsg( PSZ pszMessage, ...)
          va_list        arg_ptr;
 
 va_start( arg_ptr, pszMessage);
-TrcMsgV( TRCMSG_TCPIPCMDS, pszMessage, arg_ptr);
+TrcMsgV( TRCMSG_TCPIPCFG, NULL, 0, NULL, pszMessage, arg_ptr);
 va_end( arg_ptr);
 return;
 }

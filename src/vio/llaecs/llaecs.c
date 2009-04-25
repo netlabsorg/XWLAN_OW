@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.6 2008-04-17 21:30:44 cla Exp $
+* $Id: llaecs.c,v 1.7 2009-04-25 20:16:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,6 +32,7 @@
 
 #include <config_llaecs.h>
 #include <tcpcfg.h>
+#include <cprofile.h>
 
 static   PSZ            pszHelpText =
 
@@ -69,6 +70,9 @@ static   PSZ            pszParmHelp2          = "/?";
 
 do
    {
+   // initialize tracing
+   TrcInitialize( &CPrfCallbackQueryTraceActive);
+
    // check for parmameters
    for (i = 1, ppszParm = &argv[ 1]; i < argc; i++, ppszParm++)
       {
@@ -152,7 +156,7 @@ do
                   fAddressChanged = TcpCfgSetLLAAddress( i);
                   }
                }
-   
+
             if (!fQuiet)
                {
                // get label
@@ -160,14 +164,14 @@ do
                   strcpy( szIpLabel, TcpCfgGetInterfaceConfigItemLabel( i, TCPCFG_IF_ITEM_ADDRESS));
                else
                   strcpy( szIpLabel, "<unconfigured>");
-   
+
                // display address, mark all LLA addresses with '>'
                printf("lan%u %c %s\n", i, (fAddressChanged) ? '>' : ':', szIpLabel);
-   
+
                } // if (fQuiet)
-   
+
             } // if (TcpCfgIsIpInterfaceAvailable( i))
-   
+
          } // for (i = 0; i < 10; i++)
 
       } // if ((fSet) || (fReset))

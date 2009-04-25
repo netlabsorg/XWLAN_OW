@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlprf.c,v 1.24 2008-08-17 21:35:42 cla Exp $
+* $Id: xwlprf.c,v 1.25 2009-04-25 20:16:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -35,6 +35,7 @@
 #include "module.h"
 
 #include <project.h>
+#include <cprofile.h>
 
 // define INI application used by this module
 #define INI_APPNAME "Wireless LAN Monitor:Bindings"
@@ -125,7 +126,7 @@ if (DosGetInfoBlocks( &ptib, &ppib) == NO_ERROR)
    {
    // query tasklist entry and hide entry
    hswitch =  WinQuerySwitchHandle( NULLHANDLE,  ppib->pib_ulpid);
-   
+
    if (hswitch)
       if (!WinQuerySwitchEntry( hswitch, &swcntrl))
          {
@@ -196,7 +197,7 @@ do
       {
       printf( "- no TCP/IP binding information found\n");
 
-      // don't report error, as XWLAN will recreate the 
+      // don't report error, as XWLAN will recreate the
       // complete infomation anyway, if required
       rc = NO_ERROR;
       }
@@ -746,6 +747,11 @@ do
       rc = _checkBindings( fVerbose);
       break;
       }
+
+   // --- init --------------------------------------------
+
+   // initialize tracing
+   TrcInitialize( &CPrfCallbackQueryTraceActive);
 
    // --- default case ------------------------------------
 

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvtcp.c,v 1.85 2009-03-18 22:44:07 cla Exp $
+* $Id: drvtcp.c,v 1.86 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,12 @@
 #include <init.h>
 
 #include <drvapi.h>
+#include <drvapi.ih>
+
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_TCPIPCFG
+#include <trcapi.h>
 
 #define INCL_WTK
 #include <wtk.h>
@@ -93,7 +99,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          UCHAR          uchFirstByte;
 
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -174,7 +180,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -187,7 +193,7 @@ BOOL WLanUnconfigureStaticIpInterface( ULONG ulInterface, BOOL fDeleteDefaultRou
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -214,7 +220,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -226,7 +232,7 @@ BOOL WLanSuspendStaticIpInterface( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 do
    {
    // reset arp table and default) routes
@@ -248,7 +254,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -260,7 +266,7 @@ BOOL WLanResumeStaticIpInterface( ULONG ulInterface)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -276,7 +282,7 @@ do
    } while (FALSE);
 
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -290,7 +296,7 @@ APIRET WLanConfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          BOOL           fInterfaceConfigured = FALSE;
          DHCPCFG        dhcpcfg;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -342,7 +348,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -354,7 +360,7 @@ APIRET WLanUnconfigureIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -406,7 +412,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -417,7 +423,7 @@ APIRET WLanSuspendIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInte
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -448,7 +454,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -459,7 +465,7 @@ APIRET WLanResumeIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd, PBOOL pfInter
          APIRET         rc = NO_ERROR;
          BOOL           fInterfaceConfigured = FALSE;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -490,7 +496,7 @@ do
 if (pfInterfaceConfigured)
    *pfInterfaceConfigured = fInterfaceConfigured;
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -555,7 +561,7 @@ APIRET WLanCheckRangeConflict( ULONG ulInterface, PULONG pulConflictingInterface
          ULONG          ulComonNetMask;
 
 // disable profiling for this API, since it is called very often!
-// CPRF_FUNCENTER;
+// TRC_FUNCENTER;
 
 do
    {
@@ -616,7 +622,7 @@ do
 
    } while (FALSE);
 
-// CPRF_FUNCEXITRC;
+// TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -631,7 +637,7 @@ APIRET WLanIpApiInitialize( VOID)
          ULONG          i;
          USHORT         usFlags;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -672,7 +678,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -682,8 +688,8 @@ APIRET WLanIpApiTerminate( VOID)
 {
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
-CPRF_FUNCEXITRC;
+TRC_FUNCENTER;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -695,7 +701,7 @@ APIRET WLanSetGatewayName( PSZ pszName)
          CHAR           szDefaultGateway[ 64];
 
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -717,7 +723,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 

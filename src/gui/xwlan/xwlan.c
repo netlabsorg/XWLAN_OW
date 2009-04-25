@@ -8,7 +8,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: xwlan.c,v 1.19 2007-03-24 00:37:01 cla Exp $
+* $Id: xwlan.c,v 1.20 2009-04-25 20:16:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -43,9 +43,9 @@
 #include "xwlclient.h"
 #include "xwlproperties.h"
 
-#include "drvapi.h"                     // driver lib
-//nclude "xcwapi.h"                     // widget lib
-#include "common.h"                     // common lib
+#include <drvapi.h>                     // driver lib
+#include <common.h>                     // common lib
+#include <cprofile.h>                   // trace init lib
 
 #define __MODULE__ "WLan"               // macros
 
@@ -349,6 +349,9 @@ else
 
    // return no. of classes in this DLL (one here):
    ulClassCount = 1;
+
+   // initialize tracing
+   TrcInitialize( &CPrfCallbackQueryTraceActive);
 
    // initialize dynamically linked IP interface for our driver lib
    WLanDriverInitialize();

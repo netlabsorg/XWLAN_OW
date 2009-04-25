@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvbindings.c,v 1.5 2006-02-05 17:42:10 cla Exp $
+* $Id: drvbindings.c,v 1.6 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,6 +21,7 @@
 *
 ****************************************************************************/
 
+// NOTE: no TRC_FUNCENTER/TRC_FUNEXIT macros required/intended in this file
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -34,7 +35,8 @@
 #define INCL_WTK
 #include <wtk.h>
 
-#include "drvbindings.h"
+#include <drvapi.h>
+#include <drvapi.ih>
 
 static   PSZ            pszExecutable = "MPTS.EXE";
 
@@ -130,7 +132,7 @@ do
       {
       // get the binding from the protocol driver
       // query bindings
-      ulResult = WtkQueryInitProfileString( hinitProtman, pszProtocolNifName, 
+      ulResult = WtkQueryInitProfileString( hinitProtman, pszProtocolNifName,
                                             "Bindings", NULL, szNewNifSectionName,
                                             sizeof( szNewNifSectionName));
       if (!ulResult)
@@ -230,13 +232,13 @@ do
       break;
 
    // query bindings
-   ulResult = WtkQueryInitProfileString( hinitProtman, "TCPIP_NIF", 
+   ulResult = WtkQueryInitProfileString( hinitProtman, "TCPIP_NIF",
                                          "Bindings", NULL, szBindings,
                                          sizeof( szBindings));
    if (!ulResult)
       break;
 
-   // loop through all data 
+   // loop through all data
    pszDriverSection = strtok( szBindings, ",");
    ulTcpIpInterfaces = 0;
    while ((pszDriverSection) && (rc == NO_ERROR))
@@ -252,7 +254,7 @@ do
 
          // get driver name
          ulResult = WtkQueryInitProfileString( hinitProtman, szNifSectionName,
-                                               "DriverName", NULL, 
+                                               "DriverName", NULL,
                                                szDriverName, sizeof( szDriverName));
          if (!ulResult)
             {
@@ -287,7 +289,7 @@ do
          // get driver title
          WtkQueryInitProfileString( hinitNif, NULL, NULL, NULL, szNames, sizeof( szNames));
          ulResult = WtkQueryInitProfileString( hinitNif, szNames,
-                                               "Title", NULL, 
+                                               "Title", NULL,
                                                szDriverTitle, sizeof( szDriverTitle));
          if (!ulResult)
             {
@@ -297,7 +299,7 @@ do
          _stripQuotesAndBlanks( szDriverTitle);
 
          // make string limit checks
-         if (strlen( szDriverName)  + 1 > sizeof( pndd->szDriverName)) 
+         if (strlen( szDriverName)  + 1 > sizeof( pndd->szDriverName))
             rc = ERROR_INVALID_DATA;
          if (strlen( szDriverTitle) + 1 > sizeof( pndd->szDriverTitle))
             rc = ERROR_INVALID_DATA;
@@ -324,7 +326,7 @@ do
       break;
 
    // resize memory while handing ofer to caller
-   ulDataSize = sizeof( NIFDRIVERLIST) + 
+   ulDataSize = sizeof( NIFDRIVERLIST) +
                 (sizeof( NIFDRIVERDATA) * (pandl->ulInterfaces));
    *ppandl = realloc( pandl, ulDataSize);
    if (!*ppandl)
@@ -369,7 +371,7 @@ do
          rc = ERROR_BUFFER_OVERFLOW;
          break;
          }
-   
+
       // hand over result
       strcpy( pszBuffer, pszProtocolFile);
       printf( "WLAN_DEBUG: using alternative protocol file: %s\n", pszProtocolFile);

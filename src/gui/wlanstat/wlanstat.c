@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: wlanstat.c,v 1.5 2008-03-30 16:00:12 cla Exp $
+* $Id: wlanstat.c,v 1.6 2009-04-25 20:16:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,6 +37,9 @@
 
 // GUI lib
 #include <common.h>
+
+// trace init lib
+#include <cprofile.h>
 
 #define __MODULE__ __APPNAME__
 
@@ -88,6 +91,9 @@ do
       if (strstr( pszParmReset, argv[ i]) == pszParmReset)
          DELETEINITDATA( INI_KEYNAME_INITDATA, 0);
       }
+
+   // initialize tracing
+   TrcInitialize( &CPrfCallbackQueryTraceActive);
 
    // initialize dynamically linked IP interface for our driver lib
    rc = WLanDriverInitialize();

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvapi.c,v 1.4 2008-03-31 00:34:15 cla Exp $
+* $Id: drvapi.c,v 1.5 2009-04-25 20:16:10 cla Exp $
 *
 * ===========================================================================
 *
@@ -32,9 +32,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "drvaccess.h"
-#include "drvtcp.h"
-
+#include <drvapi.h>
+#include <drvapi.ih>
 
 // --------------------------------------------------------------------------
 

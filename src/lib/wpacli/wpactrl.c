@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpactrl.c,v 1.7 2008-01-02 00:33:54 cla Exp $
+* $Id: wpactrl.c,v 1.8 2009-04-25 20:16:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,10 +37,8 @@
 #include <wtk.h>
 
 // include own header
-#include <project.h>
-#include <drvapi.h>
-#include "wpactrl.h"
 #include "wpacli.h"
+#include "wpacli.ih"
 
 #define __MODULE__ "XWLAN WPACTRL"
 #include <macros.h>
@@ -77,7 +75,7 @@ do
       case WPACLI_SUPPCTRL_SHOWWINDOW:       break;
       case WPACLI_SUPPCTRL_HIDEWINDOW:       break;
       case WPACLI_SUPPCTRL_TOGGLESHOWWINDOW: break;
-      default: 
+      default:
          rc = ERROR_INVALID_PARAMETER;
          break;
       }
@@ -106,7 +104,7 @@ do
          if (rc != NO_ERROR)
             break;
 
-         // determine action for this instance 
+         // determine action for this instance
          if (ulAction == WPACLI_SUPPCTRL_TOGGLESHOWWINDOW)
             ulEntryAction = ((swcntrl.uchVisibility & SWL_VISIBLE) > 0) ?
                             WPACLI_SUPPCTRL_HIDEWINDOW :
@@ -147,7 +145,7 @@ do
             }
 
          } while (FALSE);
-   
+
       // select next instance
       rc = WtkQueryProcess( hp, pszExeName, ulIndex++, &pi);
       }
@@ -158,7 +156,7 @@ do
 // cleanup
 if (hp) WtkTerminateProcessStatus( hp);
 return rc;
-} 
+}
 
 // --------------------------------------------------------------------------
 
@@ -208,7 +206,7 @@ do
 // cleanup
 if (hp) WtkTerminateProcessStatus( hp);
 return rc;
-} 
+}
 
 // --------------------------------------------------------------------------
 

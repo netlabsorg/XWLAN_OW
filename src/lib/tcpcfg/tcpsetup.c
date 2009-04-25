@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpsetup.c,v 1.2 2009-03-01 19:58:23 cla Exp $
+* $Id: tcpsetup.c,v 1.3 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -47,7 +47,7 @@ APIRET TcpCfgExecuteSetup( VOID)
          CHAR           szSetupFile[ _MAX_PATH];
          CHAR           szCommand[ _MAX_PATH + 20];
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -71,7 +71,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 

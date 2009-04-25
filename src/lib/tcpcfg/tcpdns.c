@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdns.c,v 1.3 2009-03-01 19:58:22 cla Exp $
+* $Id: tcpdns.c,v 1.4 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -51,7 +51,7 @@ APIRET TcpCfgSetDNS( PSZ pszDomainName, ULONG ulDNS1, ULONG ulDNS2, ULONG ulDNS3
 static   PSZ            pszMaskDomain = "domain %s\r\n";
 static   PSZ            pszMaskServer = "nameserver %s\r\n";
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -92,7 +92,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 

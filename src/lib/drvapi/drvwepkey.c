@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvwepkey.c,v 1.2 2006-11-21 19:19:37 cla Exp $
+* $Id: drvwepkey.c,v 1.3 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,6 +21,8 @@
 *
 ****************************************************************************/
 
+// NOTE: no TRC_FUNCENTER/TRC_FUNEXIT macros required/intended in this file
+
 #define INCL_ERRORS
 #define INCL_DOS
 #include <os2.h>
@@ -30,6 +32,7 @@
 #include <stdlib.h>
 
 #include <drvapi.h>
+#include <drvapi.ih>
 
 // --------------------------------------------------------------------------
 

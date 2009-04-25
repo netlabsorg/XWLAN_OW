@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: trcmsg.c,v 1.9 2009-03-19 22:51:07 cla Exp $
+* $Id: trcmsg.c,v 1.10 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,7 +22,7 @@
 ****************************************************************************/
 
 #define INCL_ERRORS
-#define INCL_WIN
+#define INCL_DOS
 #include <os2.h>
 
 #include <stdio.h>
@@ -32,24 +32,33 @@
 #include <trcapi.h>
 #include <trcapi.ih>
 
+// some macro
+#define EOS(s)  (s + strlen( s))
+#define TRC_INDENTLEN 3
+#define TRC_MAXBUF 512
+
+// module global vars
+static   ULONG          ulOutputFlags = TRC_FLAGS_DEFAULT;
+static   ULONG          ulIndentLevel = 0;
+static   PSZ            pszStem = NULL;
+static   PFNTRCQUERYACTIVE pfnqa = NULL;
+
 // --------------------------------------------------------------------------
 
 // structure to hold message type definitions
 typedef struct _MSGTYPE {
-  PSZ            pszKey;
   BOOL           fShowMessage;
   UCHAR          uchLastSec;
 } MSGTYPE, *PMSGTYPE, MSGTYPELIST[];
 
 // --------------------------------------------------------------------------
 
-static VOID __initEntry( PMSGTYPE pmt, ULONG ulMsgType, PSZ pszKey)
+static VOID __initEntry( PMSGTYPE pmt, ULONG ulMsgType)
 {
 
 if (pmt)
    {
    pmt += ulMsgType;
-   pmt->pszKey       = pszKey;
    pmt->fShowMessage = FALSE;
    pmt->uchLastSec   = -1;
    }
@@ -58,7 +67,7 @@ return;
 
 // - - - - - - - - - - - - - - - - - - -
 
-#define INITENTRY(t,k)  __initEntry( pmtList,t,k)
+#define INITENTRY(t)  __initEntry( pmtList,t)
 
 static PMSGTYPE _getMessageType( ULONG ulMsgType)
 {
@@ -72,37 +81,26 @@ do
    if (!pmtList)
       {
       // get memory
-      pmtList = calloc( TRCMSG__MAX + 1, sizeof( MSGTYPE));
+      pmtList = calloc( MAX_MESSAGETYPES + 1, sizeof( MSGTYPE));
       if (!pmtList)
          break;
-
-      // initialize table entries
-      INITENTRY( TRCMSG_FUNCTIONS,               "Debug_Functions");
-      INITENTRY( TRCMSG_TCPIPCMDS,               "Debug_TcpConfigCommands");
-      INITENTRY( TRCMSG_CONNECTIONDATA,          "Debug_ConnectionData");
-      INITENTRY( TRCMSG_NETWORKSELECTION,        "Debug_EnableNetworkSelection");
-      INITENTRY( TRCMSG_WPASUPPLICANT,           "Debug_WPASupplicant");
-      INITENTRY( TRCMSG_DHCPREJECTOPTIONS,       "Debug_DHCPRejectOptions");
       }
 
    // check upper limit
-   if (ulMsgType > TRCMSG__MAX)
+   if (ulMsgType > MAX_MESSAGETYPES)
       break;
 
-   // check entry - may not be empty
+   // get ptr to entry
    pmtResult = pmtList + ulMsgType;
-   if (!pmtResult->pszKey)
-      {
-      pmtResult = NULL;
-      break;
-      }
 
    // on every new second, check if we
    // need debug output for the message type
    DosGetDateTime( &dt);
    if (dt.seconds != pmtResult->uchLastSec)
       {
-      READINITVALUE( pmtResult->pszKey, pmtResult->fShowMessage);
+      pmtResult->fShowMessage = (pfnqa) ?
+                                   pfnqa( ulMsgType) :
+                                   FALSE;
       pmtResult->uchLastSec = dt.seconds;
       }
 
@@ -113,28 +111,106 @@ return pmtResult;
 
 // --------------------------------------------------------------------------
 
-VOID TrcMsg( ULONG ulMsgType, PSZ pszMessage, ...)
+VOID TrcSetOutputFlags( ULONG ulNewOutputFlags)
 {
-         va_list        arg_ptr;
+DosEnterCritSec();
+ulOutputFlags = ulNewOutputFlags;
+DosExitCritSec();
+}
 
-va_start( arg_ptr, pszMessage);
-TrcMsgV( ulMsgType, pszMessage, arg_ptr);
-va_end( arg_ptr);
+ULONG TrcGetOutputFlags( VOID)
+{
+         ULONG          ulResult;
+
+DosEnterCritSec();
+ulResult= ulOutputFlags;
+DosExitCritSec();
+return ulResult;
+}
+
+// --------------------------------------------------------------------------
+
+VOID TrcSetOutputStem( PSZ pszNewStem)
+{
+DosEnterCritSec();
+pszStem = pszNewStem;
+DosExitCritSec();
+}
+
+// --------------------------------------------------------------------------
+
+VOID TrcInitialize( PFNTRCQUERYACTIVE pfnqaNew)
+{
+DosEnterCritSec();
+pfnqa = pfnqaNew;
+DosExitCritSec();
+}
+
+// --------------------------------------------------------------------------
+
+VOID TrcModifyIndent( LONG lIndentModify)
+{
+DosEnterCritSec();
+if (lIndentModify != 0)
+   {
+   if (lIndentModify > 0)
+      ulIndentLevel += lIndentModify;
+   else
+      {
+      if (ulIndentLevel > -lIndentModify)
+         ulIndentLevel += lIndentModify;
+      else
+         ulIndentLevel = 0;
+      }
+   }
+DosExitCritSec();
 return;
 }
 
 // --------------------------------------------------------------------------
 
-VOID TrcMsgV( ULONG ulMsgType, PSZ pszMessage, va_list arg_ptr)
+APIRET TrcMsgLine( ULONG ulMsgType, PSZ pszLine, ...)
+{
+         APIRET         rc = NO_ERROR;
+         va_list        arg_ptr;
+
+va_start( arg_ptr, pszLine);
+rc = TrcMsgV( ulMsgType, NULL, 0, NULL, pszLine, arg_ptr);
+va_end( arg_ptr);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TrcMsg( ULONG ulMsgType, PSZ pszFileName, ULONG ulLineNo,
+               PSZ pszFunctionName, PSZ pszLine, ...)
+{
+         APIRET         rc = NO_ERROR;
+         va_list        arg_ptr;
+
+va_start( arg_ptr, pszLine);
+rc = TrcMsgV( ulMsgType, pszFileName, ulLineNo, pszFunctionName, pszLine, arg_ptr);
+va_end( arg_ptr);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TrcMsgV( ULONG ulMsgType, PSZ pszFileName, ULONG ulLineNo,
+                PSZ pszFunctionName, PSZ pszLine, va_list arg_ptr)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
          PMSGTYPE       pmt;
+         PSZ            pszBuffer = NULL;
+         ULONG          ulCurrentOutputFlags;
+
 
 do
    {
    // check parameters
-   if ((!pszMessage) ||
+   if ((!pszLine)  ||
+       (!*pszLine) ||
        (!arg_ptr))
       {
       rc = ERROR_INVALID_PARAMETER;
@@ -149,25 +225,66 @@ do
       break;
       }
 
-
    // bail out if messages are not activated
    if (!pmt->fShowMessage)
       break;
 
-   // produce output
-   // vprintf( pszMessage, arg_ptr);
+   // get buffer
+   pszBuffer = malloc( TRC_MAXBUF);
+   if (!pszBuffer)
+      {
+      rc = ERROR_NOT_ENOUGH_MEMORY;
+      break;
+      }
 
-{
-   ULONG ulCurrentFlags = CPrfGetOutputFlags();
-   CPrfSetOutputStem( "XWLAN");
-   CPrfSetOutputFlags( CPROFILE_FLAGS_INDENT);
-   CPrfWriteLineV( NULL,  0, NULL, pszMessage, arg_ptr);
-   CPrfSetOutputFlags( ulCurrentFlags);
-}
+   // create log entry header
+   *pszBuffer = 0;
+
+   DosEnterCritSec();
+   if ((pszStem) && (pszStem))
+      {
+      sprintf( pszBuffer, "%s:", pszStem);
+      }
+   DosExitCritSec();
+
+   strcat( pszBuffer, " ");
+   ulCurrentOutputFlags = TrcGetOutputFlags();
+
+   if (ulCurrentOutputFlags & TRC_FLAGS_INDENT)
+      {
+      sprintf( EOS( pszBuffer), "%*s", TRC_INDENTLEN * ulIndentLevel, "");
+      }
+
+   // create log entry
+   vsprintf( EOS( pszBuffer), pszLine, arg_ptr);
+
+   // append data
+   strcat( pszBuffer, "    ");
+   if ((pszFileName) &&
+       (*pszFileName) &&
+       (ulCurrentOutputFlags & TRC_FLAGS_FILE))
+      {
+      sprintf( EOS( pszBuffer), "%s", pszFileName);
+      if (ulCurrentOutputFlags & TRC_FLAGS_LINENO)
+         sprintf( EOS( pszBuffer), "(%u)", ulLineNo);
+      strcat( pszBuffer, ":");
+      }
+   if ((pszFunctionName) &&
+       (*pszFunctionName) &&
+       (ulCurrentOutputFlags & TRC_FLAGS_FUNCTION))
+      {
+      sprintf( EOS( pszBuffer), "%s:", pszFunctionName);
+      }
+
+   // send output
+   printf( "%s\n", pszBuffer);
 
    } while (FALSE);
 
-return;
+// cleanup
+if (pszBuffer)
+   free( pszBuffer);
+return rc;
 }
 
 // --------------------------------------------------------------------------

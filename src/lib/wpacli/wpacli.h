@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.h,v 1.13 2007-04-03 23:14:48 cla Exp $
+* $Id: wpacli.h,v 1.14 2009-04-25 20:16:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -25,6 +25,8 @@
 #define WPACLI_H
 
 #include <drvapi.h>
+
+#include "wpactrl.h"
 
 #define EXENAME_WPASUPPLICANT  "WPA_SUPPLICANT.EXE"
 

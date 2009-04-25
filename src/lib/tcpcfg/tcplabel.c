@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcplabel.c,v 1.3 2009-03-01 19:58:23 cla Exp $
+* $Id: tcplabel.c,v 1.4 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,8 @@
 * License for more details.
 *
 ****************************************************************************/
+
+// NOTE: no TRC_FUNCENTER/TRC_FUNEXIT macros required/intended in this file
 
 #define INCL_DOS
 #define INCL_ERRORS

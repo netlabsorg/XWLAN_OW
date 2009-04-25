@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcparp.c,v 1.9 2009-03-01 19:58:21 cla Exp $
+* $Id: tcparp.c,v 1.10 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -59,7 +59,7 @@ APIRET TcpCfgFlushArpTable( VOID)
          ARPREQ         ar;
          PSOCKADDR_IN   psa_in;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -127,7 +127,7 @@ do
 // cleanup
 CLOSESOCKET( usSocket);
 if (pat) free( pat);
-CPRF_FUNCEXITRC;;
+TRC_FUNCEXITRC;;
 return rc;
 }
 

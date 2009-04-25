@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpdhcp.c,v 1.11 2009-03-18 21:36:49 cla Exp $
+* $Id: tcpdhcp.c,v 1.12 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -299,7 +299,7 @@ static   PSZ            szEaName = "XWLAN.DHCPCFG";
 static   PSZ            pszRequest = "option";
 static   PSZ            pszReject  = "reject";
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -649,7 +649,7 @@ if (pszRequiredCfgData) free( pszRequiredCfgData);
 if (pszCurrentCfgData)  free( pszCurrentCfgData);
 if (padoTable)          free( padoTable);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -660,7 +660,7 @@ BOOL TcpCfgTerminateDHCPClient( VOID)
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -689,7 +689,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -701,7 +701,7 @@ BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -730,7 +730,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -742,7 +742,7 @@ BOOL TcpCfgReleaseDhcpLease( ULONG ulInterface, BOOL fDeleteRoutes,
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -775,7 +775,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 

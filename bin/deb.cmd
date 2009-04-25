@@ -6,14 +6,13 @@
 
  rc         = 0;
 
- IniAppname = 'Wireless LAN Monitor:Properties';
- OptionList = 'Debug_Functions',                 /* show function enter/exit*/
-              'Debug_TcpConfigCommands',         /* configure TCP/IP        */
-              'Debug_ConnectionData',            /* change profile          */
-              'Debug_EnableNetworkSelection',    /* enables profile page    */
-              'Debug_WPASupplicant',             /* setup WPA connection    */
-              'Debug_DHCPRejectOptions';         /* enables DHCP workaround */
+ IniAppname =    'Wireless LAN Monitor:Properties';
+ OptionList =    'Debug_TCPIPConfig',               /* configure TCP/IP        */
+                 'Debug_DriverAccess',              /* access DIM modules      */
+                 'Debug_DHCPRejectOptions';         /* enables DHCP workaround */
 
+ UnusedOptions = 'Debug_EnableNetworkSelection',    /* enables profile page    */
+                                                    /* not implemented yet!    */
  fShow      = 0;
  fDebug     = 0;
  OptNum     = 0;

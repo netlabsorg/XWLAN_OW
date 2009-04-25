@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2006
 *
-* $Id: wpacli.c,v 1.29 2008-04-13 20:32:06 cla Exp $
+* $Id: wpacli.c,v 1.30 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -37,13 +37,8 @@
 #include <wtk.h>
 
 // include own header
-#include <project.h>
-#include <drvapi.h>
-#include <trcapi.h>
 #include "wpacli.h"
-
-#define __MODULE__ "XWLAN WPACLI"
-#include <macros.h>
+#include "wpacli.ih"
 
 #define TCPV40HDRS
 #define BSD_SELECT
@@ -159,9 +154,8 @@ do
    memset( pszBuffer, 0, ulBuflen);
 
    // display command
-   TrcMsg( TRCMSG_WPASUPPLICANT,
-           "XWLAN.WPACLI: REQ: %s\n",
-           (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s\n",
+               (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd->szCookie[ 0])
@@ -216,9 +210,8 @@ do
       } // for (;;)
 
    // show reply
-   TrcMsg( TRCMSG_WPASUPPLICANT,
-           "XWLAN.WPACLI: REP: %s\n",
-           (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s\n",
+               (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -435,6 +428,8 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc)
          CHAR           szTitle[ 2 * _MAX_PATH];
          PSZ            pszDetailLevel;
 
+TRC_FUNCENTER;
+
 do
    {
    // check parms
@@ -488,10 +483,10 @@ do
 
    // NOTE: visibility controled directly by the GUI app is enabled by
    //       WpaCliShowSupplicantWindow();
-   if (!TrcIsMsgTraceActive( TRCMSG_WPASUPPLICANT))
+   if (!TrcIsMsgTraceActive( TRCMSG_DRIVERACCESS))
       strcat( szParms, " -B"); // normally run supplicant in background
 
-   TrcMsg( TRCMSG_WPASUPPLICANT, "XWLAN.WPACLI: launch wpa supplicant with parms: %s\n", szParms);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "launch wpa supplicant with parms: %s\n", szParms);
 
    // start session
    rc = _launchSupplicant( szTitle, szParms, &pidWpaSuplicant);
@@ -501,12 +496,12 @@ do
    DosSleep( 500);
 
    pidWpaSuplicant = _getSupplicantPid();
-   TrcMsg( TRCMSG_WPASUPPLICANT,
-           "XWLAN.WPACLI: launched wpa supplicant rc %u pid %u with %s\n",
-           rc, pidWpaSuplicant, szParms);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n",
+               rc, pidWpaSuplicant, szParms);
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -527,8 +522,8 @@ return rc;
 #define CHECKREPLY(v)                              \
   if (stricmp( szReply,v))                         \
      {                                             \
-     TrcMsg( TRCMSG_WPASUPPLICANT,                 \
-             "XWLAN.WPACLI: break on error\n");    \
+     TrcMsgLine( TRCMSG_DRIVERACCESS,              \
+                 "break on error\n");              \
      rc = ERROR_GEN_FAILURE;                       \
      break;                                        \
      }                                             \
@@ -536,8 +531,8 @@ return rc;
 #define CHECKREPLY2(v1,v2)                              \
   if ((stricmp( szReply,v1)) && (stricmp( szReply,v2))) \
      {                                                  \
-     TrcMsg( TRCMSG_WPASUPPLICANT,                      \
-             "XWLAN.WPACLI: break on error\n");         \
+     TrcMsgLine( TRCMSG_DRIVERACCESS,                   \
+                 "break on error\n");                   \
      rc = ERROR_GEN_FAILURE;                            \
      break;                                             \
      }                                                  \
@@ -559,6 +554,8 @@ APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
          PSZ            pszPairWise;
          PSZ            pszGroup;
          PSZ            pszKeyManagement;
+
+TRC_FUNCENTER;
 
 do
    {
@@ -651,6 +648,8 @@ do
    } while (FALSE);
 
 if (hwpa) _closeConnection( hwpa);
+
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -664,6 +663,8 @@ APIRET WpaCliDisconnect( VOID)
          HWPA           hwpa = NULLHANDLE;
          CHAR           szCommand[ 64];
          CHAR           szReply[ 128];
+
+TRC_FUNCENTER;
 
 do
    {
@@ -685,6 +686,8 @@ do
 
 // cleanup
 if (hwpa) _closeConnection( hwpa);
+
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -698,6 +701,8 @@ APIRET WpaCliTerminate( VOID)
          HWPA           hwpa = NULLHANDLE;
          CHAR           szCommand[ 64];
          CHAR           szReply[ 128];
+
+TRC_FUNCENTER;
 
 do
    {
@@ -723,6 +728,8 @@ do
 
 // cleanup
 if (hwpa) _closeConnection( hwpa);
+
+TRC_FUNCEXITRC;
 return rc;
 }
 

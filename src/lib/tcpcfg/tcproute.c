@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.20 2009-03-18 21:33:43 cla Exp $
+* $Id: tcproute.c,v 1.21 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -83,7 +83,7 @@ do
       break;
 
    // increase debug output identation level
-   CPrfModifyIndent( 2);
+   TrcModifyIndent( 2);
 
    pszLine = strtok( pszData, "\r\n");
    while (pszLine)
@@ -96,7 +96,7 @@ do
       }
 
    // decrease debug output identation level
-   CPrfModifyIndent( -2);
+   TrcModifyIndent( -2);
 
    } while (FALSE);
 
@@ -214,7 +214,7 @@ static APIRET _getRouteEntries( ULONG ulInterface, BOOL fDeleteMatchingRoutes,
          ULONG          ulGatewayAddr;
          ULONG          ulDestAddr;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -285,7 +285,7 @@ do
       }
 
    // increase debug output identation level
-   CPrfModifyIndent( 1);
+   TrcModifyIndent( 1);
 
    // loop through all routes
    ulRouteCount = prtesSystem->hostcount + prtesSystem->netcount;
@@ -371,7 +371,7 @@ do
       }
 
    // decrease debug output identation level
-   CPrfModifyIndent( -1);
+   TrcModifyIndent( -1);
 
    if (rc != NO_ERROR)
       break;
@@ -394,7 +394,7 @@ if ((!pprtes) || (rc != NO_ERROR))
    if (prtesCopy)
       free( prtesCopy);
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -417,7 +417,7 @@ static APIRET _maintainInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
          ULONG          ulEntries;
          ULONG          ulRequiredSize;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -455,7 +455,7 @@ do
    } while (FALSE);
 
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 if (prtes) free( prtes);
 return rc;
 }
@@ -466,12 +466,12 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
 {
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 TcpDebugMsg( "interface: %u", ulInterface);
 rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
 // display current routes
 DUMPNETSTAT;
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -482,7 +482,7 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
 {
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 TcpDebugMsg( "interface: %u, delete: %u", ulInterface, fDelete);
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 if (fDelete)
@@ -491,7 +491,7 @@ if (fDelete)
    DUMPNETSTAT;
    }
 
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -506,7 +506,7 @@ APIRET TcpCfgSetInterfaceRoutes( PBYTE pbBuffer, ULONG ulEntries)
          ULONG          ulItem;
          PSOCKADDR_IN   psa_in;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -555,7 +555,7 @@ do
 CLOSESOCKET( usSocket);
 // display current routes
 DUMPNETSTAT;
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -565,11 +565,11 @@ APIRET TcpCfgDeleteDefaultRoute( VOID)
 {
          APIRET         rc = NO_ERROR;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 rc = _maintainInterfaceRoutes( TCPCFG_ROUTE_ANYINTERFACE, TRUE, NULL, NULL, NULL);
 // display current routes
 DUMPNETSTAT;
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -582,7 +582,7 @@ APIRET TcpCfgSetDefaultRoute( ULONG ulAddress)
          RTENTRY        rte;
          PSOCKADDR_IN   psa_in;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -614,7 +614,7 @@ CLOSESOCKET( usSocket);
 
 // display current routes
 DUMPNETSTAT;
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -626,7 +626,7 @@ BOOL TcpCfgIsDefaultRouteSet( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
          ULONG          ulDefaultGateway = 0;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -646,7 +646,7 @@ do
 
    } while (FALSE);
 
-CPRF_FUNCEXITBL;
+TRC_FUNCEXITBL;
 return fResult;
 }
 
@@ -658,7 +658,7 @@ APIRET TcpCfgQueryDefaultGateway( PSZ pszBuffer, ULONG ulBuflen)
          ULONG          ulDefaultGateway = 0;
          CHAR           szGateway[ 32];
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -690,7 +690,7 @@ do
 
 // display current routes
 DUMPNETSTAT;
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 

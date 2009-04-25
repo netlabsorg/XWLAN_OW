@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: dimtest.c,v 1.4 2005-10-23 22:00:42 cla Exp $
+* $Id: dimtest.c,v 1.5 2009-04-25 20:16:13 cla Exp $
 *
 * ===========================================================================
 *
@@ -31,6 +31,7 @@
 
 
 #include <project.h>
+#include <cprofile.h>
 #include <drvaccess.h>
 #include <bindings.h>
 
@@ -66,8 +67,10 @@ INT main( INT argc, CHAR *argv[])
 do
    {
 
-
    printf( "\n" __PROGNAME__ " DIM Test executable - " __PROJECT__ " " __YEARS__ "\n\n");
+
+   // initialize tracing
+   TrcInitialize( &CPrfCallbackQueryTraceActive);
 
    printf( "- initializing WLan driver access ... ");
    rc = WLanDriverAccessInitialize();

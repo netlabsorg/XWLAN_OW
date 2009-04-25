@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: common.h,v 1.10 2008-08-17 21:35:37 cla Exp $
+* $Id: common.h,v 1.11 2009-04-25 20:16:08 cla Exp $
 *
 * ===========================================================================
 *
@@ -28,6 +28,7 @@
 #include <common.rch>
 
 #include <project.h>
+#include <tracedefs.h>
 
 #include <bindings.h>
 #include <client.h>

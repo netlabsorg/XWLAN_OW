@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpcfg.ih,v 1.11 2008-08-17 21:35:41 cla Exp $
+* $Id: tcpcfg.ih,v 1.12 2009-04-25 20:16:11 cla Exp $
 *
 * ===========================================================================
 *
@@ -24,7 +24,9 @@
 #ifndef TCPCFG_IH
 #define TCPCFG_IH
 
-/* include other XLWAN library headers */
+/* select trace type for modules of this library */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_TCPIPCFG
 #include <trcapi.h>
 
 /* include project main definitions */

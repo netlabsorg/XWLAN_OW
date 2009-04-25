@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcphosts.c,v 1.3 2009-03-01 19:58:22 cla Exp $
+* $Id: tcphosts.c,v 1.4 2009-04-25 20:16:12 cla Exp $
 *
 * ===========================================================================
 *
@@ -60,7 +60,7 @@ APIRET TcpCfgAddHost( PSZ pszNewHostname, ULONG ulAddress)
          CHAR           chBefore;
          CHAR           chAfter;
 
-CPRF_FUNCENTER;
+TRC_FUNCENTER;
 
 do
    {
@@ -182,7 +182,7 @@ do
 // cleanup
 if (pszHostList) free( pszHostList);
 if (pszNewHostList) free( pszNewHostList);
-CPRF_FUNCEXITRC;
+TRC_FUNCEXITRC;
 return rc;
 }
 

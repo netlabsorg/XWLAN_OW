@@ -1,12 +1,12 @@
 /****************************** Module Header *******************************
 *
-* Module Name: drvaccess.h
+* Module Name: drvaccess.c
 *
 * Wireless LAN driver API library driver access module
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: drvaccess.c,v 1.17 2008-04-13 20:32:05 cla Exp $
+* $Id: drvaccess.c,v 1.18 2009-04-25 20:16:09 cla Exp $
 *
 * ===========================================================================
 *
@@ -20,6 +20,9 @@
 * License for more details.
 *
 ****************************************************************************/
+
+#define COMPILE_ENABLEVERBOSEOUTPUT 0
+#define COMIPLE_DISCARD_UNUSED_DIM 1
 
 #pragma strings(readonly)
 
@@ -36,25 +39,14 @@
 #include <wtk.h>
 
 #include <drvapi.h>
+#include <drvapi.ih>
+
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
 #include <trcapi.h>
+
 #include <dim.h>
-
-#define __MODULE__    "XWLAN.DRVAPI"
-
-#define COMIPLE_DISCARD_UNUSED_DIM 1
-#define COMIPLE_PRINTF_DIMCALLS    0
-
-#if COMIPLE_PRINTF_DIMCALLS && defined( DEBUG)
-#define DIMENTER        printf( __FUNCNAME__".%s: ->\n", pdim->szModuleBaseName)
-#define DIMENTERPARM(v) printf( __FUNCNAME__".%s: %u ->\n", pdim->szModuleBaseName, v)
-#define DIMEXIT         printf( __FUNCNAME__".%s: <-\n", pdim->szModuleBaseName)
-#define DIMEXITRC       printf( __FUNCNAME__".%s: <- rc=%u/0x%p\n", pdim->szModuleBaseName, rc, rc)
-#else
-#define DIMENTER
-#define DIMENTERPARM(v)
-#define DIMEXIT
-#define DIMEXITRC
-#endif
 
 // function pointer definitions
 /* DimIsDriverSupported      */ typedef BOOL   APIENTRY (FNIDS)   (PSZ pszDriverName);
@@ -143,7 +135,7 @@ WLanDecodeWepKey( pszBuffer, ulBuflen, pbKey, usEncType, usKeyType);
 
 // -----------------------------------
 
-static VOID _dumpConnectionData( PSZ pszFunction, APIRET rc, PSZ pszDriver,
+static VOID _dumpConnectionData( APIRET rc, PSZ pszDriver,
                                  PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
 {
          ULONG          i;
@@ -156,31 +148,25 @@ if (pcd)
    memset( szSSID, 0, sizeof( szSSID));
    strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
 
-   printf( "XWLAN:  ================= \n"
-           "XWLAN:  >>> %s rc %u\n"
-           "XWLAN:  driver: %s\n"
-           "XWLAN:  cd.usConnType %u \n"
-           "XWLAN:  cd.usCreateNetwork %u \n"
-           "XWLAN:  cd.auchNetworkName %s \n"
-           "XWLAN:  cd.usNameLength %u   \n",
-           (pszFunction) ? pszFunction : "",
-           rc,
-           (pszDriver) ? pszDriver : "",
-           pcd->usConnType,
-           pcd->usCreateNetwork,
-           szSSID,
-           pcd->usNameLength);
-
+   TrcMsgLine( TRC_MSGTYPE, "Connection Data");
+   TrcModifyIndent( 1);
+   TrcMsgLine( TRC_MSGTYPE, "rc: %u",                rc);
+   TrcMsgLine( TRC_MSGTYPE, "driver: %s",            (pszDriver) ? pszDriver : "");
+   TrcMsgLine( TRC_MSGTYPE, "cd.usConnType %u",      pcd->usConnType);
+   TrcMsgLine( TRC_MSGTYPE, "cd.usCreateNetwork %u", pcd->usCreateNetwork);
+   TrcMsgLine( TRC_MSGTYPE, "cd.auchNetworkName %s", szSSID);
+   TrcMsgLine( TRC_MSGTYPE, "cd.usNameLength %u",    pcd->usNameLength);
+   TrcModifyIndent( -1);
 
    if (ped)
       {
-      printf( "XWLAN:  ----------------- \n"
-              "XWLAN:  ed.usEncType %u          \n"
-              "XWLAN:  ed.usExcludeUnencrypted %u \n"
-              "XWLAN:  ed.usAuthType %u \n",
-              ped->usEncType,
-              ped->usExcludeUnencrypted,
-              ped->usAuthType);
+
+      TrcMsgLine( TRC_MSGTYPE, "Encryption Data");
+      TrcModifyIndent( 1);
+
+      TrcMsgLine( TRC_MSGTYPE, "ed.usEncType %u",            ped->usEncType);
+      TrcMsgLine( TRC_MSGTYPE, "ed.usExcludeUnencrypted %u", ped->usExcludeUnencrypted);
+      TrcMsgLine( TRC_MSGTYPE, "ed.usAuthType %u",           ped->usAuthType);
 
       switch (ped->usEncType)
          {
@@ -197,41 +183,29 @@ if (pcd)
                else
                   strcpy(  szKey[ i], "<not set>");
 
-            printf( "XWLAN:  ed.keydata.wep.usTransmitKey %u\n"
-                    "XWLAN:  ed.keydata.wep.auchKey 0 %s \n"
-                    "XWLAN:  ed.keydata.wep.auchKey 1 %s \n"
-                    "XWLAN:  ed.keydata.wep.auchKey 2 %s \n"
-                    "XWLAN:  ed.keydata.wep.auchKey 3 %s \n"
-                    "XWLAN:  ed.keydata.wep.auchKeyType 0 %u \n"
-                    "XWLAN:  ed.keydata.wep.auchKeyType 1 %u \n"
-                    "XWLAN:  ed.keydata.wep.auchKeyType 2 %u \n"
-                    "XWLAN:  ed.keydata.wep.auchKeyType 3 %u \n",
-                    ped->keydata.wep.usTransmitKey,
-                    szKey[ 0],
-                    szKey[ 1],
-                    szKey[ 2],
-                    szKey[ 3],
-                    ped->keydata.wep.auchKeyType [0],
-                    ped->keydata.wep.auchKeyType [1],
-                    ped->keydata.wep.auchKeyType [2],
-                    ped->keydata.wep.auchKeyType [3]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.usTransmitKey %u",  ped->keydata.wep.usTransmitKey);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKey 0 %s",      szKey[ 0]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKey 1 %s",      szKey[ 1]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKey 2 %s",      szKey[ 2]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKey 3 %s",      szKey[ 3]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKeyType 0 %u",  ped->keydata.wep.auchKeyType [0]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKeyType 1 %u",  ped->keydata.wep.auchKeyType [1]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKeyType 2 %u",  ped->keydata.wep.auchKeyType [2]);
+               TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKeyType 3 %u",  ped->keydata.wep.auchKeyType [3]);
                }
             break;
 
          case WLAN_ENC_WPA_PSK:
          case WLAN_ENC_WPA2_PSK:
-            printf( "XWLAN:  ed.keydata.wpa.szPsk %s\n",
-                    ped->keydata.wpa.szPsk);
+            TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wpa.szPsk **************");
             break;
 
          } // switch (ped->usEncType)
 
+      TrcModifyIndent( -1);
+
       } // if (ped)
 
-   printf( "XWLAN:  <<< %s rc %u\n"
-           "XWLAN:  ================= \n",
-           (pszFunction) ? pszFunction : "",
-           rc);
    }
 
 return;
@@ -390,6 +364,8 @@ APIRET WLanDriverAccessInitialize( VOID)
          HMODULE        ahmod[ MAX_MODULES];
          PHMODULE       phmod;
 
+         PSZ            pszUnloadReason;
+
          ULONG          ulDimTableSize;
          ULONG          ulDriverTableSize;
          ULONG          ulDriverCount = 0;
@@ -404,6 +380,7 @@ APIRET WLanDriverAccessInitialize( VOID)
          DRIVERREVDATA  drd;
          HFILE          hfileDriver;
 
+TRC_FUNCENTER;
 
 DosEnterCritSec();
 
@@ -420,6 +397,7 @@ do
    // load modules
    ulModuleCount = MAX_MODULES;
    rc = WtkLoadModules( (PFN)__FUNCTION__, ahmod, &ulModuleCount, "*.dim;xwlan\\*.dim");
+   TrcMsgLine( TRC_MSGTYPE, "%u: Loading Driver Modules, count %u", rc, ulModuleCount);
    if (rc != NO_ERROR)
       break;
 
@@ -438,8 +416,12 @@ do
    // ---------------------------------
 
    // load function pointers
+   TrcModifyIndent( 1);
    for (i = 0, phmod = ahmod, pdim = padim; i < ulModuleCount; i++, phmod++, pdim++)
       {
+      // init values
+      pszUnloadReason = "unknown";
+
       // store available data
       pdim->hmod = *phmod;
 
@@ -448,6 +430,8 @@ do
       strcpy( pdim->szModuleBaseName, WtkFilespec( szModule, WTK_FILESPEC_NAME));
       strcpy( strchr( pdim->szModuleBaseName, '.'), "");
       strlwr( pdim->szModuleBaseName);
+
+      TrcMsgLine( TRC_MSGTYPE, "Querying entry points for module: %s", pdim->szModuleBaseName);
 
       // load function pointers
       rc = NO_ERROR;
@@ -468,33 +452,52 @@ do
       rc += DosQueryProcAddr( *phmod, 0, "DimGetDriverMode",          (PFN*)&pdim->pfngdm);
       rc += DosQueryProcAddr( *phmod, 0, "DimSetDriverMode",          (PFN*)&pdim->pfnsdm);
 
+      if (rc)
+         pszUnloadReason = "one or more entry points not found";
+
       // verify version number
-      if (pdim->pfnvv)
+      if ((!rc) && (pdim->pfnvv))
+         {
          rc += pdim->pfnvv( DIM_MODULEVERSION);
+         if (rc)
+            pszUnloadReason = "one or more entry points not found";
+         }
 
       // get number of available drivers
       if (pdim->pfnqad)
 #if COMIPLE_DISCARD_UNUSED_DIM
+         {
          rc += pdim->pfnqad( NULL, &pdim->ulDriverCount);
+         if (!pdim->ulDriverCount)
+            pszUnloadReason = "no drivers available";
+         }
 #else
          pdim->pfnqad( NULL, &pdim->ulDriverCount);
 #endif
 
       // check module identifier - prevent from
       // loading same module twice
-      pdim->ulModuleId = pdim->pfnqmi();
-      for (pdimCheckId = padim; pdimCheckId < pdim; pdimCheckId++)
+      if (pdim->pfnqmi)
          {
-         if (pdim->ulModuleId == pdimCheckId->ulModuleId)
+         pdim->ulModuleId = pdim->pfnqmi();
+         for (pdimCheckId = padim; pdimCheckId < pdim; pdimCheckId++)
             {
-            rc = ERROR_DUPLICATE_NAME;
-            break;
+            if (pdim->ulModuleId == pdimCheckId->ulModuleId)
+               {
+               pszUnloadReason = "duplicate module";
+               rc = ERROR_DUPLICATE_NAME;
+               break;
+               }
             }
-         }
+         } // if (pdim->pfnqmi)
 
       // handle errors - remove module entry
       if (rc != NO_ERROR)
          {
+
+         TrcMsgLine( TRC_MSGTYPE, "Unloading module: %s, reason: %s",
+                     pdim->szModuleBaseName, pszUnloadReason);
+
          // free module
          DosFreeModule( pdim->hmod);
 
@@ -514,6 +517,8 @@ do
       ulDriverCount += pdim->ulDriverCount;
 
       } // for (i = 0, phmod = ahmod, pdim = padim; i < ulModuleCount; i++, phmod++, pdim++)
+
+   TrcModifyIndent( -1);
 
 #if COMIPLE_DISCARD_UNUSED_DIM
    // if no driver found, exit
@@ -541,9 +546,12 @@ do
    // ---------------------------------
 
    // determine driver info from all DIMs
+   TrcModifyIndent( 1);
    pdlGlobal->ulDriverCount = ulDriverCount;
    for (i = 0, pdim = padim, pdcGlobal = pdlGlobal->adc; i < ulModuleCount; i++, pdim++)
       {
+      TrcMsgLine( TRC_MSGTYPE, "Determine available drivers for module %s", pdim->szModuleBaseName);
+
       // allocate memory for the driver list of this DIM
       if (pdl) free( pdl);
       ulDriverTableSize = WLAN_DRIVERLIST_SIZE( pdim->ulDriverCount);
@@ -564,8 +572,12 @@ do
          }
 
       // copy module handle to all config entries
+      TrcModifyIndent( 1);
       for (j = 0, pdc = pdl->adc; j < pdl->ulDriverCount; j++, pdc++)
          {
+         TrcMsgLine( TRC_MSGTYPE, "%s - %s", pdc->szDriverName, pdc->szDriverTitle);
+
+         // save handle
          pdc->hmod = pdim->hmod;
 
          // determine encryption capabilities of this driver
@@ -579,11 +591,15 @@ do
 
          } // for (j = 0, pdc = pdl->adc; j < pdl->ulDriverCount; j++, pdc++)
 
+      TrcModifyIndent( -1);
+
       // copy over data to the global list
       memcpy( pdcGlobal, pdl->adc, pdl->ulDriverCount * sizeof( DRIVERCONFIG));
       pdcGlobal += pdim->ulDriverCount;
 
       } // for (i = 0, pdim = padim, pdcGlobal = pdlGlobal->adc; i < ulModuleCount; i++, pdim++)
+
+   TrcModifyIndent( -1);
 
    if (rc != NO_ERROR)
       break;
@@ -601,14 +617,20 @@ if (rc != NO_ERROR)
       // deallocate module handling
       WtkFreeModules( ahmod, ulModuleCount);
       ulModuleCount = 0;
+      ulDriverCount = 0;
       }
    if (padim)
       free( padim);
    }
 
+DosExitCritSec();
+
+// cleanup
 if (pdl) free( pdl);
 
-DosExitCritSec();
+TrcMsgLine( TRC_MSGTYPE, "Loaded %u Driver Modules, handling %u driver",
+            ulModuleCount, ulDriverCount);
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -620,6 +642,8 @@ APIRET WLanDriverAccessTerminate( VOID)
          APIRET         rc = NO_ERROR;
          ULONG          i;
          PDIM           pdim;
+
+TRC_FUNCENTER;
 
 DosEnterCritSec();
 
@@ -657,8 +681,9 @@ do
 
    } while (FALSE);
 
-// cleanup
 DosExitCritSec();
+
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -667,6 +692,9 @@ return rc;
 APIRET WLanQueryGlobalCapabilities( PULONG pulGlobalCapabilities)
 {
          APIRET         rc = NO_ERROR;
+
+TRC_FUNCENTER;
+
 do
    {
    if (!pulGlobalCapabilities)
@@ -679,6 +707,7 @@ do
    *pulGlobalCapabilities = ulGlobalCapabilities;
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -688,6 +717,8 @@ APIRET WLanQueryAvailableDrivers( PDRIVERLIST pdl, PULONG pulDriverCount)
 {
          APIRET         rc = NO_ERROR;
          ULONG          ulDriverTableSize;
+
+TRC_FUNCENTER;
 
 do
    {
@@ -728,6 +759,7 @@ do
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -738,6 +770,8 @@ APIRET WLanQueryDriverTitle( PSZ pszDriverName, PSZ pszBuffer, ULONG ulBuflen)
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
 
+TRC_FUNCENTER;
+
 do
    {
    // check parms
@@ -757,13 +791,11 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfnqdt( pszDriverName, pszBuffer, ulBuflen);
-   DIMEXITRC;
 
    } while (FALSE);
 
-// cleanup
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -772,11 +804,13 @@ return rc;
 HFILE WLanOpenDriver( PSZ pszDriverName)
 {
          APIRET         rc = NO_ERROR;
-         HFILE          hfile = WLAN_NODRIVER;
+         HFILE          hResult = WLAN_NODRIVER;
 
          ULONG          i;
          PDIM           pdim;
          PDRIVERCONFIG  pdc;
+
+TRC_FUNCENTER;
 
 do
    {
@@ -797,16 +831,14 @@ do
       }
 
    // execute call from module
-   DIMENTER;
-   hfile = pdim->pfnod( pszDriverName);
-   DIMEXITRC;
+   hResult = pdim->pfnod( pszDriverName);
 
    // store driver handle
-   if (hfile != WLAN_NODRIVER)
+   if (hResult != WLAN_NODRIVER)
       {
-      if (!_storeDriverHandle( hfile, pszDriverName))
+      if (!_storeDriverHandle( hResult, pszDriverName))
          {
-         WLanCloseDriver( hfile);
+         WLanCloseDriver( hResult);
          rc = ERROR_INVALID_FUNCTION;
          break;
          }
@@ -814,7 +846,8 @@ do
 
    } while (FALSE);
 
-return hfile;
+TRC_FUNCEXITHNDL;
+return hResult;
 }
 
 // --------------------------------------------------------------------------
@@ -823,6 +856,9 @@ APIRET WLanGetDriverInfo( HFILE hfileDriver, PDRIVERREVDATA pdrd)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -834,12 +870,11 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfngdi( hfileDriver, pdrd);
-   DIMEXITRC;
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -849,6 +884,11 @@ APIRET WLanGetSSIDInfo( HFILE hfileDriver, PSSIDDATA psd)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCENTER;
+#endif
+
 do
    {
    // get module info
@@ -860,12 +900,13 @@ do
       }
 
    // execute call from module
-   // DIMENTER;
    rc = pdim->pfngssidi( hfileDriver, psd);
-   // DIMEXITRC;
 
    } while (FALSE);
 
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCEXITRC;
+#endif
 return rc;
 }
 
@@ -875,6 +916,11 @@ APIRET WLanGetSNRInfo( HFILE hfileDriver, PSIGNALDATA psd)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCENTER;
+#endif
+
 do
    {
    // get module info
@@ -886,12 +932,13 @@ do
       }
 
    // execute call from module
-   // DIMENTER;
    rc = pdim->pfngsnri( hfileDriver, psd);
-   // DIMEXITRC;
 
    } while (FALSE);
 
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCEXITRC;
+#endif
 return rc;
 }
 
@@ -902,6 +949,8 @@ APIRET WLanSetupConnection( HFILE hfileDriver, PCONNECTIONDATA pcd, PENCRYPTIOND
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
 
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -913,16 +962,15 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfnsc( hfileDriver, pcd, ped);
-   DIMEXITRC;
 
    // check if we need debug output
-   if (TrcIsMsgTraceActive( TRCMSG_CONNECTIONDATA))
-      _dumpConnectionData( __FUNCTION__, rc, pdim->szModuleBaseName, pcd, ped);
+   if (TrcIsMsgTraceActive( TRC_MSGTYPE))
+      _dumpConnectionData( rc, pdim->szModuleBaseName, pcd, ped);
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -932,6 +980,9 @@ APIRET WLanEnableRadio( HFILE hfileDriver, BOOL fEnable)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -943,12 +994,11 @@ do
       }
 
    // execute call from module
-   DIMENTERPARM( fEnable);
    rc = pdim->pfner( hfileDriver, fEnable);
-   DIMEXITRC;
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -958,6 +1008,9 @@ APIRET APIENTRY WLanQueryIpInterface( HFILE hfileDriver, PULONG pulInterface)
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -969,12 +1022,11 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfnqii( hfileDriver, pulInterface);
-   DIMEXITRC;
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -985,6 +1037,9 @@ APIRET APIENTRY WLanCloseDriver( HFILE hfileDriver)
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
          PDRIVERCONFIG  pdc;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -996,9 +1051,7 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfncd( hfileDriver);
-   DIMEXITRC;
 
    // get config to delete stored handle
    pdc = _getConfigFromDriverHandle( hfileDriver);
@@ -1012,7 +1065,7 @@ do
 
    } while (FALSE);
 
-// cleanup
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -1023,6 +1076,9 @@ APIRET APIENTRY WLanScan(HFILE hfileDriver, PSCANINFOLIST psil, PULONG pulInfoCo
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
          PDRIVERCONFIG  pdc;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -1034,13 +1090,11 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfns( hfileDriver, psil, pulInfoCount);
-   DIMEXITRC;
 
    } while (FALSE);
 
-// cleanup
+TRC_FUNCEXITRC;
 return rc;
 }
 
@@ -1050,6 +1104,11 @@ APIRET APIENTRY WLanGetDriverMode(  HFILE hfileDriver, ULONG ulMode, PULONG pulV
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCENTER;
+#endif
+
 do
    {
    // get module info
@@ -1061,11 +1120,13 @@ do
       }
 
    // execute call from module
-   // DIMENTER;
    rc = pdim->pfngdm( hfileDriver, ulMode, pulValue);
-   // DIMEXITRC;
 
    } while (FALSE);
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCEXITRC;
+#endif
 
 return rc;
 }
@@ -1076,6 +1137,9 @@ APIRET APIENTRY WLanSetDriverMode(  HFILE hfileDriver, ULONG ulMode, ULONG ulVal
 {
          APIRET         rc = NO_ERROR;
          PDIM           pdim;
+
+TRC_FUNCENTER;
+
 do
    {
    // get module info
@@ -1087,12 +1151,11 @@ do
       }
 
    // execute call from module
-   DIMENTER;
    rc = pdim->pfnsdm( hfileDriver, ulMode, ulValue);
-   DIMEXITRC;
 
    } while (FALSE);
 
+TRC_FUNCEXITRC;
 return rc;
 }
 
