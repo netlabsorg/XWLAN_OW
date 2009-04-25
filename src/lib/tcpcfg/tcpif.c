@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.11 2009-04-25 20:16:12 cla Exp $
+* $Id: tcpif.c,v 1.12 2009-04-25 21:57:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -140,7 +140,7 @@ do
          break;
 
       case TCPCFG_IF_ITEM_FLAGS:
-         ulItem = (ULONG) ifreq.ifr_flags;
+         ulItem = (ULONG) ifreq.ifr_flags & 0xFFFF;
          break;
 
       case TCPCFG_IF_ITEM_METRIC:
@@ -509,6 +509,56 @@ do
 
    // interface is available
    fResult = (strcmp( szLabel, "0.0.0.0") > 0);
+
+   } while (FALSE);
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCEXITBL;
+#endif
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
+BOOL TcpCfgIsIpInterfaceWaitingForDHCPConfig( ULONG ulInterface)
+{
+
+         BOOL           fResult = FALSE;
+         APIRET         rc = NO_ERROR;
+         CHAR           szLabel[ 32];
+         ULONG          ulFlags;
+
+#if COMPILE_ENABLEVERBOSEOUTPUT
+TRC_FUNCENTER;
+#endif
+
+do
+   {
+   // check parms
+   if (ulInterface > 9)
+      break;
+
+   // if LLA address is set, take interface as not being configured
+   if (TcpCfgIsLLAAddressSet( ulInterface))
+      break;
+
+   // get label
+   strcpy( szLabel, TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS));
+   if (!strlen( szLabel))
+      {
+      printf( "----->>> no label for lan%u\n", ulInterface);
+      break;
+      }
+
+   // get flags
+   ulFlags = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS);
+
+   // interface is waiting
+   fResult = ((strcmp( szLabel, "0.0.0.0") == 0) &&
+              (ulFlags == TCPCFG_IFFLAGS_UPRUNNING));
+   printf( "----->>> label for lan%u is %s, flags 0x%08x, waiting: %u\n",
+            ulInterface, szLabel, ulFlags, fResult);
 
    } while (FALSE);
 

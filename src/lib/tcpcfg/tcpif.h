@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.h,v 1.1 2008-03-31 22:47:02 cla Exp $
+* $Id: tcpif.h,v 1.2 2009-04-25 21:57:51 cla Exp $
 *
 * ===========================================================================
 *
@@ -58,6 +58,7 @@ BOOL TcpCfgSetLLAAddress( ULONG ulInterface);
 
 BOOL TcpCfgIsIpInterfaceAvailable( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceConfigured( ULONG ulInterface);
+BOOL TcpCfgIsIpInterfaceWaitingForDHCPConfig( ULONG ulInterface);
 BOOL TcpCfgIsIpInterfaceUp( ULONG ulInterface);
 
 VOID TcpCfgTriggerWanConnection( VOID);
