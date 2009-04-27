@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.12 2009-04-25 21:57:51 cla Exp $
+* $Id: tcpif.c,v 1.13 2009-04-27 21:58:42 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,6 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_ENABLEVERBOSEOUTPUT 0
+#define COMPILE_IFCONFIGWITHEXE     1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -59,11 +60,19 @@
          IFF_BROADCAST)                        /* 0x0002 */ \
 
 // Flags for interfaces being configured with ifconfig
+
 // flags==8843<UP,BROADCAST,RUNNING,MULTICAST,LOOPBRD>
 #define TCPCFG_IFFLAGS_UPRUNNING               /* 0x8843 */ \
         (IFF_LOOPBRD |                         /* 0x8000 */ \
          IFF_MULTICAST |                       /* 0x0800 */ \
          IFF_RUNNING |                         /* 0x0040 */ \
+         IFF_BROADCAST | IFF_UP)               /* 0x0003 */ \
+
+// flags==B863<UP,BROADCAST,RUNNING,NOTRAILERS,MULTICAST,LOOPBRD,SNAP,BRIDGE>
+#define TCPCFG_IFFLAGS_UPRUNNING_2             /* 0xb863 */ \
+        (IFF_BRIDGE | IFF_SNAP | IFF_LOOPBRD | /* 0xb000 */ \
+         IFF_MULTICAST |                       /* 0x0800 */ \
+         IFF_RUNNING | IFF_NOTRAILERS |        /* 0x0060 */ \
          IFF_BROADCAST | IFF_UP)               /* 0x0003 */ \
 
 // --------------------------------------------------------------------------
@@ -262,10 +271,33 @@ APIRET TcpCfgSetInterface( ULONG ulInterface, ULONG ulAddress,
 {
          APIRET         rc = NO_ERROR;
 
+#if COMPILE_IFCONFIGWITHEXE
+         CHAR           szCommand[ 2 * CCHMAXPATH];
+         CHAR           szAddress[ 32];
+         CHAR           szNetmask[ 32];
+#else
+         ULONG          ulBroadcast;
+         ULONG          ulDestination;
+#endif
+
 TRC_FUNCENTER;
 
 do
    {
+#if COMPILE_IFCONFIGWITHEXE
+   strcpy( szAddress, TcpCfgGetItemLabel( ulAddress));
+   strcpy( szNetmask, TcpCfgGetItemLabel( ulNetmask));
+   sprintf( szCommand,
+            "ifconfig lan%u %s netmask %s metric %u mtu %u",
+            ulInterface,
+            szAddress,
+            szNetmask,
+            ulMetric,
+            ulMtu);
+   printf( " -->> %s\n", szCommand);
+   rc = system( szCommand);
+   TcpDebugMsg( "%3u: execute command: %s", rc, szCommand);
+#else
    // perform configuration
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_ADDRESS , ulAddress);
    if (rc != NO_ERROR)
@@ -274,6 +306,10 @@ do
    if (rc != NO_ERROR)
       break;
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_METRIC, ulMetric);
+   if (rc != NO_ERROR)
+      break;
+   ulBroadcast = ulAddress | ~ulNetmask;
+   rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_BCADDRESS, ulBroadcast);
    if (rc != NO_ERROR)
       break;
 
@@ -288,6 +324,15 @@ do
    rc = TcpCfgSetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_MTU, ulMtu);
    if (rc != NO_ERROR)
       break;
+
+// don't use - slows down the configuration of unconfigured interfaces
+// // set network route to interface
+// ulDestination = ulAddress | ulNetmask;
+// rc = TcpCfgSetRoute( ulAddress, ulDestination);
+// if (rc != NO_ERROR)
+//    break;
+
+#endif
 
    } while (FALSE);
 
@@ -546,19 +591,18 @@ do
    // get label
    strcpy( szLabel, TcpCfgGetInterfaceConfigItemLabel( ulInterface, TCPCFG_IF_ITEM_ADDRESS));
    if (!strlen( szLabel))
-      {
-      printf( "----->>> no label for lan%u\n", ulInterface);
       break;
-      }
 
    // get flags
    ulFlags = TcpCfgGetInterfaceConfigItem( ulInterface, TCPCFG_IF_ITEM_FLAGS);
 
    // interface is waiting
-   fResult = ((strcmp( szLabel, "0.0.0.0") == 0) &&
-              (ulFlags == TCPCFG_IFFLAGS_UPRUNNING));
-   printf( "----->>> label for lan%u is %s, flags 0x%08x, waiting: %u\n",
-            ulInterface, szLabel, ulFlags, fResult);
+   if (strcmp( szLabel, "0.0.0.0") == 0)
+      {
+      if ((ulFlags == TCPCFG_IFFLAGS_UPRUNNING) ||
+          (ulFlags == TCPCFG_IFFLAGS_UPRUNNING_2))
+         fResult = TRUE;
+      }
 
    } while (FALSE);
 
