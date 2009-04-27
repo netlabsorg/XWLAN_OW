@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.13 2009-04-27 21:58:42 cla Exp $
+* $Id: tcpif.c,v 1.14 2009-04-27 22:02:21 cla Exp $
 *
 * ===========================================================================
 *
@@ -294,7 +294,6 @@ do
             szNetmask,
             ulMetric,
             ulMtu);
-   printf( " -->> %s\n", szCommand);
    rc = system( szCommand);
    TcpDebugMsg( "%3u: execute command: %s", rc, szCommand);
 #else
