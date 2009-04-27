@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.21 2009-04-25 20:16:12 cla Exp $
+* $Id: tcproute.c,v 1.22 2009-04-27 21:58:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -22,7 +22,8 @@
 ****************************************************************************/
 
 #define COMPILE_DEBUG_DISPLAYNETSTAT 0
-#define COMILE_DELETEROUTEWITHEXE    1
+#define COMPILE_DELETEROUTEWITHEXE   1
+#define COMPILE_ADDROUTEWITHEXE      1
 
 #define INCL_DOS
 #define INCL_ERRORS
@@ -145,43 +146,93 @@ return;
 
 // --------------------------------------------------------------------------
 
-#if COMILE_DELETEROUTEWITHEXE
+#define ROUTE_ADD    0
+#define ROUTE_DELETE 1
 
-static VOID _deleteRouteEntry( PRTENTRY prte)
+static APIRET _exeMaintainRouteEntry( PRTENTRY prte, ULONG uAction)
 {
+         APIRET         rc = NO_ERROR;
          PSZ            pszInterface;
          ULONG          ulItem;
          PSOCKADDR_IN   psa_in;
          CHAR           szDest[ 32];
          CHAR           szGateway[ 32];
          CHAR           szCommand[ 2 * CCHMAXPATH];
+
+         PSZ            pszRouteType = "host";
+         PSZ            pszHostPart;
+         PSZ            pszAction = "";
 do
    {
    // check parm
    if (!prte)
       break;
 
+   // determine action
+   switch (uAction)
+      {
+      case ROUTE_ADD:    pszAction = "add";    break;
+      case ROUTE_DELETE: pszAction = "delete"; break;
+      }
 
+   // determine destination
    psa_in = (PSOCKADDR_IN) &prte->rt_dst;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szDest, TcpCfgGetItemLabel( ulItem));
    if (!ulItem)
+      {
       strcpy( szDest, "default");
+      pszRouteType = "";
+      }
+
+   // determine if network route
+   pszHostPart = strrchr( szDest, '.');
+   while (pszHostPart)
+      {
+      if (!strcmp( pszHostPart, ".0"))
+         {
+         *pszHostPart = 0;
+         pszHostPart = strrchr( szDest, '.');
+         pszRouteType = "net";
+         }
+      else
+         break;
+      }
 
    psa_in = (PSOCKADDR_IN) &prte->rt_gateway;
    ulItem = psa_in->sin_addr.s_addr;
    strcpy( szGateway, TcpCfgGetItemLabel( ulItem));
 
-   sprintf( szCommand, "route delete %s %s", szDest, szGateway);
-
-   system( szCommand);
+   sprintf( szCommand,
+            "route %s %s %s %s",
+            pszAction,
+            pszRouteType,
+            szDest,
+            szGateway);
+   // printf( " -->> %s\n", szCommand);
+   rc = system( szCommand);
+   TcpDebugMsg( "%3u: execute command: %s", rc, szCommand);
 
    } while (FALSE);
 
-return;
+return rc;
 }
 
+#if COMPILE_ADDROUTEWITHEXE
+static APIRET _exeAddRouteEntry( PRTENTRY prte)
+{
+return _exeMaintainRouteEntry( prte, ROUTE_ADD);
+}
 #endif
+
+
+#if COMPILE_DELETEROUTEWITHEXE
+static APIRET _exeDeleteRouteEntry( PRTENTRY prte)
+{
+return _exeMaintainRouteEntry( prte, ROUTE_DELETE);
+}
+#endif
+
 
 // --------------------------------------------------------------------------
 
@@ -348,8 +399,8 @@ do
       // if requested, delete route
       if (fDeleteMatchingRoutes)
          {
-#if COMILE_DELETEROUTEWITHEXE
-         _deleteRouteEntry( prte);
+#if COMPILE_DELETEROUTEWITHEXE
+         rc = _exeDeleteRouteEntry( prte);
          _dumpRouteEntry( prte, "delete (EXE)", TRUE);
 #else
          rc = ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
@@ -575,7 +626,7 @@ return rc;
 
 // --------------------------------------------------------------------------
 
-APIRET TcpCfgSetDefaultRoute( ULONG ulAddress)
+APIRET TcpCfgSetRoute( ULONG ulGateway, ULONG ulDestination)
 {
          APIRET         rc = NO_ERROR;
          USHORT         usSocket = 0;
@@ -595,14 +646,20 @@ do
    memset( &rte, 0, sizeof( rte));
    rte.rt_flags = RTF_UP | RTF_GATEWAY | RTF_STATIC;
    psa_in = (PSOCKADDR_IN) &rte.rt_gateway;
-   psa_in->sin_addr.s_addr = ulAddress;
+   psa_in->sin_addr.s_addr = ulGateway;
+   psa_in = (PSOCKADDR_IN) &rte.rt_dst;
+   psa_in->sin_addr.s_addr = ulDestination;
 
+#if COMPILE_ADDROUTEWITHEXE
+   rc = _exeAddRouteEntry( &rte);
+#else
    rc = ioctl( usSocket, SIOCADDRT, (PSZ)&rte, sizeof( rte));
    if (rc != 0)
       {
       rc = SOCKETERROR();
       break;
       }
+#endif
 
    if (rc != NO_ERROR)
       break;
@@ -614,6 +671,18 @@ CLOSESOCKET( usSocket);
 
 // display current routes
 DUMPNETSTAT;
+TRC_FUNCEXITRC;
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET TcpCfgSetDefaultRoute( ULONG ulGateway)
+{
+         APIRET         rc = NO_ERROR;
+
+TRC_FUNCENTER;
+rc = TcpCfgSetRoute( ulGateway, 0);
 TRC_FUNCEXITRC;
 return rc;
 }
