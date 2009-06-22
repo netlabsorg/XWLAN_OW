@@ -7,7 +7,7 @@
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: setdef.cmd,v 1.38 2009-04-27 22:10:29 cla Exp $
+: $Id: setdef.cmd,v 1.39 2009-06-22 20:19:55 cla Exp $
 :
 : ===========================================================================
 :
@@ -56,6 +56,7 @@
 : NETLABS:3.10.028 - 20080126 V3.10      V3.10 GA release
 : NETLABS:3.10.029 - 20080417 V3.11b     V3.11b1 for Matthias Schirbock
 : NETLABS:3.10.030 - 20090427 V3.11b3    V3.11b1 for Stefan Schmol, Jan Lauer
+: NETLABS:3.10.031 - 20090427 V3.10.1    V3.11b3 fÅr eCS2.0 rc7
 
- checkdef.cmd NETLABS:3.10.030 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:3.10.031 S %TOOLENV_PRJDIR%\work\src
 
