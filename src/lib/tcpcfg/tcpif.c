@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcpif.c,v 1.14 2009-04-27 22:02:21 cla Exp $
+* $Id: tcpif.c,v 1.15 2009-06-22 20:17:25 cla Exp $
 *
 * ===========================================================================
 *
@@ -285,6 +285,8 @@ TRC_FUNCENTER;
 do
    {
 #if COMPILE_IFCONFIGWITHEXE
+   if (!ulMtu)
+      ulMtu = 1500;
    strcpy( szAddress, TcpCfgGetItemLabel( ulAddress));
    strcpy( szNetmask, TcpCfgGetItemLabel( ulNetmask));
    sprintf( szCommand,
