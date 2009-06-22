@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.7 2009-04-25 20:16:13 cla Exp $
+* $Id: llaecs.c,v 1.8 2009-06-22 20:15:17 cla Exp $
 *
 * ===========================================================================
 *
@@ -34,15 +34,82 @@
 #include <tcpcfg.h>
 #include <cprofile.h>
 
+#define INCL_WTK
+#include <wtk.h>
+
+
+#define EXENAME_DHCP_CLIENT  "DHCPCD.EXE"
+#define SEM_DHCPCD_COM       "\\SEM32\\DHCPCOM"
+
 static   PSZ            pszHelpText =
 
               "\n" __PROGNAME__ " " __VERSION__ " - " __AUTHOR__ " " __YEARS__ "\n\n"
-              " Syntax: llaecs [/Set|/Reset] [/Quiet] [?/|/Help]\n"
+              " Syntax: llaecs [/Set|/Reset [/Wait[:n]]] [/Quiet] [?/|/Help]\n"
               "\n"
-              "  /S[et]     - configure unconfigured lan interfaces to a LLA address\n"
-              "  /R[eset]   - delete lan interfaces which have a LLA address configured\n"
-              "  /Q[uiet]   - suppress output\n"
-              "  /?|/H[elp] - display this help\n";
+              "  /S[et]       - configure unconfigured lan interfaces to a LLA address\n"
+              "  /R[eset]     - delete lan interfaces which have a LLA address configured\n"
+              "  /Q[uiet]     - suppress output\n"
+              "  /W[ait][:n]] - wait for DHCPCD before configuration, wait max. n secs. \n"
+              "                 Default: indefinite wait\n"
+              "  /?|/H[elp]   - display this help\n";
+
+// --------------------------------------------------------------------------
+
+static APIRET _waitForClientDeamon( ULONG ulMaxWait)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fClientDeamonReady = FALSE;
+
+         HPROCSTAT      hp = NULLHANDLE;
+         PROCESSINFO    pi;
+         HMTX           hmtx = NULLHANDLE;
+
+do
+   {
+
+   // initialize
+   rc = WtkInitializeProcessStatus( &hp, 0);
+   if (rc != NO_ERROR)
+      break;
+
+   // execute verification steps
+   do
+      {
+      // check for the executable
+      rc = WtkQueryProcess( hp, EXENAME_DHCP_CLIENT, 0, &pi);
+      if (rc != NO_ERROR)
+         break;
+
+      // check for the mutex semaphore securing
+      // access to the message memory
+      rc = DosOpenMutexSem( SEM_DHCPCD_COM, &hmtx);
+      if (rc != NO_ERROR)
+         break;
+
+      // everything ready
+      fClientDeamonReady = TRUE;
+
+      } while (FALSE);
+
+   // exit if client ready
+   if (fClientDeamonReady)
+      break;
+
+   // if wait time over, quit
+   if (!ulMaxWait)
+      break;
+   ulMaxWait--;
+
+   // sleep a sec
+   DosSleep( 1000);
+
+   } while (TRUE);
+
+// cleanup
+if (hp) WtkTerminateProcessStatus( hp);
+if (hmtx) DosCloseMutexSem( hmtx);
+return rc;
+}
 
 // --------------------------------------------------------------------------
 
@@ -55,14 +122,20 @@ INT main( INT argc, CHAR *argv[])
          PSZ            pszAction = NULL;
 
          PSZ           *ppszParm;
+         PSZ            pszValue;
+         PSZ            pszInvalid;
+
 static   PSZ            pszParmSet            = "/SET";
 static   PSZ            pszParmReset          = "/RESET";
 static   PSZ            pszParmQuiet          = "/QUIET";
+static   PSZ            pszParmWait           = "/WAIT";
 static   PSZ            pszParmHelp1          = "/HELP";
 static   PSZ            pszParmHelp2          = "/?";
          BOOL           fSet                  = FALSE;
          BOOL           fReset                = FALSE;
          BOOL           fQuiet                = FALSE;
+         BOOL           fWait                 = FALSE;
+         ULONG          ulMaxWait             = -1;
          BOOL           fHelp                 = FALSE;
          PSZ            pszMsg = NULL;
          PSZ            pszProfileName = NULL;
@@ -79,6 +152,15 @@ do
       // skip other parms
       if (**ppszParm != '/')
          continue;
+
+      pszValue = strchr( *ppszParm, ':');
+      if (pszValue)
+         {
+         *pszValue++ = 0;
+         }
+      else
+         pszValue = "";
+
 
       strupr( *ppszParm);
 
@@ -98,6 +180,20 @@ do
          }
       else if (strstr( pszParmQuiet, *ppszParm) == pszParmQuiet)
          fQuiet = TRUE;
+      else if (strstr( pszParmWait, *ppszParm) == pszParmWait)
+         {
+         fWait = TRUE;
+         if (*pszValue)
+            {
+            ulMaxWait = strtol( pszValue, &pszInvalid, 0);
+            if (*pszInvalid != 0)
+               {
+               printf( "error: invalid value specified for parameter %s: %s\n", pszParmWait, pszValue);
+               rc = ERROR_INVALID_PARAMETER;
+               break;
+               }
+            }
+         }
       else
          {
          printf( "error: invalid parameter specified: %s\n", *ppszParm);
@@ -132,6 +228,12 @@ do
 
    if ((fSet) || (fReset))
       {
+      if (fWait)
+         {
+         printf( "Wait for DHCP client deamon\n\n");
+         rc = _waitForClientDeamon( ulMaxWait);
+         }
+
       printf( "%s:\n", pszAction);
       for (i = 0; i < 10; i++)
          {
