@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcproute.c,v 1.22 2009-04-27 21:58:56 cla Exp $
+* $Id: tcproute.c,v 1.23 2009-06-22 20:18:29 cla Exp $
 *
 * ===========================================================================
 *
@@ -401,7 +401,6 @@ do
          {
 #if COMPILE_DELETEROUTEWITHEXE
          rc = _exeDeleteRouteEntry( prte);
-         _dumpRouteEntry( prte, "delete (EXE)", TRUE);
 #else
          rc = ioctl( usSocket, SIOCDELRT, (PSZ)prte, sizeof( RTENTRY));
          _dumpRouteEntry( prte, "delete", TRUE);
