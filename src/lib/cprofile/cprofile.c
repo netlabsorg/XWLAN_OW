@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: cprofile.c,v 1.3 2009-04-25 20:16:08 cla Exp $
+* $Id: cprofile.c,v 1.4 2009-06-27 10:09:50 cla Exp $
 *
 * ===========================================================================
 *
@@ -45,8 +45,26 @@ BOOL CPrfCallbackQueryTraceActive( ULONG ulMsgType)
          BOOL    fResult = FALSE;
          PSZ     pszKey = NULL;
 
+         APIRET  rc = NO_ERROR;
+         HMODULE hmodule = NULLHANDLE;
+static   BOOL    fInitialized = FALSE;
+static   BOOL    fPmshellActive = FALSE;
+
 do
    {
+
+   // for vio programs executed in non-PMSHELL enrvironment:
+   // don't call the Prf API, otherwise it will hang
+   // to check for active PM, seek for PM Controls Support
+   if (!fInitialized)
+      {
+      rc = DosQueryModuleHandle( "PMCTLS", &hmodule);
+      fPmshellActive = (rc == NO_ERROR);
+      fInitialized = TRUE;
+      }
+   if (!fPmshellActive)
+      break;
+
    // select application specific key
    switch (ulMsgType)
       {
