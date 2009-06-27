@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.8 2009-06-22 20:15:17 cla Exp $
+* $Id: llaecs.c,v 1.9 2009-06-27 10:10:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -230,7 +230,8 @@ do
       {
       if (fWait)
          {
-         printf( "Wait for DHCP client deamon\n\n");
+         if (!fQuiet)
+            printf( "Wait for DHCP client deamon\n\n");
          rc = _waitForClientDeamon( ulMaxWait);
          }
 
