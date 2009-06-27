@@ -6,7 +6,7 @@
 #
 # Copyright (c) WLan Project 2003
 #
-# $Id: config_llaecs.in,v 1.5 2009-06-22 20:15:17 cla Exp $
+# $Id: config_llaecs.in,v 1.6 2009-06-27 10:11:30 cla Exp $
 #
 # ===========================================================================
 #
@@ -24,11 +24,11 @@
 # --- version information
 VERSION_MAJOR=1
 VERSION_MINOR=01
-VERSIONLIT=V1.01
+VERSIONLIT=V1.02
 REVISION=0
-BUILD=1001
+BUILD=1002
 PATCH=0
-YEARS=2007-2008
+YEARS=2007-2009
 VENDOR=NETLABS
 
 # --- other program related definitions
