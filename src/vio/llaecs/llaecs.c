@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.9 2009-06-27 10:10:55 cla Exp $
+* $Id: llaecs.c,v 1.10 2009-06-27 10:32:46 cla Exp $
 *
 * ===========================================================================
 *
@@ -88,6 +88,9 @@ do
 
       // everything ready
       fClientDeamonReady = TRUE;
+
+      // give up some more time to be sure
+      DosSleep( 300);
 
       } while (FALSE);
 
