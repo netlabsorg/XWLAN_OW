@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.10 2009-06-27 10:32:46 cla Exp $
+* $Id: llaecs.c,v 1.11 2009-07-02 00:01:48 cla Exp $
 *
 * ===========================================================================
 *
@@ -55,10 +55,10 @@ static   PSZ            pszHelpText =
 
 // --------------------------------------------------------------------------
 
-static APIRET _waitForClientDeamon( ULONG ulMaxWait)
+static BOOL _isClientDeamonReady( PULONG pulMaxWait)
 {
-         APIRET         rc = NO_ERROR;
          BOOL           fClientDeamonReady = FALSE;
+         APIRET         rc = NO_ERROR;
 
          HPROCSTAT      hp = NULLHANDLE;
          PROCESSINFO    pi;
@@ -99,9 +99,50 @@ do
       break;
 
    // if wait time over, quit
-   if (!ulMaxWait)
+   if (!*pulMaxWait)
       break;
-   ulMaxWait--;
+   (*pulMaxWait)--;
+
+   // sleep a sec
+   DosSleep( 1000);
+
+   } while (TRUE);
+
+// on error, don't block anylonger
+if (rc)
+   fClientDeamonReady = TRUE;
+
+// cleanup
+if (hp) WtkTerminateProcessStatus( hp);
+if (hmtx) DosCloseMutexSem( hmtx);
+return fClientDeamonReady;
+}
+
+// --------------------------------------------------------------------------
+
+static BOOL _areDHCPRequestsOpen( PULONG pulMaxWait)
+{
+         APIRET         rc = NO_ERROR;
+         BOOL           fDHCPRequestsOpen = FALSE;
+         ULONG          i;
+
+do
+   {
+   // check for open DHCP leases
+   fDHCPRequestsOpen = FALSE;
+   for (i = 0; i < 10; i++)
+      {
+      if (TcpCfgIsIpInterfaceWaitingForDHCPConfig( i))
+         fDHCPRequestsOpen = TRUE;
+      } // for (i = 0; i < 10; i++)
+
+   if (!fDHCPRequestsOpen)
+      break;
+
+   // if wait time over, quit
+   if (!*pulMaxWait)
+      break;
+   (*pulMaxWait)--;
 
    // sleep a sec
    DosSleep( 1000);
@@ -109,9 +150,7 @@ do
    } while (TRUE);
 
 // cleanup
-if (hp) WtkTerminateProcessStatus( hp);
-if (hmtx) DosCloseMutexSem( hmtx);
-return rc;
+return fDHCPRequestsOpen;
 }
 
 // --------------------------------------------------------------------------
@@ -123,6 +162,7 @@ INT main( INT argc, CHAR *argv[])
          BOOL           fAddressChanged;
          CHAR           szIpLabel[ 32];
          PSZ            pszAction = NULL;
+         ULONG          ulWait;
 
          PSZ           *ppszParm;
          PSZ            pszValue;
@@ -233,9 +273,22 @@ do
       {
       if (fWait)
          {
+         ulWait = ulMaxWait;
          if (!fQuiet)
-            printf( "Wait for DHCP client deamon\n\n");
-         rc = _waitForClientDeamon( ulMaxWait);
+            printf( "Waiting for DHCP client deamon\n");
+
+         if (_isClientDeamonReady( &ulWait))
+            {
+            if (!fQuiet)
+               {
+               printf( "Waiting for open DHCP responses\n");
+               _areDHCPRequestsOpen( &ulWait);
+               }
+            }
+         if (!ulWait)
+            printf( "Maximum Wait time of %u secs exceeded.\n", ulMaxWait);
+         if (!fQuiet)
+            printf( "\n");
          }
 
       printf( "%s:\n", pszAction);
