@@ -4,7 +4,7 @@
  *      Syntax: touchrel dirname|filename
  *
  *    This program calls GNU touch to set the timestamp of the files specified,
- *    or all files  below  the specified directory (tree). 
+ *    or all files  below  the specified directory (tree).
  *    The timestamp of the last full hour or last half hour is used.
  */
 /* The first comment is used as online help text */
@@ -75,7 +75,7 @@ TouchFiles: PROCEDURE
        DO
           /* explicitely call touch.exe to avoid 4os2 internal command */
           Command = 'call touch.exe -t' TimeStamp FileList;
-          '' Command 
+          '' Command
           FileList = '';
        END
     END;
@@ -87,6 +87,7 @@ TouchFiles: PROCEDURE
 GetTimeStamp: PROCEDURE
 
  /* check timestamp */
+ TimeStamp = '';
  PARSE VALUE DATE('S')  WITH Year +4 MonthDay;
  PARSE VALUE TIME( 'N') WITH Hours':'Mins':'Secs;
  Hours = RIGHT( Hours, 2, '0');
@@ -98,9 +99,9 @@ GetTimeStamp: PROCEDURE
  /* determine timestamp parameter from help text of touch */
  QueueName = RXQUEUE('CREATE');
  rc        = RXQUEUE('SET', QueueName);
- 
+
  'touch --help | rxqueue' QueueName;
- 
+
  DO WHILE (QUEUED() > 0)
     PARSE PULL Line;
     SELECT
@@ -110,12 +111,22 @@ GetTimeStamp: PROCEDURE
        WHEN (POS( '[[CC]YY]MMDDhhmm[.ss]', Line) > 0) THEN
           TimeStamp = Year''MonthDay''Hours''Mins'.00';
 
+       WHEN (POS( '[[HH]JJ]MMTTSSmm[.ss]', Line) > 0) THEN
+          TimeStamp = Year''MonthDay''Hours''Mins'.00';
+
        OTHERWISE NOP;
     END;
  END;
- 
+
  rc = RXQUEUE('DELETE', QueueName);
  rc = RXQUEUE('SET', 'SESSION');
+
+ IF (TimeStamp = '') THEN
+ DO
+    SAY 'error: touchrel does not know this version of touch.exe'
+    SAY '       please modify procedure GetTimeStamp accordingly';
+    EXIT(87);
+ END;
 
  RETURN( TimeStamp);
 
