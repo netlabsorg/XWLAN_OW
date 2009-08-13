@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.18 2008-11-22 17:36:40 cla Exp $
+.. $Id: xwlannld.inc,v 1.19 2009-08-13 21:14:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,7 +31,7 @@ volgende mogelijkheden:
 - ondersteuning van meerdere verbindingsprofielen, die ge‰xporteerd en ge‹mporteerd kunnen worden
 - optioneel de configuratie van de TCP/IP interace van het draadloze LAN apparaat
 - automatische [.IDPNL_CONFIGURE_PROFILESCAN verbindingsscan] bij het opstarten
-- ondersteuning van WEP [.IDPNL_CONFIGURE_SECURITY versleuteling] 
+- ondersteuning van WEP [.IDPNL_CONFIGURE_SECURITY versleuteling]
 - ondersteuning van WPA en WPA2 [.IDPNL_CONFIGURE_SECURITY versleuteling] gebruik makend van
   [http://hostap.epitest.fi WPA Supplicant], voor [.IDPNL_PREREQUISITES GenMac]
   compatibele draadloze LAN apparaten
@@ -70,10 +70,10 @@ dat onderdeel is van [=TITLE]:
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
   van de Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
 .
-  Deze bibliotheek wordt automatisch ge‹nstalleerd bij eComStation 
+  Deze bibliotheek wordt automatisch ge‹nstalleerd bij eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] of nieuwe.
   Voor OS/2 en oudere versies van eComStation dient u
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
   te installeren in ‚‚n van de directories die voorkomen in het LIBPATH uit de config.sys.
 
 .. ----------------------------------------
@@ -109,7 +109,7 @@ voer ofwel *instwgt.cmd* ofwel *instexe.cmd* uit
 om [=TITLE] te installeren als xCenter Widget
 of als zelfstandig programma.
 
-Als ofwel *xWorkplace* of the OEM-versie *eWorkplace* 
+Als ofwel *xWorkplace* of the OEM-versie *eWorkplace*
 (onderdeel van *eComStation V1.1* of nieuwer) ge‹nstalleerd is,
 wordt het gebruik van de XCenter widget aanbevolen vanwege
 de betere integratie met de gebruikersinterface.
@@ -411,7 +411,7 @@ of the DHCP client:
   before every DHCP lease request
 - [=IDT_IDCHB_DHCPRESETCLIENTDB]
 = select this option to reset the DHCP Client database before
-  putting a DHCP lease request. In some cases this helps 
+  putting a DHCP lease request. In some cases this helps
   preventing from problems when a DHCP lease cannot be refreshed,
   and only a new request works
 - [=IDT_IDCHB_DHCPLOG]
@@ -531,7 +531,7 @@ The following actions can be selected:
 .at fc
 ............. previous translated section starts
 ............. (remove this paragraph after translation)
-.. 
+..
 .. Deze pagina van het [=TITLE] instellingennotitieblok
 .. bepaalt de muisacties voor de widget:
 .. .pl [=PARMLIST_PARMS]
@@ -558,14 +558,14 @@ The following actions can be selected:
 .. ..  een vaste netwerk interface.
 .. .el
 .. .. -----------------
-.. 
+..
 .. .at fc=red
 .. [=NOTE]
 .. .ul compact
 .. - als de radio uitgeschakeld is, kan er geen verbindingsprofiel schakeling of
 ..   verbindingsscan gestart worden met de muis. Een foutsignaal zal dan gegeneerd worden.
 .. .at fc
-.. 
+..
 ...... removed from panel IDPNL_MOUSEACTIONS:
 ..
 ..  - met de Alt-toets ingedrukt zal het het
@@ -745,7 +745,7 @@ bepaalt de volgende verbindingseigenschappen:
 = geef de naam van een draadloos LAN op. Dit stelt het draadloos LAN apparaat in staat om
   alleen verbindingen te leggen naar partners die dezelfde netwerknaam gebruiken.
 .
-  Als u geen netwerknaam opgeeft zal het draadloze LAN apparaat een verbinding opzetten 
+  Als u geen netwerknaam opgeeft zal het draadloze LAN apparaat een verbinding opzetten
   naar elk systeem dat een overeenkomstige verbindingsmodus heeft (BSS/ESS of ADHOC)
 - [=IDT_IDCHB_CREATEIBSS]
 = deze optie is handig als het apparaat in *peer modus* draait en er nog niemand is
@@ -766,7 +766,7 @@ bepaalt de volgende verbindingseigenschappen:
 .res 302
 .
 Deze pagina van het instellingennotitieblok van een
-verbindingsprofiel van [=TITLE] 
+verbindingsprofiel van [=TITLE]
 bepaalt de volgende verbindingseigenschappen:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_SELNETWORK]
@@ -790,7 +790,7 @@ bepaalt de volgende verbindingseigenschappen:
 .res 303
 .
 Deze pagina van het instellingennotitieblok van een
-verbindingsprofiel van [=TITLE] 
+verbindingsprofiel van [=TITLE]
 bepaalt de beveiligingseigenschappen:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WEPCAPTION]
@@ -912,12 +912,12 @@ bepaalt de de TCP/IP configuratie eigenschappen:
 .
 .
 .. ### TODO (remove this comment line after translation)
-  Select the following options in order to configure the respective 
+  Select the following options in order to configure the respective
   [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP options]:
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= select to request selected DNS related values from the DHCP server. 
+= select to request selected DNS related values from the DHCP server.
   If this option is deselected, the returned DNS values are ignored.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
 = select to request the static routes provided by the DHCP server
@@ -943,6 +943,23 @@ bepaalt de de TCP/IP configuratie eigenschappen:
 = staat de [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] toe
 .el
 .. ---------------
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGEAUTOSTART]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART
+.res 305
+.
+.. ### TODO (remove these comment lines after translation)
+.. ### NOTE see panel IDPNL_HOTSPOT for your naming of the "standard web browser"
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the Autostart properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_LAUNCHBROWSER]
+= select this option to let the [=TITLE] automatically
+  start the standard web browser configured
+  for your system.
 
 .. ----------------------------------------
 .5 Configuratie van meer TCP/IP opties
@@ -1038,7 +1055,7 @@ Het nieuwe profiel zal geactiveerd worden zodra het succesvol gemaakt is.
 .an IDPNL_HOTSPOT_SCAN
 .res 152
 .
-Deze dialoog laat alle publieke en/of priv‚ toegangspunten 
+Deze dialoog laat alle publieke en/of priv‚ toegangspunten
 van draadloze LANs binnen het bereik zien en biedt de mogelijkheid
 om te verbinden naar een publiek toegangspunt (ook wel actief gebied genoemd)
 of bekende priv‚ toegangspunten. Voor een netwerk kunnen meer dan
@@ -1268,7 +1285,7 @@ gebruikt, er van uit gaande dat er geen beveiliging (versleuteling) is en automa
 TCP/IP configuratie via DHCP geboden wordt.
 
 Als thuisnetwerken uitgebreidt worden met draadloze LAN toegangspunten wordt vaak
-gevraagd hoe men kan [.IDPNL_CONFIGURE_SWITCH schakelen tussen draadloze en bedrade 
+gevraagd hoe men kan [.IDPNL_CONFIGURE_SWITCH schakelen tussen draadloze en bedrade
 verbindingen binnen hetzelfde netwerk].
 
 .. ----------------------------------------
@@ -1387,7 +1404,7 @@ ze aanwezig zijn in de
 = ofwel een [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] ofwel een
   [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] type script
 - xwlan.in
-= tekstbestand met de gegevens voor 
+= tekstbestand met de gegevens voor
   [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT toetsenbord invoer omleiding]
 
 De volgende bestanden worden door [=TITLE] geschreven
@@ -1499,7 +1516,7 @@ nooit klaar komen tijdens het uitvoeren van opdrachten die toetsenbord invoer ve
 .an IDPNL_CONFIGURE_SCRIPT_WORKINGDIR
 .
 Als de widget van [=TITLE] een script uitvoert, is de hoofd directory
-van de opstartschijf van het besturingssysteem de 
+van de opstartschijf van het besturingssysteem de
 huidige directory.
 
 .at fc=red
@@ -1902,7 +1919,7 @@ om te schakelen tussen bedrade en draadloze interfaces.
 
 .. ### TODO (remove this comment line after translation)
 .. ----------------------------------------
-.3 Configuring the DHCP Client 
+.3 Configuring the DHCP Client
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP
 .
@@ -1911,7 +1928,7 @@ when
 .ol compact
 - configuration of the DHCP client is activated
   in the [.IDPNL_PROPERTIES_PAGETCPIP2 properties] of the program and
-- the corresponding options are selected within the 
+- the corresponding options are selected within the
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]
 
 [=TOPICS]
@@ -1923,7 +1940,7 @@ when
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
 .. NOTE: Please DO NOT translate the comments for the DHCP options!
-The following DHCP options are configured by 
+The following DHCP options are configured by
 the [=TITLE], when the configuration of the
 DHCP Client is activated in the
 [.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP Properties].
@@ -1938,7 +1955,7 @@ option 28         ## request Broadcast Address
 
 The following options are either requested with
 the statement *option*, or rejected witht the statement
-*reject*, depending on the value of the respective 
+*reject*, depending on the value of the respective
 TCP/IP property of the
 [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
 
@@ -1979,11 +1996,11 @@ gets overwritten. All changes that may have been applied
 before manually, get lost by that.
 
 When writing the file, the [=TITLE] attaches an extended attribute
-named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating 
+named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating
 a backup is required before overwriting it.
 .
 On the first write of the file, the file will not carry the extended
-attribute. Then a backup copy is stored under the name of 
+attribute. Then a backup copy is stored under the name of
 *%etc%\dhcpcd.bak*, overwriting an existing file with that name.
 
 .at fc=red
@@ -2020,7 +2037,7 @@ _*Nieuw:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
-- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the
   properties notebook, the scan or the profile dialog.
 - added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
   the mouse actions for double-click events when Shift-, Ctrl- or
@@ -2030,6 +2047,8 @@ _*Nieuw:*_
   configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
 - fixed error in GenMac module preventing from using WPA encryption
   with certain drivers
+- added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
+  connection profile
 
 _*Online Help:*_
 .ul compact
@@ -2037,6 +2056,8 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP2]: added new panel for DHCP properties
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added new panel for DHCP properties
 - [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
+- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: added panel for new autostart properties of the
+  connection profile
 
 .. ----------------------------------------
 .3 Versie 3.10
@@ -2047,7 +2068,7 @@ _*Nieuw:*_
 .ul
 - code toegevoegd om LLA geldige adressen (169.254/16) in te stellen voor
   de TCP/IP interface van de draadloze netwerk interface, na het
-  uitschakelen van een draadloze LAN interface. Dit voorkomt problemen bij 
+  uitschakelen van een draadloze LAN interface. Dit voorkomt problemen bij
   het gebruik van het *NetBIOS over TCP/IP* netwerkprotocol. Deze
   mogelijkheid kan uitgeschakeld worden op de
   [.IDPNL_PROPERTIES_PAGETCPIP] instellingenpagina.
@@ -2066,7 +2087,7 @@ _*Nieuw:*_
 - onderdeel *[=IDT_IDMEN_IPCFG_PING]* toegevoegd aan het *[=IDT_IDMEN_IPCFG]* menu
 - toegevoegd [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP eigenschappen]
   *[=IDT_IDCHB_GATEWAYNAME]* en *[=IDT_IDTXT_GATEWAYNAME]*
-  om het toevoegen van de draadloze LAN router aan het %ETC%\hosts bestand mogelijk 
+  om het toevoegen van de draadloze LAN router aan het %ETC%\hosts bestand mogelijk
   te maken, zodat het altijd onder dezelfde naam te bereiken is.
 - Dialoog [.IDPNL_PROFILE] hernoemd en aangepast, nu kan er een connectieprofiel
   geselecteerd worden vanuit deze dialoog.
@@ -2100,7 +2121,7 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
 - [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
-- [.IDPNL_PROFILE]: reworked panel and added information on new 
+- [.IDPNL_PROFILE]: reworked panel and added information on new
   pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------

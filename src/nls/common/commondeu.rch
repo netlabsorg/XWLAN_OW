@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commondeu.rch,v 1.86 2009-03-18 18:08:18 cla Exp $
+* $Id: commondeu.rch,v 1.87 2009-08-13 21:14:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -223,6 +223,10 @@
                                             "des " __PROGNAME__ ", um hier weitere Einstellungen vornehmen zu kînnen!"
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP-Adresse"
 #define IDT_IDTXT_NETMASK                   "Netzwerkmaske (leer fÅr Standardmaske)"
+
+#define IDT_IDDLG_PROFILE_PAGEAUTOSTART     "Autostart"
+#define IDT_IDGRP_PROFILEAUTOSTART          "Autostart-Einsellungen"
+#define IDT_IDCHB_LAUNCHBROWSER             "Web Browser nach Verbindungsaufbau starten"
 
 #define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP-Optionen fÅr Profil '%s'"
 #define IDT_IDTXT_GATEWAY                   "Standardleitweg"

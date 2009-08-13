@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: client.c,v 1.211 2009-03-18 23:24:16 cla Exp $
+* $Id: client.c,v 1.212 2009-08-13 21:14:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -21,6 +21,7 @@
 *
 ****************************************************************************/
 
+#define COMPILE_SETLAUNCHBROWSERONCOPYPRF   0
 #define COMPILE_HOTSPOT_KEEP_CONNECTITEM    1
 #define COMPILE_DRIVERFIXES                 1
 #define COMPILE_DEBUG_ALLOWMONITORACCESS    0
@@ -603,6 +604,39 @@ return;
 
 // --------------------------------------------------------------------------
 
+static BOOL _loadGatewayInBrowser( PCLIENTDATA pcd)
+{
+               BOOL           fResult = FALSE;
+               APIRET         rc = NO_ERROR;
+               CHAR           szDefaultGateway[ 32];
+               CHAR           szUrl[ 32];
+static         PSZ            pszUrlMask = "http://%s";
+
+
+do
+   {
+   // determine URL of gateway
+   if (pcd->pd.fTCPIPSetGatewayName)
+      sprintf( szUrl, pszUrlMask, pcd->pd.szTCPIPGatewayName);
+   else
+      {
+      rc = TcpCfgQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
+      if (rc == NO_ERROR)
+         sprintf( szUrl, pszUrlMask, szDefaultGateway);
+      else
+         szUrl[ 0] = 0;
+      }
+
+   // launch the web browser
+   fResult = LaunchDefaultBrowser( szUrl);
+
+   } while (FALSE);
+
+return fResult;
+}
+
+// --------------------------------------------------------------------------
+
 static APIRET _executeAction( PCLIENTDATA pcd, ULONG ulAction)
 {
 
@@ -624,6 +658,11 @@ do
    if (!pcd)
       break;
 
+   // load the profile
+   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
+   if (rc != NO_ERROR)
+      break;
+
    // take some other action first
    switch (ulAction)
       {
@@ -633,6 +672,10 @@ do
          // trigger WAN connection on connect
          if (pcd->pd.ulTCPIPTriggerWan)
             _triggerWanConnection();
+
+         // launch Web Browser
+         if (pdTmp.cfgd.fLaunchWebBrowser)
+            _loadGatewayInBrowser( pcd);
 
          // write gateway name to hosts file
          if (pcd->pd.fTCPIPSetGatewayName)
@@ -678,10 +721,6 @@ do
       break;
       }
 
-   // load the profile
-   rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
-   if (rc != NO_ERROR)
-      break;
 
    switch (pdTmp.tcd.ulCfgType)
       {
@@ -3236,6 +3275,11 @@ switch (ulCommandId)
          pdTmp.cd.usNameLength = strlen( pcd->szSSID);
          memcpy( pdTmp.cd.auchNetworkName, pcd->szSSID, pdTmp.cd.usNameLength);
 
+#if COMPILE_SETLAUNCHBROWSERONCOPYPRF
+         // for hotspot profiles, let browser automatically launch
+         pdTmp.cfgd.fLaunchWebBrowser = TRUE;
+#endif
+
          // save the profile
          rc = SaveProfile( szNewProfileName, &pdTmp);
          if (rc != NO_ERROR)
@@ -3250,27 +3294,7 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_HOTSPOT_LAUNCHBROWSER:
-      {
-               APIRET         rc = NO_ERROR;
-               CHAR           szDefaultGateway[ 32];
-               CHAR           szUrl[ 32];
-static         PSZ            pszUrlMask = "http://%s";
-
-      // determine URL of gateway
-      if (pcd->pd.fTCPIPSetGatewayName)
-         sprintf( szUrl, pszUrlMask, pcd->pd.szTCPIPGatewayName);
-      else
-         {
-         rc = TcpCfgQueryDefaultGateway( szDefaultGateway, sizeof( szDefaultGateway));
-         if (rc == NO_ERROR)
-            sprintf( szUrl, pszUrlMask, szDefaultGateway);
-         else
-            szUrl[ 0] = 0;
-         }
-
-      // launch the web browser
-      LaunchDefaultBrowser( szUrl);
-      }
+      _loadGatewayInBrowser( pcd);
       break;
 
    // ------------------------------------------------

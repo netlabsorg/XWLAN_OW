@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commoneng.rch,v 1.79 2008-08-24 15:31:41 cla Exp $
+* $Id: commoneng.rch,v 1.80 2009-08-13 21:14:57 cla Exp $
 *
 * ===========================================================================
 *
@@ -221,6 +221,10 @@
                                             "of the " __PROGNAME__ ", in order to configure more values here."
 #define IDT_IDTXT_TCPIPADDRESS              "TCP/IP address"
 #define IDT_IDTXT_NETMASK                   "Netmask (leave empty for default mask)"
+
+#define IDT_IDDLG_PROFILE_PAGEAUTOSTART     "Autostart"
+#define IDT_IDGRP_PROFILEAUTOSTART          "Autostart Properties"
+#define IDT_IDCHB_LAUNCHBROWSER             "Launch Web browser on connect"
 
 #define IDT_IDDLG_CONFIGMORETCPIP           "TCP/IP Options for profile '%s'"
 #define IDT_IDTXT_GATEWAY                   "Default gateway"

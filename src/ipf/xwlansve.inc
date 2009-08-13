@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlansve.inc,v 1.62 2008-11-22 17:36:40 cla Exp $
+.. $Id: xwlansve.inc,v 1.63 2009-08-13 21:14:57 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -264,7 +264,7 @@ can be moved with mouse button one.
 ..   Wireless LAN devicet kan v„ljas med sidan
 ..   [.IDPNL_PROPERTIES_PAGEDEVSELECT] i [=TITLE]
 ..   [.IDPNL_PROPERTIES anteckningboken med egenskaper]
-.. 
+..
 .. Som till„gg till det kan f”nstret hos det [.IDPNL_EXEOPTIONS frist†ende programmet]
 .. flyttas med musknapp 1.
 ............. previous translated section ends
@@ -441,7 +441,7 @@ of the DHCP client:
   before every DHCP lease request
 - [=IDT_IDCHB_DHCPRESETCLIENTDB]
 = select this option to reset the DHCP Client database before
-  putting a DHCP lease request. In some cases this helps 
+  putting a DHCP lease request. In some cases this helps
   preventing from problems when a DHCP lease cannot be refreshed,
   and only a new request works
 - [=IDT_IDCHB_DHCPLOG]
@@ -588,7 +588,7 @@ The following actions can be selected:
 .. ..  kabel n„tverksinterface.
 .. .el
 .. .. -----------------
-.. 
+..
 .. .at fc=red
 .. [=NOTE]
 .. .ul compact
@@ -942,12 +942,12 @@ TCP/IP konfigurationens egenskaper:
 .
 .
 .. ### TODO (remove this comment line after translation)
-  Select the following options in order to configure the respective 
+  Select the following options in order to configure the respective
   [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP options]:
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= select to request selected DNS related values from the DHCP server. 
+= select to request selected DNS related values from the DHCP server.
   If this option is deselected, the returned DNS values are ignored.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
 = select to request the static routes provided by the DHCP server
@@ -973,6 +973,23 @@ TCP/IP konfigurationens egenskaper:
 = till†ter [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
 .el
 .. ---------------
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGEAUTOSTART]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART
+.res 305
+.
+.. ### TODO (remove these comment lines after translation)
+.. ### NOTE see panel IDPNL_HOTSPOT for your naming of the "standard web browser"
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the Autostart properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_LAUNCHBROWSER]
+= select this option to let the [=TITLE] automatically
+  start the standard web browser configured
+  for your system.
 
 .. ----------------------------------------
 .5 Konfiguration av fler TCP/IP alternativ
@@ -1932,7 +1949,7 @@ att v„xla mellan kabel och wireless interface.
 
 .. ### TODO (remove this comment line after translation)
 .. ----------------------------------------
-.3 Configuring the DHCP Client 
+.3 Configuring the DHCP Client
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP
 .
@@ -1941,7 +1958,7 @@ when
 .ol compact
 - configuration of the DHCP client is activated
   in the [.IDPNL_PROPERTIES_PAGETCPIP2 properties] of the program and
-- the corresponding options are selected within the 
+- the corresponding options are selected within the
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]
 
 [=TOPICS]
@@ -1953,7 +1970,7 @@ when
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
 .. NOTE: Please DO NOT translate the comments for the DHCP options!
-The following DHCP options are configured by 
+The following DHCP options are configured by
 the [=TITLE], when the configuration of the
 DHCP Client is activated in the
 [.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP Properties].
@@ -1968,7 +1985,7 @@ option 28         ## request Broadcast Address
 
 The following options are either requested with
 the statement *option*, or rejected witht the statement
-*reject*, depending on the value of the respective 
+*reject*, depending on the value of the respective
 TCP/IP property of the
 [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
 
@@ -2009,11 +2026,11 @@ gets overwritten. All changes that may have been applied
 before manually, get lost by that.
 
 When writing the file, the [=TITLE] attaches an extended attribute
-named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating 
+named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating
 a backup is required before overwriting it.
 .
 On the first write of the file, the file will not carry the extended
-attribute. Then a backup copy is stored under the name of 
+attribute. Then a backup copy is stored under the name of
 *%etc%\dhcpcd.bak*, overwriting an existing file with that name.
 
 .at fc=red
@@ -2050,7 +2067,7 @@ _*Nytt:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
-- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the
   properties notebook, the scan or the profile dialog.
 - added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
   the mouse actions for double-click events when Shift-, Ctrl- or
@@ -2060,6 +2077,8 @@ _*Nytt:*_
   configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
 - fixed error in GenMac module preventing from using WPA encryption
   with certain drivers
+- added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
+  connection profile
 
 _*Online Help:*_
 .ul compact
@@ -2067,6 +2086,8 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP2]: added new panel for DHCP properties
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added new panel for DHCP properties
 - [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
+- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: added panel for new autostart properties of the
+  connection profile
 
 .. ----------------------------------------
 .3 Version 3.10

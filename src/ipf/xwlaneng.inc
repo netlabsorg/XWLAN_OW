@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.191 2008-11-22 17:36:40 cla Exp $
+.. $Id: xwlaneng.inc,v 1.192 2009-08-13 21:14:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -411,7 +411,7 @@ of the DHCP client:
   before every DHCP lease request
 - [=IDT_IDCHB_DHCPRESETCLIENTDB]
 = select this option to reset the DHCP Client database before
-  putting a DHCP lease request. In some cases this helps 
+  putting a DHCP lease request. In some cases this helps
   preventing from problems when a DHCP lease cannot be refreshed,
   and only a new request works
 - [=IDT_IDCHB_DHCPLOG]
@@ -432,8 +432,8 @@ This page of the [=TITLE] properties notebook
 determines the properties for the WPA Supplicant.
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_WPASHOW]
-= select this option to let [=TITLE] launch 
-  or turn a currently hidden WPA Supplicant visible 
+= select this option to let [=TITLE] launch
+  or turn a currently hidden WPA Supplicant visible
 - [=IDT_IDTXT_WPADEBLEVEL]
 = select the debug output level of the WPA Supplicant
 .ul compact
@@ -862,12 +862,12 @@ determines the TCP/IP configuration properties:
   connection profile set to DHCP configuration.
 .
 .
-  Select the following options in order to configure the respective 
+  Select the following options in order to configure the respective
   [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP options]:
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= select to request selected DNS related values from the DHCP server. 
+= select to request selected DNS related values from the DHCP server.
   If this option is deselected, the returned DNS values are ignored.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
 = select to request the static routes provided by the DHCP server.
@@ -893,6 +893,21 @@ determines the TCP/IP configuration properties:
 = allows the [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
 .el
 .. ---------------
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGEAUTOSTART]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART
+.res 305
+.
+This page of the properties notebook for a
+connection profile of the [=TITLE]
+determines the Autostart properties:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_LAUNCHBROWSER]
+= select this option to let the [=TITLE] automatically
+  start the standard web browser configured
+  for your system.
 
 .. ----------------------------------------
 .5 Configuration of more TCP/IP options
@@ -1851,7 +1866,7 @@ will switch between cabled and wireless interface.
   switching back and forth will not work in all cases.
 
 .. ----------------------------------------
-.3 Configuring the DHCP Client 
+.3 Configuring the DHCP Client
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP
 .
@@ -1860,7 +1875,7 @@ when
 .ol compact
 - configuration of the DHCP client is activated
   in the [.IDPNL_PROPERTIES_PAGETCPIP2 properties] of the program and
-- the corresponding options are selected within the 
+- the corresponding options are selected within the
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]
 
 [=TOPICS]
@@ -1871,7 +1886,7 @@ when
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
-The following DHCP options are configured by 
+The following DHCP options are configured by
 the [=TITLE], when the configuration of the
 DHCP Client is activated in the
 [.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP Properties].
@@ -1886,7 +1901,7 @@ option 28         ## request Broadcast Address
 
 The following options are either requested with
 the statement *option*, or rejected witht the statement
-*reject*, depending on the value of the respective 
+*reject*, depending on the value of the respective
 TCP/IP property of the
 [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
 
@@ -1927,11 +1942,11 @@ gets overwritten. All changes that may have been applied
 before manually, get lost by that.
 
 When writing the file, the [=TITLE] attaches an extended attribute
-named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating 
+named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating
 a backup is required before overwriting it.
 .
 On the first write of the file, the file will not carry the extended
-attribute. Then a backup copy is stored under the name of 
+attribute. Then a backup copy is stored under the name of
 *%etc%\dhcpcd.bak*, overwriting an existing file with that name.
 
 .at fc=red
@@ -1967,7 +1982,7 @@ _*New:*_
 - modified code to not check for a TCP/IP address range conflict,
   while the TCP/IP interface of the Wireless LAN device is set to
   a LLA compliant address (169.254/16)
-- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the 
+- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the
   properties notebook, the scan or the profile dialog.
 - added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
   the mouse actions for double-click events when Shift-, Ctrl- or
@@ -1977,6 +1992,8 @@ _*New:*_
   configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
 - fixed error in GenMac module preventing from using WPA encryption
   with certain drivers
+- added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
+  connection profile
 
 _*Online Help:*_
 .ul compact
@@ -1984,6 +2001,8 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP2]: added new panel for DHCP properties
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added new panel for DHCP properties
 - [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
+- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: added panel for new autostart properties of the
+  connection profile
 
 .. ----------------------------------------
 .3 Version 3.10
@@ -1994,7 +2013,7 @@ _*New:*_
 .ul
 - added code to set a LLA compliant address (169.254/16) for the TCP/IP
   interface of the wireless network interface, when a Wireless LAN
-  connection is disconnected from. This prevents from problems when 
+  connection is disconnected from. This prevents from problems when
   using the network protocol *NetBIOS over TCP/IP*. This feature can be
   turned off on the [.IDPNL_PROPERTIES_PAGETCPIP] properties page.
 - added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
@@ -2016,14 +2035,14 @@ _*New:*_
   so that it can always be reached unter the same name.
 - renamed and reworked dialog [.IDPNL_PROFILE], now a connection profile
   can be selected from within this dialog.
-- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be 
+- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be
   closed with the Escape key
 
 _*Fixed:*_
 .ul
 - fixed an error in the GenMac Driver Interface Module, sometimes reporting more
-  than 100% signal strength 
-- fixed an error in the WPA Supplicant that would delay the 
+  than 100% signal strength
+- fixed an error in the WPA Supplicant that would delay the
   connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
@@ -2046,7 +2065,7 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
 - [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
-- [.IDPNL_PROFILE]: reworked panel and added information on new 
+- [.IDPNL_PROFILE]: reworked panel and added information on new
   pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------

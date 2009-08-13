@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.rch,v 1.6 2008-08-17 21:35:38 cla Exp $
+* $Id: profiledlg.rch,v 1.7 2009-08-13 21:14:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -78,6 +78,11 @@
 #define IDTXT_NETMASK                  0x240B
 #define IDENT_NETMASK                  0x240C
 
+#define IDDLG_PROFILE_PAGEAUTOSTART    0x2500
+#define IDGRP_PROFILEAUTOSTART         0x2501
+#define IDCHB_LAUNCHBROWSER            0x2502
+
+
 #define IDDLG_CONFIGMORETCPIP          0x2D00
 #define IDTXT_GATEWAY                  0x2D01
 #define IDENT_GATEWAY                  0x2D02
@@ -90,6 +95,7 @@
 #define IDCBX_MTUTYPE                  0x2D09
 #define IDTXT_MTUMANUAL                0x2D0A
 #define IDSPB_MTUSIZE                  0x2D0B
+
 
 #define IDDLG_KEYGEN                   0x2E00
 #define IDTXT_KEYGENTYPE               0x2E01

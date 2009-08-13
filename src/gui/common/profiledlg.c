@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.32 2008-11-22 17:33:47 cla Exp $
+* $Id: profiledlg.c,v 1.33 2009-08-13 21:14:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -95,16 +95,16 @@ static  ULONG          aulWpaControl[] = {IDTXT_WPAPSK,
 // ----------------------------------------
 
 // --- define control lists for profile TCP/IP dialog
-                       
+
 static  ULONG          aulDHCPCfgControl[] = {IDCHB_OPTIONDNS,
-                                              IDCHB_OPTIONSTATICROUTES, 
-                                              IDCHB_OPTIONHOSTNAME,     
+                                              IDCHB_OPTIONSTATICROUTES,
+                                              IDCHB_OPTIONHOSTNAME,
                                               0};
 
 static  ULONG          aulManCfgControl[]  = {IDTXT_TCPIPADDRESS,
                                               IDENT_TCPIPADDRESS,
-                                              IDTXT_NETMASK,    
-                                              IDENT_NETMASK,    
+                                              IDTXT_NETMASK,
+                                              IDENT_NETMASK,
                                               IDPBS_CONFIGMORETCPIP,
                                               0};
 
@@ -245,7 +245,7 @@ switch (msg)
       SETTEXTLIMIT( hwnd, IDENT_DOMAIN, pcmd->tcd.szDomainName);
 
       // setup combobox for MTU types
-      DLGINITSPIN( hwnd, IDSPB_MTUSIZE, WLAN_MTUSIZE_MAX, WLAN_MTUSIZE_MIN); 
+      DLGINITSPIN( hwnd, IDSPB_MTUSIZE, WLAN_MTUSIZE_MAX, WLAN_MTUSIZE_MIN);
       _loadStrings( pcmd->hmodResource, MTUTYPE_COUNT, apszMTUType, aulMTUTypeStrId);
       _setupListbox( hwnd, IDCBX_MTUTYPE, apszMTUType, MTUTYPE_COUNT);
 
@@ -390,7 +390,7 @@ switch (msg)
                // set the MTU value accordingly to the selected setting type
                // (default, dsl or user defined)
                pcmd->tcd.ulMTUType = QUERYSELECTION( hwnd, IDCBX_MTUTYPE, LIT_FIRST);
-               switch (pcmd->tcd.ulMTUType) 
+               switch (pcmd->tcd.ulMTUType)
                   {
                   case WLAN_MTUTYPE_ETHERNETMAX:
                      ulValue     = WLAN_MTUSIZE_MAX;
@@ -614,7 +614,7 @@ switch (ulWindowId)
 
       // setup combobox for WEP modes and execute control code
       _loadStrings( ppdd->hmodResource, ENCMODE_COUNT, apszEncMode, aulEncModeStrId);
-      _setupListbox( hwnd, IDCBX_WEP, apszEncMode, 
+      _setupListbox( hwnd, IDCBX_WEP, apszEncMode,
                      (fOfferWPA) ? ENCMODE_COUNT : ENCMODE_COUNT - 2);
 
       // setup combobox for transmission key
@@ -625,7 +625,7 @@ switch (ulWindowId)
    case IDDLG_PROFILE_PAGETCPIP:
       // setup combobox for config types and execute control code
       _loadStrings( ppdd->hmodResource, CONFIGTYPE_COUNT, apszConfigType, aulConfigTypeStrId);
-      _setupListbox( hwnd, IDCBX_CONFIGTYPE, apszConfigType, 
+      _setupListbox( hwnd, IDCBX_CONFIGTYPE, apszConfigType,
                      CONFIGTYPE_COUNT);
 
       break;
@@ -900,9 +900,9 @@ switch (ulWindowId)
                                            ppd->ed.usEncType,
                                            &ppd->ed.keydata.wep.auchKeyType[ i]))
                   {
-      
+
                            CHAR           szMessage[ 64];
-      
+
                   sprintf( szMessage, "Format error in key %u!", i + 1);
                   SHOWERROR( hwnd, szMessage);
                   WinSetFocus( HWND_DESKTOP, SETFOCUS( hwnd, IDENT_KEY1 + i));
@@ -939,6 +939,12 @@ switch (ulWindowId)
          ppdd->pd.tcd.ulNetmask = TcpCfgGetItemNum( szTmp);
       else
          ppdd->pd.tcd.ulNetmask = -1;
+      }
+      break;
+
+   case IDDLG_PROFILE_PAGEAUTOSTART:
+      {
+      ppdd->pd.cfgd.fLaunchWebBrowser = QUERYCHECKVALUE( hwnd, IDCHB_LAUNCHBROWSER);
       }
       break;
 
@@ -988,12 +994,17 @@ switch (ulWindowId)
       {
       SETSELECTION( hwnd,  IDCBX_CONFIGTYPE,         WLAN_TCPCFG_DHCP);
       SETCHECKVALUE( hwnd, IDCHB_OPTIONDNS,          DEFAULT_DHCPCFG_OPTION_DNS);
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);  
-      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_STATICROUTES); 
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONHOSTNAME,     DEFAULT_DHCPCFG_OPTIONS_HOSTNAME);
+      SETCHECKVALUE( hwnd, IDCHB_OPTIONSTATICROUTES, DEFAULT_DHCPCFG_STATICROUTES);
       SETTEXTVALUE( hwnd, IDENT_TCPIPADDRESS,        "");
       SETTEXTVALUE( hwnd, IDENT_NETMASK,             "");
       }
       break;
+
+   case IDDLG_PROFILE_PAGEAUTOSTART:
+      {
+      SETCHECKVALUE( hwnd, IDCHB_LAUNCHBROWSER,     FALSE);
+      }
 
    } // switch (ulWindowId)
 
@@ -1105,6 +1116,11 @@ switch (ulWindowId)
       }
       break;
 
+   case IDDLG_PROFILE_PAGEAUTOSTART:
+      {
+      SETCHECKVALUE( hwnd, IDCHB_LAUNCHBROWSER,     ppdd->pd.cfgd.fLaunchWebBrowser);
+      }
+
    }
 return;
 }
@@ -1134,11 +1150,13 @@ ULONG LaunchProfileNotebook( HWND hwndOwner, PPROFILEDLGDATA ppdd, ULONG ulActio
 static   ULONG          aulPageId[] = { IDDLG_PROFILE_PAGECONNECTION,
                                         IDDLG_PROFILE_PAGECONNECTION2,
                                         IDDLG_PROFILE_PAGESECURITY,
-                                        IDDLG_PROFILE_PAGETCPIP};
+                                        IDDLG_PROFILE_PAGETCPIP,
+                                        IDDLG_PROFILE_PAGEAUTOSTART};
 static   ULONG          aulHelpId[] = { IDPNL_PROFILEPROPERTIES_PAGECONNECTION,
                                         IDPNL_PROFILEPROPERTIES_PAGECONNECTION2,
                                         IDPNL_PROFILEPROPERTIES_PAGESECURITY,
-                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP};
+                                        IDPNL_PROFILEPROPERTIES_PAGETCPIP,
+                                        IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART};
 
 #define NOTEBOOK_PAGECOUNT (sizeof( aulPageId) / sizeof( ULONG))
 
@@ -1293,4 +1311,4 @@ do
 
 return ulResult;
 }
-      
+

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.h,v 1.16 2008-08-17 21:35:38 cla Exp $
+* $Id: profile.h,v 1.17 2009-08-13 21:14:56 cla Exp $
 *
 * ===========================================================================
 *
@@ -48,6 +48,7 @@ typedef struct _CONNECTIONDATA2 {
 typedef struct _CONFIGDATA {
          BOOL           fIncludeInAutoScan;
          ULONG          ulKeyGenerator;
+         BOOL           fLaunchWebBrowser;
 } CONFIGDATA, *PCONFIGDATA;
 
 /* structure to combine all profile data */

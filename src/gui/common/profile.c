@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profile.c,v 1.27 2008-08-17 21:35:38 cla Exp $
+* $Id: profile.c,v 1.28 2009-08-13 21:14:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -92,6 +92,7 @@ typedef struct _STREAMPROFILE {
 
 #define SPID_CONFIGDATA_AUTOSCAN                      0x01400
 #define SPID_CONFIGDATA_KEYGENERATOR                  0x01401
+#define SPID_CONFIGDATA_LAUNCHBROWSER                 0x01402
 
 #define SPID_TCPCFGDATA_CFGTYPE                       0x01500
 #define SPID_TCPCFGDATA_IPADDRESS                     0x01501
@@ -119,24 +120,24 @@ typedef struct _STREAMPROFILE {
 #define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01612
 
 //  // --------------------------------------------------------------------------
-//  
-//  static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen, 
+//
+//  static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen,
 //                                   PBYTE pbKey, USHORT usEncType, USHORT usKeyType)
 //  {
 //  memset( pszBuffer, 0, ulBuflen);
 //  WLanDecodeWepKey( pszBuffer, ulBuflen, pbKey, usEncType, usKeyType);
 //  }
-//  
+//
 //  // -----------------------------------
-//  
+//
 //  static VOID _dumpBinProfile( PSZ pszTitle, ULONG ulCrc, PPROFILEDATA_1000 ppd1000)
 //  {
 //           ULONG          i;
 //           CHAR           szKey[WLAN_KEY_COUNT][ WLAN_KEYSTRING_MAXLEN + 1];
-//  
+//
 //  if (ppd1000)
 //     {
-//  
+//
 //     // determine
 //     for (i = 0; i < WLAN_KEY_COUNT; i++)
 //        {
@@ -148,7 +149,7 @@ typedef struct _STREAMPROFILE {
 //        else
 //           strcpy(  szKey[ i], "<not set>");
 //        }
-//  
+//
 //     printf( "=========================================================== \n"
 //             "%s \n"
 //             "crc: 0x%08x \n"
@@ -213,10 +214,10 @@ typedef struct _STREAMPROFILE {
 //             ppd1000->tcd1000.ulNameserverAddress,
 //             ppd1000->tcd1000.szDomainName);
 //     }
-//  
+//
 //  return;
 //  }
-//  
+//
 
 // --------------------------------------------------------------------------
 
@@ -478,7 +479,7 @@ do
             rc = ERROR_NOT_ENOUGH_MEMORY;
             break;
             }
-         memset( *ppspNewValues, 0, psp->ulSize); 
+         memset( *ppspNewValues, 0, psp->ulSize);
          (*ppspNewValues)->ulSig = SIG_STREAMPROFILE;
          (*ppspNewValues)->ulSize = sizeof( STREAMPROFILE) - sizeof( VALUE);
          pvNewValue = (*ppspNewValues)->av;
@@ -576,6 +577,11 @@ do
                fValueValid  = PEEKVAL( pv, ppd->cfgd.ulKeyGenerator);
                break;
 
+            case SPID_CONFIGDATA_LAUNCHBROWSER:
+               fValueValid  = PEEKVAL( pv, ppd->cfgd.fLaunchWebBrowser);
+               break;
+
+
             /* ==== TCPCFGDATA values ==== */
 
             case SPID_TCPCFGDATA_CFGTYPE:
@@ -665,7 +671,7 @@ do
                break;
 
             case SPID_DHCPCFGDATA_DNSAUPDATECMD:
-               fValueValid  = PEEKSTR( pv, ppd->dhcpcfg.szDnsaUpdateCmd); 
+               fValueValid  = PEEKSTR( pv, ppd->dhcpcfg.szDnsaUpdateCmd);
                break;
 
             case SPID_DHCPCFGDATA_REJECTOTHEROPTIONS:
@@ -804,7 +810,7 @@ do
    // providing upwards compatibility
    if (fMergeNewValues)
       {
-      // read current 
+      // read current
       rc = _readProfileData( hini, pszProfileName, NULL, &pspNewValues);
       if ((rc != NO_ERROR) && (rc != ERROR_FILE_NOT_FOUND))
          break;
@@ -872,6 +878,7 @@ do
 
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_AUTOSCAN,               ppd->cfgd.fIncludeInAutoScan);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_KEYGENERATOR,           ppd->cfgd.ulKeyGenerator);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_CONFIGDATA_LAUNCHBROWSER,          ppd->cfgd.fLaunchWebBrowser);
 
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_CFGTYPE,                ppd->tcd.ulCfgType);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_TCPCFGDATA_IPADDRESS,              ppd->tcd.ulIpAddress);
@@ -899,8 +906,8 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_REJECTOTHEROPTIONS,    ppd->dhcpcfg.fRejectOtherOptions);
 
    // add newer values
-   if ((fMergeNewValues) && 
-       (pspNewValues)   && 
+   if ((fMergeNewValues) &&
+       (pspNewValues)   &&
        (pspNewValues->ulValueCount))
       {
       memcpy( pv, pspNewValues->av, ulNewValueSize);

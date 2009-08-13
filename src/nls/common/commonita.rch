@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: commonita.rch,v 1.18 2008-08-24 15:31:41 cla Exp $
+* $Id: commonita.rch,v 1.19 2009-08-13 21:14:58 cla Exp $
 *
 * ===========================================================================
 *
@@ -225,6 +225,11 @@
                                             "of the " __PROGNAME__ ", in order to configure more values here."
 #define IDT_IDTXT_TCPIPADDRESS              "indirizzo TCP/IP"
 #define IDT_IDTXT_NETMASK                   "Maschera sottorete (lasciare vuoto per valore predefinito)"
+
+// ### TODO (remove this comment line after translation)
+#define IDT_IDDLG_PROFILE_PAGEAUTOSTART     "Autostart"
+#define IDT_IDGRP_PROFILEAUTOSTART          "Autostart Properties"
+#define IDT_IDCHB_LAUNCHBROWSER             "Launch Web browser on connect"
 
 #define IDT_IDDLG_CONFIGMORETCPIP           "Opzioni TCP/IP per il profilo '%s'"
 #define IDT_IDTXT_GATEWAY                   "Gateway predefinito"

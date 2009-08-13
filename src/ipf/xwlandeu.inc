@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.182 2008-11-22 17:36:39 cla Exp $
+.. $Id: xwlandeu.inc,v 1.183 2009-08-13 21:14:56 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -31,7 +31,7 @@ Funktionen:
 - mehrere Verbindungsprofile, die jeweils exportiert und importiert werden kînnen
 - optionale Konfiguration der TCP/IP-Schnittstelle der Wireless LAN-Einheit
 - automatische Verbindungssuche beim Start
-- WEP-[.IDPNL_CONFIGURE_SECURITY VerschlÅsselung] 
+- WEP-[.IDPNL_CONFIGURE_SECURITY VerschlÅsselung]
 - WPA und WPA2 [.IDPNL_CONFIGURE_SECURITY VerschlÅsselung] mit dem
   [http://hostap.epitest.fi WPA Supplicant] fÅr
   [.IDPNL_PREREQUISITES GenMac]-kompatible Wireless LAN-GerÑte
@@ -63,7 +63,7 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 - installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
   enthaltene OEM-Version)
 
-Die folgenden Voraussetzungen gelten fÅr die Benutzung der 
+Die folgenden Voraussetzungen gelten fÅr die Benutzung der
 [.IDPNL_CONFIGURE_SECURITY WPA- und WPA2-VerschlÅsselung]
 mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
 [=TITLE]-Pakets ist:
@@ -75,7 +75,7 @@ mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
   Diese Bibliothek wird durch eComStation [=__WPA_REQUIRED_LIBC_ECSINST__]
   oder hîher automatisch mitinstalliert.
   Installieren Sie fÅr OS/2 oder Ñltere Versionen von eComStation die
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL] 
+  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
   in einem der Verzeichnisse der LIBPATH-Anweisung der config.sys.
 
 .. ----------------------------------------
@@ -352,13 +352,13 @@ legt die Eigenschaften fÅr die Konfiguration der
 TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_TRIGGERWAN]
-= wÑhlen Sie diese Option, damit [=TITLE] nach dem kabellosen Verbindungsaufbau 
+= wÑhlen Sie diese Option, damit [=TITLE] nach dem kabellosen Verbindungsaufbau
   sofort eine Verbindung mittels einem am Wireless LAN Router angeschlossenen
   WAN-Anschluss (Internet) aufbaut. Dies geschieht mittels eines DNS-Requests.
 .
   Hiermit kann ggfs. eine WÑhl- bzw. DSL-Verbindung geîffnet werden, die
   sonst erst nach der ersten TCP/IP-Andorderung durch den Client aufgebaut
-  wird. Dies ist nur sinnvoll, wenn eine hinter dem Wireless LAN Router 
+  wird. Dies ist nur sinnvoll, wenn eine hinter dem Wireless LAN Router
   existierende WÑhl-/DSL-Verbindung keine unnîtigen Kosten verursacht,
   weil diese Verbindung entweder wirklich sofort benîtigt wird oder
   per Flatrate abgerechnet wird.
@@ -394,7 +394,7 @@ TCP/IP-Schnittstelle fÅr die Wireless LAN-Einheit fest.
 = wÑhlen Sie diese Option, damit die TCP/IP-Adresse des Wireless LAN Routers
   zur Datei %ETC%\hosts hinzugefÅgt wird, wenn die Verbindung aufgebaut wurde
 - [=IDT_IDTXT_GATEWAYNAME]
-= Gegen Sie den Namen ein, der verwendet wird, um die TCP/IP-Adresse des 
+= Gegen Sie den Namen ein, der verwendet wird, um die TCP/IP-Adresse des
   Wireless LAN Routers zur Datei %ETC%\hosts hinzuzufÅgen
 - [=IDT_IDCHB_SETLLAADDRESS]
 = wÑhlen Sie diese Option, damit fÅr die TCP/IP-Schnittstelle des
@@ -441,7 +441,7 @@ legt die Eigenschaften fÅr den WPA Supplicant fest.
 = wÑhlen Sie diese Option, damit [=TITLE] den WPA Supplicant
   sichtbar startet oder sichtbar macht
 - [=IDT_IDTXT_WPADEBLEVEL]
-= wÑhlen Sie den Debug-Ausgabelevel des WPA Supplicant 
+= wÑhlen Sie den Debug-Ausgabelevel des WPA Supplicant
 .ul compact
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
@@ -457,7 +457,7 @@ legt die Eigenschaften fÅr den WPA Supplicant fest.
 .res 105
 .
 Diese Seite des [=TITLE] Eigenschaften-Notizbuchs
-legt die Scriptingeigenschaften fÅr das 
+legt die Scriptingeigenschaften fÅr das
 Widget/Fenster des [=TITLE] fest:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
@@ -819,21 +819,21 @@ legt die Sicherheitseigenschaften fest:
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
 = dies lÑsst ein [.IDPNL_PREREQUISITES GenMac]-kompatibles Wireless LAN-GerÑt
-  alle Daten mit WPA verschlÅsseln, hierzu wird die RC4 
+  alle Daten mit WPA verschlÅsseln, hierzu wird die RC4
   DatenstromverschlÅsselung verwendet.
-  Mit dem Preshared Key (SchlÅssel) wird ein HauptschlÅssel errechnet. 
-  Dieser wird mit mit dem TKIP-Protokoll dazu verwendet, ArbeitsschlÅssel zu errechnen, 
+  Mit dem Preshared Key (SchlÅssel) wird ein HauptschlÅssel errechnet.
+  Dieser wird mit mit dem TKIP-Protokoll dazu verwendet, ArbeitsschlÅssel zu errechnen,
   die nach einer bestimmten Zeit ausgetauscht werden.
 .
-  WÑhlen Sie diese Option fÅr private Wireless LANs nur dann, wenn keine 
+  WÑhlen Sie diese Option fÅr private Wireless LANs nur dann, wenn keine
   WPA2-VerschlÅsselung verfÅgbar ist.
   Lesen Sie auch den Abschnitt [.IDPNL_CONFIGURE_SECURITY], um weitere Details zu erfahren.
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
 = dies lÑsst ein [.IDPNL_PREREQUISITES GenMac]-kompatibles Wireless LAN-GerÑt
   alle Daten mit WPA2 verschlÅsseln, hierzu wird die AES-
   BlockverschlÅsselung verwendet.
-  Mit dem Preshared Key (SchlÅssel) wird ein HauptschlÅssel errechnet. 
-  Dieser wird mit mit dem CCMP-Protokoll dazu verwendet, ArbeitsschlÅssel zu errechnen, 
+  Mit dem Preshared Key (SchlÅssel) wird ein HauptschlÅssel errechnet.
+  Dieser wird mit mit dem CCMP-Protokoll dazu verwendet, ArbeitsschlÅssel zu errechnen,
   die nach einer bestimmten Zeit ausgetauscht werden.
 .
   WÑhlen Sie diese Option fÅr private Wireless LANs, wo immer WPA2 verfÅgbar ist,
@@ -928,6 +928,20 @@ legt die TCP/IP-Konfigurationseigenschaften fest:
 = erlaubt die [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
 .el
 .. ---------------
+
+.. ----------------------------------------
+.4 [=IDT_IDDLG_PROFILE_PAGEAUTOSTART]
+.. ----------------------------------------
+.an IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART
+.res 305
+.
+Diese Seite des Eigenschaften-Notizbuchs
+fÅr Verbindungsprofile des [=TITLE]s
+legt die Autostart-Eigenschaften fest:
+.pl [=PARMLIST_PARMS]
+- [=IDT_IDCHB_LAUNCHBROWSER]
+= wÑhlen Sie diese Option, damit der [=TITLE] den
+  Standard-Web-Browser des Systems startet
 
 .. ----------------------------------------
 .5 Konfiguration von weiteren TCP/IP-Optionen
@@ -1333,10 +1347,10 @@ empfohlen, die hîchste VerschlÅsselungsstufe einzustellen, die alle am Wireless 
 teilnehmenden Systeme unterstÅtzen. Dies ist wichig, da
 .ul compact
 - ein WPA oder besser WPA2 gesichertes Wireless LAN gegenwÑrtig sicher gegen Angriffe ist,
-  die gegen ein nur WEP gesichertes Wireless LAN erfolgreich wÑren. 
+  die gegen ein nur WEP gesichertes Wireless LAN erfolgreich wÑren.
   WPA/WPA2-VerschlÅsselung wird nur mit Wireless LAN-GerÑten unterstÅtzt, die mit dem
   [.IDPNL_PREREQUISITES GenMac-Treiber] betrieben werden.
-- ein zumindest WEP-gesichertes Netzwerk immerhin ein weniger interessantes Ziel darstellt 
+- ein zumindest WEP-gesichertes Netzwerk immerhin ein weniger interessantes Ziel darstellt
   im Vergleich zu einem ungesicherten, besonders fÅr Angreifer, die lediglich eine schnelle und
   kostenlose Verbindung zum Internet suchen. Dennoch kann die WEP-VerschlÅsselung Åberwunden werden.
 - es in einigen LÑndern/Staaten zumindest illegal ist, ein Wireless LAN auszuspionieren,
@@ -1942,9 +1956,9 @@ zwischen kabelgebundener und kabelloser Verbindung umschalten.
 Der DHCP Client wird durch den [=TITLE] konfiguriert, wenn
 .ol compact
 - die Konfiguration des DHCP Client in den
-  [.IDPNL_PROPERTIES_PAGETCPIP2 Eigenschaften] des Programms 
+  [.IDPNL_PROPERTIES_PAGETCPIP2 Eigenschaften] des Programms
   aktiviert ist und
-- die entsprechenden Optionen im 
+- die entsprechenden Optionen im
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Verbindungsprofil]
   ausgewÑhlt sind
 
@@ -1956,9 +1970,9 @@ Der DHCP Client wird durch den [=TITLE] konfiguriert, wenn
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
-Die folgenden DHCP Optionen werden durch den 
+Die folgenden DHCP Optionen werden durch den
 [=TITLE] konfiguriert, wenn die Konfiguration
-des DHCP Clients in den 
+des DHCP Clients in den
 [.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP-Eigenschaften].
 aktiviert ist.
 
@@ -1970,7 +1984,7 @@ option 26         ## request MTU size
 option 28         ## request Broadcast Address
 .fo on
 
-Die folgenden Optionen werden entweder mit der Anweisung 
+Die folgenden Optionen werden entweder mit der Anweisung
 *option* abgefragt, oder mit der Anweisung *reject* zurÅckgewiesen,
 je nachdem, wie der Wert der entsprechenden TCP/IP-Eigenschaft
 in dem [.IDPNL_PROFILEPROPERTIES_PAGETCPIP Verbindungsprofil]
@@ -1992,8 +2006,8 @@ option 33         ## request Static Routes
 option 12 "hostname" ## provide hostname
 .fo on
 wobei #hostname# durch den Wert der Umgebungsvariable
-HOSTNAME ersetzt wird. Da diese Option dem DHCP Server 
-lediglich zur VerfÅgung gestellt wird, und nicht von dort 
+HOSTNAME ersetzt wird. Da diese Option dem DHCP Server
+lediglich zur VerfÅgung gestellt wird, und nicht von dort
 zurÅchgegeben wird, so wird sie entweder abgefragt,
 oder erscheint gar nicht in der Konfigurarionsdatei.
 
@@ -2019,17 +2033,17 @@ entschieden werden, ob eine Sicherheitskopie benîtigt wird,
 bevor die Datei Åberschrieben wird.
 .
 Beim ersten Schreiben der Datei trÑgt damit die Datei das
-erweiterte Attribute nicht. Dann wird eine Sicherungskopie mit 
+erweiterte Attribute nicht. Dann wird eine Sicherungskopie mit
 dem Namen *%etc%\dhcpcd.bak* erstellt, wobei eine bereits
 mit diesem Namen existierende Datei Åberschrieben wird.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- wenn die Konfiguration des DHCP Clients nicht aktiviert ist, 
+- wenn die Konfiguration des DHCP Clients nicht aktiviert ist,
   so wird der DHCP Client mit der gegenwÑrtig vorhandenen
   Konfigurationsdatei verwendet.
-- die Sicherungsdatei wird nicht zurÅckgesichert, wenn die 
+- die Sicherungsdatei wird nicht zurÅckgesichert, wenn die
   Konfiguration durch den [=TITLE] zuvor aktiviert wurde und dann
   deaktiviert wird.
 .at
@@ -2067,6 +2081,8 @@ _*Neu:*_
   des [.IDPNL_CONFIGURE_DHCP DHCP Clients]
 - Fehler im GenMac Driver Interface Module behoben, der mit bestimmten Treibern
   die Benutzung von WPA-VerschlÅsselung verhindert
+- neue Eigenschaften-Seite [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] fÅr Verbindungsprofil
+  hinzugefÅgt
 
 _*Online-Hilfe:*_
 .ul compact
@@ -2074,6 +2090,8 @@ _*Online-Hilfe:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP2]: neue Seite fÅr DHCP-Eigenschaften hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: neue Seite fÅr DHCP-Eigenschaften hinzugefÅgt
 - [.IDPNL_CONFIGURE_DHCP]: neue Seite Åber DHCP-Konfiguration hinzugefÅgt
+- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: neue Seite fÅr Autostart-Eigenschaften des Verbindungsprofils
+  hinzugefÅgt
 
 .. ----------------------------------------
 .3 Version 3.10
@@ -2083,7 +2101,7 @@ _*Online-Hilfe:*_
 _*Neu:*_
 .ul
 - nach Verbindungsabbau wird die TCP/IP-Schnittstelle des kabellosen
-  Netzwerkadapters auf eine LLA-Adresse (169.254/16) gesetzt, dies 
+  Netzwerkadapters auf eine LLA-Adresse (169.254/16) gesetzt, dies
   behebt Probleme bei der Verwendung des Netzwerkprotokolls *NetBIOS
   Åber TCP/IP*. Dies kann in den [.IDPNL_PROPERTIES_PAGETCPIP]-Eigenschaften
   abgeschaltet werden.
@@ -2093,25 +2111,25 @@ _*Neu:*_
 - neue Eigenschaftenseite [.IDPNL_PROPERTIES_PAGEWPASUPP] und ein entsprechendes
   UntermenÅ *[=IDT_IDMEN_WPASUPP]* hinzugefÅgt, um den WPA Supplicant sichtbar
   machen und dessen Debug-Ausgabe festzulegen zu kînnen.
-- Die PrioritÑt des WPA Supplicant wurde auf "Foreground Server" angehoben, sodass 
+- Die PrioritÑt des WPA Supplicant wurde auf "Foreground Server" angehoben, sodass
   der periodische WPA SchlÅsselaustausch auch dann funktioniert, wÑhrend CPU-intensive
   Anwendungen laufen.
   Der Eintrag *[=IDT_IDMEN_WPASUPP_RECFG]* im MenÅ *[=IDT_IDMEN_WPASUPP]* ermîglicht
   es, die Verbindung zum WPA Supplicant zu erneuern, wenn der SchlÅsselaustausch
   dennoch zusammenbricht.
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
-- [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften] 
+- [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP Eigenschaften]
   *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]*
   hinzugefÅgt, um den Wireless LAN Router in die Datei %ETC%\hosts einzutragen,
   sodass er immer unter demselben Namen erreichbar ist
 - Dialog [.IDPNL_PROFILE] umbenannt und erweitert, nun kann ein Verbindungsprofil
   aus diesem Dialog heraus aktiviert werden.
-- [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert, sodass er nun mit der Escape-Taste 
+- [.IDPNL_HOTSPOT_SCAN Scan-Dialog] erweitert, sodass er nun mit der Escape-Taste
   beendet werden kann
 
 _*Behobene Fehler:*_
 .ul
-- Fehler im GenMac Driver Interface Module behoben, der unter UmstÑnden 
+- Fehler im GenMac Driver Interface Module behoben, der unter UmstÑnden
   mehr als 100% SignalstÑrke ermittelte
 - Fehler im WPA Supplicant behoben, der bei Verwendung von bestimmten GenMac-Treibern
   den Verbindungsaufbau zu Zugangspunkten (Access Points) erheblich verzîgerte
@@ -2120,22 +2138,22 @@ _*Behobene Fehler:*_
 - Der DHCP Client-Deamon wird nun beendet, wenn Radio deaktiviert wird und
   die TCP/IP-Schnittstelle der Wireless LAN Einheit mit DHCP konfiguriert wurde.
   Die ermîglicht eine saubere [.IDPNL_CONFIGURE_SWITCH].
-- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP-SchlÅssel], die im hexadezimaler 
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP-SchlÅssel], die im hexadezimaler
   Schreibweise eingegeben werden, kînnen nun auch mit *0X* (also mit grossem X)
   beginnen
-- das Programm bricht nun nicht mehr ab, wenn die Eigenschaft [=IDT_IDTXT_WPAPSK] 
+- das Programm bricht nun nicht mehr ab, wenn die Eigenschaft [=IDT_IDTXT_WPAPSK]
   auf der Seite [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] fÅr *[=IDT_IDSTR_WEPMODE_WPA_PSK]*
   oder *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* lÑnger als 43 Zeichen ist (mîglich sind 63 Zeichen)
 - Eintrag *[=IDT_IDMEN_IPCFG_PING]* zum MenÅ *[=IDT_IDMEN_IPCFG]* hinzugefÅgt.
 - DHCP Behandlung Åberarbeitet, um das mehrmalige Versenden von DHCP-Anfrage zu verhindern
-- Fehlerbehebung fÅr seltene FÑlle, wo eine Verbindung ohne VerschlÅsselung Åber das 
+- Fehlerbehebung fÅr seltene FÑlle, wo eine Verbindung ohne VerschlÅsselung Åber das
   GenPrism-Treiberinterface nicht mîglich war
 
 _*Online-Hilfe:*_
 .ul compact
 - [.IDPNL_MOUSEACTIONS]: Informationen Åber neue Mausaktionen hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zu neuen Eigenschaften
-  *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt 
+  *[=IDT_IDCHB_GATEWAYNAME]* und *[=IDT_IDTXT_GATEWAYNAME]* hinzugefÅgt
 - [.IDPNL_PROPERTIES_PAGEWPASUPP]: neue Eigenschaftenseite hinzugefÅgt
 - [.IDPNL_PROFILE]: Abschnitt Åberarbeitet und Information Åber neue SchaltflÑche
   *[=IDT_IDPBS_SELECTPROFILE]* hinzugefÅgt
@@ -2152,7 +2170,7 @@ _*Neu:*_
 - Die TCP/IP-Schnittstelle der WLAN-Einheit wird beim Start dekonfiguriert, wenn
   der Funk beim Start automatisch ausgeschaltet wird, und zu diesem Zeitpunkt
   diese TCP/IP-Schnittstelle konfiguriert ist
-- wenn die TCP/IP-Schnittstelle fÅr die Wireless LAN Einheit 
+- wenn die TCP/IP-Schnittstelle fÅr die Wireless LAN Einheit
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manuell] festgelegt wird, kann im Dialog fÅr
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP weitere TCP/IP-Optionen] die
   Grî·e der MTU, isbesondere fÅr DSL-Verbindungen, konfiguriert werden.
@@ -2167,11 +2185,11 @@ _*Behobene Fehler:*_
   korrekt wieder aktiviert, wenn der Funk wieder eingeschaltet wird
 - der [.IDPNL_CONFIGURE_SCRIPT Aufruf des Skripts bei Verbindungsaufbau]
   erfolgt nun erst, nachdem die Wireless TCP/IP-Schnittstelle verfÅgbar ist
-- Die Berechnung der gemeldeten SignalstÑrke in Prozent im 
+- Die Berechnung der gemeldeten SignalstÑrke in Prozent im
   im GenMac Driver Interface Module (DIM) wurde korrigiert.
 - Bei Addressbereichskonflikten, die bei
   [.IDPNL_CONFIGURE_HYBRID Wechsel zwischen kabellosen und kabelgebundenen Verbindungen zu demselben Netzwerk]
-  auftreten kînnen, werden nunmehr existierende Routen fÅr die zu dekonfigurierende 
+  auftreten kînnen, werden nunmehr existierende Routen fÅr die zu dekonfigurierende
   TCP/IP-Schnittstelle gelîscht und fÅr die verbleibende TCP/IP-Schnittstelle neu gesetzt.
 
 _*Online-Hilfe:*_
@@ -2179,7 +2197,7 @@ _*Online-Hilfe:*_
 - [.IDPNL_MAIN]: Hinweis auf WPA supplicant hinzugefÅgt
 - [.IDPNL_PREREQUISITES]: Voraussetzungen fÅr WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
-- [.IDPNL_PROPERTIES_PAGETCPIP]: Information zur neuen Eigenschaft *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt 
+- [.IDPNL_PROPERTIES_PAGETCPIP]: Information zur neuen Eigenschaft *[=IDT_IDCHB_TRIGGERWAN]* hinzugefÅgt
   [.IDPNL_PROPERTIES_PAGETCPIP]: Informationen zur Eigenschaft *[=IDT_IDTXT_CONFLRESOLVE]* hinzugefÅgt
 - [.IDPNL_CONFIGURE_SECURITY]: Informationen Åber WPA-VerschlÅsselung hinzugefÅgt
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Informationen Åber Konfiguration der MTU hinzugefÅgt
@@ -2698,7 +2716,7 @@ Erste verîffentlichte Version
 .
 Danksagungen gehen an:
 .ul
-- Jouni Malinen [mailto:jkmaline@cc.hut.fi] fÅr die Erstellung des 
+- Jouni Malinen [mailto:jkmaline@cc.hut.fi] fÅr die Erstellung des
 .sl
   - [http://hostap.epitest.fi WPA Supplicant]
 .el
