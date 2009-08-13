@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2008
 *
-* $Id: llaecs.c,v 1.11 2009-07-02 00:01:48 cla Exp $
+* $Id: llaecs.c,v 1.12 2009-08-13 21:09:55 cla Exp $
 *
 * ===========================================================================
 *
@@ -40,6 +40,7 @@
 
 #define EXENAME_DHCP_CLIENT  "DHCPCD.EXE"
 #define SEM_DHCPCD_COM       "\\SEM32\\DHCPCOM"
+#define TIME_WAIT 1000
 
 static   PSZ            pszHelpText =
 
@@ -66,54 +67,34 @@ static BOOL _isClientDeamonReady( PULONG pulMaxWait)
 
 do
    {
-
-   // initialize
-   rc = WtkInitializeProcessStatus( &hp, 0);
+   // wait for DHCP client deamon
+   rc = WtkWaitProcess( NULLHANDLE, EXENAME_DHCP_CLIENT, TIME_WAIT, pulMaxWait);
    if (rc != NO_ERROR)
-      break;
+       break;
 
-   // execute verification steps
    do
       {
-      // check for the executable
-      rc = WtkQueryProcess( hp, EXENAME_DHCP_CLIENT, 0, &pi);
-      if (rc != NO_ERROR)
-         break;
-
       // check for the mutex semaphore securing
       // access to the message memory
       rc = DosOpenMutexSem( SEM_DHCPCD_COM, &hmtx);
-      if (rc != NO_ERROR)
+      if (rc == NO_ERROR)
+         {
+         fClientDeamonReady = TRUE;
+         break;
+         }
+
+      if (*pulMaxWait < TIME_WAIT);
          break;
 
-      // everything ready
-      fClientDeamonReady = TRUE;
+      DosSleep( TIME_WAIT);
 
-      // give up some more time to be sure
-      DosSleep( 300);
+      } while (TRUE);
 
-      } while (FALSE);
+   // client deamon is up
 
-   // exit if client ready
-   if (fClientDeamonReady)
-      break;
-
-   // if wait time over, quit
-   if (!*pulMaxWait)
-      break;
-   (*pulMaxWait)--;
-
-   // sleep a sec
-   DosSleep( 1000);
-
-   } while (TRUE);
-
-// on error, don't block anylonger
-if (rc)
-   fClientDeamonReady = TRUE;
+   } while (FALSE);
 
 // cleanup
-if (hp) WtkTerminateProcessStatus( hp);
 if (hmtx) DosCloseMutexSem( hmtx);
 return fClientDeamonReady;
 }
