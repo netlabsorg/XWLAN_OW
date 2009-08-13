@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlannld.inc,v 1.19 2009-08-13 21:14:57 cla Exp $
+.. $Id: xwlannld.inc,v 1.20 2009-08-13 21:35:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2049,6 +2049,8 @@ _*Nieuw:*_
   with certain drivers
 - added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
   connection profile
+- fixed bug that took a lot of time to add the router name to long
+  host files
 
 _*Online Help:*_
 .ul compact

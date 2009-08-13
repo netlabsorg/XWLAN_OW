@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlanita.inc,v 1.30 2009-08-13 21:14:56 cla Exp $
+.. $Id: xwlanita.inc,v 1.31 2009-08-13 21:35:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2051,6 +2051,8 @@ _*Nuovo:*_
   with certain drivers
 - added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
   connection profile
+- fixed bug that took a lot of time to add the router name to long
+  host files
 
 _*Online Help:*_
 .ul compact

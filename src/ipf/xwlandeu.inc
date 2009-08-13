@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlandeu.inc,v 1.183 2009-08-13 21:14:56 cla Exp $
+.. $Id: xwlandeu.inc,v 1.184 2009-08-13 21:35:13 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -2083,6 +2083,8 @@ _*Neu:*_
   die Benutzung von WPA-VerschlÅsselung verhindert
 - neue Eigenschaften-Seite [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] fÅr Verbindungsprofil
   hinzugefÅgt
+- Fehler behoben, der fÅr das Eintragen des Routernamens in gro·e hosts-Dateien
+  sher viel Zeit benîtigte
 
 _*Online-Hilfe:*_
 .ul compact
