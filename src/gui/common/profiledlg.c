@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: profiledlg.c,v 1.33 2009-08-13 21:14:56 cla Exp $
+* $Id: profiledlg.c,v 1.34 2009-08-14 19:13:31 cla Exp $
 *
 * ===========================================================================
 *
@@ -180,8 +180,8 @@ static VOID _showWindowList( HWND hwnd, PULONG pulControlList, ULONG ulControlCo
          ULONG          i;
 for (i = 0; i < ulControlCount; i++)
    {
-   DPRINTF(( "%s: %s window 0x%08x\n", __FUNCTION__,
-             (fShow) ? "show" : "hide",  *(pulControlList + i)));
+   // DPRINTF(( "%s: %s window 0x%08x\n", __FUNCTION__,
+   //          (fShow) ? "show" : "hide",  *(pulControlList + i)));
 
    SHOWWINDOW( hwnd, *(pulControlList + i), fShow);
    }

@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003-2008
 *
-* $Id: tcphosts.c,v 1.5 2009-08-13 21:35:13 cla Exp $
+* $Id: tcphosts.c,v 1.6 2009-08-14 19:10:34 cla Exp $
 *
 * ===========================================================================
 *
@@ -147,7 +147,9 @@ do
                if ((ulNewLineLen == ulLineLen) &&
                    (!strncmp( pszLine, szNewLine, ulLineLen)))
                   {
+#if COMPILE_PRINTDEBUG_MODIFICATIONS
                   printf( "> searched line found: %s\n", szNewLine);
+#endif
                   fLineFound = TRUE;
                   break;
                   }
