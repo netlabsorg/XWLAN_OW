@@ -9,8 +9,10 @@
  IniAppname =    'Wireless LAN Monitor:Properties';
  OptionList =    'Debug_TCPIPConfig',               /* configure TCP/IP        */
                  'Debug_DriverAccess',              /* access DIM modules      */
-                 'Debug_DHCPRejectOptions',         /* enables DHCP workaround */
                  'Debug_EnableNetworkSelection',    /* enables profile page    */
+
+
+ Unused =        'Debug_DHCPRejectOptions',         /* enables DHCP workaround */
 
  fShow      = 0;
  fDebug     = 0;
