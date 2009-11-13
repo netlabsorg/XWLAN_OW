@@ -7,7 +7,7 @@
 ..
 .. Copyright (c) WLan Project 2003
 ..
-.. $Id: xwlaneng.inc,v 1.193 2009-08-13 21:35:13 cla Exp $
+.. $Id: xwlaneng.inc,v 1.194 2009-11-13 12:50:03 cla Exp $
 ..
 .. ===========================================================================
 ..
@@ -1385,6 +1385,7 @@ order to allow to take appropriate action within the script:
 - [.FN_VAR_SSID WLAN__SSID]
 - [.FN_VAR_IPCONFIG WLAN__IPCONFIG]
 - [.FN_VAR_IPINTERFACE WLAN__IPINTERFACE]
+- [.FN_VAR_IPADDRESS WLAN__IPADDRESS]
 - [.FN_VAR_IPNETMASK WLAN__IPNETMASK]
 - [.FN_VAR_DRIVERNAME WLAN__DRIVERNAME]
 - [.FN_VAR_DRIVERTITLE WLAN__DRIVERTITLE]
@@ -1405,6 +1406,7 @@ order to allow to take appropriate action within the script:
 - [.FN_VAR_SSID WLan.__SSID]
 - [.FN_VAR_IPCONFIG WLan.__IPCONFIG]
 - [.FN_VAR_IPINTERFACE WLan.__IPINTERFACE]
+- [.FN_VAR_IPADDRESS WLan.__IPADDRESS]
 - [.FN_VAR_IPNETMASK WLan.__IPNETMASK]
 - [.FN_VAR_DRIVERNAME WLan.__DRIVERNAME]
 - [.FN_VAR_DRIVERTITLE WLan.__DRIVERTITLE]
@@ -2005,6 +2007,8 @@ _*Online Help:*_
 - [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
 - [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: added panel for new autostart properties of the
   connection profile
+- [.IDPNL_CONFIGURE_SCRIPT_CMD]: added missing link to [.FN_VAR_IPADDRESS WLAN__IPADDRESS]
+- [.IDPNL_CONFIGURE_SCRIPT_REXX]: added missing link to [.FN_VAR_IPADDRESS WLan.__IPADDRESS]
 
 .. ----------------------------------------
 .3 Version 3.10
