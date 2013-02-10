@@ -6,7 +6,7 @@
 *
 * Copyright (c) WLan Project 2003
 *
-* $Id: genmac.c,v 1.73 2008-11-22 17:36:40 cla Exp $
+* $Id: genmac.c,v 1.73 2008/11/22 17:36:40 cla Exp $
 *
 * ===========================================================================
 *
@@ -1251,9 +1251,13 @@ APIRET _Export APIENTRY DimScan( HFILE hfileDriver, PSCANINFOLIST psil, PULONG p
          APIRET         rc = NO_ERROR;
          ULONG          ulMaxInfos;
          BOOL           fDummy;
-         BYTE           bListData[ 4000];
 
-         PNDIS_802_11_BSSID_LIST_EX pble = (PNDIS_802_11_BSSID_LIST_EX) bListData;
+         # // 2012-09-04 SHL Rework to support maximum buffer size
+#        define BLISTDATABYTES 32767    // Max that IOCtl supports
+         // BYTE           bListData[ 4000]; // 2012-09-04 SHL
+         BYTE            *pbListData = NULL;
+         // PNDIS_802_11_BSSID_LIST_EX pble = (PNDIS_802_11_BSSID_LIST_EX) pbListData; // 2012-09-04 SHL
+         PNDIS_802_11_BSSID_LIST_EX pble;
          PNDIS_WLAN_BSSID_EX        pbe;
 
          PSCANINFO      psi;
@@ -1283,11 +1287,19 @@ do
       DosSleep( 200);
       }
 
+   pbListData = malloc(BLISTDATABYTES); // 2012-09-04 SHL
+   if (!pbListData)
+         break;
+
    // now retrieve the list
-   rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData);
+   // rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData); // 2012-09-04 SHL
+   rc = _oidGet(hfileDriver, OID_802_11_BSSID_LIST, pbListData, BLISTDATABYTES);
+
    // DPRINTF(( "XWLAN: reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
    if (rc != NO_ERROR)
       break;
+
+   pble = (PNDIS_802_11_BSSID_LIST_EX)pbListData;
 
    // if nothing found, bail out
    if (!pble->NumberOfItems)
@@ -1348,6 +1360,9 @@ printf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)\n",
       rc = ERROR_MORE_DATA;
 
    } while (FALSE);
+
+   if (pbListData)
+       free(pbListData);
 
 return rc;
 }
