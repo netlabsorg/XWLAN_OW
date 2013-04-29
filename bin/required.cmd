@@ -9,7 +9,7 @@ EXTPROC CHECKPRG
 :
 : Copyright (c) WLan Project 2003
 :
-: $Id: required.cmd,v 1.3 2007-12-22 20:05:15 cla Exp $
+: $Id$
 :
 : ===========================================================================
 :
