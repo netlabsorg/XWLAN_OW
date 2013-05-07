@@ -87,7 +87,7 @@ while( bResult < 1 || bResult > 252)
    {
    DosGetDateTime( &dt);
    time( &now);
-        bResult = (now * dt.hundredths) % 254;
+        bResult = (BYTE) (now * dt.hundredths) % 254;
    DosSleep( 50);
    }
 

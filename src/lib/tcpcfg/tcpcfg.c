@@ -25,11 +25,11 @@
 #define INCL_ERRORS
 #include <os2.h>
 
-#include <tcpcfg.h>
-#include <tcpcfg.ih>
-
 // C library headers
 #include <stdlib.h>
+
+#include <tcpcfg.h>
+#include <tcpcfg.ih>
 
 // --------------------------------------------------------------------------
 
