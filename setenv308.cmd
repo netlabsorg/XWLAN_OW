@@ -1,0 +1,44 @@
+/* 20130126 Andreas Buchinger (AB) */
+/* 
+    Script to set up environment settings for building xwlan
+*/
+
+/* first check if 4OS2 is our command processor */
+Address CMD '@set 4os2test_env=%@eval[2 + 2]';
+if (value('4os2test_env',, 'OS2ENVIRONMENT') = '4') then
+	'set 4os2test_env=1';
+else 
+	'set 4os2test_env=';
+
+/* Path to you lokal xwp plugin directory */
+'set XWP_PLUGINPATH=m:\xworkplace\plugins\xcenter'
+
+/* not both of below settings together cause then printf would be linked 2 times */
+'set DEBUG='
+'set PMPRINTF=1'
+
+/* Compiler vac3 must be set for vac3.08 and vac3.65 */
+/* 'set CPPLOCAL=1' set by csetenv.cmd */
+'set CFG_COMPILER=vac3'
+'set CFG_WARPTK=V4'
+'set CFG_TREE=DEV'
+'set CFG_MT=1'
+
+/* Clear vac3.65 environment when it is set before */
+/* 'REM set CPPLOCAL=1' */
+'set COMPILER365=' 
+
+/* Clear watcom environment as otherwise rules.in falsely thinks we are using watcom */
+'set watcom='
+
+/* Used compiler environment must be set before calling wtkenv */
+/* When not set in config.sys this is done with a script usually located in 
+    your compilers root directory. Often called setenv.cmd or similar. On my 
+    systems I use a script called envicc.cmd loacated in one of the directories
+    in my PATH for this task */
+'call envicc.cmd'
+"@echo Don't forget to edit the hack at the beginning of rules.in (COMPILER365, CPPLOCAL) !!!!!"
+
+/* set up Workplace Shell Toolkit */
+'call p:\wpstk170\bin\wtkenv.cmd vac3'
+

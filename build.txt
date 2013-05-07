@@ -1,0 +1,33 @@
+build.txt - 20130505 Andreas Buchinger
+
+Notes how to build xwlan
+------------------------
+
+In contrary to the original builds which are made with vac3.08 I use vac3.65. 
+Moreover I usually use the newest versions of basic tools like nmake, ilink, rc
+grabbed from various sources like toolkit v4.5, moztools,.... See end of file.
+ 
+- Does not build with rc.exe v5.xx. Use rc v4.00.011 instead.
+- Does not build with DEBUG=1 and PMPRINTF=1 set together
+- nmake does not always honor SET COMPILER365=1 set by vac3.65 setenv.cmd so
+  there's a hack for that at the beginning of rules.in. Seems to be some
+  environment variable memory overflow. Maybe only on my machine.
+- When using vac3.65 the 'Workplace Shell Toolkit' has to be compiled with
+  vac3.65 too of course.
+
+
+Version of used tools
+---------------------
+nmake.exe
+  Operating System/2 Program Maintenance Utility
+  Version 4.00.001 Oct  4 2001
+  
+ilink.exe
+  IBM(R) Linker for OS/2(R), Version 5.0
+
+rc.exe
+  Operating System/2 Resource Compiler
+  Version 4.00.011 Oct 10 2000
+
+icc.exe
+  IBM* C and C++ Compilers for OS/2*, AIX* and for Windows NT**, Version 3.6

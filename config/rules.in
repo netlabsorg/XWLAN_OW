@@ -10,7 +10,9 @@
 # It applies only for using:
 #   - NMAKE
 #   - IBM C Set/2
-#   - IBM Visual Age C++ V3 (may also run with IBM Visual Age C++ V4)
+#   - IBM Visual Age C++ V3 
+#   - IBM Visual Age C++ V3.65
+#	- not tested with #	- not tested with with IBM Visual Age C++ V4
 #
 # For usage with GCC and GNU make use GNUrules.in instead !
 #
@@ -66,7 +68,7 @@
 #  APPTYPE  -  define application type (VIO or PM)                     default: empty
 #  DLL      -  compile a DLL                                           default: compile an EXE
 #  LIBS     -  own libs to be linked (include in dependency list !)    default: empty
-#  EXTLIBS  -  external libs (don not include in dependency list!)     default: empty
+#  EXTLIBS  -  external libs (do not include in dependency list!)      default: empty
 #  DEF      -  definition file (include in dependency list !)          default: no def file
 #  RES      -  resource file (include in dependency list !)            default: file with name of exe/dll
 #  DLLEXT   -  use another filename extension instead of .dll          default: use '.dll'
@@ -78,7 +80,7 @@
 #  LXLITE   -  define this to compress non-debug binaries              default: no compression
 #  IMPLIB   -  build import libs                                       default: build code libs
 #
-#  KEEP     - defines that temporary link files are to keep            default: delte tmp files
+#  KEEP     - defines that temporary link files are to keep            default: delete tmp files
 #
 # ---------------------------------------------------------------------------
 #
@@ -120,6 +122,14 @@
 #
 # ***************************************************************************
 
+# nmake seems to have problems with much env vars. It does not always honor them 
+# when set outside makefile so set them here again
+# work around for nmake env problem when using vac3.65
+COMPILER365=1
+
+# work around for nmake env problem when using vac3.08
+#CPPLOCAL=1
+ 
 !ifndef BASEDIR
 !error in rules.in: BASEDIR must be set in your makfile before including this file.
 !endif
@@ -179,7 +189,7 @@ CC=icc
 RC=rc
 SC=sc
 C_FLAGS_BASE=-q -c -Ss+ -Sp1
-L_FLAGS_BASE=/A:4 /E /L /NOI /NOE /NOL /NOLOGO /MAP
+L_FLAGS_BASE=/A:4 /E /L /NOI /NOE /NOLOGO /MAP
 SC_FLAGS=-maddstar -S128000 -C128000 -mnoint -v
 
 !ifdef CPPLOCAL
@@ -191,14 +201,28 @@ LL=ilink
 C_FLAGS_COMPILER=-W3 -Wcnd-
 L_FLAGS_LINKER= /NOFREE
 !else
+
+!ifdef COMPILER365
+# - VAC3.65 -
+DBG=icsdebug
+CLIB=ilib
+ILIB=ilib
+LL=ilink
+C_FLAGS_COMPILER=-W3 -Wcnd-
+L_FLAGS_LINKER= /NOFREE /NOE so32dll.lib tcp32dll.lib
+#L_FLAGS_LINKER= /NOFREE /NOE tcpip32.lib
+!else
 # - IBM C/Set2 -
 DBG=ipmd
 CLIB=lib
 ILIB=implib
-LL=link386
+LL=li nk386 ---> FEHLER ------------------>
 C_FLAGS_COMPILER=-W3
 L_FLAGS_LINKER=/BATCH
 !endif
+
+!endif
+
 
 # --- check for RC version, this of Toolkit4 supports -n (/nologo)
 RC_FLAGS_LOGO=
@@ -244,7 +268,7 @@ RC_FLAGS_MAIN=$(RC_FLAGS_LOGO) $(RC_FLAGS_USER)
 
 # --- define debug options (always both)
 C_FLAGS_DEBUG=$(C_FLAGS_MAIN) -Tm -Ti+ -DDEBUG
-L_FLAGS_DEBUG=$(L_FLAGS_MAIN) /CO
+L_FLAGS_DEBUG=$(L_FLAGS_MAIN) $(BINDIR)\trcapi.lib
 RC_FLAGS_DEBUG=$(RC_FLAGS_MAIN) -DDEBUG
 
 C_FLAGS_RELEASE=$(C_FLAGS_MAIN) -Ti+ -DNDEBUG
@@ -380,6 +404,7 @@ $*.map
 $(EXTLIBS) $(LIBS)
 $(DEF)
 <<$(KEEP)
+   @$(BASEDIR)\bin\make_buildlevel.cmd $(BASEDIR)\config $(SRCDIR)
    -4 $(LL) $(L_FLAGS) $(DLL_L_FLAGS) @link.tmp
 !ifdef RES
    $(RC) $(RC_FLAGS_LOGO) $(RES) $*$(DLLEXT)
@@ -399,6 +424,7 @@ $*.map
 $(EXTLIBS) $(LIBS)
 $(DEF)
 <<$(KEEP)
+   @$(BASEDIR)\bin\make_buildlevel.cmd $(BASEDIR)\config $(SRCDIR)
    -4 $(LL) $(L_FLAGS) $(EXE_L_FLAGS) @link.tmp
 !ifdef RES
    $(RC) $(RC_FLAGS_LOGO) $(RES) $*.exe
@@ -411,23 +437,45 @@ $(DEF)
 
 !ifdef IMPLIB
 {$(BINDIR)}.dll{$(BINDIR)}.lib:
+!ifndef COMPILER365   
     implib /NOLOGO $*.lib $*.dll
+!endif    
 !ifdef CPPLOCAL
     ilib /NOLOGO /CONV /NOE /NOBR /NOB $*.lib;
+!else
+!ifdef COMPILER365
+    ilib /NOFREE /NOLOGO /NOE /NOBAckup /NOBRowse $*.lib
+!endif
 !endif
 
 {$(BINDIR)}.def{$(BINDIR)}.lib:
+!ifndef COMPILER365    
     implib /NOLOGO $*.lib $*.def
+!endif    
 !ifdef CPPLOCAL
     ilib /NOLOGO /CONV /NOE /NOBR /NOB $*.lib;
+!else
+!ifdef COMPILER365
+    ilib /NOFREE /NOLOGO /NOE /NOBAckup /NOBRowse $*.lib
+!endif
 !endif
 
 !else
 {$(BINDIR)}.obj{$(BINDIR)}.lib:
+!ifdef COMPILER365
+    !$(CLIB) /NOFREE /NOWARN:86 /NOWARN:129 /NOLOGO $@ -+$?;
+# /NOWARN:86  = LIB0086: Object * with no public symbols can never be used.
+# /NOWARN:129 = LIB0129: Library * is being created with an empty dictionary.
+!else
     !$(CLIB) /NOLOGO $@ -+$?;
+!endif
     @if exist $*.bak del $*.bak
 !endif
 
 {$(BINDIR)}.lib{$(BINDIR)}.lst:
+!ifdef COMPILER365
+   $(CLIB) /NOLOGO $*.lib /LIST:$*.lst
+!else
    $(CLIB) /NOLOGO $*,$*.lst;
+!endif
 

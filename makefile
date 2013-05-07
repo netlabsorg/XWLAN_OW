@@ -75,58 +75,58 @@ default: help
 all: doc gui vio
 
 run:
-  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=RUN
+  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=RUN
 
 rel: doc relgui relvio
 
 level: levelgui
 
 install: dim
-  @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL
+  @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=INSTALL
 
 instrel: reldim
-  @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=INSTALL NDEBUG=1
+  @for %%a in ($(INSTALLMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=INSTALL NDEBUG=1
 
 gui: doc dim
-  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 vio: dim
-  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 relgui: doc reldim
-  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 relvio: reldim
-  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+  @for %%a in ($(VIOMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 dim: lib
-  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 reldim: rellib
-  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+  @for %%a in ($(DIMMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 lib: doc
-  @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(LIBMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 rellib: doc
-  @for %%a in ($(LIBMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+  @for %%a in ($(LIBMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 levelgui: reldim
-  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=LEVEL
+  @for %%a in ($(GUIMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=LEVEL
 
 llaecs:
-  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 relllaecs:
-  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
+  @for %%a in ($(LLAECSODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a NDEBUG=1 ARG=ALL
 
 doc:
-  @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=ALL
+  @for %%a in ($(DOCMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=ALL
 
 view: show
 
 show:
-  @for %%a in ($(DOCMODULELIST)) do @$(MAKE) $(ARG) MODULE=%%a ARG=VIEWINF
+  @for %%a in ($(DOCMODULELIST)) do @$(MAKE) /nologo $(ARG) MODULE=%%a ARG=VIEWINF
 
 
 help:

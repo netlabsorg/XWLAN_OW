@@ -10,13 +10,16 @@
  *      CHECK - display match/mismatch only
  *      SET   - sets version info (valid version info must be
  *              already present for that!)
+ *      NEW   - sets new version info with new full version string
+ *              specified (valid version info must be
+ *              already present for that!)
  *
  *    Release tag must follow the following syntax:
  *      VENDORID - upper case character of vendor name
  *      Version  - major, minor and release number
  *
- *    Sample: NETLABS:1.00.00
- *
+ *    Samples: SET NETLABS:1.00.00
+ *             NEW @#netlabs.org/wlan:3.12.0#@##1## 2013-04-29 20:54        MACHINE::::001::@@  XWLAN 2003-2013
  *    Names including blanks are not supported !
  */
 /* The first comment is used as online help text */
@@ -89,13 +92,28 @@
  GlobalVars = GlobalVars '';
  rc = ERROR.NO_ERROR;
 
- ValidActions = 'CHECK SET';
+ ValidActions = 'CHECK SET NEW';
 
 
  DO 1
 
     /* get parm */
+    PARSE ARG parmVar .
+    thisParms = value( parmVar , , "OS2ENVIRONMENT" )
+    thisParms = strip( strip( thisParms ), 'B', '"' )
+  
     PARSE ARG VersionInfo Action BaseDir;
+
+    IF (VersionInfo = 'REXXParms') THEN DO
+        VersionInfo = thisParms
+    END
+    
+    /*
+    SAY 'VerInfo='VersionInfo
+    SAY 'Action='Action
+    SAY 'BaseDir='BaseDir
+    */
+
     IF (VersionInfo = '') THEN
     DO
        SAY 'error: no version info specified.';
@@ -113,6 +131,8 @@
           Action = 'C';
        ELSE IF (POS( Action, 'SET')) THEN
           Action = 'S';
+       ELSE IF (POS( Action, 'NEW')) THEN
+          Action = 'N';
        ELSE
        DO
           SAY 'error: invalid action' action 'specified.';
@@ -187,7 +207,7 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
 
  BldLevelStartTag = '@#';
  BldLevelEndTag   = '#@';
- fSetInfo = (Action = 'S');
+ fSetInfo = (Action = 'S' | Action = 'N');
 
  DO 1
     IF (File = '') THEN LEAVE;
@@ -233,7 +253,10 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
              LEAVE;
           END;
           PARSE VAR DescValue(BldLevelStartTag)DescVersion(BldLevelEndTag)DescLiteral;
-
+          IF (Action = 'N') THEN DO
+            DescValue = VersionInfo
+          END
+          
           /* display status */
           CALL CHAROUT, '-' DescVersion ' - ' FILESPEC( 'N', File)' ';
           IF (DescVersion = VersionInfo) THEN
@@ -244,6 +267,10 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
              DO
                 SAY '*** changed ***';
                 ThisLine = DescStartLine''QuoteStart''BldLevelStartTag''VersionInfo''BldLevelEndTag''DescLiteral''QuoteEnd;
+                IF (Action = 'N') THEN DO
+                  ThisLine = DescStartLine''QuoteStart''VersionInfo''QuoteEnd;
+                  /*SAY 'DescValue=----->'DescValue'<-----'*/
+                END
                 fDescriptionChanged = TRUE;
              END;
              ELSE
