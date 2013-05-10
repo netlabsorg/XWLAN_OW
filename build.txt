@@ -1,11 +1,16 @@
 build.txt - 20130505 Andreas Buchinger
 
-Notes how to build xwlan
-------------------------
+Notes about how to build xwlan
+------------------------------
+nmake is used to build xwlan. Try 'nmake' in root directory to see short help.
+
+Included n.cmd and nc.cmd are short cuts for 'nmake all' and 'nmake clean'.
 
 In contrary to the original builds which are made with vac3.08 I use vac3.65. 
 Moreover I usually use the newest versions of basic tools like nmake, ilink, rc
 grabbed from various sources like toolkit v4.5, moztools,.... See end of file.
+Included 'setenv.cmd' and 'setenv308.cmd' sets environment for vac3.65 or 
+vac3.08 respectively. 
  
 - Does not build with rc.exe v5.xx. Use rc v4.00.011 instead.
 - Does not build with DEBUG=1 and PMPRINTF=1 set together

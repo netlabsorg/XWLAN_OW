@@ -452,7 +452,7 @@ do
    ulResult = WinDlgBox( hwndOwner, hwndParent, _configMoreDlgPageProc, hmodResource, IDDLG_CONFIGMORETCPIP, &cmd);
 
    // copy data back
-   if (ulResult = DID_OK)
+   if (ulResult == DID_OK)
       memcpy(  ptcd, &cmd.tcd, sizeof( cmd.tcd));
 
    } while (FALSE);
