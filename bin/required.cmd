@@ -31,4 +31,5 @@ ENV:PATH  UNZIP.EXE     UNZIP.EXE of Info-ZIP
 ENV:PATH  FASTDEP.EXE   Fast Dependency Scanner
 ENV:PATH  LXLITE.EXE    Executable Packer
 ENV:PATH  HTEXT.CMD     Hypertext/2 IPF Preprocessor
+ENV:PATH  UNLOCK.EXE    Unlock locked files (unlock.exe)
 ENV:INCLUDE WTK.H       Workplace Shell Toolkit

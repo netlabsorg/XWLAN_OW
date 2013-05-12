@@ -116,6 +116,7 @@ clean:
 install: all
     @-md $(XWP_PLUGINPATH)\xwlan >NUL 2>&1
     @echo Installing XWLan XCenter widget...
+    @for %%i in ($(XWP_PLUGINPATH)\xwlan*.dll) do @unlock %%i >NUL 2>&1
     @copy $(BINDIR)\xwlan*.dll $(XWP_PLUGINPATH)
     @copy $(BINDIR)\xwlan???.nls $(XWP_PLUGINPATH)\xwlan
     @echo $(ENDMSG)

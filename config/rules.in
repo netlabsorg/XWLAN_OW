@@ -216,7 +216,7 @@ L_FLAGS_LINKER= /NOFREE /NOE so32dll.lib tcp32dll.lib
 DBG=ipmd
 CLIB=lib
 ILIB=implib
-LL=li nk386 ---> FEHLER ------------------>
+LL=link386
 C_FLAGS_COMPILER=-W3
 L_FLAGS_LINKER=/BATCH
 !endif

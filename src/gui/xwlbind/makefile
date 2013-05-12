@@ -75,6 +75,9 @@ clean:
    -@for %%a in ($(FILESTOCLEAN)) do @del %%a /N >NUL 2>&1
    @echo $(ENDMSG)
 
+install: all
+   @echo Nothing to install in here (only to prevent nmake error message) >NUL
+
 # --- special pseudo targets
 
 dll: $(BINDIR)\$(STEM).dll
