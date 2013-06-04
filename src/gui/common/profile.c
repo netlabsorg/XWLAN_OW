@@ -119,6 +119,10 @@ typedef struct _STREAMPROFILE {
 #define SPID_DHCPCFGDATA_DNSAUPDATECMD                0x01611
 #define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01612
 
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"      // 20130601 AB hack, ToDo FIXME, currently not NLS aware
+
+
+static APIRET _writeProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd, BOOL fMergeNewValues);
 //  // --------------------------------------------------------------------------
 //
 //  static VOID _decodeAndSetWepKey( PSZ pszBuffer, ULONG ulBuflen,
@@ -405,8 +409,11 @@ static APIRET _readProfileData( HINI hini, PSZ pszProfileName,
                                 PPROFILEDATA ppd, PSTREAMPROFILE *ppspNewValues)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          i;
+         ULONG          i, ulMemSize, ulMemFlags;
          BOOL           fProfileAvailable = FALSE;
+         int            iProfileDamaged = FALSE;         // 20130601 AB damage in stream profile is marked
+                                                         //             lower 2 bytes - number of first damaged value
+                                                         //             upper 2 bytes - bit field position indicating sort of damage
          PROFILEDATA    pdTmp;
 
          PROFILEDATA_1000 pd1000;
@@ -488,6 +495,23 @@ do
       // loop all vars
       for (i = 0, pv = psp->av; i < psp->ulValueCount; i++, pv = PNEXTVALUE( pv))
          {
+
+         ulMemSize = sizeof(pv->ulValueId) + sizeof(pv->ulValueLen) + sizeof(pv->ulValue);  // length of header
+         rc = DosQueryMem(pv, &ulMemSize, &ulMemFlags);
+         if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) )
+            { // invalid mem
+            if (!iProfileDamaged) iProfileDamaged = i;
+            iProfileDamaged |= 0x0001 << 16;
+            break;
+            }
+         ulMemSize = pv->ulValueLen;
+         rc = DosQueryMem( &(pv->ulValue), &ulMemSize, &ulMemFlags);
+         if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) )
+            { // invalid mem
+            if (!iProfileDamaged) iProfileDamaged = i;
+            iProfileDamaged |= 0x0002 << 16;
+            break;
+            }
 
          fValueValid = TRUE;
 
@@ -685,6 +709,30 @@ do
                // store it if requested
                if ((ppspNewValues) && (pvNewValue))
                   {
+                  // check if memory is accessable (is not in case of corrupted profile data)
+                  ulMemSize = sizeof(pv->ulValueId) + sizeof(pv->ulValueLen) + sizeof(pv->ulValue); // length of header
+                  rc = DosQueryMem(pv, &ulMemSize, &ulMemFlags);
+                  if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) )
+                     { // invalid mem
+                     if (!iProfileDamaged) iProfileDamaged = i;
+                     iProfileDamaged |= 0x0004 << 16;
+                     break;
+                     }
+                  ulMemSize = pv->ulValueLen;
+                  rc = DosQueryMem( pv, &ulMemSize, &ulMemFlags);
+                  if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) || ulMemSize > 0xFFFF)
+                     { // invalid mem
+                     if (!iProfileDamaged) iProfileDamaged = i;
+                     iProfileDamaged |= 0x0008 << 16;
+                     break;
+                     }
+                  rc = DosQueryMem( pvNewValue, &ulMemSize, &ulMemFlags);
+                  if ( rc != NO_ERROR || !(ulMemFlags & PAG_WRITE) )
+                     { // invalid mem
+                     if (!iProfileDamaged) iProfileDamaged = i;
+                     iProfileDamaged |= 0x0010 << 16;
+                     break;
+                     }
                   memcpy( pvNewValue, pv, VALUESIZE( pv));
                   (*ppspNewValues)->ulSize += VALUESIZE( pv);
                   (*ppspNewValues)->ulValueCount++;
@@ -696,7 +744,11 @@ do
          } // for (i = 0, pv = psp->av; ...
 
       // stream profile read
-      fProfileAvailable = TRUE;
+      if (iProfileDamaged)
+         {
+         fProfileAvailable = FALSE;    // 20130531 AB set profile to not available when data points to invalid memory
+         }
+      else fProfileAvailable = TRUE;
 
       } // if (rc == NO_ERROR)
 
@@ -750,8 +802,25 @@ do
       ppd->tcd.ulNameserverAddress  = pd1000.tcd1000.ulNameserverAddress;
       strcpy( ppd->tcd.szDomainName, pd1000.tcd1000.szDomainName);
 
-      // legacy profile read
-      fProfileAvailable = TRUE;
+      if (iProfileDamaged)                                              // 20130531 AB stream profile damaged, mark it into profile name
+         {
+         CHAR szTempBuf[PROFILE_NAME_MAXLEN + 1];
+
+         fProfileAvailable = FALSE;                                     // set profile to not available when damaged
+         while (strlen(ppd->nd.szProfileName) < sizeof(pd1000.nd1000.szProfileName) - 1)
+            {  // fill profile name with blanks
+            strcat(ppd->nd.szProfileName, " ");
+            }
+         sprintf(szTempBuf, " %.14s 0x%08X", IDT_IDSTR_DAMAGED_PROFILE, iProfileDamaged);                         // shorten NLS text for damaged profile if necessary and add failure code
+         strcpy(&ppd->nd.szProfileName[sizeof(pd1000.nd1000.szProfileName) - 1 - strlen(szTempBuf)], szTempBuf);  // build new profile name
+
+         DeleteProfile( pszProfileName );                               // delete damaged profile and create new one with
+         strcpy(pszProfileName, ppd->nd.szProfileName);
+         rc = _writeProfileData( hini, ppd->nd.szProfileName, ppd, FALSE);     // write new profile data
+         if (rc != NO_ERROR)
+            break;
+         }
+      else fProfileAvailable = TRUE;
 
       } // if (rc == NO_ERROR)
 

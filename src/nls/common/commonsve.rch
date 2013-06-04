@@ -393,6 +393,8 @@
 #define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Varningar (tyst)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fel (v„ldigt tyst)"
 
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"
+
 // ---------------- status strings
 
 #define IDT_IDSTR_STATUS_NOCARDDETECTED     "Inget WLAN kort uppt„ckt:"

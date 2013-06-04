@@ -394,6 +394,8 @@
 #define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Avvisi (discreto)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errori (molto discreto)"
 
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"
+
 // ---------------- status strings
 
 #define IDT_IDSTR_STATUS_NOCARDDETECTED     "Nessuna scheda WLAN rilevata:"

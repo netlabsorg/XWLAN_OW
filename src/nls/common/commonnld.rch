@@ -393,6 +393,8 @@
 #define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Waarschuwingen (stil)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fouten (erg stil)"
 
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"
+
 // ---------------- status strings
 
 #define IDT_IDSTR_STATUS_NOCARDDETECTED     "Geen WLAN kaart gevonden:"

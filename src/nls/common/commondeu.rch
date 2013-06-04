@@ -391,6 +391,8 @@
 #define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Warnungen (leise)"
 #define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Fehler (sehr leise)"
 
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- fehlerhaft"
+
 // ---------------- status strings
 
 #define IDT_IDSTR_STATUS_NOCARDDETECTED     "Keine WLAN-Karte gefunden:"
