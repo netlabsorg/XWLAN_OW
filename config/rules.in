@@ -10,7 +10,7 @@
 # It applies only for using:
 #   - NMAKE
 #   - IBM C Set/2
-#   - IBM Visual Age C++ V3 
+#   - IBM Visual Age C++ V3
 #   - IBM Visual Age C++ V3.65
 #	- not tested with #	- not tested with with IBM Visual Age C++ V4
 #
@@ -122,7 +122,7 @@
 #
 # ***************************************************************************
 
-# nmake seems to have problems with much env vars. It does not always honor them 
+# nmake seems to have problems with much env vars. It does not always honor them
 # when set outside makefile so set them here again
 # work around for nmake env problem when using vac3.65
 COMPILER365=1
@@ -209,7 +209,7 @@ CLIB=ilib
 ILIB=ilib
 LL=ilink
 C_FLAGS_COMPILER=-W3 -Wcnd-
-L_FLAGS_LINKER= /NOFREE /NOE so32dll.lib tcp32dll.lib
+L_FLAGS_LINKER= /NOFREE /NOE /Debug so32dll.lib tcp32dll.lib
 #L_FLAGS_LINKER= /NOFREE /NOE tcpip32.lib
 !else
 # - IBM C/Set2 -
@@ -437,9 +437,9 @@ $(DEF)
 
 !ifdef IMPLIB
 {$(BINDIR)}.dll{$(BINDIR)}.lib:
-!ifndef COMPILER365   
+!ifndef COMPILER365
     implib /NOLOGO $*.lib $*.dll
-!endif    
+!endif
 !ifdef CPPLOCAL
     ilib /NOLOGO /CONV /NOE /NOBR /NOB $*.lib;
 !else
@@ -449,9 +449,9 @@ $(DEF)
 !endif
 
 {$(BINDIR)}.def{$(BINDIR)}.lib:
-!ifndef COMPILER365    
+!ifndef COMPILER365
     implib /NOLOGO $*.lib $*.def
-!endif    
+!endif
 !ifdef CPPLOCAL
     ilib /NOLOGO /CONV /NOE /NOBR /NOB $*.lib;
 !else

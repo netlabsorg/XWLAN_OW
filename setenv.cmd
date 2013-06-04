@@ -1,5 +1,5 @@
 /* 20130126 Andreas Buchinger (AB) */
-/* 
+/*
     Script to set up environment settings for building xwlan
 */
 
@@ -7,15 +7,15 @@
 Address CMD '@set 4os2test_env=%@eval[2 + 2]';
 if (value('4os2test_env',, 'OS2ENVIRONMENT') = '4') then
 	'set 4os2test_env=1';
-else 
+else
 	'set 4os2test_env=';
 
 /* Path to you lokal xwp plugin directory */
 'set XWP_PLUGINPATH=m:\xworkplace\plugins\xcenter'
 
 /* do not use both of below settings together cause then printf would be linked 2 times */
- 'set DEBUG=' 
- 'set PMPRINTF=1' 
+ 'set DEBUG=1'
+ 'set PMPRINTF='
 
 /* Compiler vac3 must be set for vac3.08 and vac3.65 */
 'set CFG_COMPILER=vac3'
@@ -31,14 +31,14 @@ else
 'set watcom='
 
 /* Used compiler environment must be set before calling wtkenv */
-/* When not set in config.sys this is done with a script usually located in 
-    your compilers root directory. Often called setenv.cmd or similar. On my 
+/* When not set in config.sys this is done with a script usually located in
+    your compilers root directory. Often called setenv.cmd or similar. On my
     systems I use a script called envicc365.cmd loacated in one of the directories
     in my PATH for this task */
 'call envicc365.cmd'
 "@echo Don't forget to edit the hack at the beginning of rules.in (COMPILER365, CPPLOCAL) !!!!!"
 
-/* Optionaly use os2 toolkit v4.5 headers 
+/* Optionaly use os2 toolkit v4.5 headers
    When not commented out corrects envar INCLUDE to point to toolkit v4.5 first */
 /*'call envtk45.cmd'*/
 

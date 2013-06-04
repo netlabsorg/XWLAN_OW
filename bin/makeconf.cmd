@@ -3,7 +3,7 @@
  *
  *  Syntax: makeconv.cmd <mkinfile> [sourcefile] <outfile>
  *
- *  cfgconv.cmd takes simple makefiles containing symbol definitons
+ *  makeconv.cmd takes simple makefiles containing symbol definitons
  *  and either
  *   - converts them to other formats (like e.g. C-header files)
  *   - applies the values to other files
