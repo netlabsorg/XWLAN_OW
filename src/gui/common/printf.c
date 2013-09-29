@@ -186,7 +186,9 @@ int vprintf(const char *f, va_list argptr)
     LONG  i, newind;               /* work */
     UCHAR ch;                      /* .. */
 
-    count=vsprintf(buffer, f, argptr);
+
+    count = sprintf(buffer, "P%03d,T%d " , ppib->pib_ulpid, ptib->tib_ptib2->tib2_ultid );
+    count += vsprintf(buffer + count, f, argptr);
 
     if (count<0) return count-1000;/* bad start */
 
