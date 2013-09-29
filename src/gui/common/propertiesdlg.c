@@ -123,8 +123,8 @@ for (i = 0, pdc = pdl->adc; i < pdl->ulDriverCount; i++, pdc++)
 
 // select current driver or top item
 SETSELECTION( hwnd, ulListboxId,
-              (ulSelectItem != LIT_NONE) ? 
-                 ulSelectItem : 
+              (ulSelectItem != LIT_NONE) ?
+                 ulSelectItem :
                  QUERYTOPITEM( hwnd, ulListboxId));
 return TRUE;
 }
@@ -250,7 +250,7 @@ do
    // now get the info
    if (pdrd)
       WLanGetDriverInfo( hfileDriver, pdrd);
-   ulIpInterface = ClientGetIpInferfaceForDriver( pszDriverName, 
+   ulIpInterface = ClientGetIpInferfaceForDriver( pszDriverName,
                                                   hfileDriver,
                                                   &fQueriedFromDriver);
 
@@ -282,7 +282,7 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_RADIOSTARTUP,
                      psdd->hmodResource, IDSTR_RADIOPROFILE,
                      IDSTR_RADIOOFF - IDSTR_RADIOPROFILE + 1);
-      DLGINITSPIN( hwnd, IDSPB_RADIOSTOPWAIT,  
+      DLGINITSPIN( hwnd, IDSPB_RADIOSTOPWAIT,
                    MAX_DISABLERADIOONDISCONNECTWAIT,
                    MIN_DISABLERADIOONDISCONNECTWAIT);
       CLICKEDBUTTON( hwnd, IDCHB_RADIOSTOP);
@@ -336,26 +336,26 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGEMOUSE:
-      _setupListbox( hwnd, IDCBX_MB1DBLCLICK, 
+      _setupListbox( hwnd, IDCBX_MB1DBLCLICK,
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
                      MOUSE__MAX_MB1DBL);
 
-      _setupListbox( hwnd, IDCBX_SMB1DBLCLICK, 
+      _setupListbox( hwnd, IDCBX_SMB1DBLCLICK,
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
                      MOUSE__MAX_MB1DBL);
 
-      _setupListbox( hwnd, IDCBX_CMB1DBLCLICK, 
+      _setupListbox( hwnd, IDCBX_CMB1DBLCLICK,
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
                      MOUSE__MAX_MB1DBL);
 
-      _setupListbox( hwnd, IDCBX_AMB1DBLCLICK, 
+      _setupListbox( hwnd, IDCBX_AMB1DBLCLICK,
                      psdd->hmodResource, IDSTR_MB1DBL_NEXTPRFSCAN,
                      MOUSE__MAX_MB1DBL);
       break;
 
    case IDDLG_PROPERTIES_PAGEDISPLAY:
       _setupBitmapSizeListbox( hwnd, IDCBX_BITMAPSIZE, psdd->hmodResource);
-      _setupListbox( hwnd, IDCBX_BITMAPROTATION, 
+      _setupListbox( hwnd, IDCBX_BITMAPROTATION,
                      psdd->hmodResource, IDSTR_ROTATION_0,
                      IDSTR_ROTATION_270 - IDSTR_ROTATION_0 + 1);
       break;
@@ -372,11 +372,19 @@ switch (ulWindowId)
 
       szItemText[ 0] = 0;
       QUERYTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
-      strcat( szItemText, " V");
+      strcat( szItemText, " v");
       WtkQueryVersion( &szItemText[ strlen( szItemText)], sizeof( szItemText) - strlen( szItemText));
       p = strrchr( szItemText, '.');
       strcpy( p, p + 1);
       SETTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+
+      QUERYTEXTVALUE( hwnd, IDTXT_VERSION, szItemText);
+      strncat( szItemText, REVISION, 10);
+      strcat( szItemText, " (" __DATE__ " " __TIME__ ")" );
+      #ifdef DEBUG
+         strcat( szItemText, " DEBUG");
+      #endif
+      SETTEXTVALUE( hwnd, IDTXT_VERSION, szItemText);
       }
       break;
 
@@ -453,7 +461,7 @@ switch( SHORT1FROMMP( mp1))
       fResult = WtkDirDlg( HWND_DESKTOP, hwnd, &dd);
       if ((fResult) && (dd.lReturn == DID_OK))
          {
-         if (ClientDetermineNewBitmapSet( psdd->pcd, dd.szFullDir, &psdd->pd.sbfl, &psdd->pd.sbfl)) 
+         if (ClientDetermineNewBitmapSet( psdd->pcd, dd.szFullDir, &psdd->pd.sbfl, &psdd->pd.sbfl))
             {
             psdd->fBitmapsChanged = TRUE;
             StatusInitializeBitmapContainer( hwnd, psdd->hmodResource, IDCNR_BITMAPSET, &psdd->pd.sbfl);
@@ -461,7 +469,7 @@ switch( SHORT1FROMMP( mp1))
          }
       }
       break;
-       
+
    case IDCBX_DRVSELECT:
 
       if ((SHORT2FROMMP( mp1) == CBN_LBSELECT) ||
@@ -567,11 +575,11 @@ switch( SHORT1FROMMP( mp1))
       if (fEnableScripts)
          {
                   CHAR           szFile[ _MAX_PATH];
-         
+
          QueryScriptName( psdd->pd.szScriptPath, szFile, sizeof( szFile));
          ENABLEWINDOW( hwnd, IDPBS_EDITSCRIPT, WtkFileExists( szFile));
-         
-         QueryScriptLogName( psdd->pd.szScriptPath, szFile, sizeof( szFile)); 
+
+         QueryScriptLogName( psdd->pd.szScriptPath, szFile, sizeof( szFile));
          ENABLEWINDOW( hwnd, IDPBS_VIEWLOG, WtkFileExists( szFile));
          }
       else
@@ -587,7 +595,7 @@ switch( SHORT1FROMMP( mp1))
                BOOL           fActivate;
 
       fActivate = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
-      ENABLEWINDOW( hwnd, IDTXT_GATEWAYNAME, fActivate);   
+      ENABLEWINDOW( hwnd, IDTXT_GATEWAYNAME, fActivate);
       ENABLEWINDOW( hwnd, IDENT_GATEWAYNAME, fActivate);
       }
       break; // case IDCHB_GATEWAYNAME:
@@ -1022,4 +1030,4 @@ do
 
 return ulResult;
 }
-   
+

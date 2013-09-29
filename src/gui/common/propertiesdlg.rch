@@ -121,6 +121,7 @@
 #define IDDLG_PROPERTIES_PAGEINFO      0x3F00
 #define IDGRP_PRODINFO                 0x3F01
 #define IDTXT_WPSTKVER                 0x3F02
+#define IDTXT_VERSION                  0x3F03
 
 // --- #STRID string IDs for propertiesdlg.rch: 0x4200 - 0x42FF
 

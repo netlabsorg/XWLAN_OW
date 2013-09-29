@@ -145,5 +145,7 @@
 
 #define IDSTR_HOTSPOT_PRFNAME          0x4030
 
+#define IDSTR_VERSION                  0x4040
+
 #endif // COMMON_RCH
 
