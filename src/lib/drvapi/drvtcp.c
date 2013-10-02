@@ -60,7 +60,7 @@ do
    {
    // remove arp entries
    rc = TcpCfgFlushArpTable();
-   TcpDebugMsg( "%3u: flush ARP table", rc);
+   TcpDebugMsg( "%3u: flush ARP table %s(%d) - _resetForInterface()", rc, __FILE__, __LINE__);
    if (rc != NO_ERROR)
       break;
 
@@ -270,7 +270,7 @@ TRC_FUNCENTER;
 
 do
    {
-   // delete interface
+   // enable interface
    rc = TcpCfgEnableInterface( ulInterface, TRUE);
    TcpDebugMsg( "%3u: take lan%u up", rc, ulInterface);
    if (rc != NO_ERROR)
@@ -336,7 +336,10 @@ do
             if (fSetLLAAddress)
                TcpCfgSetLLAAddress( i);
             else
+               {
+               TcpDebugMsg( "%3u: set lan%u to address 0", rc, ulInterface);
                TcpCfgDeleteInterface( i);
+               }
             }
          }
       }
@@ -367,7 +370,11 @@ do
 
 // report config flag
 if (pfInterfaceConfigured)
+   {
    *pfInterfaceConfigured = fInterfaceConfigured;
+   TcpDebugMsg("%s(%d), WLAN interface %d configured", __FILE__, __LINE__, ulInterface);
+   }
+   else TcpDebugMsg("%s(%d), WLAN interface %d NOT configured", __FILE__, __LINE__, ulInterface);
 
 TRC_FUNCEXITRC;
 return rc;
@@ -431,7 +438,11 @@ do
 
 // report config flag
 if (pfInterfaceConfigured)
+   {
    *pfInterfaceConfigured = fInterfaceConfigured;
+   TcpDebugMsg("%s(%d), WLAN interface %d configured", __FILE__, __LINE__, ulInterface);
+   }
+   else TcpDebugMsg("%s(%d), WLAN interface %d NOT configured", __FILE__, __LINE__, ulInterface);
 
 TRC_FUNCEXITRC;
 return rc;

@@ -251,6 +251,7 @@ do
 
    // set item
    rc = ioctl( usSocket, ulFunc, (PSZ)&ifreq, sizeof( ifreq));
+   TcpDebugMsg( "%s(%u) deleted lan%lu, rc=%ld", __FILE__, __LINE__, ulInterface, rc);
    if (rc == -1)
       {
       rc = SOCKETERROR();
