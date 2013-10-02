@@ -683,6 +683,8 @@ do
    // during a dhcpstrt command. Then the client will hang
    // and do not work anylonger, in such cases we explicitely kill it
    _killProcess( "DHCPCD.EXE", WAIT_DHCPCD_STARTSTOP);
+   _killProcess( "DHCLIENT.EXE", WAIT_DHCPCD_STARTSTOP);
+   TcpDebugMsg( "%3u: killing dhclient.exe", rc);
 
    // kill dhcpstrt.exe as well
    _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
@@ -710,7 +712,7 @@ do
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
-   _executeCommand( EXECUTE_PMTYPE_PM, "detach dhcpcd");
+   //_executeCommand( EXECUTE_PMTYPE_PM, "detach dhcpcd");
 
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
@@ -724,7 +726,8 @@ do
    _setDhcpClientConfig( ulInterface, pdhcpcfg);
 
    // request DHCP lease - must be executed in separate session
-   _executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
+   //_executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
+   _executeCommandSession( EXECUTE_PMTYPE_VIO, "mode 85,95 & dhclient lan%u", ulInterface);
 
    fResult = TRUE;
 
