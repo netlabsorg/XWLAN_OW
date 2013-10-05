@@ -460,8 +460,6 @@ static APIRET _maintainInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
                                         PBYTE pbBuffer, PULONG pulBuflen, PULONG pulEntries)
 {
          APIRET         rc = NO_ERROR;
-         ULONG          i;
-         ULONG          ulBuflen;
 
          PRTENTRIES     prtes = NULL;
          ULONG          ulEntries;
@@ -496,7 +494,20 @@ do
 
    // report size
    if (pulBuflen)
+      {
+      if (ulRequiredSize > *pulBuflen)
+         { // required buffer is bigger than current
+         if (pbBuffer)
+            {  // can not copy bigger buffer into pbBuffer a few lines below
+            TcpDebugMsg("FATAL ERROR E R R O R: ulRequiredSize > *pulBuflen (%d > %d)  ERROR E R R O R", ulRequiredSize, *pulBuflen );
+            TcpDebugMsg("#############################################################################" );
+            pbBuffer = malloc( ulRequiredSize );
+            if (!pbBuffer)
+               break;
+            }
+         }
       *pulBuflen = ulRequiredSize;
+      }
 
    // copy over buffer
    if (pbBuffer)
@@ -517,7 +528,7 @@ APIRET TcpCfgDeleteInterfaceRoutes( ULONG ulInterface)
          APIRET         rc = NO_ERROR;
 
 TRC_FUNCENTER;
-TcpDebugMsg( "interface: %u", ulInterface);
+TcpDebugMsg( "interface: %u, delete routes", ulInterface);
 rc = _maintainInterfaceRoutes( ulInterface, TRUE, NULL, NULL, NULL);
 // display current routes
 DUMPNETSTAT;
@@ -533,7 +544,7 @@ APIRET TcpCfgQueryInterfaceRoutes( ULONG ulInterface, BOOL fDelete,
          APIRET         rc = NO_ERROR;
 
 TRC_FUNCENTER;
-TcpDebugMsg( "interface: %u, delete: %u", ulInterface, fDelete);
+TcpDebugMsg( "interface: %u, query routes  delete: %u", ulInterface, fDelete);
 rc = _maintainInterfaceRoutes( ulInterface, fDelete, pbBuffer, pulBuflen, pulEntries);
 if (fDelete)
    {

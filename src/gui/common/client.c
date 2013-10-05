@@ -25,7 +25,7 @@
 #define COMPILE_HOTSPOT_KEEP_CONNECTITEM    1
 #define COMPILE_DRIVERFIXES                 1
 #define COMPILE_DEBUG_ALLOWMONITORACCESS    0
-#define COMPILE_DEBUG_PRINT_IPCHECKREQUIRED 0
+#define COMPILE_DEBUG_PRINT_IPCHECKREQUIRED 1
 
 #define INCL_ERRORS
 #define INCL_DOS
@@ -65,7 +65,7 @@
 #define DPRINTF_ACTIVATION(p)
 #endif
 
-#if 0
+#if 1
 #define DPRINTF_IPCONFIG(p) printf p
 #else
 #define DPRINTF_IPCONFIG(p)
@@ -3424,6 +3424,7 @@ switch (ulTimerId)
                BOOL         fUpdateRequired = FALSE;
                BOOL         fCallScriptNow = FALSE;
                BOOL         fCheckConfigRequired = FALSE;
+               ULONG       ulTempAddress = 0;
 
       fUpdateRequired |= _checkWLanStatus( pcd);
 
@@ -3510,7 +3511,7 @@ switch (ulTimerId)
 
                   if (fReenableRadio)
                      {
-                     // DPRINTF_IPCONFIG(( "XWLAN: reenable radio\n"));
+                     DPRINTF_IPCONFIG(( "XWLAN: reenable radio\n"));
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
                      }
 
@@ -3645,36 +3646,45 @@ switch (ulTimerId)
                break;
             }
 
+         DPRINTF_IPCONFIG(( "%s(%d) query routes for lan%d\n", __FILE__, __LINE__, ulOutdatedInterface));
          // before unconfiguring the outdated interface, backup and then
          // remove all routes for it
          // - first, determine how many routes match the conflicting interface
-         rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, FALSE,
-                                          NULL, &ulRouteDataLen, &ulRouteCount);
+         rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, FALSE, NULL, &ulRouteDataLen, &ulRouteCount);
 
          if ((rc == NO_ERROR) && (ulRouteCount))
             {
+            // 20130914 AB hack, increase buffer as overflow in TcpCfgQueryInterfaceRoutes were observed
+            ulRouteDataLen += 2048;
             pbRouteData = malloc( ulRouteDataLen);
             if (pbRouteData)
+               {
                //  retrieve route data and delete matching routes
-               rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, TRUE,
-                                                pbRouteData, &ulRouteDataLen, &ulRouteCount);
+               DPRINTF_IPCONFIG(( "%s(%d) delete matching routes for lan%d\n", __FILE__, __LINE__, ulOutdatedInterface));
+
+               // 20130921 AB store current address
+               ulTempAddress = TcpCfgGetInterfaceConfigItem( ulOutdatedInterface, TCPCFG_IF_ITEM_ADDRESS);
+               rc = TcpCfgSetInterfaceConfigItem( ulOutdatedInterface, TCPCFG_IF_ITEM_ADDRESS , 0); // set nil address to old interface
+               DPRINTF_IPCONFIG(( "%s(%d) set interface %d NIL address (was %lu), rc=%d\n", __FILE__, __LINE__, pcd->pd.ulIpInterface, ulTempAddress, rc));
+
+               rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, TRUE, pbRouteData, &ulRouteDataLen, &ulRouteCount);
                if (rc != NO_ERROR)
                   {
                   free( pbRouteData);
                   pbRouteData = NULL;
                   }
+               }
             }
 
          // unconfigure interface
          switch (ulResult)
             {
             case MBID_YES:
-               WLanUnconfigureStaticIpInterface( ulConflictingInterface,
-                                                 FALSE,
-                                                 pcd->pd.fTCPIPSetLLAAddress);
+               WLanUnconfigureStaticIpInterface( ulConflictingInterface, FALSE, pcd->pd.fTCPIPSetLLAAddress);
                break;
 
             case MBID_NO:
+               rc = TcpCfgSetInterfaceConfigItem( ulOutdatedInterface, TCPCFG_IF_ITEM_ADDRESS, ulTempAddress);  // 20130921 set address back again
                _unconfigureWifiInterface( pcd, FALSE, TRUE);
                break;
             }
@@ -3685,6 +3695,8 @@ switch (ulTimerId)
             TcpCfgSetInterfaceRoutes( pbRouteData, ulRouteCount);
             free( pbRouteData);
             pbRouteData = NULL;
+            rc = TcpCfgEnableInterface( ulOutdatedInterface, TRUE);     // 20130921 AB reenable interface in case alias addresses are set
+            //DPRINTF_IPCONFIG(( "rc=%d for reenabling inteface %lu\n", rc, ulOutdatedInterface));
             }
 
          // give a beep to show that the desired interface is avalable
