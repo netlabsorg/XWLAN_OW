@@ -70,12 +70,12 @@ mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
 .ul
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Bibliothek [=__WPA_REQUIRED_LIBC_VERSION__]
-  des Innotek GCC Compiler [=__WPA_REQUIRED_LIBC_GCCVER__]
 .
   Diese Bibliothek wird durch eComStation [=__WPA_REQUIRED_LIBC_ECSINST__]
   oder hîher automatisch mitinstalliert.
   Installieren Sie fÅr OS/2 oder Ñltere Versionen von eComStation die
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
+  [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip runtime DLL]
+  vom Netlabs RPM repository 'yum install libc'
   in einem der Verzeichnisse der LIBPATH-Anweisung der config.sys.
 
 .. ----------------------------------------
@@ -2062,10 +2062,39 @@ mit diesem Namen existierende Datei Åberschrieben wird.
 .include history.deu
 .. ################
 
+.. ################
+.. #.. ----------------------------------------
+.. #.3 Unverîffentlichte Version
+.. #.. ----------------------------------------
+.. #.an IDPNL_REVISION_UNRELEASED
+.. #.
+.. ################
+
 .. ----------------------------------------
-.3 Unverîffentlichte Version
+.3 Version 3.12
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_312
+.
+_*Neu:*_
+.ul
+- "Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3" dhcp client wird
+  verwendet anstatt des OS/2 dhcp DÑmons (yum install dhcp.i386)
+- Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley)
+- Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
+  Seiten des Eigenschaften Dialogs
+
+_*Behobene Fehler:*_
+.ul
+- Lîschen und wieder setzen der Leitwege beim Umschalten zwischen WLAN und LAN funktioniert
+  nun zuverlÑssig und ist nicht mehr vom Timing des dhcp DÑmons abhÑngig
+- Sporadischer Absturz beim Lîschen von Routen behoben
+- Absturz bei defekten Profildaten behoben (Profilname wird als damaged gekennzeichnet)
+- DHCP funktioniert nun auch wenn mehrere DHCP Server im Netz verfÅgbar sind (Dank ISC dhclient)
+
+.. ----------------------------------------
+.3 Version 3.11 (nur eingeschrÑnkt verîffentlicht)
+.. ----------------------------------------
+.an IDPNL_REVISION_311
 .
 _*Neu:*_
 .ul

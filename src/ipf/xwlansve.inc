@@ -73,7 +73,8 @@ vilket „r en del av [=TITLE] paketet:
   Detta bibliotek installeras automatiskt med eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] eller b„ttre.
   F”r OS/2 eller „ldre versioner av eComStation, installera
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe runtime DLL]
+  [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip runtime DLL]
+  from Netlabs RPM repository 'yum install libc'
   i en av katalogerna i LIBPATH milj”variabeln hos config.sys.
 
 .. ----------------------------------------
@@ -2058,10 +2059,40 @@ attribute. Then a backup copy is stored under the name of
 .include history.sve
 .. ################
 
+
+.. ################
+.. #.. ----------------------------------------
+.. #.3 Outgiven version
+.. #.. ----------------------------------------
+.. #.an IDPNL_REVISION_UNRELEASED
+.. #.
+.. ################
+
 .. ----------------------------------------
-.3 Outgiven version
+.3 Version 3.12
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_312
+.
+_*New:*_
+.ul
+- Now uses 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3' dhcp client
+  instead OS/2 dhcp daemon (yum install dhcp.i386)
+- Tested with WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip compiled by Paul Smedley)
+- Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
+  corresponding pages in the settings dialog
+
+_*Fixed:*_
+.ul
+- Deleting routes and adding afterwards when switching between WLAN and LAN works reliable now and
+  is independant from dhcp daemon timing
+- Sporadic crash when deleting routes
+- Crach with damaged profile data (Name of damaged profile will be marked as 'damaged')
+- DHCP now works even with more than on DHCP server (thanks ISC dhclient)
+
+.. ----------------------------------------
+.3 Version 3.11 (limited user group)
+.. ----------------------------------------
+.an IDPNL_REVISION_311
 .
 _*Nytt:*_
 .ul

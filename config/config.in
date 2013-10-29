@@ -46,14 +46,14 @@ NLSSUPPORTED=deu sve ita nld
 # details on the runtime DLL required by WPA supplicant
 # URL is included in src\ipf\*.inc, panel IDPNL_PREREQUISITES
 # DLL basename without extension
-__WPA_REQUIRED_LIBC_DLLNAME__=libc05
+__WPA_REQUIRED_LIBC_DLLNAME__=libc065
 
 # library version
-__WPA_REQUIRED_LIBC_VERSION__=V0.5.1
+__WPA_REQUIRED_LIBC_VERSION__=V0.6.5-csd5
 
 # minimum eComStation coming with this DLL installed
-__WPA_REQUIRED_LIBC_ECSINST__=V1.2
-# gcc compiler version mathing this runtime
+__WPA_REQUIRED_LIBC_ECSINST__=V2.2
+# gcc compiler version matching this runtime
 __WPA_REQUIRED_LIBC_GCCVER__=3.2.2 Beta 4
 
 # state minimum genmac version for WPA support

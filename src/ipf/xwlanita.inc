@@ -73,7 +73,8 @@ che Š parte del pacchetto [=TITLE], si applicano i prerequisiti seguenti:
   Questa libreria Š preinstallata sui sistemi eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] o superiori.
   Per sistemi OS/2 o versioni precedenti di eComStation, installare la
-  [http://download.innotek.de/gccos2/runtime/libc-0.5.1.exe libreria runtime]
+  [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip  libreria runtime]
+  from Netlabs RPM repository 'yum install libc'
   in una cartella compresa nel percorso LIBPATH definito nel file config.sys.
 
 .. ----------------------------------------
@@ -2030,10 +2031,40 @@ attribute. Then a backup copy is stored under the name of
 .include history.ita
 .. ################
 
+
+.. ################
+.. #.. ----------------------------------------
+.. #.3 Versioni non rilasciate
+.. #.. ----------------------------------------
+.. #.an IDPNL_REVISION_UNRELEASED
+.. #.
+.. ################
+
 .. ----------------------------------------
-.3 Versioni non rilasciate
+.3 Version 3.12
 .. ----------------------------------------
-.an IDPNL_REVISION_UNRELEASED
+.an IDPNL_REVISION_312
+.
+_*New:*_
+.ul
+- Now uses 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3' dhcp client
+  instead OS/2 dhcp daemon (yum install dhcp.i386)
+- Tested with WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip compiled by Paul Smedley)
+- Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
+  corresponding pages in the settings dialog
+
+_*Fixed:*_
+.ul
+- Deleting routes and adding afterwards when switching between WLAN and LAN works reliable now and
+  is independant from dhcp daemon timing
+- Sporadic crash when deleting routes
+- Crach with damaged profile data (Name of damaged profile will be marked as 'damaged')
+- DHCP now works even with more than on DHCP server (thanks ISC dhclient)
+
+.. ----------------------------------------
+.3 Version 3.11 (limited user group)
+.. ----------------------------------------
+.an IDPNL_REVISION_311
 .
 _*Nuovo:*_
 .ul
