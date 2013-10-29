@@ -358,7 +358,7 @@ do
       break;
       }
 
-   // check for empty strings 
+   // check for empty strings
    // at least one file must be given to start any redirection
    if ((pszStdInFile)  && (!*pszStdInFile))  pszStdInFile  = NULL;
    if ((pszStdOutFile) && (!*pszStdOutFile)) pszStdOutFile = NULL;
@@ -591,10 +591,10 @@ while (*pszEnv)
       {
       *pszDelimiter = 0;
       strupr( pszNewEnv);
-   
+
       if (pszSkipEnv)
          fSkipVar = _isVarInEnv( pszSkipEnv, pszNewEnv);
-   
+
       *pszDelimiter = ENVVAR_VALUE_DELIMITER;
       }
 
@@ -650,7 +650,7 @@ do
       // get current environment
       DosGetInfoBlocks( &ptib, &ppib);
       pszOrgEnv = ppib->pib_pchenv;
-   
+
       // get memory for new env
       ulEnvSize = _getEnvSize( pszOrgEnv, 0) +
                   _getEnvSize( pszEnvVars, strlen( pszEnvVarNameStem)) + 1;
@@ -659,10 +659,10 @@ do
          {
          memset( pszNewEnvData, 0, ulEnvSize);
          pszNewEnv = pszNewEnvData;
-   
+
          pszNewEnv += _copyEnv( pszNewEnv, pszOrgEnv,  NULL,              pszEnvVars);
          pszNewEnv += _copyEnv( pszNewEnv, pszEnvVars, pszEnvVarNameStem, NULL);
-   
+
          // use modified environment
          pszEnv = pszNewEnvData;
          }
@@ -753,7 +753,7 @@ do
 if (fInitHandlerRegistered)
    RexxDeregisterExit( REXX_INITHANDLERNAME, NULL);
 
-if (ptd) 
+if (ptd)
    {
    _terminateRexxScriptSupport( ptd);
    free( ptd);
@@ -980,7 +980,7 @@ do
 
 return rc;
 }
- 
+
 // --------------------------------------------------------------------------
 
 APIRET QueryScriptName( PSZ pszScriptPath, PSZ pszBuffer, ULONG ulBuflen)
