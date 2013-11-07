@@ -37,6 +37,7 @@
 #define TRCMSG_DRIVERACCESS         2
 #define TRCMSG_DHCPREJECTOPTIONS    3
 #define TRCMSG_NETWORKSELECTION     4
+#define TRCMSG_DIALOG               5
 
 #endif // TRACEDEFS_H
 
