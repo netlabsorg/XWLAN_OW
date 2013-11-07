@@ -223,7 +223,7 @@ do
       } // switch (ulSessionType)
 
    // provide message
-   TcpDebugMsg( "%3u%c %s", rc,
+   TcpDebugMsg( "%3u%c %s\n", rc,
                 (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':',
                 szOrgCommand);
 
@@ -781,4 +781,63 @@ do
 TRC_FUNCEXITBL;
 return fResult;
 }
+
+
+// 20131026 AB return output of dhclient.exe --version
+
+#define PIPESIZE 4096
+#define HF_STDERR 2      /* Standard output handle */
+
+APIRET TcpCheckDhClient(PSZ pszBuffer, int iBufLen)
+   {
+   int i = 0;
+   HPIPE hpR, hpW;
+   RESULTCODES resc;
+   APIRET      rc                = NO_ERROR;             /* Return code                 */
+   ULONG ulRead, ulWritten;
+   CHAR achBuf[PIPESIZE], szFailName[CCHMAXPATH];
+   UCHAR uchEnvString[64]  = "ANYTHING=HERE        \0";  /* Environment string */
+   UCHAR uchArgString[64]  = "dhclient\0 --version \0";  /* Argument string    */
+   HFILE hfSave = -1;
+   HFILE hfNew = HF_STDERR;
+   PSZ p1 = pszBuffer;
+
+   DosDupHandle( HF_STDERR, &hfSave); /* Saves standard output handle      */
+   DosCreatePipe(&hpR, &hpW, PIPESIZE); /* Creates pipe                      */
+   DosDupHandle(hpW, &hfNew); /* Duplicates standard output handle */
+
+   rc = DosExecPgm(szFailName,
+              sizeof(szFailName),      /* Starts child process      */
+              EXEC_SYNC,
+              uchArgString,
+              (PSZ) NULL,
+              &resc,
+              "dhclient.exe");
+
+   DosClose(hpW);                      /* Closes write handle to ensure     */
+                                       /* Notification at child termination */
+   DosDupHandle(hfSave, &hfNew);       /* Brings stdout back                */
+
+   // Read from the pipe and copy first line to buffer
+   if (!rc)
+      {
+      do
+         {
+         DosRead(hpR, achBuf, sizeof(achBuf), &ulRead);
+         if (ulRead)
+            {
+            for (i = 0; i < (iBufLen - 1) && i < ulRead && achBuf[i] != '\0' && achBuf[i] != '\n' && achBuf[i] != '\r'; i++)
+               {
+               *pszBuffer = achBuf[i];
+               pszBuffer++;
+               }
+            *pszBuffer = '\0';
+            TrcMsgLine( TRC_MSGTYPE, "buffer='%s'", p1);
+            }
+         } while ( ulRead );
+      }
+
+   return rc;
+   }
+
 

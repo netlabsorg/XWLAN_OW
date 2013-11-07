@@ -63,6 +63,7 @@ BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
                              BOOL fSetLLAAddress);
 BOOL TcpCfgReleaseDhcpLease( ULONG ulInterface, BOOL fDeleteRoutes,
                              BOOL fDeleteInterface, BOOL fSetLLAAddress);
+APIRET TcpCheckDhClient(PSZ pszBuffer, int iBufLen);
 
 #endif // TCPDHCP_H
 

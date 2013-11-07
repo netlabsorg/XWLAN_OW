@@ -733,3 +733,128 @@ TRC_FUNCEXITRC;
 return rc;
 }
 
+// 20131026 AB return output of wpa_supplicant.exe -version
+
+#define PIPESIZE 4096
+#define HF_STDOUT 1      /* Standard output handle */
+
+APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
+   {
+   int i;
+   HPIPE hpR, hpW;
+   RESULTCODES resc;
+   APIRET rc = NO_ERROR;                                       /* Return code                 */
+   ULONG ulRead, ulWritten;
+   CHAR achBuf[PIPESIZE], szFailName[CCHMAXPATH];
+   UCHAR uchEnvString[64]  = "ANYTHING=HERE        \0";        /* Environment string         */
+   UCHAR uchArgStringT[64] = " -version";                      /* Argument string template   */
+   UCHAR uchArgString[2 * _MAX_PATH];                          /* Argument string            */
+   HFILE hfSave = -1;
+   HFILE hfNew = HF_STDOUT;
+   PSZ p1;
+   CHAR szExecutable[2 * _MAX_PATH + 10] = "";
+   CHAR szPath[2 * _MAX_PATH];
+   CHAR szBuffer[_MAX_PATH];
+
+   // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
+   //       the hard coded path there is currently "*.dim;xwlan\\*.dim", use this path here too
+   //       unfortunately wlanstat.exe and xwlan.dll use different dirs to start .dim module and so different
+   //       dirs where to look for wpa_supplicant.exe. First check where's the dim modules
+   rc = WtkGetModulePath( (PFN)__FUNCTION__, szPath, sizeof( szPath));  // get current base dir
+   strcpy( szExecutable, szPath);
+   strcat( szExecutable, "\\*.dim" );
+   if (WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
+      {  // .dim file(s) in current dir so search for wpa_supplicant here too
+      strcpy( szExecutable, szPath);
+      strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);       // compose full filename with path
+      if ( !WtkFileExists(szExecutable)   )
+         {  // wpa_supplicant does not exist in .dim dir
+         TrcMsgLine( TRC_MSGTYPE, "not found in .dim dir '%s'", szExecutable);
+         return ERROR_FILE_NOT_FOUND;
+         }
+      }
+   else
+      {  // check if .dim is in .\xwlan sub-dir (xwlan widget)
+      strcat(szPath, "\\xwlan");
+      strcpy( szExecutable, szPath);
+      strcat( szExecutable, "\\*.dim" );
+      if (!WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
+         { // .dim not in sub-dir too, return as it does not make sense to search for wpa_supplicant anyway
+         TrcMsgLine( TRC_MSGTYPE, "no .dim(s) found '%s'", szExecutable);
+         return ERROR_FILE_NOT_FOUND;
+         }
+      // .dim(s) found in sub-dir .\xwlan, now search for wpa_supplicant.exe
+      strcpy( szExecutable, szPath);
+      strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
+      if ( !WtkFileExists(szExecutable)   )
+         {  // no wpa_supplicant, giving up
+         TrcMsgLine( TRC_MSGTYPE, "not found '%s'", szExecutable);
+         return ERROR_FILE_NOT_FOUND;
+         }
+      }
+
+   // wpa_supplicant found in .dim directory, now check version
+   TrcMsgLine( TRC_MSGTYPE, "wpa supplicant full path is '%s'", szExecutable);
+   // compose argument string, exe name needs to be the first argument
+   strcpy ( uchArgString, EXENAME_WPASUPPLICANT);
+   p1 = uchArgString + strlen(uchArgString);
+   *p1 = '\0';
+   p1++;
+   strcpy ( p1, uchArgStringT);
+   p1 += strlen(uchArgStringT);
+   *p1 = '\0';
+   p1++;
+   *p1 = '\0';
+
+#ifdef DEBUG
+   for (i = 0; i < sizeof(uchArgStringT) - 1; i++)
+      {
+      uchArgStringT[i] = uchArgString[i];
+      if (uchArgStringT[i] == '\0') uchArgStringT[i] = 'ø';
+      }
+   uchArgStringT[i] = '\0';
+   TrcMsgLine( TRC_MSGTYPE, "full argument string='%s'", uchArgStringT);
+#endif
+
+   DosDupHandle( HF_STDOUT, &hfSave);        /* Saves standard output handle      */
+   DosCreatePipe(&hpR, &hpW, PIPESIZE);      /* Creates pipe                      */
+   DosDupHandle(hpW, &hfNew);                /* Duplicates standard output handle */
+
+   rc = DosExecPgm(szFailName,
+              sizeof(szFailName),            /* Starts child process      */
+              EXEC_SYNC,
+              uchArgString,
+              (PSZ) NULL,
+              &resc,
+              szExecutable);
+
+   DosClose(hpW);                            /* Closes write handle to ensure     */
+                                             /* Notification at child termination */
+   DosDupHandle(hfSave, &hfNew);             /* Brings stdout back                */
+
+   // Read from the pipe and write first line to buffer
+   p1 = pszBuffer;
+   i = 0;
+   if (!rc)
+      {
+      do
+         {
+         DosRead(hpR, achBuf, sizeof(achBuf), &ulRead);
+         if (ulRead)
+            {
+            for (i = 0; i < (iBufLen - 1) && i < ulRead && achBuf[i] != '\0' && achBuf[i] != '\n' && achBuf[i] != '\r'; i++)
+               {
+               *pszBuffer = achBuf[i];
+               pszBuffer++;
+               }
+            *pszBuffer = '\0';
+            TrcMsgLine( TRC_MSGTYPE, "buffer='%s'", p1);
+            }
+         } while ( ulRead );
+      }
+
+   return rc;
+   }
+
+
+

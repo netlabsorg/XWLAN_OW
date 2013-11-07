@@ -112,6 +112,7 @@
 // set dialog item values
 #define SETCHECKVALUE(hwnd,id,check)        (WinSendMsg( WinWindowFromID( hwnd,id), BM_SETCHECK, (MPARAM) (check != 0), 0L))
 #define SETTEXTVALUE(hwnd,id,buf)           (WinSetDlgItemText( hwnd,id, buf))
+#define SETTEXTCOLOR(hwnd,id,color)         (WinSetPresParam(WinWindowFromID( hwnd,id), PP_FOREGROUNDCOLORINDEX, (ULONG)sizeof(LONG), &color) )
 #define SETTITLETEXT(hwnd, buf)             (WinSetWindowText( WinWindowFromID( WinQueryWindow( hwnd, QW_PARENT), FID_TITLEBAR), buf))
 #define SETDLGTITLETEXT(hwnd, buf)          (WinSetWindowText( WinWindowFromID( hwnd, FID_TITLEBAR), buf))
 #define SETTEXTLIMIT(hwnd,id,buf)           ((BOOL) WinSendDlgItemMsg( hwnd, id, EM_SETTEXTLIMIT, MPFROMSHORT(sizeof(buf)-1), 0L))

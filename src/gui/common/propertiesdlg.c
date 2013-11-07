@@ -24,6 +24,7 @@
 #define INCL_ERRORS
 #define INCL_DOS
 #define INCL_WIN
+#define INCL_GPI
 #include <os2.h>
 
 #include <string.h>
@@ -32,6 +33,11 @@
 
 #define INCL_WTK
 #include <wtk.h>
+
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DIALOG
+#include <trcapi.h>
+#include <wpacli.h>
 
 // headers of this dir
 #include <common.h>
@@ -319,16 +325,72 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP2:
+      {  // 20131026 AB search for dhclient and show version in dialog
+      char buffer[256];
+      APIRET rc;
+      ULONG color;
+
+      color = CLR_RED;
+      rc = TcpCheckDhClient(buffer, sizeof(buffer) );
+      if ( !rc )
+         {
+         TrcMsgLine( TRC_MSGTYPE, "rc=%d, buffer='%s'", rc, buffer);
+         buffer[64] = '\0';
+         color = CLR_BLUE;
+         if (!strstr(buffer, "isc-dhclient-V3") )
+            {
+            char buf2[256];
+
+            TrcMsgLine( TRC_MSGTYPE, "dhclient version not tested");
+            strcat (buffer, " ");
+            QUERYTEXTVALUE( hwnd, IDTXT_NOTTESTED, buf2);
+            strcat (buffer, buf2);
+            color = CLR_RED;
+            }
+         SETTEXTVALUE( hwnd, IDTXT_DHCLIENTVERSION2, buffer);
+         }
+      else TrcMsgLine( TRC_MSGTYPE, "dhclient.exe not found");
+      SETTEXTCOLOR (hwnd, IDTXT_DHCLIENTVERSION2, color);
+
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       SETTEXTLIMIT( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
       break;
+      }
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
+      {  // 20131026 AB search for wpa supplicant and show version in dialog
+      char buffer[256];
+      APIRET rc;
+      ULONG color;
+
+      color = CLR_RED;
+      rc = WpaCheckSupplicant(buffer, sizeof(buffer) );
+      if ( !rc )
+         {
+         TrcMsgLine( TRC_MSGTYPE, "rc=%d, buffer='%s'", rc, buffer);
+         buffer[64] = '\0';
+         color = CLR_BLUE;
+         if (!strstr(buffer, "wpa_supplicant v2") )
+            {
+            char buf2[256];
+
+            TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant version not tested");
+            strcat (buffer, " ");
+            QUERYTEXTVALUE( hwnd, IDTXT_NOTTESTED, buf2);
+            strcat (buffer, buf2);
+            color = CLR_RED;
+            }
+         SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buffer);
+         }
+      else TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant.exe not found");
+      SETTEXTCOLOR (hwnd, IDTXT_WPAVERSION2, color);
+
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
                      psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
                      IDSTR_WPA_DEBUGLEVEL_ERROR - IDSTR_WPA_DEBUGLEVEL_MSGDUMP + 1);
       break;
+      }
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
       SETTEXTLIMIT( hwnd, IDENT_SCRIPTPATH, psdd->pd.szScriptPath);
@@ -365,10 +427,10 @@ switch (ulWindowId)
       WinSendMsg( hwnd, WM_USER_STOREPROC, MPFROMP( WinSubclassWindow( hwnd, _pageSubclassProc)), 0);
       break;
 
-   case IDDLG_PROPERTIES_PAGEINFO:
+   case IDDLG_PROPERTIES_PAGEINFO:     // 20131001 AB added date/time and debug info
       {
-               CHAR           szItemText[ _MAX_PATH];
-               PSZ            p;
+      CHAR           szItemText[ _MAX_PATH];
+      PSZ            p;
 
       szItemText[ 0] = 0;
       QUERYTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
@@ -943,11 +1005,14 @@ do
       break;
 
    // remove WPA page if WPA not supported
+   // 20131024 AB this will leads to 2 Information pages, maybe ulNotebookPageCount should be decremented too?
+   // commenting out the following if block would cure the problem but it's a minor issue leave it as it is for now
    if (!psdd->fWpaSupported)
       {
       _deleteUlongFromList( IDDLG_PROPERTIES_PAGEWPASUPP, aulPageId, NOTEBOOK_PAGECOUNT);
       _deleteUlongFromList( IDPNL_PROPERTIES_PAGEWPASUPP, aulHelpId, NOTEBOOK_PAGECOUNT);
       }
+
 
    // load page status string mask
    // and setup page status strings required

@@ -56,6 +56,7 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc);
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 APIRET WpaCliDisconnect( VOID);
 APIRET WpaCliTerminate( VOID);
+APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen);
 
 #endif // WPACLI_H
 
