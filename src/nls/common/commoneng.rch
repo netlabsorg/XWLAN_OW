@@ -142,11 +142,17 @@
 #define IDT_IDCHB_DHCPLOG                   "Activate logging"
 #define IDT_IDTXT_DHCPLOGFILE               "Logfile"
 #define IDT_IDCHB_DHCPRESETLOG              "Reset Logfile before Request"
+#define IDT_IDTXT_DHCLIENTVERSION           "dhclient version on your system"
+#define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe wurde nicht gefunden!"
 
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "WPA Supplicant Properties"
 #define IDT_IDCHB_WPASHOW                   "~Show WPA Supplicant"
 #define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
+#define IDT_IDTXT_WPAVERSION                "wpa_supplicant version on your system"
+#define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe not found!"
+
+#define IDT_IDTXT_NOTTESTED                 "(not tested)"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Script"
 #define IDT_IDGRP_SCRIPT                    "Script Properties"
@@ -179,6 +185,8 @@
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Information"
 #define IDT_IDGRP_PRODINFO                  "Product Information"
 #define IDT_IDTXT_WPSTKVER                  "created using Workplace Shell Toolkit"
+#define IDT_IDTXT_DUMMY                     "dummy text"
+#define IDT_IDTXT_DUMMY2                    "dummy text2"
 
 #define IDT_IDTXT_PROGNAME                  __PROGNAME__
 #define IDT_IDTXT_PROGSTEM                  __PROGSTEM__

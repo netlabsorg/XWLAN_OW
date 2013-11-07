@@ -75,12 +75,18 @@
 #define IDTXT_DHCPLOGFILE              0x3325
 #define IDENT_DHCPLOGFILE              0x3326
 #define IDCHB_DHCPRESETLOG             0x3327
+#define IDTXT_DHCLIENTVERSION          0x3328
+#define IDTXT_DHCLIENTVERSION2         0x3329
 
 #define IDDLG_PROPERTIES_PAGEWPASUPP   0x3400
 #define IDGRP_WPASUPP                  0x3401
 #define IDCHB_WPASHOW                  0x3402
 #define IDTXT_WPADEBLEVEL              0x3403
 #define IDCBX_WPADEBLEVEL              0x3404
+#define IDTXT_WPAVERSION               0x3405
+#define IDTXT_WPAVERSION2              0x3406
+
+#define IDTXT_NOTTESTED                0x3450
 
 #define IDDLG_PROPERTIES_PAGESCRIPT    0x3500
 #define IDGRP_SCRIPT                   0x3501
@@ -122,6 +128,8 @@
 #define IDGRP_PRODINFO                 0x3F01
 #define IDTXT_WPSTKVER                 0x3F02
 #define IDTXT_VERSION                  0x3F03
+#define IDTXT_DUMMY                    0x3F04
+#define IDTXT_DUMMY2                   0x3F05
 
 // --- #STRID string IDs for propertiesdlg.rch: 0x4200 - 0x42FF
 
