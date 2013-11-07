@@ -10,7 +10,7 @@
  OptionList =    'Debug_TCPIPConfig',               /* configure TCP/IP        */
                  'Debug_DriverAccess',              /* access DIM modules      */
                  'Debug_EnableNetworkSelection',    /* enables profile page    */
-
+                 'Debug_Dialog',                    /* enable dialog messages  */
 
  Unused =        'Debug_DHCPRejectOptions',         /* enables DHCP workaround */
 

@@ -75,6 +75,8 @@ do
       case TRCMSG_TCPIPCFG:         pszKey =  "Debug_TCPIPConfig";            break;
       case TRCMSG_DRIVERACCESS:     pszKey =  "Debug_DriverAccess";           break;
       case TRCMSG_DHCPREJECTOPTIONS:pszKey =  "Debug_DHCPRejectOptions";      break;
+      
+      case TRCMSG_DIALOG:           pszKey =  "Debug_Dialog";                 break;
 
       // yet unused options
       case TRCMSG_NETWORKSELECTION: pszKey =  "Debug_EnableNetworkSelection"; break;
