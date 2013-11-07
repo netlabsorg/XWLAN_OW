@@ -60,12 +60,17 @@ F”ljande f”ruts„ttningar g„ller f”r den aktuella versionen av [=TITLE]
 .ul
 - *OS/2 Warp 4* eller b„ttre
 - *XWorkplace* eller *eWorkplace* (OEM version inkluderad i *eComStation*)
+- ISC DHCP client (dhclient.exe) in a directory which is in your PATH statement. Install with 'yum install dhcp' (http://rpm.netlabs.org/release/00/i386/i386/dhcp-3.1-2.oc00.i386.rpm.
+  Maybe http://download.smedley.info/Dhcp-client-preview2.zip works too, but is not tested)
 
 F”ljande f”ruts„ttningar g„ller f”r anv„ndning av
 [.IDPNL_CONFIGURE_SECURITY WPA- och WPA2 kryptering]
 med [http://hostap.epitest.fi WPA Supplicant],
 vilket „r en del av [=TITLE] paketet:
 .ul
+- WPA Supplicant 2.0. The included version is from Paul Smedleys package - https://dl.dropboxusercontent.com/u/76425158/wpa__supplicant-2.0-os2-20130512.zip
+  wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed. Usually
+  \xworkplace\plugins\xcenter\xwlan\ respectively in the directory where wlanstat.exe is installed.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
   f”r Innotek GCC compiler [=__WPA_REQUIRED_LIBC_GCCVER__]

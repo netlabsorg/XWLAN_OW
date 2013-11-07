@@ -61,13 +61,19 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 .ul
 - *OS/2 Warp 4* oder besser
 - installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
-  enthaltene OEM-Version)
+  enthaltene OEM-Version) fÅr das xwlan widget
+- ISC DHCP client (dhclient.exe) in einem Verzeichnis welches im PATH enthalten ist. Installieren sie diesen mit
+  "yum install dhcp" (http://rp.netlabs.org/release/00/i386/i386/dhcp-3.1-2.oc00.i386.rpm.
+  Mîglicherweise funktioniert auch http://download.smedley.info/Dhcp-client-preview2.zip. Dieses Paket wurde jedoch nicht getestet)
 
 Die folgenden Voraussetzungen gelten fÅr die Benutzung der
 [.IDPNL_CONFIGURE_SECURITY WPA- und WPA2-VerschlÅsselung]
 mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
 [=TITLE]-Pakets ist:
 .ul
+- WPA Supplicant 2.0. Die mitgelieferte Version ist aus dem Paket von Paul Smedley - https://dl.dropboxusercontent.com/u/76425158/wpa__supplicant-2.0-os2-20130512.zip
+  wpa__supplicant.exe mu· im Verzeichnis sein in dem auch die xwlan **.dim Dateien installiert sind. öblicherweise ist dies
+  \xworkplace\plugins\xcenter\xwlan\ bzw. im Verzeichnis in dem wlanstat.exe installiert ist.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Bibliothek [=__WPA_REQUIRED_LIBC_VERSION__]
 .
