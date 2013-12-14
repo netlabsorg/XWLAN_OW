@@ -144,7 +144,7 @@
 #define IDT_IDTXT_DHCPLOGFILE               "Logfile"
 #define IDT_IDCHB_DHCPRESETLOG              "Reset Logfile before Request"
 #define IDT_IDTXT_DHCLIENTVERSION           "dhclient version on your system"
-#define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe wurde nicht gefunden!"
+#define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe not found!"
 
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "WPA Supplicant eigenschappen"

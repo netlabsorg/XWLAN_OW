@@ -60,7 +60,7 @@ The following prerequisites apply to the current version of [=TITLE]
 .ul
 - *OS/2 Warp 4* or better
 - *XWorkplace* or *EWorkplace* (OEM version included in *eComStation*)
-- ISC DHCP client (dhclient.exe) in a directory which is in your PATH statement. Install with 'yum install dhcp' (http://rpm.netlabs.org/release/00/i386/i386/dhcp-3.1-2.oc00.i386.rpm.
+- ISC DHCP client (dhclient.exe) in a directory which is in your PATH statement. Install with 'yum install dhcpclient' (http://rpm.netlabs.org/release/00/i386/i386/dhclient-3.1-2.oc00.i386.rpm.
   Maybe http://download.smedley.info/Dhcp-client-preview2.zip works too, but is not tested)
 
 The following prerequisites apply for usage of
@@ -68,7 +68,7 @@ The following prerequisites apply for usage of
 with the [http://hostap.epitest.fi WPA Supplicant],
 which is part of the [=TITLE] package:
 .ul
-- WPA Supplicant 2.0. The included version is from Paul Smedleys package - https://dl.dropboxusercontent.com/u/76425158/wpa__supplicant-2.0-os2-20130512.zip
+- WPA Supplicant 2.0. The included version is from Paul Smedleys package - http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
   wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed. Usually
   \xworkplace\plugins\xcenter\xwlan\ respectively in the directory where wlanstat.exe is installed.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
@@ -1995,17 +1995,18 @@ attribute. Then a backup copy is stored under the name of
 _*New:*_
 .ul
 - Now uses 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3' dhcp client
-  instead OS/2 dhcp daemon (yum install dhcp.i386)
+  instead OS/2 dhcp daemon (yum install dhclient.i386)
 - Tested with WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip compiled by Paul Smedley)
 - Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
   corresponding pages in the settings dialog
 
 _*Fixed:*_
 .ul
+- Empty connection listbox when too many connections are available
 - Deleting routes and adding afterwards when switching between WLAN and LAN works reliable now and
   is independant from dhcp daemon timing
 - Sporadic crash when deleting routes
-- Crach with damaged profile data (Name of damaged profile will be marked as 'damaged')
+- Crash with damaged profile data (Name of damaged profile will be marked as 'damaged')
 - DHCP now works even with more than on DHCP server (thanks ISC dhclient)
 
 .. ----------------------------------------

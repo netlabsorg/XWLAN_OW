@@ -63,7 +63,7 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 - installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
   enthaltene OEM-Version) fÅr das xwlan widget
 - ISC DHCP client (dhclient.exe) in einem Verzeichnis welches im PATH enthalten ist. Installieren sie diesen mit
-  "yum install dhcp" (http://rp.netlabs.org/release/00/i386/i386/dhcp-3.1-2.oc00.i386.rpm.
+  "yum install dhclient" (http://rp.netlabs.org/release/00/i386/i386/dhclient-3.1-2.oc00.i386.rpm.
   Mîglicherweise funktioniert auch http://download.smedley.info/Dhcp-client-preview2.zip. Dieses Paket wurde jedoch nicht getestet)
 
 Die folgenden Voraussetzungen gelten fÅr die Benutzung der
@@ -71,7 +71,7 @@ Die folgenden Voraussetzungen gelten fÅr die Benutzung der
 mit dem [http://hostap.epitest.fi WPA Supplicant], der Teil des
 [=TITLE]-Pakets ist:
 .ul
-- WPA Supplicant 2.0. Die mitgelieferte Version ist aus dem Paket von Paul Smedley - https://dl.dropboxusercontent.com/u/76425158/wpa__supplicant-2.0-os2-20130512.zip
+- WPA Supplicant 2.0. Die mitgelieferte Version ist aus dem Paket von Paul Smedley - http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
   wpa__supplicant.exe mu· im Verzeichnis sein in dem auch die xwlan **.dim Dateien installiert sind. öblicherweise ist dies
   \xworkplace\plugins\xcenter\xwlan\ bzw. im Verzeichnis in dem wlanstat.exe installiert ist.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
@@ -2084,13 +2084,14 @@ mit diesem Namen existierende Datei Åberschrieben wird.
 _*Neu:*_
 .ul
 - "Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3" dhcp client wird
-  verwendet anstatt des OS/2 dhcp DÑmons (yum install dhcp.i386)
+  verwendet anstatt des OS/2 dhcp DÑmons (yum install dhclient.i386)
 - Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley)
 - Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
   Seiten des Eigenschaften Dialogs
 
 _*Behobene Fehler:*_
 .ul
+- Leere Verbindungslist wenn zu viele Hotspots empfangen werden
 - Lîschen und wieder setzen der Leitwege beim Umschalten zwischen WLAN und LAN funktioniert
   nun zuverlÑssig und ist nicht mehr vom Timing des dhcp DÑmons abhÑngig
 - Sporadischer Absturz beim Lîschen von Routen behoben
