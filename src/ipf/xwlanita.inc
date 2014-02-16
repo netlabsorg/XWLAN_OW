@@ -420,12 +420,21 @@ of the DHCP client:
   preventing from problems when a DHCP lease cannot be refreshed,
   and only a new request works
 - [=IDT_IDCHB_DHCPLOG]
-= select this option to let the DHCP client create a logfile
+= select this option to let the DHCP client create a logfile. Usually you should set this option to
+  let run the DHCP client in the background (detached). If you prefere to see messages from DHCP client
+  in a sperate window instead creating a logfile, leave this option unchecked.
+.br
+.br
+  Hint: There are a few complaints about the DHCP client VIO window not closing automatically. Sometimes
+  it may even block the WPS/xcenter. Selecting this option should prevent such problems.
 - [=IDT_IDTXT_DHCPLOGFILE]
 = select this option to determine the logfile
 - [=IDT_IDCHB_DHCPRESETLOG]
 = select this option to reset the logfile before putting a new
   DHCP lease request
+- [=IDT_IDCHB_DHCLIENTBEEP]
+= select this option to get a beep when the connection is established
+  and to activate audible feedback from DHCP client
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

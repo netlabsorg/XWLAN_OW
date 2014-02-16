@@ -427,12 +427,21 @@ DHCP-Clients fest:
   wenn der DPCH-Lease nicht erneuert werden kann, und nur eine Neuanforderung
   funktioniert
 - [=IDT_IDCHB_DHCPLOG]
-= wÑhlen Sie diese Option, damit der DHCP Client eine Logdatei anlegt.
+= wÑhlen Sie diese Option, damit der DHCP Client eine Logdatei anlegt. öblicherweise sollte diese Option gewÑhlt werden
+  damit der DHCP client im Hintergrund (detached) gestartet wird. Wenn sie die Meldungen des DHCP clients lieber in einem
+  eigenen Fenster verfolgen wollen anstatt die Logdatei zu erstellen, deaktivieren sie diese Option.
+.br
+.br
+  Hinweis: Vereinzelt wurde gemeldet, dass das VIO Fenster des DHCP clients nicht richtig geschlossen wird und eventuell sogar
+  die WPS/das xcenter blockiert wird. Wenn diese Option gewÑhlt ist, sollten solche Probleme nicht auftreten.
 - [=IDT_IDTXT_DHCPLOGFILE]
 = wÑhlen Sie diese Option, um die Logdatei festzulegen
 - [=IDT_IDCHB_DHCPRESETLOG]
 = wÑhlen Sie diese Option, um die Logdatei vor jeder Anforderung eines
   DHCP-Lease zurÅckzusetzen
+- [=IDT_IDCHB_DHCLIENTBEEP]
+= wÑhlen Sie diese Option, um einen Signalton bei erfolgreichem Verbindungsaufbau zu
+  erhalten und die KlÑnge vom dhclient einzuschalten
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

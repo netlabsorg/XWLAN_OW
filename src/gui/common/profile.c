@@ -109,15 +109,16 @@ typedef struct _STREAMPROFILE {
 #define SPID_DHCPCFGDATA_RESETLOG                     0x01601
 #define SPID_DHCPCFGDATA_RESETCLIENTDB                0x01602
 #define SPID_DHCPCFGDATA_ENABLELOG                    0x01603
-#define SPID_DHCPCFGDATA_LOGFILE                      0x01604
-#define SPID_DHCPCFGDATA_NUMLOGFILES                  0x01605
-#define SPID_DHCPCFGDATA_LOGFILESIZEKB                0x01606
-#define SPID_DHCPCFGDATA_OPTION_DNS                   0x01607
-#define SPID_DHCPCFGDATA_OPTION_HOSTNAME              0x01608
-#define SPID_DHCPCFGDATA_OPTION_STATICROUTES          0x01609
-#define SPID_DHCPCFGDATA_EXECDNSAUPDATE               0x01610
-#define SPID_DHCPCFGDATA_DNSAUPDATECMD                0x01611
-#define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01612
+#define SPID_DHCPCFGDATA_ENABLEBEEP                   0x01604
+#define SPID_DHCPCFGDATA_LOGFILE                      0x01605
+#define SPID_DHCPCFGDATA_NUMLOGFILES                  0x01606
+#define SPID_DHCPCFGDATA_LOGFILESIZEKB                0x01607
+#define SPID_DHCPCFGDATA_OPTION_DNS                   0x01608
+#define SPID_DHCPCFGDATA_OPTION_HOSTNAME              0x01609
+#define SPID_DHCPCFGDATA_OPTION_STATICROUTES          0x01610
+#define SPID_DHCPCFGDATA_EXECDNSAUPDATE               0x01611
+#define SPID_DHCPCFGDATA_DNSAUPDATECMD                0x01612
+#define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01613
 
 #define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"      // 20130601 AB hack, ToDo FIXME, currently not NLS aware
 
@@ -449,6 +450,7 @@ do
    ppd->dhcpcfg.fEnableConfigure       = DEFAULT_DHCPCFG_ENABLECONFIGURE;
    ppd->dhcpcfg.fResetClientDb         = DEFAULT_DHCPCFG_RESETCLIENTDB;
    ppd->dhcpcfg.fEnableLog             = DEFAULT_DHCPCFG_ENABLELOG;
+   ppd->dhcpcfg.fDhclientBeepEnable    = DEFAULT_DHCPCFG_DHCLIENTBEEP;
    GetDefaultDHCPLogFile( ppd->dhcpcfg.szLogfile, sizeof( ppd->dhcpcfg.szLogfile));
    ppd->dhcpcfg.ulNumLogfiles          = DEFAULT_DHCPCFG_NUMLOGFILES;
    ppd->dhcpcfg.ulLogfileSizeKb        = DEFAULT_DHCPCFG_LOGFILESIZEKB;
@@ -660,6 +662,10 @@ do
 
             case SPID_DHCPCFGDATA_ENABLELOG:
                fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fEnableLog);
+               break;
+
+            case SPID_DHCPCFGDATA_ENABLEBEEP:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fDhclientBeepEnable);
                break;
 
             case SPID_DHCPCFGDATA_LOGFILE:
@@ -963,6 +969,7 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLECONFIGURE,       ppd->dhcpcfg.fEnableConfigure);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_RESETCLIENTDB,         ppd->dhcpcfg.fResetClientDb);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLELOG,             ppd->dhcpcfg.fEnableLog);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLEBEEP,            ppd->dhcpcfg.fDhclientBeepEnable);
    pv = ADDSTR( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILE,               ppd->dhcpcfg.szLogfile);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_NUMLOGFILES,           ppd->dhcpcfg.ulNumLogfiles);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILESIZEKB,         ppd->dhcpcfg.ulLogfileSizeKb);

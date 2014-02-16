@@ -3701,7 +3701,9 @@ switch (ulTimerId)
 
          // give a beep to show that the desired interface is avalable
          if (pcd->pd.ulTCPIPConflictResolve == TCPIP_CONFLICTRESOLVE_AUTO)
-            DosBeep( 2000, 300);
+            {
+            if (pcd->pd.fDhclientBeepEnable) DosBeep( 2000, 300);
+            }
          }
 
       // start timer again
@@ -4365,12 +4367,13 @@ do
       break;
 
    // copy DHCP related properties values to profile
-   pprf->dhcpcfg.fEnableConfigure  = pprop->fEnableConfigure;
-   pprf->dhcpcfg.fResetClientDb    = pprop->fResetClientDb;
-   pprf->dhcpcfg.fEnableLog        = pprop->fEnableLog;
-   pprf->dhcpcfg.ulNumLogfiles     = pprop->ulNumLogfiles;
-   pprf->dhcpcfg.ulLogfileSizeKb   = pprop->ulLogfileSizeKb;
-   pprf->dhcpcfg.fResetLog         = pprop->fResetLog;
+   pprf->dhcpcfg.fEnableConfigure     = pprop->fEnableConfigure;
+   pprf->dhcpcfg.fResetClientDb       = pprop->fResetClientDb;
+   pprf->dhcpcfg.fEnableLog           = pprop->fEnableLog;
+   pprf->dhcpcfg.fDhclientBeepEnable  = pprop->fDhclientBeepEnable;
+   pprf->dhcpcfg.ulNumLogfiles        = pprop->ulNumLogfiles;
+   pprf->dhcpcfg.ulLogfileSizeKb      = pprop->ulLogfileSizeKb;
+   pprf->dhcpcfg.fResetLog            = pprop->fResetLog;
    strcpy( pprf->dhcpcfg.szLogfile,       pprop->szLogfile);
 
    } while (FALSE);

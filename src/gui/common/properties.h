@@ -66,6 +66,7 @@ typedef struct _PROPERTIESDATA {
          BOOL           fEnableConfigure;
          BOOL           fResetClientDb;
          BOOL           fEnableLog;
+         BOOL           fDhclientBeepEnable;
          CHAR           szLogfile[ CCHMAXPATH];
          ULONG          ulNumLogfiles;
          ULONG          ulLogfileSizeKb;

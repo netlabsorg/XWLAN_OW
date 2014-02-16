@@ -143,6 +143,7 @@
 #define IDT_IDCHB_DHCPLOG                   "Log aktivieren"
 #define IDT_IDTXT_DHCPLOGFILE               "Logdatei"
 #define IDT_IDCHB_DHCPRESETLOG              "Logdatei vor Anfrage zurÅcksetzen"
+#define IDT_IDCHB_DHCLIENTBEEP              "KlÑnge vom DHCLIENT"
 #define IDT_IDTXT_DHCLIENTVERSION           "dhclient Version dieses Systems"
 #define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe wurde nicht gefunden!"
 

@@ -28,6 +28,7 @@ typedef struct _DHCPCFG {
          BOOL           fEnableConfigure;              /* global */
          BOOL           fResetClientDb;                /* global */
          BOOL           fEnableLog;                    /* global */
+         BOOL           fDhclientBeepEnable;           /* global */
          CHAR           szLogfile[ CCHMAXPATH];        /* global */
          ULONG          ulNumLogfiles;                 /* global */
          ULONG          ulLogfileSizeKb;               /* global */
@@ -45,6 +46,7 @@ typedef struct _DHCPCFG {
 #define DEFAULT_DHCPCFG_ENABLECONFIGURE     FALSE
 #define DEFAULT_DHCPCFG_RESETCLIENTDB       FALSE
 #define DEFAULT_DHCPCFG_ENABLELOG           FALSE
+#define DEFAULT_DHCPCFG_DHCLIENTBEEP        FALSE
 #define DEFAULT_DHCPCFG_LOGFILEMASK         "%s\\dhcpcd.log"
 #define DEFAULT_DHCPCFG_NUMLOGFILES         4
 #define DEFAULT_DHCPCFG_RESETLOG            FALSE

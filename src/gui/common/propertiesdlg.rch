@@ -75,8 +75,9 @@
 #define IDTXT_DHCPLOGFILE              0x3325
 #define IDENT_DHCPLOGFILE              0x3326
 #define IDCHB_DHCPRESETLOG             0x3327
-#define IDTXT_DHCLIENTVERSION          0x3328
-#define IDTXT_DHCLIENTVERSION2         0x3329
+#define IDCHB_DHCLIENTBEEP             0x3328
+#define IDTXT_DHCLIENTVERSION          0x3329
+#define IDTXT_DHCLIENTVERSION2         0x3330
 
 #define IDDLG_PROPERTIES_PAGEWPASUPP   0x3400
 #define IDGRP_WPASUPP                  0x3401

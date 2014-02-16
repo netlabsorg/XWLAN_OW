@@ -91,6 +91,9 @@ typedef struct _DHCPOPTION {
   PSZ            pszComment;
 } DHCPOPTION, *PDHCPOPTION;
 
+// global data
+static char cEnvBuf[4092];
+
 // --------------------------------------------------------------------------
 
 static APIRET _killProcess( PSZ pszExeName, ULONG ulLoopWait)
@@ -137,12 +140,12 @@ return rc;
 #define EXECUTE_PMTYPE_VIO 0
 #define EXECUTE_PMTYPE_PM  1
 
-static APIRET _execute( ULONG ulSessionType, ULONG ulProgType,
+static APIRET _execute( ULONG ulSessionType, ULONG ulProgType, PVOID pEnvironment,
                         PSZ pszCommand, va_list arg_ptr)
 {
          APIRET         rc = NO_ERROR;
-         CHAR           szOrgCommand[ _MAX_PATH];
-         CHAR           szCommand[ _MAX_PATH];
+         CHAR           szOrgCommand[ 2 * _MAX_PATH];
+         CHAR           szCommand[ 2 * _MAX_PATH];
 
 do
    {
@@ -199,6 +202,7 @@ do
             stdata.FgBg        = SSF_FGBG_BACK;
             stdata.PgmInputs   = szCommand;
             stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+            stdata.Environment = pEnvironment;
             switch (ulProgType)
                {
                default:
@@ -238,26 +242,26 @@ return rc;
 
 // - - - - - - - -
 
-static APIRET _executeCommand( ULONG ulProgType, PSZ pszCommand, ...)
+static APIRET _executeCommand( ULONG ulProgType, PVOID pEnvironment, PSZ pszCommand, ...)
 {
          APIRET         rc = NO_ERROR;
          va_list        arg_ptr;
 
 va_start (arg_ptr, pszCommand);
-rc = _execute( EXECUTE_SESSION_SAME, ulProgType, pszCommand, arg_ptr);
+rc = _execute( EXECUTE_SESSION_SAME, ulProgType, pEnvironment, pszCommand, arg_ptr);
 va_end (arg_ptr);
 return rc;
 }
 
 // - - - - - - - -
 
-static APIRET _executeCommandSession( ULONG ulProgType, PSZ pszCommand, ...)
+static APIRET _executeCommandSession( ULONG ulProgType, PVOID pEnvironment, PSZ pszCommand, ...)
 {
          APIRET         rc = NO_ERROR;
          va_list        arg_ptr;
 
 va_start (arg_ptr, pszCommand);
-rc = _execute( EXECUTE_SESSION_SEPARATE, ulProgType, pszCommand, arg_ptr);
+rc = _execute( EXECUTE_SESSION_SEPARATE, ulProgType, pEnvironment, pszCommand, arg_ptr);
 va_end (arg_ptr);
 return rc;
 }
@@ -669,25 +673,26 @@ do
    // - end of live of te lease is to be controled by the lease TTL
    // - speeds up reconnection significantly
    // give up current lease
-   // _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /l");
+   // _executeCommand( EXECUTE_PMTYPE_PM, 0, "dhcpmon /l");
 
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 
    // terminate DHCP client
-   _executeCommand( EXECUTE_PMTYPE_PM, "dhcpmon /t");
+   _executeCommand( EXECUTE_PMTYPE_PM, 0, "dhcpmon /t");
 
    // take some time to make sure that DHCPCD is down
    DosSleep( WAIT_DHCPCD_STARTSTOP);
 
+   // kill dhcpstrt.exe as well
+   _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
+
    // a previous "dhcpmon /t" may not have worked if issued
    // during a dhcpstrt command. Then the client will hang
    // and do not work anylonger, in such cases we explicitely kill it
+
+   TcpDebugMsg( "%3u: killing dhcpcd and dhclient.exe", rc);
    _killProcess( "DHCPCD.EXE", WAIT_DHCPCD_STARTSTOP);
    _killProcess( "DHCLIENT.EXE", WAIT_DHCPCD_STARTSTOP);
-   TcpDebugMsg( "%3u: killing dhclient.exe", rc);
-
-   // kill dhcpstrt.exe as well
-   _killProcess( "DHCPSTRT.EXE", WAIT_DHCPCD_STARTSTOP);
 
    } while (FALSE);
 
@@ -702,6 +707,8 @@ BOOL TcpCfgRequestDhcpLease( ULONG ulInterface, PDHCPCFG pdhcpcfg,
 {
          BOOL           fResult = FALSE;
          APIRET         rc = NO_ERROR;
+         PSZ            EnvValue = "";        /* environment variable */
+         char           *pChar;
 
 TRC_FUNCENTER;
 
@@ -712,11 +719,10 @@ do
 
 #if COMPILE_DETACHCLIENTDAEMON
    // start client daemon
-   //_executeCommand( EXECUTE_PMTYPE_PM, "detach dhcpcd");
+   //_executeCommand( EXECUTE_PMTYPE_PM, 0, "detach dhcpcd");
 
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
-#endif
 
    // delete interface just in case a LLA address is set
    rc = TcpCfgDeleteInterface( ulInterface);
@@ -726,11 +732,35 @@ do
    _setDhcpClientConfig( ulInterface, pdhcpcfg);
 
    // request DHCP lease - must be executed in separate session
-   //_executeCommandSession( EXECUTE_PMTYPE_VIO, "dhcpstrt -i lan%u -d 0", ulInterface);
-   _executeCommandSession( EXECUTE_PMTYPE_VIO, "mode 85,95 & dhclient lan%u", ulInterface);
+   //_executeCommandSession( EXECUTE_PMTYPE_VIO, 0, "dhcpstrt -i lan%u -d 0", ulInterface);
+
+   // 20140215 AB assemble environment for dhclient process first
+   memset (cEnvBuf, 0, sizeof(cEnvBuf) );
+   pChar = cEnvBuf;
+
+   DosScanEnv("PATH",&EnvValue);       // Get contents of PATH environment variable
+   sprintf(cEnvBuf, "PATH=");
+   strncpy(cEnvBuf + strlen(cEnvBuf), EnvValue, sizeof(cEnvBuf) - 256 - _MAX_PATH - _MAX_PATH);   // preserve some room for ETC, logfile, ...
+   pChar = cEnvBuf + strlen(cEnvBuf) + 1;
+
+   DosScanEnv("ETC",&EnvValue);        // Get contents of ETC environment variable
+   pChar += 1 + sprintf(pChar, "ETC=%s", EnvValue);
+   pChar += 1 + sprintf (pChar, "DHCLIENT_BEEP=%s", pdhcpcfg->fDhclientBeepEnable == TRUE ? "on" : "off");
+
+   // 20140215 AB, if logging is enabled (prefered) dhclient is started detached, otherwise dhclient runs in VIO window
+   if (pdhcpcfg->fEnableLog)
+      {
+      sprintf (pChar, "DHCLIENT_LOGFILE=%s", pdhcpcfg->szLogfile);
+      _executeCommandSession( EXECUTE_PMTYPE_PM, cEnvBuf, "%s lan%u 2>&1 %c>%s", "dhclient.exe", ulInterface, pdhcpcfg->fResetLog == FALSE ? '>' : ' ', pdhcpcfg->szLogfile);
+      }
+   else
+      {
+      sprintf (pChar, "DHCLIENT_LOGFILE=%s", "none");
+      _executeCommandSession( EXECUTE_PMTYPE_VIO, cEnvBuf, "mode 85,95 & %s lan%u", "dhclient.exe", ulInterface);
+      }
+#endif
 
    fResult = TRUE;
-
    } while (FALSE);
 
 TRC_FUNCEXITBL;

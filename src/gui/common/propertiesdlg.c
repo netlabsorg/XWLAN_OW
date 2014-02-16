@@ -355,6 +355,13 @@ switch (ulWindowId)
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       SETTEXTLIMIT( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
+
+      // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
+      SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);
+      // end 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
+
       break;
       }
 
@@ -666,11 +673,13 @@ switch( SHORT1FROMMP( mp1))
       {
                BOOL           fConfigEnable;
                BOOL           fLoggingEnable;
+               BOOL           fDhclientBeepEnable;
 
       fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
       fLoggingEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG) && fConfigEnable;
+      fDhclientBeepEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
 
-      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, fConfigEnable);
+      // ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, fConfigEnable);       // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       ENABLEWINDOW( hwnd, IDCHB_DHCPLOG,           fConfigEnable);
       ENABLEWINDOW( hwnd, IDTXT_DHCPLOGFILE,       fLoggingEnable);
       ENABLEWINDOW( hwnd, IDENT_DHCPLOGFILE,       fLoggingEnable);
@@ -740,9 +749,10 @@ switch (ulWindowId)
       break;
 
    case IDDLG_PROPERTIES_PAGETCPIP2:
-      psdd->pd.fEnableConfigure = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
-      psdd->pd.fResetClientDb   = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB);
-      psdd->pd.fEnableLog       = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
+      psdd->pd.fEnableConfigure     = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
+      psdd->pd.fResetClientDb       = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB);
+      psdd->pd.fEnableLog           = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
+      psdd->pd.fDhclientBeepEnable  = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
       QUERYTEXTVALUE( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
       psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
       break;
@@ -823,11 +833,15 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE ,    DEFAULT_DHCPCFG_ENABLECONFIGURE);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, DEFAULT_DHCPCFG_RESETCLIENTDB);
       SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           DEFAULT_DHCPCFG_ENABLELOG);
+      SETCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP,      DEFAULT_DHCPCFG_DHCLIENTBEEP);
       GetDefaultDHCPLogFile( szFilename, sizeof( szFilename));
       SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        szFilename);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      DEFAULT_DHCPCFG_RESETLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
+
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);            // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
@@ -921,10 +935,14 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE,     psdd->pd.fEnableConfigure);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, psdd->pd.fResetClientDb);
       SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           psdd->pd.fEnableLog);
+      SETCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP,      psdd->pd.fDhclientBeepEnable);
       SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        psdd->pd.szLogfile);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      psdd->pd.fResetLog);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
+      CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
+
+      ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);            // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:

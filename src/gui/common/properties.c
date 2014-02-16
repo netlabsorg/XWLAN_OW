@@ -349,6 +349,9 @@ do
    if (!READINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG, ppd->fEnableLog))
       ppd->fEnableLog = DEFAULT_DHCPCFG_ENABLELOG;
 
+   if (!READINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG, ppd->fDhclientBeepEnable))
+      ppd->fDhclientBeepEnable = DEFAULT_DHCPCFG_DHCLIENTBEEP;
+
    if (!READINITSTRING( INI_KEYNAME_DHCPCFG_LOGFILE, ppd->szLogfile))
       GetDefaultDHCPLogFile( ppd->szLogfile, sizeof( ppd->szLogfile));
 
@@ -458,6 +461,7 @@ do
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLECONFIGURE,     ppd->fEnableConfigure);
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_RESETCLIENTDB,       ppd->fResetClientDb);
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG,           ppd->fEnableLog);
+   WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLELOG,           ppd->fDhclientBeepEnable);
    WRITEINITSTRING( INI_KEYNAME_DHCPCFG_LOGFILE,            ppd->szLogfile);
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_NUMLOGFILES,         ppd->ulNumLogfiles);
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_LOGFILESIZEKB,       ppd->ulLogfileSizeKb);
@@ -510,12 +514,12 @@ return rc;
 // --------------------------------------------------------------------------
 
 APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen)
-{ 
+{
 return _getSubPath( pszBuffer, ulBuflen, "\\xwlan\\script");
 }
 
 APIRET PropertiesGetBitmapPath( PSZ pszBuffer, ULONG ulBuflen)
-{ 
+{
 return _getSubPath( pszBuffer, ulBuflen, "\\xwlan\\bitmap");
 }
 
