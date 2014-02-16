@@ -198,7 +198,7 @@ do
 
             memset( &stdata, 0, sizeof( stdata));
             stdata.Length      = sizeof( stdata);
-            stdata.Related     = SSF_RELATED_CHILD;
+            stdata.Related     = SSF_RELATED_INDEPENDENT;   // 20140216 AB this was SSF_RELATED_CHILD, should fix unkillable dhclient window (hope so)
             stdata.FgBg        = SSF_FGBG_BACK;
             stdata.PgmInputs   = szCommand;
             stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
@@ -723,6 +723,7 @@ do
 
    // take some time to make sure that DHCPCD is up again
    DosSleep( WAIT_DHCPCD_STARTSTOP);
+#endif
 
    // delete interface just in case a LLA address is set
    rc = TcpCfgDeleteInterface( ulInterface);
@@ -758,7 +759,6 @@ do
       sprintf (pChar, "DHCLIENT_LOGFILE=%s", "none");
       _executeCommandSession( EXECUTE_PMTYPE_VIO, cEnvBuf, "mode 85,95 & %s lan%u", "dhclient.exe", ulInterface);
       }
-#endif
 
    fResult = TRUE;
    } while (FALSE);
