@@ -430,15 +430,12 @@ DHCP-Clients fest:
 = wÑhlen Sie diese Option, damit der DHCP Client eine Logdatei anlegt. öblicherweise sollte diese Option gewÑhlt werden
   damit der DHCP client im Hintergrund (detached) gestartet wird. Wenn sie die Meldungen des DHCP clients lieber in einem
   eigenen Fenster verfolgen wollen anstatt die Logdatei zu erstellen, deaktivieren sie diese Option.
-.br
-.br
-  Hinweis: Vereinzelt wurde gemeldet, dass das VIO Fenster des DHCP clients nicht richtig geschlossen wird und eventuell sogar
-  die WPS/das xcenter blockiert wird. Wenn diese Option gewÑhlt ist, sollten solche Probleme nicht auftreten.
 - [=IDT_IDTXT_DHCPLOGFILE]
 = wÑhlen Sie diese Option, um die Logdatei festzulegen
 - [=IDT_IDCHB_DHCPRESETLOG]
 = wÑhlen Sie diese Option, um die Logdatei vor jeder Anforderung eines
   DHCP-Lease zurÅckzusetzen
+.an IDT_IDCHB_DHCLIENTBEEP
 - [=IDT_IDCHB_DHCLIENTBEEP]
 = wÑhlen Sie diese Option, um einen Signalton bei erfolgreichem Verbindungsaufbau zu
   erhalten und die KlÑnge vom dhclient einzuschalten
@@ -2097,6 +2094,8 @@ _*Neu:*_
 - Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley)
 - Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
   Seiten des Eigenschaften Dialogs
+- Beep beim Erstellen einer Verbindung und bei DHCP Problemen kann nun deaktiviert werden ([.IDT_IDCHB_DHCLIENTBEEP KlÑnge vom DHCLIENT])
+- Ergebnisse von dhclient.exe kînnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
 
 _*Behobene Fehler:*_
 .ul
@@ -2106,6 +2105,7 @@ _*Behobene Fehler:*_
 - Sporadischer Absturz beim Lîschen von Routen behoben
 - Absturz bei defekten Profildaten behoben (Profilname wird als damaged gekennzeichnet)
 - DHCP funktioniert nun auch wenn mehrere DHCP Server im Netz verfÅgbar sind (Dank ISC dhclient)
+- Blockieren des xcenters/ der WPS durch dhclient Prozess
 
 .. ----------------------------------------
 .3 Version 3.11 (nur eingeschrÑnkt verîffentlicht)

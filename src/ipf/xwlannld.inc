@@ -424,15 +424,12 @@ of the DHCP client:
 = select this option to let the DHCP client create a logfile. Usually you should set this option to
   let run the DHCP client in the background (detached). If you prefere to see messages from DHCP client
   in a sperate window instead creating a logfile, leave this option unchecked.
-.br
-.br
-  Hint: There are a few complaints about the DHCP client VIO window not closing automatically. Sometimes
-  it may even block the WPS/xcenter. Selecting this option should prevent such problems.
 - [=IDT_IDTXT_DHCPLOGFILE]
 = select this option to determine the logfile
 - [=IDT_IDCHB_DHCPRESETLOG]
 = select this option to reset the logfile before putting a new
   DHCP lease request
+.an IDT_IDCHB_DHCLIENTBEEP
 - [=IDT_IDCHB_DHCLIENTBEEP]
 = select this option to get a beep when the connection is established
   and to activate audible feedback from DHCP client
@@ -2063,6 +2060,8 @@ _*New:*_
 - Tested with WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip compiled by Paul Smedley)
 - Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
   corresponding pages in the settings dialog
+- Beep when connection is established and with DHCP problems can be suppressed ([.IDT_IDCHB_DHCLIENTBEEP Audible alerts from DHCLIENT])
+- dhclient.exe can write to log file if selected instead VIO window only ([.IDPNL_PROPERTIES_PAGETCPIP2])
 
 _*Fixed:*_
 .ul
@@ -2072,6 +2071,7 @@ _*Fixed:*_
 - Sporadic crash when deleting routes
 - Crash with damaged profile data (Name of damaged profile will be marked as 'damaged')
 - DHCP now works even with more than on DHCP server (thanks ISC dhclient)
+- Blocking xcenter/WPS in some situations by dhclient.exe process
 
 .. ----------------------------------------
 .3 Version 3.11 (limited user group)
