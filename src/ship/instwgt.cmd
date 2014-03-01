@@ -263,6 +263,8 @@ PARSE ARG SourceDir, TargetDir, ExcludeList;
 
        /* try to delete the file - this results in a more       */
        /* comprehensive rc than the rc of a failed COPY command */
+       /* 20140222 AB try to unlock first. Unlock.exe comes with recent eCS anyway */
+       '@unlock' TargetFile '>NUL 2>&1';
        rc = SysFileDelete( TargetFile);
        SELECT
           /* file deleted, COPY will succeed */

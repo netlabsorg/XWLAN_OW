@@ -10,6 +10,6 @@
 ;
 ;****************************************************************************
 NAME WLANSTAT WINDOWAPI
-DESCRIPTION '@#NETLABS:3.12.beta#@##1## 2013-11-07 23:12         BANZAI::::001::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2013'
+DESCRIPTION '@#NETLABS:3.12.beta2#@##1## 2014-02-23 13:58         BANZAI::::002::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2014'
 PROTMODE
 STACKSIZE  65535

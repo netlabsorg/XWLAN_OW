@@ -1,0 +1,363 @@
+[COMPILER]
+MACRO=\n
+FILTEREXPANSION=0 0 0 0 1
+compile=concur|capture|:Compile:&Compile,nmake %n.obj
+make=concur|capture|clear|:Build:&Build,n.cmd
+rebuild=concur|capture|:Rebuild:&Rebuild,nmake /A
+debug=:Debug:&Debug,ipmd xwlan.exe
+execute=:Execute:E&xecute,xwlan.exe
+user1=hide|:User 1:User 1,
+user2=hide|:User 2:User 2,
+usertool_resource_editor=hide|:Resource Editor:Resource Editor,dlgedit
+workingdir=
+includedirs=%(INCLUDE)
+tagfiles=E:\_work\xwlan\trunk\xwlan.vtg;E:\_work\xwlan\trunk\tags.vtg
+reffile=
+[FILES]
+E:\_work\xwlan\ship\dhconf.cmd
+E:\_work\xwlan\ship\instexe.cmd
+E:\_work\xwlan\ship\instwgt.cmd
+E:\_work\xwlan\ship\readme.cmd
+E:\_work\xwlan\ship\setlang.cmd
+E:\_work\xwlan\trunk\build.txt
+E:\_work\xwlan\trunk\cdeb.cmd
+E:\_work\xwlan\trunk\ct.cmd
+E:\_work\xwlan\trunk\make_ship.cmd
+E:\_work\xwlan\trunk\makefile
+E:\_work\xwlan\trunk\n.cmd
+E:\_work\xwlan\trunk\nc.cmd
+E:\_work\xwlan\trunk\notes.txt
+E:\_work\xwlan\trunk\setenv.cmd
+E:\_work\xwlan\trunk\setenv308.cmd
+E:\_work\xwlan\trunk\ToDo.txt
+E:\_work\xwlan\trunk\bin\checkdef.cmd
+E:\_work\xwlan\trunk\bin\checkprg.cmd
+E:\_work\xwlan\trunk\bin\deb.cmd
+E:\_work\xwlan\trunk\bin\getordinal.cmd
+E:\_work\xwlan\trunk\bin\kd.cmd
+E:\_work\xwlan\trunk\bin\make_buildlevel.cmd
+E:\_work\xwlan\trunk\bin\makeconf.cmd
+E:\_work\xwlan\trunk\bin\makedep.cmd
+E:\_work\xwlan\trunk\bin\packnls.cmd
+E:\_work\xwlan\trunk\bin\pmdenv.cmd
+E:\_work\xwlan\trunk\bin\required.cmd
+E:\_work\xwlan\trunk\bin\setdeb.cmd
+E:\_work\xwlan\trunk\bin\setdef.cmd
+E:\_work\xwlan\trunk\bin\touchrel.cmd
+E:\_work\xwlan\trunk\compile\commonnls.rch
+E:\_work\xwlan\trunk\compile\xwlanipf.rch
+E:\_work\xwlan\trunk\config\config.in
+E:\_work\xwlan\trunk\src\gui\common\bindings.c
+E:\_work\xwlan\trunk\src\gui\common\bindings.h
+E:\_work\xwlan\trunk\src\gui\common\browser.c
+E:\_work\xwlan\trunk\src\gui\common\browser.h
+E:\_work\xwlan\trunk\src\gui\common\client.c
+E:\_work\xwlan\trunk\src\gui\common\client.h
+E:\_work\xwlan\trunk\src\gui\common\client_doesWork.c
+E:\_work\xwlan\trunk\src\gui\common\client_ori.c
+E:\_work\xwlan\trunk\src\gui\common\client_temp.c
+E:\_work\xwlan\trunk\src\gui\common\common.c
+E:\_work\xwlan\trunk\src\gui\common\common.dlg
+E:\_work\xwlan\trunk\src\gui\common\common.h
+E:\_work\xwlan\trunk\src\gui\common\common.ih
+E:\_work\xwlan\trunk\src\gui\common\common.rc
+E:\_work\xwlan\trunk\src\gui\common\common.rch
+E:\_work\xwlan\trunk\src\gui\common\defaults.c
+E:\_work\xwlan\trunk\src\gui\common\defaults.h
+E:\_work\xwlan\trunk\src\gui\common\init.c
+E:\_work\xwlan\trunk\src\gui\common\init.h
+E:\_work\xwlan\trunk\src\gui\common\keygen.c
+E:\_work\xwlan\trunk\src\gui\common\keygen.h
+E:\_work\xwlan\trunk\src\gui\common\macros.h
+E:\_work\xwlan\trunk\src\gui\common\makefile
+E:\_work\xwlan\trunk\src\gui\common\nwepgen.c
+E:\_work\xwlan\trunk\src\gui\common\nwepgen.h
+E:\_work\xwlan\trunk\src\gui\common\pmhelper.c
+E:\_work\xwlan\trunk\src\gui\common\pmhelper.h
+E:\_work\xwlan\trunk\src\gui\common\printf.c
+E:\_work\xwlan\trunk\src\gui\common\profile.c
+E:\_work\xwlan\trunk\src\gui\common\profile.h
+E:\_work\xwlan\trunk\src\gui\common\profile1000.c
+E:\_work\xwlan\trunk\src\gui\common\profile1000.h
+E:\_work\xwlan\trunk\src\gui\common\profiledlg.c
+E:\_work\xwlan\trunk\src\gui\common\profiledlg.dlg
+E:\_work\xwlan\trunk\src\gui\common\profiledlg.h
+E:\_work\xwlan\trunk\src\gui\common\profiledlg.rc
+E:\_work\xwlan\trunk\src\gui\common\profiledlg.rch
+E:\_work\xwlan\trunk\src\gui\common\properties.c
+E:\_work\xwlan\trunk\src\gui\common\properties.h
+E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c
+E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.dlg
+E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.h
+E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rc
+E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rch
+E:\_work\xwlan\trunk\src\gui\common\scandlg.c
+E:\_work\xwlan\trunk\src\gui\common\scandlg.dlg
+E:\_work\xwlan\trunk\src\gui\common\scandlg.h
+E:\_work\xwlan\trunk\src\gui\common\scandlg.rc
+E:\_work\xwlan\trunk\src\gui\common\scandlg.rch
+E:\_work\xwlan\trunk\src\gui\common\script.c
+E:\_work\xwlan\trunk\src\gui\common\script.h
+E:\_work\xwlan\trunk\src\gui\common\selectdlg.c
+E:\_work\xwlan\trunk\src\gui\common\selectdlg.dlg
+E:\_work\xwlan\trunk\src\gui\common\selectdlg.h
+E:\_work\xwlan\trunk\src\gui\common\selectdlg.rc
+E:\_work\xwlan\trunk\src\gui\common\selectdlg.rch
+E:\_work\xwlan\trunk\src\gui\common\status.c
+E:\_work\xwlan\trunk\src\gui\common\status.h
+E:\_work\xwlan\trunk\src\gui\common\status.rc
+E:\_work\xwlan\trunk\src\gui\common\status.rch
+E:\_work\xwlan\trunk\src\gui\common\statusbmpcnr.c
+E:\_work\xwlan\trunk\src\gui\common\statusbmpcnr.dlg
+E:\_work\xwlan\trunk\src\gui\common\statusbmpcnr.h
+E:\_work\xwlan\trunk\src\gui\common\statusbmpcnr.rc
+E:\_work\xwlan\trunk\src\gui\common\statusbmpcnr.rch
+E:\_work\xwlan\trunk\src\gui\common\widgets.h
+E:\_work\xwlan\trunk\src\gui\common\xwp\include\dlgids.h
+E:\_work\xwlan\trunk\src\gui\common\xwp\include\helpers\comctl.h
+E:\_work\xwlan\trunk\src\gui\common\xwp\include\shared\center.h
+E:\_work\xwlan\trunk\src\gui\wlanstat\makefile
+E:\_work\xwlan\trunk\src\gui\wlanstat\module.h
+E:\_work\xwlan\trunk\src\gui\wlanstat\resource.c
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlanstat.c
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlanstat.def
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlanstat.rc
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlanstat.rch
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlanstatres.def
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlclient.c
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlclient.h
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlframe.c
+E:\_work\xwlan\trunk\src\gui\wlanstat\wlframe.h
+E:\_work\xwlan\trunk\src\gui\xwlan\makefile
+E:\_work\xwlan\trunk\src\gui\xwlan\module.h
+E:\_work\xwlan\trunk\src\gui\xwlan\resource.c
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlan.c
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlan.def
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlan.rc
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlanres.def
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlclient.h
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlproperties.c
+E:\_work\xwlan\trunk\src\gui\xwlan\xwlproperties.h
+E:\_work\xwlan\trunk\src\gui\xwlbind\makefile
+E:\_work\xwlan\trunk\src\gui\xwlbind\xwlbind.c
+E:\_work\xwlan\trunk\src\gui\xwlbind\xwlbind.def
+E:\_work\xwlan\trunk\src\ipf\makefile
+E:\_work\xwlan\trunk\src\ipf\title.inc
+E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc
+E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc
+E:\_work\xwlan\trunk\src\ipf\xwlanita.inc
+E:\_work\xwlan\trunk\src\ipf\xwlannld.inc
+E:\_work\xwlan\trunk\src\ipf\xwlansve.inc
+E:\_work\xwlan\trunk\src\ipf\common\copyright.deu
+E:\_work\xwlan\trunk\src\ipf\common\copyright.eng
+E:\_work\xwlan\trunk\src\ipf\common\copyright.ita
+E:\_work\xwlan\trunk\src\ipf\common\copyright.nld
+E:\_work\xwlan\trunk\src\ipf\common\copyright.sve
+E:\_work\xwlan\trunk\src\ipf\common\trademarks.deu
+E:\_work\xwlan\trunk\src\ipf\common\trademarks.eng
+E:\_work\xwlan\trunk\src\ipf\common\trademarks.ita
+E:\_work\xwlan\trunk\src\ipf\common\trademarks.nld
+E:\_work\xwlan\trunk\src\ipf\common\trademarks.sve
+E:\_work\xwlan\trunk\src\ipf\common\vars.deu
+E:\_work\xwlan\trunk\src\ipf\common\vars.eng
+E:\_work\xwlan\trunk\src\ipf\common\vars.ita
+E:\_work\xwlan\trunk\src\ipf\common\vars.nld
+E:\_work\xwlan\trunk\src\ipf\common\vars.sve
+E:\_work\xwlan\trunk\src\lib\cprofile\cprofile.c
+E:\_work\xwlan\trunk\src\lib\cprofile\cprofile.h
+E:\_work\xwlan\trunk\src\lib\cprofile\makefile
+E:\_work\xwlan\trunk\src\lib\dim\dim.c
+E:\_work\xwlan\trunk\src\lib\dim\dim.h
+E:\_work\xwlan\trunk\src\lib\dim\makefile
+E:\_work\xwlan\trunk\src\lib\dim\genmac\genmac.c
+E:\_work\xwlan\trunk\src\lib\dim\genmac\genmac.def
+E:\_work\xwlan\trunk\src\lib\dim\genmac\makefile
+E:\_work\xwlan\trunk\src\lib\dim\genmac\ndis\ntndis.h
+E:\_work\xwlan\trunk\src\lib\dim\genmac\wrapper\ioctl.hpp
+E:\_work\xwlan\trunk\src\lib\dim\genmac\wrapper\poid.hpp
+E:\_work\xwlan\trunk\src\lib\dim\genprism\genprism.c
+E:\_work\xwlan\trunk\src\lib\dim\genprism\genprism.def
+E:\_work\xwlan\trunk\src\lib\dim\genprism\makefile
+E:\_work\xwlan\trunk\src\lib\dltcp\dltcp.c
+E:\_work\xwlan\trunk\src\lib\dltcp\makefile
+E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.c
+E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.h
+E:\_work\xwlan\trunk\src\lib\drvapi\drvapi.c
+E:\_work\xwlan\trunk\src\lib\drvapi\drvapi.h
+E:\_work\xwlan\trunk\src\lib\drvapi\drvbindings.c
+E:\_work\xwlan\trunk\src\lib\drvapi\drvbindings.h
+E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.c
+E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.h
+E:\_work\xwlan\trunk\src\lib\drvapi\drvwepkey.c
+E:\_work\xwlan\trunk\src\lib\drvapi\drvwepkey.h
+E:\_work\xwlan\trunk\src\lib\drvapi\makefile
+E:\_work\xwlan\trunk\src\lib\tcpcfg\makefile
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcparp.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcparp.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpcfg.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpcfg.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdebug.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdebug.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdns.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdns.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcphosts.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcphosts.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpif.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpif.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcplabel.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcplabel.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcproute.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcproute.h
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpsetup.c
+E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpsetup.h
+E:\_work\xwlan\trunk\src\lib\trcapi\makefile
+E:\_work\xwlan\trunk\src\lib\trcapi\trcapi.c
+E:\_work\xwlan\trunk\src\lib\trcapi\trcapi.h
+E:\_work\xwlan\trunk\src\lib\trcapi\trcmsg.c
+E:\_work\xwlan\trunk\src\lib\trcapi\trcmsg.h
+E:\_work\xwlan\trunk\src\lib\wpacli\makefile
+E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.c
+E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.h
+E:\_work\xwlan\trunk\src\lib\wpacli\wpactrl.c
+E:\_work\xwlan\trunk\src\lib\wpacli\wpactrl.h
+E:\_work\xwlan\trunk\src\nls\common\commondeu.rch
+E:\_work\xwlan\trunk\src\nls\common\commoneng.rch
+E:\_work\xwlan\trunk\src\nls\common\commonita.rch
+E:\_work\xwlan\trunk\src\nls\common\commonnld.rch
+E:\_work\xwlan\trunk\src\nls\common\commonsve.rch
+E:\_work\xwlan\trunk\src\ship\instexe.cmd
+E:\_work\xwlan\trunk\src\ship\instwgt.cmd
+E:\_work\xwlan\trunk\src\ship\readme.cmd
+E:\_work\xwlan\trunk\src\ship\setlang.cmd
+E:\_work\xwlan\trunk\src\ship\xcenter\xwlan\script\samples\xwlancmd.cmd
+E:\_work\xwlan\trunk\src\ship\xcenter\xwlan\script\samples\xwlanrx.cmd
+E:\_work\xwlan\trunk\src\vio\dimtest\dimtest.c
+E:\_work\xwlan\trunk\src\vio\dimtest\dimtest.def
+E:\_work\xwlan\trunk\src\vio\dimtest\makefile
+E:\_work\xwlan\trunk\src\vio\llaecs\llaecs.c
+E:\_work\xwlan\trunk\src\vio\llaecs\makefile
+E:\_work\xwlan\trunk\src\vio\xwlprf\makefile
+E:\_work\xwlan\trunk\src\vio\xwlprf\module.h
+E:\_work\xwlan\trunk\src\vio\xwlprf\xwlprf.c
+E:\_work\xwlan\trunk\src\vio\xwlprf\xwlprf.def
+[ASSOCIATION]
+[STATE]
+SCREEN: 3840 1200 87 23 1830 1141 0 0 N 0 0 0 0 1510 1056
+CWD: E:\_work\xwlan\trunk
+BUFFER: BN="P:\UTIL\VISUALSLICKEDIT40\OS2\vrestore.slk"
+BI: MA=1 254 1  TABS=1 9  WWS=3 IWT=0 ST=0 IN=0 BW=0 US=0 RO=0 SE=0 SN=0 BIN=0 MN=Fundamental	HM=0 MF=1
+VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=34 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
+BI: MA=1 80 1  TABS=1 3  WWS=1 IWT=0 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=8
+VIEW: LN=.121 CL=48 LE=0 CX=48 CY=3 WI=5 BI=32 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.16792 CL=1 LE=0 CX=1 CY=18 WI=5 BI=33 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlannld.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.82537 CL=1 LE=0 CX=1 CY=32 WI=5 BI=31 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.79563 CL=1 LE=0 CX=1 CY=34 WI=5 BI=30 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.74775 CL=1 LE=0 CX=1 CY=35 WI=5 BI=29 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlanita.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.81777 CL=1 LE=0 CX=1 CY=23 WI=5 BI=28 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\makefile"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=mak	HM=0 MF=8
+VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=27 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.5402 CL=13 LE=0 CX=13 CY=25 WI=5 BI=26 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.h"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.2902 CL=44 LE=0 CX=44 CY=35 WI=5 BI=25 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profile.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.15115 CL=17 LE=0 CX=17 CY=22 WI=5 BI=24 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="T:\VS_BAK\Backup\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c.mitEnv"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.22103 CL=1 LE=0 CX=1 CY=33 WI=5 BI=23 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.3101 CL=4 LE=0 CX=4 CY=26 WI=5 BI=22 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.15293 CL=60 LE=0 CX=60 CY=22 WI=5 BI=21 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rch"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
+VIEW: LN=.2862 CL=9 LE=0 CX=9 CY=16 WI=5 BI=20 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.21939 CL=1 LE=0 CX=1 CY=22 WI=5 BI=18 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
+BI: MA=1 74 1  TABS=1 3  WWS=0 IWT=0 ST=0 IN=2 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=Rexx	HM=0 MF=40
+VIEW: LN=.208 CL=1 LE=0 CX=1 CY=5 WI=5 BI=19 HT=0 HN=0 HF=0 HC=4
+WINDOW: 168 175 1019 712 -1 -1 N  WF=0 WT=9 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
+VIEW: LN=.21939 CL=1 LE=0 CX=7 CY=22 WI=132 BI=18 HT=0 HN=0 HF=0 HC=4
+WINDOW: 144 150 1019 712 -1 -1 N  WF=0 WT=8 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rch"
+VIEW: LN=.2862 CL=9 LE=0 CX=15 CY=16 WI=131 BI=20 HT=0 HN=0 HF=0 HC=4
+WINDOW: 48 50 1019 712 -1 -1 N  WF=0 WT=3 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.c"
+VIEW: LN=.15293 CL=60 LE=0 CX=66 CY=22 WI=130 BI=21 HT=0 HN=0 HF=0 HC=4
+WINDOW: 391 79 1019 842 -1 -1 N  WF=0 WT=1 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.c"
+VIEW: LN=.3101 CL=4 LE=0 CX=10 CY=26 WI=129 BI=22 HT=0 HN=0 HF=0 HC=4
+WINDOW: 652 48 821 956 -1 -1 N  WF=0 WT=4 "System VIO,6,0,1"
+BUFFER: BN="T:\VS_BAK\Backup\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c.mitEnv"
+VIEW: LN=.22103 CL=1 LE=0 CX=7 CY=33 WI=128 BI=23 HT=0 HN=0 HF=0 HC=4
+WINDOW: 0 0 1019 712 -1 -1 N  WF=0 WT=5 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profile.c"
+VIEW: LN=.15115 CL=17 LE=0 CX=23 CY=22 WI=127 BI=24 HT=0 HN=0 HF=0 HC=4
+WINDOW: 72 75 1019 712 -1 -1 N  WF=0 WT=6 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.h"
+VIEW: LN=.2902 CL=44 LE=0 CX=50 CY=35 WI=126 BI=25 HT=0 HN=0 HF=0 HC=4
+WINDOW: 35 14 1073 987 -1 -1 N  WF=0 WT=7 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
+VIEW: LN=.5402 CL=13 LE=0 CX=19 CY=25 WI=125 BI=26 HT=0 HN=0 HF=0 HC=4
+WINDOW: 0 0 1019 712 -1 -1 N  WF=0 WT=10 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\makefile"
+VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=124 BI=27 HT=0 HN=0 HF=0 HC=4
+WINDOW: 245 219 1019 712 -1 -1 N  WF=0 WT=14 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlanita.inc"
+VIEW: LN=.81777 CL=1 LE=0 CX=7 CY=23 WI=123 BI=28 HT=0 HN=0 HF=0 HC=4
+WINDOW: 381 266 1019 712 -1 -1 N  WF=0 WT=15 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc"
+VIEW: LN=.74775 CL=1 LE=0 CX=7 CY=35 WI=122 BI=29 HT=0 HN=0 HF=0 HC=4
+WINDOW: 331 34 1140 712 -1 -1 N  WF=0 WT=13 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
+VIEW: LN=.79563 CL=1 LE=0 CX=7 CY=34 WI=121 BI=30 HT=0 HN=0 HF=0 HC=4
+WINDOW: 169 177 1019 712 -1 -1 N  WF=0 WT=16 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlannld.inc"
+VIEW: LN=.82537 CL=1 LE=0 CX=7 CY=32 WI=120 BI=31 HT=0 HN=0 HF=0 HC=4
+WINDOW: 4 4 1019 712 -1 -1 N  WF=0 WT=12 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
+VIEW: LN=.16792 CL=1 LE=0 CX=7 CY=18 WI=119 BI=33 HT=0 HN=0 HF=0 HC=4
+WINDOW: 0 -2 990 371 99 1016 N  WF=0 WT=11 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
+VIEW: LN=.121 CL=48 LE=0 CX=54 CY=3 WI=118 BI=32 HT=0 HN=0 HF=0 HC=4
+WINDOW: 48 50 1019 712 -1 -1 N  WF=0 WT=18 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
+VIEW: LN=.81354 CL=12 LE=0 CX=18 CY=22 WI=117 BI=33 HT=0 HN=0 HF=0 HC=4
+WINDOW: 41 108 1019 712 -1 -1 N  WF=0 WT=2 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
+VIEW: LN=.208 CL=1 LE=0 CX=7 CY=5 WI=133 BI=19 HT=0 HN=0 HF=0 HC=4
+FILEHIST: 9
+E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc
+E:\_work\xwlan\trunk\src\ipf\xwlanita.inc
+E:\_work\xwlan\trunk\src\ipf\xwlannld.inc
+E:\_work\xwlan\trunk\src\ipf\xwlansve.inc
+E:\_work\xwlan\trunk\src\ship\instexe.cmd
+E:\_work\xwlan\trunk\notes.txt
+E:\_work\xwlan\trunk\ToDo.txt
+E:\_work\xwlan\ship\instwgt.cmd
+E:\_work\xwlan\trunk\src\ship\instwgt.cmd
+PRINTER: 2
+PRINTER: 2
+PRINTER: 2

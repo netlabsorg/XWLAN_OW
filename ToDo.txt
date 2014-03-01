@@ -1,0 +1,5 @@
+- update documentation for info on  .../eCS_v2 dhclient and dhconf.cmd
+
+- mention change in instwgt.cmd to unlock files
+
+- translate docu
