@@ -1,6 +1,6 @@
 readme.txt for XWLAN
 --------------------
-20140619 written by Andreas Buchinger
+20140622 updated by Andreas Buchinger
 
 ###############################################################################
 readme.cmd should start the proper .inf file for your language
@@ -35,6 +35,10 @@ Troubleshooting after installation. Walk through STEP BY STEP
   'wpa_supplicant v2.0'. Hint - if your device does not support WPA encryption
   (or genmac does not support WPA with your device) this page is not visible.
   Sorry, you will not be able to connect to WPA secured networks.
+  If wpa_supplicant is not found by xwlan check from command line
+  'wpa_supplicant -v'. At this time you have to install wpa_supplicant manually
+  following included instructions. Maybe this will change in future. Use
+  wpa_supplicant version 2.0 as this is currently the only supported version.
 3 Proper dhclient installed?
   Go to poperties TCP/IP 2 page. At the bottom must be displayed in blue color
   the version of dhclient found on your system. Something like
@@ -76,5 +80,7 @@ Troubleshooting after installation. Walk through STEP BY STEP
   out. No dhclient window will be created in this case.
 10 Additional logging can be catched with the PMPrintf253 package. You need
   pmprintf.dll on your system. With pmprintf.exe you can see logging from
-  XWLAN.
+  XWLAN if enabled via ini keys. 'deb.cmd' which is in \bin directory of the
+  source code repository can set proper keys. 'deb on' activates full logging.
+  'deb' shows current settings.
 
