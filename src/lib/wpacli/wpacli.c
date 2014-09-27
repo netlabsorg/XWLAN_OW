@@ -756,7 +756,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
    CHAR szPath[2 * _MAX_PATH];
    CHAR szBuffer[_MAX_PATH];
 
-   // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
+	 // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
    //       the hard coded path there is currently "*.dim;xwlan\\*.dim", use this path here too
    //       unfortunately wlanstat.exe and xwlan.dll use different dirs to start .dim module and so different
    //       dirs where to look for wpa_supplicant.exe. First check where's the dim modules
@@ -770,6 +770,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
       if ( !WtkFileExists(szExecutable)   )
          {  // wpa_supplicant does not exist in .dim dir
          TrcMsgLine( TRC_MSGTYPE, "not found in .dim dir '%s'", szExecutable);
+				 strcpy(pszBuffer, szPath);		// put back searched path
          return ERROR_FILE_NOT_FOUND;
          }
       }
@@ -781,6 +782,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
       if (!WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
          { // .dim not in sub-dir too, return as it does not make sense to search for wpa_supplicant anyway
          TrcMsgLine( TRC_MSGTYPE, "no .dim(s) found '%s'", szExecutable);
+				 strcpy(pszBuffer, "no *.dim found");		// put back no .dim found meassage
          return ERROR_FILE_NOT_FOUND;
          }
       // .dim(s) found in sub-dir .\xwlan, now search for wpa_supplicant.exe
@@ -789,6 +791,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
       if ( !WtkFileExists(szExecutable)   )
          {  // no wpa_supplicant, giving up
          TrcMsgLine( TRC_MSGTYPE, "not found '%s'", szExecutable);
+				 strcpy(pszBuffer, szPath);		// put back searched path
          return ERROR_FILE_NOT_FOUND;
          }
       }
@@ -833,7 +836,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
    DosDupHandle(hfSave, &hfNew);             /* Brings stdout back                */
 
    // Read from the pipe and write first line to buffer
-   p1 = pszBuffer;
+	 p1 = pszBuffer;
    i = 0;
    if (!rc)
       {
@@ -844,16 +847,20 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
             {
             for (i = 0; i < (iBufLen - 1) && i < ulRead && achBuf[i] != '\0' && achBuf[i] != '\n' && achBuf[i] != '\r'; i++)
                {
-               *pszBuffer = achBuf[i];
-               pszBuffer++;
+               *p1 = achBuf[i];
+               p1++;
                }
-            *pszBuffer = '\0';
+            *p1 = '\0';
             TrcMsgLine( TRC_MSGTYPE, "buffer='%s'", p1);
             }
          } while ( ulRead );
       }
 
-   return rc;
+   strcat ( pszBuffer, "  -  "); 		
+   strcat ( pszBuffer, szPath); 		// add full path into buffer
+	 strcat ( pszBuffer, "\\");
+
+	 return rc;
    }
 
 

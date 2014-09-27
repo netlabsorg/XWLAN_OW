@@ -367,31 +367,40 @@ switch (ulWindowId)
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       {  // 20131026 AB search for wpa supplicant and show version in dialog
-      char buffer[256];
+      char buffer[_MAX_PATH];
+      char buf2[2 * _MAX_PATH];
       APIRET rc;
       ULONG color;
 
+			SETTEXTLIMIT (hwnd, IDTXT_WPAVERSION2, _MAX_PATH + 32);
       color = CLR_RED;
       rc = WpaCheckSupplicant(buffer, sizeof(buffer) );
       if ( !rc )
          {
          TrcMsgLine( TRC_MSGTYPE, "rc=%d, buffer='%s'", rc, buffer);
-         buffer[64] = '\0';
+         //buffer[64] = '\0';
          color = CLR_BLUE;
+         SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buffer);
          if (!strstr(buffer, "wpa_supplicant v2") )
             {
-            char buf2[256];
 
             TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant version not tested");
-            strcat (buffer, " ");
             QUERYTEXTVALUE( hwnd, IDTXT_NOTTESTED, buf2);
-            strcat (buffer, buf2);
+            strcat (buf2, buffer);
             color = CLR_RED;
+						SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
             }
-         SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buffer);
          }
-      else TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant.exe not found");
-      SETTEXTCOLOR (hwnd, IDTXT_WPAVERSION2, color);
+      else
+				 {
+				 TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant.exe not found");
+         QUERYTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
+				 strcat (buf2, "  -  ");
+				 strcat (buf2, buffer);
+				 SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
+				 }
+
+			SETTEXTCOLOR (hwnd, IDTXT_WPAVERSION2, color);
 
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
                      psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
