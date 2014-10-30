@@ -12,6 +12,8 @@
  *      To improve performance, and if a RAM disk can be found found by the
  *      labels VFDISK or RAMFS, the required executables are copied to a
  *      the RAM disk, and executed from there,
+ *
+ *	20141026 AB		added skipping for to long output
  */
 
  SIGNAL ON HALT
@@ -20,13 +22,13 @@
  Redirection = '>NUL 2>&1';
  CrLf        = '0d0a'x;
 
- GlobalVars      = 'CrLf ExeRxQueue';
+ GlobalVars      = 'CrLf ExeRxQueue WindowLines';
 
  /* configure here */
  RefreshInterval         = 1;
  WIndowTitle             = 'TCP/IP Interface Monitor';
  WindowCols              = 96
- WindowLines             = 50;
+ WindowLines             = 65;
  ListValidRamDriveLabels = 'VFDISK RAMFS';
 
  call RxFuncAdd    'SysLoadFuncs', 'RexxUtil', 'SysLoadFuncs'
@@ -72,6 +74,7 @@
     LastStatus = '';
     DO WHILE (1)
 
+	   LineCount = 0;
        Status = '';
        DO i = 0 TO 9
           Status = Status''GetOutput( ExeIfconfig 'lan'i, 'netmask');
@@ -106,10 +109,18 @@ GetOutput: PROCEDURE EXPOSE (GlobalVars)
 
  Command ' 2>NUL |' ExeRxQueue  QueueName;
 
+ LineCount = 0;
+ HaveSkipped = 0;
  Output = '';
  DO WHILE (QUEUED() > 0)
     PARSE PULL Line;
-    Output = Output''Line''CrLf;
+    LineCount = LineCount + 1;
+    IF ( LineCount < WindowLines - 10 ) THEN Output = Output''Line''CrLf;
+    ELSE 
+    	DO
+    	IF ( HaveSkipped = 0 )	THEN Output = Output'skipped...'CrLf;
+    	HaveSkipped = 1;
+    	END;
  END;
 
  rc = RXQUEUE( 'DELETE', QueueName);
