@@ -67,6 +67,8 @@ typedef struct _PROPERTIESDATA {
          BOOL           fResetClientDb;
          BOOL           fEnableLog;
          BOOL           fDhclientBeepEnable;
+         BOOL           fDhIfOverride;
+				 ULONG					ulDhIfOverrideNr;
          CHAR           szLogfile[ CCHMAXPATH];
          ULONG          ulNumLogfiles;
          ULONG          ulLogfileSizeKb;
@@ -106,6 +108,9 @@ typedef struct _PROPERTIESDATA {
 #define TCPIP_CONFLICTRESOLVE_KEEPWLAN  1
 #define TCPIP_CONFLICTRESOLVE_KEEPOTHER 2
 #define TCPIP_CONFLICTRESOLVE_AUTO      3
+
+// values for PROPERTIESDATA.ulDhIfOverrideNr
+#define DHCP_IFOVERRIDEDEFAULTNR    		4
 
 // range for PROPERTIESDATA.ulScanIntervalSeconds
 #define MIN_SCANINTERVAL  2
@@ -153,6 +158,7 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_BITMAPROTATION                   BITMAPSTYLE_ROTATION_0
 #define DEFAULT_TCPIPEXECUTESETUP                FALSE
 #define DEFAULT_TCPIPCONFLICTRESOLVE             TCPIP_CONFLICTRESOLVE_PROMPT
+#define DEFAULT_DHIFOVERRIDENR             			 DHCP_IFOVERRIDEDEFAULTNR
 #define DEFAULT_TCPIPTRIGGERWAN                  FALSE
 #define DEFAULT_TCPIPSETGATEWAYNAME              FALSE
 #define DEFAULT_TCPIPSETLLAADDRESS               TRUE

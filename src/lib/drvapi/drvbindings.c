@@ -101,6 +101,7 @@ do
 
    } while (FALSE);
 
+printf( "%s: _getProtocolNifName: '%s'\n", __FILE__, pszResult);
 return pszResult;
 }
 
@@ -156,6 +157,7 @@ do
 
    } while (FALSE);
 
+printf( "%s: _resolveIndirectBinding: '%s'\n", __FILE__, pszBuffer);
 return rc;
 }
 

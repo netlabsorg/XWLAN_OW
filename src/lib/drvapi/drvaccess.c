@@ -1026,6 +1026,10 @@ do
 
    } while (FALSE);
 
+// 20140927 AB this would be one place to override IF number for dhclient
+// TrcMsgLine( TRC_MSGTYPE, "WLanQueryIpInterface=%u", *pulInterface);
+// *pulInterface = 2;
+// TrcMsgLine( TRC_MSGTYPE, "WLanIpInterface OVERRIDE to=%u", *pulInterface);
 TRC_FUNCEXITRC;
 return rc;
 }

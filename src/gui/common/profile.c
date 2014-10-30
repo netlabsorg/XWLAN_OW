@@ -119,6 +119,8 @@ typedef struct _STREAMPROFILE {
 #define SPID_DHCPCFGDATA_EXECDNSAUPDATE               0x01611
 #define SPID_DHCPCFGDATA_DNSAUPDATECMD                0x01612
 #define SPID_DHCPCFGDATA_REJECTOTHEROPTIONS           0x01613
+#define SPID_DHCPCFGDATA_IFOVERRIDE                   0x01614
+#define SPID_DHCPCFGDATA_IFOVERRIDENR                 0x01615
 
 #define IDT_IDSTR_DAMAGED_PROFILE           "<-- damaged"      // 20130601 AB hack, ToDo FIXME, currently not NLS aware
 
@@ -451,6 +453,8 @@ do
    ppd->dhcpcfg.fResetClientDb         = DEFAULT_DHCPCFG_RESETCLIENTDB;
    ppd->dhcpcfg.fEnableLog             = DEFAULT_DHCPCFG_ENABLELOG;
    ppd->dhcpcfg.fDhclientBeepEnable    = DEFAULT_DHCPCFG_DHCLIENTBEEP;
+   ppd->dhcpcfg.fDhIfOverride    			 = DEFAULT_DHCPCFG_DHIFOVERRIDE;
+   ppd->dhcpcfg.ulDhIfOverrideNr    	 = DEFAULT_DHCPCFG_DHIFOVERRIDENR;
    GetDefaultDHCPLogFile( ppd->dhcpcfg.szLogfile, sizeof( ppd->dhcpcfg.szLogfile));
    ppd->dhcpcfg.ulNumLogfiles          = DEFAULT_DHCPCFG_NUMLOGFILES;
    ppd->dhcpcfg.ulLogfileSizeKb        = DEFAULT_DHCPCFG_LOGFILESIZEKB;
@@ -666,6 +670,14 @@ do
 
             case SPID_DHCPCFGDATA_ENABLEBEEP:
                fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fDhclientBeepEnable);
+               break;
+
+            case SPID_DHCPCFGDATA_IFOVERRIDE:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.fDhIfOverride);
+               break;
+
+            case SPID_DHCPCFGDATA_IFOVERRIDENR:
+               fValueValid  = PEEKVAL( pv, ppd->dhcpcfg.ulDhIfOverrideNr);
                break;
 
             case SPID_DHCPCFGDATA_LOGFILE:
@@ -970,6 +982,8 @@ do
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_RESETCLIENTDB,         ppd->dhcpcfg.fResetClientDb);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLELOG,             ppd->dhcpcfg.fEnableLog);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_ENABLEBEEP,            ppd->dhcpcfg.fDhclientBeepEnable);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_IFOVERRIDE,            ppd->dhcpcfg.fDhIfOverride);
+   pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_IFOVERRIDENR,          ppd->dhcpcfg.ulDhIfOverrideNr);
    pv = ADDSTR( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILE,               ppd->dhcpcfg.szLogfile);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_NUMLOGFILES,           ppd->dhcpcfg.ulNumLogfiles);
    pv = ADDVAL( pv, psp->ulValueCount, SPID_DHCPCFGDATA_LOGFILESIZEKB,         ppd->dhcpcfg.ulLogfileSizeKb);

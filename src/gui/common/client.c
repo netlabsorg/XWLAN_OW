@@ -2389,6 +2389,14 @@ do
                                                           pcd->hfileDriver,
                                                           NULL);
 
+	 // 20141024 AB override interface for dhclient if enabled
+	 DPRINTF_IPCONFIG(( "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
+	 if (pcd->pd.fEnableConfigure && pcd->pd.fDhIfOverride)						
+		 {
+		 pcd->pd.ulIpInterface = pcd->pd.ulDhIfOverrideNr;
+		 DPRINTF_IPCONFIG(( "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
+		 }
+
    // check capabilities
    _getDriverInfo( pcd);
 
@@ -4202,6 +4210,9 @@ do
 
    } while (FALSE);
 
+
+
+DPRINTF_IPCONFIG(( "%s(%d) ulIpInterface from os2.ini=%lu\n", __FILE__, __LINE__, ulIpInterface));
 return ulIpInterface;
 }
 
@@ -4371,6 +4382,8 @@ do
    pprf->dhcpcfg.fResetClientDb       = pprop->fResetClientDb;
    pprf->dhcpcfg.fEnableLog           = pprop->fEnableLog;
    pprf->dhcpcfg.fDhclientBeepEnable  = pprop->fDhclientBeepEnable;
+   pprf->dhcpcfg.fDhIfOverride  			= pprop->fDhIfOverride;
+   pprf->dhcpcfg.ulDhIfOverrideNr  		= pprop->ulDhIfOverrideNr;
    pprf->dhcpcfg.ulNumLogfiles        = pprop->ulNumLogfiles;
    pprf->dhcpcfg.ulLogfileSizeKb      = pprop->ulLogfileSizeKb;
    pprf->dhcpcfg.fResetLog            = pprop->fResetLog;

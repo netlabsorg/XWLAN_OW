@@ -48,6 +48,8 @@
 #define __MODULE__ __APPNAME__ " Properties Dialog Notebook"    // macros
 #include "macros.h"
 
+static ULONG          ulInterfaceNumber = WLAN_UNKNOWNIPINTERFACE;
+
 // prototypes
 static VOID _restoreGuiValues( HWND hwnd, PVOID pvData);
 
@@ -224,7 +226,7 @@ return TRUE;
 // --------------------------------------------------------------------------
 
 static VOID _getDriverInfo( PPROPERTIESDLGDATA  psdd, PSZ pszDriverName,
-                            PDRIVERREVDATA pdrd, PBOOL pfNewDriver)
+                            PDRIVERREVDATA pdrd, PBOOL pfNewDriver, PULONG pulInterface)
 {
          HFILE          hfileDriver = WLAN_NODRIVER;
          BOOL           fNewDriver = FALSE;
@@ -259,7 +261,8 @@ do
    ulIpInterface = ClientGetIpInferfaceForDriver( pszDriverName,
                                                   hfileDriver,
                                                   &fQueriedFromDriver);
-
+   *pulInterface = ulIpInterface;
+	
    // hand over driver flag
    if (pfNewDriver)
       *pfNewDriver = fNewDriver;
@@ -319,6 +322,8 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_CONFLRESOLVE,
                      psdd->hmodResource, IDSTR_CONFLRESOLVE_PROMPT,
                      IDSTR_CONFLRESOLVE_AUTO - IDSTR_CONFLRESOLVE_PROMPT + 1);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: init ulTCPIPConflictResolve=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulTCPIPConflictResolve);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: init ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       SETTEXTLIMIT( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
       CLICKEDBUTTON( hwnd, IDCHB_SETLLAADDRESS);
@@ -356,7 +361,10 @@ switch (ulWindowId)
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       SETTEXTLIMIT( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
       CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
-
+      // fill listbox
+      _setupListbox( hwnd, IDCBX_DHIFOVERRIDENR,
+                     psdd->hmodResource, IDSTR_DHIFOVERRIDENR_0, IDSTR_DHIFOVERRIDENR_9 - IDSTR_DHIFOVERRIDENR_0 + 1);
+      CLICKEDBUTTON( hwnd, IDCHB_DHIFOVERRIDE);
       // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);
       ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);
@@ -572,7 +580,9 @@ switch( SHORT1FROMMP( mp1))
 
          // determine driver info
          _getDriverInfo( psdd, pszDriverName,
-                         &drd, &fNewDriver);
+                         &drd, &fNewDriver, &ulInterfaceNumber);
+
+         TrcMsgLine( TRC_MSGTYPE, "_getDriverInfo returned lan interface=%lu", ulInterfaceNumber);
 
          // assemble version info
          sprintf( szText, "%s  V%u.%02u", pszDriverName, drd.usMajorRev, drd.usMinorRev);
@@ -680,19 +690,35 @@ switch( SHORT1FROMMP( mp1))
 
    case IDCHB_DHCPCONFIGURE:
       {
-               BOOL           fConfigEnable;
-               BOOL           fLoggingEnable;
-               BOOL           fDhclientBeepEnable;
+			BOOL           fConfigEnable;
+			BOOL           fLoggingEnable;
+			BOOL           fDhclientBeepEnable;
+			BOOL           fDhIfOverride;
+			ULONG          ulDhIfOverrideNr;
+			char					 buffer[256];
+			char * 				 p;
 
       fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
       fLoggingEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG) && fConfigEnable;
       fDhclientBeepEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
+      fDhIfOverride = QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
+			
+			// replace interface number reported by driver in dialog text
+			if (ulInterfaceNumber <= 9)
+				 {
+				 QUERYTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
+				 if ( p = strstr (buffer, "lanX") ) *(p + 3) = ulInterfaceNumber + 0x30;		// replace lanX with current lan number
+				 SETTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
+				 }
 
       // ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, fConfigEnable);       // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       ENABLEWINDOW( hwnd, IDCHB_DHCPLOG,           fConfigEnable);
       ENABLEWINDOW( hwnd, IDTXT_DHCPLOGFILE,       fLoggingEnable);
       ENABLEWINDOW( hwnd, IDENT_DHCPLOGFILE,       fLoggingEnable);
       ENABLEWINDOW( hwnd, IDCHB_DHCPRESETLOG,      fLoggingEnable);
+      ENABLEWINDOW( hwnd, IDCHB_DHIFOVERRIDE,      fConfigEnable);
+//      ENABLEWINDOW( hwnd, IDTXT_DHIFOVERRIDENR,    fConfigEnable);
+      ENABLEWINDOW( hwnd, IDCBX_DHIFOVERRIDENR,    fConfigEnable && fDhIfOverride);
       }
       break; // case IDCHB_CONFIGURE:
 
@@ -707,8 +733,30 @@ switch( SHORT1FROMMP( mp1))
       }
       break; // case IDCHB_LOG:
 
-   } // switch( SHORT1FROMMP( mp1))
+	 case IDCHB_DHIFOVERRIDE:
+      {
+			BOOL           fConfigEnable;
+			BOOL           fDhIfOverride;
 
+      fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
+      fDhIfOverride = QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
+
+			ENABLEWINDOW( hwnd, IDCBX_DHIFOVERRIDENR,    fConfigEnable && fDhIfOverride);
+      }
+      break; // case IDCHB_DHIFOVERRIDE:
+
+/*   case IDCBX_DHIFOVERRIDENR:
+      {
+			ULONG          ulDhIfOverrideNr;
+
+      ulDhIfOverrideNr = QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
+			
+			psdd->pd.ulDhIfOverrideNr = ulDhIfOverrideNr;
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
+      }
+      break; // case IDCBX_DHIFOVERRIDENR:
+*/
+   } // switch( SHORT1FROMMP( mp1))
 return;
 }
 
@@ -752,6 +800,7 @@ switch (ulWindowId)
       psdd->pd.ulTCPIPTriggerWan      = QUERYCHECKVALUE( hwnd, IDCHB_TRIGGERWAN);
       psdd->pd.fTCPIPExecuteSetup     = QUERYCHECKVALUE( hwnd, IDCHB_EXECSETUP);
       psdd->pd.ulTCPIPConflictResolve = QUERYSELECTION( hwnd, IDCBX_CONFLRESOLVE, LIT_FIRST);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: restore ulTCPIPConflictResolve=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulTCPIPConflictResolve);
       psdd->pd.fTCPIPSetGatewayName   = QUERYCHECKVALUE( hwnd, IDCHB_GATEWAYNAME);
       psdd->pd.fTCPIPSetLLAAddress    = QUERYCHECKVALUE( hwnd, IDCHB_SETLLAADDRESS);
       QUERYTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
@@ -762,8 +811,21 @@ switch (ulWindowId)
       psdd->pd.fResetClientDb       = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB);
       psdd->pd.fEnableLog           = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
       psdd->pd.fDhclientBeepEnable  = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
+      psdd->pd.fDhIfOverride  			= QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
+      psdd->pd.ulDhIfOverrideNr 		= QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       QUERYTEXTVALUE( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
       psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
+			
+			// 20141024 AB override interface for dhclient if enabled
+			TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
+			if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)						
+			  {
+			  psdd->pd.ulIpInterface = psdd->pd.ulDhIfOverrideNr;
+				TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
+				}
+			else psdd->pd.ulIpInterface = ulInterfaceNumber;
+
       break;
 
    case IDDLG_PROPERTIES_PAGEWPASUPP:
@@ -843,12 +905,16 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, DEFAULT_DHCPCFG_RESETCLIENTDB);
       SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           DEFAULT_DHCPCFG_ENABLELOG);
       SETCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP,      DEFAULT_DHCPCFG_DHCLIENTBEEP);
+      SETCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE,      DEFAULT_DHCPCFG_DHIFOVERRIDE);
+      SETSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, 		DEFAULT_DHCPCFG_DHIFOVERRIDENR);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) default ulDhIfOverrideNr=%lu, Default=%lu", __FILE__, __LINE__, psdd->pd.ulDhIfOverrideNr, DEFAULT_DHCPCFG_DHIFOVERRIDENR);
       GetDefaultDHCPLogFile( szFilename, sizeof( szFilename));
       SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        szFilename);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      DEFAULT_DHCPCFG_RESETLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
+      CLICKEDBUTTON( hwnd, IDCHB_DHIFOVERRIDE);
 
       ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);            // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       break;
@@ -934,6 +1000,8 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_TRIGGERWAN, psdd->pd.ulTCPIPTriggerWan);
       SETCHECKVALUE( hwnd, IDCHB_EXECSETUP,  psdd->pd.fTCPIPExecuteSetup);
       SETSELECTION( hwnd, IDCBX_CONFLRESOLVE, psdd->pd.ulTCPIPConflictResolve);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: restore ulTCPIPConflictResolve=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulTCPIPConflictResolve);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: restore ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       SETCHECKVALUE( hwnd, IDCHB_GATEWAYNAME, psdd->pd.fTCPIPSetGatewayName);
       SETTEXTVALUE( hwnd, IDENT_GATEWAYNAME, psdd->pd.szTCPIPGatewayName);
       CLICKEDBUTTON( hwnd, IDCHB_GATEWAYNAME);
@@ -945,11 +1013,16 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB, psdd->pd.fResetClientDb);
       SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           psdd->pd.fEnableLog);
       SETCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP,      psdd->pd.fDhclientBeepEnable);
+      SETCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE,      psdd->pd.fDhIfOverride);
+      SETSELECTION( hwnd, IDCBX_DHIFOVERRIDENR,    psdd->pd.ulDhIfOverrideNr);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: restore2 ulTCPIPConflictResolve=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulTCPIPConflictResolve);
+      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: restore23 ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        psdd->pd.szLogfile);
       SETCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG,      psdd->pd.fResetLog);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPLOG);
       CLICKEDBUTTON( hwnd, IDCHB_DHCPCONFIGURE);
       CLICKEDBUTTON( hwnd, IDCHB_DHCLIENTBEEP);
+      CLICKEDBUTTON( hwnd, IDCHB_DHIFOVERRIDE);
 
       ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, FALSE);            // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       break;

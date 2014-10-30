@@ -58,7 +58,8 @@ do
       {
       // first ask driver
       rc = WLanQueryIpInterface( hfileDriver, &ulInterface);
-      if (rc == NO_ERROR)
+      DPRINTF(( "XWLBIND:	got interface=%u from WLanQueryIpInterface\n", ulInterface));
+			if (rc == NO_ERROR)
          break;
       }
 
@@ -66,6 +67,7 @@ do
    if (!READINITVALUE( pszDriverName, ulInterface))
       ulInterface = WLAN_UNKNOWNIPINTERFACE;
 
+	 DPRINTF(( "XWLBIND:	now interface=%u\n", ulInterface));
    } while (FALSE);
 
 return ulInterface;

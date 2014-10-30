@@ -143,7 +143,9 @@
 #define IDT_IDCHB_DHCPLOG                   "Log aktivieren"
 #define IDT_IDTXT_DHCPLOGFILE               "Logdatei"
 #define IDT_IDCHB_DHCPRESETLOG              "Logdatei vor Anfrage zurÅcksetzen"
-#define IDT_IDCHB_DHCLIENTBEEP              "KlÑnge vom DHCLIENT"
+#define IDT_IDCHB_DHCLIENTBEEP              "Toninformationen vom DHCLIENT"
+#define IDT_IDTXT_DHIFOVERRIDENR            "lan0"
+#define IDT_IDCHB_DHIFOVERRIDE              "Verwende alternative Schnittstelle anstatt lanX"
 #define IDT_IDTXT_DHCLIENTVERSION           "dhclient Version dieses Systems"
 #define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe wurde nicht gefunden!"
 
@@ -389,6 +391,17 @@
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Konfiguration Wireless LAN-Schnittstelle beibehalten"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Konfiguration andere LAN-Schnittstelle beibehalten"
 #define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatisch"
+
+#define IDT_IDSTR_DHIFOVERRIDENR_0          "lan0"
+#define IDT_IDSTR_DHIFOVERRIDENR_1          "lan1"
+#define IDT_IDSTR_DHIFOVERRIDENR_2          "lan2"
+#define IDT_IDSTR_DHIFOVERRIDENR_3          "lan3"
+#define IDT_IDSTR_DHIFOVERRIDENR_4          "lan4"
+#define IDT_IDSTR_DHIFOVERRIDENR_5          "lan5"
+#define IDT_IDSTR_DHIFOVERRIDENR_6          "lan6"
+#define IDT_IDSTR_DHIFOVERRIDENR_7          "lan7"
+#define IDT_IDSTR_DHIFOVERRIDENR_8          "lan8"
+#define IDT_IDSTR_DHIFOVERRIDENR_9          "lan9"
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Lade Statussymbol-Satz aus Verzeichnis"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Setze Skript-Verzeichnis"

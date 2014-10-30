@@ -438,7 +438,17 @@ DHCP-Clients fest:
 .an IDT_IDCHB_DHCLIENTBEEP
 - [=IDT_IDCHB_DHCLIENTBEEP]
 = wÑhlen Sie diese Option, um einen Signalton bei erfolgreichem Verbindungsaufbau zu
-  erhalten und die KlÑnge vom dhclient einzuschalten
+  erhalten und die Warntîne vom dhclient einzuschalten
+.an IDT_IDCHB_DHIFOVERRIDE
+- [=IDT_IDCHB_DHIFOVERRIDE]
+= wÑhlen Sie diese Option, um fÅr den DHCP Client eine alternative Schnittstelle zu verwenden. Dies kann notwendig sein, wenn GENMAC
+  eine falsche Schnittstellennummer meldet. Bei Konfigurationen zusammen mit der Injoy Firewall und dem virtuellen switch Treiber von
+  Virtual PC, wurde ein solcher GENMAC Fehler beobachtet.
+.an IDT_IDTXT_DHIFOVERRIDENR
+- [=IDT_IDTXT_DHIFOVERRIDENR]
+= wÑhlen Sie diese Option, um fÅr den DHCP Client eine alternative Schnittstelle zu verwenden. Dies kann notwendig sein, wenn GENMAC
+  eine falsche Schnittstellennummer meldet. Bei Konfigurationen zusammen mit der Injoy Firewall und dem virtuellen switch Treiber von
+  Virtual PC, wurde ein solcher GENMAC Fehler beobachtet.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -2091,11 +2101,11 @@ _*Neu:*_
 .ul
 - "Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3" dhcp client wird
   verwendet anstatt des OS/2 dhcp DÑmons (yum install dhclient.i386)
-- Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley)
+- Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley) und v2.2 (inkludiert)
 - Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
   Seiten des Eigenschaften Dialogs
 - Beep beim Erstellen einer Verbindung und bei DHCP Problemen kann nun deaktiviert werden ([.IDT_IDCHB_DHCLIENTBEEP KlÑnge vom DHCLIENT])
-- Ergebnisse von dhclient.exe kînnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
+- Meldungen von dhclient.exe kînnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
 
 _*Behobene Fehler:*_
 .ul

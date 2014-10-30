@@ -144,6 +144,8 @@
 #define IDT_IDTXT_DHCPLOGFILE               "Logfile"
 #define IDT_IDCHB_DHCPRESETLOG              "Reset Logfile before Request"
 #define IDT_IDCHB_DHCLIENTBEEP              "Audible alerts from DHCLIENT"
+#define IDT_IDTXT_DHIFOVERRIDENR            "lan0"
+#define IDT_IDCHB_DHIFOVERRIDE              "Use different interface instead lanX"
 #define IDT_IDTXT_DHCLIENTVERSION           "dhclient version on your system"
 #define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe not found!"
 
@@ -391,6 +393,17 @@
 #define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Beh†ll konfiguration hos Wireless LAN interface"
 #define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Beh†ll konfiguration hos annat interface"
 #define IDT_IDSTR_CONFLRESOLVE_AUTO         "Automatisk"
+
+#define IDT_IDSTR_DHIFOVERRIDENR_0          "lan0"
+#define IDT_IDSTR_DHIFOVERRIDENR_1          "lan1"
+#define IDT_IDSTR_DHIFOVERRIDENR_2          "lan2"
+#define IDT_IDSTR_DHIFOVERRIDENR_3          "lan3"
+#define IDT_IDSTR_DHIFOVERRIDENR_4          "lan4"
+#define IDT_IDSTR_DHIFOVERRIDENR_5          "lan5"
+#define IDT_IDSTR_DHIFOVERRIDENR_6          "lan6"
+#define IDT_IDSTR_DHIFOVERRIDENR_7          "lan7"
+#define IDT_IDSTR_DHIFOVERRIDENR_8          "lan8"
+#define IDT_IDSTR_DHIFOVERRIDENR_9          "lan9"
 
 #define IDT_IDSTR_TITLE_LOADBITMAPSET       "Ladda statussymbolset fr†n katalog"
 #define IDT_IDSTR_TITLE_SETSCRIPTDIR        "St„ll in scriptkatalog"

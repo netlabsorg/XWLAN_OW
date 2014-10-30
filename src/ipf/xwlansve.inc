@@ -463,6 +463,15 @@ of the DHCP client:
 - [=IDT_IDCHB_DHCLIENTBEEP]
 = select this option to get a beep when the connection is established
   and to activate audible feedback from DHCP client
+.an IDT_IDCHB_DHIFOVERRIDE
+- [=IDT_IDCHB_DHIFOVERRIDE]
+= select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
+  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed.	This option can work around this bug.
+.an IDT_IDTXT_DHIFOVERRIDENR
+- [=IDT_IDTXT_DHIFOVERRIDENR]
+= select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
+  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed.	This option can work around this bug.
+
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]

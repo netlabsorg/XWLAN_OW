@@ -1021,7 +1021,8 @@ do
 
             // query ip interface
             rc = DimQueryIpInterface( hfileDriver, &ulIpInterface);
-            if (rc != NO_ERROR)
+            DPRINTF_WPA(( "XWLAN.GENMAC: got from DimQueryIpInterface %u\n", ulIpInterface ));
+						if (rc != NO_ERROR)
                break;
 
             if (!fRadioDisabled)
@@ -1031,7 +1032,7 @@ do
                rc = WpaCliStartSupplicant( ulIpInterface, &wsc);
                if (rc != NO_ERROR)
                   {
-                  DPRINTF_WPA(( "XWLAN.GENMAC: WpaCliStartSupplicant rc=%u\n", rc));
+                  DPRINTF_WPA(( "XWLAN.GENMAC: WpaCliStartSupplicant IF=%u, rc=%u\n", ulIpInterface, rc));
                   break;
                   }
 
@@ -1229,7 +1230,12 @@ do
    if (rc != NO_ERROR)
       break;
 
-   // hand over result
+// 20140927 AB this would be the place to override IF number for wpa_supplicant
+	 DPRINTF_WPA(( "XWLAN.GENMAC: reported IF=%u\n", ulIpInterface ));
+//	 ulIpInterface = 2;
+//	 DPRINTF_WPA(( "XWLAN.GENMAC: OVERRIDE IF to %u\n", ulIpInterface ));
+		
+	 // hand over result
    *pulInterface = ulIpInterface;
 
    } while (FALSE);
