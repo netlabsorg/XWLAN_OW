@@ -1,6 +1,6 @@
 readme.txt for XWLAN
 --------------------
-20140622 updated by Andreas Buchinger
+20141030 last update by Andreas Buchinger
 
 ###############################################################################
 readme.cmd should start the proper .inf file for your language
@@ -8,6 +8,9 @@ readme.cmd should start the proper .inf file for your language
 !!!!!!!!!!!!!!!!!!!!!!!    READ IT   !!!!!!!!!!!!!!!!!!!!!!!
 
 Especially the prerequisites and installation sections
+
+Please read the WSE presentations from Christian too.
+Links can be found at projects home page http://trac.netlabs.org/xwlan/
 ###############################################################################
 
 If readme.cmd does not work for you change into xcenter\xwlan directory and
@@ -23,22 +26,27 @@ If you want to use DHCP which is very common with wireless networking install
 it with 'yum install dhclient'. If you don't like the ISC dhcp client you have
 to stick with older xwlan versions or use static IP addresses.
 
+With v3.12 wpa_supplicant.exe is included. This is to ease installation as xwlan
+needs it at the right place. Maybe this will change in future versions.
+
 Troubleshooting after installation. Walk through STEP BY STEP
 -------------------------------------------------------------
 1 Does XWLAN detect your device?
   Open properties dialog and go to Device page. Driver version must be something
   like 'WRND32x$ V2.xx'. A list of 'Driver capabilities' is shown too. If the
   list does not include 'WPA encryption' you can not use it with this device.
-2 When using WPA secured networks check wpa_supplicant version
-  Go to properties 'WPA Supplicant' page (page between 'TCP/IP' and 'Script')
-  and check at the entry at the bottom. Should be something like
-  'wpa_supplicant v2.0'. Hint - if your device does not support WPA encryption
-  (or genmac does not support WPA with your device) this page is not visible.
-  Sorry, you will not be able to connect to WPA secured networks.
-  If wpa_supplicant is not found by xwlan check from command line
-  'wpa_supplicant -v'. At this time you have to install wpa_supplicant manually
-  following included instructions. Maybe this will change in future. Use
-  wpa_supplicant version 2.0 as this is currently the only supported version.
+2 When using WPA secured networks install wpa_supplicant.exe is needed. For your
+  convience wpa_supplicant is included. This is the version builded from the
+  official place at /svn.netlabs.org/ports. 'wpa_supplicant v2.2 (eCS-v1)'
+  currently is the best tested version. v2.0 was tested too. XWLAN should work
+  with all versions above v2.0. Check wpa_supplicant version by looking at xwlan
+  properties 'WPA Supplicant' page (page between 'TCP/IP' and 'Script') and
+  check the entry at the bottom. Should be something like
+  'wpa_supplicant v2.2 (eCS-v1)'. Hint, if your device does not support WPA
+  encryption (or genmac does not support WPA with your device) this page is not
+  visible. Sorry, you will not be able to connect to WPA secured networks. If
+  wpa_supplicant is not found by xwlan check from command line
+  'wpa_supplicant -v' in the directory where the .dim file resides.
 3 Proper dhclient installed?
   Go to poperties TCP/IP 2 page. At the bottom must be displayed in blue color
   the version of dhclient found on your system. Something like
@@ -51,12 +59,12 @@ Troubleshooting after installation. Walk through STEP BY STEP
   heart. Ask one if you're not familar with networking.
 6 Check your network and IP settings. With OS/2 you can check this with ifconfig
   command. Use 'ifconfig lan0' or 'ifconfig lan1'. More comfortable way to check
-  what's going on can be done with included ifc2.cmd (ifmon.cmd). You can run
-  this script while you switch between wired and wireless connection or
-  start/stop wireless connection.
+  can be done with included ifc2.cmd (ifmon.cmd). You can run this script while
+  you switch between wired and wireless connection or start/stop wireless
+  connection and watch the changes made by XWLAN.
 7 If you've control over the wireless access point settings you can try at first
   with encryption switched off. Activate WPA afterwards when you know everything
-  else works.
+  else works fine.
 8 If using WPA encryption XWLAN has menu option to display output from
   wpa_supplicant. There are different verbosity options too. Right click on the
   XWLAN xcenter widget or WLANSTAT symbol and select the pop-up menu entry
@@ -80,7 +88,18 @@ Troubleshooting after installation. Walk through STEP BY STEP
   out. No dhclient window will be created in this case.
 10 Additional logging can be catched with the PMPrintf253 package. You need
   pmprintf.dll on your system. With pmprintf.exe you can see logging from
-  XWLAN if enabled via ini keys. 'deb.cmd' which is in \bin directory of the
-  source code repository can set proper keys. 'deb on' activates full logging.
-  'deb' shows current settings.
-
+  XWLAN if enabled via ini keys. 'deb.cmd' which is included can set proper
+  keys. 'deb on' activates full logging. 'deb' shows current settings.
+11 On some installations it was observed that genmac returns wrong lan interface
+  number. I reproduced this when both fxwrap.sys and switch.os2 drivers are
+  installed. In such scenario genmac returns wireless interface one number
+  higher than it actually uses. If you enable radio but XWLAN fails to assign an
+  IP address you may be hit by this bug. You can use fixed IP address in this
+  case or use the DHCP client override option (TCP/IP page 2). Check 'Use
+  different interface instead lan(N)' and select manually lan(N-1). Use this
+  option with care! Genmac link.exe would return wrong interface number in such
+  case too. You can check with 'ifconfig lanX'. When f.i. wpa_supplicant show
+  'lan3: Trying to associate with SSID...' (see 8) but ifc2.cmd only lists lan0
+  and lan1 and XWLAN can never establish a connection this may indicate you are
+  hit by this bug. Again, currently this problem was only seen when fxwrap.sys
+  and switch.os2 are installed at the same time.

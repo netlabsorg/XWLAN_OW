@@ -2101,11 +2101,12 @@ _*Neu:*_
 .ul
 - "Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3" dhcp client wird
   verwendet anstatt des OS/2 dhcp DÑmons (yum install dhclient.i386)
-- Getestet mit WPA supplicant v2.0 (wpa__supplicant-2.0-os2-20130512.zip kompiliert von Paul Smedley) und v2.2 (inkludiert)
+- Getestet mit WPA supplicant v2.0 und v2.2 (wpa_supplicant v2.2 (eCS-v1) inkludiert)
 - Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
   Seiten des Eigenschaften Dialogs
 - Beep beim Erstellen einer Verbindung und bei DHCP Problemen kann nun deaktiviert werden ([.IDT_IDCHB_DHCLIENTBEEP KlÑnge vom DHCLIENT])
 - Meldungen von dhclient.exe kînnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
+- Option zum öberschreiben der LAN Schnittstellennummer welche dhclient verwenden soll (Genmac bug wenn fxwrap.sys und switch.os2 installiert sind)
 
 _*Behobene Fehler:*_
 .ul
@@ -2116,6 +2117,7 @@ _*Behobene Fehler:*_
 - Absturz bei defekten Profildaten behoben (Profilname wird als damaged gekennzeichnet)
 - DHCP funktioniert nun auch wenn mehrere DHCP Server im Netz verfÅgbar sind (Dank ISC dhclient)
 - Blockieren des xcenters/ der WPS durch dhclient Prozess
+- Gesperrte Dateien werden nun entsperrt wÑhrend der Installation
 
 .. ----------------------------------------
 .3 Version 3.11 (nur eingeschrÑnkt verîffentlicht)
