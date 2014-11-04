@@ -155,6 +155,7 @@
 #define IDT_IDTXT_WPADEBLEVEL               "Livello debug"
 #define IDT_IDTXT_WPAVERSION                "wpa_supplicant version on your system"
 #define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe not found!"
+#define IDT_IDTXT_WPAPATH                   ""
 
 #define IDT_IDTXT_NOTTESTED                 "Not tested version - "
 

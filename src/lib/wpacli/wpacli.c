@@ -738,7 +738,7 @@ return rc;
 #define PIPESIZE 4096
 #define HF_STDOUT 1      /* Standard output handle */
 
-APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
+APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    {
    int i;
    HPIPE hpR, hpW;
@@ -761,6 +761,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
    //       unfortunately wlanstat.exe and xwlan.dll use different dirs to start .dim module and so different
    //       dirs where to look for wpa_supplicant.exe. First check where's the dim modules
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szPath, sizeof( szPath));  // get current base dir
+	 strcpy(pszPath, szPath);		
    strcpy( szExecutable, szPath);
    strcat( szExecutable, "\\*.dim" );
    if (WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
@@ -770,13 +771,13 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
       if ( !WtkFileExists(szExecutable)   )
          {  // wpa_supplicant does not exist in .dim dir
          TrcMsgLine( TRC_MSGTYPE, "not found in .dim dir '%s'", szExecutable);
-				 strcpy(pszBuffer, szPath);		// put back searched path
          return ERROR_FILE_NOT_FOUND;
          }
       }
    else
       {  // check if .dim is in .\xwlan sub-dir (xwlan widget)
       strcat(szPath, "\\xwlan");
+      strcpy( pszPath, szPath);
       strcpy( szExecutable, szPath);
       strcat( szExecutable, "\\*.dim" );
       if (!WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
@@ -855,10 +856,6 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen)
             }
          } while ( ulRead );
       }
-
-   strcat ( pszBuffer, "  -  "); 		
-   strcat ( pszBuffer, szPath); 		// add full path into buffer
-	 strcat ( pszBuffer, "\\");
 
 	 return rc;
    }

@@ -89,6 +89,7 @@
 #define IDCBX_WPADEBLEVEL              0x3404
 #define IDTXT_WPAVERSION               0x3405
 #define IDTXT_WPAVERSION2              0x3406
+#define IDTXT_WPAPATH                  0x3407
 
 #define IDTXT_NOTTESTED                0x3450
 
