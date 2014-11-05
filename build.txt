@@ -1,4 +1,4 @@
-build.txt - 20130505 Andreas Buchinger
+build.txt - 20141105 Andreas Buchinger
 
 Notes about how to build xwlan
 ------------------------------
@@ -19,7 +19,8 @@ vac3.08 respectively.
   environment variable memory overflow. Maybe only on my machine.
 - When using vac3.65 the 'Workplace Shell Toolkit' has to be compiled with
   vac3.65 too of course.
-
+- make_ship.cmd creates ..\xwlan_ship directory, copies all files needed for
+  distribution and zips together the whole package.
 
 Version of used tools
 ---------------------
