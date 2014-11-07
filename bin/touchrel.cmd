@@ -100,7 +100,7 @@ GetTimeStamp: PROCEDURE
  QueueName = RXQUEUE('CREATE');
  rc        = RXQUEUE('SET', QueueName);
 
- 'touch --help | rxqueue' QueueName;   /* 20140221 AB ToDo: 4os2 has own touch command which is not compatible with this script */
+ 'touch.exe --help | rxqueue' QueueName;  /* 20141107 AB explicitely call touch.exe to avoid 4os2 internal command, thx aschn */
 
  DO WHILE (QUEUED() > 0)
     PARSE PULL Line;
