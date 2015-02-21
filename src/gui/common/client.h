@@ -79,6 +79,7 @@ typedef struct _CLIENTDATA {
 
          CHAR           szFirstProfileName[ PROFILE_NAME_MAXLEN + 1];
          CHAR           szConfiguredProfileName[ PROFILE_NAME_MAXLEN + 1];
+				 int						iCount;		// 20150220 AB x 0.5s until wpa_supplicant reassings
 
          PROPERTIESDATA pd;
 

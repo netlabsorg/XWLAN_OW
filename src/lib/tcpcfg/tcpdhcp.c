@@ -227,6 +227,7 @@ do
       } // switch (ulSessionType)
 
    // provide message
+   TcpDebugMsg( "%s %s\n", szCommand, (ulProgType == EXECUTE_PMTYPE_VIO) ? "VIO" : "not VIO");
    TcpDebugMsg( "%3u%c %s\n", rc,
                 (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':',
                 szOrgCommand);

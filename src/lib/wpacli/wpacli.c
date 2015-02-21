@@ -63,7 +63,7 @@ typedef struct _WPACLIDATA {
 
 static   PID            pidWpaSuplicant = 0;
 
-#if 0
+#if 1
 #define DPRINTF_TCPTIP(p) printf p
 #else
 #define DPRINTF_TCPTIP(p)
@@ -376,6 +376,7 @@ static APIRET _launchSupplicant( PSZ pszTitle, PSZ pszParms, PPID ppid)
          STARTDATA      stdata;
          ULONG          ulSession;
          CHAR           szExecutable[ _MAX_PATH];
+         CHAR           buffer[ _MAX_PATH * 2];
          CHAR           szError[ 32];
 
 do
@@ -385,29 +386,41 @@ do
    if (rc != NO_ERROR)
       break;
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
-
+	 strcpy( buffer, "/C mode 100,25 & ");
+//	 strcpy( buffer, "/C mode 100,75 & ");
+	 strcat( buffer, szExecutable);
+	 strcat( buffer, pszParms);
+   strcat( buffer, " ");
+	 
    // prepare STARTDATA
    // - set the position so that the window is always completely
    //   visible, as long as it is not larger than the screen
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
-   stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = pszTitle;
-   stdata.PgmName       = szExecutable;
-   stdata.PgmInputs     = pszParms;
-   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
-   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
-   stdata.InitXPos      = 0;
-   stdata.InitYPos      = 0;
-   stdata.InitXSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
+	 stdata.Length        = sizeof( stdata);
+//   stdata.PgmTitle      = pszTitle;
+//   stdata.PgmName       = szExecutable;
+   stdata.PgmInputs     = buffer; //pszParms;
+	 stdata.Related     = SSF_RELATED_INDEPENDENT;
+//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
+	 stdata.FgBg        = SSF_FGBG_BACK;
+   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS; // | SSF_CONTROL_INVISIBLE;
+   stdata.InitXPos      = (USHORT) 8;
+   stdata.InitYPos      = (USHORT) 48;
+	 stdata.SessionType		= SSF_TYPE_DEFAULT;
+   stdata.InitXSize     = (USHORT) (WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN) - 48);
    stdata.InitYSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN) -
                           (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR) -
-                          (3 * (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER));
+                          (3 * (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)) - (USHORT) 48;
    stdata.ObjectBuffer  = szError;
    stdata.ObjectBuffLen = sizeof( szError);
 
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
+	 
+	 DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
+	 DPRINTF_TCPTIP(("%s\n", buffer));
+   DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d\n", __FILE__, __LINE__, rc));
 
    // session may be started in background with no problems
    // ignore error
@@ -483,8 +496,8 @@ do
 
    // NOTE: visibility controled directly by the GUI app is enabled by
    //       WpaCliShowSupplicantWindow();
-   if (!TrcIsMsgTraceActive( TRCMSG_DRIVERACCESS))
-      strcat( szParms, " -B"); // normally run supplicant in background
+//   if (!TrcIsMsgTraceActive( TRCMSG_DRIVERACCESS))
+  //    strcat( szParms, " -B"); // normally run supplicant in background
 
    TrcMsgLine( TRCMSG_DRIVERACCESS, "launch wpa supplicant with parms: %s\n", szParms);
 
@@ -495,6 +508,9 @@ do
    // give up some time
    DosSleep( 500);
 
+	 // make window bigger
+	 
+	 
    pidWpaSuplicant = _getSupplicantPid();
    TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n",
                rc, pidWpaSuplicant, szParms);
@@ -689,6 +705,35 @@ if (hwpa) _closeConnection( hwpa);
 
 TRC_FUNCEXITRC;
 return rc;
+}
+
+// --------------------------------------------------------------------------
+
+APIRET WpaCliReassociate( VOID)
+{
+         APIRET         rc = NO_ERROR;
+
+         HWPA           hwpa = NULLHANDLE;
+         CHAR           szReply[128];
+				 
+	TRC_FUNCENTER;
+
+	// open connection
+	rc = _openConnection( &hwpa);
+	if (rc != NO_ERROR)
+		{
+		TrcMsgLine( TRC_MSGTYPE, "_openConnection != NO_ERROR");
+		}
+
+	// reassociate 
+	rc = _executeCommand( hwpa, "REASSOCIATE", szReply, sizeof( szReply), FALSE);
+	TrcMsgLine( TRC_MSGTYPE, "REASSOCIATE returned '%s'", szReply);
+
+	// cleanup
+	if (hwpa) _closeConnection( hwpa);
+
+	TRC_FUNCEXITRC;
+	return rc;
 }
 
 // --------------------------------------------------------------------------

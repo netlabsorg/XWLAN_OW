@@ -55,6 +55,7 @@ typedef struct _WPASUPCTL {
 APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc);
 APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped);
 APIRET WpaCliDisconnect( VOID);
+APIRET WpaCliReassociate( VOID);
 APIRET WpaCliTerminate( VOID);
 APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen);
 

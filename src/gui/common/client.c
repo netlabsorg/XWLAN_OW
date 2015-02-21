@@ -1423,7 +1423,7 @@ do
    wsc.cbSize          = sizeof( wsc);
    wsc.ulVersion       = WPASUPCTL_VERSION;
    wsc.ulOutputLevel   = pcd->pd.ulWpaSupplicantDebuglevel;
-// wsc.ulOutputOptions = WPACLI_SUPPLICANT_STYLE_TIMESTAMPS;
+//	 wsc.ulOutputOptions = /*WPACLI_SUPPLICANT_STYLE_TIMESTAMPS | */WPACLI_SUPPLICANT_STYLE_KEYS;
    strcpy( wsc.szOutputLevelDesc, szLevelDesc);
 
    // set WPA supplicant control data
@@ -2056,6 +2056,20 @@ do
                          pcd->pd.ulDisableRadioOnDisconnectWait * 60 * 1000))
          pcd->fDisableTimerActive = TRUE;
       }
+			
+	 // 20150220 AB when connection drops for short time it needs to send 'wpa_cli reassociate' for wpa_supplicant
+	 else if ((sid.usStatus == WLAN_STATUS_SEARCHING) &&
+						(!pcd->pd.fDisableRadioOnDisconnect))
+		  {
+			pcd->iCount++;
+			if (pcd->iCount > 16)		// 20150220 AB every 8 seconds, ToDo: hack, repair to use WinStartTimer
+				{
+				DPRINTF(( "######   we should wpa_cli reassociate do now!\n" ));
+				pcd->iCount = 0;
+				WpaCliReassociate();
+				}
+			
+		  }
    else if ((sid.usStatus != WLAN_STATUS_SEARCHING) &&
             (pcd->fDisableTimerActive))
       {
@@ -2069,6 +2083,8 @@ do
       {
 
       DPRINTF_STATUSCHECK(( "-- old status %u new status from card: %u\n", pcd->ulStatus, (ULONG) sid.usStatus));
+			// reset counter 
+			pcd->iCount = 0;
 
       // give out of range sounds
       if (pcd->pd.fEnableRangeBeep)
