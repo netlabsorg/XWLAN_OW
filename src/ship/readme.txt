@@ -1,6 +1,6 @@
 readme.txt for XWLAN
 --------------------
-20141030 last update by Andreas Buchinger
+20150221 last update by Andreas Buchinger for beta3 release
 
 ###############################################################################
 readme.cmd should start the proper .inf file for your language
@@ -35,9 +35,9 @@ Troubleshooting after installation. Walk through STEP BY STEP
   Open properties dialog and go to Device page. Driver version must be something
   like 'WRND32x$ V2.xx'. A list of 'Driver capabilities' is shown too. If the
   list does not include 'WPA encryption' you can not use it with this device.
-2 When using WPA secured networks install wpa_supplicant.exe is needed. For your
-  convience wpa_supplicant is included. This is the version builded from the
-  official place at /svn.netlabs.org/ports. 'wpa_supplicant v2.2 (eCS-v1)'
+2 When using WPA secured networks wpa_supplicant.exe is needed. For your 
+  convience it is included with this package. This version was build from 
+  the official place at /svn.netlabs.org/ports. 'wpa_supplicant v2.2 (eCS-v1)'
   currently is the best tested version. v2.0 was tested too. XWLAN should work
   with all versions above v2.0. Check wpa_supplicant version by looking at xwlan
   properties 'WPA Supplicant' page (page between 'TCP/IP' and 'Script') and
@@ -64,7 +64,7 @@ Troubleshooting after installation. Walk through STEP BY STEP
   connection and watch the changes made by XWLAN.
 7 If you've control over the wireless access point settings you can try at first
   with encryption switched off. Activate WPA afterwards when you know everything
-  else works fine.
+  else works fine. HINT - a lot of older wireless hardware do not support WPA2. 
 8 If using WPA encryption XWLAN has menu option to display output from
   wpa_supplicant. There are different verbosity options too. Right click on the
   XWLAN xcenter widget or WLANSTAT symbol and select the pop-up menu entry
@@ -76,7 +76,23 @@ Troubleshooting after installation. Walk through STEP BY STEP
   another profile which do not need it. If the menu misses this entry see 2. If
   you're using WPA encryption but wpa_supplicant can not establish a connection
   it does not make any sense to read further. Get wpa_supplicant working or use
-  network without WPA encryption.
+  network without WPA encryption. Start with Debug level 'Info (normal)'
+  
+  wpa_supplicant output should look like the following -
+    Successfully initialized wpa_supplicant
+    lan2: Trying to associate with SSID 'ANET_WLAN4'
+    lan2: Associated with 14:68:2c:71:58:d8
+    lan2: WPA: Key negotiation completed with 14:68:2c:71:58:d8 [PTK=TKIP GTK=..
+    lan2: CTRL-EVENT-CONNECTED - Connection to 14:68:2c:71:58:d8 completed [id=.
+    
+  If all you get are repeated output lines like this -
+    lan2: Associated with 59:00:77:5c:06:00
+    lan2: Associated with 59:00:77:5c:06:00
+    lan2: Associated with 59:00:77:5c:06:00
+    lan2: Associated with 59:00:77:5c:06:00  
+  wpa_supplicant can NOT connect to your access point. Check your profile 
+  settings.
+
 9 If you've set up your profile to 'Configure automatically using DHCP' dhclient
   is started automatically by XWLAN after the connection is established. When
   there is no connection f.i. your 'Profile - Security' settings are wrong or

@@ -12,4 +12,4 @@
 LIBRARY XWLBIND INITINSTANCE TERMINSTANCE
 DATA MULTIPLE NONSHARED
 
-DESCRIPTION '@#NETLABS:3.12.beta2#@##1## 2014-02-23 13:58         BANZAI::::002::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2014'
+DESCRIPTION '@#NETLABS:3.12.beta3#@##1## 2015-02-21 15:12         BANZAI::::004::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2014'

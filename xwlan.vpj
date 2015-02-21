@@ -1,6 +1,6 @@
 [COMPILER]
 MACRO=\n
-FILTEREXPANSION=1 1 0 0 1
+FILTEREXPANSION=0 1 1 0 1
 compile=concur|capture|:Compile:&Compile,nmake %n.obj
 make=concur|capture|clear|:Build:&Build,n.cmd
 rebuild=concur|capture|:Rebuild:&Rebuild,nmake /A
@@ -145,6 +145,11 @@ E:\_work\xwlan\trunk\src\ipf\common\copyright.eng
 E:\_work\xwlan\trunk\src\ipf\common\copyright.ita
 E:\_work\xwlan\trunk\src\ipf\common\copyright.nld
 E:\_work\xwlan\trunk\src\ipf\common\copyright.sve
+E:\_work\xwlan\trunk\src\ipf\common\history.deu
+E:\_work\xwlan\trunk\src\ipf\common\history.eng
+E:\_work\xwlan\trunk\src\ipf\common\history.ita
+E:\_work\xwlan\trunk\src\ipf\common\history.nld
+E:\_work\xwlan\trunk\src\ipf\common\history.sve
 E:\_work\xwlan\trunk\src\ipf\common\trademarks.deu
 E:\_work\xwlan\trunk\src\ipf\common\trademarks.eng
 E:\_work\xwlan\trunk\src\ipf\common\trademarks.ita
@@ -237,195 +242,225 @@ E:\_work\xwlan\trunk\src\vio\xwlprf\xwlprf.c
 E:\_work\xwlan\trunk\src\vio\xwlprf\xwlprf.def
 [ASSOCIATION]
 [STATE]
-SCREEN: 3840 1200 67 26 1854 1139 0 0 N 0 0 0 0 1534 1054
-CWD: E:\_work\xwlan\v310
+SCREEN: 3840 1200 29 28 1854 1139 0 0 N 0 0 0 0 1534 1054
+CWD: E:\_work\xwlan\trunk\src\ipf\common
 BUFFER: BN="P:\UTIL\VISUALSLICKEDIT40\OS2\vrestore.slk"
 BI: MA=1 254 1  TABS=1 9  WWS=3 IWT=0 ST=0 IN=0 BW=0 US=0 RO=0 SE=0 SN=0 BIN=0 MN=Fundamental	HM=0 MF=1
-VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=29 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
-BI: MA=1 80 1  TABS=1 3  WWS=3 IWT=0 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=528
-VIEW: LN=.611 CL=35 LE=0 CX=35 CY=20 WI=5 BI=45 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ship\readme.txt"
-BI: MA=1 80 1  TABS=1 3  WWS=3 IWT=0 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=520
-VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=53 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rc"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rc	HM=0 MF=8
-VIEW: LN=.3425 CL=61 LE=0 CX=61 CY=0 WI=5 BI=44 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
-BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=530
-VIEW: LN=.80452 CL=1 LE=0 CX=1 CY=32 WI=5 BI=43 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
-BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=512
-VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=40 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlannld.inc"
-BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=530
-VIEW: LN=.82409 CL=1 LE=0 CX=1 CY=25 WI=5 BI=42 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlanita.inc"
-BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=530
-VIEW: LN=.83089 CL=1 LE=0 CX=1 CY=28 WI=5 BI=41 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc"
-BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=530
-VIEW: LN=.75535 CL=1 LE=0 CX=1 CY=26 WI=5 BI=39 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\makefile"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=mak	HM=0 MF=8
-VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=38 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvbindings.c"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.4286 CL=43 LE=0 CX=43 CY=21 WI=5 BI=37 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.c"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.7351 CL=32 LE=0 CX=32 CY=28 WI=5 BI=36 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.0 CL=1 LE=0 CX=1 CY=1 WI=5 BI=31 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.c"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.101023 CL=10 LE=0 CX=10 CY=33 WI=5 BI=35 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonita.rch"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
-VIEW: LN=.7657 CL=1 LE=0 CX=1 CY=0 WI=5 BI=33 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonsve.rch"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
-VIEW: LN=.7503 CL=1 LE=0 CX=1 CY=0 WI=5 BI=32 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonnld.rch"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
-VIEW: LN=.7714 CL=1 LE=0 CX=1 CY=0 WI=5 BI=31 HT=0 HN=0 HF=0 HC=4
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=568
+VIEW: LN=.2062 CL=6 LE=0 CX=6 CY=32 WI=5 BI=46 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
+BI: MA=1 74 1  TABS=1 3  WWS=0 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Rexx	HM=0 MF=8
+VIEW: LN=.468 CL=49 LE=0 CX=49 CY=7 WI=5 BI=53 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commoneng.rch"
 BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
-VIEW: LN=.7428 CL=1 LE=0 CX=1 CY=0 WI=5 BI=30 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.8041 CL=1 LE=0 CX=1 CY=10 WI=5 BI=52 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonita.rch"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
+VIEW: LN=.8277 CL=1 LE=0 CX=1 CY=10 WI=5 BI=51 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.h"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.3008 CL=24 LE=0 CX=24 CY=8 WI=5 BI=23 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rch"
-BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
-VIEW: LN=.6989 CL=9 LE=0 CX=9 CY=22 WI=5 BI=27 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
-BI: MA=1 74 1  TABS=1 3  WWS=0 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Rexx	HM=0 MF=0
-VIEW: LN=.1748 CL=1 LE=0 CX=1 CY=36 WI=5 BI=26 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=616
-VIEW: LN=.36011 CL=17 LE=0 CX=17 CY=22 WI=5 BI=34 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profile.c"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.15471 CL=42 LE=0 CX=42 CY=22 WI=5 BI=25 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.3021 CL=49 LE=0 CX=49 CY=45 WI=5 BI=50 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commondeu.rch"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=24
+VIEW: LN=.8361 CL=1 LE=0 CX=1 CY=0 WI=5 BI=49 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\bin\touchrel.cmd"
+BI: MA=1 74 1  TABS=1 3  WWS=0 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Rexx	HM=0 MF=8
+VIEW: LN=.2789 CL=74 LE=0 CX=74 CY=26 WI=5 BI=48 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.c"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.26937 CL=37 LE=0 CX=37 CY=7 WI=5 BI=24 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
+VIEW: LN=.24523 CL=7 LE=0 CX=7 CY=22 WI=5 BI=47 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.c"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.20635 CL=8 LE=0 CX=8 CY=23 WI=5 BI=47 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.h"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.1627 CL=21 LE=0 CX=21 CY=22 WI=5 BI=22 HT=0 HN=0 HF=0 HC=4
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.h"
-BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.1110 CL=41 LE=0 CX=41 CY=29 WI=5 BI=21 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.7351 CL=32 LE=0 CX=32 CY=28 WI=5 BI=45 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=530
+VIEW: LN=.82209 CL=1 LE=0 CX=1 CY=16 WI=5 BI=44 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\selectdlg.dlg"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.1478 CL=86 LE=0 CX=86 CY=36 WI=5 BI=30 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.c"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.15951 CL=31 LE=0 CX=31 CY=22 WI=5 BI=20 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.15951 CL=31 LE=0 CX=31 CY=22 WI=5 BI=43 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.39453 CL=67 LE=0 CX=67 CY=11 WI=5 BI=42 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.h"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.1627 CL=21 LE=0 CX=21 CY=22 WI=5 BI=41 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.h"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.1110 CL=41 LE=0 CX=41 CY=29 WI=5 BI=40 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.h"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.2393 CL=9 LE=0 CX=9 CY=29 WI=5 BI=19 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.2393 CL=9 LE=0 CX=9 CY=29 WI=5 BI=39 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\bindings.c"
 BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
-VIEW: LN=.1452 CL=19 LE=0 CX=19 CY=8 WI=5 BI=46 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.1452 CL=19 LE=0 CX=19 CY=8 WI=5 BI=38 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ship\readme.txt"
+BI: MA=1 80 1  TABS=1 3  WWS=3 IWT=0 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=530
+VIEW: LN=.3800 CL=80 LE=0 CX=80 CY=31 WI=5 BI=37 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
+BI: MA=1 80 1  TABS=1 3  WWS=3 IWT=0 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=8
+VIEW: LN=.539 CL=6 LE=0 CX=6 CY=17 WI=5 BI=36 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=528
+VIEW: LN=.75050 CL=3 LE=0 CX=3 CY=22 WI=5 BI=35 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlanita.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=0
+VIEW: LN=.82541 CL=3 LE=0 CX=3 CY=18 WI=5 BI=34 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlannld.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=528
+VIEW: LN=.82812 CL=3 LE=0 CX=3 CY=19 WI=5 BI=33 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=528
+VIEW: LN=.80192 CL=32 LE=0 CX=32 CY=21 WI=5 BI=32 HT=0 HN=0 HF=0 HC=4
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.dlg"
 BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
-VIEW: LN=.20130 CL=117 LE=0 CX=117 CY=22 WI=5 BI=28 HT=0 HN=0 HF=0 HC=4
-WINDOW: 144 150 1035 711 103 750 N  WF=0 WT=28 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
-VIEW: LN=.80452 CL=1 LE=0 CX=7 CY=32 WI=119 BI=43 HT=0 HN=0 HF=0 HC=4
-WINDOW: 312 195 1035 711 322 838 N  WF=0 WT=25 "System VIO,6,0,1"
+VIEW: LN=.10179 CL=91 LE=0 CX=91 CY=34 WI=5 BI=29 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profiledlg.dlg"
+BI: MA=1 120 1  TABS=1 5  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=Fundamental	HM=0 MF=8
+VIEW: LN=.2759 CL=86 LE=0 CX=86 CY=20 WI=5 BI=28 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\makefile"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=mak	HM=0 MF=8
+VIEW: LN=.0 CL=1 LE=0 CX=1 CY=0 WI=5 BI=27 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvbindings.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.4286 CL=43 LE=0 CX=43 CY=0 WI=5 BI=26 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonnld.rch"
+BI: MA=1 100 1  TABS=1 5  WWS=3 IWT=0 ST=0 IN=2 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=rch	HM=0 MF=8
+VIEW: LN=.8331 CL=1 LE=0 CX=1 CY=10 WI=5 BI=25 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.6510 CL=92 LE=0 CX=92 CY=52 WI=5 BI=24 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\notes.txt"
+BI: MA=1 80 1  TABS=1 3  WWS=3 IWT=0 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=txt	HM=0 MF=8
+VIEW: LN=.129 CL=33 LE=0 CX=33 CY=3 WI=5 BI=23 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpactrl.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=40
+VIEW: LN=.1488 CL=41 LE=0 CX=41 CY=28 WI=5 BI=22 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.h"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.1972 CL=25 LE=0 CX=25 CY=37 WI=5 BI=21 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\dim\genmac\genmac.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=8
+VIEW: LN=.27821 CL=21 LE=0 CX=21 CY=22 WI=5 BI=20 HT=0 HN=0 HF=0 HC=4
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.c"
+BI: MA=1 74 1  TABS=1 3  WWS=1 IWT=1 ST=0 IN=1 BW=0 US=10000 RO=0 SE=1 SN=0 BIN=0 MN=C	HM=0 MF=616
+VIEW: LN=.10348 CL=1 LE=0 CX=1 CY=23 WI=5 BI=19 HT=0 HN=0 HF=0 HC=4
+WINDOW: 312 199 1035 711 322 573 N  WF=0 WT=25 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlannld.inc"
-VIEW: LN=.82409 CL=1 LE=0 CX=7 CY=25 WI=120 BI=42 HT=0 HN=0 HF=0 HC=4
-WINDOW: 432 149 1035 711 103 1014 I  WF=0 WT=29 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rc"
-VIEW: LN=.3425 CL=61 LE=0 CX=8167593 CY=0 WI=118 BI=44 HT=0 HN=0 HF=0 HC=4
-WINDOW: 0 0 872 986 -1 -1 N  WF=0 WT=23 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\ship\readme.txt"
-VIEW: LN=.6614 CL=49 LE=0 CX=55 CY=44 WI=245 BI=53 HT=0 HN=0 HF=0 HC=4
-WINDOW: 906 339 580 695 -1 -1 N  WF=0 WT=4 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
-VIEW: LN=.534 CL=6 LE=0 CX=12 CY=17 WI=117 BI=45 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.82812 CL=3 LE=0 CX=9 CY=19 WI=138 BI=33 HT=0 HN=0 HF=0 HC=4
+WINDOW: 496 5 991 1051 -1 -1 N  WF=0 WT=8 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.c"
+VIEW: LN=.2062 CL=6 LE=0 CX=12 CY=32 WI=117 BI=46 HT=0 HN=0 HF=0 HC=4
 WINDOW: 176 -1 1022 792 -1 -1 N  WF=0 WT=9 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\bindings.c"
-VIEW: LN=.1452 CL=19 LE=0 CX=25 CY=8 WI=144 BI=46 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.1452 CL=19 LE=0 CX=25 CY=8 WI=133 BI=38 HT=0 HN=0 HF=0 HC=4
 WINDOW: 446 282 1035 711 -1 -1 N  WF=0 WT=2 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.h"
-VIEW: LN=.2393 CL=9 LE=0 CX=15 CY=29 WI=143 BI=19 HT=0 HN=0 HF=0 HC=4
-WINDOW: 48 50 1035 711 -1 -1 N  WF=0 WT=18 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.c"
-VIEW: LN=.15951 CL=31 LE=0 CX=37 CY=22 WI=142 BI=20 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.2393 CL=9 LE=0 CX=15 CY=29 WI=132 BI=39 HT=0 HN=0 HF=0 HC=4
 WINDOW: 929 36 603 972 -1 -1 N  WF=0 WT=31 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.h"
-VIEW: LN=.1110 CL=41 LE=0 CX=47 CY=29 WI=141 BI=21 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.1110 CL=41 LE=0 CX=47 CY=29 WI=131 BI=40 HT=0 HN=0 HF=0 HC=4
 WINDOW: 325 61 1035 711 -1 -1 N  WF=0 WT=30 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.h"
-VIEW: LN=.1627 CL=21 LE=0 CX=27 CY=22 WI=140 BI=22 HT=0 HN=0 HF=0 HC=4
-WINDOW: 366 4 1035 1053 -1 -1 N  WF=0 WT=19 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
-VIEW: LN=.20635 CL=8 LE=0 CX=14 CY=23 WI=139 BI=47 HT=0 HN=0 HF=0 HC=4
-WINDOW: 340 123 921 788 -1 -1 N  WF=0 WT=1 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.c"
-VIEW: LN=.26937 CL=37 LE=0 CX=43 CY=7 WI=138 BI=24 HT=0 HN=0 HF=0 HC=4
-WINDOW: 24 25 1035 711 -1 -1 N  WF=0 WT=17 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profile.c"
-VIEW: LN=.15471 CL=42 LE=0 CX=48 CY=22 WI=137 BI=25 HT=0 HN=0 HF=0 HC=4
-WINDOW: 391 297 1125 711 -1 -1 N  WF=0 WT=12 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.dlg"
-VIEW: LN=.20130 CL=117 LE=0 CX=123 CY=22 WI=145 BI=28 HT=0 HN=0 HF=0 HC=4
-WINDOW: 0 0 1035 711 -1 -1 N  WF=0 WT=16 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
-VIEW: LN=.1748 CL=1 LE=0 CX=7 CY=36 WI=135 BI=26 HT=0 HN=0 HF=0 HC=4
-WINDOW: 256 286 1035 711 -1 -1 N  WF=0 WT=13 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.rch"
-VIEW: LN=.6989 CL=9 LE=0 CX=15 CY=22 WI=134 BI=27 HT=0 HN=0 HF=0 HC=4
-WINDOW: 789 44 738 802 -1 -1 N  WF=0 WT=21 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.h"
-VIEW: LN=.3008 CL=24 LE=0 CX=30 CY=8 WI=133 BI=23 HT=0 HN=0 HF=0 HC=4
-WINDOW: 78 119 1035 711 1198 1014 I  WF=0 WT=3 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commoneng.rch"
-VIEW: LN=.7428 CL=1 LE=0 CX=8167593 CY=0 WI=131 BI=30 HT=0 HN=0 HF=0 HC=4
-WINDOW: 120 125 1035 711 760 1014 I  WF=0 WT=7 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonnld.rch"
-VIEW: LN=.7714 CL=1 LE=0 CX=8167441 CY=0 WI=130 BI=31 HT=0 HN=0 HF=0 HC=4
-WINDOW: 144 150 1035 711 541 1014 I  WF=0 WT=8 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonsve.rch"
-VIEW: LN=.7503 CL=1 LE=0 CX=8168297 CY=0 WI=129 BI=32 HT=0 HN=0 HF=0 HC=4
-WINDOW: 112 146 1035 711 979 1014 I  WF=0 WT=6 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonita.rch"
-VIEW: LN=.7657 CL=1 LE=0 CX=8167593 CY=0 WI=128 BI=33 HT=0 HN=0 HF=0 HC=4
-WINDOW: 1 0 991 1051 -1 -1 N  WF=0 WT=20 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.c"
-VIEW: LN=.101023 CL=10 LE=0 CX=16 CY=33 WI=127 BI=35 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.1627 CL=21 LE=0 CX=27 CY=22 WI=130 BI=41 HT=0 HN=0 HF=0 HC=4
+WINDOW: 443 0 1071 982 -1 -1 N  WF=0 WT=22 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
+VIEW: LN=.39453 CL=67 LE=0 CX=73 CY=11 WI=129 BI=42 HT=0 HN=0 HF=0 HC=4
+WINDOW: 48 50 1035 711 322 932 N  WF=0 WT=18 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\properties.c"
+VIEW: LN=.15951 CL=31 LE=0 CX=37 CY=22 WI=128 BI=43 HT=0 HN=0 HF=0 HC=4
+WINDOW: 10 185 975 843 -1 -1 N  WF=0 WT=32 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\selectdlg.dlg"
+VIEW: LN=.1478 CL=86 LE=0 CX=92 CY=36 WI=127 BI=30 HT=0 HN=0 HF=0 HC=4
+WINDOW: 3 3 932 924 -1 -1 N  WF=0 WT=19 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.c"
+VIEW: LN=.9863 CL=3 LE=0 CX=9 CY=10 WI=151 BI=19 HT=0 HN=0 HF=0 HC=4
 WINDOW: 224 77 937 908 -1 -1 N  WF=0 WT=5 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.c"
-VIEW: LN=.7351 CL=32 LE=0 CX=38 CY=28 WI=126 BI=36 HT=0 HN=0 HF=0 HC=4
-WINDOW: 192 200 1035 711 -1 -1 N  WF=0 WT=10 "System VIO,6,0,1"
+VIEW: LN=.7351 CL=32 LE=0 CX=38 CY=28 WI=125 BI=45 HT=0 HN=0 HF=0 HC=4
+WINDOW: 0 0 1035 711 -1 -1 N  WF=0 WT=13 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.c"
+VIEW: LN=.24523 CL=7 LE=0 CX=13 CY=22 WI=124 BI=47 HT=0 HN=0 HF=0 HC=4
+WINDOW: 0 0 1035 711 -1 -1 N  WF=0 WT=34 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\bin\touchrel.cmd"
+VIEW: LN=.2789 CL=74 LE=0 CX=80 CY=26 WI=123 BI=48 HT=0 HN=0 HF=0 HC=4
+WINDOW: 24 25 1035 711 541 1014 N  WF=0 WT=27 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commondeu.rch"
+VIEW: LN=.8361 CL=1 LE=0 CX=7 CY=0 WI=122 BI=49 HT=0 HN=0 HF=0 HC=4
+WINDOW: 789 44 738 802 -1 -1 N  WF=0 WT=21 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\client.h"
+VIEW: LN=.3021 CL=49 LE=0 CX=55 CY=45 WI=121 BI=50 HT=0 HN=0 HF=0 HC=4
+WINDOW: 112 146 1035 711 979 1018 N  WF=0 WT=6 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonita.rch"
+VIEW: LN=.8277 CL=1 LE=0 CX=7 CY=10 WI=120 BI=51 HT=0 HN=0 HF=0 HC=4
+WINDOW: 78 119 1035 711 1198 1018 N  WF=0 WT=3 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commoneng.rch"
+VIEW: LN=.8041 CL=1 LE=0 CX=7 CY=10 WI=119 BI=52 HT=0 HN=0 HF=0 HC=4
+WINDOW: 233 22 1035 711 -1 -1 N  WF=0 WT=36 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\make_ship.cmd"
+VIEW: LN=.468 CL=49 LE=0 CX=55 CY=7 WI=118 BI=53 HT=0 HN=0 HF=0 HC=4
+WINDOW: 456 16 872 986 -1 -1 N  WF=0 WT=28 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ship\readme.txt"
+VIEW: LN=.3800 CL=80 LE=0 CX=86 CY=31 WI=134 BI=37 HT=0 HN=0 HF=0 HC=4
+WINDOW: 17 1 1035 711 -1 -1 N  WF=0 WT=35 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\dim\genmac\genmac.c"
+VIEW: LN=.27821 CL=21 LE=0 CX=27 CY=22 WI=150 BI=20 HT=0 HN=0 HF=0 HC=4
+WINDOW: 266 2 810 712 -1 -1 N  WF=0 WT=1 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.h"
+VIEW: LN=.1972 CL=25 LE=0 CX=31 CY=37 WI=149 BI=21 HT=0 HN=0 HF=0 HC=4
+WINDOW: 768 -1 740 968 -1 -1 N  WF=0 WT=20 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\wpacli\wpactrl.c"
+VIEW: LN=.1488 CL=41 LE=0 CX=47 CY=28 WI=148 BI=22 HT=0 HN=0 HF=0 HC=4
+WINDOW: 90 119 783 723 -1 -1 N  WF=0 WT=29 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\notes.txt"
+VIEW: LN=.129 CL=33 LE=0 CX=39 CY=3 WI=147 BI=23 HT=0 HN=0 HF=0 HC=4
+WINDOW: 699 0 811 1053 -1 -1 N  WF=0 WT=17 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\lib\tcpcfg\tcpdhcp.c"
+VIEW: LN=.6510 CL=92 LE=0 CX=98 CY=52 WI=146 BI=24 HT=0 HN=0 HF=0 HC=4
+WINDOW: 120 125 1035 711 760 1018 N  WF=0 WT=7 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\nls\common\commonnld.rch"
+VIEW: LN=.8331 CL=1 LE=0 CX=7 CY=10 WI=145 BI=25 HT=0 HN=0 HF=0 HC=4
+WINDOW: 192 206 1035 711 103 932 I  WF=0 WT=10 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\lib\drvapi\drvbindings.c"
-VIEW: LN=.4286 CL=43 LE=0 CX=49 CY=21 WI=125 BI=37 HT=0 HN=0 HF=0 HC=4
-WINDOW: 216 225 1035 711 -1 -1 N  WF=0 WT=11 "System VIO,6,0,1"
+VIEW: LN=.4286 CL=43 LE=0 CX=8167297 CY=0 WI=144 BI=26 HT=0 HN=0 HF=0 HC=4
+WINDOW: 216 231 1035 711 1417 1020 I  WF=0 WT=11 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\makefile"
-VIEW: LN=.0 CL=1 LE=0 CX=7 CY=1 WI=124 BI=38 HT=0 HN=0 HF=0 HC=4
-WINDOW: 282 24 1071 982 -1 -1 N  WF=0 WT=22 "System VIO,6,0,1"
-BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.c"
-VIEW: LN=.36011 CL=17 LE=0 CX=23 CY=22 WI=136 BI=34 HT=0 HN=0 HF=0 HC=4
-WINDOW: 48 50 871 705 103 926 N  WF=0 WT=14 "System VIO,6,0,1"
+VIEW: LN=.0 CL=1 LE=0 CX=8167729 CY=0 WI=143 BI=27 HT=0 HN=0 HF=0 HC=4
+WINDOW: 7 -2 1117 711 103 1020 N  WF=0 WT=23 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\profiledlg.dlg"
+VIEW: LN=.2759 CL=86 LE=0 CX=92 CY=20 WI=142 BI=28 HT=0 HN=0 HF=0 HC=4
+WINDOW: 395 186 1118 835 322 1020 N  WF=0 WT=12 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\gui\common\propertiesdlg.dlg"
+VIEW: LN=.10179 CL=91 LE=0 CX=97 CY=34 WI=141 BI=29 HT=0 HN=0 HF=0 HC=4
+WINDOW: 4 43 736 705 103 661 N  WF=0 WT=16 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc"
-VIEW: LN=.75535 CL=1 LE=0 CX=7 CY=26 WI=123 BI=39 HT=0 HN=0 HF=0 HC=4
-WINDOW: 215 87 1040 756 103 838 N  WF=0 WT=15 "System VIO,6,0,1"
+VIEW: LN=.75050 CL=3 LE=0 CX=9 CY=22 WI=136 BI=35 HT=0 HN=0 HF=0 HC=4
+WINDOW: 215 91 1040 756 103 573 N  WF=0 WT=15 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlanita.inc"
-VIEW: LN=.83089 CL=1 LE=0 CX=7 CY=28 WI=121 BI=41 HT=0 HN=0 HF=0 HC=4
-WINDOW: 313 78 1035 711 -1 -1 N  WF=0 WT=26 "System VIO,6,0,1"
+VIEW: LN=.82541 CL=3 LE=0 CX=9 CY=18 WI=137 BI=34 HT=0 HN=0 HF=0 HC=4
+WINDOW: 728 27 779 806 1417 749 N  WF=0 WT=26 "System VIO,6,0,1"
 BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc"
-VIEW: LN=.81807 CL=85 LE=0 CX=91 CY=20 WI=248 BI=40 HT=0 HN=0 HF=0 HC=4
+VIEW: LN=.82209 CL=1 LE=0 CX=7 CY=16 WI=126 BI=44 HT=0 HN=0 HF=0 HC=4
+WINDOW: 906 339 580 695 -1 -1 N  WF=0 WT=4 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\ToDo.txt"
+VIEW: LN=.539 CL=6 LE=0 CX=12 CY=17 WI=135 BI=36 HT=0 HN=0 HF=0 HC=4
+WINDOW: 140 205 1035 711 103 752 N  WF=0 WT=14 "System VIO,6,0,1"
+BUFFER: BN="E:\_work\xwlan\trunk\src\ipf\xwlansve.inc"
+VIEW: LN=.79904 CL=3 LE=0 CX=9 CY=15 WI=139 BI=32 HT=0 HN=0 HF=0 HC=4
 FILEHIST: 9
-E:\_work\xwlan\trunk\src\lib\drvapi\drvtcp.c
+E:\_work\xwlan\trunk\compile\commonnls.rch
 E:\_work\xwlan\trunk\src\gui\common\client.h
-E:\_work\xwlan\trunk\src\gui\common\properties.h
+E:\_work\xwlan\trunk\src\gui\common\client.c
+E:\_work\xwlan\trunk\src\lib\wpacli\wpactrl.c
+E:\_work\xwlan\trunk\src\lib\wpacli\wpacli.h
+E:\_work\xwlan\trunk\src\lib\drvapi\drvaccess.c
+E:\_work\xwlan\trunk\make_ship.cmd
+E:\_work\xwlan\trunk\src\lib\dim\genmac\genmac.c
 E:\_work\xwlan\trunk\src\ship\readme.txt
-E:\_work\xwlan\trunk\src\nls\common\commondeu.rch
-E:\_work\xwlan\trunk\src\ipf\common\copyright.deu
-E:\_work\xwlan\trunk\src\ipf\common\vars.deu
-E:\_work\xwlan\trunk\src\ipf\xwlaneng.inc
-E:\_work\xwlan\trunk\src\ipf\xwlandeu.inc
 PRINTER: 2
-
-
+PRINTER: 2
+PRINTER: 2
