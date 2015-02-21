@@ -2074,6 +2074,9 @@ _*New:*_
   corresponding pages in the settings dialog
 - Beep when connection is established and with DHCP problems can be suppressed ([.IDT_IDCHB_DHCLIENTBEEP Audible alerts from DHCLIENT])
 - dhclient.exe can write to log file if selected instead VIO window only ([.IDPNL_PROPERTIES_PAGETCPIP2])
+- Unlock files during installation (fixed unlock.exe included)
+- Readme.txt und ifc2.cmd script added
+- Path info for wpa__supplicant is shown in property dialog now (#23)
 - Option to override lan interface number for dhclient (Genmac bug when fxwrap.sys and switch.os2 are installed)
 - 'wpa__supplicant reassociate' after connection drop (experimental feature)
 

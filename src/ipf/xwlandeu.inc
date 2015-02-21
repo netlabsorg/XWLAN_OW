@@ -2106,6 +2106,9 @@ _*Neu:*_
   Seiten des Eigenschaften Dialogs
 - Beep beim Erstellen einer Verbindung und bei DHCP Problemen kann nun deaktiviert werden ([.IDT_IDCHB_DHCLIENTBEEP KlÑnge vom DHCLIENT])
 - Meldungen von dhclient.exe kînnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
+- Unlock von gesperrten Dateien wÑhrend der Installation (gefixtes unlock.exe inkludiert)
+- Readme.txt und ifc2.cmd script zugefÅgt
+- Pfad Information fÅr wpa__supplicant wird nun im Dialog angezeigt (#23)
 - Einstellung zum öberschreiben der LAN Schnittstellennummer welche dhclient verwenden soll (Genmac bug wenn fxwrap.sys und switch.os2 installiert sind)
 - "wpa__supplicant reassociate" nach Verbindungsabbruch (experimentielles Feature)
 
