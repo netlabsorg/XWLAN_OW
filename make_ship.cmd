@@ -9,14 +9,15 @@
 @REM 20140616 AB, initial
 @REM 20140623 AB, added wpa_supplicant
 @REM 20140927 AB, copy only wpa_supplicant.exe not complete package and add deb.cmd
+@REM 20150221 AB, cleanup some unnecessary files
 @REM
 
-@del /SQYX ..\xwlan_ship\.
+@del /SQYX ..\xwlan_ship\*
 
 @if NOT DIREXIST ..\xwlan_ship                          ( md ..\xwlan_ship )
 @if NOT DIREXIST ..\xwlan_ship\xcenter                  ( md ..\xwlan_ship\xcenter )
 @if NOT DIREXIST ..\xwlan_ship\xcenter\xwlan            ( md ..\xwlan_ship\xcenter\xwlan )
-@if NOT DIREXIST ..\xwlan_ship\wpa_supplicant           ( md ..\xwlan_ship\wpa_supplicant )
+@REM if NOT DIREXIST ..\xwlan_ship\wpa_supplicant           ( md ..\xwlan_ship\wpa_supplicant )
 
 @copy /U .\release\wlanstat.exe                         ..\xwlan_ship\xcenter\.
 @copy /U .\release\xwlan.dll                            ..\xwlan_ship\xcenter\.
@@ -34,7 +35,7 @@
 
 @copy /U .\src\ship\*                                   ..\xwlan_ship\.
 
-@copy /U .\src\ship\wpa_supplicant.exe                  ..\xwlan_ship\xcenter\xwlan\.
+@copy /U .\src\ship\wpa_supplicant\wpa_supplicant.exe   ..\xwlan_ship\xcenter\xwlan\.
 
 @copy /U .\bin\deb.cmd                                  ..\xwlan_ship\xcenter\.
 
