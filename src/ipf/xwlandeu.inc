@@ -2108,7 +2108,7 @@ _*Neu:*_
 - Meldungen von dhclient.exe k”nnen nun auch in eine Log Datei geschrieben werden ([.IDPNL_PROPERTIES_PAGETCPIP2])
 - Unlock von gesperrten Dateien w„hrend der Installation (gefixtes unlock.exe inkludiert)
 - Readme.txt und ifc2.cmd script zugefgt
-- Pfad Information fr wpa__supplicant wird nun im Dialog angezeigt (#23)
+- Pfad Information fr wpa__supplicant wird nun im Dialog angezeigt (##23)
 - Einstellung zum šberschreiben der LAN Schnittstellennummer welche dhclient verwenden soll (Genmac bug wenn fxwrap.sys und switch.os2 installiert sind)
 - "wpa__supplicant reassociate" nach Verbindungsabbruch (experimentielles Feature)
 
@@ -2122,6 +2122,7 @@ _*Behobene Fehler:*_
 - DHCP funktioniert nun auch wenn mehrere DHCP Server im Netz verfgbar sind (Dank ISC dhclient)
 - Blockieren des xcenters/ der WPS durch dhclient Prozess
 - Gesperrte Dateien werden nun entsperrt w„hrend der Installation
+- Logging Einstellung fr dhclient wird nun gespeichert (##14)
 - Diverse Felder in Dialogen sind nun gr”áer damit Text auf Systemen mit groáer Standardschrift nicht beschnitten wird
 - wpa__supplicant wird nun in mit gr”áerem Fenster gestartet
 
