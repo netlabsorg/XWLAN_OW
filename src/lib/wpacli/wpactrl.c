@@ -73,6 +73,7 @@ do
    switch (ulAction)
       {
       case WPACLI_SUPPCTRL_SHOWWINDOW:       break;
+		  case WPACLI_SUPPCTRL_SHOWWINDOW_MAX:	 break;
       case WPACLI_SUPPCTRL_HIDEWINDOW:       break;
       case WPACLI_SUPPCTRL_TOGGLESHOWWINDOW: break;
       default:
@@ -120,6 +121,13 @@ do
                fShowWindow           = TRUE;
                break;
 
+						case WPACLI_SUPPCTRL_SHOWWINDOW_MAX:	 
+               swcntrl.uchVisibility = SWL_VISIBLE;
+               WinSetWindowPos( swcntrl.hwnd, HWND_BOTTOM, 30, 12, 0, 0, SWP_MAXIMIZE); 
+							 ulSetPosCommand       = SWP_MOVE;
+               fShowWindow           = TRUE;
+							 break;
+							 
             case WPACLI_SUPPCTRL_HIDEWINDOW:
                swcntrl.uchVisibility = SWL_INVISIBLE;
                ulSetPosCommand       = SWP_HIDE;
@@ -130,13 +138,19 @@ do
 
          // perform action on this instance
          WinChangeSwitchEntry( hswitch, &swcntrl);
-         WinSetWindowPos( swcntrl.hwnd, HWND_BOTTOM, 0, 0, 0, 0, ulSetPosCommand);
+				 // 20150222 AB x,y size and position are only honored with WPACLI_SUPPCTRL_SHOWWINDOW_MAX (SWP_MOVE)
+         WinSetWindowPos( swcntrl.hwnd, HWND_BOTTOM, 8, 12, (USHORT) (WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN) - 48), 
+																														(USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN) -
+																														(USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR) -
+																														(3 * (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)) - (USHORT) 12, ulSetPosCommand);		
+																														// 20150222 AB ToDo: let user define initial position
          WinShowWindow( swcntrl.hwnd, fShowWindow);
 
          // perform additional action
          switch (ulEntryAction)
             {
             case WPACLI_SUPPCTRL_SHOWWINDOW:
+						case WPACLI_SUPPCTRL_SHOWWINDOW_MAX:
                WinSwitchToProgram( hswitch);
                break;
 

@@ -386,8 +386,8 @@ do
    if (rc != NO_ERROR)
       break;
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
-	 strcpy( buffer, "/C mode 100,25 & ");
-//	 strcpy( buffer, "/C mode 100,75 & ");
+//	 strcpy( buffer, "/C mode 100,25 & ");
+	 strcpy( buffer, "/C mode 100,25 & ");				// 20150222 AB ToDo: let user define initial size
 	 strcat( buffer, szExecutable);
 	 strcat( buffer, pszParms);
    strcat( buffer, " ");
@@ -398,14 +398,15 @@ do
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
 	 stdata.Length        = sizeof( stdata);
-//   stdata.PgmTitle      = pszTitle;
-//   stdata.PgmName       = szExecutable;
-   stdata.PgmInputs     = buffer; //pszParms;
-	 stdata.Related     = SSF_RELATED_INDEPENDENT;
-//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
-	 stdata.FgBg        = SSF_FGBG_BACK;
-   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS; // | SSF_CONTROL_INVISIBLE;
-   stdata.InitXPos      = (USHORT) 8;
+   stdata.PgmTitle      = pszTitle;			// 20150912 AB was commented out in beta3
+   stdata.PgmName       = szExecutable;			// 20150912 AB was commented out in beta3
+   stdata.PgmInputs     = buffer;
+	 stdata.Related     = SSF_RELATED_INDEPENDENT; 				// 20150912 AB was not set before beta3 (no .Related)
+																									// 20140216 AB this was SSF_RELATED_CHILD for dhclient, should fix unkillable dhclient window (hope so)
+//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;		// 20150912 AB was set before beta3
+	 stdata.FgBg        	= SSF_FGBG_BACK;					// 20150912 AB not set before beta3
+   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS; 
+   stdata.InitXPos      = (USHORT) 8;				 			// 20150222 AB ToDo: let user define initial position
    stdata.InitYPos      = (USHORT) 48;
 	 stdata.SessionType		= SSF_TYPE_DEFAULT;
    stdata.InitXSize     = (USHORT) (WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN) - 48);
@@ -420,7 +421,7 @@ do
 	 
 	 DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
 	 DPRINTF_TCPTIP(("%s\n", buffer));
-   DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d\n", __FILE__, __LINE__, rc));
+   DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d, ppid=0x%04X\n", __FILE__, __LINE__, rc, ppid));
 
    // session may be started in background with no problems
    // ignore error

@@ -1356,12 +1356,13 @@ return fResult;
 
 // --------------------------------------------------------------------------
 
-static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle, BOOL fSaveSettings)
+static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle, BOOL fSaveSettings, BOOL fMaximize)
 
 {
          APIRET         rc = NO_ERROR;
          BOOL           fIsSupplicantVisible = FALSE;
-
+         ULONG 					ulAction;
+				 
 do
    {
    // do nothing if WPA not supported
@@ -1379,9 +1380,14 @@ do
       }
 
    // set current or toggled visibility status
-   WpaCtlShowSupplicantWindow( (pcd->pd.fWpaSupplicantVisible) ?
-                                WPACLI_SUPPCTRL_SHOWWINDOW :
-                                WPACLI_SUPPCTRL_HIDEWINDOW);
+	 if (pcd->pd.fWpaSupplicantVisible)
+			{
+			if (fMaximize) ulAction = WPACLI_SUPPCTRL_SHOWWINDOW_MAX;
+			else ulAction = WPACLI_SUPPCTRL_SHOWWINDOW;
+			}
+	 else ulAction = WPACLI_SUPPCTRL_HIDEWINDOW;
+	 
+   WpaCtlShowSupplicantWindow( ulAction );
 
    // store current setting
    if (fSaveSettings)
@@ -1565,7 +1571,7 @@ do
       break;
 
    // show WPA supplicant if necessary
-   _setWpaSuplicantVisible( pcd, FALSE, FALSE);
+   _setWpaSuplicantVisible( pcd, FALSE, FALSE, FALSE);
 
 
    // store current encryption settings in client data
@@ -2064,7 +2070,7 @@ do
 			pcd->iCount++;
 			if (pcd->iCount > 16)		// 20150220 AB every 8 seconds, ToDo: hack, repair to use WinStartTimer
 				{
-				DPRINTF(( "######   we should wpa_cli reassociate do now!\n" ));
+				DPRINTF(( "#######################   we do wpa_cli reassociate now!\n" ));
 				pcd->iCount = 0;
 				WpaCliReassociate();
 				}
@@ -2716,7 +2722,7 @@ do
       _changeDisplayBitmaps( hwnd, pcd, &pdd.pd.sbfl);
 
    // make WPA supplicant visible
-   _setWpaSuplicantVisible( pcd, FALSE, TRUE);
+   _setWpaSuplicantVisible( pcd, FALSE, TRUE, FALSE);
 
    // set drivermode regarding the WPA debug level
    _setWpaSuplicantDebugControlData( pcd, TRUE);
@@ -3130,8 +3136,8 @@ switch (ulCommandId)
       WLanEnableRadio( pcd->hfileDriver, pcd->pd.fEnableRadio);
       WriteProperties( &pcd->pd);
 
-      // make WPA supplicant visible
-      _setWpaSuplicantVisible( pcd, FALSE, FALSE);
+      // make WPA supplicant visible, 20150222 AB this is the place to maximize wpa_supplicant window
+      _setWpaSuplicantVisible( pcd, FALSE, FALSE, TRUE);
 
       // load the profile
       rc = LoadProfile( pcd->pd.szProfileName, &pdTmp);
@@ -3325,7 +3331,7 @@ switch (ulCommandId)
 
    case IDMEN_WPASUPP_SHOW:
       // act as requested
-      _setWpaSuplicantVisible( pcd, TRUE, TRUE);
+      _setWpaSuplicantVisible( pcd, TRUE, TRUE, FALSE);
 
       // adjust checkmark on men item (menu is not dismissed)
       SETMENUCHECKVALUE( pcd->hwndMenu, IDMEN_WPASUPP_SHOW,  pcd->pd.fWpaSupplicantVisible);
@@ -3335,12 +3341,12 @@ switch (ulCommandId)
    // ------------------------------------------------
 
    case IDMEN_WPASUPP_RECFG:
-       // to force reconfiguration, just torun radio of and on again
+       // to force reconfiguration, just turn radio off and on again
        WLanEnableRadio( pcd->hfileDriver, FALSE);
        WLanEnableRadio( pcd->hfileDriver, TRUE);
 
        // show WPA supplicant if necessary
-       _setWpaSuplicantVisible( pcd, FALSE, FALSE);
+       _setWpaSuplicantVisible( pcd, FALSE, FALSE, FALSE);
       break;
 
    // ------------------------------------------------
@@ -3813,7 +3819,7 @@ do
    // handle double-Click with Ctrl-Alt-Shift keys pressed
    if (usKbdFlags == (KC_CTRL | KC_SHIFT | KC_ALT))
       {
-      _setWpaSuplicantVisible( pcd, TRUE, TRUE);
+      _setWpaSuplicantVisible( pcd, TRUE, TRUE, FALSE);
       break;
       }
 

@@ -29,6 +29,7 @@ APIRET WpaCtlShowSupplicantWindow( ULONG ulAction);
 #define WPACLI_SUPPCTRL_SHOWWINDOW        0
 #define WPACLI_SUPPCTRL_HIDEWINDOW        1
 #define WPACLI_SUPPCTRL_TOGGLESHOWWINDOW  2
+#define WPACLI_SUPPCTRL_SHOWWINDOW_MAX    3
 APIRET WpaCtlIsSupplicantVisible( PBOOL pfIsVisible);
 APIRET WpaCtlKillSupplicant( PULONG pulInstanceCount);
 
