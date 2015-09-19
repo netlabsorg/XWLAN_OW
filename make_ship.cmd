@@ -9,10 +9,11 @@
 @REM 20140616 AB, initial
 @REM 20140623 AB, added wpa_supplicant
 @REM 20140927 AB, copy only wpa_supplicant.exe not complete package and add deb.cmd
-@REM 20150221 AB, cleanup some unnecessary files
+@REM 20150223 AB, cleanup some unnecessary files and added clean option, without 'clean' 
+@REM              only changed files are updated
 @REM
 
-@del /SQYX ..\xwlan_ship\*
+@IF %1 == clean del /SQYX ..\xwlan_ship\*
 
 @if NOT DIREXIST ..\xwlan_ship                          ( md ..\xwlan_ship )
 @if NOT DIREXIST ..\xwlan_ship\xcenter                  ( md ..\xwlan_ship\xcenter )

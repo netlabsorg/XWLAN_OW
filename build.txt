@@ -1,4 +1,4 @@
-build.txt - 20141105 Andreas Buchinger
+build.txt - 20150919 Andreas Buchinger
 
 Notes about how to build xwlan
 ------------------------------
@@ -20,7 +20,9 @@ vac3.08 respectively.
 - When using vac3.65 the 'Workplace Shell Toolkit' has to be compiled with
   vac3.65 too of course.
 - make_ship.cmd creates ..\xwlan_ship directory, copies all files needed for
-  distribution and zips together the whole package.
+  distribution and zips together the whole package. Clear DEBUG environment 
+  variable (set DEBUG=) and run nc.cmd and n.cmd before.
+  
 
 Version of used tools
 ---------------------

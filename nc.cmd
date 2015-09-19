@@ -6,6 +6,6 @@
 call nmake clean
 
 md debug
-copy src\ship\wpa_supplicant.exe .\debug
+copy src\ship\wpa_supplicant\wpa_supplicant.exe .\debug
 md release
-copy src\ship\wpa_supplicant.exe .\release
+copy src\ship\wpa_supplicant\wpa_supplicant.exe .\release
