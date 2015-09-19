@@ -386,8 +386,11 @@ do
    if (rc != NO_ERROR)
       break;
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
-//	 strcpy( buffer, "/C mode 100,25 & ");
-	 strcpy( buffer, "/C mode 100,25 & ");				// 20150222 AB ToDo: let user define initial size
+#ifdef DEBUG
+	 strcpy( buffer, "/C mode 100,75 & ");				// 20150222 AB ToDo: let user define initial size
+#else
+	 strcpy( buffer, "/C mode 100,25 & ");
+#endif
 	 strcat( buffer, szExecutable);
 	 strcat( buffer, pszParms);
    strcat( buffer, " ");
@@ -398,13 +401,13 @@ do
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
 	 stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = pszTitle;			// 20150912 AB was commented out in beta3
-   stdata.PgmName       = szExecutable;			// 20150912 AB was commented out in beta3
+   stdata.PgmTitle      = pszTitle;					
+   stdata.PgmName       = 0; //szExecutable;			// 20150919 PgmName = 0 to start new session 
    stdata.PgmInputs     = buffer;
-	 stdata.Related     = SSF_RELATED_INDEPENDENT; 				// 20150912 AB was not set before beta3 (no .Related)
-																									// 20140216 AB this was SSF_RELATED_CHILD for dhclient, should fix unkillable dhclient window (hope so)
-//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;		// 20150912 AB was set before beta3
-	 stdata.FgBg        	= SSF_FGBG_BACK;					// 20150912 AB not set before beta3
+	 stdata.Related     	= SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
+																									// 20140216 AB SSF_RELATED_CHILD for dhclient leads to unkillable dhclient window sometimes
+//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;		
+	 stdata.FgBg        	= SSF_FGBG_BACK;					
    stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS; 
    stdata.InitXPos      = (USHORT) 8;				 			// 20150222 AB ToDo: let user define initial position
    stdata.InitYPos      = (USHORT) 48;
