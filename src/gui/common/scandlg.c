@@ -338,6 +338,9 @@ static BOOL _refreshContainer( HWND hwnd, HFILE hfileDriver, ULONG ulCnrId)
          PSCANPRFITEM   pspi;
 
          ULONG          ulProfileListLen;
+				 
+				 SHORT					ScrollPosition;
+				 HWND						hwndVertScroll;
 
 do
    {
@@ -353,7 +356,12 @@ do
       strcpy( szMacAddressLastSelected, psrec->szMacAddress);
       }
 
-   // remove all items
+   // 20150919 AB ticket #28 get scroll position
+	 hwndVertScroll = WinWindowFromID(hwndCnr,CID_VSCROLL); 
+	 // save old vertical scroll position
+	 ScrollPosition = SHORT1FROMMR(WinSendMsg(hwndVertScroll,SBM_QUERYPOS,MPVOID,MPVOID));
+
+	 // remove all items
    WinSendDlgItemMsg( hwnd, ulCnrId, CM_REMOVERECORD, 0, MPFROM2SHORT( 0, CMA_FREE));
 
    // determine number of items
@@ -512,6 +520,12 @@ do
                     MPFROMP( &recinsert)))
       break;
 
+	 // 20150919 AB ticket #28 restore old vertical scroll position
+	 WinSendDlgItemMsg( hwnd, ulCnrId,
+                         CM_SCROLLWINDOW,
+                         MPFROMSHORT( CMA_VERTICAL ),
+                         MPFROMSHORT( ScrollPosition ));
+
    // select item selected before
    if ((fResetSelection) && (psrecSelected))
       WinSendDlgItemMsg( hwnd, ulCnrId,
@@ -519,7 +533,7 @@ do
                          MPFROMP( psrecSelected),
                          MPFROM2SHORT( TRUE, CRA_SELECTED));
 
-   } while (FALSE);
+	 } while (FALSE);
 
 // cleanup
 if (psil) free( psil);
@@ -1153,13 +1167,12 @@ switch (msg)
                }
             }
             break; // case IDCBX_NETSELECT:
-
          }
       break; // case WM_CONTROL:
 
    // -------------------------
 
-   case WM_TIMER:
+	 case WM_TIMER:
       switch (LONGFROMMP( mp1))
          {
          case REFRESHTIMER_ID:
