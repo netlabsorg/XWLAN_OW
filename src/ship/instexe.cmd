@@ -206,6 +206,8 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
 
  ExeDir    = CallDir'\XCENTER';
  ExeName   = ExeDir'\WLANSTAT.EXE';
+ ReadMeDir = CallDir;
+ ReadMeName = CallDir'\readme.txt';
  HlpDir    = CallDir'\XCENTER\XWLAN';
  BitmapDir = HlpDir'\Bitmap';
 
@@ -235,6 +237,7 @@ InstallExec: PROCEDURE EXPOSE (GlobalVars)
     rcx = SysCreateObject( 'WPFolder', AppName, '<WP_DESKTOP>', 'CCVIEW=NO;STATUSBAR=NO;ICONVIEWPOS=15 40 40 20;OBJECTID=<WLAN_FOLDER>;', 'U');
     rcx = SysCreateObject( 'WPProgram', AppName, '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME='ExeName';STARTUPDIR='ExeDir';OBJECTID=<WLAN_EXEC>;', 'U');
     rcx = SysCreateObject( 'WPProgram', AppName 'Help', '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME=VIEW.EXE;PARAMETERS='InfFile DefPanel';OBJECTID=<WLAN_HELP>;', 'U');
+    rcx = SysCreateObject( 'WPProgram', AppName 'ReadMe', '<WLAN_FOLDER>', 'PROGTYPE=PM;EXENAME=E.EXE;PARAMETERS='ReadMeName';STARTUPDIR='ReadMeDir';OBJECTID=<WLAN_README>;', 'U');
 
     rcx = SysFileTree( BitmapDir'\*', 'Folder.', 'DO');
     IF ((rcx = 0) & (Folder.0 > 0)) THEN
