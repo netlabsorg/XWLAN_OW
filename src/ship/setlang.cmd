@@ -98,10 +98,9 @@
     IF (CurrentLanguage == 'ERROR:') THEN
        CurrentLanguage = '*';
 
-    SELECT
-       WHEN (STRIP( Parm) = '/?') THEN
-       DO
-          SAY;
+/*       WHEN (STRIP( Parm) = '/?') THEN        // 20160123 AB changed to show always help, quick hack for ticket #31
+       DO 
+          SAY;  */
           SAY 'Set language for Wireless LAN Monitor';
           SAY;
           SAY 'Syntax: setlang [*|xxx]'
@@ -111,9 +110,10 @@
           SAY '   xxx - specifies language identifier';
           SAY '         valid identifiers are:' LanguageList;
           SAY;
-          LEAVE;
-       END
-
+/*          LEAVE;
+       END*/
+       
+    SELECT
        WHEN (Language = '') THEN
        DO
           IF (CurrentLanguage == '*') THEN
