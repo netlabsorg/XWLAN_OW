@@ -718,7 +718,7 @@ APIRET WpaCliReassociate( VOID)
          APIRET         rc = NO_ERROR;
 
          HWPA           hwpa = NULLHANDLE;
-         CHAR           szReply[128];
+         CHAR           szReply[128] = "";;
 				 
 	TRC_FUNCENTER;
 
@@ -873,7 +873,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    DosCreatePipe(&hpR, &hpW, PIPESIZE);      /* Creates pipe                      */
    DosDupHandle(hpW, &hfNew);                /* Duplicates standard output handle */
 
-   rc = DosExecPgm(szFailName,
+   rc = DosExecPgm(szFailName,							 // 20170809 can only start apps of the same type, otherwise use DosStartSession
               sizeof(szFailName),            /* Starts child process      */
               EXEC_SYNC,
               uchArgString,
