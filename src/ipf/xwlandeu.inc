@@ -63,7 +63,7 @@ Die folgenden Voraussetzungen gelten fÅr die aktuelle Version des [=TITLE]:
 - installiertes *XWorkplace* oder *EWorkplace* (in *eComStation* V1.1 oder hîher
   enthaltene OEM-Version) fÅr das xwlan widget
 - ISC DHCP client (dhclient.exe) in einem Verzeichnis welches im PATH enthalten ist. Installieren sie diesen mit
-  "yum install dhclient" (http://rp.netlabs.org/release/00/i386/i386/dhclient-3.1-2.oc00.i386.rpm.
+  "yum install dhclient" (http://rp.netlabs.org/release/00/ix86/ix86/dhclient-3.1-2.oc00.ix86.rpm.
   Mîglicherweise funktioniert auch http://download.smedley.info/Dhcp-client-preview2.zip. Dieses Paket wurde jedoch nicht getestet)
 
 Die folgenden Voraussetzungen gelten fÅr die Benutzung der
@@ -2093,6 +2093,19 @@ mit diesem Namen existierende Datei Åberschrieben wird.
 .. ################
 
 .. ----------------------------------------
+.3 Version 3.13
+.. ----------------------------------------
+.an IDPNL_REVISION_313
+.
+_*New:*_
+.ul
+
+_*Fixed:*_
+.ul
+- Ticket ##46, ##37, ##34
+- Ticket ##31
+
+.. ----------------------------------------
 .3 Version 3.12
 .. ----------------------------------------
 .an IDPNL_REVISION_312
@@ -2100,7 +2113,7 @@ mit diesem Namen existierende Datei Åberschrieben wird.
 _*Neu:*_
 .ul
 - "Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3" dhcp client wird
-  verwendet anstatt des OS/2 dhcp DÑmons (yum install dhclient.i386)
+  verwendet anstatt des OS/2 dhcp DÑmons (yum install dhclient)
 - Getestet mit WPA supplicant v2.0 und v2.2 (wpa__supplicant v2.2 (eCS-v1) inkludiert)
 - Test auf installierte dhclient.exe und wpa__supplicant.exe Version und Anzeige dieser auf den entsprechenden
   Seiten des Eigenschaften Dialogs

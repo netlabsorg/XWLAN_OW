@@ -9,8 +9,10 @@
 @REM 20140616 AB, initial
 @REM 20140623 AB, added wpa_supplicant
 @REM 20140927 AB, copy only wpa_supplicant.exe not complete package and add deb.cmd
-@REM 20150223 AB, cleanup some unnecessary files and added clean option, without 'clean' 
+@REM 20150223 AB, cleanup some unnecessary files and added clean option, without 'clean'
 @REM              only changed files are updated
+@REM 20171208 AB, added uload .txt file
+@REM
 @REM
 
 @IF %1 == clean del /SQYX ..\xwlan_ship\*
@@ -40,10 +42,11 @@
 
 @copy /U .\bin\deb.cmd                                  ..\xwlan_ship\xcenter\.
 
+@copy /U .\src\upload\xwlan313.txt                      ..\xwlan_ship\.
 
 @cd ..\xwlan_ship
 @REM perfect solution would extract version from config.in but...
-@zip -r xwlan312.zip *
+@zip -r xwlan313.zip *
 
 @cd ..\trunk
 

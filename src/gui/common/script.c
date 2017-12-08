@@ -672,7 +672,7 @@ do
    // assemble parms
    sprintf( szParms, "%s%c /c %s%c", pszExeName, 0, pszScriptFile, 0);
 
-   rc = DosExecPgm(  0L, chNullByte,
+   rc = DosExecPgm(  0L, chNullByte,        // 20170809 can only start apps of the same type, otherwise use DosStartSession
                     EXEC_SYNC, szParms,
                     pszEnv, &resc,
                     pszExeName);

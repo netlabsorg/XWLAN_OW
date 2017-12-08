@@ -466,11 +466,11 @@ of the DHCP client:
 .an IDT_IDCHB_DHIFOVERRIDE
 - [=IDT_IDCHB_DHIFOVERRIDE]
 = select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
-  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed.	This option can work around this bug.
+  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed. This option can work around this bug.
 .an IDT_IDTXT_DHIFOVERRIDENR
 - [=IDT_IDTXT_DHIFOVERRIDENR]
 = select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
-  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed.	This option can work around this bug.
+  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed. This option can work around this bug.
 
 
 .. ----------------------------------------
@@ -2089,6 +2089,19 @@ attribute. Then a backup copy is stored under the name of
 .. ################
 
 .. ----------------------------------------
+.3 Version 3.13
+.. ----------------------------------------
+.an IDPNL_REVISION_313
+.
+_*New:*_
+.ul
+
+_*Fixed:*_
+.ul
+- Ticket ##46, ##37, ##34
+- Ticket ##31
+
+.. ----------------------------------------
 .3 Version 3.12
 .. ----------------------------------------
 .an IDPNL_REVISION_312
@@ -2096,7 +2109,7 @@ attribute. Then a backup copy is stored under the name of
 _*New:*_
 .ul
 - Now uses 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3' dhcp client
-  instead OS/2 dhcp daemon (yum install dhclient.i386)
+  instead OS/2 dhcp daemon (yum install dhclient)
 - Tested with WPA supplicant v2.0 and v2.2 (wpa__supplicant v2.2 (eCS-v1) included)
 - Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
   corresponding pages in the settings dialog
@@ -2120,7 +2133,7 @@ _*Fixed:*_
 - Locked files are automatically unlocked during installation
 - Logging setting for dhclient not saved (##14)
 - Various dialogs are made bigger to prevent text cropping with systems using big default fonts
-- wpa__supplicant starts now in wider window 
+- wpa__supplicant starts now in wider window
 
 .. ----------------------------------------
 .3 Version 3.11 (limited user group)

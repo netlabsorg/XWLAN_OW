@@ -23,13 +23,13 @@
 
 # --- version information
 VERSION_MAJOR=3
-VERSION_MINOR=12
-VERSIONLIT=v3.12
+VERSION_MINOR=13
+VERSIONLIT=v3.13
 #REVISION=beta3 <-- used with beta versions, leave blank for GA releases
 REVISION=
-BUILD=006
+BUILD=007
 PATCH=0
-YEARS=2003-2015
+YEARS=2003-2017
 
 # --- other program related definitions
 FILESTEM=xwlan

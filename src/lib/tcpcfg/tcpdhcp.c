@@ -146,6 +146,7 @@ static APIRET _execute( ULONG ulSessionType, ULONG ulProgType, PVOID pEnvironmen
          APIRET         rc = NO_ERROR;
          CHAR           szOrgCommand[ 2 * _MAX_PATH];
          CHAR           szCommand[ 2 * _MAX_PATH];
+         PID            pid;
 
 do
    {
@@ -192,8 +193,9 @@ do
          {
                   STARTDATA      stdata;
                   ULONG          ulSession;
-                  PID            pid;
+                  char           PgmTitle[ 2 * _MAX_PATH];
 
+            sprintf( PgmTitle, "%s", szOrgCommand);
             sprintf( szCommand, "/C %s", szOrgCommand);
 
             memset( &stdata, 0, sizeof( stdata));
@@ -201,8 +203,11 @@ do
             stdata.Related     = SSF_RELATED_INDEPENDENT;   // 20140216 AB this was SSF_RELATED_CHILD, should fix unkillable dhclient window (hope so)
             stdata.FgBg        = SSF_FGBG_BACK;
             stdata.PgmInputs   = szCommand;
-            stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+//            stdata.PgmControl  = SSF_CONTROL_INVISIBLE;
+            stdata.PgmControl  = SSF_CONTROL_INVISIBLE || SSF_CONTROL_MAXIMIZE;
             stdata.Environment = pEnvironment;
+            stdata.PgmTitle   = PgmTitle;
+            stdata.PgmName    = "cmd.exe";
             switch (ulProgType)
                {
                default:
@@ -228,7 +233,7 @@ do
 
    // provide message
    TcpDebugMsg( "%s %s\n", szCommand, (ulProgType == EXECUTE_PMTYPE_VIO) ? "VIO" : "not VIO");
-   TcpDebugMsg( "%3u%c %s\n", rc,
+   TcpDebugMsg( "rc=%3u, pid=%d;%c %s\n", rc, pid,
                 (ulSessionType == EXECUTE_SESSION_SEPARATE) ? '.' : ':',
                 szOrgCommand);
 
@@ -758,7 +763,10 @@ do
    else
       {
       sprintf (pChar, "DHCLIENT_LOGFILE=%s", "none");
+//      _executeCommandSession( EXECUTE_PMTYPE_VIO, cEnvBuf, "wait_cli 2 & mode 85,95 & %s lan%u", "dhclient.exe", ulInterface);
+//      DosSleep( 500);
       _executeCommandSession( EXECUTE_PMTYPE_VIO, cEnvBuf, "mode 85,95 & %s lan%u", "dhclient.exe", ulInterface);
+      //_executeCommandSession( EXECUTE_PMTYPE_VIO, cEnvBuf, "%s lan%u", "dhclient.exe", ulInterface);
       }
 
    fResult = TRUE;

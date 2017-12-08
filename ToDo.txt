@@ -8,8 +8,8 @@ DONE - mention change in instwgt.cmd to unlock files
 
 - FWIW, the troubleshooting readme should include a sample command line.
 
-- Perhaps the error message on the WPA supplicant notebook page
-> should report the path(s) that were checked.
+DONE - Perhaps the error message on the WPA supplicant notebook page
+      > should report the path(s) that were checked.
 
 DONE - Mention deb.cmd to enable logging and bundle it to ship
 

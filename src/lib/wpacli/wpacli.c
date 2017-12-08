@@ -158,12 +158,13 @@ do
                (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
-   if (pwcd->szCookie[ 0])
-      {
-      sprintf( szCommand, "%s %s", pwcd->szCookie, pszCommand);
-      pszCommand = szCommand;
-      }
-
+   if (pwcd)    // 20171208 AB trap on startup while reassociate and non valid profile #46, #37
+     {
+     if (pwcd->szCookie[ 0])
+        {
+        sprintf( szCommand, "%s %s", pwcd->szCookie, pszCommand);
+        pszCommand = szCommand;
+        }
    // send command
    lResult = send( pwcd->usSocket, pszCommand, strlen( pszCommand), 0);
    if (lResult < 0)
@@ -173,41 +174,47 @@ do
       break;
       }
 
-   // watch out for reply connection
-   for (;;)
-      {
-      FD_ZERO( &rfds);
-      FD_SET( pwcd->usSocket, &rfds);
-      lResult = select( pwcd->usSocket + 1, &rfds, NULL, NULL, &tv);
-      if (FD_ISSET( pwcd->usSocket, &rfds))
-         {
-         // receive reply
-         lResult = recv( pwcd->usSocket, pszBuffer, ulBuflen, 0);
-
-         // exit on error
-         if (lResult < 0)
-            {
-            DPRINTF_TCPTIP(( "XWLAN.WPACLI: recv failed (%u)\n", __LINE__));
-            rc = ERROR_READ_FAULT;
-            break;
-            }
-         // ignore other output of wpa_supplicant
-         // and read next reply
-         if ((lResult > 0) && *pszBuffer == '<')
-            continue;
-
-         // received reply for our request
-         p = pszBuffer +  strlen( pszBuffer) - 1;
-         while ((p > pszBuffer) && (*p <= ' '))
-            {
-            *p = 0;
-            p--;
-            }
-
-         break;
-         }
-
-      } // for (;;)
+     // watch out for reply connection
+     for (;;)
+        {
+        FD_ZERO( &rfds);
+        FD_SET( pwcd->usSocket, &rfds);
+        lResult = select( pwcd->usSocket + 1, &rfds, NULL, NULL, &tv);
+        if (FD_ISSET( pwcd->usSocket, &rfds))
+           {
+           // receive reply
+           lResult = recv( pwcd->usSocket, pszBuffer, ulBuflen, 0);
+  
+           // exit on error
+           if (lResult < 0)
+              {
+              DPRINTF_TCPTIP(( "XWLAN.WPACLI: recv failed (%u)\n", __LINE__));
+              rc = ERROR_READ_FAULT;
+              break;
+              }
+           // ignore other output of wpa_supplicant
+           // and read next reply
+           if ((lResult > 0) && *pszBuffer == '<')
+              continue;
+  
+           // received reply for our request
+           p = pszBuffer +  strlen( pszBuffer) - 1;
+           while ((p > pszBuffer) && (*p <= ' '))
+              {
+              *p = 0;
+              p--;
+              }
+  
+           break;
+           }
+  
+        } // for (;;)
+  
+     }
+   else
+    {
+    rc = ERROR_READ_FAULT;
+    }
 
    // show reply
    TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s\n",
@@ -387,31 +394,31 @@ do
       break;
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
 #ifdef DEBUG
-	 strcpy( buffer, "/C mode 100,75 & ");				// 20150222 AB ToDo: let user define initial size
+   strcpy( buffer, "/C mode 100,75 & ");        // 20150222 AB ToDo: let user define initial size
 #else
-	 strcpy( buffer, "/C mode 100,25 & ");
+   strcpy( buffer, "/C mode 100,25 & ");
 #endif
-	 strcat( buffer, szExecutable);
-	 strcat( buffer, pszParms);
+   strcat( buffer, szExecutable);
+   strcat( buffer, pszParms);
    strcat( buffer, " ");
-	 
+  
    // prepare STARTDATA
    // - set the position so that the window is always completely
    //   visible, as long as it is not larger than the screen
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
-	 stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = pszTitle;					
-   stdata.PgmName       = 0; //szExecutable;			// 20150919 PgmName = 0 to start new session 
+   stdata.Length        = sizeof( stdata);
+   stdata.PgmTitle      = pszTitle;         
+   stdata.PgmName       = 0; //szExecutable;      // 20150919 PgmName = 0 to start new session
    stdata.PgmInputs     = buffer;
-	 stdata.Related     	= SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
-																									// 20140216 AB SSF_RELATED_CHILD for dhclient leads to unkillable dhclient window sometimes
-//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;		
-	 stdata.FgBg        	= SSF_FGBG_BACK;					
-   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS; 
-   stdata.InitXPos      = (USHORT) 8;				 			// 20150222 AB ToDo: let user define initial position
+   stdata.Related       = SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
+                                                  // 20140216 AB SSF_RELATED_CHILD for dhclient leads to unkillable dhclient window sometimes
+//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;   
+   stdata.FgBg          = SSF_FGBG_BACK;          
+   stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
+   stdata.InitXPos      = (USHORT) 8;             // 20150222 AB ToDo: let user define initial position
    stdata.InitYPos      = (USHORT) 48;
-	 stdata.SessionType		= SSF_TYPE_DEFAULT;
+   stdata.SessionType   = SSF_TYPE_DEFAULT;
    stdata.InitXSize     = (USHORT) (WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN) - 48);
    stdata.InitYSize     = (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN) -
                           (USHORT) WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR) -
@@ -421,9 +428,9 @@ do
 
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
-	 
-	 DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
-	 DPRINTF_TCPTIP(("%s\n", buffer));
+  
+   DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
+   DPRINTF_TCPTIP(("%s\n", buffer));
    DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d, ppid=0x%04X\n", __FILE__, __LINE__, rc, ppid));
 
    // session may be started in background with no problems
@@ -512,9 +519,9 @@ do
    // give up some time
    DosSleep( 500);
 
-	 // make window bigger
-	 
-	 
+   // make window bigger
+  
+  
    pidWpaSuplicant = _getSupplicantPid();
    TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n",
                rc, pidWpaSuplicant, szParms);
@@ -719,25 +726,27 @@ APIRET WpaCliReassociate( VOID)
 
          HWPA           hwpa = NULLHANDLE;
          CHAR           szReply[128] = "";;
-				 
-	TRC_FUNCENTER;
+        
+  TRC_FUNCENTER;
 
-	// open connection
-	rc = _openConnection( &hwpa);
-	if (rc != NO_ERROR)
-		{
-		TrcMsgLine( TRC_MSGTYPE, "_openConnection != NO_ERROR");
-		}
+   if ((pidWpaSuplicant) || (_isSupplicantActive( pidWpaSuplicant)))
+    {
+    // open connection
+    rc = _openConnection( &hwpa);
+    if (rc == NO_ERROR)
+      {
+      TrcMsgLine( TRC_MSGTYPE, "_openConnection != NO_ERROR");
+      // reassociate
+      rc = _executeCommand( hwpa, "REASSOCIATE", szReply, sizeof( szReply), FALSE);
+      TrcMsgLine( TRC_MSGTYPE, "REASSOCIATE returned '%s'", szReply);
+    
+      // cleanup
+      if (hwpa) _closeConnection( hwpa);
+      }
+    }
 
-	// reassociate 
-	rc = _executeCommand( hwpa, "REASSOCIATE", szReply, sizeof( szReply), FALSE);
-	TrcMsgLine( TRC_MSGTYPE, "REASSOCIATE returned '%s'", szReply);
-
-	// cleanup
-	if (hwpa) _closeConnection( hwpa);
-
-	TRC_FUNCEXITRC;
-	return rc;
+  TRC_FUNCEXITRC;
+  return rc;
 }
 
 // --------------------------------------------------------------------------
@@ -805,12 +814,12 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    CHAR szPath[2 * _MAX_PATH];
    CHAR szBuffer[_MAX_PATH];
 
-	 // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
+   // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
    //       the hard coded path there is currently "*.dim;xwlan\\*.dim", use this path here too
    //       unfortunately wlanstat.exe and xwlan.dll use different dirs to start .dim module and so different
    //       dirs where to look for wpa_supplicant.exe. First check where's the dim modules
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szPath, sizeof( szPath));  // get current base dir
-	 strcpy(pszPath, szPath);		
+   strcpy(pszPath, szPath);   
    strcpy( szExecutable, szPath);
    strcat( szExecutable, "\\*.dim" );
    if (WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
@@ -832,7 +841,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
       if (!WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
          { // .dim not in sub-dir too, return as it does not make sense to search for wpa_supplicant anyway
          TrcMsgLine( TRC_MSGTYPE, "no .dim(s) found '%s'", szExecutable);
-				 strcpy(pszBuffer, "no *.dim found");		// put back no .dim found meassage
+         strcpy(pszBuffer, "no *.dim found");   // put back no .dim found meassage
          return ERROR_FILE_NOT_FOUND;
          }
       // .dim(s) found in sub-dir .\xwlan, now search for wpa_supplicant.exe
@@ -841,7 +850,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
       if ( !WtkFileExists(szExecutable)   )
          {  // no wpa_supplicant, giving up
          TrcMsgLine( TRC_MSGTYPE, "not found '%s'", szExecutable);
-				 strcpy(pszBuffer, szPath);		// put back searched path
+         strcpy(pszBuffer, szPath);   // put back searched path
          return ERROR_FILE_NOT_FOUND;
          }
       }
@@ -873,7 +882,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    DosCreatePipe(&hpR, &hpW, PIPESIZE);      /* Creates pipe                      */
    DosDupHandle(hpW, &hfNew);                /* Duplicates standard output handle */
 
-   rc = DosExecPgm(szFailName,							 // 20170809 can only start apps of the same type, otherwise use DosStartSession
+   rc = DosExecPgm(szFailName,               // 20170809 can only start apps of the same type, otherwise use DosStartSession
               sizeof(szFailName),            /* Starts child process      */
               EXEC_SYNC,
               uchArgString,
@@ -886,7 +895,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    DosDupHandle(hfSave, &hfNew);             /* Brings stdout back                */
 
    // Read from the pipe and write first line to buffer
-	 p1 = pszBuffer;
+   p1 = pszBuffer;
    i = 0;
    if (!rc)
       {
@@ -906,7 +915,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
          } while ( ulRead );
       }
 
-	 return rc;
+   return rc;
    }
 
 
