@@ -13,6 +13,7 @@
  *      NEW   - sets new version info with new full version string
  *              specified (valid version info must be
  *              already present for that!)
+ *      NEWQ  - same as NEW but suppress output message
  *
  *    Release tag must follow the following syntax:
  *      VENDORID - upper case character of vendor name
@@ -91,8 +92,9 @@
  /* dafault values */
  GlobalVars = GlobalVars '';
  rc = ERROR.NO_ERROR;
+ Quiet = 0;
 
- ValidActions = 'CHECK SET NEW';
+ ValidActions = 'CHECK SET NEW NEWQ';
 
 
  DO 1
@@ -131,6 +133,10 @@
           Action = 'C';
        ELSE IF (POS( Action, 'SET')) THEN
           Action = 'S';
+       ELSE IF (POS( Action, 'NEWQ')) THEN DO
+          Action = 'N';
+          Quiet = 1;
+          END
        ELSE IF (POS( Action, 'NEW')) THEN
           Action = 'N';
        ELSE
@@ -155,7 +161,7 @@
 
     IF (File.0 = 0) THEN
     DO
-       SAY 'error: no modiule definition files found.';
+       SAY 'error: no module definition files found.';
        rc = ERROR.FILE_NOT_FOUND;
        LEAVE;
     END;
@@ -265,7 +271,7 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
           DO
              IF (fSetInfo) THEN
              DO
-                SAY '*** changed ***';
+                IF (Quiet = 0) THEN SAY '*** changed ***';
                 ThisLine = DescStartLine''QuoteStart''BldLevelStartTag''VersionInfo''BldLevelEndTag''DescLiteral''QuoteEnd;
                 IF (Action = 'N') THEN DO
                   ThisLine = DescStartLine''QuoteStart''VersionInfo''QuoteEnd;
@@ -274,7 +280,7 @@ ProcessDefFile: PROCEDURE EXPOSE (GlobalVars)
                 fDescriptionChanged = TRUE;
              END;
              ELSE
-                SAY '*** mismatch ***';
+                IF (Quiet = 0) THEN SAY '*** mismatch ***';
           END;
 
 
