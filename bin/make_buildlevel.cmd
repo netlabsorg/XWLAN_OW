@@ -5,9 +5,9 @@
     Version/revision/.../years are taken from config.in. YEARS is the last entry
     from config.in which will be processed. Rest of the file after YEARS is not used
     for buildlevel.
-    
+
     This script uses checkdef.cmd to set description string in .def file.
-    
+
     ARG(1) is directory for config.in
     ARG(2) when set 1 or 2 outputs additional messages usefull for debuging this script
 
@@ -83,11 +83,11 @@ DO WHILE lines(file) > 0
         /* do not process rest of the file */
         LEAVE
     END
-END 
+END
 
 /* Append years to description string */
-Description = Description' 'ver_years 
- 
+Description = Description' 'ver_years
+
 IF WORDLENGTH(ver_rev, 1) > 0 THEN ver_min = ver_min'.'ver_rev
 IF fTrace > 0 THEN SAY 'Version='ver_maj'.'ver_min
 
@@ -111,7 +111,7 @@ IF fTrace > 1 THEN SAY 'datetime='datetime
 
 /* compose Feature string (:ASD:EN:US:4b:U:8101) */
 Feature=':'ASD':'Language':'Country':'ver_build':'CPU':'FixPack
-IF fTrace > 1 THEN  SAY 'Feature='Feature 
+IF fTrace > 1 THEN  SAY 'Feature='Feature
 
 /* build time stamp und build machine string */
 /* date/time have to be 26 chars (leading ' ' required) */
@@ -135,4 +135,4 @@ FullString = "@#"VendorName':'ver_maj'.'ver_min'#@##1## 'datimmach''Feature'@@  
 IF fTrace > 1 THEN SAY FullString
 
 param = value('REXXParms', FullString,'OS2ENVIRONMENT')
-'@call checkdef.cmd REXXParms new '
+'@call checkdef.cmd REXXParms newq >NUL'
