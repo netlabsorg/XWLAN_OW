@@ -26,6 +26,9 @@
 #define INCL_WIN
 #include <os2.h>
 
+#define INCL_LOADEXCEPTQ                // needed for exceptq.h
+#include "exceptq.h"
+
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +52,7 @@
 
 INT main( INT argc, CHAR *argv[])
 {
+         EXCEPTIONREGISTRATIONRECORD exRegRec;
          APIRET         rc = NO_ERROR;
          ULONG          i;
 
@@ -60,6 +64,9 @@ INT main( INT argc, CHAR *argv[])
          HEV            hevExeActiveSem = NULLHANDLE;
 
 static   PSZ            pszParmReset = "/RESET";
+
+LoadExceptq(&exRegRec, "I", "wlanstat build: "__DATE__" "__TIME__);
+//strcpy( pszDriverName, "test exceptq"); // trap the application for testing exceptq
 
 do
    {
@@ -110,6 +117,7 @@ WLanDriverTerminate();
 if (hmq) WinDestroyMsgQueue( hmq);
 if (hab) WinTerminate( hab);
 if (hevExeActiveSem) DosCloseEventSem( hevExeActiveSem);
+UninstallExceptq(&exRegRec);
 return rc;
 }
 
