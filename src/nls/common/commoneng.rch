@@ -323,7 +323,7 @@
 
 #define IDT_IDSTR_PROMPTDELETE              "Delete the profile '%s' ?"
 #define IDT_IDSTR_PROMPTOVERWRITE           "The file '%s' already exists. May it be overwritten ?"
-#define IDT_IDSTR_PROMPTERROREXPORT         "Error on export of the profile '%s' into te file '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Error on export of the profile '%s' into the file '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTERRORIMPORT         "Error on import of the profile from the file '%s' (rc=%u/0x%04x)"
 #define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Directory '%s' does not contain any status image file(s)!"
 #define IDT_IDSTR_UNNAMEDPROFILE            "Unnamed profile"
@@ -363,7 +363,7 @@
 #define IDT_IDSTR_CONFIGTYPE_MANUALLY       "Configure manually"
 
 #define IDT_IDSTR_RADIOPROFILE              "Preserve setting from last shutdown"
-#define IDT_IDSTR_RADIOON                   "Activate radion on startup"
+#define IDT_IDSTR_RADIOON                   "Activate radio on startup"
 #define IDT_IDSTR_RADIOOFF                  "Deactivate radio on startup"
 
 #define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Switch to next profile or start connection scan"
