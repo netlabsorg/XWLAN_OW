@@ -1,0 +1,83 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: copyright.esp
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2018
+..
+.. 20180103 AB	initial
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. copyright V10.00 20.06.2004
+
+.. ----------------------------------------
+.2 Copyright & Co.
+.. ----------------------------------------
+.an IDPNL_LEGAL
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 Copyright
+.. ----------------------------------------
+.an IDPNL_LEGAL_COPYRIGHT
+.
+[=TITLE]
+.
+was written by [=AUTHOR], [=YEAR]
+.
+All rights reserved.
+
+You are welcome to send your comments/suggestions as well as support requests to the project team.
+
+It can be contacted via email, a news group or via a web page. For more information on how to 
+use these facilities, please visit the project homepage
+as
+.sl compact
+- [http://wlan.netlabs.org]
+
+.. ----------------------------------------
+.3 freeware license
+.. ----------------------------------------
+.an IDPNL_LEGAL_LICENSE
+.
+This software package is freeware.
+
+You are allowed to freely use and distribute the program as long as
+.ul compact
+- the program or its components are not sold as a part of another program package
+- no fee is charged for the program other than for cost of media
+- the complete package is distributed unmodified
+
+.. ----------------------------------------
+.3 Disclaimer
+.. ----------------------------------------
+.an IDPNL_LEGAL_DISCLAIMER
+.
+.at hilite
+Since this program is free, it is supplied with no warranty, either expressed
+or implied.
+
+I disclaim all warranties for any damages, including, but not limited to,
+incidental or consequential damage caused directly or indirectly by this
+software.
+
+All software is supplied AS IS. You may use the program package only at your own risk.
+
+This program must not be used in states that do not allow the above limitation of liability.
+.at
+

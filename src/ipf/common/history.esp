@@ -1,0 +1,42 @@
+.. ***************************** Module Header *******************************
+..
+.. Module Name: history.esp
+..
+.. Wireless LAN Monitor help source include file
+.. Requires HyperText/2 package to compile
+..
+.. Copyright (c) WLan Project 2018
+..
+.. 20180103 AB	initial
+..
+.. ===========================================================================
+..
+.. This file is part of the WLan Project and is free software.  You can
+.. redistribute it and/or modify it under the terms of the GNU General
+.. Public License as published by the Free Software Foundation, in version 2
+.. as it comes in the "COPYING" file of the WLan Project CVS tree.
+.. This program is distributed in the hope that it will be useful, but WITHOUT
+.. ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+.. FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.. for more details.
+..
+.. ***************************************************************************
+.. history V1.01 21.10.2003
+
+.. ----------------------------------------
+.2 Revision history
+.. ----------------------------------------
+.an IDPNL_REVISION_HISTORY
+.
+[=TOPICS]
+.su V30 u
+
+.. ----------------------------------------
+.3 file__id.diz
+.. ----------------------------------------
+.an IDPNL_REVISION_FILEID
+.
+.fo off
+.textinclude file_id.diz
+.fo on
+

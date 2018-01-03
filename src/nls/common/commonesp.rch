@@ -1,0 +1,477 @@
+/****************************** Module Header *******************************
+*
+* Module Name: commonesp.rch
+*
+* Wireless LAN Monitor National Language Support Header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: commonesp.rch,v 1.80 2018-01-01 21:14:57 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+*****************************************************************************/
+
+#ifndef COMMONESP_RCH
+#define COMMONESP_RCH
+
+// define how to make controls larger
+
+#define EXTRAWIDTH_PROPNOTEBOOK        0
+#define EXTRAWIDTH_SELECTPRF           0
+#define EXTRAWIDTH_PRFNOTEBOOK         0
+#define EXTRAWIDTH_PBSCONFIGMORETCPIP  0
+#define EXTRAWIDTH_PBSLOADSET          0
+#define EXTRAWIDTH_PBSEDITSCRIPT       0
+#define EXTRAWIDTH_PBSVIEWLOG          0
+
+// define line count for text boxes in welcome dialog (wlanstat.dlg)
+
+#define LINES_WELCOMETEXT1             4
+#define LINES_WELCOMETEXT2             3
+#define LINES_WELCOMETEXT3             3
+
+// define button width in subdialogs
+
+#define TCPDLG_BUTTONWIDTH 32
+
+// define dialog modifications
+
+#define MODIFY_IDDLG_CONFIGMORETCPIP 0
+
+// ---------------- dialog resource strings for buttons used by all dialogs
+
+#define IDT_IDPBS_OK                        "~Bien"
+#define IDT_IDPBS_CANCEL                    "~Cancelar"
+#define IDT_IDPBS_UNDO                      "~Deshacer"
+#define IDT_IDPBS_DEFAULT                   "~Omisi¢n"
+#define IDT_IDPBS_HELP                      "~Ayuda"
+#define IDT_IDPBS_SELECTPROFILE             "~Seleccionar"
+#define IDT_IDPBS_CLOSE                     "~Cerrar"
+#define IDT_IDPBS_CREATEPROFILE             "~Nuevo..."
+#define IDT_IDPBS_COPYPROFILE               "C~opiar..."
+#define IDT_IDPBS_EDITPROFILE               "~Editar..."
+#define IDT_IDPBS_DELETEPROFILE             "~Borrar..."
+#define IDT_IDPBS_IMPORTPROFILE             "~Importar..."
+#define IDT_IDPBS_EXPORTPROFILE             "E~xportar..."
+#define IDT_IDPBS_GENERATE                  "~Generar..."
+#define IDT_IDPBS_MOREINFO                  "~Detalles..."
+#define IDT_IDPBS_BROWSE                    "~Examinar"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~M s opciones de TCP/IP..."
+#define IDT_IDPBS_LOADSET                   "~Cargar..."
+#define IDT_IDPBS_APPLY                     "~Aplicar"
+#define IDT_IDPBS_REFRESH                   "~Renovar"
+#define IDT_IDPBS_CONNECT                   "~Conectar"
+#define IDT_IDPBS_EDITSCRIPT                "~Editar archivo por lotes"
+#define IDT_IDPBS_OPEN                      "~Abrir"
+#define IDT_IDPBS_VIEWLOG                   "~Ver registro"
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - ­Bienvenido!"
+#define IDT_IDTXT_WELCOME1                  "Bienvenido a la nueva versi¢n independiente de " __PROGNAME__ "," \
+                                            "la cual, al contrario que la versi¢n m¢dulo del XCenter, se utiliza " \
+                                            "fuera del XCenter."
+#define IDT_IDTXT_WELCOME2                  "Para hacer m s facil encontrar la ventana del programa, " \
+                                            "parpadear  hasta que se pulse sobre ella con cualquier bot¢n del rat¢n, " \
+                                            "tras cerrar este di logo."
+#define IDT_IDTXT_WELCOME3                  "Pulse el bot¢n 'Detalles' para obtener m s informaci¢n sobre " \
+                                            "la versi¢n independiente de " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Error: no pudo cargarse el perfil de conexi¢n seleccionado, " \
+                                            "por no haber soporte para la encriptaci¢n configurada " \
+                                            "para este dispositivo:"
+#define IDT_IDTXT_CONPROFILE                "Perfil de conexi¢n:"
+#define IDT_IDTXT_ENCTYPE                   "Encriptaci¢n:"
+#define IDT_IDTXT_DEVNAME                   "Dispositivo:"
+
+// ---------------- dialog resource strings for selection dialog
+
+#define IDT_IDDLG_SELECTPRF                 "Perfiles de conexi¢n"
+#define IDT_IDGRP_SELECTPRF                 "Selecci¢n de perfil"
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Propiedades"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "Dispositivo"
+#define IDT_IDGRP_DEVSELECT                 "Selecci¢n de dispositivo"
+#define IDT_IDTXT_DRVSELECT                 "Controlador de red inal mbrica"
+#define IDT_IDTXT_DEVVERSION                "Versi¢n del controlador"
+#define IDT_IDTXT_DEVCAP                    "Capacidades del controlador"
+
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Radio"
+#define IDT_IDGRP_RADIOSELECT               "Propiedades de radio"
+#define IDT_IDTXT_RADIOSTARTUP              "Activaci¢n al inicio del pograma"
+#define IDT_IDCHB_RADIOSHUTDOWN             "Desactivar al finalizar el ~programa"
+#define IDT_IDCHB_RADIOSTOP                 "Desactivar si no hay ~conexi¢n"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Periodo de espera antes de desactivar, en minutos."
+
+#define IDT_IDDLG_PROPERTIES_PAGESCAN       "Buscar conexi¢n"
+#define IDT_IDGRP_CONNECTIONSCAN            "Propiedades de la b£squeda de conexi¢n"
+#define IDT_IDCHB_SCANONSTARTUP             "buscar conexiones al inicio"
+#define IDT_IDCHB_SCANONREINSERT            "buscar conexiones al reinsertar el adaptador"
+#define IDT_IDTXT_SCANINTERVAL              "Intervalo entre cambio de perfiles, en segundos."
+#define IDT_IDTXT_SCANRETRIES               "N£mero de reintentos"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
+#define IDT_IDGRP_TCPIP                     "Propiedades de configuraci¢n TCP/IP"
+#define IDT_IDCHB_TRIGGERWAN                "Activar conexi¢n de red WAN al conectar"
+#define IDT_IDCHB_EXECSETUP                 "Ejecutar configuraci¢n LAN al desconectar"
+#define IDT_IDTXT_CONFLRESOLVE              "Resolver conflictos de rango de direcci¢n"
+#define IDT_IDCHB_GATEWAYNAME               "A¤adir nombre del enrutador a la DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Nombre del enrutador"
+#define IDT_IDCHB_SETLLAADDRESS             "Establecer direcciones LLA al desconectar"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP2     "TCP/IP"
+#define IDT_IDGRP_DHCP                      "Propiedades de configuraci¢n del cliente DHCP"
+#define IDT_IDCHB_DHCPCONFIGURE             "Configurar el cliente DHCP"
+#define IDT_IDCHB_DHCPRESETCLIENTDB         "Reiniciar base de datos antes de la solicitud"
+#define IDT_IDCHB_DHCPLOG                   "Activar registro"
+#define IDT_IDTXT_DHCPLOGFILE               "Archivo de registro"
+#define IDT_IDCHB_DHCPRESETLOG              "Reiniciar registro antes de la solicitud"
+#define IDT_IDCHB_DHCLIENTBEEP              "Alertas audibles de DHCLIENT"
+#define IDT_IDTXT_DHIFOVERRIDENR            "lan0"
+#define IDT_IDCHB_DHIFOVERRIDE              "Utilizar interfaz diferente en vez de lanX"
+#define IDT_IDTXT_DHCLIENTVERSION           "versi¢n de dhclient en el sistema"
+#define IDT_IDTXT_DHCLIENTVERSION2          "­no se encuentra dhclient.exe!"
+
+#define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "Agente WPA"
+#define IDT_IDGRP_WPASUPP                   "Propiedades del agente WPA"
+#define IDT_IDCHB_WPASHOW                   "~Mostrar agente WPA"
+#define IDT_IDTXT_WPADEBLEVEL               "Nivel de depuraci¢n"
+#define IDT_IDTXT_WPAVERSION                "versi¢n de wpa_supplicant en el sistema"
+#define IDT_IDTXT_WPAVERSION2               "­no se encuentra wpa_supplicant.exe!"
+#define IDT_IDTXT_WPAPATH                   ""
+
+#define IDT_IDTXT_NOTTESTED                 "Versi¢n no probada - "
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Archivo por lotes"
+#define IDT_IDGRP_SCRIPT                    "Propiedades de los archivos por lotes"
+#define IDT_IDCHB_ENABLESCRIPTS             "activar archivo por lotes"
+#define IDT_IDTXT_SCRIPTPATH                "V¡a de acceso a los archivos por lotes"
+#define IDT_IDCHB_WAITFORSCRIPTS            "esperar a que termine el proceso por lotes"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Rat¢n"
+#define IDT_IDGRP_MASELECT                  "Acciones del rat¢n"
+#define IDT_IDTXT_MB1DBLCLICK               "Acci¢n de doble clic del rat¢n (bot¢n 1)"
+#define IDT_IDTXT_SMB1DBLCLICK              "Acci¢n de May£s.+doble clic del rat¢n"
+#define IDT_IDTXT_CMB1DBLCLICK              "Acci¢n de Control+doble clic del rat¢n"
+#define IDT_IDTXT_AMB1DBLCLICK              "Acci¢n de Alt+doble clic del rat¢n"
+
+#define IDT_IDDLG_PROPERTIES_PAGEERROR      "Errores"
+#define IDT_IDGRP_NOTIFYSETUP               "Notificaci¢n de errores"
+#define IDT_IDCHB_BEEPPROFILEERR            "pitido de error si no se puede activar el perfil"
+#define IDT_IDCHB_BEEPCONFIGERR             "pitido de error si falla la configuraci¢n TCP/IP"
+#define IDT_IDCHB_BEEPRANGE                 "pitido de error al salir del alcance"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Mostrar"
+#define IDT_IDGRP_DISPLAYSETUP              "Informaci¢n en pantalla 1/2"
+#define IDT_IDTXT_BITMAPSIZE                "Tama¤o de los iconos de estado"
+#define IDT_IDTXT_BITMAPROTATION            "Rotaci¢n de los iconos de estado"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Mostrar"
+#define IDT_IDGRP_DISPLAYSETUP2             "Informaci¢n en pantalla 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Iconos de estado actuales:"
+
+#define IDT_IDDLG_PROPERTIES_PAGEINFO       "Informaci¢n"
+#define IDT_IDGRP_PRODINFO                  "Acerca del producto"
+#define IDT_IDTXT_WPSTKVER                  "creado con Workplace Shell Toolkit"
+#define IDT_IDTXT_DUMMY                     "dummy text"
+#define IDT_IDTXT_DUMMY2                    "dummy text2"
+
+#define IDT_IDTXT_PROGNAME                  __PROGNAME__
+#define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
+#define IDT_IDTXT_VERSION                   __VERSION__
+#define IDT_IDTXT_AUTHORS                   "por " __AUTHORS__
+#define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
+
+// ---------------- dialog resource strings for profile notebook
+
+#define IDT_IDDLG_PROFILE                   "Propiedades del perfil '%s'"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION    "Conexi¢n"
+#define IDT_IDGRP_PROFILECONNECTION         "Propiedades de conexi¢n 1/2"
+#define IDT_IDTXT_NAMECAPTION               "Nombre del perfil"
+#define IDT_IDTXT_MODECAPTION               "Conectar a"
+#define IDT_IDCBX_MODE                      "STA_MODE"
+#define IDT_IDTXT_SSIDCAPTION               "Nombre de red / System Service ID (SSID)"
+#define IDT_IDCHB_CREATEIBSS                "Crear la red si no se encuentra"
+#define IDT_IDCHB_INCLUDEINSCAN             "Incluir en la b£squeda de conexiones"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Conexi¢n"
+#define IDT_IDGRP_PROFILECONNECTION2        "Propiedades de conexi¢n 2/2"
+#define IDT_IDTXT_SELNETWORK                "Determinar tipo de red"
+
+#define IDT_IDDLG_PROFILE_PAGESECURITY      "Seguridad"
+#define IDT_IDGRP_PROFILESECURITY           "Propiedades de seguridad"
+#define IDT_IDTXT_WEPCAPTION                "Encriptaci¢n"
+#define IDT_IDTXT_TXKEYCAPTION              "Clave utilizada para la transmisi¢n"
+#define IDT_IDTXT_WPAPSK                    "Clave precompartida"
+
+#define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
+#define IDT_IDGRP_PROFILETCPIP              "Propiedades de TCP/IP"
+#define IDT_IDTXT_CONFIGTYPE                "Tipo de configuraci¢n"
+#define IDT_IDCHB_OPTIONDNS                 "solicitar opciones de DNS"
+#define IDT_IDCHB_OPTIONSTATICROUTES        "solicitar rutas est ticas"
+#define IDT_IDCHB_OPTIONHOSTNAME            "proporcionar nombre de equipo"
+#define IDT_IDTXT_DHCPNOTACTIVE             "La configuraci¢n del cliente DHCP no est  activa." \
+                                            "\015\015" \
+                                            "Active esto en las p ginas TCP/IP de las propiedades de" \
+                                            " " __PROGNAME__ ", para poder configurar m s opciones all¡."
+#define IDT_IDTXT_TCPIPADDRESS              "Direcci¢n TCP/IP"
+#define IDT_IDTXT_NETMASK                   "M scara de red (vac¡o para m scara por omisi¢n)"
+
+#define IDT_IDDLG_PROFILE_PAGEAUTOSTART     "Autoinicio"
+#define IDT_IDGRP_PROFILEAUTOSTART          "Propiedades de autoinicio"
+#define IDT_IDCHB_LAUNCHBROWSER             "Iniciar navegador al conectar"
+
+#define IDT_IDDLG_CONFIGMORETCPIP           "Opciones TCP/IP del perfil '%s'"
+#define IDT_IDTXT_GATEWAY                   "Puerta de enlace predeterminada"
+#define IDT_IDCHB_CONFIGDNS                 "Configurar Servicio de Nombres de Dominio"
+#define IDT_IDTXT_DOMAIN                    "Nombre del dominio TCP/IP"
+#define IDT_IDTXT_DNS                       "Servidor de Nombres de Dominio"
+#define IDT_IDTXT_MTU                       "Unidad M xima de Transmisi¢n (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "Valor definido por el usuario"
+
+#define IDT_IDDLG_KEYGEN                    "Generar claves WEP"
+#define IDT_IDTXT_KEYGENTYPE                "Utilizar este generador de claves"
+#define IDT_IDTXT_PASSPHRASE                "Introduzca clave"
+
+#define IDT_IDDLG_NEWPROFILE                "Crear nuevo perfil de esta conexi¢n"
+#define IDT_IDTXT_NEWPRFNAME                "Introduzca el nombre del nuevo perfil de conexi¢n"
+
+#define IDT_IDDLG_SCANHOTSPOT               "Buscar puntos de conexi¢n"
+#define IDT_IDTXT_NETSELECT                 "Seleccione tipo de acceso a la red:"
+
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Selecci¢n del perfil"
+#define IDT_IDTXT_SELPROFILE                "Seleccione el perfil para esta red:"
+
+// ---------------- dialog resource strings for status bitmap dialog
+
+#define IDT_IDDLG_STATUSBMP                 "Iconos de estado"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "Nuevos iconos de estado:"
+
+// ---------------- menu strings
+
+#define IDT_IDMEN_PROPERTIES                "~Propiedades"
+#define IDT_IDMEN_ENABLERADIO               "Activar ~radio"
+#define IDT_IDMEN_SCANCONNECTION            "~Buscar conexiones"
+
+#define IDT_IDMEN_HOTSPOT                   "~Puntos de acceso"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Conectar inmediatamente"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Iniciar navegador est ndar"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~Crear perfil de conexi¢n..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "~Buscar puntos..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Iniciar navegador"
+
+#define IDT_IDMEN_EDITPROFILE               "A¤adir/~editar perfil..."
+#define IDT_IDMEN_SELECTPROFILE             "Se~leccionar perfil"
+
+#define IDT_IDMEN_IPCFG                     "Interfaz ~TCP/IP"
+#define IDT_IDMEN_IPCFG_CONFIG              "(re)~configurar"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~desactivar"
+#define IDT_IDMEN_IPCFG_PING                "~ping al router"
+
+#define IDT_IDMEN_WPASUPP                   "~Agente WPA"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Visible"
+#define IDT_IDMEN_WPASUPP_RECFG             "~Reconectar"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "Nivel de ~depuraci¢n"
+// keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Volcado (farragoso)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Depuraci¢n (extenso)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Informaci¢n (normal)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Advertencias (parco)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Errores (lac¢nico)"
+//
+#define IDT_IDMEN_WPASUPP_DISMISS           "~Cerrar este men£"
+
+#define IDT_IDMEN_SELECTDEVICE              "Dispositivo ~WiFi"
+
+#define IDT_IDMEN_HELP                      "~Ayuda"
+
+#define IDT_IDMEN_WINDOWCFG                 "~Ventana"
+#define IDT_IDMEN_STAYONTOP                 "Siempre en ~1er plano"
+#define IDT_IDMEN_HIDETLENTRY               "~Ocultar en la lista de ventanas"
+#define IDT_IDMEN_LARGESIZE                 "Ventana ~grande"
+
+#define IDT_IDMEN_DISPLAYCFG                "~Iconos"
+#define IDT_IDMEN_SIZEDEF                   "~Omisi¢n"
+#define IDT_IDMEN_SIZE16                    "~16 P¡xeles"
+#define IDT_IDMEN_SIZE20                    "~20 P¡xeles"
+#define IDT_IDMEN_ROTATE0                   "~0ø"
+#define IDT_IDMEN_ROTATE90                  "~90ø"
+#define IDT_IDMEN_ROTATE180                 "1~80ø"
+#define IDT_IDMEN_ROTATE270                 "2~70ø"
+
+#define IDT_IDMEN_EXIT                      "~Salir"
+
+// ---------------- other strings
+
+#define IDT_IDSTR_PROMPTDELETE              "¨Borrar el perfil ®%s¯?"
+#define IDT_IDSTR_PROMPTOVERWRITE           "El archivo ®%s¯ ya existe. ¨Sobreescribir?"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Error al exportar el perfil ®%s¯ al archivo ®%s¯ (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERRORIMPORT         "Error al importar el perfil del archivo ®%s¯ (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "­El directorio ®%s¯ no contiene icono(s) de estado!"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Perfil sin nombre"
+
+#define IDT_IDSTR_HELPTITLE                 "Ayuda"
+#define IDT_IDSTR_PAGEOFPAGES               "P gina %u de %u"
+
+#define IDT_IDSTR_IPCONFLICT                "La direcci¢n TCP/IP asignada a la interfaz del dispositivo inal mbrico " \
+                                            "entrar  en conflicto con la asignada a la interfaz lan%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "Pulse S¡ para desactivar la interfaz lan%u, No para anular la configuraci¢n " \
+                                            "de la interfaz del dispositivo inal mbrico"
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Error:\015" \
+                                            "%s configurada para el perfil de conexi¢n ®%s¯ " \
+                                            "no soportada por el dispositivo ®%s¯"
+
+#define IDT_IDSTR_STATIONMODE_BSS           "Basic/Extended Service Set (BSS/ESS)"
+#define IDT_IDSTR_STATIONMODE_ADHOC         "Propia (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<todas las redes>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 MBit 2.4 Ghz"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 MBit 5 Ghz"
+
+#define IDT_IDSTR_WEPMODE_DISABLED          "Sin seguridad (abierta)"
+#define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 bit (WEP64)"
+#define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 bit (WEP128)"
+#define IDT_IDSTR_WEPMODE_WPA_PSK           "Wi-Fi Protected Access (WPA-PSK)"
+#define IDT_IDSTR_WEPMODE_WPA2_PSK          "Wi-Fi Protected Access (WPA2-PSK)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "Por omisi¢n para Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Optimizado para DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "Definido por el usuario"
+
+#define IDT_IDSTR_CONFIGTYPE_NONE           "No configurar"
+#define IDT_IDSTR_CONFIGTYPE_DHCP           "Configurar autom ticamente usando DHCP"
+#define IDT_IDSTR_CONFIGTYPE_MANUALLY       "Configurar a mano"
+
+#define IDT_IDSTR_RADIOPROFILE              "El mismo estado que al concluir el sistema"
+#define IDT_IDSTR_RADIOON                   "Activar radio al inicio"
+#define IDT_IDSTR_RADIOOFF                  "Desactivar radio al inicio"
+
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Cambiar al siguiente perfil o iniciar b£squeda de conexiones"
+#define IDT_IDSTR_MB1DBL_NEXTPRF            "Cambiar al siguiente perfil"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Des/activar radio"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Des/activar interfaz TCP/IP"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Propiedades"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Buscar puntos de acceso"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "A¤adir/editar perfil"
+
+#define IDT_IDSTR_HOTSPOT_PRFNAME           "<Acceso p£blico>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "Valor del sistema (actualmente 16 p¡xeles)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "Valor del sistema (actualmente 20 p¡xeles)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Siempre 16 p¡xeles"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Siempre 20 p¡xeles"
+
+#define IDT_IDSTR_ROTATION_0                "0ø"
+#define IDT_IDSTR_ROTATION_90               "90ø"
+#define IDT_IDSTR_ROTATION_180              "180ø"
+#define IDT_IDSTR_ROTATION_270              "270ø"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Preguntar al usuario"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Mantener configurada la interfaz inal mbrica"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Mantener configurada la otra interfaz"
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Autom tico"
+
+#define IDT_IDSTR_DHIFOVERRIDENR_0          "lan0"
+#define IDT_IDSTR_DHIFOVERRIDENR_1          "lan1"
+#define IDT_IDSTR_DHIFOVERRIDENR_2          "lan2"
+#define IDT_IDSTR_DHIFOVERRIDENR_3          "lan3"
+#define IDT_IDSTR_DHIFOVERRIDENR_4          "lan4"
+#define IDT_IDSTR_DHIFOVERRIDENR_5          "lan5"
+#define IDT_IDSTR_DHIFOVERRIDENR_6          "lan6"
+#define IDT_IDSTR_DHIFOVERRIDENR_7          "lan7"
+#define IDT_IDSTR_DHIFOVERRIDENR_8          "lan8"
+#define IDT_IDSTR_DHIFOVERRIDENR_9          "lan9"
+
+#define IDT_IDSTR_TITLE_LOADBITMAPSET       "Directorio del que cargar juego de iconos de estado"
+#define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Directorio de archivos por lotes"
+
+// keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Volcado (farragoso)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Depuraci¢n (extenso)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Informaci¢n (normal)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Advertencias (parco)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Errores (lac¢nico)"
+
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- da¤ado"
+
+// ---------------- status strings
+
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "Adaptador WLAN no detectado:"
+#define IDT_IDSTR_STATUS_DISABLED           "Desactivado"
+#define IDT_IDSTR_STATUS_SEARCHING          "Buscando..."
+#define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Conectado a IBSS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Conectado a ESS"
+#define IDT_IDSTR_STATUS_OUTOFRANGE         "­Fuera de alcance!"
+#define IDT_IDSTR_STATUS_CONNECTEDWDS       "Conectado a WDS"
+#define IDT_IDSTR_STATUS_INTERNALERROR      "­Error interno!"
+#define IDT_IDSTR_STATUS_NOTINSTALLED       "­No hay instalado un controlador WLan!"
+#define IDT_IDSTR_STATUS_CONFIGURING        "Se est  configurando la interfaz IP"
+#define IDT_IDSTR_STATUS_NODATAACCESS       "­Monitor de red inal mbrica ya activo!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "La interfaz IP est  desactivada"
+#define IDT_IDSTR_STATUS_SCRIPT             "Se est  ejecutando el archivo por lotes..."
+
+// ---------------- status bitmap descriptions
+
+#define IDT_IDSTR_STATUSBITMAP_CONNNONE     "Fuera de alcance"
+#define IDT_IDSTR_STATUSBITMAP_CONN20       "Potencia de se¤al al 20%"
+#define IDT_IDSTR_STATUSBITMAP_CONN40       "Potencia de se¤al al 40%"
+#define IDT_IDSTR_STATUSBITMAP_CONN60       "Potencia de se¤al al 60%"
+#define IDT_IDSTR_STATUSBITMAP_CONN80       "Potencia de se¤al al 80%"
+#define IDT_IDSTR_STATUSBITMAP_CONN100      "Potencia de se¤al al 100%"
+#define IDT_IDSTR_STATUSBITMAP_NOCARD       "Adaptador WLAN no encontrado"
+#define IDT_IDSTR_STATUSBITMAP_NODRIVER     "Controlador WLAN no encontrado"
+#define IDT_IDSTR_STATUSBITMAP_DISABLED     "Radio desactivada"
+#define IDT_IDSTR_STATUSBITMAP_SEARCHING    "Buscando conexi¢n para el perfil actual"
+#define IDT_IDSTR_STATUSBITMAP_SCANNING     "Buscando conexi¢n entre los perfiles"
+#define IDT_IDSTR_STATUSBITMAP_CONFIGURING  "Configurando interfaz TCP/IP"
+#define IDT_IDSTR_STATUSBITMAP_NODATAACCESS "Monitor de red inal mbrica ya activo"
+#define IDT_IDSTR_STATUSBITMAP_IPDISABLED   "Interfaz TCP/IP desactivada"
+#define IDT_IDSTR_STATUSBITMAP_SCRIPT       "Ejecutando archivo por lotes"
+
+// ---------------- status bitmap container titles and predefined values
+
+#define IDT_IDSTR_TITLE_16PIXEL             "16 p¡xeles"
+#define IDT_IDSTR_TITLE_20PIXEL             "20 p¡xeles"
+#define IDT_IDSTR_TITLE_DESCRIPTION         "Descripci¢n"
+#define IDT_IDSTR_TITLE_RESOURCE            "Fuente"
+#define IDT_IDSTR_DEFAULTSOURCE             "-interno-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_TYPE                "Tipo"
+#define IDT_IDSTR_TITLE_SSID                "Nombre de red (SSID)"
+#define IDT_IDSTR_TITLE_PROFILES            "Perfiles"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Tipo de acceso"
+#define IDT_IDSTR_TITLE_SIGNAL              "Se¤al"
+#define IDT_IDSTR_TITLE_CHANNEL             "Canal"
+#define IDT_IDSTR_TITLE_MACADDRESS          "Direcci¢n MAC"
+
+#define IDT_IDSTR_ITEM_HIDDEN               "<oculta>"
+#define IDT_IDSTR_ITEM_PUBLIC               "p£blica"
+#define IDT_IDSTR_ITEM_PRIVATE              "privada"
+
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "Todas las redes"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Redes p£blicas"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Redes privadas"
+
+#endif // COMMONESP_RCH

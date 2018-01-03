@@ -75,7 +75,7 @@
  IniKeyName      = 'ForceLanguage';
  fLanguageSet    = FALSE;
 
- LanguageList    = 'eng deu sve ita nld';
+ LanguageList    = 'eng deu sve ita nld esp';
 
  /* eventually show help */
  ARG Parm .
@@ -99,7 +99,7 @@
        CurrentLanguage = '*';
 
 /*       WHEN (STRIP( Parm) = '/?') THEN        // 20160123 AB changed to show always help, quick hack for ticket #31
-       DO 
+       DO
           SAY;  */
           SAY 'Set language for Wireless LAN Monitor';
           SAY;
@@ -112,7 +112,7 @@
           SAY;
 /*          LEAVE;
        END*/
-       
+
     SELECT
        WHEN (Language = '') THEN
        DO
