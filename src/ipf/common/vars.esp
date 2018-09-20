@@ -23,5 +23,5 @@
 .. ***************************************************************************
 .. vars V1.00 17.09.2003
 
-.SET TOPICS=Select one of the following topics:
-.SET NOTE=*Note:*
+.SET TOPICS=Seleccione uno de estos temas:
+.SET NOTE=*Nota:*

@@ -24,25 +24,26 @@
 .an IDPNL_MAIN
 .res 1
 .
-This is the online help for the [=TITLE]. This program provides the
-following features:
+êsta es la ayuda en l°nea para el [=TITLE]. Este programa incorpora las siguientes
+funciones:
 .ul compact
-- monitoring the status of your Wireless LAN connection
-- support of multipe connection profiles, which can be exported and imported
-- optionally configuring the TCP/IP interface of the Wireless LAN device
-- automatic [.IDPNL_CONFIGURE_PROFILESCAN connection scan] on startup
-- support of WEP [.IDPNL_CONFIGURE_SECURITY encryption]
-- support of WPA and WPA2 [.IDPNL_CONFIGURE_SECURITY encryption] using the
-  [http://hostap.epitest.fi WPA Supplicant], for [.IDPNL_PREREQUISITES GenMac]
-  compatible Wireless LAN devices
-- automatic generation of WEP keys
-- [.IDPNL_HOTSPOT detection] of public Wireless LANs
-- execution of a [.IDPNL_CONFIGURE_SCRIPT script] when (dis)connecting
+- vigila el estado de su conexi¢n de red inal†mbrica
+- soporta el uso de diferentes perfiles de conexi¢n, que se pueden exportar e importar
+- configurar opcionalmente la interfaz TCP/IP del dispositivo de red inal†mbrica
+- [.IDPNL_CONFIGURE_PROFILESCAN b£squeda de conexiones] autom†tica al inicio
+- soporte de [.IDPNL_CONFIGURE_SECURITY cifrado] WEP
+- soporte de [.IDPNL_CONFIGURE_SECURITY cifrado] WPA y WPA2 utilizando el
+  [http://hostap.epitest.fi agente WPA], para dispositivos de red inal†mbrica
+  compatibles con [.IDPNL_PREREQUISITES GenMac]
+- generaci¢n autom†tica de claves WEP
+- [.IDPNL_HOTSPOT detecci¢n] de redes inal†mbricas p£blicas
+- ejecuci¢n de [.IDPNL_CONFIGURE_SCRIPT archivos por lotes] al (des)conectar
 
-The [=TITLE] is available both as a XCenter Widget as well as a standalone program.
-If either *XWorkplace* or the OEM-Version *EWorkplace* (contained in *eComStation V1.1*
-or better) is installed, the usage of the XCenter Widget is recommended because of
-the better integration into the user interface.
+El [=TITLE] est† disponible tanto como herramienta del XCenter como programa
+independiente. Si *XWorkplace* o su versi¢n OEM *EWorkplace* (contenida en
+*eComStation v1.1* o mejor) se encuentran instalados, se recomienda utilizarlo como
+herramienta del XCenter ya que proporciona mejor integraci¢n con la interfaz de
+usuario.
 
 [=TOPICS]
 .su 1
@@ -52,37 +53,37 @@ the better integration into the user interface.
 .. ################
 
 .. ----------------------------------------
-.2 Prerequisites
+.2 Requisitos previos
 .. ----------------------------------------
 .an IDPNL_PREREQUISITES
 .
-The following prerequisites apply to the current version of [=TITLE]
+Para la versi¢n actual del [=TITLE] se necesita:
 .ul
-- *OS/2 Warp 4* or better
-- *XWorkplace* or *EWorkplace* (OEM version included in *eComStation*)
-- ISC DHCP client (dhclient.exe) in a directory which is in your PATH statement. Install with 'yum install dhcpclient' (http://rpm.netlabs.org/release/00/i386/i386/dhclient-3.1-2.oc00.i386.rpm.
-  Maybe http://download.smedley.info/Dhcp-client-preview2.zip works too, but is not tested)
+- *OS/2 Warp 4* o mejor
+- *XWorkplace* o *EWorkplace* (versi¢n OEM incluida en *eComStation*)
+- Cliente DHCP ISC (dhclient.exe) en un directorio de la v°a de acceso PATH. Se puede
+  instalar con 'yum install dhcpclient' (http://rpm.netlabs.org/release/00/i386/i386/dhclient-3.1-2.oc00.i386.rpm.
+  Puede que http://download.smedley.info/Dhcp-client-preview2.zip tambiÇn funcione, pero no se ha probado).
 
-The following prerequisites apply for usage of
-[.IDPNL_CONFIGURE_SECURITY WPA- and WPA2 encryption]
-with the [http://hostap.epitest.fi WPA Supplicant],
-which is part of the [=TITLE] package:
+Para el uso de [.IDPNL_CONFIGURE_SECURITY cifrado WPA y WPA2] con el
+[http://hostap.epitest.fi agente WPA], que es parte del paquete [=TITLE],
+se necesita:
 .ul
-- WPA Supplicant 2.0. The included version is from Paul Smedleys package - http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
-  wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed. Usually
-  \xworkplace\plugins\xcenter\xwlan\ respectively in the directory where wlanstat.exe is installed.
+- WPA Supplicant 2.0. La versi¢n incluida es del paquete de Paul Smedley http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
+  wpa__supplicant.exe debe residir en el directorio donde estÇn instalados los archivos **.dim de xwlan, normalmente
+  \xworkplace\plugins\xcenter\xwlan\ relativo al directorio donde est† instalado wlanstat.exe.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
-- Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
+- Biblioteca de ejecuci¢n [=__WPA_REQUIRED_LIBC_VERSION__]
 .
-  This library is automatically installed with eComStation
-  [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
-  For OS/2 or older versions of eComStation install the
-  [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip runtime DLL]
-  from Netlabs RPM repository 'yum install libc'
-  in one of the directories of the LIBPATH statement of config.sys.
+  Esta biblioteca est† instalada autom†ticamente en eComStation
+  [=__WPA_REQUIRED_LIBC_ECSINST__] o mejor.
+  Para OS/2 o versiones anteriores de eComStation instale la
+  [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip DLL de apoyo]
+  en uno de los directorios de la v°a de acceso LIBPATH del config.sys
+  o desde el repositorio RPM de Netlabs con 'yum install libc'.
 
 .. ----------------------------------------
-.2 Installation
+.2 Instalaci¢n
 .. ----------------------------------------
 .an IDPNL_INSTALL
 .
@@ -90,72 +91,71 @@ which is part of the [=TITLE] package:
 .su V30 u 1
 
 .. ----------------------------------------
-.3 install [=BASETITLE]
+.3 Instalar [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_INSTALL_WIDGET
 .
-The package comes with the following files
+El paquete incluye los siguientes archivos
 .pl compact break=none tsize=15 bold
 - instwgt.cmd
-= installation program for the XCenter Widget
+= programa de instalaci¢n como herramienta del XCenter
 - instexe.cmd
-= installation program for the standalone executable
+= instalaci¢n del programa de forma independiente
 - setlang.cmd
-= program to [.IDPNL_INSTALL_NLS determine the language used]
+= programa para [.IDPNL_INSTALL_NLS determinar quÇ idioma usar]
 - readme.cmd
-= script for to launch online help files
+= archivo por lotes para abrir los archivos de ayuda en l°nea
 - file__id.diz
-= package description file
+= archivo de descripci¢n del paquete
 - xcenter\**
-= subdirectory with program, script and help files
+= subdirectorio con los archivos de programa, proceso por lotes y ayuda
 
-Unzip this package into an empty directory and
-execute either *instwgt.cmd* or *instexe.cmd*
-to install the [=TITLE] either as a XCenter Widget
-as well as a standalone program.
+Descomprima este paquete en un directorio vac°o y ejecute bien
+*instwgt.cmd*, bien *instexe.cmd* para instalar el [=TITLE]
+como herramienta del XCenter as° como programa independiente.
 
-If either *XWorkplace* or the OEM-Version *EWorkplace*,
-(contained in *eComStation V1.1* or better) is installed,
-the usage of the XCenter Widget is recommended because of
-the better integration into the user interface.
+Si *XWorkplace* o su versi¢n OEM *EWorkplace* (contenida en *eComStation
+v1.1* o mejor) se encuentran instalados, se recomienda utilizarlo como
+herramienta del XCenter ya que proporciona mejor integraci¢n con la
+interfaz de usuario.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- It is highly recommended to no set any values for the TCP/IP interface
-  of the Wireless LAN devices within the *TCP/IP configuration program*, but
-  herefore only use the
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP properties notebook of a connection profile].
+- Se recomienda encarecidamente no establecer valores para la interfaz TCP/IP
+  de los dispositivos de red inal†mbrica desde el *programa de configuraci¢n
+  TCP/IP*, sino utilizar aqu° s¢lo el
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP cuaderno de propiedades de un perfil de conexi¢n].
 .at
 
 .. ----------------------------------------
-.3 National Language Support
+.3 Soporte de idiomas
 .. ----------------------------------------
 .an IDPNL_INSTALL_NLS
 .
-The current package contains National Language Support for
-the english, german and swedish language.
+Este paquete incluye soporte para los siguientes idiomas:
+alem†n, espa§ol, inglÇs, italiano, neerlandÇs y sueco.
 
-The language used is chosen according to the language of your
-operating system. If the language of the operating system
-is not supported by [=TITLE], english is used as the default language.
+El idioma que se utilizar† se elige de acuerdo con el del sistema
+operativo. Si el idioma del sistema operativo a£n no est† soportado
+por el [=TITLE], se utilizar† el inglÇs como idioma por omisi¢n.
 
-If the language of the operating system is either not yet suported
-by the [=TITLE] or not suitable for you, you may set the language
-used by executing the program *setlang.cmd*. Execute it with the
-following parameters:
+Si el idioma del sistema operativo a£n no est† soportado por el
+[=TITLE] o no le resulta conveniente, puede establecer el idioma que
+se utilizar† mediante el idioma *setlang.cmd*. Ejec£telo con los
+siguientes par†metros:
 .pl bold tsize=3
-- <no parameter>
-= displays the language currently used
+- <sin par†metros>
+= muestra el idioma utilizado actualmente
 - **
-=  sets up the [=TITLE] to use the default language (english)
+= establece que el [=TITLE] utilice el idioma por omisi¢n (inglÇs)
 - #xxx#
-= specifies the identifier of the language to be used.
+= especifica el identificador del idioma que se usar†.
 .
- Valid identifiers are: eng deu sve ita nld
+ Los identificadores v†lidos son: esp eng deu ita nld sve
 
 .. ----------------------------------------
-.2 Usage
+.2 Uso
 .. ----------------------------------------
 .an IDPNL_USAGE
 .
@@ -163,97 +163,98 @@ following parameters:
 .su V30 u 1
 
 .. ----------------------------------------
-.3 Monitor Status Display
+.3 S°mbolos de estado del monitor
 .. ----------------------------------------
 .an IDPNL_STATUS
 .
-These are the status symbols being displayed in the
-[=TITLE] (according to the screen resolution
-the symbols being displayed can differ
-from the ones shown here). These symbols can be
-[.IDPNL_CHANGEBITMAPS replaced] by user-defined symbols.
+Estos son los s°mbolos de estado que muestra el
+[=TITLE] (dependiendo de la resoluci¢n de pantalla
+los s°mbolos mostrados pueden diferir de los
+ilustrados aqu°). Estos s°mbolos se pueden
+[.IDPNL_CHANGEBITMAPS sustituir] por otros personalizados.
 .pl break=none tsize=5
 -
 .bi wlan-nocard.bmp
-= no WLAN card inserted
+= no se detecta un adaptador inal†mbrico
 -
 .bi wlan-nodriver.bmp
-= no WLAN device driver installed
+= no hay instalado un controlador inal†mbrico
 -
 .bi wlan-disabled.bmp
-= radio is disabled
+= la antena de radio est† inactiva
 -
 .bi wlan-ipdisabled.bmp
-= TCP/IP interface is disabled
+= la interfaz TCP/IP est† inactiva
 -
 .bi wlan-nonet.bmp
-= connected, but out of range
+= conectado, pero fuera de alcance
 -
 .bi wlan-searching.bmp
-= searching connection with the current connection profile
+= buscando conexi¢n con el perfil actual
 -
 .bi wlan-scanning.bmp
-= searching connection with the current connection profile, switching
-  to the next connection profile (included in the scan) after a user
-  determined period of time
+= buscando conexi¢n con el perfil actual, cambiando al siguiente perfil
+  de conexi¢n (incluido en la b£squeda) despuÇs de un per°odo de tiempo
+  especificado por el usuario
 -
 .bi wlan-configuring.bmp
-= configuring the IP interface
+= configurando la interfaz IP
 .
- (this may take longer when using DHCP)
+ (puede tardar m†s usando DHCP)
 -
 .bi wlan-script.bmp
-= executing the script when (dis)connecting
+= ejecutando archivo por lotes al (des)conectar
 -
 .bi wlan-100.bmp
-= connected, 81 to 100% signal
+= conectado, se§al del 81 al 100%
 -
 .bi wlan-80.bmp
-= connected, 61 to 80% signal
+= conectado, se§al del 61 al 80%
 -
 .bi wlan-60.bmp
-= connected, 41 to 60% signal
+= conectado, se§al del 41 al 60%
 -
 .bi wlan-40.bmp
-= connected, 21 to 40% signal
+= conectado, se§al del 21 al 40%
 -
 .bi wlan-20.bmp
-= connected, 1 to 20% signal
+= conectado, se§al del 1 al 20%
 -
 .bi wlan-nodataaccess.bmp
-= Access denied, because [=TITLE] is already active
+= Aceso denegado porque el [=TITLE] ya est† activo
 
 .. ----------------------------------------
-.3 Mouse Actions
+.3 Acciones del rat¢n
 .. ----------------------------------------
 .an IDPNL_MOUSEACTIONS
 .
-The [=TITLE] supports the following mouse actions:
+El [=TITLE] soporta las siguientes acciones del rat¢n:
 .ul
-- a click with mouse button two on the widget will
-  launch the context menu
-- a double-click with mouse button one on the widget
-  will execute the action defined
-  on the [.IDPNL_PROPERTIES_PAGEMOUSE] page of the
-  [.IDPNL_PROPERTIES properties notebook].
-- moving the mouse pointer over the widget will show
-  a bubble help text, including the current status
-  of the widget and selected Wireless LAN device.
-  The Wireless LAN device can be selected within the
-  [.IDPNL_PROPERTIES_PAGEDEVSELECT] page of the [=TITLE]
-  [.IDPNL_PROPERTIES properties notebook]
+- pulsar con el segundo bot¢n del rat¢n en la herramienta
+  desplegar† su men£ de contexto
+- una doble pulsaci¢n del primer bot¢n del rat¢n sobre la
+  herramienta ejecutar† la acci¢n definida en la p†gina
+  [.IDPNL_PROPERTIES_PAGEMOUSE] del
+  [.IDPNL_PROPERTIES cuaderno de propiedades].
+- mover el cursor del rat¢n sobre la herramienta mostrar†
+  un texto de ayuda emergente, incluyendo el estado actual
+  de la herramienta y el dispositivo inal†mbrico seleccionado.
+  El dispositivo inal†mbrico se puede seleccionar en la
+  p†gina [.IDPNL_PROPERTIES_PAGEDEVSELECT] del
+  [.IDPNL_PROPERTIES cuaderno de propiedades]
+  del [=TITLE]
 
-In addition to that the window of the [.IDPNL_EXEOPTIONS standalone program]
-can be moved with mouse button one.
+Adem†s, la ventana del [.IDPNL_EXEOPTIONS programa independiente]
+se puede mover con el primer bot¢n del rat¢n.
 
 .. ----------------------------------------
-.3 Monitor Properties
+.3 Propiedades del monitor
 .. ----------------------------------------
 .an IDPNL_PROPERTIES
 .res 100
 .
-The properties notebook of the [=TITLE]
-contains the following pages:
+El cuaderno de propiedades del [=TITLE]
+contiene las siguientes p†ginas:
 .su 1 H50
 
 .. ----------------------------------------
@@ -262,35 +263,35 @@ contains the following pages:
 .an IDPNL_PROPERTIES_PAGERADIO
 .res 99
 .
-This page of the [=TITLE] properties notebook
-determines the radio properties:
+Esta p†gina del cuaderno de propiedades de [=TITLE]
+determina las propiedades de la antena de radio:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_RADIOSTARTUP]
-= selects the action being taken on program startup
+= selecciona la acci¢n llevada a cabo al iniciar el programa
 .. ------------------
 .pl [=PARMLIST_PARMS]
   - [=IDT_IDSTR_RADIOPROFILE]
-  = select this option to let [=TITLE] activate radio only if it was
-    active during last shutdown of the program. A possible deactivation
-    by the option *[=IDT_IDCHB_RADIOSHUTDOWN]* is ignored for that.
+  = seleccione esta opci¢n para que el [=TITLE] active la antena s¢lo si
+    ya lo estaba la £ltima vez que se concluy¢ el programa. Esto ignora
+    una posible desactivaci¢n por la opci¢n *[=IDT_IDCHB_RADIOSHUTDOWN]*.
   - [=IDT_IDSTR_RADIOON]
-  = select this option to let the [=TITLE] always activate radio during
-    startup of the program
+  = seleccione esta opci¢n para que el [=TITLE] siempre active la antena
+    de radio durante el inicio del programa
   - [=IDT_IDSTR_RADIOOFF]
-  = select this option to let the [=TITLE] always deactivate radio during
-    startup of the program
+  = seleccione esta opci¢n para que el [=TITLE] siempre desactive la antena
+    de radio durante el inicio del programa
 .el
 .. ------------------
 - [=IDT_IDCHB_RADIOSHUTDOWN]
-= select this option to disable radio on program end
+= seleccione esta opci¢n para desactivar la antena al cerrar el programa
 .. ------------------
 - [=IDT_IDCHB_RADIOSTOP]
-= select this option to disable radio if the connection gets lost
-  or cannot be obtained on program startup
+= seleccione esta opci¢n para desactivar la radio si la conexi¢n se pierde
+  o no puede establecerse al iniciar el programa
 .. ------------------
 - [=IDT_IDTXT_RADIOSTOPWAIT]
-= this property determines the amount of minutes that should be waited
-  without a connection, before the radio will be disabled
+= esta propiedad determina cu†ntos minutos deber°a esperarse sin conexi¢n
+  antes de desactivar la antena
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCAN]
@@ -298,34 +299,32 @@ determines the radio properties:
 .an IDPNL_PROPERTIES_PAGESCAN
 .res 101
 .
-This page of the [=TITLE] properties notebook
-determines the following connection properties for all connection
-profiles:
+Esta p†gina del cuaderno de propiedades del [=TITLE] determina las
+siguientes propiedades de conexi¢n para todos los perfiles:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_SCANONSTARTUP]
-= select this option, if you want the [=TITLE] to scan connection
-  profiles for a connection on startup
+= seleccione esta opci¢n si quiere que el [=TITLE] explore sus
+  perfiles para establecer una conexi¢n al inicio
 - [=IDT_IDCHB_SCANONREINSERT]
-= select this option, if you want the [=TITLE] to scan connection
-  profiles for a working connection, when you (re)connect
-  a Wireless LAN device to the system.
-  This setting does make sense only with removeable Wireless LAN devices
-  such as PCMCIA cards or USB devices.
+= seleccione esta opci¢n si quiere que el [=TITLE] explore sus
+  perfiles para establecer una conexi¢n al (re)conectar un
+  dispositivo de red inal†mbrica al sistema.
+  Esta opci¢n s¢lo tiene sentido con dispositivos de red inal†mbrica
+  extra°bles tales como tarjetas PCMCIA o conectados por USB.
 - [=IDT_IDTXT_SCANINTERVAL]
-= this property determines the amount of seconds that the
-  [.IDPNL_CONFIGURE_PROFILESCAN connection scan] should wait for a
-  connection to be established, before the next connection
-  profile is being selected
+= Esta propiedad determina cu†ntos segundos debe esperarse para
+  establecer conexi¢n durante la [.IDPNL_CONFIGURE_PROFILESCAN b£squeda]
+  antes de probar el siguiente perfil de conexi¢n
 - [=IDT_IDTXT_SCANRETRIES]
-= this property determines the amount of retries in scanning for connections.
-  On each retry, the [=TITLE] will test each profile having the attribute
-  *[=IDT_IDCHB_INCLUDEINSCAN]* checked.
+= Esta propiedad determina cu†ntos intentos hacer al buscar conexiones.
+  En cada pase, el [=TITLE] probar† cada perfil que tenga establecido el
+  atributo *[=IDT_IDCHB_INCLUDEINSCAN]*.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- In order to use the scan features, within at least one connection profile
-  the attribute *[=IDT_IDCHB_INCLUDEINSCAN]* must be set.
+- Para usar las funciones de b£squeda, al menos un perfil de conexi¢n
+  debe tener establecido el atributo *[=IDT_IDCHB_INCLUDEINSCAN]*.
 .at
 
 .. ----------------------------------------
@@ -334,14 +333,14 @@ profiles:
 .an IDPNL_PROPERTIES_PAGEDEVSELECT
 .res 102
 .
-This page of the [=TITLE] properties notebook
-determines the device to be used
-and displays driver version as
-well as capabilities of the driver:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina el dispositivo que se usar† y muestra la versi¢n
+del controlador as° como sus capacidades:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_DRVSELECT]
-= select among the installed device drivers that manage
-  the Wireless LAN devices in the system
+= seleccione entre los controladores instalados que
+  gestionan los dispositivos de red inal†mbrica del
+  sistema
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP] 1/2
@@ -349,38 +348,41 @@ well as capabilities of the driver:
 .an IDPNL_PROPERTIES_PAGETCPIP
 .res 103
 .
-This page of the [=TITLE] properties notebook
-determines the properties for the configuration
-of the TCP/IP interface of the Wireless LAN device:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina las propiedades de configuraci¢n de la
+interfaz TCP/IP del dispositivo de red inal†mbrica:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_TRIGGERWAN]
-= select this option to let [=TITLE], after the wireless connect,
-  immediately establish a connection over a WAN port (Internet)
-  behind the Wireless LAN router. This is done by sending a DNS request.
+= seleccione esta opci¢n para que el [=TITLE], tras la conexi¢n
+  inal†mbrica, establezca inmediatamente una conexi¢n hasta un
+  puerto WAN (Internet) m†s all† del enrutador de red inal†mbrica.
+  Esto se hace enviando una solicitud DNS.
 .
-  Hereby a dial-up/DSL connection can be established, which would
-  otherwise not be established before a first TCP/IP request was put
-  from the client side. This is recommended only if a dial-up/DSL connection
-  behind the Wireless LAN router does not cause unnecessary costs, because
-  this connection is required at once or charged by a flatrate.
+  As° puede establecerse una conexi¢n telef¢nica/DSL que no se
+  establecer°a antes de que se realizase una primera solicitud
+  TCP/IP desde el lado del cliente. Esto s¢lo se recomienda si una
+  conexi¢n telef¢nica/DSL tras el enrutador inal†mbrico no va
+  a causar cobros adicionales, porque la conexi¢n se cobre s¢lo
+  una vez o estÇ cubierta por una tarifa plana.
 - [=IDT_IDCHB_EXECSETUP]
-= select this option to execute parts of the *TCP/IP LAN configuration*
-  (setup.cmd), when a Wireless LAN connection is disconnected from.
+= seleccione esta opci¢n para ejecutar parte de la *configuraci¢n TCP/IP
+  de red local* (setup.cmd) al desconectarse de la red inal†mbrica.
 .
-  This will reset the configuration of TCP/IP interfaces and routes
-  to the state after system startup and is particular useful when
-  [.IDPNL_CONFIGURE_SWITCH switching between wireless and cabled connections].
+  Esto restablecer† la configuraci¢n de las interfaces y rutas TCP/IP
+  al estado en que estuvieran al inicio del sistema y es particularmente
+  £til para
+  [.IDPNL_CONFIGURE_SWITCH alternar entre conexiones inal†mbricas y por cable].
 .
 .
-  As the LAN configuration script normally deletes the default route,
-  on reconnect this may require reconfiguration of the TCP/IP interface,
-  even if the disconnect event was genereated only by turning the radio off
-  (this nomally only temporarily disables the TCP/IP interface and therfore
-  does not require a reconfiguration).
+  Puesto que la configuraci¢n automatizada de red local normalmente elimina
+  la ruta por omisi¢n, puede ser necesario reconfigurar la interfaz TCP/IP
+  para reconectar, incluso si el evento de desconexi¢n s¢lo se ha disparado
+  al desactivar la antena de radio (normalmente esto s¢lo desactiva la
+  interfaz TPC/IP temporalmente y por tanto no requiere volver a configurar).
 ..
 - [=IDT_IDTXT_CONFLRESOLVE]
-= select the action to take, when a TCP/P address range
-  conflict occurrs between the Wireless and another interface
+= seleccione quÇ hacer cuando haya un conflicto de rango de direcciones TCP/IP
+  entre la interfaz inal†mbrica y otra(s)
 .ul compact
   - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
   - [=IDT_IDSTR_CONFLRESOLVE_KEEPWLAN]
@@ -389,15 +391,14 @@ of the TCP/IP interface of the Wireless LAN device:
 .el
 ..
 - [=IDT_IDCHB_GATEWAYNAME]
-= select this option to have the TCP/IP address of the Wireless LAN router
-  being added to the %ETC%\hosts file, when the connection is established.
+= seleccione esta opci¢n para que se a§ada la direcci¢n TCP/IP del enrutador
+  inal†mbrico al archivo %ETC%\hosts al establecer la conexi¢n.
 - [=IDT_IDTXT_GATEWAYNAME]
-= enter the name that is used to add the TCP/IP address of the Wireless
-  LAN router to the %ETC%\hosts file
+= introduzca el nombre que se utilizar† para a§adir la direcci¢n TCP/IP del
+  enrutador inal†mbrico al archivo %ETC%\hosts.
 - [=IDT_IDCHB_SETLLAADDRESS]
-= select this option to set an LLA Address (169.254/16) for the TCP/IP
-  interface of the wireless network interface, when a Wireless LAN connection
-  is disconnected from.
+= seleccione esta opci¢n para establecer una direcci¢n LLA (169.254/16) para
+  la interfaz TCP/IP de la red inal†mbrica al desconectarse.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGETCPIP2] 2/2
@@ -405,42 +406,52 @@ of the TCP/IP interface of the Wireless LAN device:
 .an IDPNL_PROPERTIES_PAGETCPIP2
 .res 1031
 .
-This page of the [=TITLE] properties notebook
-determines the properties for the configuration
-of the DHCP client:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina las propiedades de configuraci¢n del
+cliente DHCP:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_DHCPCONFIGURE]
-= select this option to let the [=TITLE] configure the DHCP
-  client. This rewrites the
-  [.IDPNL_CONFIGURE_DHCP DHCP Client configuration file]
-  before every DHCP lease request
+= seleccione esta opci¢n para que el [=TITLE] configure
+  el cliente DHCP. Esto reescribe el
+  [.IDPNL_CONFIGURE_DHCP archivo de configuraci¢n del cliente DHCP]
+  antes de cada solicitud de cesi¢n DHCP
 - [=IDT_IDCHB_DHCPRESETCLIENTDB]
-= select this option to reset the DHCP Client database before
-  putting a DHCP lease request. In some cases this helps
-  preventing from problems when a DHCP lease cannot be refreshed,
-  and only a new request works
+= seleccione esta opci¢n para reiniciar la base de datos del cliente
+  DHCP antes de una solicitud de cesi¢n. En algunos casos esto ayuda
+  a prevenir problemas cuando no se puede renovar una cesi¢n DHCP y
+  s¢lo funciona una nueva solicitud
 - [=IDT_IDCHB_DHCPLOG]
-= select this option to let the DHCP client create a logfile. Usually you should set this option to
-  let run the DHCP client in the background (detached). If you prefere to see messages from DHCP client
-  in a sperate window instead creating a logfile, leave this option unchecked.
+= seleccione esta opci¢n para que el cliente DHCP cree un archivo de
+  registro. Normalmente deber°a elegir esta opci¢n para que se ejecute
+  el cliente DHCP de fondo (desconectado de entrada y salida). Si prefiere
+  ver mensajes del cliente DHCP en una ventana separada en vez de crear
+  un archivo de registro, deje sin marcar esta opci¢n.
 - [=IDT_IDTXT_DHCPLOGFILE]
-= select this option to determine the logfile
+= seleccione esta opci¢n para establecer el archivo de registro
 - [=IDT_IDCHB_DHCPRESETLOG]
-= select this option to reset the logfile before putting a new
-  DHCP lease request
+= seleccione esta opci¢n para reiniciar el archivo de registro antes
+  de emitir una nueva solicitud de cesi¢n DHCP
 .an IDT_IDCHB_DHCLIENTBEEP
 - [=IDT_IDCHB_DHCLIENTBEEP]
-= select this option to get a beep when the connection is established
-  and to activate audible feedback from DHCP client
+= seleccione esta opci¢n para que se emita un pitido cuando se establezca
+  la conexi¢n y para activar la recepci¢n de se§ales audibles
+  desde el cliente DHCP
 .an IDT_IDCHB_DHIFOVERRIDE
 - [=IDT_IDCHB_DHIFOVERRIDE]
-= select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
-  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed. This option can work around this bug.
+= seleccione esta opci¢n para establecer manualmente el n£mero de interfaz
+  que deber°a usar dhclient. Puede ser necesario cuando GENMAC devuelve un n£mero
+  equivocado.
+  Se ha observado este fallo de GENMAC con algunas configuraciones con Injoy
+  Firewall y el controlador de conmutaci¢n de VirtualPC. Esta opci¢n puede
+  soslayarlo.
 .an IDT_IDTXT_DHIFOVERRIDENR
 - [=IDT_IDTXT_DHIFOVERRIDENR]
-= select this option to override the interface number dhclient should use. This maybe necessary when GENMAC returns a wrong number.
-  For some configurations with Injoy Firewall and VirtualPC switch driver this GENMAC bug was observed. This option can work around this bug.
-
+= seleccione esta opci¢n para establecer manualmente el n£mero de interfaz
+  que deber°a usar dhclient. Puede ser necesario cuando GENMAC devuelve un n£mero
+  equivocado.
+  Se ha observado este fallo de GENMAC con algunas configuraciones con Injoy
+  Firewall y el controlador de conmutaci¢n de VirtualPC. Esta opci¢n puede
+  soslayarlo.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEWPASUPP]
@@ -448,14 +459,16 @@ of the DHCP client:
 .an IDPNL_PROPERTIES_PAGEWPASUPP
 .res 104
 .
-This page of the [=TITLE] properties notebook
-determines the properties for the WPA Supplicant.
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina las propiedades de configuraci¢n del
+agente WPA.
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_WPASHOW]
-= select this option to let [=TITLE] launch
-  or turn a currently hidden WPA Supplicant visible
+= seleccione esta opci¢n para que el [=TITLE] abra o
+  vuelva visible una instancia oculta del agente WPA
 - [=IDT_IDTXT_WPADEBLEVEL]
-= select the debug output level of the WPA Supplicant
+= seleccione el nivel de mensajes de salida del
+  agente WPA para depuraci¢n
 .ul compact
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG]
@@ -470,36 +483,38 @@ determines the properties for the WPA Supplicant.
 .an IDPNL_PROPERTIES_PAGESCRIPT
 .res 105
 .
-This page of the [=TITLE] properties notebook
-determines the scripting properties for the widget/window
-of the [=TITLE]
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+gobierna la automatizaci¢n de tareas desde la
+la ventana o herramienta del XCenter del [=TITLE]
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
-= select this option to let [=TITLE] execute a
-  a [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] or
-  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] style script
-  on connect and disconnect events (after configuration
-  or unconfiguration of the TCP/IP interface).
-  The script must be named [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.cmd].
+= seleccione esta opci¢n para que el [=TITLE] ejecute
+  un archivo de proceso por lotes
+  [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] o
+  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] al conectar
+  y desconectar (tras configurar o anular la configuraci¢n
+  de la interfaz TCP/IP).
+  El archivo por lotes debe llamarse [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.cmd].
 - [=IDT_IDTXT_SCRIPTPATH]
-= specify the path of the [.IDPNL_CONFIGURE_SCRIPT_FILES script, input and logfile(s)].
-  The existance of the specified directory is not checked, but it must exist.
+= especifica la v°a de acceso del
+  [.IDPNL_CONFIGURE_SCRIPT_FILES archivo por lotes, su entrada y archivo(s) de registro].
+  El directorio especificado debe existir; su existencia no se comprueba.
 - [=IDT_IDPBS_BROWSE]
-= allows selection of the script directory
+= permite seleccionar el directorio del archivo por lotes
 - [=IDT_IDPBS_OPEN]
-= opens the script directory
+= abre el directorio del archivo por lotes
 - [=IDT_IDCHB_WAITFORSCRIPTS]
-= select this option to let [=TITLE] execute the script,
-  waiting for it to end. It is highly recommended to deselect this
-  option only under [.IDPNL_CONFIGURE_SCRIPT_ASYNC specific circumstances].
+= seleccione esta opci¢n para que el [=TITLE] ejecute el archivo por lotes
+  y espere a que termine. Se recomienda encarecidamente deseleccionar esta
+  opci¢n s¢lo bajo [.IDPNL_CONFIGURE_SCRIPT_ASYNC circunstancias espec°ficas].
 - [=IDT_IDPBS_EDITSCRIPT]
-= loads the scriptfile into the System Editor.
+= carga el archivo por lotes en el editor del sistema.
 .
-  If the scriptfile does not exist, this pushbutton is disabled.
+  Si el archivo por lotes no existe, este bot¢n permanece desactivado.
 - [=IDT_IDPBS_VIEWLOG]
-= loads the logfile into the System Editor.
+= carga el archivo de registro en el editor del sistema.
 .
-  If the logfile does not exist, this pushbutton is disabled.
+  Si el archivo de registro no existe, este bot¢n permanece desactivado.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEMOUSE]
@@ -507,46 +522,46 @@ of the [=TITLE]
 .an IDPNL_PROPERTIES_PAGEMOUSE
 .res 106
 .
-This page of the [=TITLE] properties notebook
-determines the action for the following mouse events:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina la acci¢n de los siguientes eventos de rat¢n:
 .ul compact
 - *[=IDT_IDTXT_MB1DBLCLICK]*
 - *[=IDT_IDTXT_SMB1DBLCLICK]*
 - *[=IDT_IDTXT_CMB1DBLCLICK]*
 - *[=IDT_IDTXT_AMB1DBLCLICK]*
 
-The following actions can be selected:
+Se pueden seleccionar las siguientes acciones:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
-= this lets the widget either
+= esto permite a la herramienta
 .ul compact
-  - switch to the next connection profile, if a connection is active  or
-  - activate the [.IDPNL_CONFIGURE_PROFILESCAN connection scan], if for the current
-    profile a connection could not yet be established
+  - cambiar al siguiente perfil de conexi¢n si hay una conexi¢n activa, o bien
+  - activar la [.IDPNL_CONFIGURE_PROFILESCAN b£squeda de conexiones], si a£n no
+    se ha podido establecer una conexi¢n con el perfil actual
 .el
 - [=IDT_IDSTR_MB1DBL_NEXTPRF]
-= switch to the next connection profile.
+= cambiar al siguiente perfil de conexi¢n.
 - [=IDT_IDSTR_MB1DBL_ENABLERADIO]
-= enable or disable the radio
+= activar o desactivar la antena de radio
 - [=IDT_IDSTR_MB1DBL_DISABLETCPIP]
-= disable or enable the TCP/IP interface
+= activar o desactivar la interfaz TCP/IP
 ...
-..  This is useful when you want to switch between the wireless and
-..  a cabled network interface.
+..  Esto es £til cuando se quiere alternar entre la interfaz de conexi¢n inal†mbrica
+..  o una por cable.
 - [=IDT_IDSTR_MB1DBL_DLGPROPERTIES]
-= launch the [.IDPNL_PROPERTIES properties notebook]
+= abrir el [.IDPNL_PROPERTIES cuaderno de propiedades]
 - [=IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN]
-= launch the [.IDPNL_HOTSPOT_SCAN scan dialog]. This dialog is
-  not available for GenPrism style drivers.
+= abrir el [.IDPNL_HOTSPOT_SCAN di†logo de b£squeda]. Este di†logo
+  no est† disponible para los controladores tipo GenPrism.
 - [=IDT_IDSTR_MB1DBL_DLGEDITPROFILE]
-= launch the [.IDPNL_PROFILE profile dialog]
+= abrir el [.IDPNL_PROFILE di†logo de perfiles]
 .el
 .at fc=red
 [=NOTE]
 .ul compact
-- If radio is disabled, no connection profile switch or connection scan
-  can be initiated with the mouse. An error beep is generated instead.
+- Si la antena no est† activa, no se puede iniciar la b£squeda de conexiones o
+  cambiar entre perfiles con el rat¢n. En su lugar se produce un pitido de error.
 .at fc
 
 .. ----------------------------------------
@@ -555,21 +570,22 @@ The following actions can be selected:
 .an IDPNL_PROPERTIES_PAGEERROR
 .res 107
 .
-This page of the [=TITLE] properties notebook
-determines how the user is notified of errors:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina c¢mo se notifican errores al usuario:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_BEEPPROFILEERR]
-= select this option to let the [=TITLE]
-  generate an error beep, if a selected connection profile
-  cannot be activated
+= seleccione esta opci¢n para que el [=TITLE]
+  produzca un pitido de error si no se puede activar un perfil
+  de conexi¢n seleccionado
 - [=IDT_IDCHB_BEEPCONFIGERR]
-= select this option to let the [=TITLE]
-  generate an error beep, if TCP/IP configuration is selected
-  for the current connection profile and this configuration
-  was not successful
+= seleccione esta opci¢n para que el [=TITLE]
+  produzca un pitido de error si se ha seleccionado la configuraci¢n
+  TPC/IP para el perfil de conexi¢n actual y esta configuraci¢n no
+  ha tenido Çxito
 - [=IDT_IDCHB_BEEPRANGE]
-= select this option to let the [=TITLE]
-  generate an error beep when getting out of range or in range again
+= = seleccione esta opci¢n para que el [=TITLE]
+  produzca un pitido de error cuando se sale o entra en el alcance
+  de la se§al
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEDISPLAY] 1/2
@@ -577,29 +593,30 @@ determines how the user is notified of errors:
 .an IDPNL_PROPERTIES_PAGEDISPLAY
 .res 108
 .
-This page of the [=TITLE] properties notebook
-determines the display properties for the widget:
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina los s°mbolos que la herramienta muestra:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_BITMAPSIZE]
-= determines the size of the status symbols
+= determina el tama§o de los iconos de estado
 .. -----------------
 .pl [=PARMLIST_PARMS]
-- [=IDT_IDSTR_DISPLAY_DEFAULT_16] or
+- [=IDT_IDSTR_DISPLAY_DEFAULT_16] o
 .
   *[=IDT_IDSTR_DISPLAY_DEFAULT_20]*
-= let the status symbol be of the size of the mini icons.
-  This is determined by the screen resolution and the size of
-  the standard font. With some video drivers the size of the
-  standard font (and with it the size of the icons and mini
-  icons) can be changed by switching between small and large fonts.
+= hace que el icono de estado sea del tama§o de los iconos de sistema
+  peque§os. êste se determina a partir de la resoluci¢n de pantalla y
+  el tama§o del tipo de letra est†ndar. Con algunos controladores de
+  v°deo el tama§o del tipo de letra est†ndar (y con Çl el de los
+  iconos de sistema normales y peque§os) se puede cambiar alternando
+  entre fuentes peque§as y grandes.
 - [=IDT_IDSTR_DISPLAY_FORCE_16]
-= forces the size of the status symbol to 16 pixel
+= fuerza el tama§o de los iconos de estado a 16 p°xeles
 - [=IDT_IDSTR_DISPLAY_FORCE_20]
-= forces the size of the status symbol to 20 pixel
+= fuerza el tama§o de los iconos de estado a 20 p°xeles
 .el
 .. -----------------
 - [=IDT_IDTXT_BITMAPROTATION]
-= determines the rotation of the status symbols
+= determina la rotaci¢n de los iconos de estado
 .. -----------------
 .sl compact
 - *[=IDT_IDSTR_ROTATION_0]*
@@ -615,22 +632,23 @@ determines the display properties for the widget:
 .an IDPNL_PROPERTIES_PAGEDISPLAY2
 .res 109
 .
-This page of the [=TITLE] properties notebook
-determines the status symbols to be used by the widget.
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+determina los iconos de estado que mostrar† la herramienta.
 
-Within this dialog
+En este di†logo
 .ul
-- new status symbols can be load by pressing te button *[=IDT_IDPBS_LOADSET]*.
-  For that within the following dialog a folder must be selected, containing
-  the [.IDPNL_APPENDIXOWNBITMAPS respective bitmap files].
+- se pueden cargar nuevos iconos de estado pulsando el bot¢n *[=IDT_IDPBS_LOADSET]*.
+  Para ello se debe selecionar en el siguiente di†logo un directorio que contenga
+  los [.IDPNL_APPENDIXOWNBITMAPS archivos de imagen respectivos].
 ..
-- all status symbols can be reset to their default view
-  by pressing te button *[=IDT_IDPBS_DEFAULT]*.
+- todos los s°mbolos de estado se pueden restablecer a sus valores por omisi¢n
+  pulsando el bot¢n *[=IDT_IDPBS_DEFAULT]*.
 
 [=NOTE]
 .ul compact
-- a folder with status bitmap files can also be loaded by
-  [.IDPNL_CHANGEBITMAPS dragging] it onto the [=TITLE] window
+- tambiÇn se puede cargar un juego de archivos de imagen de estado
+  [.IDPNL_CHANGEBITMAPS arrastrando] la carpeta que las contiene hasta
+  la ventana del [=TITLE]
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
@@ -638,8 +656,8 @@ Within this dialog
 .an IDPNL_PROPERTIES_PAGEINFO
 .res 110
 .
-This page of the [=TITLE] properties notebook
-displays program information.
+Esta p†gina del cuaderno de propiedades del [=TITLE]
+muestra informaci¢n sobre el programa.
 
 .. ----------------------------------------
 .3 [=IDT_IDDLG_SELECTPRF]
@@ -647,42 +665,42 @@ displays program information.
 .an IDPNL_PROFILE
 .res 200
 .
-This dialog allows you to maintain the available profiles.
+Este di†logo le permite mantener los perfiles disponibles.
 
-Press one of the pushbuttons in order to perform the respective action:
+Pulse uno de los botones para llevar a cabo la acci¢n correspondiente:
 .pl compact break=none tsize=15
 .
 - *[=IDT_IDPBS_SELECTPROFILE]*
-= activate the selected profile.
-  If the selected profile is currently active, this pushbutton is disabled.
+= activar el perfil seleccionado.
+  Si el perfil seleccionado est† activo actualmente, este bot¢n permanecer† desactivado.
 .
 - *[=IDT_IDPBS_CREATEPROFILE]*
-= create a new profile
+= crear un perfil nuevo
 .
 - *[=IDT_IDPBS_COPYPROFILE]*
-= create a new profile from the selected one
+= crear un perfil nuevo a partir del seleccionado
 .
 - *[=IDT_IDPBS_EDITPROFILE]*
-= edit the selected profile
+= editar el perfil seleccionado
 .
 - *[=IDT_IDPBS_DELETEPROFILE]*
-= delete the selected profile.
-  If the selected profile is currently active, this pushbutton is disabled.
+= borrar el perfil seleccionado.
+  Si el perfil seleccionado est† activo actualmente, este bot¢n permanecer† desactivado.
 .
 - *[=IDT_IDPBS_IMPORTPROFILE]*
-= import a profile previously exported with *[=IDT_IDPBS_EXPORTPROFILE]*
+= importar un perfil exportado previamente con *[=IDT_IDPBS_EXPORTPROFILE]*
 .
 - *[=IDT_IDPBS_EXPORTPROFILE]*
-= export the selected profile
+= exportar el perfil seleccionado
 
 .. ----------------------------------------
-.3 Profile Properties
+.3 Propiedades del perfil
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES
 .res 300
-.
-The properties notebook for a connection profile
-of the [=TITLE] contains the following pages:
+
+Esta p†gina del cuaderno de propiedades de un perfil de
+conexi¢n del [=TITLE] contiene las siguientes p†ginas:
 .su H50 1
 
 .. ----------------------------------------
@@ -691,44 +709,47 @@ of the [=TITLE] contains the following pages:
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION
 .res 301
 .
-This page of the properties notebook for a
-connection profile of the [=TITLE]
-determines the following connection properties:
+Esta p†gina del cuaderno de propiedades de un
+perfil de conexi¢n del [=TITLE]
+determina las siguientes propiedades de la conexi¢n:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_NAMECAPTION]
-= this property determines the name of the profile
+= determina el nombre del perfil
 - [=IDT_IDTXT_MODECAPTION]
-= this property determines the connection mode, in which the Wireless LAN device
-  should connect to a partner:
+= el tipo de red o modo de conexi¢n en que el dispositivo
+  de red inal†mbrica deber°a conectarse a otros:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_STATIONMODE_BSS]
-= this mode lets your Wireless LAN device connect
-  to other devices implementing a basic or extended service set. This is mostly a
-  so-called communication point, providing a gateway to a conventional LAN based on cables
-  (e.g. a public access point/hotspot).
+= el dispositivo de red inal†mbrico se conectar† a otros que provean un
+  conjunto b†sico (o extendido) de servicios. Principalmente son los
+  llamados puntos de comunicaci¢n, que constituyen puertas de enlace
+  a redes cableadas convencionales (p.e. puntos de acceso p£blico).
 - [=IDT_IDSTR_STATIONMODE_ADHOC]
-= this mode lets your Wireless LAN device connect other Wireless LAN Clients,
-  building a mobile Wireless LAN.
+= el dispositivo inal†mbrico se conectar† directamente a otros clientes
+  de red inal†mbrica, constituyendo una red Æm¢vilØ.
 .el
 .. -----------------
 - [=IDT_IDTXT_SSIDCAPTION]
-= specify the name of the Wireless LAN. This lets the Wireless LAN device establish
-  connections only to partners using the same network name.
+= especifica el nombre de la red inal†mbrica. Esto hace que el dispositivo
+  establezca conexiones s¢lo con otros que utilicen el mismo nombre de red.
 .
-  If you don't specify a network name, the Wireless LAN device will connect to any system
-  matching the connection mode (either BSS/ESS or ADHOC)
+  Si no especifica un nombre de red, el dispositivo de red inal†mbrica se
+  conectar† a cualquier sistema que utilice el mismo tipo de conexi¢n
+  (ya sea BSS/ESS o ADHOC).
 - [=IDT_IDCHB_CREATEIBSS]
-= this option is useful if the device is run in *peer mode* and nonone has already
-  established a Wireless Peer LAN matching this connection profile. Selecting this
-  option then will let the Wireless LAN device of this system establish it, once
-  the connection profile is being activated.
+= Esta opci¢n es £til si el dispositivo opera en modo *entre iguales* y
+  nadie ha establecido a£n una red inal†mbrica de iguales que corresponda a
+  este perfil de conexi¢n. Seleccionar esta opci¢n har† que el dispositivo
+  de red inal†mbrica de este sistema la establezca, una vez que se active
+  el perfil de conexi¢n.
 .
-  This option is ignored for devices being supported by the GenMac driver,
-  as Windows drivers always create a peer network if none exists.
+  Esta opc¢n se ignora para los dispositivos soportados por el controlador
+  GenMac, puesto que los controladores para Windows siempre crean una red
+  entre iguales si no existe una.
 - [=IDT_IDCHB_INCLUDEINSCAN]
-= select this option, if you want this connection profile being included
-  in the [.IDPNL_CONFIGURE_PROFILESCAN connection scan]
+= seleccione esta opci¢n si quiere que se incluya este perfil de conexi¢n
+  en la [.IDPNL_CONFIGURE_PROFILESCAN b£squeda de conexiones].
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGECONNECTION2] 2/2
@@ -736,12 +757,12 @@ determines the following connection properties:
 .an IDPNL_PROFILEPROPERTIES_PAGECONNECTION2
 .res 302
 .
-This page of the properties notebook for a
-connection profile of the [=TITLE]
-determines the following connection properties:
+Esta p†gina del cuaderno de propiedades de un
+perfil de conexi¢n del [=TITLE]
+determina las siguientes propiedades de la conexi¢n:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_SELNETWORK]
-= determines the network type
+= determina el tipo de red
 .ul compact
   - [=IDT_IDSTR_NETWORK_ANY]
   - [=IDT_IDSTR_NETWORK_80211B_11MBIT]
@@ -750,8 +771,8 @@ determines the following connection properties:
 .el
 .
 .at fc=red
-  This property is currently experimental and
-  therefore deactivated
+  Esta propiedad es experimental actualmente y por tanto
+  est† desactivada
 .at
 
 .. ----------------------------------------
@@ -760,101 +781,113 @@ determines the following connection properties:
 .an IDPNL_PROFILEPROPERTIES_PAGESECURITY
 .res 303
 .
-This page of the properties notebook for a
-connection profile of the [=TITLE]
-determines the security properties:
+Esta p†gina del cuaderno de propiedades de un
+perfil de conexi¢n del [=TITLE]
+determina las propiedades de seguridad:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WEPCAPTION]
-= this property determines the encryption mode, in which the
-  Wireless LAN device should connect to a partner. The protocols in the
-  list are ordered from the least to the most secure one.
+= esta propiedad determina el modo de cifrado que el dispositivo de red
+  inal†mbrica deber°a utilizar para conectarse a otros. Los protocolos de
+  la lista est†n ordenados de menos a m†s seguro.
 .
-  The partner, either an access point or another Wireless LAN device in
-  another computer, must use the same setting. It is recommended to
-  [.IDPNL_CONFIGURE_SECURITY use WPA or WPA2 encryption] whereever possible.
+  Los otros dispositivos, puntos de acceso u otros dispositivos de red
+  inal†mbrica en otros ordenadores, deben utilizar la misma opci¢n. Se
+  recomienda
+  [.IDPNL_CONFIGURE_SECURITY utilizar cifrado WPA o WPA2]
+  siempre que sea posible.
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_WEPMODE_DISABLED]
-= this disables the encryption. Don't use this setting for private Wireless LANs, because
-  otherwise your system may be misused and your private data can be reached from outside.
-  Not using encryption does make sense only when your system is to take part in a
-  [.IDPNL_CONFIGURE_SECURITY public Wireless LAN].
+= desactiva el cifrado. No utilice esta opci¢n para redes inal†mbricas privadas;
+  de lo contrario podr°a verse comprometido su sistema y accederse a sus datos
+  privados desde el exterior. No utilizar cifrado s¢lo tiene sentido cuando su
+  sistema vaya a formar parte de una
+  [.IDPNL_CONFIGURE_SECURITY red inal†mbrica p£blica].
 .
 - [=IDT_IDSTR_WEPMODE_WEP64]
-= this lets the device encrypt all data with a 64 bit WEP key.
+= hace que el dispositivo cifre todos los datos con una clave WEP de 64 bits.
 .
-  Select this option for private Wireless LANs only if no better encryption
-  standard is available for all stations taking part in that LAN, as this level can be
-  cracked easier than stronger ones. Nevertheless this encryption level at any time
-  provides a better security than not using any encryption at all.
-  For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+  Seleccione esta opci¢n para redes inal†mbricas privadas s¢lo si no hay un
+  est†ndar de cifrado mejor disponible para todas las estaciones de la red, ya
+  que este nivel puede ser forzado con m†s facilidad que los m†s fuertes. A£n
+  as°, en todo momento este nivel de cifrado proporciona una seguridad mejor
+  que no utilizar ning£n cifrado en absoluto. Para m†s detalles lea la secci¢n
+  [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WEP128]
-= this lets the device encrypt all data with a 128 bit WEP key.
+= hace que el dispositivo cifre todos los datos con una clave WEP de 128 bits.
 .
-  Select this option for all private Wireless LANs, if no WPA encryption is available.
-  For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+  Seleccione esta opci¢n para todas las redes inal†mbricas privadas si no hay
+  disponible cifrado WPA. Para m†s detalles lea la secci¢n
+  [.IDPNL_CONFIGURE_SECURITY].
 .
 .
-  *WEP encryption* is configured by the following setting:
+  El *cifrado WEP* se configura con las siguientes opciones:
 .. ---------
 .sl
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TXKEYCAPTION]
-= this property determines the key to be used for encryption of data transmitted by your
-  Wireless LAN device. Your partner must have the same key configured in any of its four
-  key slots in order to be able to decrypt your data. If your partner has the same
-  four keys configured like for your device, you can choose any of the keys for transmission.
-- ##1 to ##4
-= WEP keys either specified as
+= esta propiedad determina la clave que se utilizar† para cifrar los datos
+  transmitidos por su dispositivo de red inal†mbrica. El receptor debe tener
+  la misma clave configurada en cualquiera de sus cuatro entradas para claves
+  para poder descifrar sus datos. Si el receptor tiene configuradas las mismas
+  cuatro claves que su dispositivo, puede elegir cualquiera de estas claves
+  para la transmisi¢n.
+- ##1 a ##4
+= Claves WEP especificadas como
 .ul compact
-  - characters and numbers  or
-  - a hexadecimal value (prepending the value with a *0x* tag)
+  - caracteres y n£meros, o
+  - un valor hexadecimal (precediendo el valor con *0x*)
 .el
 .el
-  In order to [.IDPNL_KEYGEN generate the WEP-Keys for encryption automatically], press the pushbutton
-  *[=IDT_IDPBS_GENERATE]*. This saves you from the hassle of manually entering long hex values.
+  Para [.IDPNL_KEYGEN generar autom†ticamente las claves WEP de cifrado], pulse
+  el bot¢n *[=IDT_IDPBS_GENERATE]*. Esto le evita la molestia de introducir
+  a mano n£meros hexadecimales largos.
 .el
 .
 - [=IDT_IDSTR_WEPMODE_WPA_PSK]
-= this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
-  encrypt all data with WPA, using the RC4 stream cipher.
-  The preshared key is used to calculate a master key. This is used by the TKIP protocol
-  to create working keys, which are changed after a given amount of time.
+= hace que los dispositivos de red inal†mbrica compatibles con
+  [.IDPNL_PREREQUISITES GenMac] cifren todos los datos con WPA, utilizando el
+  sistema de cifrado de flujo RC4. La clave precompartida se utiliza para
+  calcular una clave maestra. êsta se utiliza en el protocolo TKIP para crear
+  claves de trabajo, que se cambian tras un per°odo de tiempo dado.
 .
-  Select this option for all private Wireless LANs, if no WPA2 encryption is available.
-  For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+  Seleccione esta opci¢n para todas las redes inal†mbricas privadas si no hay
+  disponible cifrado WPA2. Para m†s detalles lea la secci¢n
+  [.IDPNL_CONFIGURE_SECURITY].
 - [=IDT_IDSTR_WEPMODE_WPA2_PSK]
-= this lets a [.IDPNL_PREREQUISITES GenMac] compatible Wireless LAN device
-  encrypt all data with WPA2, using the more secure AES block cipher.
-  The preshared key is used to calculate a master key. This is used by the CCMP protocol
-  to create working keys, which are changed after a given amount of time.
-  Select this option for all private Wireless LANs, wherever WPA2 is available, as it is the
-  most secure protocol. For more details read the section [.IDPNL_CONFIGURE_SECURITY].
+= hace que los dispositivos de red inal†mbrica compatibles con
+  [.IDPNL_PREREQUISITES GenMac] cifren todos los datos con WPA2, utilizando el
+  cifrado de bloques AES, m†s seguro. La clave precompartida se utiliza para
+  calcular una clave maestra. êsta se utiliza en el protocolo CCMP para crear
+  claves de trabajo, que se cambian tras un per°odo de tiempo dado.
+  Seleccione esta opci¢n para todas las redes inal†mbricas privadas en que estÇ
+  disponible el cifrado WPA2, ya que es el protocolo m†s seguro. Para m†s
+  detalles lea la secci¢n [.IDPNL_CONFIGURE_SECURITY].
 .el
 .
 .. ---------
-  For *WPA encryption*, the following controls are available:
+  Para el *cifrado WPA* est†n disponibles los siguientes controles:
 .sl
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_WPAPSK]
-= this property determines the preshared key. It may have a length from 8 to 63
-  characters.
+= determina la clave precompartida. Puede tener una longitud de entre 8 y 63
+  caracteres.
 
 .. ----------------------------------------
-.5 Generating WEP keys
+.5 Generar claves WEP
 .. ----------------------------------------
 .an IDPNL_KEYGEN
 .res 400
 .
-This dialog allows to generate the WEP keys for the
-[.IDPNL_PROFILEPROPERTIES_PAGESECURITY security  properties]
-automatically that are required for encryption of the data
-send within the Wireless LAN:
+Este di†logo le permita generar autom†ticamente las claves WEP necesarias
+para el cifrado de los datos transmitidos en la red inal†mbrica y que se
+almacenar†n en las [.IDPNL_PROFILEPROPERTIES_PAGESECURITY propiedades de
+seguridad]:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_KEYGENTYPE]
-= select the algorithm to be used for generating the WEP keys
+= Seleccione el algoritmo que se utilizar† para generar las claves WEP
 - [=IDT_IDTXT_PASSPHRASE]
-= Enter a string of any length
+= Introduzca una cadena de caracteres de cualquier longitud
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROFILE_PAGETCPIP]
@@ -862,55 +895,58 @@ send within the Wireless LAN:
 .an IDPNL_PROFILEPROPERTIES_PAGETCPIP
 .res 304
 .
-This page of the properties notebook for a
-connection profile of the [=TITLE]
-determines the TCP/IP configuration properties:
+Esta p†gina del cuaderno de propiedades de un
+perfil de conexi¢n del [=TITLE]
+determina los par†metros de configuraci¢n de
+TPC/IP:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_CONFIGTYPE_NONE]
-= select this option to let the [=TITLE] not configure the
-  TCP/IP interface of your Wireless LAN device
+= seleccione esta opci¢n para que el [=TITLE] no configure la
+  interfaz TCP/IP de su dispositivo de red inal†mbrica
 - [=IDT_IDSTR_CONFIGTYPE_DHCP]
-= select this option to let the [=TITLE] configure the
-  TCP/IP interface of your Wireless LAN
-  device automatically using DHCP.
-  For that a DHCP server has to be reachable via the Wireless LAN.
+= seleccione esta opci¢n para que el [=TITLE] configure la
+  interfaz TCP/IP de su dispositivo de red inal†mbrica
+  autom†ticamente utilizando DHCP.
+  Para ello debe haber un servidor DHCP disponible a travÇs de
+  la red inal†mbrica.
 .
-  If the TCP/IP interface has already the same adress like after the
-  last successful DHCP configuration, the configuration step is skipped.
-  The DHCP configuration can be forced by executing *ifconfig #lanx# down*
-  on the command line for the respective TCP/IP interface before selecting the
-  connection profile set to DHCP configuration.
+  Si la interfaz TCP/IP ya tiene la misma direcci¢n que tras la
+  £ltima configuraci¢n por DHCP, se salta este paso. Se puede forzar la
+  la configuraci¢n DHCP ejecutando *ifconfig #lanx# down* en un indicador
+  de mandatos anter de seleccionar el perfil de conexi¢n preparado para
+  configurar por DHCP.
 .
 .
-  Select the following options in order to configure the respective
-  [.IDPNL_CONFIGURE_DHCP_OPTIONS DHCP options]:
+  Seleccione las siguientes opciones para establecer las
+  [.IDPNL_CONFIGURE_DHCP_OPTIONS opciones DHCP] respectivas:
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_OPTIONDNS]
-= select to request selected DNS related values from the DHCP server.
-  If this option is deselected, the returned DNS values are ignored.
+= solicita del servidor DHCP los valores relacionados con el
+  servidor de nombres de dominio (DNS). Si se desmarca esta opci¢n,
+  se ignoran los valores devueltos para el DNS.
 - [=IDT_IDCHB_OPTIONSTATICROUTES]
-= select to request the static routes provided by the DHCP server.
-  If this option is deselected, any returned static route will be ignored.
+= solicita las rutas est†ticas proporcionadas por el servidor DHCP.
+  Si se desmarca esta opci¢n, se ignoran las rutas est†ticas que devuelva.
 - [=IDT_IDCHB_OPTIONHOSTNAME]
-= select to provide the DHCP server with the hostname of your system.
+= env°a al servidor DHCP el nombre de red de su equipo.
 .el
 .. ---------------
 - [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
-= select this option to determine the TCP/IP address and network mask for the
-  TCP/IP interface of your Wireless LAN device manually
+= seleccione esta opci¢n para establecer aqu° manualmente la direcci¢n TCP/IP y
+  m†scara de red para la interfaz TCP/IP de su dispositivo de red inal†mbrica
 .. ---------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_TCPIPADDRESS]
-= specifies the address for the TCP/IP interface
-  of your Wireless LAN device, if configured manually
+= especifica la direcci¢n de la interfaz TCP/IP de su dispositivo de red
+  inal†mbrica si se configura manualmente
 - [=IDT_IDTXT_NETMASK]
-= specifies the network mask for the TCP/IP interface
-  of your Wireless LAN device, if configured manually
-  If no value is specified, the standard netmask for the specified TCP/IP address
-  is used.
-- [=IDT_IDPBS_CONFIGMORETCPIP]
-= allows the [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
+= especifica la m†scara de red de la interfaz TCP/IP de su dispositivo de red
+  inal†mbrica si se configura manualmente.
+  Si no se especifica un valor, se utiliza la m†scara de red est†ndar para
+  la direcci¢n TCP/IP especificada.
+≠- [=IDT_IDPBS_CONFIGMORETCPIP]
+= permite la [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
 .el
 .. ---------------
 
@@ -920,91 +956,95 @@ determines the TCP/IP configuration properties:
 .an IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART
 .res 305
 .
-This page of the properties notebook for a
-connection profile of the [=TITLE]
-determines the Autostart properties:
+Esta p†gina del cuaderno de propiedades de un
+perfil de conexi¢n del [=TITLE]
+determina las propiedades de inicio autom†tico:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_LAUNCHBROWSER]
-= select this option to let the [=TITLE] automatically
-  start the standard web browser configured
-  for your system.
+= seleccione esta opci¢n para que el [=TITLE]
+  inicie autom†ticamente el navegador est†ndar
+  configurado en su sistema.
 
 .. ----------------------------------------
-.5 Configuration of more TCP/IP options
+.5 Configuraci¢n de m†s opciones TCP/IP
 .. ----------------------------------------
 .an IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP
 .res 401
 .
-This dialog allows to configure more options for TCP/IP configuration
-for a connection profile:
+Este di†logo permite configurar m†s opciones de configuraci¢n TCP/IP
+para un perfil de conexi¢n:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_GATEWAY]
-= specifies the TCP/IP address of the default gateway
+= especifica la direcci¢n TCP/IP de la puerta de enlace por omisi¢n
 .
-  If no default gateway address is specified, an existing default
-  route is not deleted.
+  Si no se especifica puerta de enlace por omisi¢n, no se eliminar†
+  una ruta por omisi¢n que ya exista.
 - [=IDT_IDCHB_CONFIGDNS]
-= select this option to let [=TITLE] configure the
-  Domain Name Service for the Wireless LAN
+= seleccione esta opci¢n para que el [=TITLE] configure el Servicio
+  de Nombres de Dominio para la red inal†mbrica
 - [=IDT_IDTXT_DOMAIN]
-= specifies the name of the TCP/IP domain of the Wireless LAN
+= especifica el nombre del dominio TCP/IP de la red inal†mbrica
 - [=IDT_IDTXT_DNS]
-= specifies the TCP/IP address of the Domain Name Server
+= especifica la direcci¢n TCP/IP del servidor de nombres de dominio
 - [=IDT_IDTXT_MTU]
-= determines the size of the Maximum Transmission Unit (MTU)
+= determina el tama§o de es Unidad M†xima de Transmisi¢n (MTU)
 .. ------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
-= select this option to set the MTU to the default value of 1500 bytes for Ethernet networks
+= seleccione esta opci¢n para establecer la MTU en el valor por omisi¢n de 1500
+  bytes para redes Ethernet
 - [=IDT_IDSTR_MTUTYPE_DSL]
-= select this option to set the MTU to the optimized value of 1492 bytes for the
-  network protocol *PPP over Ethernet*, which is used for DSL connections
+= seleccione esta opci¢n para establecer la MTU en el valor optimizado de 1492
+  bytes para el protocolo de red *PPP over Ethernet*, que se utiliza para
+  conexiones DSL
 - [=IDT_IDSTR_MTUTYPE_USERDEFINED]
-= select this option to set a user-defined value for the MTU in the range of 128 to 1500 bytes
+= seleccione esta opci¢n para establecer un valor personalizado para la MTU
+  entre 128 y 1500 bytes
 .. ------------
 
 .. ----------------------------------------
-.3 Detecting public Wireless LANs
+.3 Detectar redes inal†mbricas p£blicas
 .. ----------------------------------------
 .an IDPNL_HOTSPOT
 .res 150
 .
-In order to detect a public Wireless LAN access point (hotspot), select
-the menu item *[=IDT_IDMEN_HOTSPOT]*.
+Para detectar puntos de acceso a una red inal†mbrica p£blica (puntos calientes
+o ÆhotspotsØ), seleccione el men£ *[=IDT_IDMEN_HOTSPOT]*.
 
-Depending on the type of the device driver (either GenPrism or GenMac) handling
-your currently selected Wireless LAN device, this menu contains either one
-or both of the following menu entries:
+Dependiendo del tipo de controlador de dispositivo (GenPrism o GenMac) que
+gestione su dispositivo de red inal†mbrica actual, este men£ contiene una
+o las dos siguientes entradas:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDMEN_HOTSPOT_SCAN]
-= the GenMac driver supports to scan for all hotspots in range. The [=TITLE]
-  launches a [.IDPNL_HOTSPOT_SCAN Dialog], which displays all public (and
-  optionally all private) wireless networks in range and allows to connect
-  to any public access point/hotspot in range. This menu entry is not
-  available for GenPrism style drivers.
+= el controlador GenMac soporta la b£squeda de todos los puntos de acceso
+  que se encuentren al alacance de la antena. El [=TITLE] abre un
+  [.IDPNL_HOTSPOT_SCAN di†logo] que muestra todas las redes inal†mbricas
+  p£blicas (y opcionalmente las privadas) que se detecten y permite conectarse
+  a cualquier punto de acceso p£blico que se encuentre al alcance. Esta entrada
+  del men£ no est† disponible para los controladores GenPrism.
 - [=IDT_IDMEN_HOTSPOT_CONNECT]
-= the GenPrism driver and some other drivers being compatible to it
-  do not provide a feature to scan for hotspots, but instead only
-  to connect to any public Wireless LAN in range.
+= el controlador GenPrism y algunos otros compatibles con Çl no ofrecen la
+  funci¢n de b£squeda de puntos de acceso, sino s¢lo la de conectar a cualquier
+  red inal†mbrica p£blica dentro del alcance.
 .
-  If more than one hotspot is in range, you cannot take influnce on to which
-  hotspot a connection is being build up. it depends on the Wireless LAN device
-  which hotspot is used (either strongest signal or due to the send channel).
-  This menu entry is available for both driver types.
+  Si hay m†s de un punto de acceso disponible, no podr† influir en con cu†l se
+  establece la conexi¢n. El punto utilizado depedende del dispositivo de red
+  inal†mbrica (bien por intensidad de se§al, o por el canal de radio).
+  Esta entrada est† disponible para ambos tipos de controlador.
 
-In order to find out to which public Wireless LAN you are currently connected
-with that profile, move the mouse over the [=TITLE]. The *SSID* of the
-Wireless LAN connected to is displayed within the third line of the tooltip text.
+Para averiguar a quÇ red inal†mbrica est† conectado actualmente con un perfil,
+mueva el puntero del rat¢nsobre el [=TITLE]. Se muestra el *SSID* de la red
+inal†mbrica conectada en la tercera l°nea del texto emergente.
 
-If [=TITLE] established a connection to a public access point/hotspot, a new
-[.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from
-this connection by selecting the menu item
+Si el [=TITLE] estableciera una conexi¢n con un punto de acceso p£blico, se
+puede [.IDPNL_HOTSPOT_NEWPROFILE crear un perfil de conexi¢n nuevo] a partir
+de esta conexi¢n seleccionando el men£
 *[=IDT_IDMEN_HOTSPOT]* - *[=IDT_IDMEN_HOTSPOT_COPYPRF]*.
 
-In order to ease opening a web browser that may be required for registration
-at a public access point/hotspot that is charged for, this menu contains the item
-*[=IDT_IDMEN_HOTSPOT_BROWSER]*. It starts the standard web browser configured
-for your system.
+Para facilitar el abrir un navegador, lo cual puede ser necesario para
+registrarse en un punto de acceso p£blico por el que se cobre, este men£
+contiene la entrada *[=IDT_IDMEN_HOTSPOT_BROWSER]*. Inicia el navegador
+est†ndar configurado en su sistema.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_NEWPROFILE]
@@ -1012,10 +1052,10 @@ for your system.
 .an IDPNL_HOTSPOT_NEWPROFILE
 .res 151
 .
-This dialog allows to give a name to the profile, which is to be created
-from a current connection to a public Wireless LAN.
+Este di†logo permite asignar un nombre al perfil que se crear† para la
+conexi¢n actual a una red inal†mbrica p£blica.
 
-The new profile will be activated after having been created successfully.
+El nuevo perfil se activar† una vez creado con Çxito.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_SCANHOTSPOT]
@@ -1023,152 +1063,155 @@ The new profile will be activated after having been created successfully.
 .an IDPNL_HOTSPOT_SCAN
 .res 152
 .
-This dialog displays all public and/or private access points
-of Wireless LANs in range and allows to connect to
-either public access points (also called hotspots)
-or known private access points. For a network more than
-one access point may exist.
+Este di†logo muestra todos los puntos de acceso de redes inal†mbricas p£blicas
+y/o privadas dentro del alcance de la antena y permite conectar a todos los
+puntos de acceso p£blicos (tambiÇn llamados calientes o ÆhotspotsØ) o puntos de
+acceso privado conocidos. Puede existir m†s de un punto de acceso para una red.
 
-In order to connect, select a network/an access point in
-the list and press the pushbutton *[=IDT_IDPBS_CONNECT]* or double-click on
-a network, if it is
+Para conectarse, seleccione una red/punto de acceso de la lista y pulse
+*[=IDT_IDPBS_CONNECT]* o haga doble click con el rat¢n sobre una red
 .ul compact
-- a public and thus unprotected network
-- a private and thus protected network for which one or more
-  matching connection profiles exist
+- p£blica y por tanto de acceso no restringido
+- privada y por tanto de acceso restringido para la que ya exista al menos un
+  perfil de conexi¢n
 
-The pushbutton *[=IDT_IDPBS_CONNECT]* is deactivated if
-you select a network
+El bot¢n *[=IDT_IDPBS_CONNECT]* permanecer† inactivo si selecciona una red
 .ul compact
-- that your system is already connected to, including all entries
-  with the same network name (same SSID)
-- which is hidden
+- a la que su sistema ya estÇ conectado, incluyendo todas las entradas
+  con el mismo nombre de red (SSID)
+- oculta
 
-The list of networks provide the following data in columns:
+La lista de redes muestra la siguiente informaci¢n en columnas:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_TITLE_TYPE]
-= This column displays a type identifier for the network:
+= El identificador de tipo de red:
 .pl break=none tsize=3
 ..-
 ...bi 80211a11.bmp
-..= 11 MBit network on 5 Ghz according to the IEEE 802.11a standard
+..= red de 11 MBit a 5 Ghz seg£n el est†ndar IEEE 802.11a
 -
 .bi 80211a54.bmp
-= 54 MBit network on 5 Ghz according to the IEEE 802.11a standard
+= red de 54 MBit a 5 Ghz seg£n el est†ndar IEEE 802.11a
 -
 .bi 80211b11.bmp
-= 11 MBit network on 2.4 Ghz according to the IEEE 802.11b standard
+= red de 11 MBit a 2.4 Ghz seg£n el est†ndar IEEE 802.11b
 -
 .bi 80211g54.bmp
-= 54 MBit network on 2.4 Ghz accoding to the IEEE 802.11g standard
+= red de 54 MBit a 2.4 Ghz seg£n el est†ndar IEEE 802.11g
 .el
 - [=IDT_IDSTR_TITLE_SSID]
-= Name of the network (System Service Identifier/SSID).
+= Nombre de la red (IDentificador de Servicio del Sistema/SSID).
 .
-  The following type of entries can be displayed here (using the
-  network name *MyNetwork* as a sample here):
+  Aqu° se pueden mostrar los siguientes tipos de entradas (utilizando como
+  nombre de red el ejemplo *MiRed*):
 .pl [=PARMLIST_PARMS]
-- *MyNetwork*
-= This is a visible network (the SSID is broadcasted).
-  If the network is not protected, it can be connected to.
-- *MyNetwork (**)*
-= This is the access point the system is connected to.
-- *MyNetwork <**>*
-= This is an access point using the same SSID as the access point the system is connected to.
+- *MiRed*
+= êsta es una red visible (se transmite el SSID).
+  Si la red no est† protegida, se puede establecer la conexi¢n.
+- *MiRed (**)*
+= êste es el punto de acceso al que est† conectado el sistema.
+- *MiRed <**>*
+= êste es un punto de acceso que utiliza el mismo SSID que
+  el punto de acceso al que est† conectado el sistema.
 - *[=IDT_IDSTR_ITEM_HIDDEN]*
-= This network is hidden (the SSID is not broadcasted).
-  Since the system never was connected to this access point,
-  the [=TITLE] cannot know the network name.
-- *(MyNetwork)*
-= This network is hidden (the SSID is not broadcasted).
-  Since the name was saved from your last connection to
-  that access point, it can be displayed.
+= Esta red est† oculta (el SSID no se transmite).
+  Puesto que el sistema nunca se ha conecgtado a este punto de acceso,
+  el [=TITLE] no puede mostrar el nombre de red.
+- *(MiRed)*
+= Esta red est† oculta (el SSID no se transmite).
+  Puesto que se guard¢ el nombre al conectarse por £ltima vez,
+  se muestra el nombre de red.
 .el
 - [=IDT_IDSTR_TITLE_PROFILES]
-= displays all connection profiles matching the SSID and the privacy setting of the network
+= muestra todos los perfiles de conexi¢n que corresponden al SSID y los ajustes
+  de privacidad de la red
 - [=IDT_IDSTR_TITLE_ACCESSTYPE]
-= displays the access type of the network, either
-  *[=IDT_IDSTR_ITEM_PUBLIC]* or *[=IDT_IDSTR_ITEM_PRIVATE]*
+= muestra el tipo de acceso de la red, ya sea
+  *[=IDT_IDSTR_ITEM_PUBLIC]* o *[=IDT_IDSTR_ITEM_PRIVATE]*
 - [=IDT_IDSTR_TITLE_SIGNAL]
-= displays the signal strength in percent
+= muestra la intensidad de se§al en porcentaje
 - [=IDT_IDSTR_TITLE_CHANNEL]
-= displays the channel on which the access point of the network sends
+= muestra el canal de transmisi¢n que utiliza el punto de acceso de la red
 - [=IDT_IDSTR_TITLE_MACADDRESS]
-= displays the MAC address of the access point
+= muestra la direcci¢n MAC del punto de acceso
 
 .. ----------------------------------------
-.5 Profile selection
+.5 Selecci¢n de perfil
 .. ----------------------------------------
 .an IDPNL_HOSTPOT_SELPROFILE
 .res 153
 .
-This dialog allows you to select among the conection profiles, which exist
-for the wireless network being selected in the [.IDPNL_HOTSPOT_SCAN scan dialog].
+Este di†logo le permite seleccionar de entre los perfiles de conexi¢n que
+existan para la red inal†mbrica que se seleccione en el
+[.IDPNL_HOTSPOT_SCAN di†logo de b£squeda].
 
 .. ----------------------------------------
-.3 Changing status symbols
+.3 Cambiar los iconos de estado
 .. ----------------------------------------
 .an IDPNL_CHANGEBITMAPS
 .
-The [=TITLE] allows to modify the images of the [.IDPNL_STATUS status symbols].
+El [=TITLE] permite modificar los [.IDPNL_STATUS iconos de estado].
 
-For that you need to place one or more
-[.IDPNL_APPENDIXOWNBITMAPS bitmap files with certain filenames]
-into a folder.
+Para ello es necesario colocar uno o m†s
+[.IDPNL_APPENDIXOWNBITMAPS archivos de imagen con ciertos nombres]
+en una carpeta.
 
-In order to load the bitmap files within this folder
+Para cargar los archivos de imagen de esta carpeta
 .ul
-- drag the folder onto the [=TITLE] window
+- arrastre la carpeta a la ventana del [=TITLE]
 ..
-- load the folder via the [.IDPNL_PROPERTIES_PAGEDISPLAY2 second display properties page]
+- cargue la carpeta mediante la
+[.IDPNL_PROPERTIES_PAGEDISPLAY2 segunda p†gina ÆS°mbolosØ de propiedades]
 
-Both actions open the [.IDPNL_CHANGEBITMAPS_DIALOG].
+Ambas acciones abren el [.IDPNL_CHANGEBITMAPS_DIALOG].
 
 .. ----------------------------------------
-.4 Status Image Dialog
+.4 Di†logo Iconos de estado
 .. ----------------------------------------
 .an IDPNL_CHANGEBITMAPS_DIALOG
 .res 402
 .
-The Status Image Dialog contains two containers, displaying
-the set of status symbols currently used on the left side, and
-the status symbols available in the folder being dropped on the [=TITLE] window
-on the right side. All symbols on the right side that are not yet active,
-are automatically selected.
+El di†logo Iconos de estado muestra dos contenedores, con el conjunto actual de
+iconos de estado en el lado izquierda, y los iconos de estado disponibles en la
+carpeta arrastrada sobre la ventana del [=TITLE] en el lado derecho. Todos los
+iconos del lado derecho que a£n no est†n activos se seleccionan autom†ticamente.
 
-The following actions can be performed:
+Se pueden llevar a cabo las siguientes acciones:
 .ul
-- the status symbols of the left side get active when the dialog is closed
-- all status symbols selected in the right container can be applied to the
-  left side by pressing the *[=IDT_IDPBS_APPLY]* pushbutton
-- the status symbols of the left side can be reset to the default built-in symbols
-  by pressing the *[=IDT_IDPBS_DEFAULT]* pushbutton
-- both containers can be reset to the current status of the program
-  by pressing the *[=IDT_IDPBS_UNDO]* pushbutton
+- los iconos de estado del lado izquierdo se activan al cerrar el di†logo
+- todos los iconos de estado seleccionados en el contenedor derecho se pueden
+  aplicar al lado derecho pulsando el bot¢n *[=IDT_IDPBS_APPLY]*
+- los iconos de estado del lado izquierdo pueden restablecerse a los valores
+  por omisi¢n internos pulsando el bot¢n *[=IDT_IDPBS_DEFAULT]*
+- ambos contenedores pueden restablecerse al estado actual del programa
+  pulsando el bot¢n *[=IDT_IDPBS_UNDO]*
 
 .. ----------------------------------------
-.3 Additional options for the standalone [=BASETITLE]
+.3 Opciones adicionales para el [=BASETITLE] independiente
 .. ----------------------------------------
 .an IDPNL_EXEOPTIONS
 .in __standalone
 .
-The [=TITLE] is available both as XCenter Widget as well as a standalone program.
-For the standalone program the following, additional options are available via the
-context menu *[=IDT_IDMEN_WINDOWCFG]* that are not required for the XCenter Widget:
+El [=TITLE] est† disponible tanto como herramienta del XCenter como programa
+independiente. Para el programa independiente est†n disponibles a travÇs del
+men£ de contexto *[=IDT_IDMEN_WINDOWCFG]* las siguientes opciones, que no son
+necesarias para la herramienta del XCenter:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDMEN_STAYONTOP]
-= select this option, if the window of the [=TITLE] is to stay on top of all others,
-  so that it is not hidden by any other window
+= seleccione esta opci¢n si la ventana del [=TITLE] debe flotar sobre todas las
+  dem†s, de forma que no quede oculta por ninguna otra ventana
 - [=IDT_IDMEN_HIDETLENTRY]
-= select this option, if the entry of the [=TITLE] is to be hidden within the window list
+= seleccione esta opci¢n si la entrada del [=TITLE] debe ocultarse de la lista
+  de ventanas del sistema
 - [=IDT_IDMEN_LARGESIZE]
-= select this option, if the window of the [=TITLE] is to be displayed in larger size
+= seleccione esta opci¢n si la ventana del [=TITLE] debe mostrarse con un
+  tama§o mayor
 
-In addition to that the window of the standalone program
-can be moved with mouse button one.
+Adem†s, la ventana del programa independiente se puede arrastrar con el primer
+bot¢n del rat¢n.
 
 .. ----------------------------------------
-.2 Configuration
+.2 Configuraci¢n
 .. ----------------------------------------
 .an IDPNL_CONFIG
 .
@@ -1176,229 +1219,226 @@ can be moved with mouse button one.
 .su V30 u 1
 
 .. ----------------------------------------
-.3 Configure [=BASETITLE]
+.3 Configurar el [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_CONFIG_CONFIGURE
 .
-The configuration of the [=TITLE] concerns two parts,
-namely the Wireless LAN connection, providing the physical
-connection (coparable to a network cable), and the
-TCP/IP interface of the Wireless LAN device, providing
-the logical connection.
+La configuraci¢n del [=TITLE] comprende dos partes, a saber: la conexi¢n de
+red inal†mbrica, que provee la conexi¢n f°sica (comparable a un cable de red),
+y la interfaz TCP/IP del dispositivo de red inal†mbrica, que proporciona la
+conexi¢n l¢gica.
 
-_*Configuring the Wireless LAN connection*_
+_*Configurar la conexi¢n de red inal†mbrica*_
 
-First of all, you can connect to immobile Wireless LANs
-with an access point and mobile *ad-hoc* or *peer* networks.
-Immobile, cabled networks provide access to itself
-for Wireless LAN clients by one or more access points,
-implementing a so-called basic or extended Wireless LAN service set.
-A mobile *ad-hoc* network instead consists of two or more
-Wireless LAN clients only and connects only these with each other,
-without requiring an access point.
+Para empezar, puede conectarse a redes inal†mbricas fijas con un punto de
+acceso y a redes m¢viles *ad-hoc* o *entre iguales*. Las redes fijas cableadas
+proporcionan los llamados puntos de acceso a los clientes de red inal†mbrica,
+estableciendo un as° llamado conjunto b†sico o extendido de servicios de red
+inal†mbrica. Por contra, una red m¢vil *ad-hoc* consiste s¢lo en dos o m†s
+clientes de red inal†mbrica y s¢lo los conecta entre s°, sin necesidad de un
+punto de acceso.
 
-Another distinction is to be made between
+Hay que establecer otra distinci¢n entre
 .ul compact
-- [.IDPNL_HOTSPOT public] (and therefore unsecured) networks,
-  which acess points are also called [.IDPNL_HOTSPOT hotspots]
-- private (and [.IDPNL_CONFIGURE_SECURITY secured]) networks
+- redes [.IDPNL_HOTSPOT p£blicas] (y por tanto no aseguradas), cuyos puntos de
+  acceso tambiÇn se denominan [.IDPNL_HOTSPOT puntos calientes o ÆhotspotsØ]
+- redes privadas (con [.IDPNL_CONFIGURE_SECURITY seguridad])
 
-Within this program [.IDPNL_PROFILEPROPERTIES Connection profiles] are used
-for setting up a Wireless LAN connections. Click onto the [=TITLE]
-widget/window with mouse button two and select one of the
-following actions
+Dentro de este programa se utilizan [.IDPNL_PROFILEPROPERTIES perfiles de conexi¢n]
+para establecer conexiones de red inal†mbrica. Pulse en la ventana/herramienta
+[=TITLE] con el segundo bot¢n del rat¢n y seleccione una de las siguientes
+acciones
 .ul compact
-- scan for or connect to a [.IDPNL_HOTSPOT public access point/hotspot] by actions
-  provided in the *[=IDT_IDMEN_HOTSPOT]* submenu, using a default
-  and built-in connection profile
-- create and use as many [.IDPNL_PROFILEPROPERTIES connection profiles]
-  as you like, to access specific Wireless LANs, by the following actions
+- buscar o conectarse a un [.IDPNL_HOTSPOT punto caliente/de acceso p£blico]
+  mediante el submen£ *[=IDT_IDMEN_HOTSPOT]*, utilizando un perfil de conexi¢n
+  interno por omisi¢n
+- crear y utilizar tantos [.IDPNL_PROFILEPROPERTIES perfiles de conexi¢n] como
+  quiera, para acceder a redes inal†mbricas espec°ficas, seleccionando las
+  acciones siguientes del men£:
 .ul compact
-  - create or modify a connection profile by selecting
+  - crear o modificar un perfil de conexi¢n seleccionando
     *[=IDT_IDMEN_EDITPROFILE]*
-  - activate a connection profile by the submenu *[=IDT_IDMEN_SELECTPROFILE]*
-  - optionally include self-defined connection profiles in the
+  - activar un perfil de conexi¢n con el submen£ *[=IDT_IDMEN_SELECTPROFILE]*
+  - incluir (opcionalmente) perfiles de conexi¢n ya definidos en la
     [.IDPNL_CONFIGURE_PROFILESCAN]
 .el
 
-_*Configuring the TCP/IP interface*_
+_*Configurar la interfaz TCP/IP*_
 
-After a Wireless LAN connection has been established,
-a setup of the required network protocols is required.
-Currently, the [=TITLE] supports the configuration of
-the *TCP/IP* interface of the Wireless LAN device
-Any other setup may be included by
-the user by a [.IDPNL_CONFIGURE_SCRIPT script],
-which will be called when (dis)connecting.
+Una vez establecida una conexi¢n de red inal†mbrica, es necesario configurar
+los protocolos de red correspondientes.
+Actualmente, el [=TITLE] soporta la configuraci¢n de la interfaz *TCP/IP*
+vinculada al dispositivo de red inal†mbrica. Cualquier otra configuraci¢n
+se puede [.IDPNL_CONFIGURE_SCRIPT ejecutar] mediante un archivo de proceso
+por lotes que puede invocar al (des)conectarse y que el propio usuario puede
+editar.
 
-Although the NDIS device driver for your Wireless LAN device
-will provide a *LAN* interface (Local Area Network), it
-nevertheless should be configured just like a *WAN* interface
-(Wide Area Network), so like a dial-in connection.
+Aunque el controlador de dispositivo NDIS proporciona una interfaz de red
+de *†rea local* (LAN, Local Area Network), a pesar de todo debe configurarse
+como una interfaz de red de *†rea extensa* (WAN, Wide Area Network), por
+ejemplo una conexi¢n mediante m¢dem o llamada telef¢nica.
 
-Therefore it is highly recommended to not configure it
-within the *TCP/IP configuration program*, but instead only by the
-program establishing or closing the WAN connection
-(here: by the [=TITLE])
+Por consiguiente, se recomienda encarecidamente no configurarla desde el
+*programa de configuraci¢n TCP/IP* sino en su lugar s¢lo a traves de un
+programa que establezca o cierre conexiones WAN (en este caso el [=TITLE]).
 
-Within a self-created [.IDPNL_PROFILEPROPERTIES connection profile],
-three types of [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration]
-can be selected:
+Dentro de cada [.IDPNL_PROFILEPROPERTIES perfil de conexi¢n] que se defina,
+se pueden seleccionar tres tipos de
+[.IDPNL_PROFILEPROPERTIES_PAGETCPIP configuraci¢n TCP/IP]:
 .ul compact
 - [=IDT_IDSTR_CONFIGTYPE_NONE]
 - [=IDT_IDSTR_CONFIGTYPE_DHCP]
 - [=IDT_IDSTR_CONFIGTYPE_MANUALLY]
 
-When connecting to a hotspot, a default built-in connection profile is being used,
-assuming that no security (no encryption) and automatic TCP/IP configuration via DHCP
-is provided.
+Al conectarse a un punto de acceso p£blico, se utiliza un perfil de conexi¢n
+interno, que asume que la red no es segura (sin cifrado) y se proporciona una
+configuraci¢n de TCP/IP autom†tica mediante DHCP.
 
-When home networks are extended by Wireless LAN access points, it is often asked
-how one can [.IDPNL_CONFIGURE_SWITCH switch between wireless and cabled
-connection to the same network].
+Cuando las redes domÇsticas incorporan puntos de acceso inal†mbricos, a menudo
+surge la cuesti¢n de c¢mo [.IDPNL_CONFIGURE_SWITCH alternar entre conexiones
+por cable e inal†mbricas a la misma red].
 
 .. ----------------------------------------
-.3 Using encryption in Wireless LANs
+.3 Utilizar cifrado en redes inal†mbricas
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SECURITY
 .
-When taking part in Wireless LANs, you must take countermeasures against
-attacks from outside, as your system otherwise can be accessed easily.
+Al conectarse a redes inal†mbricas, debe adoptar contramedidas contra ataques
+desde el exterior, o de lo contrario podr°a accederse con facilidad a su
+sistema.
 
-This is especially important, if you add a Wireless LAN access point
-to your own network, wich has a connection to the internet.
+Esto es especialmente importante si a§ade un punto de acceso inal†mbrico a su
+propia red y Çsta est† conectada a Internet.
 .at fc=red
-It is a widely spread mistake to think that a system not holding important data
-does not need to be protected. Any system that has connection to the internet
-may be misused for illegal actions within the internet, leaving your
-TCP/IP address as the only visible trace and with it you under suspect,
-having commmitted that illegal action. Moreover, if you don't have a flatrate for
-internet access, it may cause additional costs for you if somebody uses your
-internet connection.
+Es un error ampliamente extendido pensafr que un sistema que no contiene datos
+importantes no necesita ser protegido. Cualquier sistema que tenga una conexi¢n
+a internet puede ser utilizado para actividades criminales en ella, dejando
+su direcci¢n TCP/IP particular como £nico rastro visible y con Çl a vd. bajo
+sospecha de haber realizado esas actividades. Lo que es m†s, si no dispone de
+una tarifa plana de acceso a internet, ello puede acarrearle costes extra si
+alguien utiliza su conexi¢n a internet.
 .at
 
-Beside that clients (notebooks) taking part in a Wireless LAN, need extra protection.
-Depending on if the Wireless LAN is public or not, the following actions are recommended:
+Adem†s, los clientes (port†tiles) conectados a una res inal†mbrica necesitan
+protecci¢n extra. Dependiendo de si la red es p£blica o no, se recomiendan
+las siguientes acciones:
 
-_*Taking part in public Wireless LANs*_
+_*Conectarse a redes inal†mbricas p£blicas*_
 
-Public Wireless LANs are accessed via so-called hot spots, which are nothing else
-than a public and thus unsecured access point. When accessing a hot spot, it
-does obviously not make sense to use data encryption at all, as any encryption key would
-have necessarily to be publicly available anyway.
+A las redes inal†mbricas p£blicas se accede mediante los denominados Æpuntos
+calientesØ, que no son m†s que puntos de acceso p£blicos y por tanto no seguros.
+Al acceder a un punto caliente, obviamente no tiene sentido cifrar los datos,
+pues cualquier clave de cifrado ser°a accesible p£blicamente de todas formas.
 .
-In this case it is highly recommended to run a firewall sofware on your system to
-prevent possible attacks, being configured, to prevent any access to running
+En este caso se recomienda encarecidamente tener un programa cortafuegos en
+su sistema, para evitar posibles ataques, configurado para prevenir cualquier
+acceso a los siguientes programas en ejecuci¢n
 .ul compact
-- File and Print Services via the network protocol *NetBIOS over TCP/IP*
-- any TCP/IP services on your system like Web-, Telnet or FTP servers.
+- Servicios de Archivo e Impresi¢n a travÇs del protocolo de red *NetBIOS sobre
+ TCP/IP*
+- cualesquiera servicios TCP/IP en su sistema, como servidores Web, Telnet o
+FTP.
 
-As an alternative to using a firewall sofware, before activating a
-Wireless LAN connection the respecive services or programs can be stopped in
-order to eliminate attack targets.
+Como alternativa a utilizar un programa cortafuegos, antes de activar una
+conexi¢n de red inal†mbrica, se puede detener los servicios o programas
+respectivos para eliminar posibles objetivos de ataque.
 
-_*Taking part in private Wireless LANs*_
+_*Conectarse a redes inal†mbricas privadas*_
 
-When establishing a private Wireless LAN, no matter wether an access point is used
-or it is a so-called adhoc network without an access point, it is highly recommended to
-use the best encryption standard being available
-for all stations taking part. This is important as
+Al establecer una red inal†mbrica privada, no importa si se utiliza un punto de
+acceso o se trata de una denominda red ad hoc sin punto de acceso, se recomienda
+encarecidamente utilizar el mejor est†ndar de cifrado que estÇ disponible para
+todas las estaciones que se conecten. Esto es importante, pues
 .ul compact
-- a WPA or better WPA2 secured Wireless LAN is currently secure against known attacks
-  that may succeed against WEP secured Wireless LANs.
-  WPA/WPA2 encryption is only supported for Wireless LAN devices that are used with the
-  [.IDPNL_PREREQUISITES GenMac driver].
-- a WEP secured Wireless LAN at least is a less interesting target for attacks compared
-  to an unsecured one, especially for attackers that only want to have a quick and free
-  access to the internet. Nevertheless it can be hacked.
-- in some countries/states it is at least illegal to spy out a Wireless LAN being secured by
-  encryption
-
+- actualmente una red inal†mbrica cifrada mediante WPA, o mejor a£n WPA2, es
+  segura frente los ataques conocidos que pueden triunfar contra redes
+  inal†mbricas cifradas usando WEP. El cifrado WPA/WPA2 s¢lo est† disponible con
+  el [.IDPNL_PREREQUISITES controlador GenMac].
+- una red inal†mbrica cifrada mediante WEP es un objetivo menos interesante
+  para posibles atacantes comparada con una sin cifrar, especialmente para
+  aquellos que s¢lo quieran un r†pido acceso gratuito a internet. A pesar de
+  ello puede ser forzada.
+- en algunos pa°ses/estados es como m°nimo ilegal espiar una red inal†mbrica
+  protegida mediante cifrado.
 
 .. ----------------------------------------
-.3 Profile connection scan
+.3 B£squeda de perfiles de conexi¢n
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_PROFILESCAN
 .
-Self-defined [.IDPNL_PROFILEPROPERTIES connection profiles] can be
-included in a profile connection scan. When such a scan is started, the
-[=TITLE] loads one included profile after another, and stops, once
-a connection could be established with one of the profiles.
+Los [.IDPNL_PROFILEPROPERTIES perfiles de conexi¢n] que se definan pueden
+incluirse en la b£squeda de conexiones. Al iniciarla, el [=TITLE] va
+cargando cada perfil incluido hasta que logra establecer una conexi¢n.
 
-This makes sense only for private networks, as for accessing public networks
-it would be more useful to manually scan for or connect to a
-[.IDPNL_HOTSPOT public access point/hotspot] - for
-[.IDPNL_CONFIGURE_SECURITY security reasons] one should connect to a public
-hotspot only on purpose, and not accidentally/automatically.
+Esto s¢lo tiene sentido para redes privadas, pues para acceder a redes p£blicas
+ser°a m†s £til buscar manualmente o conectarse a un
+[.IDPNL_HOTSPOT punto caliente/de acceso p£blico]; por
+[.IDPNL_CONFIGURE_SECURITY razones de seguridad] uno s¢lo deber°a conectarse a
+un punto caliente a prop¢sito, no de forma accidental o autom†tica.
 
-Within the [.IDPNL_PROPERTIES_PAGESCAN] properties notebook page
-the connection scan can be configured to start automatically at
-program startup and/or on reinsertion of a PCMCIA card.
+En la p†gina [.IDPNL_PROPERTIES_PAGESCAN] del cuaderno de propiedades, se puede
+configurar la b£squeda de conexiones para iniciarse autom†ticamente al inicio
+del programa y/o al reinsertar una tarjeta PCMCIA.
 
-A common use case for the profile connection scan is to at least
-create two connection profiles, let's say one for each Wireless LAN
-network in the office and at home.
-When the [=TITLE] is configured to scan the included connection
-profiles on its startup, it will, at least after some seconds,
-always automatically establish a connection to one of the
-private networks in question, once the system is started in range
-of one of these.
+Un caso de uso com£n para la b£squeda de perfiles de conexi¢n es crear al menos
+dos de ellos, por ejemplo uno para la red inal†mbrica del trabajo y la de casa.
+Cuando el [=TITLE] se configura para buscar los perfiles de conexi¢n al
+iniciarse, siempre establecer† autom†ticamente, posiblemente tras unos segundos,
+con una de las redes privadas en cuesti¢n, una vez que el sistema se inicia
+dentro del alcance de una de Çstas.
 
 .. ----------------------------------------
-.3 Using scripts for (dis)connect events
+.3 Archivos por lotes en eventos de (des)conexi¢n
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT
 .
-[=TITLE] can execute scripts (plain CMD scripts or REXX type) on connect
-and disconnect events in order to process any user defined commands for your
-Wireless LAN connections.
+El [=TITLE] puede ejecutar archivos de proceso por lotes (archivos CMD
+sencillos o en REXX) al (des)conectarse a/de la red inal†mbrica para
+procesar los programas o mandatos que el usuario quiera o necesite.
 
-This script is executed
+Este archivo por lotes se ejecuta
 .ul compact
-- after the TCP/IP interface has been configured  or
-- before it is unconfigured
+- tras configurarse la interfaz TCP/IP, o
+- antes de anular su configuraci¢n
 
 [=TOPICS]
 .su H50
 
 .. ----------------------------------------
-.4 Script and log filenames
+.4 Nombres para el archivo por lotes y de registro
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_FILES
 .
-The following files are used by [=TITLE] when
-existing within the
-[.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
+El [=TITLE] utiliza los siguientes archivos cuando existen en la
+[.IDPNL_PROPERTIES_PAGESCRIPT v°a de acceso del archivo por lotes]:
 .pl [=PARMLIST_PARMS]
 - xwlan.cmd
-= either a [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] or
-  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] style script
+= un archivo [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] o
+  [.IDPNL_CONFIGURE_SCRIPT_REXX REXX]
 - xwlan.in
-= text file containing the data for
-  [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT keyboard input redirection]
+= archivo de texto conteniendo datos para
+  [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT redirecci¢n de entrada por teclado]
 
-The following files are written by [=TITLE]
-within the
-[.IDPNL_PROPERTIES_PAGESCRIPT script directory]:
+El [=TITLE] escribe los siguientes archivos en la
+[.IDPNL_PROPERTIES_PAGESCRIPT v°a de acceso del archivo por lotes]:
 .pl [=PARMLIST_PARMS]
 - xwlan.log
-= cummulated logfile with the standard output and error output
-  of the calls to the xwlan.cmd script
+= archivo de registro acumulativo de las salidas est†ndar y de errores del
+  archivo por lotes xwlan.cmd
 - xwlan.#xxx#
-= where #xxx# is a three digit random number: temporary logfile
-  with the output of one call to the xwlan.cmd script. In case that
-  such a temporary logfile cannot be appended to the cumulated logfile,
-  the temporary logfile remains in the script directory
+= donde #xxx# es un n£mero aleatorio de tres cifras: archivo de registro
+  temporal con la salida de una invocaci¢n del archivo por lotes xwlan.cmd.
+  En caso de que este archivo temporal no pueda anexarse al registro
+  acumulativo, este archivo de registro temporal no se elimina
 
 .. ----------------------------------------
-.4 Using a CMD script
+.4 Utilizar un archivo por lotes CMD
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_CMD
 .
-When using a plain [.IDPNL_APPENDIXSCRIPT_CMD CMD script]
-for (dis)connect events,
-the following environment variables are passed to it in
-order to allow to take appropriate action within the script:
+Al utilizar un [.IDPNL_APPENDIXSCRIPT_CMD archivo CMD simple] para los eventos
+de (des)conexi¢n, se le pasan las siguientes variables de entorno para que se
+puedan emprender las acciones apropiadas dentro del archivo:
 .ul compact
 - [.FN_VAR_EVENT WLAN__EVENT]
 - [.FN_VAR_PROFILENAME WLAN__PROFILENAME]
@@ -1412,14 +1452,13 @@ order to allow to take appropriate action within the script:
 - [.FN_VAR_SCRIPTDIR WLAN__SCRIPTDIR]
 
 .. ----------------------------------------
-.4 Using a REXX script
+.4 Utilizar un programa REXX
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_REXX
 .
-When using a [.IDPNL_APPENDIXSCRIPT_REXX REXX script]
-for (dis)connect events,
-the following variables are passed to it in
-order to allow to take appropriate action within the script:
+Al utilizar un [.IDPNL_APPENDIXSCRIPT_REXX programa REXX] para los eventos
+de (des)conexi¢n, se le pasan las siguientes variables para que se
+puedan emprender las acciones apropiadas dentro del programa:
 .ul compact
 - [.FN_VAR_EVENT WLan.__EVENT]
 - [.FN_VAR_PROFILENAME WLan.__PROFILENAME]
@@ -1433,84 +1472,88 @@ order to allow to take appropriate action within the script:
 - [.FN_VAR_SCRIPTDIR WLan.__SCRIPTDIR]
 
 .. ----------------------------------------
-.4 running the script asynchronously
+.4 ejecutar el archivo por lotes as°ncronamente
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_ASYNC
 .
-By default, [=TITLE] waits for the end of the script execution before further
-processing a disconnect or connect procedure, so that more actions can only
-be taken after a script has ended.
+Por omisi¢n, el [=TITLE] espera a que concluya la ejecuci¢n del archivo por
+lotes antes de continuar procesando el procedimiento de conexi¢n o desconexi¢n,
+para que cualesquiera otras acciones s¢lo puedan tener lugar despuÇs.
 
-When a script needs much time to execute an event and therefore blocks the
-[=TITLE] too long, on the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page
-the option *[=IDT_IDCHB_WAITFORSCRIPTS]* can be deselected.
+Cuando un archivo por lotes necesita mucho tiempo para procesar un evento y por
+tanto bloquea el [=TITLE] demasiado tiempo, se puede deseleccionar la opci¢n
+*[=IDT_IDCHB_WAITFORSCRIPTS]* en la p†gina de propiedades
+[.IDPNL_PROPERTIES_PAGESCRIPT].
 
-Then the execution of an event will not any longer block the [=TITLE].
-In every case only one scrpt will be executed at a time, for that
-each call to the script, being started in a separate thread, waits for
-the end of the script call currently running.
+En estos casos el procesamiento de un evento ya no bloquea el [=TITLE].
+S¢lo puede ejecutarse un archivo por lotes cada vez en todos los casos. Para
+ello, cada invocaci¢n del archivo, iniciada en un hilo separado, espera a que
+termine el archivo por lotes que estÇ en ejecuci¢n actualmente.
 
-There will be a problem though if by repeated user interaction the script
-is called multiple times and these calls wait together for the end of the
-currently running script - in such a case the order of the calls is not
-guaranteed.
+Puede presentarse un problema si a base de repetida interacci¢n con el usuario
+el archivo por lotes es llamdo m†s de una vez y estas instancias esperan juntas
+a que termine la ejecuci¢n actual del archivo por lotes. En tal caso, no se
+puede garantizar el orden de las llamadas.
 
-In order to avoid this problem:
+Para evitar este problema:
 .ul compact
-- let the [=TITLE] call the scripty synchronously again
-- take lenghty commands into a separate script, which would be
-  launched with the [inf:cmdref START] command from within the
-  [=TITLE] script.
+- haga que el [=TITLE] vuelva a llamar al archivo por lotes s°ncronamente
+- coloque los mandatos m†s largos en un archivo por lotes separado que se
+  llame que se inicie mediante el mandato [inf:cmdref START] desde el archivo
+  por lotes del [=TITLE].
 
 .. ----------------------------------------
-.4 Using Keyboard Input Redirection
+.4 Utilizar redirecci¢n de entrada por teclado
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_REDIRINPUT
 .
-In case that any command executed within the script
-needs keyboard input, you may use the contents of the
-file [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in]
-within the [.IDPNL_PROPERTIES_PAGESCRIPT script directory]
-in place of keyboard input. Otherwise the scipt may just hang and
-never end when executing commands expecting keyboard input.
+En caso de que cualquier mandato ejecutado desde el archivo por lotes necesite
+entrada por teclado, puede utilizar el contenido del archivo
+[.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in] en el
+[.IDPNL_PROPERTIES_PAGESCRIPT directorio del archivo por lotes]
+en vez de la entrada por teclado. De otro modo, el archivo por lotes
+puede bloquearse y no terminar si ejecuta mandatos que esperan
+entrada por el teclado.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- this will work only for commands *not flushing the keyboard buffer*
-  before accepting the keyboard input. Commands flushing the keyboard
-  buffer cannot be used in the xwlan.cmd script.
+- esto s¢lo funcionar† para mandatos *que no vac°en el b£fer de teclado*
+  antes de aceptar entrada por el teclado. No se pueden utilizar mandatos
+  que vac°en el b£fer de teclado en el archivo por lotes xwlan.cmd.
 .at
 
 .. ----------------------------------------
-.4 Important Working Directory Considerations
+.4 Consideraciones importantes sobre el directorio de trabajo
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_WORKINGDIR
 .
-When the widget of the [=TITLE] executes a script,
-the root directory of the boot drive of the operating system
-is the current directory.
+Cuando el [=TITLE] ejecuta un archivo por lotes,
+el directorio actual es el directorio ra°z de la unidad de arranque del
+sistema operativo.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- the script may not change the current directory or at least reset it
-  to the previous directory before ending your script, otherwise you
-  change the working directory for the complete *Workplace Shell*, this may
-  lead to unpredictable results.
-- in order to reset the current directory the following methods can be used
+- el archivo por lotes no puede cambiar el directorio actual o al menos
+  restablecerlo al directorio anterior antes de que finalice el archivo por
+  lotes; de lo contrario se cambia el directorio de trabajo para el
+  Escfritorio (el *Workplace Shell*) al completo, lo que puede derivar en
+  resultados impredecibles.
+- para restablecer el directorio actual se pueden utilizar los siguientes
+  mÇtodos
 .ul
-  - in a [.IDPNL_APPENDIXSCRIPT_CMD CMD script]
+  - en un [.IDPNL_APPENDIXSCRIPT_CMD archivo por lotes CMD]
 .ul compact
-    - at start execute the [inf:cmdref SETLOCAL] command and
-    - at the end exectute the [inf:cmdref ENDLOCAL] command
+    - al principio, ejecute el mandato [inf:cmdref SETLOCAL] y
+    - al final, ejecute el mandato  [inf:cmdref ENDLOCAL]
 .el
 .
-    Note hoever that these commands cannot be nested.
-  - in a [.IDPNL_APPENDIXSCRIPT_REXX REXX script]
+    Tenga en cuenta, sin embargo, que estos mandatos no pueden anidarse.
+  - en un [.IDPNL_APPENDIXSCRIPT_REXX programa REXX]
 .ul compact
-    - at start call the [inf:rexx SETLOCAL] function and
-    - at the end call the [inf:rex ENDLOCAL] function
+    - al principio, invoque la funci¢n [inf:rexx SETLOCAL] y
+    - al final, invoque la funci¢n [inf:rex ENDLOCAL]
 .el
 .el
 .at
@@ -1519,12 +1562,12 @@ is the current directory.
 .fn
 .an FN_VAR_EVENT
 .
-CMD script variable: WLAN__EVENT
+variable de archivo por lotes CMD: WLAN__EVENT
 .
-REXX script variable: WLan.__EVENT
+variable para programas REXX: WLan.__EVENT
 
-This variable specifies the event that the script is called on,
-and has one of the following values:
+Esta variable especifica el evento que invoca el archivo por lotes,
+y tiene uno de los siguientes valores:
 .ul compact
 - CONNECT
 - DISCONNECT
@@ -1534,40 +1577,41 @@ and has one of the following values:
 .fn
 .an FN_VAR_PROFILENAME
 .
-CMD script variable: WLAN__PROFILENAME
+variable de archivo por lotes CMD: WLAN__PROFILENAME
 .
-REXX script variable: WLan.__PROFILENAME
+variable para programas REXX: WLan.__PROFILENAME
 
-This variable specifies the name of the profile,
-like entered on the [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION]
-profiles properties page.
+Esta variable espefica el nombre del perfil
+tal como se ha introducido en la p†gina
+[.IDPNL_PROFILEPROPERTIES_PAGECONNECTION] de las
+propiedades del perfil.
 
-If a connection to a [.IDPNL_HOTSPOT hotspot] is active,
-this variable is empty.
+Si hay activa una conexi¢n a un [.IDPNL_HOTSPOT punto caliente],
+esta variable est† vac°a.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_SSID
 .
-CMD script variable: WLAN__SSID
+variable de archivo por lotes CMD: WLAN__SSID
 .
-REXX script variable: WLan.__SSID
+variable para programas REXX: WLan.__SSID
 
-This variable specifies the [=IDT_IDTXT_SSIDCAPTION] of the access point
-connected to.
+Esta variable especifica el [=IDT_IDTXT_SSIDCAPTION] del
+punto de acceso con el que hay conexi¢n.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_IPCONFIG
 .
-CMD script variable: WLAN__IPCONFIG
+variable de archivo por lotes CMD: WLAN__IPCONFIG
 .
-REXX script variable: WLan.__IPCONFIG
+variable para programas REXX: WLan.__IPCONFIG
 
-This variable specifies the type of TCP/IP configuration being taken,
-like entered on the [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
-profiles properties page,
-and has one of the following values:
+Esta variable especifica el tipo de configuraci¢n TCP/IP que se realiza,
+tal como se establece en la p†gina [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+de propiedades del perfil,
+y tiene uno de los siguientes valores:
 .ul compact
 - NONE
 - MANUALLY
@@ -1578,87 +1622,88 @@ and has one of the following values:
 .fn
 .an FN_VAR_IPINTERFACE
 .
-CMD script variable: WLAN__IPINTERFACE
+variable de archivo por lotes CMD: WLAN__IPINTERFACE
 .
-REXX script variable: WLan.__IPINTERFACE
+variable para programas REXX: WLan.__IPINTERFACE
 
-This variable specifies the TCP/IP interface that the
-Wireless LAN device is bound to.
+Esta variable especifica la interfaz TCP/IP a la que
+est† vinculado el dispositivo de red inal†mbrica.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_IPADDRESS
 .
-CMD script variable: WLAN__IPADDRESS
+variable de archivo por lotes CMD: WLAN__IPADDRESS
 .
-REXX script variable: WLan.__IPADDRESS
+variable para programas REXX: WLan.__IPADDRESS
 
-This variable specifies the TCP/IP address that the interface
-of the Wireless LAN device is currently configured to.
+Esta variable especifica la direcci¢n TCP/IP configurada
+para la interfaz del dispositivo de red inal†mbrica.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_IPNETMASK
 .
-CMD script variable: WLAN__IPNETMASK
+variable de archivo por lotes CMD: WLAN__IPNETMASK
 .
-REXX script variable: WLan.__IPNETMASK
+variable para programas REXX: WLan.__IPNETMASK
 
-This variable specifies the network mask that the interface of
-the Wireless LAN device is currently configured to.
+Esta variable especifica la m†scara de red configurada
+para la interfaz del dispositivo de red inal†mbrica.
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_DRIVERNAME
 .
-CMD script variable: WLAN__DRIVERNAME
+variable de archivo por lotes CMD: WLAN__DRIVERNAME
 .
-REXX script variable: WLan.__DRIVERNAME
+variable para programas REXX: WLan.__DRIVERNAME
 .
-Script variable: DRIVERNAME
+variable de archivo por lotes: DRIVERNAME
 
-This variable specifies the name of your Wireless LAN device
-driver, like e.g.: *PRISMC$*
+Esta variable especifica el nombre del controlador de su
+dispositivo de red inal†mbrica, como p.e.: *PRISMC$*
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_DRIVERTITLE
 .
-CMD script variable: WLAN__DRIVERTITLE
+variable de archivo por lotes CMD: WLAN__DRIVERTITLE
 .
-REXX script variable: WLan.__DRIVERTITLE
+variable para programas REXX: WLan.__DRIVERTITLE
 
-This variable specifies the title of your Wireless LAN device
-driver, like e.g.: *Generic PRISM driver for PCMCIA/PLX cards*
+Esta variable especifica el t°tulo del controlador de su
+dispositivo de red inal†mbrica, como p.e.:
+*Generic PRISM driver for PCMCIA/PLX cards*
 
 .. + + + + + + + + + + + + + + + + + + + +
 .fn
 .an FN_VAR_SCRIPTDIR
 .
-CMD script variable: WLAN__SCRIPTDIR
+variable de archivo por lotes CMD: WLAN__SCRIPTDIR
 .
-REXX script variable: WLan.__SCRIPTDIR
+variable para programas REXX: WLan.__SCRIPTDIR
 
-This variable specifies the script directory
-that the script resides in,
-like entered on the [.IDPNL_PROPERTIES_PAGESCRIPT]
-properties page.
+Esta variable especifica el directorio en el que
+se encuentra el archivo por lotes, tal como se
+introduce en la p†gina de propiedades
+[.IDPNL_PROPERTIES_PAGESCRIPT].
 
 .. ----------------------------------------
-.3 Wireless and cabled connection to the same Network
+.3 Conexi¢n inal†mbrica y por cable a la misma red
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID
 .
-It has frequently been asked how a user connect from a
-notebook to the same (home) network twice,
-both with a wireless and a cabled connection at the same time.
-There was also the expectation that the system would on its own
-detect which of the two connections would be available,
-and on the fly switch between the two. If both connections
-would be available, the system would automatically
-choose the faster one.
+Se pregunta con frecuencia c¢mo conectarse desde un port†til a
+la misma red (domÇstica) dos veces, desde una conexi¢n por
+cable y otra inal†mbrica simult†neamente. La expectativa ser°a
+que el sistema detecte por su cuenta cu†l de las conexiones
+est† disponible, y cambie sobre la marcha de una a otra. Si las
+dos conexiones estuviesen disponibles, el sistema elegir°a
+autom†ticamente la m†s r†pida.
 
-*Unfortunately this is not possible.*
+*Desgraciadamente esto no es posible.*
+
 .
 [=TOPICS]
 .su 1 H50
@@ -1668,326 +1713,312 @@ choose the faster one.
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_SCENARIO
 .
-Lets take a widely used network setup, consisting of
+Tomemos una configuraci¢n de red muy frecuente, consistente en
 .ul compact
-- a (A)DSL router, also serving as a Wireless LAN access point and DHCP server
-- a notebook with a installed and working Wireless LAN device
+- un enrutador (A)DSL, que tambiÇn sirve como punto de acceso de red inal†mbrica
+  y servidor DHCP
+- un port†til con un dispositivo de red inal†mbrica instalado y funcional
 
-The following applies to the scenario:
+Notas:
 .ul compact
-- the example would also apply if no DHCP server, but instead static TCP/IP
-  addresses are being used
-- Instead of a DSL router or in addition to that, one
-  or more desktop PCs can take part in this scenario. also in such case
-  the problem will be that _any_ of the other network components
-  (may it be a router or any other PC) should be reachable by
-  cable or wireless at any time.
+- El ejemplo tambiÇn servir°a sin servidor DHCP si se utilizaran direcciones
+  TCP/IP est†ticas en su lugar.
+- En vez de un enrutador DSL, o adem†s de Çste, puede haber uno o m†s PCs de
+  escritorio en el escenario.  TambiÇn, en tal caso, al problema ser† que
+  _cualquiera_ de los otros componentes de la red (sea un enrutador o cualquier
+  otro PC) deber°a estar accesible por cable o conexi¢n inal†mbrica en
+  todo momento.
 
-In our sample scenario the TCP/IP configuration would be:
+En nuestro escenario de ejemplo la configuraci¢n TCP/IP ser°a:
 
-_*router/access point/DHCP server*_
+_*enrutador/punto de acceso/servidor DHCP*_
 .fo off
 lan0 192.168.1.1/255.255.255.0
 .fo on
 
-_*notebook*_
+_*port†til*_
 .fo off
-  cabled lan0     192.168.1.2/255.255.255.0
-wireless lan1     192.168.1.3/255.255.255.0
-default route to  192.168.1.1/255.255.255.0
+cable lan0 192.168.1.2/255.255.255.0
+radio lan1 192.168.1.3/255.255.255.0
+ruta por omisi¢n a 192.168.1.1/255.255.255.0
 .fo on
 
 [=NOTE]
 .ul
-- in the notebook both a cabled and a wireless
-  TCP/IP interface is configured for the same TCP/IP subnetwork
-  (192.168.1), as they get their configuration from the very same
-  DHCP server. This needed also to be the case if these interfaces
-  would be configured with static TCP/IP addresses, as both are intended
-  to reach every other component in the TCP/IP subnetwork
-  (here: the router).
-- while the OS/2 and eComstation DHCP client
-  is restricted to one DHCP configured LAN interface only, it is still possible
-  to configure a second interface by DHCP. This can be done by stopping dhcpcd.exe
-  first (dhcpmon /t or kill) before calling *dhcpstrt* to request another DHCP lease.
+- en el port†til las interfaces TCP/IP inal†mbrica y por cable est†n
+  configuradas para la misma subred TCP/IP (192.168.1.1), pues establecen su
+  configuraci¢n desde el mismo servidor DHCP. êste tendr°a que ser tambiÇn el
+  caso si estas interfaces se configurasen con direcciones TCP/IP, puesto
+  que se pretende que ambas puedan acceder a todos los dem†s componentes de
+  la subred TCP/IP (en este caso: el enrutador).
+- aunque el cliente DHCP de OS/2 y eComStation se restringe a una sola
+  interfaz LAN configurada, a£n es posible configrar una segunda interfaz por
+  DHCP. Esto puede hacerse deteniedo primero dhcpcd.exe (dhcpmon /t o matar el
+  proceso) antes de ejecutar *dhcpstrt* para soliciar otra cesi¢n DHCP.
 .
-  This is exactly the action taken by the [=TITLE].
+  êsta es exactamente la acci¢n que lleva a cabo el [=TITLE].
 
 .. ----------------------------------------
-.4 TCP/IP address range conflict
+.4 Conflicto de rango de direcciones TCP/IP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT
 .
-A limitation of the TCP/IP network protocol is that a
-system may have only one network interface configured for
-one TCP/IP subnetwork (in our sample scenario: 192.168.1).
-If that is not the case, the TCP/IP stack cannot not longer
-uniquely decide by the given configuration wich interface
-is be used to send TCPIP pakets to systems taking part
-in that very TCP/IP network (such as the router,
-configured to _192.168.1_.1).
+Una limitaci¢n del protocolo de red TCP/IP es que un sistema s¢lo puede tener
+una interfaz de red configurada para una subred TCP/IP (en nuestro escenario de
+ejemplo: 192.168.1).
+En otro caso, la pila TCP/IP ya no puede decidir de forma £nica por la
+configuraci¢n dada quÇ interfaz usar para enviar paquetes TCPIP a los sistemas
+conectados a esa misma red TCP/IP (como por ejemplo, el enrutador,
+configurado como _192.168.1_.1).
 
-If more than one interface is configured for the same subnetwork,
-or better, the address range of the subnetwork, these interfaces
-are in conflict to each other. In such a case the TP/IP stack will
-decide itself which interface to use for the subnetwork. The
-interface with the lowest address is preferred, and all conflicting
-interfaces are being ingnored. The connection to the given network
-will work while the preferred interface has a physical connection.
+Si hay m†s de una interfaz configurada para la misma subred, o mejor, el rango
+de direcciones de la subred, estas interfaces est†n en conflicto entre s°. En
+tal caso la pila TCP/IP decidir† por s° misma quÇ interfaz utilizar para la
+subred. Se prefiere la interfaz con la direcci¢n m†s baja, y todas las
+interfaces en conflicto se ignoran. La conexi¢n a la red dada funcionar†
+mientras la interfaz preferida estÇ f°sicamente conectada.
 
-In our [.IDPNL_CONFIGURE_HYBRID_SCENARIO sample] on the notebook all
-pakets to the network 192.168.1
-would be send over the interface lan0, while lan1 would be completely
-ignored. If the user would then pull the network cable, the
-connection would just be dead. It would not matter that the
-wireless connection is still available, as the corresponding
-interface would still be ignored.
+En nuestro [.IDPNL_CONFIGURE_HYBRID_SCENARIO ejemplo] del port†til todos los
+paquetes a la red 192.168.1 se enviar°an por la interfaz lan0 mientras que la
+lan1 ser°a ignorada por completo. Si el usuario retirase el cable de red, el
+equipo quedar°a desconectado. No importar°a que la conexi¢n inal†mbrica a£n
+estuviese disponible, puesto que la interfaz correspondiente seguir°a siendo
+ignorada.
 
-The same problem would show up if the wireless interface would be
-configured to the lower address. Then the connection would not
-work any longer if the Wireless LAN connection would fail,
-no matter if the cabled interface would still be available or not.
+Aparecer°a el mismo problema si la interfaz inal†mbrica se configurase con la
+direcci¢n m†s baja. El equipo quedar°a desconectado si fallara la conexi¢n
+inal†mbrica, sin importar que el interfaz cableado siguiera disponible.
 
 .. ----------------------------------------
-.4 Automatic detection of a TCP/IP address range conflict
+.4 Detecci¢n autom†tica de conflictos de rango de direcciones TCP/IP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_DETECTCONFLICT
 .
-A possibly existing [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT address range conflict]
-described here will be automatically detected, if the configuration
-of the TCP/IP interface of the Wireless LAN device has been
-performed by the [=TITLE] or by DHCP. In order to resolve the
-conflict, the user gets prompted to decide to take back the configuration
-of either of the conflicting interfaces, Wireless LAN or cabled.
+El posible [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT conflicto de rangos de
+direcciones] aqu° descrito se detectar°a autom†ticamente si la configuraci¢n
+de la interfaz TCP/IP del dispositivo de red inal†mbrica se realiza a travÇs
+del [=TITLE] o por DHCP. Para resolver el conflicto, se pide al usuario que
+decida retirar la configuraci¢n de cualquiera de los interfaces, el cableado
+o el inal†mbrico.
 
-This is also used when [.IDPNL_CONFIGURE_HYBRID_SOLUTION] on user request.
+TambiÇn se hace esto al [.IDPNL_CONFIGURE_HYBRID_SOLUTION] a petici¢n del
+usuario.
 
 .. ----------------------------------------
-.4 switching between TCP/IP interfaces
+.4 alternar entre interfaces TCP/IP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_SOLUTION
 .
-In order to avoid the [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT]
-and possibly dead dead connection,
-it is necessary to explicitly switch back and forth between the cabled
-and the wireless interface.
+Para evitar el [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] y posiblemente el quedar
+sin conexi¢n, es necesario alternar expl°citamente entre las interfaces con
+cable e inal†mbrica.
 
-In means of the TCP/IP stack this would be accomplished by
-deleting one interface and configure the other one, so that
-only one interface is configured for the same TCP/IP subnetwork
-at a time.
+En tÇrminos de la pila TPC/IP esto se conseguir°a eliminando una interfaz y
+configurando la otra, de tal modo que cada vez haya una sola interfaz
+configurada para la misma subred TCP/IP a la vez.
 
-When switching, it would also be necessary to delete
-the default route before switching, and to reestablish the default route
-after the switch, as this definition is bound to the currently
-active interface. Also the contents of the ARP cache must be flushed
-in order to rebuild all connection information, now using the
-default route over the newly configured interface.
+Al cambiar de una a otra, tambiÇn ser°a necesario eliminar la ruta por omisi¢n
+antes de hacer el cambio, ya que esta definici¢n est† vinculada a la interfaz
+actualmente activa. TambiÇn debe vaciarse el cachÇ ARP para reconstruir toda la
+informaci¢n de conexi¢n, utilizando ahora la ruta por omisi¢n sobre la nueva
+interfaz configurada.
 
-This switch mechanism to a certain extent is supported by
-the [=TITLE]. If that feature is required, configure
-this program following the instructions in:
+Este mecanismo de cambio est† soportado hasta cierto punto por el [=TITLE].
+Si necesita esta funci¢n, configure este programa de acuerdo con las
+instrucciones en:
 .sl compact
 - [.IDPNL_CONFIGURE_SWITCH]
 
 .. ----------------------------------------
-.3 Switching between wireless and cabled connections
+.3 Alternar entre conexiones por cable e inal†mbrica
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SWITCH
 .
-Perform the following configuration steps in order
-to be able to switch between wireless and cabled
-connection to one given network:
+Para poder alternar entre conexi¢n inal†mbrica y por clable a una misma red,
+siga los siguientes pasos de configuraci¢n:
 .ul
-- within the *TCP/IP configuration program*
+- dentro del *programa de configuraci¢n TCP/IP*
 .ul compact
-  - configure the TCP/IP interface for the cabled network interface card
-  - _don't_ configure the TCP/IP interface for your Wireless LAN device
+  - configure la interfaz TCP/IP de la tarjeta de red con la interfaz por cable
+  - _no_ configure la interfaz TCP/IP para el dispositivo de red inal†mbrica
 ..
-- create a connection profile for the Wireless LAN network
-  (see [.IDPNL_CONFIG_CONFIGURE] for details)
+- cree un perfil de conexi¢n para la red inal†mbrica
+  (vea [.IDPNL_CONFIG_CONFIGURE] para m†s detalles)
 .ul compact
-  - on the properties notebook [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
-    for this connection profile select either:
-    - *[=IDT_IDSTR_CONFIGTYPE_DHCP]* or
+  - en el cuaderno de propiedades [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+    seleccione para este perfil de conexi¢n bien:
+    - *[=IDT_IDSTR_CONFIGTYPE_DHCP]* o
     - *[=IDT_IDSTR_CONFIGTYPE_MANUALLY]*
-    for the TCP/IP interface of the Wireless LAN device. If you choose manual
-    configuration, don't forget to configue the TCP/IP address of the
-    router component of your network providing internet access as the
-    default gateway address
+    para la interfaz TCP/IP del dispositivo de red inal†mbrica. Si elige
+    configurarlo manualmente, no olvide configurar la direcci¢n TPC/IP del
+    componente enrutador de su red que proporcione acceso a internet como
+    direcci¢n de la puerta de enlace por omisi¢n
 ..
-- on the properties notebook page [.IDPNL_PROPERTIES_PAGETCPIP]
-  select the option *[=IDT_IDCHB_EXECSETUP]*, executing parts of
-  the *TCP/IP LAN configuration* (setup.cmd), when a
-  Wireless LAN connection is disconnected from.
-  This will reset the configuration of TCP/IP interfaces and routes
-  to the state after system startup, so that the TCP/IP interface
-  of the cabled network interface is properly reconfigured.
+- en la p†gina [.IDPNL_PROPERTIES_PAGETCPIP] del cuaderno de propiedades,
+  seleccione la opci¢n *[=IDT_IDCHB_EXECSETUP]*, que ejecuta parte de la
+  *configuraci¢n TCP/IP de la red local* (setup.cmd) cuando se desconecta
+  el sistema de una red inal†mbrica. Esto restablecer† la configuraci¢n de sus
+  interfaces y rutas TCP/IP al mismo estado que al inicio del sistema, de tal
+  modo que la interfaz TCP/IP correspondiente a la conexi¢n por cable quede
+  correctamente reconfigurada.
 
-When the system is configured like this, after startup
-it will first configure the cabled connection. The switch
-between cabled and wireless interface takes place as follows:
+Cuando el sistema se configura as°, al iniciarse configurar† primero la
+conexi¢n por cable. La alternancia entre las interfaces con cable e inal†mbrica
+tiene lugar como se detalla a continuaci¢n:
 
-_*Switching to Wireless LAN connection*_
+_*Cambiar a conexi¢n inal†mbrica*_
 
-When the [=TITLE] establishes a connection to the access
-point of your Wireless LAN, it will automatically configure
-the TCP/IP interface of your Wireless LAN device.
-It then will detect the [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] and
-bring up a prompt for the user. Here it can be selected wether
-the configuration of the TCP/IP interface o the wireless or cabled
-network interface card should be kept.
-Pess *Yes* to keep the configuration of the wireless interface,
-and to discard the configuration of the cabled interface. With this
-the switch to the wireless interface has finished.
+Cuando el [=TITLE] establece conexi¢n con el punto de acceso de su red
+inal†mbrica, autom†ticamente configurar† la interfaz TCP/IP de su dispositivo
+de red inal†mbrica. A continuaci§on detectar† el
+[.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] y le mostrar† un di†logo. Aqu° puede
+seleccionarse si deber°a mantenerse la configuraci¢n de la interfaz TCP/IP del
+dispositivo de red inal†mbrica o por cable.
+Pulse *S°* para mantener la configuraci¢n de la interfaz inal†mbrica y
+descartar la configuraci¢n de la interfaz por cable. Con esto termina el
+cambio a la interfaz inal†mbrica.
 
 [=NOTE]
 .ul
-- in order to make sure that the [=TITLE] does not accidentally
-  configure the Wireless LAN interface, and with it possibly disturb
-  a running TCP/IP data transfer (such as a FTP download etc.), you may
-  want to disable the radio by deselecting *[=IDT_IDMEN_ENABLERADIO]*
-  within the context menu of the [=TITLE] widget/window.
+- para asegurarse de que el [=TITLE] no configura la interfaz de red
+  inal†mbrica accidentalmente, y con ello posiblemente interrumpir
+  transferencias de datos que estÇn en marcha (p.e. descargas por FTP, etc.),
+  puede querer desactivar la antena de radio desmarcando
+  *[=IDT_IDMEN_ENABLERADIO]* en el men£ de contexto de la herramienta del
+  XCenter o ventana del [=TITLE].
 .
-  You can also setup the program to turn off the radio on startup,
-  within the properties notebook page [.IDPNL_PROPERTIES_PAGERADIO]
-  select the option *[=IDT_IDRBT_RADIOOFF]*.
+  TambiÇn puede configurar el programa para que apague la antena de radio al
+  iniciarse: en la p†gina [.IDPNL_PROPERTIES_PAGERADIO] del cuaderno de
+  propiedades, seleccione la opci¢n *[=IDT_IDRBT_RADIOOFF]*.
 ..
-- in order to prevent the [=TITLE] from asking you every time
-  about switching to the Wireless LAN device, within the
-  properties notebook page [.IDPNL_PROPERTIES_PAGETCPIP]
-  set the value for the option *[=IDT_IDTXT_CONFLRESOLVE]* to
+- para evitar que el [=TITLE] le pregunte cada vez si cambiar al dispositivo
+  de red inal†mbrica, en la p†gina [.IDPNL_PROPERTIES_PAGETCPIP] del cuaderno
+  de propiedades establezca la opci¢n *[=IDT_IDTXT_CONFLRESOLVE]* en
   *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
 
-_*Switching to cabled connection*_
+_*Cambiar a conexi¢n por cable*_
 
-In order to switch back to the cabled connection, from the contect menu
-of the [=TITLE] widget/window either:
+Para volver a cambiar a conexi¢n por cable, desde el men£ de contexto de la
+herramienta del XCenter o la ventana del [=TITLE], bien:
 .ul compact
-- select *[=IDT_IDMEN_ENABLERADIO]* to turn the radio on
-- select *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_UNCONFIG]*
+- seleccione *[=IDT_IDMEN_ENABLERADIO]* para activar la antena de radio, o
+- seleccione *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_UNCONFIG]*
 
-If after that you want to switch back to the wireless connection, select:
+Si despuÇs quiere volver a cambiar a la conexi¢n inal†mbrica, seleccione:
 .ul compact
-- deselect *[=IDT_IDMEN_ENABLERADIO]* to turn the radio off
+- desmarque *[=IDT_IDMEN_ENABLERADIO]* para desactivar la antena, y
 - *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
 
-To ease this step, within the properties notebook page [.IDPNL_PROPERTIES_PAGEMOUSE]
-set the value for the option *[=IDT_IDTXT_MB1DBLCLICK]* to either
+Para facilitar este paso, en la p†gina [.IDPNL_PROPERTIES_PAGEMOUSE] del
+cuaderno de propiedades establezca la opci¢n *[=IDT_IDTXT_MB1DBLCLICK]*
+a uno de los siguientes valores:
 .ul compact
 - *[=IDT_IDSTR_MB1DBL_ENABLERADIO]*
 - *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
 
-After this a simple doubleclick onto the [=TITLE] widget/window
-will switch between cabled and wireless interface.
+DespuÇs de esto un simple doble clic sobre el [=TITLE] alternar† entre la
+conexi¢n por cable y la inal†mbrica.
 
 [=NOTE]
 .ul compact
-- Make sure to stick to one method, either (de)activating the readio or
-  deactivating and reconfiguring the TCP/IP interface. If you mix the methods,
-  switching back and forth will not work in all cases.
+- Aseg£rese de seguir un mismo sistema, bien (des)activar la antena de radio,
+  bien desactivar y reconfigurar la interfaz TCP/IP. Si los mezcla, la
+  alternancia repetida puede no funcionar en todos los casos.
 
 .. ----------------------------------------
-.3 Configuring the DHCP Client
+.3 Configurar el cliente DHCP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP
 .
-The DHCP client is configured by the [=TITLE],
-when
+El [=TITLE] configura el cliente DHCP cuando
 .ol compact
-- configuration of the DHCP client is activated
-  in the [.IDPNL_PROPERTIES_PAGETCPIP2 properties] of the program and
-- the corresponding options are selected within the
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]
+- se activa configuraar el cliente DHCP en las
+  [.IDPNL_PROPERTIES_PAGETCPIP2 propiedades] del programa y
+- se han seleccionado las opciones correspondientes en el
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP perfil de conexi¢n]
 
 [=TOPICS]
 .su H50
 
 .. ----------------------------------------
-.4 DHCP Options
+.4 Opciones de DHCP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_OPTIONS
 .
-The following DHCP options are configured by
-the [=TITLE], when the configuration of the
-DHCP Client is activated in the
-[.IDPNL_PROPERTIES_PAGETCPIP2 TCP/IP Properties].
+El [=TITLE] configura las siguientes opciones de DHCP cuando se activa la
+configuraci¢n del cliente DHCP en las
+[.IDPNL_PROPERTIES_PAGETCPIP2 Propiedades de TCP/IP].
 
-Always requested are the following options:
+Se solicitan siempre las siguientes opciones:
 .fo off
-option 1          ## request Subnet Mask
-option 3          ## request Router (Gateway)
-option 26         ## request MTU size
-option 28         ## request Broadcast Address
+option 1          ## solicitar m†scara de red
+option 3          ## solicitar puerta de acceso (enrutador)
+option 26         ## solicitar tama§o MTU
+option 28         ## solicitar direcci¢n de broadcast
 .fo on
 
-The following options are either requested with
-the statement *option*, or rejected witht the statement
-*reject*, depending on the value of the respective
-TCP/IP property of the
-[.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
+Las siguientes opciones se solicitan con el mandato *option*, o bien se
+rechazan con *reject*, dependiendo del valor de las propiedades de TCP/IP
+respectivas del [.IDPNL_PROFILEPROPERTIES_PAGETCPIP perfil de conexi¢n]:
 
 *[=IDT_IDCHB_OPTIONDNS]*
 .fo off
-option 6          ## request Domain Name Server
-option 15         ## request Domain Name
+option 6          ## solicitar servidor de nombres de dominio
+option 15         ## solicitar nombre de dominio
 .fo on
 ..
 *[=IDT_IDCHB_OPTIONSTATICROUTES]*
 .fo off
-option 33         ## request Static Routes
+option 33         ## solicitar rutas est†ticas
 .fo on
 
 *[=IDT_IDCHB_OPTIONHOSTNAME]*
 .fo off
-option 12 "hostname" ## provide hostname
+option 12 "nombre" ## proporcionar nombre de sistema
 .fo on
-where #hostname# is replaced with the value of the
-evironment variable HOSTNAME. As this option is only
-provided to the DHCP Server, and never returned to the
-client, it is either requested, or does not appear at all
-in the configuration file.
+donde se sustituye #nombre# por el valor de la variable de entorno
+HOSTNAME. Ya que esta opci¢n s¢lo se env°a al servidor DHCP, y nunca es
+devuelta al cliente, bien es solicitada o no aparece en absoluto en
+el archivo de configuraci¢n.
 
 .. ----------------------------------------
-.4 writing the DHCP client configuration file
+.4 escribir el archivo de configuraci¢n del cliente DHCP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_WRITE
 .
-Before every request of a DHCP lease, the [=TITLE] restarts
-the DHCP Client Deamon.
+Antes de cada solicitud de una cesi¢n DHCP, el [=TITLE] reinicia
+dhcpd, o ÆDHCP Client DeamonØ.
 
-Before that, and if the configuration of the DHCP client is
-enabled in the properties of the [=TITLE], the DHCP client
-configuration file *%etc%\dhcpcd.cfg* is being checked,
-and, if not containing the exact required content,
-gets overwritten. All changes that may have been applied
-before manually, get lost by that.
+Antes de eso, y si la configuraci¢n del cliente DHCP est† activada
+en las propiedades del [=TITLE], se comprueba el archivo de configuraci¢n
+*%etc%\dhcpcd.cfg* y, si no contiene exactamente la informaci¢n necesaria,
+se sobreescribe. Eso hace que se pierdan todos los posibles cambios
+realizados manualmente.
 
-When writing the file, the [=TITLE] attaches an extended attribute
-named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating
-a backup is required before overwriting it.
+Al escribir el archivo, el [=TITLE] le asigna un atributo extendido llamado
+*XWLAN.DHCPCFG* para poder determinar si es necesario crear una copia de
+respaldo antes de sobreescribirlo.
 .
-On the first write of the file, the file will not carry the extended
-attribute. Then a backup copy is stored under the name of
-*%etc%\dhcpcd.bak*, overwriting an existing file with that name.
+Al ser escrito por primera vez, el archivo no tendr† este atributo
+extendido. Entonces se archiva una copia de respaldo con el nombre
+*%etc%\dhcpcd.bak*, sobreescribiendo el archivo que ya pueda existir.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- if the configuration of the DHCP client is not enabled,
-  the DHCP client is used with the currently existing
-  configuration file.
-- the backup file is not restored automatically, if the
-  configuration by the [=TITLE] was activated and then
-  is deactivated.
+- si no se activa configurar el cliente DHCP,
+  se utiliza con el archivo de configuraci¢n que ya exista.
+- la copia de seguridad no se restaura autom†ticamente si
+  configurar el cliente estaba activo en el [=TITLE] y se
+  desactiva.
 .at
 
 .... ----------------------------------------
-...2 Limitations
+...2 Limitaciones
 .... ----------------------------------------
 ...an IDPNL_LIMITATIONS
 ...
-..The current version of [=TITLE] has the following limitations:
+..La versi¢n actual del [=TITLE] tiene las siguientes limitaciones:
 ...ul
 
 .. ################
@@ -2003,671 +2034,235 @@ attribute. Then a backup copy is stored under the name of
 .. ################
 
 .. ----------------------------------------
-.3 Version 3.13
+.3 Versi¢n 3.13
 .. ----------------------------------------
 .an IDPNL_REVISION_313
 .
-_*New:*_
+_*Nuevo:*_
 .ul
 
-_*Fixed:*_
+_*Solucionado:*_
 .ul
 - Ticket ##46, ##37, ##34
 - Ticket ##31
 
 .. ----------------------------------------
-.3 Version 3.12
+.3 Versi¢n 3.12
 .. ----------------------------------------
 .an IDPNL_REVISION_312
 .
-_*New:*_
+_*Nuevo:*_
 .ul
-- Now uses 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3' dhcp client
-  instead OS/2 dhcp daemon (yum install dhclient)
-- Tested with WPA supplicant v2.0 and v2.2 (wpa__supplicant v2.2 (eCS-v1) included)
-- Check for installed version of dhclient.exe and wpa__supplicant.exe. This are also shown at the
-  corresponding pages in the settings dialog
-- Beep when connection is established and with DHCP problems can be suppressed ([.IDT_IDCHB_DHCLIENTBEEP Audible alerts from DHCLIENT])
-- dhclient.exe can write to log file if selected instead VIO window only ([.IDPNL_PROPERTIES_PAGETCPIP2])
-- Unlock files during installation (fixed unlock.exe included)
-- Readme.txt und ifc2.cmd script added
-- Path info for wpa__supplicant is shown in property dialog now (##23)
-- Option to override lan interface number for dhclient (Genmac bug when fxwrap.sys and switch.os2 are installed)
-- 'wpa__supplicant reassociate' after connection drop (experimental feature)
+- Ahora se utiliza el cliente dhcp 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3'
+  en vez del proceso de fondo de DHCP de OS/2 (yum install dhclient)
+- Probado con el agente WPA v2.0 y v2.2 (wpa__supplicant v2.2 (eCS-v1) incluido)
+- Comprobaci¢n de la versi¢n instalada de dhclient.exe y wpa__supplicant.exe. TambiÇn
+  se muestran en las p†ginas correspondientes del di†logo de opciones
+- Se puede suprimir el pitido al establecer conexi¢n o problemas de DHCP ([.IDT_IDCHB_DHCLIENTBEEP Alertas audibles de DHCLIENT])
+- puede seleccionarse que dhclient.exe pueda escribir a un archivo de registro
+  en vez de s¢lo a su ventana VIO ([.IDPNL_PROPERTIES_PAGETCPIP2])
+- Desbloqueo de archivos durante la instalaci¢n (se incluye un unlock.exe corregido)
+- A§adidos readme.txt y archivo por lotes ifc2.cmd
+- La v°a de acceso a wpa__supplicant ahora se muestra en el cuaderno de propiedades (##23)
+- Opci¢n para establecer manualmente el n£mero de interfaz lan para dhclient
+  (fallo de Genmac cuando est†n instalados fxwrap.sys y switch.os2)
+- 'reasociar wpa__supplicant' tras desconexi¢n (funci¢n experimental)
 
-_*Fixed:*_
+_*Solucionado:*_
 .ul
-- Empty connection listbox when too many connections are available
-- Deleting routes and adding afterwards when switching between WLAN and LAN works reliable now and
-  is independant from dhcp daemon timing
-- Sporadic crash when deleting routes
-- Crash with damaged profile data (Name of damaged profile will be marked as 'damaged')
-- DHCP now works even with more than on DHCP server (thanks ISC dhclient)
-- Blocking xcenter/WPS in some situations by dhclient.exe process
-- Locked files are automatically unlocked during installation
-- Logging setting for dhclient not saved (##14)
-- Various dialogs are made bigger to prevent text cropping with systems using big default fonts
-- wpa__supplicant starts now in wider window
+- Lista de conexiones vac°a por haber demasiadas disponibles
+- Suprimir rutas y a§adir otras despuÇs al alternar entre conexiones WLAN y LAN
+  funciona de forma fiable y es independiente de sincronizaci¢n con el proceso
+  dhcp de fondo
+- Bloqueo espor†dico al suprimir rutas
+- Bloqueo con datos de perfil ilegibles (al nombre del perfil da§ado se a§adir† Æda§adoØ)
+- DHCP ahora funciona con m†s de un servidor DHCP (gracias a dhclient de ISC)
+- Bloqueo del XCenter/WPS por el proceso dhclient.exe en algunas situaciones
+- Los archivos bloqueados se desbloquean autom†ticamente durante la instalaci¢n
+- No se guardaba la configuraci¢n de registro para dhclient (##14)
+- Se han hecho m†s grandes varios di†logos para evitar cortes del texto en
+  sistemas que usan fuentes grandes por omisi¢n
+- wpa__supplicant se inicia en una ventana m†s ancha
 
 .. ----------------------------------------
-.3 Version 3.11 (limited user group)
+.3 Versi¢n 3.11 (grupo de usuarios limitado)
 .. ----------------------------------------
 .an IDPNL_REVISION_311
 .
-_*New:*_
+_*Nuevo:*_
 .ul
-- modified code to not check for a TCP/IP address range conflict,
-  while the TCP/IP interface of the Wireless LAN device is set to
-  a LLA compliant address (169.254/16)
-- added [.IDPNL_MOUSEACTIONS mouse actions] for opening the
-  properties notebook, the scan or the profile dialog.
-- added [.IDPNL_PROPERTIES_PAGEMOUSE mouse properties], determining
-  the mouse actions for double-click events when Shift-, Ctrl- or
-  Alt-Key is pressed
-- added new [.IDPNL_PROPERTIES_PAGETCPIP2 global] and
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP profile] properties for
-  configuration of the [.IDPNL_CONFIGURE_DHCP DHCP client]
-- fixed error in GenMac module preventing from using WPA encryption
-  with certain drivers
-- added new [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] page for the
-  connection profile
-- fixed bug that took a lot of time to add the router name to long
-  host files
+- modificado el c¢digo para no comprobar conflictos de rangos de direcciones
+  TCP/IP mientras la interfaz del dispositivo inal†mbrico tiene una direcci¢n
+  de enlace local (LLA, 169.254/16)
+- a§adido [.IDPNL_MOUSEACTIONS acciones del rat¢n] para abrir el cuaderno de
+  propiedades, lo b£squeda o el di†logo de perfiles.
+- a§adido [.IDPNL_PROPERTIES_PAGEMOUSE propiedades del rat¢n], que determina
+  las acciones del rat¢n para los clics dobles con las teclas modificadoras
+  May£sculas, Control o Alt pulsadas
+- a§adidas nuevas propiedades [.IDPNL_PROPERTIES_PAGETCPIP2 global] y
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP perfil] para la configuraci¢n del
+  [.IDPNL_CONFIGURE_DHCP cliente DHCP]
+- solucionado error en el m¢dulo GenMac que imped°a utilizar cifrado WPA con
+  algunos controladores
+- a§adida nueva p†gina [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] para el perfil
+  de conexi¢n
+- solucionado fallo que hac°a tardar mucho al a§adir el nombre del enrutador
+  a achivos hosts largos
 
-_*Online Help:*_
+_*Ayuda en L°nea:*_
 .ul compact
-- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new mouse properties and actions
-- [.IDPNL_PROPERTIES_PAGETCPIP2]: added new panel for DHCP properties
-- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added new panel for DHCP properties
-- [.IDPNL_CONFIGURE_DHCP]: added panel on DHCP configuration
-- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: added panel for new autostart properties of the
-  connection profile
-- [.IDPNL_CONFIGURE_SCRIPT_CMD]: added missing link to [.FN_VAR_IPADDRESS WLAN__IPADDRESS]
-- [.IDPNL_CONFIGURE_SCRIPT_REXX]: added missing link to [.FN_VAR_IPADDRESS WLan.__IPADDRESS]
+- [.IDPNL_PROPERTIES_PAGEMOUSE]: a§adida informaci¢n sobre nuevas propiedades
+  y acciones del rat¢n
+- [.IDPNL_PROPERTIES_PAGETCPIP2]: a§adido nuevo panel de propiedades de DHCP
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: a§adido nuevo panel para propiedades
+  de DHCP
+- [.IDPNL_CONFIGURE_DHCP]: a§adido panel de configuraci¢n DHCP
+- [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART]: a§adido panel para las nuevas
+  propiedades de inicio autom†tico del perfil de conexi¢n
+- [.IDPNL_CONFIGURE_SCRIPT_CMD]: ya no falta el enlace a [.FN_VAR_IPADDRESS WLAN__IPADDRESS]
+- [.IDPNL_CONFIGURE_SCRIPT_REXX]: ya no falta el enlace a [.FN_VAR_IPADDRESS WLan.__IPADDRESS]
 
 .. ----------------------------------------
-.3 Version 3.10
+.3 Versi¢n 3.10
 .. ----------------------------------------
 .an IDPNL_REVISION_310
 .
 _*New:*_
 .ul
-- added code to set a LLA compliant address (169.254/16) for the TCP/IP
-  interface of the wireless network interface, when a Wireless LAN
-  connection is disconnected from. This prevents from problems when
-  using the network protocol *NetBIOS over TCP/IP*. This feature can be
-  turned off on the [.IDPNL_PROPERTIES_PAGETCPIP] properties page.
-- added new [.IDPNL_MOUSEACTIONS], holding one or more shift keys
-  while double-clicking the widget with mouse button one launches certain
-  dialogs or performs certain actions
-- added new properties page [.IDPNL_PROPERTIES_PAGEWPASUPP] and a corresponding
-  submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
-  and to determine the debug output level of it.
-- Priority for WPA Supplicant is raised to "Foreground Server", so that the
-  peridodic WPA key exchange works in most cases even while CPU-intensive
-  applications are active.
-  The item *[=IDT_IDMEN_WPASUPP_RECFG]* in the *[=IDT_IDMEN_WPASUPP]* menu
-  allows to reconnect to the WPA Supplicant, in case that the key exchange
-  still has broken down.
-- added item *[=IDT_IDMEN_IPCFG_PING]* to menu *[=IDT_IDMEN_IPCFG]*
-- added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
-  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
-  to allow addition of the Wireless LAN router to the %ETC%\hosts file,
-  so that it can always be reached unter the same name.
-- renamed and reworked dialog [.IDPNL_PROFILE], now a connection profile
-  can be selected from within this dialog.
-- extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be
-  closed with the Escape key
+- a§adido c¢digo para establecer una direcci¢n de conexi¢n local (169.254/16)
+  para la interfaz TCP/IP del dispositivo de red inal†mbrica al desconectarse
+  de una conexi¢n inal†mbrica. Esto evita problemas cuando se utiliza el
+  protocolo *NetBIOS sobre TCP/IP*. Esta caracter°stica puede desactivarse en
+  la p†gina de propiedades [.IDPNL_PROPERTIES_PAGETCPIP].
+- a§adido nuevas [.IDPNL_MOUSEACTIONS], pulsar una o m†s teclas modificadoras
+  mientras se hace doble clic con el primer bot¢n del rat¢n abre ciertos
+  di†logos o lleva a cabo determinadas acciones.
+- a§adida nueva p†gina de propiedades [.IDPNL_PROPERTIES_PAGEWPASUPP] y el
+  correspondiente submen£ *[=IDT_IDMEN_WPASUPP]*, permitiendo hacer
+  visible el agente WPA y determinar su nivel de salida para depuraci¢n.
+- Se aumenta la prioridad del Agente WPA hasta "Servidor de Primer Plano" para
+  que el intercambio de claves WPA funcione en la mayor°a de los casos incluso
+  cuando hay activas aplicaciones intensivas de CPU.
+  El elemento *[=IDT_IDMEN_WPASUPP_RECFG]* del men£ *[=IDT_IDMEN_WPASUPP]*
+  permite al agente WPA reconecta en caso de que el intercambio de claves siga
+  fallando.
+- a§adida entrada *[=IDT_IDMEN_IPCFG_PING]* al men£ *[=IDT_IDMEN_IPCFG]*
+- a§adidas [.IDPNL_PROPERTIES_PAGETCPIP Propiedades de TCP/IP]
+  *[=IDT_IDCHB_GATEWAYNAME]* y *[=IDT_IDTXT_GATEWAYNAME]* para permitir la
+  adici¢n del enturador LAN inal†mbrico al archivo %ETC%\hosts de forma que
+  siempre se pueda acceder a Çl con el mismo nombre.
+- di†logo [.IDPNL_PROFILE] renombrado y rehecho, ahora se puede seleccionar
+  un perfil de conexi¢n desde Çl.
+- [.IDPNL_HOTSPOT_SCAN di†logo de b£squeda] extendido para poder cerrarlo
+  pulsando la tecla Escape
 
-_*Fixed:*_
+_*Solucionado:*_
 .ul
-- fixed an error in the GenMac Driver Interface Module, sometimes reporting more
-  than 100% signal strength
-- fixed an error in the WPA Supplicant that would delay the
-  connection to an accesspoint, when using certain GenMac drivers
-- fixed error preventing to connect to an access point with the GenPrism driver,
-  when using no encryption
-- the DHCP client deamon is now stopped when radio is turned
-  off and the TCP/IP interface of the Wireless LAN device was
-  configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
-- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
-  may now also begin with *0X* (upercase x character)
-- the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK]
-  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
-  for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
-  is longer than 43 characters (maximum allowed are 63 characters)
-- reworked DHCP handling, preventing from issuing DHCP requests twice
-- fixed error preventing to connect to an access point without encryption using
-  the GenPrism driver interface under certain circumstances
+- error del M¢dulo de Interfaz con el Controlador GenMac, a veces devolv°a un
+  inidicador de intensidad de se§asl mayor del 100%
+- error del agente WPA que podr°a retrasar la conexi¢n con un punto de acceso
+  al utilizar determinados controladores GenMac
+- error que imped°a conectarse a un punto de acceso con el controlador GenPrism
+  al no utilizar cifrado
+- ahora se detiene el proceso de fondo del cliente DHCP cuando se desconecta la
+  antena de radio si se configuraba mediante DHCP la interfaz TCP/IP del
+  dispositivo inal†mbrico. Esto permite [.IDPNL_CONFIGURE_SWITCH]
+  adecuadamente.
+- las [.IDPNL_PROFILEPROPERTIES_PAGESECURITY claves WEP] introducidas en
+  formato hexadecimal ahora tambiÇn pueden empezar con *0X* (x may£scula)
+- el [=TITLE] ya no abortar† si la propiedad [=IDT_IDTXT_WPAPSK] especificada
+  para *[=IDT_IDSTR_WEPMODE_WPA_PSK]* o *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* en la
+  p†gina [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] tiene m†s de 43 caracteres
+  (el m†ximo permitido es de 63)
+- manejo de DHCP rehecho, impidiendo que se realicen las solicitudes DHCP dos
+  veces
+- error que imped°a conectarse a un punto de acceso con el controlador GenPrism
+  al no utilizar cifrado bajo determinadas circunstancias
 
-_*Online Help:*_
+_*Ayuda en L°nea:*_
 .ul compact
-- [.IDPNL_MOUSEACTIONS]: added information on new mouse actions
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new properties
-  *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
-- [.IDPNL_PROPERTIES_PAGEWPASUPP]: added new properties page
-- [.IDPNL_PROFILE]: reworked panel and added information on new
-  pushbutton *[=IDT_IDPBS_SELECTPROFILE]*
+- [.IDPNL_MOUSEACTIONS]: a§adida informaci¢n sobre las nuevas acciones del
+  rat¢n
+- [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre las nuevas
+  propiedades *[=IDT_IDCHB_GATEWAYNAME]* y *[=IDT_IDTXT_GATEWAYNAME]*
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: a§adida nueva p†gina de propiedades
+- [.IDPNL_PROFILE]: panel rehecho, y a§adida informaci¢n sobre el nuevo
+  bot¢n *[=IDT_IDPBS_SELECTPROFILE]*
 
 .. ----------------------------------------
-.3 Version 3.00
+.3 Versi¢n 3.00
 .. ----------------------------------------
 .an IDPNL_REVISION_300
 .
-_*New:*_
+_*Nuevo:*_
 .ul
-- WPA- and WPA2 encryption is now supported for [.IDPNL_PREREQUISITES GenMac]
-  compatible Wireless LAN devices
-- the TCP/IP interface of the WLAN device is now unconfigured on startup
-  when radio is being disabled automatically on startup and the TCP/IP
-  interface is configured at that point of time
-- when the TCP/IP interface of the Wireless LAN device is determined
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manually], within the dialog for
-  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options] the size
-  of the MTU can be configured, especially for DSL connections
-- new [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDCHB_TRIGGERWAN]* was added
-- new value *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* was added for the
-  [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP property] *[=IDT_IDTXT_CONFLRESOLVE]*.
-  This was required for [.IDPNL_CONFIGURE_SWITCH]
+- ahora se soporta cifrado WPA y WPA2 con los dispositivos inal†mbricos
+  compatibles con [.IDPNL_PREREQUISITES GenMac]
+- ahora se desconfigura la interfaz TCP/IP del dispositivo inal†mbrico al
+  inicio si al inicio se desactiva la antena de radio y se congura la interfaz
+  TCP/IP en ese momento
+- cuando la interfaz TCP/IP del dispositivo de red inal†mbrico se determina
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manualmente], desde el di†logo de
+  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP m†s opciones TCP/IP] se puede
+  configurar el tama§o MTU, especialmente para conexiones DSL
+- a§adida nueva [.IDPNL_PROPERTIES_PAGETCPIP propiedad TCP/IP]
+  *[=IDT_IDCHB_TRIGGERWAN]*
+- a§adido nuevo valor *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* a la
+  [.IDPNL_PROPERTIES_PAGETCPIP propiedad TCP/IP] *[=IDT_IDTXT_CONFLRESOLVE]*.
+  Necesario para [.IDPNL_CONFIGURE_SWITCH]
 
-_*Fixed:*_
+_*Solucionado:*_
 .ul
-- the TCP/IP interface of the WLAN device is now properly resumed for static
-  configuration when radio is reenabled
-- the [.IDPNL_CONFIGURE_SCRIPT script call on connect event]
-  is now called after the TCP/IP interface is available
-- the calculation scheme of signal strength in percent
-  in the GenMac Driver Interface Module (DIM) has been corrected
-- when TCP/IP address range conflicts occurr during a
-  [.IDPNL_CONFIGURE_HYBRID switch from a wireless to a cabled connection to the same network or vice versa],
-  the existing routes for the TCP/IP interface to be deconfigured
-  will now be deleted and afterwards be reconfigured for the
-  remaining TCP/IP interface.
+- ahora se restablece correctamente la interfaz TCP/IP del dispositivo de red
+  inal†mbrica para configuraciones est†ticas al reactivar la antena de radio
+- [.IDPNL_CONFIGURE_SCRIPT Ejecutar archivo de proceso] ahora se realiza
+  cuando la interfaz TCP/IP queda disponible
+- se ha corregido el esquema original de c†lculo de la intensidad de se§al
+  en porcentaje en el M¢dulo de Interfaz con el Controlador GenMac (Driver
+  Interface Module, DIM)
+- cuando ocurre un conflicto de rangos de direcci¢n TCP/IP durante un
+  [.IDPNL_CONFIGURE_HYBRID cambio de conexi¢n por cable a inal†mbrica a
+  la misma red o viceversa], las rutas existentes para la interfaz TCP/IP
+  que se vayan a desconfigurar ahora se suprimen y se redefinen despuÇs para
+  la interfaz TCP/IP que quede.
 
-_*Online Help:*_
+_*Ayuda en L°nea:*_
 .ul compact
-- [.IDPNL_MAIN]: added note on WPA supplicant
-- [.IDPNL_PREREQUISITES]: added information requirements for WPA encryption
-- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: added information on WPA encryption
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
-- [.IDPNL_PROPERTIES_PAGETCPIP]: added information about property *[=IDT_IDTXT_CONFLRESOLVE]*
-- [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
-- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
-- [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
-- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
-  from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
-- [.IDPNL_LIMITATIONS]: reworked
-- [.IDPNL_CREDITS_GENERAL]: added several credits
+
+- [.IDPNL_MAIN]: a§adida nota sobre el agente WPA
+- [.IDPNL_PREREQUISITES]: a§adida informaci¢n sobre los requisitos para el
+  cifrado WPA
+- [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: a§adida informaci¢n sobre el
+  cifrado WPA
+- [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la nueva propiedad
+  *[=IDT_IDCHB_TRIGGERWAN]*
+- [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la nueva propiedad
+  *[=IDT_IDTXT_CONFLRESOLVE]*
+- [.IDPNL_CONFIGURE_SECURITY]: a§adida informaci¢n sobre el cifrado WPA
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la
+  configuraci¢n de la MTU
+- [.IDPNL_CONFIGURE_SCRIPT]: corregida la informaci¢n sobre la ejecuci¢n de los
+  archivos de proceso por lotes
+- [.IDPNL_CONFIGURE_SWITCH]: cambiada la recomendaci¢n de establecer la
+  propiedad *[=IDT_IDTXT_CONFLRESOLVE]* de
+  *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* a *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
+- [.IDPNL_LIMITATIONS]: rehecho
+- [.IDPNL_CREDITS_GENERAL]: a§adidos varios reconocimientos m†s
 
 .. ----------------------------------------
-.3 Version 2.14
+.3 Versiones anteriores
 .. ----------------------------------------
 .an IDPNL_REVISION_214
 .
-_*New:*_
-.ul
-- added [.IDPNL_CREDITS_TRANSLATORS language support] for swedish
-- the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] now can be sized and stores
-  position and size.
-- the new property *[=IDT_IDCHB_RADIOSTOP]* on the properties page
-  [.IDPNL_PROPERTIES_PAGERADIO] deactivates the radio automatically,
-  if the connection gets lost or cannot be obtained on program startup
-- added *setlang.cmd* to the [.IDPNL_INSTALL_WIDGET installation package],
-  allowing to [.IDPNL_INSTALL_NLS determine the language used]
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROPERTIES_PAGERADIO]: added new property *[=IDT_IDCHB_RADIOSTOP]*
-
-.. ----------------------------------------
-.3 Version 2.13
-.. ----------------------------------------
-.an IDPNL_REVISION_213
-.
-_*New:*_
-.ul
-- modified [.IDPNL_PROPERTIES_PAGERADIO] properties page:
-  the property for (de)activating radio on program startup
-  is now selectable by a combobox instead of radio buttons.
-- implemented new [.IDPNL_PROPERTIES_PAGERADIO]
-  property *[=IDT_IDCHB_RADIOSHUTDOWN]*
-- added support for MPTS configuration hack of installation
-  program of Injoy Firewall
-
-_*Fixed:*_
-.ul
-- implemented missing code to store property
-  *[=IDT_IDCHB_BEEPRANGE]* of the [.IDPNL_PROPERTIES_PAGEERROR]
-  page of the [=TITLE] properties notebook
-- fixed error in GenMac module preventing from using a WLAN driver
-  if it was not the first and only one
-- fixed error in the [.IDPNL_HOTSPOT_SCAN hotspot scan dialog] preventing from
-  activating a public hostspot without a corresponding connection profile
-
-.. ----------------------------------------
-.3 Version 2.12
-.. ----------------------------------------
-.an IDPNL_REVISION_212
-.
-_*Fixed:*_
-.ul
-- fixed error which sporadically prevented the program from
-  querying the TCP/IP interface and lead to the status
-  *[=IDT_IDSTR_STATUS_IPDISABLED]*
-- added code to reconfigue the TP/IP interface with DHCP when
-  radio is turned on again and no default route is set any longer
-  for the given interface.
-.
-.
-  This likely happens if the option *[=IDT_IDCHB_EXECSETUP]*
-  is selected on the [.IDPNL_PROPERTIES_PAGETCPIP] properties
-  page, and the radio was turned off before and therefore a
-  DISCONNECT event took place. The LAN configuration script
-  then is called and normally deletes the default route.
-
-.... ----------------------------------------
-.3 Version 2.11
-.. ----------------------------------------
-.an IDPNL_REVISION_211
-.
-_*New:*_
-.ul
-- reinvented [.IDPNL_PROPERTIES_PAGETCPIP] properties page
-  with new properties
-
-_*Fixed:*_
-.ul
-- fixed an error of V2.10
-.ul compact
-  - lead to overwrite existing profiles when copying or
-    renaming connection profiles
-  - prevented connection scan from starting
-
-_*Online Help:*_
-.ul compact
-- new help panels:
-  - [.IDPNL_CONFIG]
-    - [.IDPNL_CONFIG_CONFIGURE]
-    - [.IDPNL_CONFIGURE_PROFILESCAN]
-    - [.IDPNL_CONFIGURE_HYBRID]
-    - [.IDPNL_CONFIGURE_SWITCH]
-- [.IDPNL_PROPERTIES_PAGETCPIP]: readded help panel for properties page
-
-.. ----------------------------------------
-.3 Version 2.10
-.. ----------------------------------------
-.an IDPNL_REVISION_210
-.
-_*New:*_
-.ul
-- new [.IDPNL_PROPERTIES_PAGEMOUSE action] *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
-  added for mouse double-click
-- removed code to import connection profiles of an old format, previously exported
-  by [=TITLE] V1.02.
-- added additional stream format for storage of connection profiles
-  that can be extended by more profile properties in the future, while such
-  a stored stream profile remains downwards compatible.
-.
-  The previous format will still be supported for the next versions and profiles will
-  additionally be stored in that format as well, so that older versions
-  can still read profiles stored by this or newer versions.
-- Modification of TCP/IP configuration so that with static configuration of the TCP/IP
-  interface an existing default route is not deleted when within the dialog
-  [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP] no default gateway address is specified.
-- extended the [.IDPNL_PROPERTIES_PAGESCRIPT] properties page by the pushbuttons
-.ul compact
-  - [=IDT_IDPBS_OPEN] - opens the script directory
-  - [=IDT_IDPBS_EDITSCRIPT] - loads the scriptfile into the System Editor.
-  - [=IDT_IDPBS_VIEWLOG] - loads the logfile into the System Editor.
-.el
-- implemented second profile page for
-  [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2 connection properties]
-
-_*Fixed:*_
-.ul
-- when deactivating a connection profile with manual TCP/IP configuration the
-  TCP/IP interface will be unconfigured before e.g. another profile gets activated
-- added code to properly call the [.IDPNL_PROPERTIES_PAGESCRIPT script] for the
-  CONNECT event when radio is reenabled
-- fixed error, which sometimes left the [.FN_VAR_SSID SSID variable] empty, when the
-  [.IDPNL_PROPERTIES_PAGESCRIPT script] was called on the [.FN_VAR_EVENT CONNECT event].
-- fixed the following errors when on the [.IDPNL_PROPERTIES_PAGESCRIPT script properties page]
-  a new directory is selected via the *[=IDT_IDPBS_BROWSE]* pushbutton:
-.ul compact
-  - the page gets updated correctly
-  - the [=TITLE] does not turn into the status [.IDPNL_STATUS "no WLAN card inserted"]
-- fixed error in GenMac Driver Interface Module preventing from connection to adhoc networks
-- fixed error in GenPrism Driver Interface Module preventing from setting up a connection
-  using the driver *IBM miniPCI Prism V2.5 Wireless Card*
-- fixed errors in [.IDPNL_HOTSPOT_SCAN Scan dialog]
-.ul compact
-  - public access points/hotspots could not be selected
-  - networks with matching connection profiles could not be selected properly
-  - on refresh of a list with multiple items the selection jumped to first entry
-  - under certain circumstances the current profile would be reset to
-    *[=IDT_IDSTR_HOTSPOT_PRFNAME]* when the dialog was cancelled
-.el
-- fixed error in [.IDPNL_CONFIGURE_SCRIPT_ASYNC asynchronous call] of the [=TITLE] script,
-  leading to loss of log data.
-  From now on only one call to the script is being executed at a time.
-  All following calls each wait in a separate thread for the end of the
-  currently executing call. Currently the order or processing for
-  the calls waiting in the background is not guaranteed.
-- modified mnemonics in context menu to avoid conflicts
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROPERTIES_PAGEMOUSE]: added information on new action *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
-  for mouse double-click
-- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: added information on not deleting default gateway
-- [.IDPNL_PROPERTIES_PAGESCRIPT]: added information about added pushbuttons
-- [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION2]: added information about new profile property page
-- [.IDPNL_CONFIGURE_SCRIPT_ASYNC]: adapted to new behaviour when calling the script asynchrously
-
-.. ----------------------------------------
-.3 Version 2.02
-.. ----------------------------------------
-.an IDPNL_REVISION_202
-.
-_*New:*_
-.ul
-- extended installation programms *instwgt.cmd* and *instexe.cmd*, so that
-  TCP/IP binding information is checked that may have been previously stored
-- extended [.IDPNL_HOTSPOT_SCAN scan dialog]
-.ul compact
-  - column *Protected*
-    - changed title to *Access type*
-    - changed items from *0* or *1* to *private* and *public*
-  - added column for *Matching Profiles*
-  - if a network is selected, which matches an existing connection profile
-    with its SSID and access type, this profile is activated.
-    If more than one matching connection profile
-    exists, a dialog comes up to select the profile to use
-- for GenMac driver readded item *[=IDT_IDMEN_HOTSPOT_CONNECT]* to menu *[=IDT_IDMEN_HOTSPOT]*
-
-_*Fixed:*_
-.ul
-- fixed trap in [.IDPNL_HOTSPOT_SCAN scan dialog]
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
-- [.IDPNL_HOTSPOT]: added information about readded menu item *[=IDT_IDMEN_HOTSPOT_CONNECT]*
-- [.IDPNL_HOTSPOT]: added information about menu item *[=IDT_IDMEN_HOTSPOT_BROWSER]* added in V2.01
-
-.. ----------------------------------------
-.3 Version 2.01
-.. ----------------------------------------
-.an IDPNL_REVISION_201
-.
-_*New:*_
-.ul
-- added item *[=IDT_IDMEN_HOTSPOT_LAUNCHBROWSER]* to menu *[=IDT_IDMEN_HOTSPOT]*
-- modified the [.IDPNL_HOTSPOT_SCAN scan dialog] to display
-  all SSIDs of the network connected to with a tag
-
-_*Fixed:*_
-.ul
-- corrected error handling in GenMac Driver Interface Module, so that
-  Intel cards can be used
-- fixed error in main module and DIM modules, preventing from configuring
-  the TCP/IP interface
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROPERTIES_PAGESCRIPT]: added link to [.IDPNL_CONFIGURE_SCRIPT_FILES]
-- [.IDPNL_HOTSPOT_SCAN]: added information about changes to the scan dialog
-
-.. ----------------------------------------
-.3 Version 2.00
-.. ----------------------------------------
-.an IDPNL_REVISION_200
-.
-_*New:*_
-.ul
-- Implementation of the driver access with the new Driver Interface
-  Modules (DIM), with integration of the GenMac driver of Willibald Meyer.
-- on disconnect the route to the default gateways is deleted
-- configuration of the TCP/IP interface per driver is not longer required
-
-_*Fixed:*_
-.ul
-- adapted size of text fields in welcome dialog
-- when starting the profile selection dialog, the profile being currently
-  active is being preselected
-- the hotspot menu is disabled when radio is deactivated
-- when selecting the menu item *[=IDT_IDMEN_SCANCONNECTION]* after the hotspot mode was
-  activated with *[=IDT_IDMEN_HOTSPOT_CONNECT]*, the [=TITLE] fell into an endless loop
-  using 100% CPU, if no connection profile was activated for the
-  [.IDPNL_CONFIGURE_PROFILESCAN connection scan]. This has been fixed.
-
-_*Online Help:*_
-.ul compact
-- TCP/IP: added comments on automatic TCP/IP interface selection
-
-.. ----------------------------------------
-.3 Version 1.20
-.. ----------------------------------------
-.an IDPNL_REVISION_120
-.
-_*New:*_
-.ul
-- basic skin support
-  - added a [.IDPNL_PROPERTIES_PAGEDISPLAY2 display] properties page, which shows
-    the currently used status symbols and allows loading a new set of bitmaps
-  - added Drag&Drop support to [.IDPNL_CHANGEBITMAPS replace the status symbols] with user provided ones. For that
-    a folder containing the bitmap files can be dropped onto the window of the [=TITLE]
-- extensions to status symbol handling
-  - when a user provided bitmap file for a  status symbol does not contain a bitmap in the
-    [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel), the existing
-    bitmap will be scaled to the configured size.
-  - the status symbols now can be rotated by determining the rotation on the
-    first [.IDPNL_PROPERTIES_PAGEDISPLAY display] properties page.
-- TCP/IP configuration
-  - modified handling for TCP/IP interfaces configured via DHCP. When radio is disabled
-    or the Wireless LAN device is unplugged, the TCP/IP interface is only disabled instead
-    of being unconfigured. This avoids unnecessary and lengthy reconfiguation of the TCP/IP
-    interface via DHCP when radio is enabled or the Wireless LAN device is plugged again.
-- added pushbutton *[=IDT_IDPBS_BROWSE]* to [.IDPNL_PROPERTIES_PAGESCRIPT Script]
-  properties page for selection of a script directory
-- now on first start of a new version of the standalone executable the welcome dialog is launched.
-  Before, this was only done on the very first start of the program on a given system.
-- the [.IDPNL_INSTALL_WIDGET installation script] *instexe.cmd*
-  for the standalone executable now creates a subfolder within the
-  WPS folder of the [=TITLE], containing a shadow of the supplied status symol
-  set *Smiley*. An additional help icon refers to the online help for to
-  configure the status symbols with Drag&Drop.
-
-_*Fixed:*_
-.ul
-- the modified size of the [.IDPNL_STATUS status symbols] was not correctly read
-  on restart
-- implemented a workaround for a possible trap in Script-Engine, caused by a
-  damaged environment variable C1, being modified by either the Scitech Display Doctor,
-  Scitech Snap driver or any other installed GRADD module in the original CONFIG.SYS
-  environment (it is not yet clear which driver is guilty). This could only
-  happen when more than the default GRADD module was installed, like e.g. an
-  additional WarpOverlay.
-.
-  In the CONFIG.SYS multiple GRADD module names in the value of the C1 variable are still
-  separated by commas, but in the running system they are separated by invalid (!) zero bytes.
-  This had an unexpected impact on the code manipulating the einvironment variables for the
-  script engine.
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROPERTIES_PAGEDISPLAY]: added rotation of the status symbols
-- [.IDPNL_PROPERTIES_PAGEDISPLAY2]: new help panel on new properties page
-- [.IDPNL_CHANGEBITMAPS]: new panel on Drag&Drop feature
-- [.IDPNL_CHANGEBITMAPS_DIALOG]: help panel for new dialog
-- [.IDPNL_PROPERTIES_PAGESCRIPT]: added note for pushbutton *[=IDT_IDPBS_BROWSE]*
-
-.. ----------------------------------------
-.3 Version 1.12
-.. ----------------------------------------
-.an IDPNL_REVISION_112
-.
-_*New:*_
-.ul
-- for [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manual TCP/IP configuration]
-  within a connection profile [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP more TCP/IP options]
-  can be set to configure the default gateway and Domain Name service
-- the [.IDPNL_STATUS status symbols] is now
-  - displayed in the size of the mini icons/system icons of 16x16 or 20x20 pixels,
-    according to the screen resolution (96dpi or 120 dpi), this can also be
-    [.IDPNL_PROPERTIES_PAGEDISPLAY overridden] by the user.
-  - (vertically centered also within the XCenter widget
-- on first start of the standalone executable a welcome dialog is launched, and
-  the program window blinks until it is clicked with the mouse. This eases spotting
-  the small program window for beginners.
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]: new configuration dialog
-- [.IDPNL_PROPERTIES_PAGEDISPLAY]: new properties page
-
-.. ----------------------------------------
-.3 Version 1.11
-.. ----------------------------------------
-.an IDPNL_REVISION_111
-.
-_*New:*_
-.ul
-- IP address range conflicts are now also dectected,
-  when any other interfaces is configured to a TCP/IP address
-  of the same range of the interface of the Wireless LAN device
-.
-  (before range was checked only at that point of time when
-  TCP/IP interface of the Wireless LAN device got configured)
-
-_*Fixed:*_
-.ul
-- The configuration via DHCP did not work if another TCP/IP interface was previously
-  configured with a *dhcpstrt* command. In such cases the TCP/IP interface of the
-  Wireless LAN device remained deactivated.
-
-
-.. ----------------------------------------
-.3 Version 1.10
-.. ----------------------------------------
-.an IDPNL_REVISION_110
-.
-_*New:*_
-.ul
-- added [.IDPNL_HOTSPOT hotspot mode] and a feature to create a
-  [.IDPNL_HOTSPOT_NEWPROFILE new profile] from a connection to a hotspot
-- added feature to un- or reconfigure the TCP/IP interface
-- added feature to call a script on disconnect and connect events
-- added TCP/IP address range conflict detection for cases, where the TCP/IP
-  interface of the Wireless LAN device is to be configured for the same
-  address range like one of the other TCP/IP interfaces in the system
-- added new property settings:
-.ul compact
-  - new page for [.IDPNL_PROPERTIES_PAGERADIO] settings
-  - new page for [.IDPNL_PROPERTIES_PAGESCRIPT] settings
-  - new property *[=IDT_IDCHB_BEEPRANGE]* on page [.IDPNL_PROPERTIES_PAGEERROR]
-- added new [.IDPNL_STATUS status codes]
-.ul compact
-  -
-.bi wlan-ipdisabled.bmp
-  TCP/IP interface disabled
-  -
-.bi wlan-script.bmp
-  script executing
-- added new menu items
-.ul compact
-  - [=IDT_IDMEN_HOTSPOT]
-  - [=IDT_IDMEN_IPCFG]
-  - [=IDT_IDMEN_SELECTDEVICE]
-- connection profiles can now be [.IDPNL_PROFILE copied]
-- [=TITLE] now appends the default extension ***.wlp* to the names of the files,
-  to which connection profiles are [.IDPNL_PROFILE exported], if no filename extension
-  has been specified. In order to store to a file without a filename extension, specify
-  a dot at the end of the filename.
-- adds Wireless LAN driver title to tooltip text if no card is detected
-
-_*Fixed:*_
-.ul
-- in order to replace the XCenter Widget DLL it is now sufficient to
-  close all XCenter instances. Before, it was required to restart the Workplace Shell.
-- encryption data is now being sent to the Wireless LAN driver only if it reported to support
-  encryption. If it was sent anyway before, this would
-  leave the [=TITLE] in an indefinite state
-- switching between Wireless LAN drivers will now properly work
-- fixed undo error on the properties page [.IDPNL_PROPERTIES_PAGEDEVSELECT]
-- when configuring the TCP/IP interface of the Wireless LAN device, the ARP cache
-  will now be flushed
-- the [.IDPNL_PROFILE connection profile selection dialog] does not anymore allow
-  deletion of the currently active connection profile
-- tooltip text will not longer be modified if mouse pointer is not over widget
-- handling of DHCP configuration and release of DHCP lease reworked and optimized
-- storage of properties data redesigned, preventing incompatibilities between future
-  versions
-- [=TITLE] will now also load status strings in other language than english
-- reworked notificaton beeps on events when getting in range or out of range
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_STATUS]: added information on new status symbols
-- [.IDPNL_PROPERTIES_PAGERADIO]: new property page
-- [.IDPNL_PROPERTIES_PAGEERROR]: added new property for range beeps
-- [.IDPNL_PROPERTIES_PAGESCRIPT]: new property page
-- [.IDPNL_HOTSPOT]: new page on hotspot mode
-- [.IDPNL_MOUSEACTIONS] and
-.
-  [.IDPNL_EXEOPTIONS]: added information on moving the standalone program with mouse button one
-- [.IDPNL_LIMITATIONS]: removed information concerning problems when replacing
-  the XCenter Widget DLL
-
-.. ----------------------------------------
-.3 Version 1.03
-.. ----------------------------------------
-.an IDPNL_REVISION_103
-.
-_*New:*_
-.ul
-- the [=TITLE] now can handle more than four connection profiles.
-.at fc=red
-  Connection profiles read and stored with the [=TITLE] therefore are not anylonger
-  downwards compatible to those of the older application *WifiState*,
-  being part of some Wireless LAN driver packages.
-.at
-- the [=TITLE] executes DHCP configuration only if the TCP/IP interface does
-  not have the same IP address as after the last successful DHCP configuration.
-- the standalone version of the [=TITLE] can now be displayed [.IDPNL_EXEOPTIONS in larger size]
-- the tooltip text has been reworked and now also includes the System Service
-  Identifier (SSID) of the WLAN partner as well as the transfer rate
-- the DCHP request handling has been reworked, so that no DHCP request is being put
-  if the last requested address is still configured for the TCP/IP interface
-
-_*Fixed:*_
-.ul
-- the [.IDPNL_INSTALL_WIDGET installation scripts]
-  instwgt.cmd and instexe.cmd load the REXXUTIL functions properly
-
-_*Online Help:*_
-.ul compact
-- [.IDPNL_PROFILE]: modified to reflect the new handling of connection profiles
-- [.IDPNL_STATUS]: added status symbol for the [=TITLE] being already active
-- [.IDPNL_INSTALL_WIDGET]: Added note on TCP/IP configuration using the [=TITLE]
-- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: Added note on the new conditional DHCP configuration
-- [.IDPNL_EXEOPTIONS]: Added note about new feature to display the [=TITLE] in larger size
-- [.IDPNL_HOTSPOT]: Added information on detection of public Wireless LANs
-
-.. ----------------------------------------
-.3 Version 1.02
-.. ----------------------------------------
-.an IDPNL_REVISION_102
-.
-First public release
-
+La informaci¢n referente a los cambios entre versiones anteriores a la 3.00
+s¢lo se encuentra disponible en las versiones alemana o inglesa de esta ayuda.
 
 .. ################
 .include trademarks.eng
 .. ################
 
 .. =============================================================================
-.2 Credits
+.2 Reconocimientos
 .. =============================================================================
 .an IDPNL_CREDITS
 .
@@ -2675,49 +2270,50 @@ First public release
 .su V30
 
 .. ----------------------------------------
-.3 General credits
+.3 Agradecimientos generales
 .. ----------------------------------------
 .an IDPNL_CREDITS_GENERAL
 .
-Credits go to:
+Nuestro agradecimiento a:
 .ul
-- Jouni Malinen [mailto:jkmaline@cc.hut.fi] for creation of the
+- Jouni Malinen [mailto:jkmaline@cc.hut.fi] por crear el
 .sl
-  - [http://hostap.epitest.fi WPA Supplicant]
+  - [http://hostap.epitest.fi agente WPA]
 .el
-- Jonas Buys for proof-testing the [=TITLE]
-- Robert Lalla for help in correcting the calculation scheme
-  of signal strength in percent in the GenMac Driver Interface Module (DIM)
-- Hermann Ulrichskîtter for testing the GenMac Driver Interface Module
-  and fixing a bug in it, as well as providing suggestions for extension of
-  the online help
-- Thorolf Godawa for testing the GenMac Driver Interface Module and
-  bug reports
+- Jonas Buys por probar el funcionamiento del [=TITLE]
+- Robert Lalla por su ayuda con el esquema de c†lculo de intensidad de se§al en
+  porcentaje en el m¢dulo de interfaz del controlador (Driver Interface Module,
+  DIM) de GenMac
+- Hermann Ulrichskîtter por probar el DIM de GenMac y solucionar un fallo en Çl,
+  as° como sus sugerencias para extender la ayuda en l°nea
+- Thorolf Godawa por probar el DIM y sus informes de errores
 
 .. ----------------------------------------
-.3 Credits to translators
+.3 Traducci¢n
 .. ----------------------------------------
 .an IDPNL_CREDITS_TRANSLATORS
 .
-The following people supported [=TITLE] by translating sources
-into the respective language:
+Las siguientes personas han apoyado el proyecto [=TITLE]
+traduciendo sus fuentes a los idiomas respectivos:
 
 .pl tsize=15 break=none
-- *Language*
-= *Translator*
-- German
+- *Idioma*
+= *Traductor*
+- Alem†n
 = Christian Langanke [mailto:cla@clanganke.de]
-- Swedish
-= Bjîrn Sîderstrîm [mailto:bjorso@bjorso.com]
-.. - French
+- Espa§ol
+= Alfredo Fern†ndez D°az [mailto:mrwarper@yahoo.es]
+.. - FrancÇs
 .. = Guillaume Gay [mailto:guillaume.gay@bigfoot.com]
-- Italian
+- Italiano
 = Gabriele Gamba [mailto:ggamba@tiscali.it]
-- Dutch
+- NeerlandÇs
 = Jan van der Heide [mailto:j.van.der.heide@hccnet.nl]
+- Sueco
+= Bjîrn Sîderstrîm [mailto:bjorso@bjorso.com]
 
 .. =============================================================================
-.2 Appendix: Sample scripts
+.2 ApÇndice: archivos por lotes de muestra
 .. =============================================================================
 .an IDPNL_APPENDIXSCRIPT
 .
@@ -2725,16 +2321,15 @@ into the respective language:
 .su V30
 
 .. ----------------------------------------
-.3 Sample CMD Script
+.3 Muestra de archivo por lotes CMD
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_CMD
 .fo off
 .textinclude xwlancmd.cmd
 .fo on
 
-
 .. ----------------------------------------
-.3 Sample REXX Script
+.3 Muestra de programa REXX
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_REXX
 .fo off
@@ -2742,33 +2337,37 @@ into the respective language:
 .fo on
 
 .. =============================================================================
-.2 Appendix: using self-defined status symbols
+.2 ApÇndice: utilizar iconos de estado propios
 .. =============================================================================
 .an IDPNL_APPENDIXOWNBITMAPS
 .in __dragdrop
 .
-User-defined status bitmaps must be provided in bitmap files within a folder,
-where these files need to follow a certain nameing scheme. Then this folder
-is to be [.IDPNL_CHANGEBITMAPS loaded] into the [=TITLE].
+Los iconos de estado personalizados deben ser proporcionados como archivos de
+imagen dentro de una carpeta, en la que estos archivos deben llamarse de cierta
+forma. En estas condiciones, el juego de iconos de esta carpeta puede
+[.IDPNL_CHANGEBITMAPS cargarse] en el [=TITLE].
 
-It is not absolutely necessary to provide a bitmap file for all of the status symbols
-in such a directory. In that case the symbols corresponding to the missing files
-are not modified.
+No es absolutamente necesario proporcionar un archivo de imagen para todos los
+iconos de estado en este directorio. En este caso los iconos correspondientes a
+los archivos que falten no se modificar†n.
 
-The files in the folder must include bitmaps in 16x16 and/or 20x20 pixels, where the
+Los archivos de la carpeta deben incluir mapas de bits de 16x16 y/o 20x20
+p°xeles, donde la imagen utilizada para mostrar cada s°mbolo se determina por
 bitmap being used for diplay of a symbol is determined by
 .ul compact
-- the bitmap(s) provided in the file  and
-- the [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel)
+- la(s) im†gen(es) que contenga el archivo y
+- el [.IDPNL_PROPERTIES_PAGEDISPLAY tama§o configurado] (16x16 o 20x20 p°xeles)
 
-When a user-provided bitmap file for a  status symbol does not contain a bitmap in the
-configured size, (one of) the existing bitmap(s) will be scaled to the configured size.
-As the built-in Presentation Manager function is used for that, this may look ugly,
-so it most likely will be a better option to provide a bitmap with the desired size.
+Cuando un archivo personalizado para uno de los iconos de estado no contenga
+una imagen del tama§o configurado, se reescalar† otra imagen existente hasta el
+tama§o configurado. Ya que para ello se utiliza la funci¢n interna del
+Presentation Manager, el resultado puede no ser muy estÇtico, de modo que
+probablemente sea mejor opci¢n proporcionar una imagen del tama§o deseado.
 
-Moreover, the bitmap files must have the following filenames in order to be used
+Adem†s, los archivos de imagen deben tener los siguientes nombres para que
+se utilicen
 .
-(for better orientation, the standard symbols are displayed here):
+(para facilitar la orientaci¢n, se muestran aqu° los iconos est†ndar):
 .pl break=none tsize=5
 -
 .bi wlan-nocard.bmp
@@ -2815,4 +2414,3 @@ Moreover, the bitmap files must have the following filenames in order to be used
 -
 .bi wlan-nodataaccess.bmp
 = NoDataAccess.bmp
-
