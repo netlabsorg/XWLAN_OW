@@ -262,7 +262,7 @@ do
                                                   hfileDriver,
                                                   &fQueriedFromDriver);
    *pulInterface = ulIpInterface;
-	
+
    // hand over driver flag
    if (pfNewDriver)
       *pfNewDriver = fNewDriver;
@@ -381,8 +381,8 @@ switch (ulWindowId)
       APIRET rc;
       ULONG color;
 
-			SETTEXTLIMIT (hwnd, IDTXT_WPAVERSION2, _MAX_PATH + 32);
-			SETTEXTLIMIT (hwnd, IDTXT_WPAPATH, _MAX_PATH + 32);
+      SETTEXTLIMIT (hwnd, IDTXT_WPAVERSION2, _MAX_PATH + 32);
+      SETTEXTLIMIT (hwnd, IDTXT_WPAPATH, _MAX_PATH + 32);
       color = CLR_RED;
       rc = WpaCheckSupplicant(buffer, sizeof(buffer), pszPath, sizeof(pszPath) );
       if ( !rc )
@@ -398,22 +398,22 @@ switch (ulWindowId)
             QUERYTEXTVALUE( hwnd, IDTXT_NOTTESTED, buf2);
             strcat (buf2, buffer);
             color = CLR_RED;
-						SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
+            SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
             }
          }
       else
-				 {
-				 TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant.exe not found");
+         {
+         TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant.exe not found");
          QUERYTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2);
-/*				 strcat (buf2, "  -  ");
-				 strcat (buf2, buffer);
-				 SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2); */
-				 }
+/*         strcat (buf2, "  -  ");
+         strcat (buf2, buffer);
+         SETTEXTVALUE( hwnd, IDTXT_WPAVERSION2, buf2); */
+         }
 
-			SETTEXTCOLOR (hwnd, IDTXT_WPAVERSION2, color);
-			SETTEXTCOLOR (hwnd, IDTXT_WPAPATH, color);
+      SETTEXTCOLOR (hwnd, IDTXT_WPAVERSION2, color);
+      SETTEXTCOLOR (hwnd, IDTXT_WPAPATH, color);
       strcat(pszPath, "\\");
-			SETTEXTVALUE( hwnd, IDTXT_WPAPATH, pszPath);
+      SETTEXTVALUE( hwnd, IDTXT_WPAPATH, pszPath);
 
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
                      psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
@@ -460,16 +460,25 @@ switch (ulWindowId)
       {
       CHAR           szItemText[ _MAX_PATH];
       PSZ            p;
+      APIRET         rc;
+      int            i;
 
       szItemText[ 0] = 0;
-      QUERYTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+      rc = QUERYTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+      szItemText[sizeof (szItemText) - 40] = '\0';    // 20180107 AB ensure there is enough space for strings below
       strcat( szItemText, " v");
       WtkQueryVersion( &szItemText[ strlen( szItemText)], sizeof( szItemText) - strlen( szItemText));
+/*  20180203 AB, no need to remove the . from wpstk version, 1.7.1 is fine as 1.71 was previously,
       p = strrchr( szItemText, '.');
-      strcpy( p, p + 1);
-      SETTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
+      // strcpy( p, p + 1);   // 20180107 AB with some libraries this is not allowed for overlapping buffers so use memmove instead
+      i = strlen (p + 1);
+      if (i > 10) i = 10;     // 20180107 AB guard against overflow below
+      memmove (  p, p + 1, i);
+      szItemText[strlen(szItemText) - i] = '\0';
+*/      SETTEXTVALUE( hwnd, IDTXT_WPSTKVER, szItemText);
 
       QUERYTEXTVALUE( hwnd, IDTXT_VERSION, szItemText);
+      szItemText[sizeof (szItemText) - 40] = '\0';    // 20180107 AB ensure there is enough space for strings below
       strncat( szItemText, REVISION, 10);
       strcat( szItemText, " (" __DATE__ " " __TIME__ ")" );
       #ifdef DEBUG
@@ -695,26 +704,26 @@ switch( SHORT1FROMMP( mp1))
 
    case IDCHB_DHCPCONFIGURE:
       {
-			BOOL           fConfigEnable;
-			BOOL           fLoggingEnable;
-			BOOL           fDhclientBeepEnable;
-			BOOL           fDhIfOverride;
-			ULONG          ulDhIfOverrideNr;
-			char					 buffer[256];
-			char * 				 p;
+      BOOL           fConfigEnable;
+      BOOL           fLoggingEnable;
+      BOOL           fDhclientBeepEnable;
+      BOOL           fDhIfOverride;
+      ULONG          ulDhIfOverrideNr;
+      char           buffer[256];
+      char *         p;
 
       fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
       fLoggingEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG) && fConfigEnable;
       fDhclientBeepEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
       fDhIfOverride = QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
-			
-			// replace interface number reported by driver in dialog text
-			if (ulInterfaceNumber <= 9)
-				 {
-				 QUERYTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
-				 if ( p = strstr (buffer, "lanX") ) *(p + 3) = ulInterfaceNumber + 0x30;		// replace lanX with current lan number
-				 SETTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
-				 }
+
+      // replace interface number reported by driver in dialog text
+      if (ulInterfaceNumber <= 9)
+         {
+         QUERYTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
+         if ( p = strstr (buffer, "lanX") ) *(p + 3) = ulInterfaceNumber + 0x30;    // replace lanX with current lan number
+         SETTEXTVALUE( hwnd, IDCHB_DHIFOVERRIDE, buffer );
+         }
 
       // ENABLEWINDOW( hwnd, IDCHB_DHCPRESETCLIENTDB, fConfigEnable);       // 20131214 AB ToDo: temporarily disabled as currently not implemented with dhclient
       ENABLEWINDOW( hwnd, IDCHB_DHCPLOG,           fConfigEnable);
@@ -738,25 +747,25 @@ switch( SHORT1FROMMP( mp1))
       }
       break; // case IDCHB_LOG:
 
-	 case IDCHB_DHIFOVERRIDE:
+   case IDCHB_DHIFOVERRIDE:
       {
-			BOOL           fConfigEnable;
-			BOOL           fDhIfOverride;
+      BOOL           fConfigEnable;
+      BOOL           fDhIfOverride;
 
       fConfigEnable = QUERYCHECKVALUE( hwnd, IDCHB_DHCPCONFIGURE);
       fDhIfOverride = QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
 
-			ENABLEWINDOW( hwnd, IDCBX_DHIFOVERRIDENR,    fConfigEnable && fDhIfOverride);
+      ENABLEWINDOW( hwnd, IDCBX_DHIFOVERRIDENR,    fConfigEnable && fDhIfOverride);
       }
       break; // case IDCHB_DHIFOVERRIDE:
 
 /*   case IDCBX_DHIFOVERRIDENR:
       {
-			ULONG          ulDhIfOverrideNr;
+      ULONG          ulDhIfOverrideNr;
 
       ulDhIfOverrideNr = QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
-			
-			psdd->pd.ulDhIfOverrideNr = ulDhIfOverrideNr;
+
+      psdd->pd.ulDhIfOverrideNr = ulDhIfOverrideNr;
       TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       }
       break; // case IDCBX_DHIFOVERRIDENR:
@@ -816,20 +825,20 @@ switch (ulWindowId)
       psdd->pd.fResetClientDb       = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETCLIENTDB);
       psdd->pd.fEnableLog           = QUERYCHECKVALUE( hwnd, IDCHB_DHCPLOG);
       psdd->pd.fDhclientBeepEnable  = QUERYCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP);
-      psdd->pd.fDhIfOverride  			= QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
-      psdd->pd.ulDhIfOverrideNr 		= QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
+      psdd->pd.fDhIfOverride        = QUERYCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE);
+      psdd->pd.ulDhIfOverrideNr     = QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
       TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
       QUERYTEXTVALUE( hwnd, IDENT_DHCPLOGFILE, psdd->pd.szLogfile);
       psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
-			
-			// 20141024 AB override interface for dhclient if enabled
-			TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
-			if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)						
-			  {
-			  psdd->pd.ulIpInterface = psdd->pd.ulDhIfOverrideNr;
-				TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
-				}
-			else psdd->pd.ulIpInterface = ulInterfaceNumber;
+
+      // 20141024 AB override interface for dhclient if enabled
+      TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
+      if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)
+        {
+        psdd->pd.ulIpInterface = psdd->pd.ulDhIfOverrideNr;
+        TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
+        }
+      else psdd->pd.ulIpInterface = ulInterfaceNumber;
 
       break;
 
@@ -911,7 +920,7 @@ switch (ulWindowId)
       SETCHECKVALUE( hwnd, IDCHB_DHCPLOG,           DEFAULT_DHCPCFG_ENABLELOG);
       SETCHECKVALUE( hwnd, IDCHB_DHCLIENTBEEP,      DEFAULT_DHCPCFG_DHCLIENTBEEP);
       SETCHECKVALUE( hwnd, IDCHB_DHIFOVERRIDE,      DEFAULT_DHCPCFG_DHIFOVERRIDE);
-      SETSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, 		DEFAULT_DHCPCFG_DHIFOVERRIDENR);
+      SETSELECTION( hwnd, IDCBX_DHIFOVERRIDENR,     DEFAULT_DHCPCFG_DHIFOVERRIDENR);
       TrcMsgLine( TRC_MSGTYPE, "%s(%d) default ulDhIfOverrideNr=%lu, Default=%lu", __FILE__, __LINE__, psdd->pd.ulDhIfOverrideNr, DEFAULT_DHCPCFG_DHIFOVERRIDENR);
       GetDefaultDHCPLogFile( szFilename, sizeof( szFilename));
       SETTEXTVALUE( hwnd, IDENT_DHCPLOGFILE,        szFilename);

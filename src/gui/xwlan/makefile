@@ -40,8 +40,8 @@ DEF=$(STEM)res.def
 # - create xwlan widget - include printf.obj for log function via PMPRINTF
 MT=1
 OBJS=$(BINDIR)\$(STEM).obj \
-$(BINDIR)\xwlproperties.obj \
-$(BINDIR)\printf.obj
+$(BINDIR)\xwlproperties.obj
+# $(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def

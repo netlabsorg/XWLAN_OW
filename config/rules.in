@@ -73,6 +73,7 @@
 #  RES      -  resource file (include in dependency list !)            default: file with name of exe/dll
 #  DLLEXT   -  use another filename extension instead of .dll          default: use '.dll'
 #  PMPRINTF -  if defined: link $(BINDIR)\printf.obj                   default: undefined
+#  _PMPRINTF_ -  if defined:  link with pmprintf.lib                   default: undefined
 #
 #  ST       -  override MT env variable, compile for single thread
 #  MT       -  compile with multithread support                        default: single-thread
@@ -100,6 +101,7 @@
 #   L_FLAGS          - linker flags according to the DEBUG setting
 #   RC_FLAGS         - resource compiler flags according to the DEBUG setting
 #   PMPRINTF         - PMPrintf object file for DEBUG mode or empty
+#  _PMPRINTF_        - link with pmprintf.lib
 #
 #   For makefiles requiring to build DEBUG/RELEASE executables in one run,
 #   you can copy the commands from the implicit rules within this file to
@@ -129,6 +131,15 @@ COMPILER365=1
 
 # work around for nmake env problem when using vac3.08
 #CPPLOCAL=1
+
+# 20180109 AB Allow PmPrintf directory override
+!ifndef PMPRINTFDIR
+!ifdef %PMPRINTFDIR
+PMPRINTFDIR = $(%PMPRINTFDIR)
+!else
+PMPRINTFDIR = p:\util\pmprintf
+!endif
+!endif
 
 !ifndef BASEDIR
 !error in rules.in: BASEDIR must be set in your makfile before including this file.
@@ -188,10 +199,10 @@ DIRSTOCLEAN=$(BINDIR) $(CMPDIR)
 CC=icc
 RC=rc
 SC=sc
-#C_FLAGS_BASE=-q -c -Ss+ -Sp1
-C_FLAGS_BASE=-q -c -Ss+
-#L_FLAGS_BASE=/A:4 /E /L /NOI /NOE /NOLOGO /MAP
-L_FLAGS_BASE=/E /L /NOI /NOE /NOLOGO /MAP
+C_FLAGS_BASE=-q -c -Ss+ -Sp1
+#C_FLAGS_BASE=-q -c -Ss+
+L_FLAGS_BASE=/A:4 /E /L /NOI /NOE /NOLOGO /MAP
+#L_FLAGS_BASE=/E /L /NOI /NOE /NOLOGO /MAP
 SC_FLAGS=-maddstar -S128000 -C128000 -mnoint -v
 
 !ifdef CPPLOCAL
@@ -277,6 +288,12 @@ C_FLAGS_RELEASE=$(C_FLAGS_MAIN) -Ti+ -DNDEBUG
 L_FLAGS_RELEASE=$(L_FLAGS_MAIN) /NODEB
 RC_FLAGS_RELEASE=$(RC_FLAGS_MAIN) -DNDEBUG
 
+# --- define pmprintf options when using external library instead own printf.c
+!ifdef _PMPRINTF_
+EXTLIBS=$(EXTLIBS) $(PMPRINTFDIR)\PMPRINTF.LIB
+PMPRINTF=
+!endif
+
 # --- define debug options
 !ifdef DEBUG
 C_FLAGS=$(C_FLAGS_DEBUG)
@@ -290,6 +307,15 @@ C_FLAGS=$(C_FLAGS_RELEASE)
 L_FLAGS=$(L_FLAGS_RELEASE)
 RC_FLAGS=$(RC_FLAGS_RELEASE)
 PMPRINTF=
+!endif
+
+!ifdef _PMPRINTF_
+C_FLAGS=$(C_FLAGS) /D__PMPRINTF__
+L_FLAGS=$(L_FLAGS) $(PMPRINTFDIR)\PMPRINTF.LIB
+!endif
+
+!ifdef DHCP_OS2
+C_FLAGS=$(C_FLAGS) /DDHCP_OS2
 !endif
 
 # --- suffix list
@@ -375,10 +401,10 @@ PROJECTFILE=$(BASEDIR)\project.in
    $(CC) $(C_FLAGS) -Fo$*.obj $(SRCDIR)\$(@B).c
 
 {$(SRCDIR)}.rc{$(CMPDIR)}.res:
-   $(RC) -r $(RC_FLAGS) $(SRCDIR)\$(@B).rc $*.res > find /I "error"
+   $(RC) -r $(RC_FLAGS) $(SRCDIR)\$(@B).rc $*.res | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 
 {$(SRCDIR)}.rc{$(BINDIR)}.res:
-   $(RC) -r $(RC_FLAGS) $(SRCDIR)\$(@B).rc $*.res > find /I "error"
+   $(RC) -r $(RC_FLAGS) $(SRCDIR)\$(@B).rc $*.res | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 
 !else
 
@@ -386,14 +412,15 @@ PROJECTFILE=$(BASEDIR)\project.in
    $(CC) $(C_FLAGS) -Fo$*.obj $(@B).c
 
 .rc{$(CMPDIR)}.res:
-   $(RC) -r $(RC_FLAGS) $(@B).rc $*.res > find /I "error"
+   $(RC) -r $(RC_FLAGS) $(@B).rc $*.res | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 
 .rc{$(BINDIR)}.res:
-   $(RC) -r $(RC_FLAGS) $(@B).rc $*.res > find /I "error"
+   $(RC) -r $(RC_FLAGS) $(@B).rc $*.res | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 
 !endif
 
 # - object to executable rules
+
 
 {$(BINDIR)}.obj{$(BINDIR)}$(DLLEXT):
    @echo @<<link.tmp
@@ -409,7 +436,7 @@ $(DEF)
    @$(BASEDIR)\bin\make_buildlevel.cmd $(BASEDIR)\config $(SRCDIR)
    -4 $(LL) $(L_FLAGS) $(DLL_L_FLAGS) @link.tmp
 !ifdef RES
-   $(RC) $(RC_FLAGS_LOGO) $(RES) $*$(DLLEXT) > find /I "error"
+   $(RC) $(RC_FLAGS_LOGO) $(RES) $*$(DLLEXT) | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 !endif
 !ifdef LXLITE
    lxlite $*$(DLLEXT)
@@ -430,7 +457,7 @@ $(DEF)
    -4 $(LL) $(L_FLAGS) $(EXE_L_FLAGS) @link.tmp
    mapxqs -v -o $*.xqs $*.map
 !ifdef RES
-   $(RC) $(RC_FLAGS_LOGO) $(RES) $*.exe > find /I "error"
+   $(RC) $(RC_FLAGS_LOGO) $(RES) $*.exe | find /V /I "bytes" | find /V /I "writing" | find /V /I "reading"
 !endif
 !ifdef LXLITE
    lxlite $*.exe

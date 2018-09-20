@@ -36,6 +36,11 @@
 #include <stdarg.h>
 #include <ctype.h>
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_TCPIPCFG
+#include <trcapi.h>
+
 #define INCL_WTK
 #include <wtk.h>
 
@@ -209,7 +214,7 @@ do
             pszRouteType,
             szDest,
             szGateway);
-   // printf( " -->> %s\n", szCommand);
+   // PmPrintf( " -->> %s\n", szCommand);
    rc = system( szCommand);
    TcpDebugMsg( "%3u: execute command: %s", rc, szCommand);
 

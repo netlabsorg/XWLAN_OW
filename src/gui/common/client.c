@@ -731,11 +731,15 @@ do
 
    // used cached SSID from driver or the one from the profile
    if (pcd->szSSID[ 0])
-      strcpy( szSSID, pcd->szSSID);
+      _strncpy_s( szSSID, pcd->szSSID, sizeof(szSSID) - 1 );
    else
       {
+      int iTemp;
+
       memset( szSSID, 0, sizeof( szSSID));
-      strncpy( szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+      if (pdTmp.cd.usNameLength < sizeof(szSSID) - 1) iTemp = pdTmp.cd.usNameLength;
+      else iTemp = sizeof(szSSID) - 1;
+      _strncpy_s( szSSID, pdTmp.cd.auchNetworkName, iTemp);
       }
 
    WLanGetInterfaceIpLabel( pcd->pd.ulIpInterface, szIpAddress, sizeof( szIpAddress));
@@ -862,7 +866,7 @@ if (fNextProfileFound)
    if (strlen( pszEntry) + 1 > ulBuflen)
       fNextProfileFound = FALSE;
    else
-      strcpy( pszProfileName, pszEntry);
+      _strncpy_s( pszProfileName, pszEntry, ulBuflen - 1);
    }
 
 // cleanup
@@ -1100,7 +1104,7 @@ do
       case WLAN_TCPCFG_MANUALLY:
          // compare current label with
          // the desired one
-         strcpy( szLastIpLabel, TcpCfgGetItemLabel( ptcd->ulIpAddress));
+         _strncpy_s( szLastIpLabel, TcpCfgGetItemLabel( ptcd->ulIpAddress), sizeof(szLastIpLabel) - 1 );
          break;
 
       case WLAN_TCPCFG_DHCP:
@@ -1361,8 +1365,8 @@ static VOID _setWpaSuplicantVisible( PCLIENTDATA pcd, BOOL fToggle, BOOL fSaveSe
 {
          APIRET         rc = NO_ERROR;
          BOOL           fIsSupplicantVisible = FALSE;
-         ULONG 					ulAction;
-				 
+         ULONG          ulAction;
+
 do
    {
    // do nothing if WPA not supported
@@ -1380,13 +1384,13 @@ do
       }
 
    // set current or toggled visibility status
-	 if (pcd->pd.fWpaSupplicantVisible)
-			{
-			if (fMaximize) ulAction = WPACLI_SUPPCTRL_SHOWWINDOW_MAX;
-			else ulAction = WPACLI_SUPPCTRL_SHOWWINDOW;
-			}
-	 else ulAction = WPACLI_SUPPCTRL_HIDEWINDOW;
-	 
+   if (pcd->pd.fWpaSupplicantVisible)
+      {
+      if (fMaximize) ulAction = WPACLI_SUPPCTRL_SHOWWINDOW_MAX;
+      else ulAction = WPACLI_SUPPCTRL_SHOWWINDOW;
+      }
+   else ulAction = WPACLI_SUPPCTRL_HIDEWINDOW;
+
    WpaCtlShowSupplicantWindow( ulAction );
 
    // store current setting
@@ -1420,7 +1424,7 @@ do
                szLevelDesc);
    // only pass value within round brackets to driver
    p = strchr( szLevelDesc, '(');
-   if (p) strcpy( szLevelDesc, p + 1);
+   if (p) _strncpy_s( szLevelDesc, p + 1, sizeof(szLevelDesc) - 1);
    p = strchr( szLevelDesc, ')');
    if (p) *p = 0;
 
@@ -1429,8 +1433,8 @@ do
    wsc.cbSize          = sizeof( wsc);
    wsc.ulVersion       = WPASUPCTL_VERSION;
    wsc.ulOutputLevel   = pcd->pd.ulWpaSupplicantDebuglevel;
-//	 wsc.ulOutputOptions = /*WPACLI_SUPPLICANT_STYLE_TIMESTAMPS | */WPACLI_SUPPLICANT_STYLE_KEYS;
-   strcpy( wsc.szOutputLevelDesc, szLevelDesc);
+//   wsc.ulOutputOptions = /*WPACLI_SUPPLICANT_STYLE_TIMESTAMPS | */WPACLI_SUPPLICANT_STYLE_KEYS;
+   _strncpy_s( wsc.szOutputLevelDesc, szLevelDesc, sizeof(wsc.szOutputLevelDesc) - 1 );
 
    // set WPA supplicant control data
    WLanSetDriverMode( pcd->hfileDriver, WLAN_DRVMODE_WPASUPCONTROL, (ULONG) &wsc);
@@ -1598,7 +1602,7 @@ do
       }
 
    // save new profile name
-   strcpy( pcd->pd.szProfileName, pszNewProfileName);
+   _strncpy_s( pcd->pd.szProfileName, pszNewProfileName, sizeof(pcd->pd.szProfileName) - 1 );
    fResult = WriteProperties( &pcd->pd);
 
    // configure TCP/IP interface when signal is ok
@@ -1695,9 +1699,13 @@ do
       rc = LoadProfile( pszEntry, &pdTmp);
       if (rc == NO_ERROR)
          {
-         strcpy( pspi->szProfileName, pszEntry);
+         int iTemp;
+
+         _strncpy_s( pspi->szProfileName, pszEntry, sizeof(pspi->szProfileName) - 1 );
          memset( pspi->szSSID, 0, sizeof( pspi->szSSID));
-         strncpy( pspi->szSSID, pdTmp.cd.auchNetworkName, pdTmp.cd.usNameLength);
+         if (pdTmp.cd.usNameLength > sizeof(pspi->szSSID) - 1) iTemp = sizeof(pspi->szSSID) - 1;
+         else iTemp = pdTmp.cd.usNameLength;
+         _strncpy_s( pspi->szSSID, pdTmp.cd.auchNetworkName, iTemp );
          pspi->fProtected = (pdTmp.ed.usEncType != WLAN_ENC_DISABLED);
          }
       }
@@ -1738,7 +1746,7 @@ do
    // check with which profile to start
    if (strlen( pcd->pd.szProfileName))
       // start after current profile
-      strcpy( szStartingProfileName, pcd->pd.szProfileName);
+      _strncpy_s( szStartingProfileName, pcd->pd.szProfileName, sizeof(szStartingProfileName) - 1 );
    else
       {
       // get the list of all profiles
@@ -1747,13 +1755,13 @@ do
          break;
 
       // just start after the first existing profile
-      strcpy( szStartingProfileName, pszList);
+      _strncpy_s( szStartingProfileName, pszList, sizeof(szStartingProfileName) - 1 );
 
       // also set the first profile of the scan
       // because also this is empty
-      strcpy( pcd->szFirstProfileName, pszList);
+      _strncpy_s( pcd->szFirstProfileName, pszList, sizeof(pcd->szFirstProfileName) - 1 );
       }
-   strcpy( szNewProfileName, szStartingProfileName);
+   _strncpy_s( szNewProfileName, szStartingProfileName, sizeof(szNewProfileName) - 1 );
 
    // now loop through all profile
    // and check if they are included in the scan
@@ -1813,7 +1821,7 @@ do
 
       // use this profile as old one, if none was given
       if (!pcd->pd.szProfileName[ 0])
-         strcpy( pcd->pd.szProfileName, szNewProfileName);
+         _strncpy_s( pcd->pd.szProfileName, szNewProfileName, sizeof(pcd->pd.szProfileName) - 1 );
       }
 
    // bail out, if no other profile is included for scan
@@ -1916,7 +1924,7 @@ do
          pcd->hevDriverAccess = hevNewDriverAccess;
 
          // store new driver name as current property
-         strcpy( pcd->pd.szDriverName, pszDriverName);
+         _strncpy_s( pcd->pd.szDriverName, pszDriverName, sizeof(pcd->pd.szDriverName) - 1 );
          WriteProperties( &pcd->pd);
 
          // check capabilities of this driver
@@ -2031,7 +2039,7 @@ do
 
    // get status
    WLanGetSSIDInfo( pcd->hfileDriver, &sid );
-   strcpy( pcd->szSSID, sid.szSSID);
+   _strncpy_s( pcd->szSSID, sid.szSSID, sizeof(pcd->szSSID) - 1 );
 
    DPRINTF_STATUSCHECK(( "SSID: %s, BSSID %s status 0x%02x sig quality %u\n", sid.szSSID, sid.achCurrentBSSID, sid.usStatus, sd.usQuality));
 
@@ -2062,20 +2070,20 @@ do
                          pcd->pd.ulDisableRadioOnDisconnectWait * 60 * 1000))
          pcd->fDisableTimerActive = TRUE;
       }
-			
-	 // 20150220 AB when connection drops for short time it needs to send 'wpa_cli reassociate' for wpa_supplicant
-	 else if ((sid.usStatus == WLAN_STATUS_SEARCHING) &&
-						(!pcd->pd.fDisableRadioOnDisconnect))
-		  {
-			pcd->iCount++;
-			if (pcd->iCount > 16)		// 20150220 AB every 8 seconds, ToDo: hack, repair to use WinStartTimer
-				{
-				DPRINTF(( "#######################   we do wpa_cli reassociate now!\n" ));
-				pcd->iCount = 0;
-				WpaCliReassociate();
-				}
-			
-		  }
+
+   // 20150220 AB when connection drops for short time it needs to send 'wpa_cli reassociate' for wpa_supplicant
+   else if ((sid.usStatus == WLAN_STATUS_SEARCHING) &&
+            (!pcd->pd.fDisableRadioOnDisconnect))
+      {
+      pcd->iCount++;
+      if (pcd->iCount > 16)   // 20150220 AB every 8 seconds, ToDo: hack, repair to use WinStartTimer
+        {
+        DPRINTF(( "#######################   we do wpa_cli reassociate now!\n" ));
+        pcd->iCount = 0;
+        WpaCliReassociate();
+        }
+
+      }
    else if ((sid.usStatus != WLAN_STATUS_SEARCHING) &&
             (pcd->fDisableTimerActive))
       {
@@ -2089,8 +2097,8 @@ do
       {
 
       DPRINTF_STATUSCHECK(( "-- old status %u new status from card: %u\n", pcd->ulStatus, (ULONG) sid.usStatus));
-			// reset counter 
-			pcd->iCount = 0;
+      // reset counter
+      pcd->iCount = 0;
 
       // give out of range sounds
       if (pcd->pd.fEnableRangeBeep)
@@ -2298,7 +2306,7 @@ do
 
    // determine script path
    if (pszTmpDir)
-      strcpy( pcd->pd.szScriptPath, pszTmpDir);
+      _strncpy_s( pcd->pd.szScriptPath, pszTmpDir, sizeof(pcd->pd.szScriptPath) - 1 );
 
    // retrieve current settings
    ReadProperties( &pcd->pd);
@@ -2343,7 +2351,7 @@ do
    // if we start for the first time, just use the
    // first driver of the list as default
    if (!strlen( pcd->pd.szDriverName))
-      strcpy( pcd->pd.szDriverName, pcd->pdl->adc[ 0].szDriverName);
+      _strncpy_s( pcd->pd.szDriverName, pcd->pdl->adc[ 0].szDriverName, sizeof(pcd->pd.szDriverName) - 1 );
 
    // try to open last used/first driver
    pcd->hfileDriver = WLanOpenDriver( pcd->pd.szDriverName);
@@ -2388,7 +2396,7 @@ do
             }
 
          // we have gained exclusive access, store name and status
-         strcpy( pcd->pd.szDriverName, pdc->szDriverName);
+         _strncpy_s( pcd->pd.szDriverName, pdc->szDriverName, sizeof(pcd->pd.szDriverName) - 1 );
          pcd->fDriverInstalled = TRUE;
          break;
 
@@ -2411,13 +2419,13 @@ do
                                                           pcd->hfileDriver,
                                                           NULL);
 
-	 // 20141024 AB override interface for dhclient if enabled
-	 DPRINTF_IPCONFIG(( "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
-	 if (pcd->pd.fEnableConfigure && pcd->pd.fDhIfOverride)						
-		 {
-		 pcd->pd.ulIpInterface = pcd->pd.ulDhIfOverrideNr;
-		 DPRINTF_IPCONFIG(( "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
-		 }
+   // 20141024 AB override interface for dhclient if enabled
+   DPRINTF_IPCONFIG(( "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
+   if (pcd->pd.fEnableConfigure && pcd->pd.fDhIfOverride)
+     {
+     pcd->pd.ulIpInterface = pcd->pd.ulDhIfOverrideNr;
+     DPRINTF_IPCONFIG(( "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
+     }
 
    // check capabilities
    _getDriverInfo( pcd);
@@ -2799,7 +2807,7 @@ do
       // set retry value and index of current profile
       pcd->ulScanIntervalSeconds = pcd->pd.ulScanIntervalSeconds;
       pcd->ulScanRetriesLeft     = pcd->pd.ulScanRetries;
-      strcpy( pcd->szFirstProfileName, pcd->pd.szProfileName);
+      _strncpy_s( pcd->szFirstProfileName, pcd->pd.szProfileName, sizeof(pcd->szFirstProfileName) - 1 );
 
       // first scan at once
       if (ulOptions & CLIENT_PROFILESCAN_STARTATONCE)
@@ -3209,17 +3217,17 @@ switch (ulCommandId)
                SELECTDLGDATA  sdd;
 
       memset( &sdd, 0, sizeof( sdd));
-      strcpy( sdd.szProfileName, pcd->pd.szProfileName);
+      _strncpy_s( sdd.szProfileName, pcd->pd.szProfileName, sizeof(sdd.szProfileName) - 1 );
       sdd.hmodResource         = pcd->hmodResource;
       sdd.fMultipleNetworks    = pcd->fMultipleNetworks;
       sdd.pszHelpLibrary       = pcd->szHelpLibrary;
       sdd.hptrSysIcon          = pcd->hptrSysIcon;
       sdd.ulGlobalCapabilities = pcd->ulGlobalCapabilities;
-      strcpy( sdd.szProfilePath, pcd->pd.szProfilePath);
+      _strncpy_s( sdd.szProfilePath, pcd->pd.szProfilePath, sizeof(sdd.szProfilePath) - 1 );
       sdd.fDHCPClientCfgActive = pcd->pd.fEnableConfigure;
       LaunchSelectDialog( hwnd, &sdd);
 
-      strcpy( pcd->pd.szProfilePath, sdd.szProfilePath);
+      _strncpy_s( pcd->pd.szProfilePath, sdd.szProfilePath, sizeof(pcd->pd.szProfilePath) - 1 );
 
       // if current profile has changed, update
       if (sdd.fCurrentProfileChanged)
@@ -3233,7 +3241,7 @@ switch (ulCommandId)
             }
 
          // now reload current profile
-         strcpy( pcd->pd.szProfileName, sdd.szProfileName);
+         _strncpy_s( pcd->pd.szProfileName, sdd.szProfileName, sizeof(pcd->pd.szProfileName) - 1 );
          _activateProfile( pcd, NULL, NULL);
          }
 
@@ -3250,7 +3258,7 @@ switch (ulCommandId)
                PROFILEDATA    pdTmp;
 
       memset( &sdd, 0, sizeof( sdd));
-      strcpy( sdd.szSSID, pcd->szSSID);
+      _strncpy_s( sdd.szSSID, pcd->szSSID, sizeof(sdd.szSSID) - 1 );
       sdd.hmodResource       = pcd->hmodResource;
       sdd.pszHelpLibrary     = pcd->szHelpLibrary;
       sdd.hptrSysIcon        = pcd->hptrSysIcon;
@@ -3298,7 +3306,7 @@ switch (ulCommandId)
             break;
 
          // insert profile name into data
-         strcpy( pdTmp.nd.szProfileName, szNewProfileName);
+         _strncpy_s( pdTmp.nd.szProfileName, szNewProfileName, sizeof(pdTmp.nd.szProfileName) - 1 );
 
          // insert system service identifier
          memset( pdTmp.cd.auchNetworkName, 0, sizeof( pdTmp.cd.auchNetworkName));
@@ -3546,7 +3554,7 @@ switch (ulTimerId)
                      }
 
                   // don't configure same profile again
-                  strcpy( pcd->szConfiguredProfileName, pcd->pd.szProfileName);
+                  _strncpy_s( pcd->szConfiguredProfileName, pcd->pd.szProfileName, sizeof(pcd->szConfiguredProfileName) - 1 );
 
                   // use different bitmap until interface is configured
                   pcd->fIpInterfaceConfigured = !fIpInterfaceModified;
@@ -3978,9 +3986,9 @@ do
 
    // load profile name
    if (pcd->pd.szProfileName[ 0])
-      strcpy( szProfileName, pcd->pd.szProfileName);
+      _strncpy_s( szProfileName, pcd->pd.szProfileName, sizeof(szProfileName) - 1 );
    else
-      strcpy( szProfileName, szHotspotPrfName);
+      _strncpy_s( szProfileName, szHotspotPrfName, sizeof(szProfileName) - 1 );
 
    // determine SSID info
    memset( szSSIDInfo, 0, sizeof( szSSIDInfo));
@@ -4040,7 +4048,7 @@ do
       case WLAN_STATUS_INTERNALERROR:
       case WLAN_STATUS_NOTINSTALLED:
       case WLAN_STATUS_NODATAACCESS:
-         strcpy( szText, pszStatus);
+         _strncpy_s( szText, pszStatus, sizeof(szText) - 1 );
          break;
 
       case WLAN_STATUS_NOCARDDETECTED:
@@ -4159,7 +4167,7 @@ do
       }
 
    // hand over result
-   strcpy( pszBuffer, szText);
+   _strncpy_s( pszBuffer, szText, ulBuflen - 1 );
 
    } while (FALSE);
 
@@ -4191,7 +4199,7 @@ do
       pszTopic = WLAN_INFTOPIC;
 
    // launch INF viewer - ignore error
-   strcpy( szParms, pszInfFile);
+   _strncpy_s( szParms, pszInfFile, sizeof(szParms) - 1 );
    sprintf( &szParms[ strlen( szParms)], " \"%s\"", pszTopic);
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length    = sizeof( stdata);
@@ -4404,12 +4412,12 @@ do
    pprf->dhcpcfg.fResetClientDb       = pprop->fResetClientDb;
    pprf->dhcpcfg.fEnableLog           = pprop->fEnableLog;
    pprf->dhcpcfg.fDhclientBeepEnable  = pprop->fDhclientBeepEnable;
-   pprf->dhcpcfg.fDhIfOverride  			= pprop->fDhIfOverride;
-   pprf->dhcpcfg.ulDhIfOverrideNr  		= pprop->ulDhIfOverrideNr;
+   pprf->dhcpcfg.fDhIfOverride        = pprop->fDhIfOverride;
+   pprf->dhcpcfg.ulDhIfOverrideNr     = pprop->ulDhIfOverrideNr;
    pprf->dhcpcfg.ulNumLogfiles        = pprop->ulNumLogfiles;
    pprf->dhcpcfg.ulLogfileSizeKb      = pprop->ulLogfileSizeKb;
    pprf->dhcpcfg.fResetLog            = pprop->fResetLog;
-   strcpy( pprf->dhcpcfg.szLogfile,       pprop->szLogfile);
+   _strncpy_s( pprf->dhcpcfg.szLogfile,       pprop->szLogfile, sizeof(pprf->dhcpcfg.szLogfile) - 1 );
 
    } while (FALSE);
 

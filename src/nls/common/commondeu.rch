@@ -157,7 +157,7 @@
 #define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe wurde nicht gefunden!"
 #define IDT_IDTXT_WPAPATH                   ""
 
-#define IDT_IDTXT_NOTTESTED                 "Nicht getestete Version - "
+#define IDT_IDTXT_NOTTESTED                 " (Nicht getestet)"
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Skript"
 #define IDT_IDGRP_SCRIPT                    "Einstellungen fÅr Skript"

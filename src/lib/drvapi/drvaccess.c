@@ -34,12 +34,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <builtin.h>
 
 #define INCL_WTK
 #include <wtk.h>
 
 #include <drvapi.h>
 #include <drvapi.ih>
+
+#define AB_LOG  0
+#include "ab_log.h"
 
 /* select trace type for modules of this module */
 #include <tracedefs.h>
@@ -144,9 +148,13 @@ static VOID _dumpConnectionData( APIRET rc, PSZ pszDriver,
 
 if (pcd)
    {
+   int iTemp;
 
+   TraceAB("_dumpConnectionData\n");
    memset( szSSID, 0, sizeof( szSSID));
-   strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
+   if (pcd->usNameLength > sizeof( szSSID) - 1) iTemp = sizeof( szSSID) - 1;
+   else iTemp = pcd->usNameLength;
+   _strncpy_s( szSSID, pcd->auchNetworkName, iTemp);
 
    TrcMsgLine( TRC_MSGTYPE, "Connection Data");
    TrcModifyIndent( 1);
@@ -181,7 +189,7 @@ if (pcd)
                                        ped->usEncType,
                                        ped->keydata.wep.auchKeyType[ i]);
                else
-                  strcpy(  szKey[ i], "<not set>");
+                  _strncpy_s(  szKey[ i], "<not set>", sizeof(szKey[ i]) - 1 );
 
                TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.usTransmitKey %u",  ped->keydata.wep.usTransmitKey);
                TrcMsgLine( TRC_MSGTYPE, "ed.keydata.wep.auchKey 0 %s",      szKey[ 0]);
@@ -395,16 +403,20 @@ do
       }
 
    // load modules
+   TraceAB("wlanDriverAccessInitialize\n");
    ulModuleCount = MAX_MODULES;
    rc = WtkLoadModules( (PFN)__FUNCTION__, ahmod, &ulModuleCount, "*.dim;xwlan\\*.dim");
    TrcMsgLine( TRC_MSGTYPE, "%u: Loading Driver Modules, count %u", rc, ulModuleCount);
    if (rc != NO_ERROR)
       break;
 
+   TraceAB("WtkLoadModules done\n");
    // ---------------------------------
 
    // get memory for global dim table
    ulDimTableSize = ulModuleCount * sizeof( DIM);
+   TraceAB("ulDimTableSize=%d\n", ulDimTableSize);
+   //_interrupt(3);
    padim = malloc( ulDimTableSize);
    if (!padim)
       {
@@ -412,13 +424,38 @@ do
       break;
       }
    memset( padim, 0, ulDimTableSize);
+/*  20171230 AB the strcpy below produces a trap 13 (0DH) when running on 14.104 debug kernel
+      see ticket #46 */
+/*   TraceAB("padim=0x%08X\n", padim);
+   if (padim->szModuleBaseName) TraceAB("padim->szModuleBaseName=0x%08X, '%s'\n", padim->szModuleBaseName, padim->szModuleBaseName);
 
+
+		{ APIRET rc; ULONG ulMemSize = 20, ulMemFlags;
+		rc = DosQueryMem(padim->szModuleBaseName, &ulMemSize, &ulMemFlags);
+		if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) )
+			{ // invalid mem
+			TraceAB("\n ***** ERROR DosQueryMem\n");
+			// TriggerTrap and let exceptq handle the problem ;-)
+				{ char bBuf[10]; char *pP; int i;
+				for (i = 0; i < 200000; i++) { *(char*)0 = i; bBuf[i] = i; } }
+				_interrupt(3);  // just in case ...
+				}
+			}
+   {
+   char sTemp[]="TestStringAB_TEST";
+   memcpy( padim->szModuleBaseName, sTemp, strlen(sTemp) );
+   TraceAB("padim=0x%08X\n", padim);
+   }
+*/
    // ---------------------------------
 
    // load function pointers
    TrcModifyIndent( 1);
    for (i = 0, phmod = ahmod, pdim = padim; i < ulModuleCount; i++, phmod++, pdim++)
       {
+      PSZ p, p2;
+      int iLen;
+
       // init values
       pszUnloadReason = "unknown";
 
@@ -426,10 +463,27 @@ do
       pdim->hmod = *phmod;
 
       // get dll name
+			// 2017xxxx AB string handling below heavily changed cause trap with debug kernel
+			// 		old version
+			/*    DosQueryModuleName( pdim->hmod, sizeof( szModule), szModule);
+						strcpy( pdim->szModuleBaseName, WtkFilespec( szModule, WTK_FILESPEC_NAME));
+						strcpy( strchr( pdim->szModuleBaseName, '.'), "");
+						strlwr( pdim->szModuleBaseName);
+			*/
+			// 		new version with boundary checks below.
       DosQueryModuleName( pdim->hmod, sizeof( szModule), szModule);
-      strcpy( pdim->szModuleBaseName, WtkFilespec( szModule, WTK_FILESPEC_NAME));
-      strcpy( strchr( pdim->szModuleBaseName, '.'), "");
+      if (szModule) TraceAB("DosQueryModuleName done %s\n", szModule);
+      p = WtkFilespec( szModule, WTK_FILESPEC_NAME);
+      if (strlen(p) > sizeof(pdim->szModuleBaseName) - 1 )
+        { // too less space, make string shorter
+        *(p + sizeof(pdim->szModuleBaseName) - 1) = '\0';
+        }
+      iLen = strlen(p);
+      memcpy( pdim->szModuleBaseName, p, iLen + 1);
+      p2 = strchr( pdim->szModuleBaseName, '.');
+      if (p2) *p2 = '\0';
       strlwr( pdim->szModuleBaseName);
+      if (pdim->szModuleBaseName) TraceAB("pdim->szModuleBaseName=%s\n", pdim->szModuleBaseName);
 
       TrcMsgLine( TRC_MSGTYPE, "Querying entry points for module: %s", pdim->szModuleBaseName);
 

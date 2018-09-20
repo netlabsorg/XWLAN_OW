@@ -35,6 +35,11 @@
 #include <stdarg.h>
 #include <ctype.h>
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_TCPIPCFG
+#include <trcapi.h>
+
 #define INCL_WTK
 #include <wtk.h>
 

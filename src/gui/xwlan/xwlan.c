@@ -30,6 +30,7 @@
 #define INCL_GPI
 #define INCL_ERRORS
 #include <os2.h>
+#include <builtin.h>
 
 // C library headers
 #include <stdlib.h>

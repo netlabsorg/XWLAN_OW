@@ -320,6 +320,7 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
     /* copying complete xcenter subdirectory */
     SAY '- copying Wireless LAN Monitor XCenter Widget components';
     rc = CopyDir( CallDir'\xcenter', XwpPluginPath, 'WLANSTAT.EXE');
+    rc = CopyDir( CallDir'\xcenter', XwpPluginPath, 'WLANSTAT.XQS');
     PARSE VAR rc rc ErrantFile;
     SAY;
     SELECT
@@ -366,8 +367,11 @@ InstallWidget: PROCEDURE EXPOSE (GlobalVars)
 
     /* delete files of old versions */
     rc = SysFileDelete( XwpPluginPath'\wlanstat.exe');
+    rc = SysFileDelete( XwpPluginPath'\wlanstat.xqs');
     rc = SysFileDelete( XwpPluginPath'\xwlprf.exe');
+    rc = SysFileDelete( XwpPluginPath'\xwlprf.xqs');
     rc = SysFileDelete( XwpPluginPath'\dimtest.exe');
+    rc = SysFileDelete( XwpPluginPath'\dimtest.xqs');
 
  END;
 

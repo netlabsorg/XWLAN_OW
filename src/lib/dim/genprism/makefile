@@ -31,7 +31,7 @@ DLLEXT=.dim
 LXLITE=1
 LIBS=$(DRVLIB) $(TRCAPILIB)
 EXTLIBS=wpstk
-PMPRINTF=1
+# PMPRINTF=1
 
 # include main definitions
 BASEDIR=..\..\..\..
@@ -80,7 +80,8 @@ dep:
 
 # --- build library
 
-$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF) $(PMPRINTF)
+# $(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF) $(PMPRINTF)
+$(BINDIR)\$(STEM)$(DLLEXT): $(OBJS) $(DEF)
 
 $(BINDIR)\$(STEM).obj: $(STEM).c
 

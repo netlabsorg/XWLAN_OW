@@ -156,7 +156,7 @@ ausfhren. Fhren Sie es mit den folgenden Parametern aus:
 - #xxx#
 = gibt den Sprachkode fr die zu verwendende Sprache an
 .
- Gltige Kodes sind: eng deu sve ita nld
+ Gltige Kodes sind: eng deu sve ita nld esp
 
 .. ----------------------------------------
 .2 Benutzung

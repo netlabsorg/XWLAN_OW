@@ -31,6 +31,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define AB_LOG  0
+#include "ab_log.h"
+
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DIALOG
+#include <trcapi.h>
 
 // test conditions
 #define DEBUG_DRAWCURSOR 0
@@ -98,7 +105,7 @@ static VOID _deInitializeBitmapContainer( HWND hwnd, HMODULE hmodResource, ULONG
 
 // query first record
 pbrec = (PBMPRECORDCORE) WinSendDlgItemMsg( hwnd, ulCnrId,
-                                            CM_QUERYRECORD, 0, 
+                                            CM_QUERYRECORD, 0,
                                             MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
 // delete all loaded bitmaps
 while (pbrec)
@@ -186,7 +193,7 @@ do
    // setup record data
    for (i = 0, pbrec = (PBMPRECORDCORE) prec, pszBitmapFile = (psbfl) ? (PSZ)psbfl : "";
         i < STATUS_NAMECOUNT;
-        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord, 
+        i++, pbrec = (PBMPRECORDCORE) pbrec->rec.preccNextRecord,
         pszBitmapFile = (psbfl) ? (pszBitmapFile + _MAX_PATH) : "")
       {
       // everything readonly
@@ -205,7 +212,7 @@ do
             pbrec->pszFile = pbrec->szNewFile;
          }
 
-      // load the bitmaps, either stored ones ... 
+      // load the bitmaps, either stored ones ...
       if (!LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource, pbrec->pszFile,
                                  &pbrec->hbmp16, &pbrec->hbmp20, TRUE))
          if (!pszNewResource)
@@ -240,7 +247,7 @@ do
          {
          pszBitmapFileSource = (PSZ)psbflSource + (i * _MAX_PATH);
 
-         if ((!pbrec->pszFile)  || 
+         if ((!pbrec->pszFile)  ||
              (!*pbrec->pszFile) ||
              (stricmp( pbrec->pszFile, pszBitmapFileSource)))
             pbrec->rec.flRecordAttr |= CRA_SELECTED;
@@ -434,7 +441,7 @@ do
 // printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
 
    // check attributes for entries belonging to a non-empty record
-   if ((fDrawSelection) && 
+   if ((fDrawSelection) &&
        ((pbrec->hbmp16) || (pbrec->hbmp20)))
       {
       // RECORDCORE
@@ -681,9 +688,9 @@ switch (msg)
                while (pbrec)
                   {
                   // search first/next selected record
-                  pbrec = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, 
-                                                            CM_QUERYRECORDEMPHASIS, 
-                                                            MPFROMLONG( pbrec), 
+                  pbrec = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET,
+                                                            CM_QUERYRECORDEMPHASIS,
+                                                            MPFROMLONG( pbrec),
                                                             MPFROMLONG( CRA_SELECTED));
                   // record may not be empty,
                   // otherwise selection attribute must be ignored !
@@ -717,7 +724,7 @@ switch (msg)
                      PBMPRECORDCORE pbrecFirst;
 
             // get recordcore base pointer
-            pbrecFirst = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
+            pbrecFirst = (PBMPRECORDCORE)WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD,
                                                             0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
             // check how many records are selected
             pbrec = pbrecFirst;
@@ -740,7 +747,7 @@ switch (msg)
             while (pbrec)
                {
                // (re)set select emphasis
-               WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_SETRECORDEMPHASIS, 
+               WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_SETRECORDEMPHASIS,
                                   MPFROMP( pbrec), MPFROM2SHORT( fSelectAllRecords, CRA_SELECTED));
 
                // next record
@@ -757,7 +764,7 @@ switch (msg)
                      PSZ            pszTarget;
 
             // get recordcore base pointer
-            pbrec = (PBMPRECORDCORE) WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD, 
+            pbrec = (PBMPRECORDCORE) WinSendDlgItemMsg( hwnd, IDCNR_NEWSET, CM_QUERYRECORD,
                                                         0, MPFROM2SHORT( CMA_FIRST, CMA_ITEMORDER));
             // apply selected ones
             for (i = 0, pszTarget = (PSZ)psbd->psbflNew;
@@ -867,4 +874,4 @@ do
 // cleanup
 return ulResult;
 }
-   
+

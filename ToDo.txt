@@ -18,3 +18,14 @@ DONE - docu wpa_supplicant included and path
 DONE - docu override dhclient interface
 
 DONE - update readme.txt (wpa_supp....)
+
+
+update HELP for 3.14
+- link with pmprintf.lib (don't use integraded printf override)
+---> CHECK IF RELEASE BUILD NEED PMPRINTF.DLL
+- added Spanish
+
+- DHCP_OS2 switch added to build system for using OS/2 DHCP client instead
+dhclient
+
+- ToDos in wpacli.c

@@ -40,6 +40,13 @@
 #include "wpacli.h"
 #include "wpacli.ih"
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
+#include <trcapi.h>
+#define AB_LOG  0
+#include "ab_log.h"
+
 #define TCPV40HDRS
 #define BSD_SELECT
 #include <types.h>
@@ -62,9 +69,10 @@ typedef struct _WPACLIDATA {
 } WPACLIDATA, *PWPACLIDATA;
 
 static   PID            pidWpaSuplicant = 0;
+//static   CHAR           szReply[256] = "\0";  // 20171227 AB test
 
 #if 1
-#define DPRINTF_TCPTIP(p) printf p
+#define DPRINTF_TCPTIP(p)  printf p
 #else
 #define DPRINTF_TCPTIP(p)
 #endif
@@ -154,8 +162,7 @@ do
    memset( pszBuffer, 0, ulBuflen);
 
    // display command
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s\n",
-               (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s\n", (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd)    // 20171208 AB trap on startup while reassociate and non valid profile #46, #37
@@ -169,7 +176,7 @@ do
    lResult = send( pwcd->usSocket, pszCommand, strlen( pszCommand), 0);
    if (lResult < 0)
       {
-      DPRINTF_TCPTIP(( "XWLAN.WPACLI: send failed (%u)\n", __LINE__));
+      DPRINTF_TCPTIP(("XWLAN.WPACLI: send failed (%u)\n", __LINE__));
       rc = ERROR_WRITE_FAULT;
       break;
       }
@@ -184,7 +191,7 @@ do
            {
            // receive reply
            lResult = recv( pwcd->usSocket, pszBuffer, ulBuflen, 0);
-  
+
            // exit on error
            if (lResult < 0)
               {
@@ -196,7 +203,7 @@ do
            // and read next reply
            if ((lResult > 0) && *pszBuffer == '<')
               continue;
-  
+
            // received reply for our request
            p = pszBuffer +  strlen( pszBuffer) - 1;
            while ((p > pszBuffer) && (*p <= ' '))
@@ -204,12 +211,12 @@ do
               *p = 0;
               p--;
               }
-  
+
            break;
            }
-  
+
         } // for (;;)
-  
+
      }
    else
     {
@@ -217,8 +224,7 @@ do
     }
 
    // show reply
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s\n",
-               (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s\n", (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -401,20 +407,20 @@ do
    strcat( buffer, szExecutable);
    strcat( buffer, pszParms);
    strcat( buffer, " ");
-  
+
    // prepare STARTDATA
    // - set the position so that the window is always completely
    //   visible, as long as it is not larger than the screen
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = pszTitle;         
+   stdata.PgmTitle      = pszTitle;
    stdata.PgmName       = 0; //szExecutable;      // 20150919 PgmName = 0 to start new session
    stdata.PgmInputs     = buffer;
    stdata.Related       = SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
                                                   // 20140216 AB SSF_RELATED_CHILD for dhclient leads to unkillable dhclient window sometimes
-//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;   
-   stdata.FgBg          = SSF_FGBG_BACK;          
+//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
+   stdata.FgBg          = SSF_FGBG_BACK;
    stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
    stdata.InitXPos      = (USHORT) 8;             // 20150222 AB ToDo: let user define initial position
    stdata.InitYPos      = (USHORT) 48;
@@ -428,7 +434,7 @@ do
 
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
-  
+
    DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
    DPRINTF_TCPTIP(("%s\n", buffer));
    DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d, ppid=0x%04X\n", __FILE__, __LINE__, rc, ppid));
@@ -452,8 +458,8 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc)
          CHAR           szTitle[ 2 * _MAX_PATH];
          PSZ            pszDetailLevel;
 
+// ToDo AB 20180105    TraceAB("WpaCliStartSupplicant\n");
 TRC_FUNCENTER;
-
 do
    {
    // check parms
@@ -520,11 +526,10 @@ do
    DosSleep( 500);
 
    // make window bigger
-  
-  
+
+
    pidWpaSuplicant = _getSupplicantPid();
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n",
-               rc, pidWpaSuplicant, szParms);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n", rc, pidWpaSuplicant, szParms);
 
    } while (FALSE);
 
@@ -582,8 +587,8 @@ APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
          PSZ            pszGroup;
          PSZ            pszKeyManagement;
 
+TraceAB("WpaCliConnect\n");
 TRC_FUNCENTER;
-
 do
    {
    // check parms
@@ -691,6 +696,7 @@ APIRET WpaCliDisconnect( VOID)
          CHAR           szCommand[ 64];
          CHAR           szReply[ 128];
 
+TraceAB("WpaCliDisconnect\n");
 TRC_FUNCENTER;
 
 do
@@ -725,10 +731,11 @@ APIRET WpaCliReassociate( VOID)
          APIRET         rc = NO_ERROR;
 
          HWPA           hwpa = NULLHANDLE;
-         CHAR           szReply[128] = "";;
-        
-  TRC_FUNCENTER;
+         CHAR           szReply[256] = "";
 
+   TRC_FUNCENTER;
+
+   TraceAB("\n");
    if ((pidWpaSuplicant) || (_isSupplicantActive( pidWpaSuplicant)))
     {
     // open connection
@@ -739,7 +746,7 @@ APIRET WpaCliReassociate( VOID)
       // reassociate
       rc = _executeCommand( hwpa, "REASSOCIATE", szReply, sizeof( szReply), FALSE);
       TrcMsgLine( TRC_MSGTYPE, "REASSOCIATE returned '%s'", szReply);
-    
+
       // cleanup
       if (hwpa) _closeConnection( hwpa);
       }
@@ -760,6 +767,7 @@ APIRET WpaCliTerminate( VOID)
          CHAR           szCommand[ 64];
          CHAR           szReply[ 128];
 
+TraceAB("WpaCliTerminate\n");
 TRC_FUNCENTER;
 
 do
@@ -811,15 +819,27 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
    HFILE hfNew = HF_STDOUT;
    PSZ p1;
    CHAR szExecutable[2 * _MAX_PATH + 10] = "";
-   CHAR szPath[2 * _MAX_PATH];
-   CHAR szBuffer[_MAX_PATH];
+   CHAR szPath[2 * _MAX_PATH] = "";
+   CHAR szBuffer[_MAX_PATH] = "";
+
+   TraceAB("WpaCheckSupplicant\n");
+   TRC_FUNCENTER;
 
    // 20131105 AB ToDo: hack to find path to wpa_supplicant which is loaded in drvaccess.c from .dim module
    //       the hard coded path there is currently "*.dim;xwlan\\*.dim", use this path here too
    //       unfortunately wlanstat.exe and xwlan.dll use different dirs to start .dim module and so different
    //       dirs where to look for wpa_supplicant.exe. First check where's the dim modules
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szPath, sizeof( szPath));  // get current base dir
-   strcpy(pszPath, szPath);   
+   if (rc)
+     {
+     //    TraceAB("FATAL WtkGetModulePath returned %d", rc);
+     TrcMsgLine( TRC_MSGTYPE, "WtkGetModulePath returned %d", rc);
+     TRC_FUNCEXITRC;
+     return ERROR_FILE_NOT_FOUND;
+     }
+
+   //    TraceAB("szPath=%s", szPath);
+   strcpy( pszPath, szPath);
    strcpy( szExecutable, szPath);
    strcat( szExecutable, "\\*.dim" );
    if (WtkFileMaskExists( szExecutable, szBuffer, sizeof(szBuffer)))
@@ -829,12 +849,14 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
       if ( !WtkFileExists(szExecutable)   )
          {  // wpa_supplicant does not exist in .dim dir
          TrcMsgLine( TRC_MSGTYPE, "not found in .dim dir '%s'", szExecutable);
+         TRC_FUNCEXITRC;
          return ERROR_FILE_NOT_FOUND;
          }
       }
    else
       {  // check if .dim is in .\xwlan sub-dir (xwlan widget)
       strcat(szPath, "\\xwlan");
+      //    TraceAB("szPath=%s", szPath);
       strcpy( pszPath, szPath);
       strcpy( szExecutable, szPath);
       strcat( szExecutable, "\\*.dim" );
@@ -842,6 +864,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
          { // .dim not in sub-dir too, return as it does not make sense to search for wpa_supplicant anyway
          TrcMsgLine( TRC_MSGTYPE, "no .dim(s) found '%s'", szExecutable);
          strcpy(pszBuffer, "no *.dim found");   // put back no .dim found meassage
+         TRC_FUNCEXITRC;
          return ERROR_FILE_NOT_FOUND;
          }
       // .dim(s) found in sub-dir .\xwlan, now search for wpa_supplicant.exe
@@ -851,6 +874,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
          {  // no wpa_supplicant, giving up
          TrcMsgLine( TRC_MSGTYPE, "not found '%s'", szExecutable);
          strcpy(pszBuffer, szPath);   // put back searched path
+         TRC_FUNCEXITRC;
          return ERROR_FILE_NOT_FOUND;
          }
       }
@@ -915,6 +939,7 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
          } while ( ulRead );
       }
 
+   TRC_FUNCEXITRC;
    return rc;
    }
 

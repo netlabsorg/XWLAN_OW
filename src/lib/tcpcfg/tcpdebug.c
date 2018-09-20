@@ -33,6 +33,11 @@
 #include <tcpcfg.h>
 #include <tcpcfg.ih>
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_TCPIPCFG
+#include <trcapi.h>
+
 // --------------------------------------------------------------------------
 
 VOID TcpDebugMsg( PSZ pszMessage, ...)

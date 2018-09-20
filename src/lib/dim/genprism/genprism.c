@@ -35,6 +35,14 @@
 #define INCL_WTK
 #include <wtk.h>
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
+#include <trcapi.h>
+#define AB_LOG  0
+#include "ab_log.h"
+
+
 #include <dim.h>
 #include <drvbindings.h>
 #include <macros.h>
@@ -208,7 +216,7 @@ do
             // is a valid handle for PM processes
             pdc->hfileDriver = WLAN_NODRIVER;
 
-            strncpy( pdc->szDriverName, *ppszDriver, MIN( WLAN_DRVNAME_MAXLEN, strlen( *ppszDriver)));
+            _strncpy_s( pdc->szDriverName, *ppszDriver, MIN( WLAN_DRVNAME_MAXLEN, sizeof(pdc->szDriverName) - 1) );
             DimQueryDriverTitle( *ppszDriver, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
 
             // with this driver the IP interface cannot be queried
@@ -339,7 +347,7 @@ do
       }
 
    // hand over result
-   strcpy( pszBuffer, szValue);
+   _strncpy_s( pszBuffer, szValue, ulBuflen - 1 );
 
    } while (FALSE);
 
@@ -428,7 +436,7 @@ do
          {
          case WLAN_ENC_WEP64:
          case WLAN_ENC_WEP128: fEncryptionSupported = TRUE;  break;
-         default:              fEncryptionSupported = FALSE; break; 
+         default:              fEncryptionSupported = FALSE; break;
          }
       if (!fEncryptionSupported)
          {

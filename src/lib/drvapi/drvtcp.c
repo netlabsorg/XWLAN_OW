@@ -46,6 +46,8 @@
 #include <tracedefs.h>
 #define  TRC_MSGTYPE TRCMSG_TCPIPCFG
 #include <trcapi.h>
+#define AB_LOG  0
+#include "ab_log.h"
 
 #define INCL_WTK
 #include <wtk.h>
@@ -101,6 +103,7 @@ BOOL WLanConfigureStaticIpInterface( ULONG ulInterface, PTCPCFGDATA ptcd,
 
 TRC_FUNCENTER;
 
+TraceAB("WLanConfigureStaticIpInterface\n");
 do
    {
 

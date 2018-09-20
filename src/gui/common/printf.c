@@ -92,8 +92,8 @@
 
 /* ----- Customization variables ----- */
 #define PRINTFID      ""
-#define PRINTFMAXLEN  2048
-#define PRINTFLINELEN 2048
+#define PRINTFMAXLEN  4090
+#define PRINTFLINELEN 250
 #define PRINTFTHREADS  54
 #define PRINTFQNAME   "\\QUEUES\\PRINTF32"
 

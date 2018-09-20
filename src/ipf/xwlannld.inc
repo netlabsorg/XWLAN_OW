@@ -153,7 +153,7 @@ de volgende parameters:
 - #xxx#
 = geeft de identificatie van de te gebruiken taal op.
 .
- Geldige identificaties zijn: eng deu sve ita nld
+ Geldige identificaties zijn: eng deu sve ita nld esp
 
 .. ----------------------------------------
 .2 Gebruik

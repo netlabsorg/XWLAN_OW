@@ -41,8 +41,8 @@ DEF=$(STEM)res.def
 MT=1
 OBJS=$(BINDIR)\wlanstat.obj \
 $(BINDIR)\wlclient.obj \
-$(BINDIR)\wlframe.obj \
-$(BINDIR)\printf.obj
+$(BINDIR)\wlframe.obj
+#$(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def
@@ -50,7 +50,7 @@ LIBS=$(COMMONLIB) $(DRVLIB) $(TCPCFGLIB) $(TRCAPILIB) $(WPACLILIB) $(DLTCPLIB) $
 !endif
 
 LXLITE=1
-#PMPRINTF=1
+# PMPRINTF=1
 
 EXTLIBS=wpstk
 
@@ -114,7 +114,7 @@ clean:
 
 install: all
    @echo Nothing to install here (only to prevent nmake error message) >NUL
-   
+
 # --- special pseudo targets
 
 exe: $(BINDIR)\$(STEM).exe

@@ -1,5 +1,6 @@
 @ECHO OFF
 : ****************Module Header *******************************
+: 20180102 AB this file seems to be not needed anymore
 :
 : Module Name: setdef.cmd
 :
@@ -57,6 +58,9 @@
 : NETLABS:3.10.029 - 20080417 V3.11b     V3.11b1 for Matthias Schirbock
 : NETLABS:3.10.030 - 20090427 V3.11b3    V3.11b1 for Stefan Schmol, Jan Lauer
 : NETLABS:3.10.031 - 20090427 V3.10.1    V3.11b3 fÅr eCS2.0 rc7
+: NETLABS:3.12.000 - 20150919 V3.12      V3.12 AB - Andreas Buchinger dhclient + a lot of fixes
+: NETLABS:3.13.000 - 20171208 V3.13      V3.13 AB fix trap
+: NETLABS:3.14.000 - 20171231 V3.14b2    V3.14b2 AB
 
- checkdef.cmd NETLABS:3.10.031 S %TOOLENV_PRJDIR%\work\src
+ checkdef.cmd NETLABS:3.14.beta2 S %TOOLENV_PRJDIR%\work\src
 

@@ -148,7 +148,7 @@ do
                    (!strncmp( pszLine, szNewLine, ulLineLen)))
                   {
 #if COMPILE_PRINTDEBUG_MODIFICATIONS
-                  printf( "> searched line found: %s\n", szNewLine);
+                  PmPrintf( "> searched line found: %s\n", szNewLine);
 #endif
                   fLineFound = TRUE;
                   break;
@@ -160,9 +160,9 @@ do
 #if COMPILE_PRINTDEBUG_MODIFICATIONS
             {
             PSZ p = pszLine;
-            printf( "> eliminate line :");
-            while (p < pszEol) {printf( "%c", *p); p++;};
-            printf("\n");
+            PmPrintf( "> eliminate line :");
+            while (p < pszEol) {PmPrintf( "%c", *p); p++;};
+            PmPrintf("\n");
             }
 #endif
 
@@ -188,7 +188,7 @@ do
    if (fModified)
       {
 #if COMPILE_PRINTDEBUG_MODIFICATIONS
-      printf( "> write modifications\n");
+      PmPrintf( "> write modifications\n");
 #endif
       rc = WtkWriteFile( szHostsFile, pszHostList, strlen( pszHostList), FALSE);
       }
@@ -196,7 +196,7 @@ do
    if (!fLineFound)
       {
 #if COMPILE_PRINTDEBUG_MODIFICATIONS
-      printf( "> adding req. line: %s\n", szNewLine);
+      PmPrintf( "> adding req. line: %s\n", szNewLine);
 #endif
       strcat( szNewLine, "\r\n");
       rc = WtkWriteFile( szHostsFile, szNewLine, strlen( szNewLine), TRUE);

@@ -152,7 +152,7 @@ seguenti:
 - #xxx#
 = specifica l'identificatore della lingua da usare.
 .
- Identificatori validi sono: eng deu sve ita nld
+ Identificatori validi sono: eng deu sve ita nld esp
 
 .. ----------------------------------------
 .2 Uso

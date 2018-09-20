@@ -1,6 +1,6 @@
 readme.txt for XWLAN
 --------------------
-20150221 last update by Andreas Buchinger for v3.12 release
+20180722 last update by Andreas Buchinger for v3.14 release
 
 ###############################################################################
 readme.cmd should start the proper .inf file for your language
@@ -20,14 +20,17 @@ Installation (short form)
 -------------------------
 1. run 'yum install dhclient'
 2. run 'instwgt.cmd' or 'instexe.cmd'
+3. for wpa_supplicant libc, gcc1, ssl10, crypto10 and z1 is needed
+   (yum install libc libcx libgcc1 openssl-libs zlib)
 
 Since v3.12 xwlan/wlanstat uses ISC DHCP client instead the OS/2 included one.
 If you want to use DHCP which is very common with wireless networking install
 it with 'yum install dhclient'. If you don't like the ISC dhcp client you have
 to stick with older xwlan versions or use static IP addresses.
 
-With v3.12 wpa_supplicant.exe is included. This is to ease installation as xwlan
-needs it at the right place. Maybe this will change in future versions.
+With v3.14 wpa_supplicant.exe is included. This is to ease installation as xwlan
+needs it at the right place. Maybe this will change in future versions. The
+included version is a beta from 2018 development tree which includes KRACK fix.
 
 Troubleshooting after installation. Walk through STEP BY STEP
 -------------------------------------------------------------
@@ -36,13 +39,14 @@ Troubleshooting after installation. Walk through STEP BY STEP
   like 'WRND32x$ V2.xx'. A list of 'Driver capabilities' is shown too. If the
   list does not include 'WPA encryption' you can not use it with this device.
 2 When using WPA secured networks wpa_supplicant.exe is needed. For your
-  convience it is included with this package. This version was build from
-  the official place at /svn.netlabs.org/ports. 'wpa_supplicant v2.2 (eCS-v1)'
-  currently is the best tested version. v2.0 was tested too. XWLAN should work
-  with all versions above v2.0. Check wpa_supplicant version by looking at xwlan
-  properties 'WPA Supplicant' page (page between 'TCP/IP' and 'Script') and
-  check the entry at the bottom. Should be something like
-  'wpa_supplicant v2.2 (eCS-v1)'. Hint, if your device does not support WPA
+  convience it is included with this package. This version was build from trunk
+  on official site http://w1.fi/ at beginning of March 2018. This should contain
+  all patches for KRACK and identifies itself as 'wpa_supplicant v2.7 (OS/2-v2)'
+  Though most tests were made with version v2.2 (eCS-v1). v2.0 was tested too.
+  XWLAN should work with all versions above v2.0. Check wpa_supplicant version
+  by looking at xwlan properties 'WPA Supplicant' page (page between 'TCP/IP'
+  and 'Script') and check the entry at the bottom. Should be something like
+  'wpa_supplicant v2.7 (OS/2-v2)'. Hint, if your device does not support WPA
   encryption (or genmac does not support WPA with your device) this page is not
   visible. Sorry, you will not be able to connect to WPA secured networks. If
   wpa_supplicant is not found by xwlan check from command line

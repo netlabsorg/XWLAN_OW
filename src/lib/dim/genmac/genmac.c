@@ -57,8 +57,16 @@
 #include <wpacli.h>
 #include "project.h"
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
+#include <trcapi.h>
+#define AB_LOG  0
+#include "ab_log.h"
+
+
 #if 0
-#define DPRINTF_WPA(p) printf p
+#define DPRINTF_WPA(p)   printf(p)
 #else
 #define DPRINTF_WPA(p)
 #endif
@@ -432,7 +440,7 @@ do
 
    // hand over SSID
    ulSSIDLength = MIN( ssid.SsidLength,  sizeof( psd->szSSID) - 1);
-   strncpy( psd->szSSID, ssid.Ssid, ulSSIDLength);
+   _strncpy_s( psd->szSSID, ssid.Ssid, ulSSIDLength);
 
    // cache handle of currently used driver, so that
    // DimQueryDriverTitle can somewhat safely determine
@@ -549,7 +557,7 @@ do
    for (i = 0; i < MAX_DRIVERNAMES; i++)
       {
       // get name
-      strcpy( szDriverName, apszDriverName[ i]);
+      _strncpy_s( szDriverName, apszDriverName[ i], sizeof(szDriverName) - 1 );
 
       // try to open driver
       hfile = DimOpenDriver( szDriverName);
@@ -565,7 +573,7 @@ do
          // is a valid handle for PM processes
          pdc->hfileDriver = WLAN_NODRIVER;
 
-         strncpy( pdc->szDriverName, szDriverName, MIN( WLAN_DRVNAME_MAXLEN, strlen( szDriverName)));
+         _strncpy_s( pdc->szDriverName, szDriverName, MIN( WLAN_DRVNAME_MAXLEN, MIN(strlen( szDriverName), sizeof(pdc->szDriverName) - 1) ) );
          DimQueryDriverTitle( szDriverName, pdc->szDriverTitle, sizeof( pdc->szDriverTitle));
          DimQueryIpInterface( hfile, &pdc->ulIpInterface);
          pdl->ulDriverCount++;
@@ -630,7 +638,7 @@ do
       break;
 
    // get macs directory
-   rc = WLanGetMPTSPathName( WLAN_MPTS_MACSDIR, szNifFile, sizeof( szNifFile));
+   rc = WLanGetMPTSPathName( WLAN_MPTS_MACSDIR, szNifFile, sizeof( szNifFile) - 34);  // 20180205 AB - 34 - spare some space for below
    if (rc != NO_ERROR)
       break;
    strcat( szNifFile, "\\");
@@ -669,7 +677,7 @@ do
       }
 
    // hand over result
-   strcpy( pszBuffer, szValue);
+   _strncpy_s( pszBuffer, szValue, ulBuflen - 1 );
 
    } while (FALSE);
 
@@ -884,7 +892,7 @@ printf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)\n",
    if (psd->usQuality > 0)
       {
       // we have a signal: cache this connection
-      strcpy( szSSIDCachedLastConnected, sd.szSSID);
+      _strncpy_s( szSSIDCachedLastConnected, sd.szSSID, sizeof(szSSIDCachedLastConnected) - 1 );
       fOutOfRange = FALSE;
       }
    else
@@ -1022,7 +1030,7 @@ do
             // query ip interface
             rc = DimQueryIpInterface( hfileDriver, &ulIpInterface);
             DPRINTF_WPA(( "XWLAN.GENMAC: got from DimQueryIpInterface %u\n", ulIpInterface ));
-						if (rc != NO_ERROR)
+            if (rc != NO_ERROR)
                break;
 
             if (!fRadioDisabled)
@@ -1127,8 +1135,8 @@ do
 
    // finally set SSID
    memset( &ssid, 0, sizeof( ssid));
-   ssid.SsidLength = MIN( pcd->usNameLength, sizeof( ssid.Ssid));
-   strncpy( ssid.Ssid, pcd->auchNetworkName, ssid.SsidLength);
+   ssid.SsidLength = MIN( pcd->usNameLength, sizeof( ssid.Ssid) - 1);
+   _strncpy_s( ssid.Ssid, pcd->auchNetworkName, ssid.SsidLength);
    rc = OIDSET( hfileDriver, OID_802_11_SSID, ssid);
    if (rc != NO_ERROR)
       break;
@@ -1231,11 +1239,11 @@ do
       break;
 
 // 20140927 AB this would be the place to override IF number for wpa_supplicant
-	 DPRINTF_WPA(( "XWLAN.GENMAC: reported IF=%u\n", ulIpInterface ));
-//	 ulIpInterface = 2;
-//	 DPRINTF_WPA(( "XWLAN.GENMAC: OVERRIDE IF to %u\n", ulIpInterface ));
-		
-	 // hand over result
+   DPRINTF_WPA(( "XWLAN.GENMAC: reported IF=%u\n", ulIpInterface ));
+//   ulIpInterface = 2;
+//   DPRINTF_WPA(( "XWLAN.GENMAC: OVERRIDE IF to %u\n", ulIpInterface ));
+
+   // hand over result
    *pulInterface = ulIpInterface;
 
    } while (FALSE);
@@ -1328,7 +1336,7 @@ do
       {
       // copy item
       ulSSIDLength = MIN( pbe->Ssid.SsidLength,  sizeof( psi->szSSID) - 1);
-      strncpy( psi->szSSID, pbe->Ssid.Ssid, ulSSIDLength);
+      _strncpy_s( psi->szSSID, pbe->Ssid.Ssid, ulSSIDLength);
       psi->szSSID[ ulSSIDLength] = 0;
 
       memcpy( psi->achBSSID, pbe->MacAddress, sizeof( psi->achBSSID));

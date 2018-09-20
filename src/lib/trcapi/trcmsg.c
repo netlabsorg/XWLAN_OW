@@ -29,13 +29,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define AB_LOG  0
+#include "ab_log.h"
+
 #include <trcapi.h>
 #include <trcapi.ih>
+#include <builtin.h>
 
 // some macro
 #define EOS(s)  (s + strlen( s))
 #define TRC_INDENTLEN 3
-#define TRC_MAXBUF 512
+#define TRC_MAXBUF 2048         // 20180401 AB ToDo: increased from 512 for test
 
 // module global vars
 static   ULONG          ulOutputFlags = TRC_FLAGS_DEFAULT;
@@ -142,6 +146,7 @@ DosExitCritSec();
 VOID TrcInitialize( PFNTRCQUERYACTIVE pfnqaNew)
 {
 DosEnterCritSec();
+TraceAB("TrcInitialize\n");
 pfnqa = pfnqaNew;
 DosExitCritSec();
 }
@@ -204,7 +209,8 @@ APIRET TrcMsgV( ULONG ulMsgType, PSZ pszFileName, ULONG ulLineNo,
          PMSGTYPE       pmt;
          PSZ            pszBuffer = NULL;
          ULONG          ulCurrentOutputFlags;
-
+         ULONG          ulMemSize = 1;
+         ULONG          ulMemFlags;
 
 do
    {
@@ -214,6 +220,7 @@ do
        (!arg_ptr))
       {
       rc = ERROR_INVALID_PARAMETER;
+      if (pszFileName && pszFunctionName) TraceAB("TrcMsgV - invalid params (%s %s)\n", pszFileName, pszFunctionName);
       break;
       }
 
@@ -241,43 +248,58 @@ do
    *pszBuffer = 0;
 
    DosEnterCritSec();
-   if ((pszStem) && (pszStem))
+//   if ((pszStem) && (pszStem))                        // 20180401 AB what's that?
+   if ((pszStem) && (*pszStem))                         // 20180401 AB ToDo: changed
       {
+      if (strlen(pszStem) > 10) *(pszStem + 10) = '\0';    // 20180401 AB safety against buffer overflow in sprintf below
       sprintf( pszBuffer, "%s:", pszStem);
       }
-   DosExitCritSec();
 
    strcat( pszBuffer, " ");
    ulCurrentOutputFlags = TrcGetOutputFlags();
 
    if (ulCurrentOutputFlags & TRC_FLAGS_INDENT)
       {
-      sprintf( EOS( pszBuffer), "%*s", TRC_INDENTLEN * ulIndentLevel, "");
+      sprintf( EOS( pszBuffer), "%*s", TRC_INDENTLEN * ulIndentLevel, "");  // 20180401 AB no overflow check, but unlikely
       }
+   DosExitCritSec();
 
    // create log entry
-   vsprintf( EOS( pszBuffer), pszLine, arg_ptr);
+  rc = DosQueryMem(arg_ptr, &ulMemSize, &ulMemFlags);
+  if ( rc != NO_ERROR || !(ulMemFlags & PAG_READ) )
+    { // invalid mem
+    if (pszBuffer) TraceAB("\n ***** ERROR DosQueryMem: %s\n", pszBuffer);
+    // TriggerTrap and let exceptq handle the problem ;-)
+      { char bBuf[10]; char *pP; int i;
+      for (i = 0; i < 200000; i++) { *(char*)0 = i; bBuf[i] = i; } }
+    _interrupt(3);  // just in case ...
+    }
+  else {
+    vsprintf( EOS( pszBuffer), pszLine, arg_ptr);
+    }
 
    // append data
+   TraceAB("len1=%d, ", strlen(pszBuffer));
    strcat( pszBuffer, "    ");
    if ((pszFileName) &&
        (*pszFileName) &&
        (ulCurrentOutputFlags & TRC_FLAGS_FILE))
       {
-      sprintf( EOS( pszBuffer), "%s", pszFileName);
+      sprintf( EOS( pszBuffer), "%s", pszFileName);       // 20180401 AB no overflow check,
       if (ulCurrentOutputFlags & TRC_FLAGS_LINENO)
-         sprintf( EOS( pszBuffer), "(%u)", ulLineNo);
-      strcat( pszBuffer, ":");
+         sprintf( EOS( pszBuffer), "(%u)", ulLineNo);     // 20180401 AB no overflow check,
+      strcat( pszBuffer, ":");                            // 20180401 AB no overflow check,
       }
    if ((pszFunctionName) &&
        (*pszFunctionName) &&
        (ulCurrentOutputFlags & TRC_FLAGS_FUNCTION))
       {
-      sprintf( EOS( pszBuffer), "%s:", pszFunctionName);
+      sprintf( EOS( pszBuffer), "%s:", pszFunctionName);   // 20180401 AB no overflow check,
       }
 
    // send output
-   printf( "%s\n", pszBuffer);
+   if (pszBuffer) TraceAB("len2=%d (%s)\n", strlen(pszBuffer), pszBuffer);
+   if (pszBuffer) printf( "%s\n", pszBuffer);
 
    } while (FALSE);
 

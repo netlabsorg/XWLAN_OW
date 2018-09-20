@@ -15,6 +15,8 @@
 @REM
 @REM
 
+@echo Use with option 'clean' to clean up directory first
+
 @IF %1 == clean del /SQYX ..\xwlan_ship\*
 
 @if NOT DIREXIST ..\xwlan_ship                          ( md ..\xwlan_ship )
@@ -23,13 +25,15 @@
 @REM if NOT DIREXIST ..\xwlan_ship\wpa_supplicant           ( md ..\xwlan_ship\wpa_supplicant )
 
 @copy /U .\release\wlanstat.exe                         ..\xwlan_ship\xcenter\.
+@copy /U .\release\wlanstat.xqs                         ..\xwlan_ship\xcenter\.
 @copy /U .\release\xwlan.dll                            ..\xwlan_ship\xcenter\.
 @copy /U .\release\*.dim                                ..\xwlan_ship\xcenter\xwlan\.
 @copy /U .\release\xwlbind.dll                          ..\xwlan_ship\xcenter\xwlan\.
 
 @copy /U .\release\xwlprf.exe                           ..\xwlan_ship\xcenter\xwlan\.
+@copy /U .\release\xwlprf.xqs                           ..\xwlan_ship\xcenter\xwlan\.
 @copy /U .\release\dimtest.exe                          ..\xwlan_ship\xcenter\xwlan\.
-@copy /U .\release\dimtest.exe                          ..\xwlan_ship\xcenter\xwlan\.
+@copy /U .\release\dimtest.xqs                          ..\xwlan_ship\xcenter\xwlan\.
 
 @copy /U .\compile\*.hlp                                ..\xwlan_ship\xcenter\xwlan\.
 @copy /U .\compile\*.inf                                ..\xwlan_ship\xcenter\xwlan\.
@@ -38,15 +42,15 @@
 
 @copy /U .\src\ship\*                                   ..\xwlan_ship\.
 
-@copy /U .\src\ship\wpa_supplicant\wpa_supplicant.exe   ..\xwlan_ship\xcenter\xwlan\.
+@copy /U .\src\ship\wpa_supplicant\wpa_supplicant.*     ..\xwlan_ship\xcenter\xwlan\.
 
 @copy /U .\bin\deb.cmd                                  ..\xwlan_ship\xcenter\.
 
-@copy /U .\src\upload\xwlan313.txt                      ..\xwlan_ship\.
+@copy /U .\src\upload\xwlan314.txt                      ..\xwlan_ship\.
 
 @cd ..\xwlan_ship
 @REM perfect solution would extract version from config.in but...
-@zip -r xwlan313.zip *
+@zip -r xwlan314.zip *
 
 @cd ..\trunk
 

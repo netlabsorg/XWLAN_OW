@@ -6,9 +6,9 @@
 /* first check if 4OS2 is our command processor */
 Address CMD '@set 4os2test_env=%@eval[2 + 2]';
 if (value('4os2test_env',, 'OS2ENVIRONMENT') = '4') then
-	'set 4os2test_env=1';
+  'set 4os2test_env=1';
 else
-	'set 4os2test_env=';
+  'set 4os2test_env=';
 
 /* Path to you lokal xwp plugin directory */
 'set XWP_PLUGINPATH=m:\xworkplace\plugins\xcenter'
@@ -16,6 +16,8 @@ else
 /* do not use both of below settings together cause then printf would be linked 2 times */
  'set DEBUG=1'
  'set PMPRINTF='
+ 'set _PMPRINTF_=1'
+ 'set PMPRINTFDIR=p:\util\pmprintf'
 
 /* Compiler vac3 must be set for vac3.08 and vac3.65 */
 'set CFG_COMPILER=vac3'
@@ -35,7 +37,7 @@ else
     your compilers root directory. Often called setenv.cmd or similar. On my
     systems I use a script called envicc365.cmd loacated in one of the directories
     in my PATH for this task */
-'call envicc365.cmd'
+'call envicc365.cmd %1'
 "@echo Don't forget to edit the hack at the beginning of rules.in (COMPILER365, CPPLOCAL) !!!!!"
 
 /* Optionaly use os2 toolkit v4.5 headers
@@ -43,5 +45,5 @@ else
 /*'call envtk45.cmd'*/
 
 /* set up Workplace Shell Toolkit */
-'call p:\wpstk170\bin\wtkenv.cmd vac3'
+'call p:\wpstk170\bin\wtkenv.cmd vac3.65'
 

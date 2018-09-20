@@ -1,4 +1,4 @@
-build.txt - 20150919 Andreas Buchinger
+build.txt - 20171216 Andreas Buchinger
 
 Notes about how to build xwlan
 ------------------------------
@@ -6,11 +6,11 @@ nmake is used to build xwlan. Try 'nmake' in root directory to see short help.
 
 Included n.cmd and nc.cmd are short cuts for 'nmake all' and 'nmake clean'.
 
-In contrary to the original builds which are made with vac3.08 I use vac3.65. 
+In contrary to the original builds which are made with vac3.08 I use vac3.65.
 Moreover I usually use the newest versions of basic tools like nmake, ilink, rc
 grabbed from various sources like toolkit v4.5, moztools,.... See end of file.
-Included 'setenv.cmd' and 'setenv308.cmd' sets environment for vac3.65 or 
-vac3.08 respectively. 
+Included 'setenv.cmd' and 'setenv308.cmd' sets environment for vac3.65 or
+vac3.08 respectively.
  
 - Does not build with rc.exe v5.xx. Use rc v4.00.011 instead.
 - Does not build with DEBUG=1 and PMPRINTF=1 set together
@@ -20,9 +20,21 @@ vac3.08 respectively.
 - When using vac3.65 the 'Workplace Shell Toolkit' has to be compiled with
   vac3.65 too of course.
 - make_ship.cmd creates ..\xwlan_ship directory, copies all files needed for
-  distribution and zips together the whole package. Clear DEBUG environment 
+  distribution and zips together the whole package. Clear DEBUG environment
   variable (set DEBUG=) and run nc.cmd and n.cmd before.
-  
+
+- For new releases
+
+- Debugging WPS start (second pmshell instance)
+  To boot to command line set in config.sys 'PROTSHELL=L:\OS2\cmd.EXE'. From
+  there you can type in pmshell to start it. This is handy when a xcenter dll
+  blocks the pmshell on init. Simply rename f.i. \xworkplace\plugins\xcenter\
+  \xwlan.dll to something else before starting pmshell.
+
+  To boot into pmshell without WPS set 'SET RUNWORKPLACE=L:\OS2\cmd.exe'.
+  Instead the WPS a cmd window is opened from PM. From this you can start
+  pmshell again. But the really cool feature is you can start it from within
+  idebug ('idebug pmshell') under debugger control :-)
 
 Version of used tools
 ---------------------

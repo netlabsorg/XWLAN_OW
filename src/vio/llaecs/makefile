@@ -116,5 +116,5 @@ $(DEF):
    @echo NAME LLAECS WINDOWCOMPAT>$(DEF)
    @echo DESCRIPTION '@#$(__BLDLEVEL__)#@LLAECS - LLA Address Initialization Module - Copyright $(__AUTHOR__) $(__YEARS__)'>>$(DEF)
    @echo PROTMODE>>$(DEF)
-   @echo STACKSIZE  65535>>$(DEF)
+   @echo STACKSIZE  0xFFFF>>$(DEF)
 

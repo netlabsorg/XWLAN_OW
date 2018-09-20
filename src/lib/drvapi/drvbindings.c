@@ -32,6 +32,14 @@
 #include <stdio.h>
 #include <string.h>
 
+#define AB_LOG  0
+#include "ab_log.h"
+
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
+#include <trcapi.h>
+
 #define INCL_WTK
 #include <wtk.h>
 
@@ -59,6 +67,7 @@ static PSZ _stripQuotesAndBlanks( PSZ pszString)
          PSZ            p = pszString;
 
 
+TraceAB("_stripQuotesAndBlanks\n");
 if (p)
    {
    while (*p) { if (*p == '"') *p = ' '; p++;}
@@ -115,6 +124,7 @@ static APIRET _resolveIndirectBinding( HINIT hinitProtman, PSZ pszNifSectionName
          CHAR           szNewNifSectionName[ 128];
          ULONG          ulResult = 0;
 
+TraceAB("_resolveIndirectBinding\n");
 do
    {
    // check parms
@@ -194,6 +204,7 @@ APIRET WLanGetLanIpBindings( PNIFDRIVERLIST *ppandl)
          CHAR           szDriverTitle[ 512];
 
 
+TraceAB("WLanGetLanIpBindings\n");
 do
    {
    // check parms
@@ -350,6 +361,7 @@ APIRET WLanGetMPTSPathName( ULONG ulConfigType, PSZ pszBuffer, ULONG ulBuflen)
          APIRET         rc = NO_ERROR;
          PSZ            pszConfig;
 
+TraceAB("WLanGetMPTSPathName\n");
 do
    {
    // check parms

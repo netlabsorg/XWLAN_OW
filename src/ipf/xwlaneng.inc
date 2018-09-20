@@ -68,9 +68,9 @@ The following prerequisites apply for usage of
 with the [http://hostap.epitest.fi WPA Supplicant],
 which is part of the [=TITLE] package:
 .ul
-- WPA Supplicant 2.0. The included version is from Paul Smedleys package - http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
-  wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed. Usually
-  \xworkplace\plugins\xcenter\xwlan\ respectively in the directory where wlanstat.exe is installed.
+- WPA Supplicant 2.0. The included version is from Paul Smedley's package http://os2ports.smedley.id.au/index.php?page=wpa-supplicant
+  wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed, usually
+  \xworkplace\plugins\xcenter\xwlan\ relative to the directory where wlanstat.exe is installed.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
 - Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
 .
@@ -78,8 +78,8 @@ which is part of the [=TITLE] package:
   [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
   For OS/2 or older versions of eComStation install the
   [ftp://ftp.netlabs.org/pub/libc/libc-0.6.5-csd5.zip runtime DLL]
-  from Netlabs RPM repository 'yum install libc'
-  in one of the directories of the LIBPATH statement of config.sys.
+  in one of the directories of the LIBPATH statement of config.sys
+  or from Netlabs RPM repository with 'yum install libc'.
 
 .. ----------------------------------------
 .2 Installation
@@ -90,7 +90,7 @@ which is part of the [=TITLE] package:
 .su V30 u 1
 
 .. ----------------------------------------
-.3 install [=BASETITLE]
+.3 Install [=BASETITLE]
 .. ----------------------------------------
 .an IDPNL_INSTALL_WIDGET
 .
@@ -133,8 +133,8 @@ the better integration into the user interface.
 .. ----------------------------------------
 .an IDPNL_INSTALL_NLS
 .
-The current package contains National Language Support for
-the english, german and swedish language.
+The current package contains National Language Support for the
+English, Dutch, German, Italian, Spanish, and Swedish languages.
 
 The language used is chosen according to the language of your
 operating system. If the language of the operating system
@@ -148,11 +148,11 @@ following parameters:
 - <no parameter>
 = displays the language currently used
 - **
-=  sets up the [=TITLE] to use the default language (english)
+= sets up the [=TITLE] to use the default language (English)
 - #xxx#
 = specifies the identifier of the language to be used.
 .
- Valid identifiers are: eng deu sve ita nld
+ Valid identifiers are: eng deu sve ita nld esp
 
 .. ----------------------------------------
 .2 Usage
@@ -374,12 +374,12 @@ of the TCP/IP interface of the Wireless LAN device:
 .
   As the LAN configuration script normally deletes the default route,
   on reconnect this may require reconfiguration of the TCP/IP interface,
-  even if the disconnect event was genereated only by turning the radio off
-  (this nomally only temporarily disables the TCP/IP interface and therfore
+  even if the disconnect event was generated only by turning the radio off
+  (this normally only temporarily disables the TCP/IP interface and therefore
   does not require a reconfiguration).
 ..
 - [=IDT_IDTXT_CONFLRESOLVE]
-= select the action to take, when a TCP/P address range
+= select the action to take, when a TCP/IP address range
   conflict occurrs between the Wireless and another interface
 .ul compact
   - [=IDT_IDSTR_CONFLRESOLVE_PROMPT]
@@ -421,8 +421,8 @@ of the DHCP client:
   and only a new request works
 - [=IDT_IDCHB_DHCPLOG]
 = select this option to let the DHCP client create a logfile. Usually you should set this option to
-  let run the DHCP client in the background (detached). If you prefere to see messages from DHCP client
-  in a sperate window instead creating a logfile, leave this option unchecked.
+  let run the DHCP client in the background (detached). If you prefer to see messages from DHCP client
+  in a separate window instead creating a logfile, leave this option unchecked.
 - [=IDT_IDTXT_DHCPLOGFILE]
 = select this option to determine the logfile
 - [=IDT_IDCHB_DHCPRESETLOG]
@@ -476,13 +476,13 @@ of the [=TITLE]
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = select this option to let [=TITLE] execute a
-  a [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] or
+  [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] or
   [.IDPNL_CONFIGURE_SCRIPT_REXX REXX] style script
   on connect and disconnect events (after configuration
   or unconfiguration of the TCP/IP interface).
   The script must be named [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.cmd].
 - [=IDT_IDTXT_SCRIPTPATH]
-= specify the path of the [.IDPNL_CONFIGURE_SCRIPT_FILES script, input and logfile(s)].
+= specifies the path of the [.IDPNL_CONFIGURE_SCRIPT_FILES script, input and logfile(s)].
   The existance of the specified directory is not checked, but it must exist.
 - [=IDT_IDPBS_BROWSE]
 = allows selection of the script directory
@@ -620,12 +620,12 @@ determines the status symbols to be used by the widget.
 
 Within this dialog
 .ul
-- new status symbols can be load by pressing te button *[=IDT_IDPBS_LOADSET]*.
+- new status symbols can be load by pressing the button *[=IDT_IDPBS_LOADSET]*.
   For that within the following dialog a folder must be selected, containing
   the [.IDPNL_APPENDIXOWNBITMAPS respective bitmap files].
 ..
 - all status symbols can be reset to their default view
-  by pressing te button *[=IDT_IDPBS_DEFAULT]*.
+  by pressing the button *[=IDT_IDPBS_DEFAULT]*.
 
 [=NOTE]
 .ul compact
@@ -719,7 +719,7 @@ determines the following connection properties:
   If you don't specify a network name, the Wireless LAN device will connect to any system
   matching the connection mode (either BSS/ESS or ADHOC)
 - [=IDT_IDCHB_CREATEIBSS]
-= this option is useful if the device is run in *peer mode* and nonone has already
+= this option is useful if the device is run in *peer mode* and no-one has already
   established a Wireless Peer LAN matching this connection profile. Selecting this
   option then will let the Wireless LAN device of this system establish it, once
   the connection profile is being activated.
@@ -795,7 +795,7 @@ determines the security properties:
   For more details read the section [.IDPNL_CONFIGURE_SECURITY].
 .
 .
-  *WEP encryption* is configured by the following setting:
+  *WEP encryption* is configured by the following settings:
 .. ---------
 .sl
 .pl [=PARMLIST_PARMS]
@@ -846,13 +846,12 @@ determines the security properties:
 .an IDPNL_KEYGEN
 .res 400
 .
-This dialog allows to generate the WEP keys for the
-[.IDPNL_PROFILEPROPERTIES_PAGESECURITY security  properties]
-automatically that are required for encryption of the data
-send within the Wireless LAN:
+This dialog allows to generate automatically the WEP keys that are required for
+encryption of the data sent within the Wireless LAN, and that will be stored
+in the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY security properties]:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_KEYGENTYPE]
-= select the algorithm to be used for generating the WEP keys
+= Select the algorithm to be used for generating the WEP keys
 - [=IDT_IDTXT_PASSPHRASE]
 = Enter a string of any length
 
@@ -875,7 +874,7 @@ determines the TCP/IP configuration properties:
   device automatically using DHCP.
   For that a DHCP server has to be reachable via the Wireless LAN.
 .
-  If the TCP/IP interface has already the same adress like after the
+  If the TCP/IP interface has already the same adress as after the
   last successful DHCP configuration, the configuration step is skipped.
   The DHCP configuration can be forced by executing *ifconfig #lanx# down*
   on the command line for the respective TCP/IP interface before selecting the
@@ -906,7 +905,7 @@ determines the TCP/IP configuration properties:
   of your Wireless LAN device, if configured manually
 - [=IDT_IDTXT_NETMASK]
 = specifies the network mask for the TCP/IP interface
-  of your Wireless LAN device, if configured manually
+  of your Wireless LAN device, if configured manually.
   If no value is specified, the standard netmask for the specified TCP/IP address
   is used.
 - [=IDT_IDPBS_CONFIGMORETCPIP]
@@ -987,14 +986,15 @@ or both of the following menu entries:
   do not provide a feature to scan for hotspots, but instead only
   to connect to any public Wireless LAN in range.
 .
-  If more than one hotspot is in range, you cannot take influnce on to which
-  hotspot a connection is being build up. it depends on the Wireless LAN device
-  which hotspot is used (either strongest signal or due to the send channel).
+  If more than one hotspot is in range, you cannot influence which hotspot
+  a connection is established to. Which hotspot is used depends on the
+  Wireless LAN device (either strongest signal or due to the send channel).
   This menu entry is available for both driver types.
 
 In order to find out to which public Wireless LAN you are currently connected
 with that profile, move the mouse over the [=TITLE]. The *SSID* of the
-Wireless LAN connected to is displayed within the third line of the tooltip text.
+Wireless LAN you are connected to is displayed within the third line of the
+tooltip text.
 
 If [=TITLE] established a connection to a public access point/hotspot, a new
 [.IDPNL_HOTSPOT_NEWPROFILE connection profile can be created] from
@@ -1026,8 +1026,8 @@ The new profile will be activated after having been created successfully.
 This dialog displays all public and/or private access points
 of Wireless LANs in range and allows to connect to
 either public access points (also called hotspots)
-or known private access points. For a network more than
-one access point may exist.
+or known private access points. More than one access point may
+exist for a given network.
 
 In order to connect, select a network/an access point in
 the list and press the pushbutton *[=IDT_IDPBS_CONNECT]* or double-click on
@@ -1182,7 +1182,7 @@ can be moved with mouse button one.
 .
 The configuration of the [=TITLE] concerns two parts,
 namely the Wireless LAN connection, providing the physical
-connection (coparable to a network cable), and the
+connection (comparable to a network cable), and the
 TCP/IP interface of the Wireless LAN device, providing
 the logical connection.
 
@@ -1203,8 +1203,8 @@ Another distinction is to be made between
   which acess points are also called [.IDPNL_HOTSPOT hotspots]
 - private (and [.IDPNL_CONFIGURE_SECURITY secured]) networks
 
-Within this program [.IDPNL_PROFILEPROPERTIES Connection profiles] are used
-for setting up a Wireless LAN connections. Click onto the [=TITLE]
+Within this program [.IDPNL_PROFILEPROPERTIES connection profiles] are used
+for setting up Wireless LAN connections. Click onto the [=TITLE]
 widget/window with mouse button two and select one of the
 following actions
 .ul compact
@@ -1226,7 +1226,7 @@ _*Configuring the TCP/IP interface*_
 After a Wireless LAN connection has been established,
 a setup of the required network protocols is required.
 Currently, the [=TITLE] supports the configuration of
-the *TCP/IP* interface of the Wireless LAN device
+the *TCP/IP* interface of the Wireless LAN device.
 Any other setup may be included by
 the user by a [.IDPNL_CONFIGURE_SCRIPT script],
 which will be called when (dis)connecting.
@@ -1239,7 +1239,7 @@ nevertheless should be configured just like a *WAN* interface
 Therefore it is highly recommended to not configure it
 within the *TCP/IP configuration program*, but instead only by the
 program establishing or closing the WAN connection
-(here: by the [=TITLE])
+(here: by the [=TITLE]).
 
 Within a self-created [.IDPNL_PROFILEPROPERTIES connection profile],
 three types of [.IDPNL_PROFILEPROPERTIES_PAGETCPIP TCP/IP configuration]
@@ -1272,12 +1272,12 @@ It is a widely spread mistake to think that a system not holding important data
 does not need to be protected. Any system that has connection to the internet
 may be misused for illegal actions within the internet, leaving your
 TCP/IP address as the only visible trace and with it you under suspect,
-having commmitted that illegal action. Moreover, if you don't have a flatrate for
+having committed those illegal actions. Moreover, if you don't have a flatrate for
 internet access, it may cause additional costs for you if somebody uses your
 internet connection.
 .at
 
-Beside that clients (notebooks) taking part in a Wireless LAN, need extra protection.
+Besides that, clients (notebooks) taking part in a Wireless LAN need extra protection.
 Depending on if the Wireless LAN is public or not, the following actions are recommended:
 
 _*Taking part in public Wireless LANs*_
@@ -1299,7 +1299,7 @@ order to eliminate attack targets.
 
 _*Taking part in private Wireless LANs*_
 
-When establishing a private Wireless LAN, no matter wether an access point is used
+When establishing a private Wireless LAN, no matter whether an access point is used
 or it is a so-called adhoc network without an access point, it is highly recommended to
 use the best encryption standard being available
 for all stations taking part. This is important as
@@ -1446,7 +1446,7 @@ When a script needs much time to execute an event and therefore blocks the
 the option *[=IDT_IDCHB_WAITFORSCRIPTS]* can be deselected.
 
 Then the execution of an event will not any longer block the [=TITLE].
-In every case only one scrpt will be executed at a time, for that
+In every case only one script will be executed at a time, for that
 each call to the script, being started in a separate thread, waits for
 the end of the script call currently running.
 
@@ -1457,7 +1457,7 @@ guaranteed.
 
 In order to avoid this problem:
 .ul compact
-- let the [=TITLE] call the scripty synchronously again
+- let the [=TITLE] call the script synchronously again
 - take lenghty commands into a separate script, which would be
   launched with the [inf:cmdref START] command from within the
   [=TITLE] script.
@@ -1471,8 +1471,8 @@ In case that any command executed within the script
 needs keyboard input, you may use the contents of the
 file [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in]
 within the [.IDPNL_PROPERTIES_PAGESCRIPT script directory]
-in place of keyboard input. Otherwise the scipt may just hang and
-never end when executing commands expecting keyboard input.
+in place of keyboard input. Otherwise the script may just hang and
+never end when executing commands that expect keyboard input.
 
 .at fc=red
 [=NOTE]
@@ -1503,10 +1503,10 @@ is the current directory.
   - in a [.IDPNL_APPENDIXSCRIPT_CMD CMD script]
 .ul compact
     - at start execute the [inf:cmdref SETLOCAL] command and
-    - at the end exectute the [inf:cmdref ENDLOCAL] command
+    - at the end execute the [inf:cmdref ENDLOCAL] command
 .el
 .
-    Note hoever that these commands cannot be nested.
+    Note however that these commands cannot be nested.
   - in a [.IDPNL_APPENDIXSCRIPT_REXX REXX script]
 .ul compact
     - at start call the [inf:rexx SETLOCAL] function and
@@ -1539,7 +1539,7 @@ CMD script variable: WLAN__PROFILENAME
 REXX script variable: WLan.__PROFILENAME
 
 This variable specifies the name of the profile,
-like entered on the [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION]
+as entered on the [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION]
 profiles properties page.
 
 If a connection to a [.IDPNL_HOTSPOT hotspot] is active,
@@ -1565,7 +1565,7 @@ CMD script variable: WLAN__IPCONFIG
 REXX script variable: WLan.__IPCONFIG
 
 This variable specifies the type of TCP/IP configuration being taken,
-like entered on the [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+as entered on the [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
 profiles properties page,
 and has one of the following values:
 .ul compact
@@ -1641,7 +1641,7 @@ REXX script variable: WLan.__SCRIPTDIR
 
 This variable specifies the script directory
 that the script resides in,
-like entered on the [.IDPNL_PROPERTIES_PAGESCRIPT]
+as entered on the [.IDPNL_PROPERTIES_PAGESCRIPT]
 properties page.
 
 .. ----------------------------------------
@@ -1649,7 +1649,7 @@ properties page.
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID
 .
-It has frequently been asked how a user connect from a
+It has frequently been asked how a user can connect from a
 notebook to the same (home) network twice,
 both with a wireless and a cabled connection at the same time.
 There was also the expectation that the system would on its own
@@ -1668,17 +1668,17 @@ choose the faster one.
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_SCENARIO
 .
-Lets take a widely used network setup, consisting of
+Let's take a widely used network setup, consisting of
 .ul compact
 - a (A)DSL router, also serving as a Wireless LAN access point and DHCP server
 - a notebook with a installed and working Wireless LAN device
 
 The following applies to the scenario:
 .ul compact
-- the example would also apply if no DHCP server, but instead static TCP/IP
-  addresses are being used
+- The example would also apply if no DHCP server, but instead static TCP/IP
+  addresses are being used.
 - Instead of a DSL router or in addition to that, one
-  or more desktop PCs can take part in this scenario. also in such case
+  or more desktop PCs can take part in this scenario. Also in such case
   the problem will be that _any_ of the other network components
   (may it be a router or any other PC) should be reachable by
   cable or wireless at any time.
@@ -1723,7 +1723,7 @@ system may have only one network interface configured for
 one TCP/IP subnetwork (in our sample scenario: 192.168.1).
 If that is not the case, the TCP/IP stack cannot not longer
 uniquely decide by the given configuration wich interface
-is be used to send TCPIP pakets to systems taking part
+is be used to send TCPIP packets to systems taking part
 in that very TCP/IP network (such as the router,
 configured to _192.168.1_.1).
 
@@ -1732,11 +1732,11 @@ or better, the address range of the subnetwork, these interfaces
 are in conflict to each other. In such a case the TP/IP stack will
 decide itself which interface to use for the subnetwork. The
 interface with the lowest address is preferred, and all conflicting
-interfaces are being ingnored. The connection to the given network
+interfaces are being ignored. The connection to the given network
 will work while the preferred interface has a physical connection.
 
 In our [.IDPNL_CONFIGURE_HYBRID_SCENARIO sample] on the notebook all
-pakets to the network 192.168.1
+packets to the network 192.168.1
 would be send over the interface lan0, while lan1 would be completely
 ignored. If the user would then pull the network cable, the
 connection would just be dead. It would not matter that the
@@ -1768,12 +1768,12 @@ This is also used when [.IDPNL_CONFIGURE_HYBRID_SOLUTION] on user request.
 .an IDPNL_CONFIGURE_HYBRID_SOLUTION
 .
 In order to avoid the [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT]
-and possibly dead dead connection,
+and possibly dead connection,
 it is necessary to explicitly switch back and forth between the cabled
 and the wireless interface.
 
-In means of the TCP/IP stack this would be accomplished by
-deleting one interface and configure the other one, so that
+In terms of the TCP/IP stack this would be accomplished by
+deleting one interface and configuring the other one, so that
 only one interface is configured for the same TCP/IP subnetwork
 at a time.
 
@@ -1817,8 +1817,8 @@ connection to one given network:
     default gateway address
 ..
 - on the properties notebook page [.IDPNL_PROPERTIES_PAGETCPIP]
-  select the option *[=IDT_IDCHB_EXECSETUP]*, executing parts of
-  the *TCP/IP LAN configuration* (setup.cmd), when a
+  select the option *[=IDT_IDCHB_EXECSETUP]*, which executes a part of
+  the *TCP/IP LAN configuration* (setup.cmd) when a
   Wireless LAN connection is disconnected from.
   This will reset the configuration of TCP/IP interfaces and routes
   to the state after system startup, so that the TCP/IP interface
@@ -1834,10 +1834,10 @@ When the [=TITLE] establishes a connection to the access
 point of your Wireless LAN, it will automatically configure
 the TCP/IP interface of your Wireless LAN device.
 It then will detect the [.IDPNL_CONFIGURE_HYBRID_ADDRCONFLICT] and
-bring up a prompt for the user. Here it can be selected wether
-the configuration of the TCP/IP interface o the wireless or cabled
+bring up a prompt for the user. Here it can be selected whether
+the configuration of the TCP/IP interface of the wireless or cabled
 network interface card should be kept.
-Pess *Yes* to keep the configuration of the wireless interface,
+Press *Yes* to keep the configuration of the wireless interface,
 and to discard the configuration of the cabled interface. With this
 the switch to the wireless interface has finished.
 
@@ -1861,7 +1861,7 @@ the switch to the wireless interface has finished.
 
 _*Switching to cabled connection*_
 
-In order to switch back to the cabled connection, from the contect menu
+In order to switch back to the cabled connection, from the context menu
 of the [=TITLE] widget/window either:
 .ul compact
 - select *[=IDT_IDMEN_ENABLERADIO]* to turn the radio on
@@ -1883,7 +1883,7 @@ will switch between cabled and wireless interface.
 
 [=NOTE]
 .ul compact
-- Make sure to stick to one method, either (de)activating the readio or
+- Make sure to stick to one method, either (de)activating the radio or
   deactivating and reconfiguring the TCP/IP interface. If you mix the methods,
   switching back and forth will not work in all cases.
 
@@ -1922,7 +1922,7 @@ option 28         ## request Broadcast Address
 .fo on
 
 The following options are either requested with
-the statement *option*, or rejected witht the statement
+the statement *option*, or rejected with the statement
 *reject*, depending on the value of the respective
 TCP/IP property of the
 [.IDPNL_PROFILEPROPERTIES_PAGETCPIP connection profile]:
@@ -1954,17 +1954,17 @@ in the configuration file.
 .an IDPNL_CONFIGURE_DHCP_WRITE
 .
 Before every request of a DHCP lease, the [=TITLE] restarts
-the DHCP Client Deamon.
+the DHCP Client Daemon.
 
 Before that, and if the configuration of the DHCP client is
 enabled in the properties of the [=TITLE], the DHCP client
-configuration file *%etc%\dhcpcd.cfg* is being checked,
-and, if not containing the exact required content,
+configuration file *%etc%\dhcpcd.cfg* is checked and,
+if not containing the exact required content,
 gets overwritten. All changes that may have been applied
 before manually, get lost by that.
 
 When writing the file, the [=TITLE] attaches an extended attribute
-named *XWLAN.DHCPCFG* to it. Therfore it can determine, if creating
+named *XWLAN.DHCPCFG* to it so it can determine whether creating
 a backup is required before overwriting it.
 .
 On the first write of the file, the file will not carry the extended
@@ -2030,7 +2030,7 @@ _*New:*_
 - Beep when connection is established and with DHCP problems can be suppressed ([.IDT_IDCHB_DHCLIENTBEEP Audible alerts from DHCLIENT])
 - dhclient.exe can write to log file if selected instead VIO window only ([.IDPNL_PROPERTIES_PAGETCPIP2])
 - Unlock files during installation (fixed unlock.exe included)
-- Readme.txt und ifc2.cmd script added
+- Readme.txt and ifc2.cmd script added
 - Path info for wpa__supplicant is shown in property dialog now (##23)
 - Option to override lan interface number for dhclient (Genmac bug when fxwrap.sys and switch.os2 are installed)
 - 'wpa__supplicant reassociate' after connection drop (experimental feature)
@@ -2042,7 +2042,7 @@ _*Fixed:*_
   is independant from dhcp daemon timing
 - Sporadic crash when deleting routes
 - Crash with damaged profile data (Name of damaged profile will be marked as 'damaged')
-- DHCP now works even with more than on DHCP server (thanks ISC dhclient)
+- DHCP now works even with more than one DHCP server (thanks ISC dhclient)
 - Blocking xcenter/WPS in some situations by dhclient.exe process
 - Locked files are automatically unlocked during installation
 - Logging setting for dhclient not saved (##14)
@@ -2104,7 +2104,7 @@ _*New:*_
   submenu *[=IDT_IDMEN_WPASUPP]*, allowing to make the WPA Supplicant visible
   and to determine the debug output level of it.
 - Priority for WPA Supplicant is raised to "Foreground Server", so that the
-  peridodic WPA key exchange works in most cases even while CPU-intensive
+  periodic WPA key exchange works in most cases even while CPU-intensive
   applications are active.
   The item *[=IDT_IDMEN_WPASUPP_RECFG]* in the *[=IDT_IDMEN_WPASUPP]* menu
   allows to reconnect to the WPA Supplicant, in case that the key exchange
@@ -2113,7 +2113,7 @@ _*New:*_
 - added [.IDPNL_PROPERTIES_PAGETCPIP TCP/IP properties]
   *[=IDT_IDCHB_GATEWAYNAME]* and *[=IDT_IDTXT_GATEWAYNAME]*
   to allow addition of the Wireless LAN router to the %ETC%\hosts file,
-  so that it can always be reached unter the same name.
+  so that it can always be reached under the same name.
 - renamed and reworked dialog [.IDPNL_PROFILE], now a connection profile
   can be selected from within this dialog.
 - extended the [.IDPNL_HOTSPOT_SCAN Scan-Dialog] so that it can be
@@ -2127,13 +2127,13 @@ _*Fixed:*_
   connection to an accesspoint, when using certain GenMac drivers
 - fixed error preventing to connect to an access point with the GenPrism driver,
   when using no encryption
-- the DHCP client deamon is now stopped when radio is turned
+- the DHCP client daemon is now stopped when radio is turned
   off and the TCP/IP interface of the Wireless LAN device was
   configured by DHCP. This allows proper [.IDPNL_CONFIGURE_SWITCH].
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY WEP keys] entered in hexadecimal format
   may now also begin with *0X* (upercase x character)
 - the [=TITLE] will not abort anymore if the property [=IDT_IDTXT_WPAPSK]
-  specfied on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
+  specified on the [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] page
   for *[=IDT_IDSTR_WEPMODE_WPA_PSK]* or *[=IDT_IDSTR_WEPMODE_WPA2_PSK]*
   is longer than 43 characters (maximum allowed are 63 characters)
 - reworked DHCP handling, preventing from issuing DHCP requests twice
@@ -2192,9 +2192,9 @@ _*Online Help:*_
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about new property *[=IDT_IDCHB_TRIGGERWAN]*
 - [.IDPNL_PROPERTIES_PAGETCPIP]: added information about property *[=IDT_IDTXT_CONFLRESOLVE]*
 - [.IDPNL_CONFIGURE_SECURITY]: added information on WPA encryption
-- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on cofiguration of MTU
+- [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: added information on configuration of MTU
 - [.IDPNL_CONFIGURE_SCRIPT]: corrected information on execution of scripts
-- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation for to set property *[=IDT_IDTXT_CONFLRESOLVE]*
+- [.IDPNL_CONFIGURE_SWITCH]: changed recommendation to set property *[=IDT_IDTXT_CONFLRESOLVE]*
   from *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* to *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
 - [.IDPNL_LIMITATIONS]: reworked
 - [.IDPNL_CREDITS_GENERAL]: added several credits
@@ -2748,7 +2748,7 @@ into the respective language:
 .in __dragdrop
 .
 User-defined status bitmaps must be provided in bitmap files within a folder,
-where these files need to follow a certain nameing scheme. Then this folder
+where these files need to follow a certain naming scheme. Then this folder
 is to be [.IDPNL_CHANGEBITMAPS loaded] into the [=TITLE].
 
 It is not absolutely necessary to provide a bitmap file for all of the status symbols
@@ -2756,7 +2756,7 @@ in such a directory. In that case the symbols corresponding to the missing files
 are not modified.
 
 The files in the folder must include bitmaps in 16x16 and/or 20x20 pixels, where the
-bitmap being used for diplay of a symbol is determined by
+bitmap being used for display of a symbol is determined by
 .ul compact
 - the bitmap(s) provided in the file  and
 - the [.IDPNL_PROPERTIES_PAGEDISPLAY configured size] (16x16 or 20x20 pixel)

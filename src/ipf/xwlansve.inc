@@ -153,7 +153,7 @@ f”ljande parametrar:
 - #xxx#
 = specificerar identifieraren hos det spr†k som skall anv„ndas.
 .
- Giltiga identifierare „r: eng deu sve ita nld
+ Giltiga identifierare „r: eng deu sve ita nld esp
 
 .. ----------------------------------------
 .2 Anv„ndning

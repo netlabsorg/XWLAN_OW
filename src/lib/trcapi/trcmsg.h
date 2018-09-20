@@ -34,8 +34,9 @@
 #define TRC_MSGTYPE -1
 #endif
 
-#define TRC_FUNCENTER    {TRC__SETSTEM;TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "->"); TrcModifyIndent( 1);}
-#define TRC_FUNCEXIT     {TRC__SETSTEM;TrcModifyIndent( -1);TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "<-");}
+#define TRC_FUNC         {TRC__SETSTEM;TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "***%s", " ");}
+#define TRC_FUNCENTER    {TRC__SETSTEM;TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "->%s", " "); TrcModifyIndent( 1);}
+#define TRC_FUNCEXIT     {TRC__SETSTEM;TrcModifyIndent( -1);TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "<-%s", " ");}
 #define TRC_FUNCEXITRC   {TRC__SETSTEM;TrcModifyIndent( -1);TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "<- rc=%u/0x%p", rc, rc);}
 #define TRC_FUNCEXITBL   {TRC__SETSTEM;TrcModifyIndent( -1);TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "<- result=%u", fResult);}
 #define TRC_FUNCEXITHNDL {TRC__SETSTEM;TrcModifyIndent( -1);TrcMsg( TRC_MSGTYPE, __FILE__,  __LINE__, __FUNCTION__, "<- handle=%u", hResult);}

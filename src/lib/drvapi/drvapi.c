@@ -32,6 +32,13 @@
 #include <stdio.h>
 #include <string.h>
 
+/* select trace type for modules of this module */
+#include <tracedefs.h>
+#define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
+#include <trcapi.h>
+#define AB_LOG  0
+#include "ab_log.h"
+
 #include <drvapi.h>
 #include <drvapi.ih>
 
@@ -51,8 +58,7 @@ if (!pszMessage)
 
 DosGetInfoBlocks( &ptib, &ppib);
 DosGetDateTime( &dt);
-printf( pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal,
-        pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
+printf( pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal, pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
 #endif
 return;
 }
