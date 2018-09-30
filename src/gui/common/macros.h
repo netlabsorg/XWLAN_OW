@@ -26,19 +26,23 @@
 
 #ifdef DEBUG
 
+#ifdef __PMPRINTF__
+	#include <abtrace.h>
+#endif
+
 #ifdef __MODULE__
 #define __FUNCNAME__ __MODULE__":"__FUNCTION__
 #else
 #define __FUNCNAME__ __FUNCTION__
 #endif
 
-#define FUNCNAME   printf( __FUNCNAME__"\n")
-#define FUNCENTER  printf( __FUNCNAME__": ->\n")
-#define FUNCEXIT   printf( __FUNCNAME__": <-\n")
-#define FUNCEXITRC printf( __FUNCNAME__": <- rc=%u/0x%p\n", rc, rc)
-#define FUNCEXITBL printf( __FUNCNAME__": <- result=%u\n", fResult)
-#define DPRINTF(p) printf p
-#define DMARK      printf( __FUNCNAME__": (%u)\n", __LINE__)
+#define FUNCNAME   xPmPrintf( __FUNCNAME__"\n")
+#define FUNCENTER  xPmPrintf( __FUNCNAME__": ->\n")
+#define FUNCEXIT   xPmPrintf( __FUNCNAME__": <-\n")
+#define FUNCEXITRC xPmPrintf( __FUNCNAME__": <- rc=%u/0x%p\n", rc, rc)
+#define FUNCEXITBL xPmPrintf( __FUNCNAME__": <- result=%u\n", fResult)
+#define DPRINTF 	 xPmPrintf
+#define DMARK      xPmPrintf( __FUNCNAME__": (%u)\n", __LINE__)
 
 #include <malloc.h>
 
@@ -54,7 +58,7 @@
 #define FUNCEXIT
 #define FUNCEXITRC
 #define FUNCEXITBL
-#define DPRINTF(p)
+#define DPRINTF			//
 #define DMARK
 #define CHECKMEM
 #endif

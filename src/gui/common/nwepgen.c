@@ -1,6 +1,6 @@
 /*****************Module Header *******************************
 *
-* Module Name: nwepgen.c 
+* Module Name: nwepgen.c
 *
 * Wireless LAN Monitor GUI library Neesus Datacom key generator module
 *
@@ -104,15 +104,15 @@ int main(int argc, char *argv[])
 
         if ( argc < 2 || argc > 3 )
         {
-                printf("nwepgen: generates Neesus Datacom compatible WEP keys from a string\n");
-                printf("  Usage:  nwepgen <genstr> <length>\n");
+                xPmPrintf("nwepgen: generates Neesus Datacom compatible WEP keys from a string\n");
+                xPmPrintf("  Usage:  nwepgen <genstr> <length>\n");
                 return 0;
         }
 
         keylen = (argc < 3) ? 5 : atoi(argv[2]);
         if ( keylen < 1 || keylen > WLAN_WEP_MAXKEYLEN )
         {
-                printf(" Invalid key length.  Valid range is 1-%d.\n", WLAN_WEP_MAXKEYLEN);
+                xPmPrintf(" Invalid key length.  Valid range is 1-%d.\n", WLAN_WEP_MAXKEYLEN);
                 return 0;
         }
 
@@ -120,10 +120,10 @@ int main(int argc, char *argv[])
 
         for ( i = 0; i < WLAN_WEP_NKEYS; i++)
         {
-                printf("0x", i);
+                xPmPrintf("0x", i);
                 for ( j=0; j < keylen; j++)
                 {
-                        printf((j < keylen-1) ? "%02x" : "%02x\n", wep_key[i][j]);
+                        xPmPrintf((j < keylen-1) ? "%02x" : "%02x\n", wep_key[i][j]);
                 }
         }
 

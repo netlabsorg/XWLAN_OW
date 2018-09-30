@@ -13,10 +13,10 @@ else
 /* Path to you lokal xwp plugin directory */
 'set XWP_PLUGINPATH=m:\xworkplace\plugins\xcenter'
 
-/* do not use both of below settings together cause then printf would be linked 2 times */
+/* do not use both of below settings together cause then printf would be linked 2 times, 20180926 still true? */
  'set DEBUG=1'
- 'set PMPRINTF='
- 'set _PMPRINTF_=1'
+ 'set PMPRINTF='      /* include own printf.c if set */
+ 'set _PMPRINTF_=1'   /* use pmprintf.dll for debug messages */
  'set PMPRINTFDIR=p:\util\pmprintf'
 
 /* Compiler vac3 must be set for vac3.08 and vac3.65 */
@@ -32,9 +32,18 @@ else
 /* Clear watcom environment as otherwise rules.in falsely thinks we are using watcom */
 'set watcom='
 
+/* Clear include do not use local settings */
+'set include='
+
+/* Set environment for os2 toolkit */
+/* When not set in config.sys this is done with a script usually located in
+    your toolkit directory. Called setenv.cmd or similar. On my systems I use a script
+    called envtk45.cmd located in one of the directories in my PATH for this task */
+'call envtk45.cmd %1'
+
 /* Used compiler environment must be set before calling wtkenv */
 /* When not set in config.sys this is done with a script usually located in
-    your compilers root directory. Often called setenv.cmd or similar. On my
+    your compilers root directory. Called setenv.cmd or similar. On my
     systems I use a script called envicc365.cmd loacated in one of the directories
     in my PATH for this task */
 'call envicc365.cmd %1'

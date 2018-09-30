@@ -46,6 +46,7 @@
 #include <wtk.h>
 
 #include <common.h>
+#include "abtrace.h"
 
 #define __MODULE__ __APPNAME__ " Status Bitmap Container"             // macros
 #include "macros.h"
@@ -438,7 +439,7 @@ do
    pcdii = (PCNRDRAWITEMINFO)poi->hItem;
    pbrec = (PBMPRECORDCORE) pcdii->pRecord;
 
-// printf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
+// xPmPrintf( "0x%08x: %s", pbrec->rec.flRecordAttr, pbrec->pszDescription);
 
    // check attributes for entries belonging to a non-empty record
    if ((fDrawSelection) &&
@@ -559,7 +560,7 @@ switch (msg)
       // load accel table (why the hell does the FCF_ACCELTABLE in the
       // dialog template not do this ???)
       psbd->haccel = WinLoadAccelTable( CURRENTHAB, psbd->hmodResource, IDDLG_STATUSBMP);
-      printf( "acceltable %u\n", psbd->haccel);
+      xPmPrintf("acceltable %u", psbd->haccel);
       if (psbd->haccel)
          WinSetAccelTable( CURRENTHAB, psbd->haccel, hwnd);
 

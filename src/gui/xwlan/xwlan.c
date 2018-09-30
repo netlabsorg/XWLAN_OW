@@ -48,6 +48,8 @@
 #include <common.h>                     // common lib
 #include <cprofile.h>                   // trace init lib
 
+#include "abtrace.h"
+
 #define __MODULE__ "WLan"               // macros
 
 #pragma hdrstop                         // Ulrich Moellers VAC++ keeps crashing otherwise ;-) (not mine)
@@ -358,7 +360,7 @@ else
    WLanDriverInitialize();
    }
 
-   FUNCEXIT;
+//   FUNCEXIT;
 return ulClassCount;
 }
 
@@ -367,7 +369,7 @@ return ulClassCount;
 VOID EXPENTRY WgtUnInitModule(VOID)
 {
 
-   FUNCEXIT;
+//   FUNCEXIT;
 
 WLanDriverTerminate();
 }
@@ -381,6 +383,6 @@ VOID EXPENTRY WgtQueryVersion(PULONG pulMajor, PULONG pulMinor, PULONG pulRevisi
 *pulMinor = 9;
 *pulRevision = 9;
 
-   FUNCEXIT;
+//   FUNCEXIT;
 }
 

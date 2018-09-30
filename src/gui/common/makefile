@@ -42,6 +42,7 @@ $(BINDIR)\nwepgen.obj \
 $(BINDIR)\script.obj \
 $(BINDIR)\scandlg.obj \
 $(BINDIR)\browser.obj \
+$(BINDIR)\abtrace.obj \
 
 # include main definitions
 BASEDIR=..\..\..
@@ -95,5 +96,11 @@ $(BINDIR)\$(STEM).lst: $(BINDIR)\$(STEM).lib
 
 # --- special pseudo targets
 
+!ifdef PMPRINTF
 pmprintf: $(BINDIR)\printf.obj
+!endif
+
+!ifdef _PMPRINTF_
+pmprintf: $(BINDIR)\abtrace.obj
+!endif
 

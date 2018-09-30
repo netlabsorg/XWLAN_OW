@@ -42,7 +42,6 @@ MT=1
 OBJS=$(BINDIR)\wlanstat.obj \
 $(BINDIR)\wlclient.obj \
 $(BINDIR)\wlframe.obj
-#$(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def

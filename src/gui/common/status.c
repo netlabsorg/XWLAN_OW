@@ -40,6 +40,7 @@
 
 // headers of drvapi lib
 #include <drvapi.h>
+#include "abtrace.h"
 
 #define __MODULE__ __APPNAME__ " Status"             // macros
 #include "macros.h"
@@ -59,7 +60,7 @@ static   PSZ            apszBitmapName[] = STATUS_BITMAP_NAMELIST;
 
 // --------------------------------------------------------------------------
 
-static APIRET _getResValue( HMODULE hmodResource, ULONG ulResId, PSZ pszKey, 
+static APIRET _getResValue( HMODULE hmodResource, ULONG ulResId, PSZ pszKey,
                             PSZ pszBuffer, ULONG ulBuffer)
 {
          APIRET         rc = NO_ERROR;
@@ -76,7 +77,7 @@ do
    if ((!pszKey) ||
        (!pszBuffer))
       break;
-   
+
    while (!fEntryFound)
       {
       // load the string
@@ -94,7 +95,7 @@ do
          break;
       *pszDelimiter = 0;
       pszValue = pszDelimiter + 1;
-   
+
       // check if entry is the desired one
       if (!stricmp( pszKey, pszTag))
          {
@@ -148,7 +149,7 @@ do
    rc = _getResValue( hmodResource, ulResId, pszKey, szValue, sizeof( szValue));
    if (rc != NO_ERROR)
       break;
-   
+
    // convert to numeric value
    ulValue = strtol( szValue, &pszEndPtr, 0);
    if ((!pszEndPtr) || (*pszEndPtr))
@@ -195,13 +196,13 @@ do
       if (LOADSTRING( hmodResource, ulResId, aszStatusTable[ i]))
          {
 #if COMPILE_LOGRESOURCELOAD
-         DPRINTF(( "%s: loading loading string 0x%04x -> %s\n", __FUNCTION__, ulResId, aszStatusTable[ i]));
+         DPRINTF("%s: loading loading string 0x%04x -> %s", __FUNCTION__, ulResId, aszStatusTable[ i]);
 #endif
          ulStringsLoaded++;
          }
       else
          {
-         DPRINTF(( "%s: ERROR: loading string 0x%04x -> %s\n", __FUNCTION__, ulResId, aszStatusTable[ i]));
+         DPRINTF("%s: ERROR: loading string 0x%04x -> %s", __FUNCTION__, ulResId, aszStatusTable[ i]);
          break;
          }
       }
@@ -255,7 +256,7 @@ do
          {
          if (ahbmpSignalTable[ i])
             GpiDeleteBitmap( ahbmpSignalTable[ i]);
-         } 
+         }
 
    // initialize memory
    memset( ahbmpSignalTable, 0, sizeof( ahbmpSignalTable));
@@ -274,7 +275,7 @@ do
       if (pszBitmapResourceFile > pbMaxData)
          break;
 
-      // load the bitmaps, either stored ones ... 
+      // load the bitmaps, either stored ones ...
       if (!LoadAllSignalBitmaps( apszBitmapName[ i], hmodResource,
                                  pszBitmapResourceFile, &hbmp16, &hbmp20, FALSE))
          {
@@ -367,7 +368,7 @@ DosExitCritSec();
 
 return;
 }
-     
+
 // --------------------------------------------------------------------------
 
 BOOL LoadAllSignalBitmaps(  PSZ pszBitmapName, HMODULE hmodResource, PSZ pszSourceName,
@@ -491,7 +492,7 @@ do
         i++, ppszBitmapName++)
       {
 
-      // append 
+      // append
       rc = StatusGetBitmapFilename( *ppszBitmapName, pszFolderName,
                                     szTestName, sizeof( szTestName));
       if (rc != NO_ERROR)

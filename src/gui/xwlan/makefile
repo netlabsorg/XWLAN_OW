@@ -41,7 +41,6 @@ DEF=$(STEM)res.def
 MT=1
 OBJS=$(BINDIR)\$(STEM).obj \
 $(BINDIR)\xwlproperties.obj
-# $(BINDIR)\printf.obj
 
 RES=$(CMPDIR)\$(STEM).res
 DEF=$(STEM).def

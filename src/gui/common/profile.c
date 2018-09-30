@@ -157,7 +157,7 @@ static APIRET _writeProfileData( HINI hini, PSZ pszProfileName, PPROFILEDATA ppd
 //           strcpy(  szKey[ i], "<not set>");
 //        }
 //
-//     printf( "=========================================================== \n"
+//     xPmPrintf( "=========================================================== \n"
 //             "%s \n"
 //             "crc: 0x%08x \n"
 //             "ulVersion 0x%08x \n"

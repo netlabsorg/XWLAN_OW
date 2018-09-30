@@ -58,7 +58,7 @@ if (!pszMessage)
 
 DosGetInfoBlocks( &ptib, &ppib);
 DosGetDateTime( &dt);
-printf( pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal, pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
+TrcMsgLine( TRC_MSGTYPE, pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal, pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
 #endif
 return;
 }

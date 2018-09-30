@@ -34,6 +34,8 @@
 #include <drvapi.h>
 #include <drvapi.ih>
 
+#include "abtrace.h"
+
 // --------------------------------------------------------------------------
 
 // This function converts the string returned from the entry field to a key
@@ -106,10 +108,7 @@ do
       // --------------------
 
       default:
-         if (strlen( pszKey))
-            {
-            DPRINTF(( __FUNCNAME__": Unknown encryption Type: %u\n",usEncType));
-            }
+         if (strlen( pszKey)) DPRINTF(__FUNCNAME__": Unknown encryption Type: %u",usEncType);
          break;
 
      } // switch (usEncType)
@@ -173,7 +172,7 @@ switch( usKeyType)
             break;
 
          default:
-            DPRINTF(( __FUNCNAME__": Unknown encryption Type: %u\n",usEncType));
+            DPRINTF(__FUNCNAME__": Unknown encryption Type: %u",usEncType);
             break;
 
          } // switch( usEncType)
@@ -188,7 +187,7 @@ switch( usKeyType)
    default:
       if (puchSource[ 0])
          {
-         DPRINTF(( __FUNCNAME__": Unknown Key Type: %u\n",usKeyType));
+         DPRINTF(__FUNCNAME__": Unknown Key Type: %u",usKeyType);
          }
       break;
 

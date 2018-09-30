@@ -46,6 +46,7 @@
 #include <trcapi.h>
 #define AB_LOG  0
 #include "ab_log.h"
+#include "abtrace.h"
 
 #define TCPV40HDRS
 #define BSD_SELECT
@@ -72,9 +73,9 @@ static   PID            pidWpaSuplicant = 0;
 //static   CHAR           szReply[256] = "\0";  // 20171227 AB test
 
 #if 1
-#define DPRINTF_TCPTIP(p)  printf p
+#define DPRINTF_TCPTIP  xPmPrintf
 #else
-#define DPRINTF_TCPTIP(p)
+#define DPRINTF_TCPTIP	//
 #endif
 
 // ==========================================================================
@@ -162,7 +163,7 @@ do
    memset( pszBuffer, 0, ulBuflen);
 
    // display command
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s\n", (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s", (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd)    // 20171208 AB trap on startup while reassociate and non valid profile #46, #37
@@ -176,7 +177,7 @@ do
    lResult = send( pwcd->usSocket, pszCommand, strlen( pszCommand), 0);
    if (lResult < 0)
       {
-      DPRINTF_TCPTIP(("XWLAN.WPACLI: send failed (%u)\n", __LINE__));
+			DPRINTF_TCPTIP("XWLAN.WPACLI: send failed (%u)", __LINE__);
       rc = ERROR_WRITE_FAULT;
       break;
       }
@@ -195,7 +196,7 @@ do
            // exit on error
            if (lResult < 0)
               {
-              DPRINTF_TCPTIP(( "XWLAN.WPACLI: recv failed (%u)\n", __LINE__));
+							DPRINTF_TCPTIP("XWLAN.WPACLI: recv failed (%u)", __LINE__);
               rc = ERROR_READ_FAULT;
               break;
               }
@@ -224,7 +225,7 @@ do
     }
 
    // show reply
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s\n", (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
+   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s", (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -283,7 +284,7 @@ do
    local.sin_addr.s_addr = htonl( IPADDR_LOCALHOST);
    if (bind( pwcd->usSocket, (struct sockaddr *) &local, sizeof( local)) < 0)
       {
-      DPRINTF_TCPTIP(( "XWLAN.WPACLI: bind failed (%u)\n", __LINE__));
+			DPRINTF_TCPTIP("XWLAN.WPACLI: bind failed (%u)", __LINE__);
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -295,7 +296,7 @@ do
    dest.sin_port        = htons( WPA_CTRL_IFACE_PORT);
    if (connect( pwcd->usSocket, (struct sockaddr *) &dest, sizeof( dest)) < 0)
       {
-      DPRINTF_TCPTIP(( "XWLAN.WPACLI: connect failed (%u)\n", __LINE__));
+			DPRINTF_TCPTIP("XWLAN.WPACLI: connect failed (%u)", __LINE__);
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -316,7 +317,7 @@ do
    rc = _executeCommand( *phwpa, "ATTACH", szReply, sizeof( szReply), FALSE);
    if (rc != NO_ERROR)
       {
-      DPRINTF_TCPTIP(( "XWLAN.WPACLI: ATTACH failed (%u)\n", __LINE__));
+			DPRINTF_TCPTIP("XWLAN.WPACLI: ATTACH failed (%u)", __LINE__);
       break;
       }
 
@@ -435,9 +436,19 @@ do
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
 
-   DPRINTF_TCPTIP(("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN), WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR), WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER)));
-   DPRINTF_TCPTIP(("%s\n", buffer));
-   DPRINTF_TCPTIP(("%s(%d) DosStartSession rc=%d, ppid=0x%04X\n", __FILE__, __LINE__, rc, ppid));
+// 20180929 ToDo: AB test maybe crash next lines,
+// 20180930 crashed cause DPRINTF_TCPTIP did not hand over va_args before
+	{
+	int cx, cy, cyt, cyb;
+	char *pbuf = 0;
+	
+	cx = WinQuerySysValue( HWND_DESKTOP, SV_CXSCREEN);
+	cy = WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN);
+	cyt = WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR);
+	cyb = WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER);
+	DPRINTF_TCPTIP("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d", cx, cy, cyt, cyb );
+	DPRINTF_TCPTIP("%s(%d) DosStartSession rc=%d, ppid=0x%04X", __FILE__, __LINE__, rc, ppid);
+	}
 
    // session may be started in background with no problems
    // ignore error

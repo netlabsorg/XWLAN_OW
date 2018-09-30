@@ -52,6 +52,7 @@
 #include <wpactrl.h>
 #include <wpacli.h>
 #include <trcapi.h>
+#include "abtrace.h"
 
 #define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
 
@@ -60,27 +61,27 @@
 // --------------------------------------------------------------------------
 
 #if 0
-#define DPRINTF_ACTIVATION(p) printf p
+#define DPRINTF_ACTIVATION    xPmPrintf
 #else
-#define DPRINTF_ACTIVATION(p)
+#define DPRINTF_ACTIVATION    //
 #endif
 
 #if 1
-#define DPRINTF_IPCONFIG(p) printf p
+#define DPRINTF_IPCONFIG 			xPmPrintf
 #else
-#define DPRINTF_IPCONFIG(p)
+#define DPRINTF_IPCONFIG 			//
 #endif
 
 #if 0
-#define DPRINTF_SCRIPTACTION(p) printf p
+#define DPRINTF_SCRIPTACTION   xPmPrintf
 #else
-#define DPRINTF_SCRIPTACTION(p)
+#define DPRINTF_SCRIPTACTION   //
 #endif
 
 #if 0
-#define DPRINTF_STATUSCHECK(p) printf p
+#define DPRINTF_STATUSCHECK    xPmPrintf
 #else
-#define DPRINTF_STATUSCHECK(p)
+#define DPRINTF_STATUSCHECK    //
 #endif
 
 // --------------------------------------------------------------------------
@@ -297,7 +298,7 @@ do
    if (fCheckRequired)
       {
       ulCheckOldStatus = 0;
-      DPRINTF(( "# WXLAN: IP check required\n"));
+      DPRINTF("%s", "# WXLAN: IP check required");
       break;
       }
 
@@ -313,7 +314,7 @@ do
    // display new check status if modified
    if (ulCheckStatus != ulCheckOldStatus)
       {
-      DPRINTF(( "# WXLAN: no IP check required: %s\n", szCheckMessage));
+			DPRINTF("# WXLAN: no IP check required: %s", szCheckMessage );
       ulCheckOldStatus = ulCheckStatus;
       }
 
@@ -409,7 +410,7 @@ if (!pszMessage)
 
 DosGetInfoBlocks( &ptib, &ppib);
 DosGetDateTime( &dt);
-printf( pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal,
+xPmPrintf(pszTimeStampMask, ppib->pib_ulpid, ptib->tib_ordinal,
         pszMessage, dt.hours, dt.minutes, dt.seconds, dt.hundredths);
 #endif
 return;
@@ -716,7 +717,7 @@ do
    // exit with error, this will delay execution until later
    if (pcd->tidScript)
       {
-      DPRINTF(( "_executeAction: script already running,  tid is %u\n", (pcd->tidScript)));
+			DPRINTF("_executeAction: script already running,  tid is %u", pcd->tidScript);
       rc = ERROR_ACCESS_DENIED;
       break;
       }
@@ -1217,7 +1218,7 @@ do
          if (rc != NO_ERROR)
             {
             BEEP_ERROR_CONFIG( pcd);
-            DPRINTF(( "_unconfigureWifiInterface: error suspending IP interface, rc=%u\n", rc));
+						DPRINTF("_unconfigureWifiInterface: error suspending IP interface, rc=%u", rc);
             }
          }
       else
@@ -1229,7 +1230,7 @@ do
          if (rc != NO_ERROR)
             {
             BEEP_ERROR_CONFIG( pcd);
-            DPRINTF(( "_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u\n", rc));
+						DPRINTF("_unconfigureWifiInterface: error unconfiguring IP interface, rc=%u", rc);
             }
          }
 
@@ -1614,7 +1615,7 @@ do
 if (!fResult)
    {
    BEEP_ERROR_PROFILE( pcd);
-   DPRINTF(( "_activateProfile: error loading profile %s, rc=%u\n", pszNewProfileName, rc));
+	 DPRINTF("_activateProfile: error loading profile %s, rc=%u", pszNewProfileName, rc);
    }
 
 return fResult;
@@ -1841,7 +1842,7 @@ do
 if (!fResult)
    {
    BEEP_ERROR_PROFILE( pcd);
-   DPRINTF(( "_activateNextProfile: error loading profile, rc=%u\n", rc));
+	 DPRINTF("_activateNextProfile: error loading profile, rc=%u", rc);
    }
 
 return fResult;
@@ -2078,7 +2079,7 @@ do
       pcd->iCount++;
       if (pcd->iCount > 16)   // 20150220 AB every 8 seconds, ToDo: hack, repair to use WinStartTimer
         {
-        DPRINTF(( "#######################   we do wpa_cli reassociate now!\n" ));
+				DPRINTF("#######################   we do wpa_cli reassociate now!" );
         pcd->iCount = 0;
         WpaCliReassociate();
         }
@@ -2218,7 +2219,7 @@ do
 
       if ((!fConnectedBefore) && (fConnectedNow) && (CLIENT_RADIOISACTIVE( pcd)))
          {
-         DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT CONNECT in %s:%u\n", __FUNCTION__, __LINE__));
+         DPRINTF_SCRIPTACTION(( "XWLAN: SCRIPT CONNECT in %s:%u", __FUNCTION__, __LINE__));
          _executeAction( pcd, SCRIPT_ACTION_CONNECT);
          }
       }
@@ -2412,7 +2413,7 @@ do
       break;
       }
 
-// printf( "WLanOpenDriver %s 0x%08x, rc=%u\n", pcd->pd.szDriverName, pcd->hfileDriver, rc);
+// xPmPrintf( "WLanOpenDriver %s 0x%08x, rc=%u\n", pcd->pd.szDriverName, pcd->hfileDriver, rc);
 
    // make sure to determine IP interface from driver
    pcd->pd.ulIpInterface = ClientGetIpInferfaceForDriver( pcd->pd.szDriverName,
@@ -2420,12 +2421,12 @@ do
                                                           NULL);
 
    // 20141024 AB override interface for dhclient if enabled
-   DPRINTF_IPCONFIG(( "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
+	 DPRINTF_IPCONFIG("%s:%u interface number=%lu", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface);
    if (pcd->pd.fEnableConfigure && pcd->pd.fDhIfOverride)
      {
      pcd->pd.ulIpInterface = pcd->pd.ulDhIfOverrideNr;
-     DPRINTF_IPCONFIG(( "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface));
-     }
+		 DPRINTF_IPCONFIG("%s:%u interface number override to=%lu", __FUNCTION__, __LINE__, pcd->pd.ulIpInterface);
+	 }
 
    // check capabilities
    _getDriverInfo( pcd);
@@ -2525,7 +2526,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-// printf( "ClientGetExclusiveProfilesAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+// xPmPrintf( "ClientGetExclusiveProfilesAccess %s, 0x%08x, rc=%u", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -2553,7 +2554,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-   // printf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
+   // xPmPrintf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -2569,7 +2570,7 @@ VOID ClientReleaseExclusiveAccess( HEV hev)
 if (hev)
    rc = DosCloseEventSem( hev);
 
-// printf( "ClientReleaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
+// xPmPrintf( "ClientReleaseExclusiveAccess 0x%08x, rc=%u\n", hev, rc);
 }
 
 // --------------------------------------------------------------------------
@@ -3534,7 +3535,7 @@ switch (ulTimerId)
                      }
 
                   // configure TCP/IP interface
-                  DPRINTF_IPCONFIG(( "XWLAN: WLanConfigureIpInterface in %s:%u\n", __FUNCTION__, __LINE__));
+									DPRINTF_IPCONFIG("XWLAN: WLanConfigureIpInterface in %s:%u", __FUNCTION__, __LINE__);
                   ClientMergeDhcpProperties( &pdTmp, &pcd->pd);
                   rc = WLanConfigureIpInterface( pcd->pd.ulIpInterface,
                                                  &pdTmp.tcd,
@@ -3544,12 +3545,12 @@ switch (ulTimerId)
                   if (rc != NO_ERROR)
                      {
                      BEEP_ERROR_CONFIG( pcd);
-                     DPRINTF(( "ClientExecuteTimer: error configuring IP interface, rc=%u\n", rc));
+                     DPRINTF("ClientExecuteTimer: error configuring IP interface, rc=%u", rc);
                      }
 
                   if (fReenableRadio)
                      {
-                     DPRINTF_IPCONFIG(( "XWLAN: reenable radio\n"));
+                     DPRINTF_IPCONFIG("XWLAN: reenable radio");
                      WLanEnableRadio( pcd->hfileDriver, TRUE);
                      }
 
@@ -3684,7 +3685,7 @@ switch (ulTimerId)
                break;
             }
 
-         DPRINTF_IPCONFIG(( "%s(%d) query routes for lan%d\n", __FILE__, __LINE__, ulOutdatedInterface));
+         DPRINTF_IPCONFIG("%s(%d) query routes for lan%d", __FILE__, __LINE__, ulOutdatedInterface);
          // before unconfiguring the outdated interface, backup and then
          // remove all routes for it
          // - first, determine how many routes match the conflicting interface
@@ -3698,12 +3699,12 @@ switch (ulTimerId)
             if (pbRouteData)
                {
                //  retrieve route data and delete matching routes
-               DPRINTF_IPCONFIG(( "%s(%d) delete matching routes for lan%d\n", __FILE__, __LINE__, ulOutdatedInterface));
+               DPRINTF_IPCONFIG("%s(%d) delete matching routes for lan%d", __FILE__, __LINE__, ulOutdatedInterface);
 
                // 20130921 AB store current address
                ulTempAddress = TcpCfgGetInterfaceConfigItem( ulOutdatedInterface, TCPCFG_IF_ITEM_ADDRESS);
                rc = TcpCfgSetInterfaceConfigItem( ulOutdatedInterface, TCPCFG_IF_ITEM_ADDRESS , 0); // set nil address to old interface
-               DPRINTF_IPCONFIG(( "%s(%d) set interface %d NIL address (was %lu), rc=%d\n", __FILE__, __LINE__, pcd->pd.ulIpInterface, ulTempAddress, rc));
+               DPRINTF_IPCONFIG("%s(%d) set interface %d NIL address (was %lu), rc=%d", __FILE__, __LINE__, pcd->pd.ulIpInterface, ulTempAddress, rc);
 
                rc = TcpCfgQueryInterfaceRoutes( ulOutdatedInterface, TRUE, pbRouteData, &ulRouteDataLen, &ulRouteCount);
                if (rc != NO_ERROR)
@@ -4038,7 +4039,7 @@ do
       case WLAN_SELNETWORK_80211A_54MBIT: pszNetworkInUse = "802.11a - 54MBit - 5 Ghz";  break;
       default:                            pszNetworkInUse = "unknown network";           break;
       }
-// printf( "network: %s\n", pszNetworkInUse);
+// xPmPrintf( "network: %s\n", pszNetworkInUse);
 #endif
 
    // assemble string
@@ -4242,7 +4243,7 @@ do
 
 
 
-DPRINTF_IPCONFIG(( "%s(%d) ulIpInterface from os2.ini=%lu\n", __FILE__, __LINE__, ulIpInterface));
+DPRINTF_IPCONFIG("%s(%d) ulIpInterface from os2.ini=%lu", __FILE__, __LINE__, ulIpInterface);
 return ulIpInterface;
 }
 
@@ -4393,7 +4394,7 @@ do
 
    } while (FALSE);
 
-printf( "%s <-\n", __FUNCTION__);
+xPmPrintf( "%s <-", __FUNCTION__);
 return fResult;
 }
 

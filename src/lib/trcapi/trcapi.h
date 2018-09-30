@@ -24,7 +24,7 @@
 #ifndef TRCAPI_H
 #define TRCAPI_H
 
-#include <abtrace.h>
+//#include "abtrace.h"
 #include <trcmsg.h>
 
 #endif // TRCAPI_H

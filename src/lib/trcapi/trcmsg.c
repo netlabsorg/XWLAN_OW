@@ -31,6 +31,7 @@
 
 #define AB_LOG  0
 #include "ab_log.h"
+#include "abtrace.h"
 
 #include <trcapi.h>
 #include <trcapi.ih>
@@ -299,7 +300,8 @@ do
 
    // send output
    if (pszBuffer) TraceAB("len2=%d (%s)\n", strlen(pszBuffer), pszBuffer);
-   if (pszBuffer) printf( "%s\n", pszBuffer);
+//   if (pszBuffer) printf( "%s\n", pszBuffer);		// old code which used xwlans version of printf
+   if (pszBuffer) xPmPrintf( "%s", pszBuffer);
 
    } while (FALSE);
 

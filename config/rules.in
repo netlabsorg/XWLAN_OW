@@ -290,7 +290,7 @@ RC_FLAGS_RELEASE=$(RC_FLAGS_MAIN) -DNDEBUG
 
 # --- define pmprintf options when using external library instead own printf.c
 !ifdef _PMPRINTF_
-EXTLIBS=$(EXTLIBS) $(PMPRINTFDIR)\PMPRINTF.LIB
+#EXTLIBS=$(EXTLIBS) $(PMPRINTFDIR)\PMPRINTF.LIB
 PMPRINTF=
 !endif
 
@@ -302,6 +302,9 @@ RC_FLAGS=$(RC_FLAGS_DEBUG)
 !ifdef PMPRINTF
 PMPRINTF=$(BINDIR)\printf.obj
 !endif
+!ifdef _PMPRINTF_
+PMPRINTF=$(BINDIR)\abtrace.obj
+!endif
 !else
 C_FLAGS=$(C_FLAGS_RELEASE)
 L_FLAGS=$(L_FLAGS_RELEASE)
@@ -310,8 +313,8 @@ PMPRINTF=
 !endif
 
 !ifdef _PMPRINTF_
-C_FLAGS=$(C_FLAGS) /D__PMPRINTF__
-L_FLAGS=$(L_FLAGS) $(PMPRINTFDIR)\PMPRINTF.LIB
+C_FLAGS=$(C_FLAGS) /D_PMPRINTF_
+#L_FLAGS=$(L_FLAGS) $(PMPRINTFDIR)\PMPRINTF.LIB
 !endif
 
 !ifdef DHCP_OS2

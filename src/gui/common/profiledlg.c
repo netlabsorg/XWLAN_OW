@@ -35,6 +35,7 @@
 
 // headers of this dir
 #include <common.h>
+#include "abtrace.h"
 
 // headers of XWLAN libraries
 #include <drvapi.h>
@@ -154,13 +155,13 @@ do
       if (LOADSTRING( hmodResource, *pulResId, szString))
          {
 #if COMPILE_LOGRESOURCELOAD
-         DPRINTF(( "%s: loading string 0x%04x -> %s\n", __FUNCTION__, *pulResId, szString));
+         DPRINTF("%s: loading string 0x%04x -> %s", __FUNCTION__, *pulResId, szString);
 #endif
          *ppszStr = strdup( szString);
          }
       else
          {
-         DPRINTF(( "%s: ERROR: loading string 0x%04x\n", __FUNCTION__, *pulResId));
+         DPRINTF("%s: ERROR: loading string 0x%04x", __FUNCTION__, *pulResId);
          break;
          }
       }

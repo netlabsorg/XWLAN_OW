@@ -34,6 +34,7 @@
 
 #define AB_LOG  0
 #include "ab_log.h"
+#include "abtrace.h"
 
 /* select trace type for modules of this module */
 #include <tracedefs.h>
@@ -109,8 +110,8 @@ do
       }
 
    } while (FALSE);
-
-printf( "%s: _getProtocolNifName: '%s'\n", __FILE__, pszResult);
+	
+xPmPrintf("%s: _getProtocolNifName: '%s'", __FILE__, pszResult);
 return pszResult;
 }
 
@@ -167,7 +168,7 @@ do
 
    } while (FALSE);
 
-printf( "%s: _resolveIndirectBinding: '%s'\n", __FILE__, pszBuffer);
+xPmPrintf("%s: _resolveIndirectBinding: '%s'", __FILE__, pszBuffer);
 return rc;
 }
 
@@ -388,7 +389,7 @@ do
 
       // hand over result
       strcpy( pszBuffer, pszProtocolFile);
-      printf( "WLAN_DEBUG: using alternative protocol file: %s\n", pszProtocolFile);
+      xPmPrintf( "WLAN_DEBUG: using alternative protocol file: %s", pszProtocolFile);
       break;
       }
    }

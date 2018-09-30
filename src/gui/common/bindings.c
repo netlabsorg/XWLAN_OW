@@ -39,6 +39,8 @@
 #include "common.h"                     // common lib
 #include <drvbindings.h>
 
+#include "abtrace.h"
+
 #define __MODULE__ __APPNAME__ " Bindings"   // macros
 
 // --------------------------------------------------------------------------
@@ -58,7 +60,7 @@ do
       {
       // first ask driver
       rc = WLanQueryIpInterface( hfileDriver, &ulInterface);
-      DPRINTF(( "XWLBIND:	got interface=%u from WLanQueryIpInterface\n", ulInterface));
+ 	  DPRINTF("XWLBIND:	got interface=%u from WLanQueryIpInterface", ulInterface);
 			if (rc == NO_ERROR)
          break;
       }
@@ -67,7 +69,7 @@ do
    if (!READINITVALUE( pszDriverName, ulInterface))
       ulInterface = WLAN_UNKNOWNIPINTERFACE;
 
-	 DPRINTF(( "XWLBIND:	now interface=%u\n", ulInterface));
+	 DPRINTF("XWLBIND:	now interface=%u", ulInterface);
    } while (FALSE);
 
 return ulInterface;
@@ -91,7 +93,7 @@ do
    rc = WLanGetLanIpBindings( &pndl);
    if (rc != NO_ERROR)
       {
-      DPRINTF(( "XWLBIND: error: cannot retrieve bindings, rc=%u\n", rc));
+			DPRINTF("XWLBIND: error: cannot retrieve bindings, rc=%u", rc);
       break;
       }
 
@@ -101,7 +103,7 @@ do
    // write current bindings
    for (i = 0, pndd = pndl->andd; i < pndl->ulInterfaces; i++, pndd++)
       {
-      DPRINTF(( "lan%u (%s): %s\n", pndd->ulInterface, pndd->szDriverName, pndd->szDriverTitle));
+      DPRINTF("lan%u (%s): %s", pndd->ulInterface, pndd->szDriverName, pndd->szDriverTitle);
       WRITEINITVALUE( pndd->szDriverName, pndd->ulInterface);
       }
 

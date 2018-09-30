@@ -63,12 +63,12 @@
 #include <trcapi.h>
 #define AB_LOG  0
 #include "ab_log.h"
-
+#include "abtrace.h"
 
 #if 0
-#define DPRINTF_WPA(p)   printf(p)
+#define DPRINTF_WPA(p)	  xPmPrintf(p)
 #else
-#define DPRINTF_WPA(p)
+#define DPRINTF_WPA		//
 #endif
 
 // --------------------------------------------------
@@ -187,8 +187,7 @@ do
           (aulParms[0] != OID_802_11_BSSID) &&
           (aulParms[3] != 0xc0010011))
          {
-         DPRINTF(( "XWLAN: OIDGET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x\n",
-                   rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]));
+         DPRINTF("XWLAN: OIDGET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x", rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]);
          }
 
    } while (FALSE);
@@ -237,8 +236,7 @@ do
 
    if (rc != NO_ERROR)
       {
-      DPRINTF(( "XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x\n",
-                rc, aulParms[ 0], aulParms[ 1], aulParms[ 2], aulParms[ 3], ulValue));
+      DPRINTF("XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x", rc, aulParms[ 0], aulParms[ 1], aulParms[ 2], aulParms[ 3], ulValue);
       }
 
    } while (FALSE);
@@ -418,11 +416,7 @@ do
    // inn debug mode print status change
    if (ulLastStatus != psd->usStatus)
       {
-      DPRINTF(( "%s: %s -> %s (encrypt %s)\n",
-                  __FUNCNAME__,
-                  DimHlpGetStatusLit( ulLastStatus),
-                  DimHlpGetStatusLit( psd->usStatus),
-                  DimHlpGetNdisEnctryptStatusLit( ulEncryptionStatus)));
+      DPRINTF(( "%s: %s -> %s (encrypt %s)\n", __FUNCNAME__, DimHlpGetStatusLit( ulLastStatus), DimHlpGetStatusLit( psd->usStatus), DimHlpGetNdisEnctryptStatusLit( ulEncryptionStatus)));
       ulLastStatus = psd->usStatus;
       }
 #endif
@@ -868,7 +862,7 @@ do
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
-printf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)\n",
+xPmPrintf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)",
         lSignalLevel,
         -GENMAC_MINLEVEL,
         (ULONG) psd->usQuality,
@@ -1351,7 +1345,7 @@ do
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
-printf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)\n",
+xPmPrintf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)",
         psi->szSSID,
         pbe->Rssi,
         -GENMAC_MINLEVEL,
@@ -1510,7 +1504,7 @@ do
 //             OIDSET( hfileDriver, OID_802_11_DISASSOCIATE, fDummy);
 
 //             rc = OIDSET( hfileDriver, OID_802_11_RELOAD_DEFAULTS, fDummy);
-//             printf( "OID_802_11_RELOAD_DEFAULTS rc %u\n", rc);
+//             xPmPrintf( "OID_802_11_RELOAD_DEFAULTS rc %u\n", rc);
 
                break;
             }
@@ -1518,7 +1512,7 @@ do
          if (ulValue != -1)
             {
             rc = OIDSET( hfileDriver, OID_802_11_NETWORK_TYPE_IN_USE, ulValue);
-            printf( "set network in use %u\n", ulValue);
+            xPmPrintf("set network in use %u\n", ulValue);
             }
          break;
 

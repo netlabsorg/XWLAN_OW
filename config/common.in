@@ -111,8 +111,17 @@ $(COMMONLIB):
      @$(MAKE) all
      @cd $(MAKEDIR)
 
+!ifdef PMPRINTF
 $(BINDIR)\printf.obj:
      @cd $(BASEDIR)\src\gui\common
      @$(MAKE)
      @cd $(MAKEDIR)
+!endif
+
+!ifdef _PMPRINTF_
+$(BINDIR)\abtrace.obj:
+     @cd $(BASEDIR)\src\gui\common
+     @$(MAKE)
+     @cd $(MAKEDIR)
+!endif
 !endif
