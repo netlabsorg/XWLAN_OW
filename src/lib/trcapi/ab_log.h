@@ -95,7 +95,7 @@ DESCRIPTION :   Low level debugging via serial port (COM1) and file. Useful when
   static void TraceAB(const char *Format, ...) {
     }
   #ifndef __WATCOMC__
-    #warning no AB_LOG defined !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    #warning_no_AB_LOG_defined !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   #endif
 #endif  // AB_LOG
 
