@@ -21,7 +21,8 @@ DONE - update readme.txt (wpa_supp....)
 
 
 update HELP for 3.14
-- link with pmprintf.lib (don't use integraded printf override)
+- link with pmprintf.lib (don't use integrated printf override)
+- load pmprintf.dll functions dynamically
 ---> CHECK IF RELEASE BUILD NEED PMPRINTF.DLL
 - added Spanish
 
@@ -29,3 +30,5 @@ update HELP for 3.14
 dhclient
 
 - ToDos in wpacli.c
+
+- add history in help files (all languages except eng)

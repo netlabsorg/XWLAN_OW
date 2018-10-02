@@ -73,7 +73,7 @@
 #  RES      -  resource file (include in dependency list !)            default: file with name of exe/dll
 #  DLLEXT   -  use another filename extension instead of .dll          default: use '.dll'
 #  PMPRINTF -  if defined: link $(BINDIR)\printf.obj                   default: undefined
-#  _PMPRINTF_ -  if defined:  link with pmprintf.lib                   default: undefined
+#  _PMPRINTF_ -  if defined:  link with $(BINDIR)\abtrace.obj          default: undefined
 #
 #  ST       -  override MT env variable, compile for single thread
 #  MT       -  compile with multithread support                        default: single-thread

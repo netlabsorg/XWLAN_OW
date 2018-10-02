@@ -111,7 +111,6 @@ do
 
    } while (FALSE);
 	
-xPmPrintf("%s: _getProtocolNifName: '%s'", __FILE__, pszResult);
 return pszResult;
 }
 
@@ -168,7 +167,6 @@ do
 
    } while (FALSE);
 
-xPmPrintf("%s: _resolveIndirectBinding: '%s'", __FILE__, pszBuffer);
 return rc;
 }
 
@@ -389,7 +387,7 @@ do
 
       // hand over result
       strcpy( pszBuffer, pszProtocolFile);
-      xPmPrintf( "WLAN_DEBUG: using alternative protocol file: %s", pszProtocolFile);
+      printf( "WLAN_DEBUG: using alternative protocol file: %s", pszProtocolFile);
       break;
       }
    }

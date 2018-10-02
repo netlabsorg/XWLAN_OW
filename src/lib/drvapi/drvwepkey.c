@@ -35,6 +35,7 @@
 #include <drvapi.ih>
 
 #include "abtrace.h"
+#include "macros.h"
 
 // --------------------------------------------------------------------------
 
@@ -108,7 +109,10 @@ do
       // --------------------
 
       default:
-         if (strlen( pszKey)) DPRINTF(__FUNCNAME__": Unknown encryption Type: %u",usEncType);
+         if (strlen( pszKey))
+            {
+//            DPRINTF(( __FUNCTION__": Unknown encryption Type: %u\n",usEncType));
+            }
          break;
 
      } // switch (usEncType)
@@ -172,7 +176,7 @@ switch( usKeyType)
             break;
 
          default:
-            DPRINTF(__FUNCNAME__": Unknown encryption Type: %u",usEncType);
+//            DPRINTF(__FUNCTION__": Unknown encryption Type: %u",usEncType);
             break;
 
          } // switch( usEncType)
@@ -187,7 +191,7 @@ switch( usKeyType)
    default:
       if (puchSource[ 0])
          {
-         DPRINTF(__FUNCNAME__": Unknown Key Type: %u",usKeyType);
+//         DPRINTF(__FUNCTION__": Unknown Key Type: %u",usKeyType);
          }
       break;
 

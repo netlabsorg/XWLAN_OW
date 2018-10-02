@@ -1,5 +1,5 @@
 // 20170820 AB trace definitions for pmprintf untility
-//
+// 20180920 AB added xPmPrintf definitions used for dynamically loading of pmprintf.dll
 //
 
 #ifndef ABTRACE_INCLUDED
