@@ -2012,7 +2012,7 @@ _*New:*_
 - Added Exceptq support
 - Added Spanish translation, thanks Alfredo
 - Safer strcpy in many places
-- New wpa_supplicant included with fix for KRACK
+- New wpa__supplicant included with fix for KRACK
 
 _*Changed:*_
 .ul

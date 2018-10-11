@@ -2093,14 +2093,35 @@ mit diesem Namen existierende Datei Åberschrieben wird.
 .. ################
 
 .. ----------------------------------------
+.3 Version 3.14
+.. ----------------------------------------
+.an IDPNL_REVISION_314
+.
+_*New:*_
+.ul
+- Exceptq zur Fehlereingrenzung
+- Spanisch öbersetzung dank Alfredo
+- Sicheres strcpy an vielen Stellen
+- Neuer wpa__supplicant mit Fix fÅr KRACK und pmprintf UnterstÅtzung
+
+_*GeÑndert:*_
+.ul
+- PmPrintf Ausgaben Åber Standard pmprintf.dll anstatt eignem printf.c Modul. PrÅfung wÑhrend der Laufzeit ob diese DLL am System vorhanden ist und dynamisches Laden der pmprintf Functionen.
+
+_*Behobene Fehler:*_
+.ul
+- Ticket ##47, ##49, ##50
+- Ticket ##
+
+.. ----------------------------------------
 .3 Version 3.13
 .. ----------------------------------------
 .an IDPNL_REVISION_313
 .
-_*New:*_
+_*Neu:*_
 .ul
 
-_*Fixed:*_
+_*Behobene Fehler:*_
 .ul
 - Ticket ##46, ##37, ##34
 - Ticket ##31

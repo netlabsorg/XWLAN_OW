@@ -11,13 +11,26 @@
 @REM 20140927 AB, copy only wpa_supplicant.exe not complete package and add deb.cmd
 @REM 20150223 AB, cleanup some unnecessary files and added clean option, without 'clean'
 @REM              only changed files are updated
-@REM 20171208 AB, added uload .txt file
+@REM 20171208 AB, added upload .txt file
+@REM 20181011 AB, better option checking (/clean & clean)
 @REM
 @REM
 
-@echo Use with option 'clean' to clean up directory first
+@IF NOT "%1". == "". GOTO SkipHelp
+@echo Use with option 'clean' to clean up directories first
 
-@IF %1 == clean del /SQYX ..\xwlan_ship\*
+:SkipHelp
+@IF %1. == CLEAN. GOTO Clean
+@IF %1. == /CLEAN. GOTO Clean
+
+@IF "%1". == "". GOTO NoClean
+@echo Unknown option %1
+@GOTO END
+
+:Clean
+@echo ...cleaning up
+@del /SQYX ..\xwlan_ship\*
+:NoClean
 
 @if NOT DIREXIST ..\xwlan_ship                          ( md ..\xwlan_ship )
 @if NOT DIREXIST ..\xwlan_ship\xcenter                  ( md ..\xwlan_ship\xcenter )
@@ -42,7 +55,7 @@
 
 @copy /U .\src\ship\*                                   ..\xwlan_ship\.
 
-@copy /U .\src\ship\wpa_supplicant\wpa_supplicant.*     ..\xwlan_ship\xcenter\xwlan\.
+@copy /U .\src\ship\wpa_supplicant\wp*                  ..\xwlan_ship\xcenter\xwlan\.
 
 @copy /U .\bin\deb.cmd                                  ..\xwlan_ship\xcenter\.
 
@@ -53,5 +66,5 @@
 @zip -r xwlan314.zip *
 
 @cd ..\trunk
-
+:END
 

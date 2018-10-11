@@ -2058,6 +2058,27 @@ attribute. Then a backup copy is stored under the name of
 .. ################
 
 .. ----------------------------------------
+.3 Version 3.14
+.. ----------------------------------------
+.an IDPNL_REVISION_314
+.
+_*New:*_
+.ul
+- Added Exceptq support
+- Added Spanish translation, thanks Alfredo
+- Safer strcpy in many places
+- New wpa__supplicant included with fix for KRACK
+
+_*Changed:*_
+.ul
+- PmPrintf logging via standard pmprintf.dll instead own printf.c code. Check for dll at runtime and load functions dynamically if available.
+
+_*Fixed:*_
+.ul
+- Ticket ##47, ##49, ##50
+- Ticket ##
+
+.. ----------------------------------------
 .3 Version 3.13
 .. ----------------------------------------
 .an IDPNL_REVISION_313
