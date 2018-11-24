@@ -163,7 +163,7 @@ do
    memset( pszBuffer, 0, ulBuflen);
 
    // display command
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REQ: %s", (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
+   TrcMsgLine( TRC_MSGTYPE, "REQ: %s", (fHideQuotedValue) ? _quotedValueHidden( pszCommand) : pszCommand);
 
    // prepend cookie to command
    if (pwcd)    // 20171208 AB trap on startup while reassociate and non valid profile #46, #37
@@ -225,7 +225,7 @@ do
     }
 
    // show reply
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "REP: %s", (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
+   TrcMsgLine( TRC_MSGTYPE, "REP: %s", (fHideQuotedValue) ? _quotedValueHidden( pszBuffer) : pszBuffer);
 
    } while (FALSE);
 
@@ -399,11 +399,11 @@ do
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
       break;
-   strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);
+   strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);	 		// wpa_supplicant.exe
 #ifdef DEBUG
    strcpy( buffer, "/C mode 100,75 & ");        // 20150222 AB ToDo: let user define initial size
-#else
-   strcpy( buffer, "/C mode 100,25 & ");
+#else																						// 20181015 as wpa_supplicant now logs to pmprintf it maybe not necessary
+   strcpy( buffer, "/C mode 100,25 & ");				//	to increase the window size anymore
 #endif
    strcat( buffer, szExecutable);
    strcat( buffer, pszParms);
@@ -436,8 +436,6 @@ do
    // launch session
    rc = DosStartSession( &stdata, &ulSession, ppid);
 
-// 20180929 ToDo: AB test maybe crash next lines,
-// 20180930 crashed cause DPRINTF_TCPTIP did not hand over va_args before
 	{
 	int cx, cy, cyt, cyb;
 	char *pbuf = 0;
@@ -469,7 +467,6 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc)
          CHAR           szTitle[ 2 * _MAX_PATH];
          PSZ            pszDetailLevel;
 
-// ToDo AB 20180105    TraceAB("WpaCliStartSupplicant\n");
 TRC_FUNCENTER;
 do
    {
@@ -522,12 +519,13 @@ do
    if (pwsc->ulOutputOptions & WPACLI_SUPPLICANT_STYLE_KEYS)
       strcat( szParms, " -K");
 
-   // NOTE: visibility controled directly by the GUI app is enabled by
+   // NOTE: visibility controlled directly by the GUI app is enabled by
    //       WpaCliShowSupplicantWindow();
-//   if (!TrcIsMsgTraceActive( TRCMSG_DRIVERACCESS))
+//   if (!TrcIsMsgTraceActive( TRC_MSGTYPE))
   //    strcat( szParms, " -B"); // normally run supplicant in background
 
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "launch wpa supplicant with parms: %s\n", szParms);
+   TrcMsgLine( TRC_MSGTYPE, "launch wpa supplicant with parms: %s\n", szParms);
+   xPmPrintf( "        launch wpa supplicant with parms: %s\n", szParms);
 
    // start session
    rc = _launchSupplicant( szTitle, szParms, &pidWpaSuplicant);
@@ -540,7 +538,7 @@ do
 
 
    pidWpaSuplicant = _getSupplicantPid();
-   TrcMsgLine( TRCMSG_DRIVERACCESS, "launched wpa supplicant rc %u pid %u with %s\n", rc, pidWpaSuplicant, szParms);
+   TrcMsgLine( TRC_MSGTYPE, "launched wpa supplicant rc %u pid %u with %s\n", rc, pidWpaSuplicant, szParms);
 
    } while (FALSE);
 
@@ -565,7 +563,7 @@ return rc;
 #define CHECKREPLY(v)                              \
   if (stricmp( szReply,v))                         \
      {                                             \
-     TrcMsgLine( TRCMSG_DRIVERACCESS,              \
+     TrcMsgLine( TRC_MSGTYPE,              \
                  "break on error\n");              \
      rc = ERROR_GEN_FAILURE;                       \
      break;                                        \
@@ -574,7 +572,7 @@ return rc;
 #define CHECKREPLY2(v1,v2)                              \
   if ((stricmp( szReply,v1)) && (stricmp( szReply,v2))) \
      {                                                  \
-     TrcMsgLine( TRCMSG_DRIVERACCESS,                   \
+     TrcMsgLine( TRC_MSGTYPE,                   \
                  "break on error\n");                   \
      rc = ERROR_GEN_FAILURE;                            \
      break;                                             \
