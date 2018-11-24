@@ -100,18 +100,24 @@ APIRET xPmPrintfCheckAvail()
 				// printf("Module %s loaded.\n", ModuleName);
 	
 				rc = DosQueryProcAddr(hPmprintf,								// Handle to module
-															10,												// ProcName specified
-															NULL,											// ProcName (not specified)
+//															10,											// ProcName specified
+//															NULL,										// ProcName (not specified)
+															0,												// ProcName specified
+															"PmPrintfVa",							// ProcName (not specified)
 															(PFN *)&_PmPrintfVa);			// Address returned
 	
 				rc |= DosQueryProcAddr(hPmprintf,								// Handle to module
-															9,												// ProcName specified
-															NULL,											// ProcName (not specified)
+//															9,											// ProcName specified
+//															NULL,										// ProcName (not specified)
+															0,												// ProcName specified
+															"I_PmpfSetMacroHeader",		// ProcName (not specified)
 															(PFN *)&_I_PmpfSetMacroHeader);			// Address returned
 	
 				rc |= DosQueryProcAddr(hPmprintf,								// Handle to module
-															7,												// ProcName specified
-															NULL,											// ProcName (not specified)
+//															7,											// ProcName specified
+//															NULL,										// ProcName (not specified)
+															0,												// ProcName specified
+															"PmPrintf",								// ProcName (not specified)
 															(PFN *)&_PmPrintf);				// Address returned
 	
 				// printf("rc=%ld, hPmprintf=%ld\n", rc, hPmprintf);
