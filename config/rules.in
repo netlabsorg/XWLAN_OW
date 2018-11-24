@@ -222,8 +222,7 @@ CLIB=ilib
 ILIB=ilib
 LL=ilink
 C_FLAGS_COMPILER=-W3 -Wcnd-
-L_FLAGS_LINKER= /NOFREE /NOE /Debug so32dll.lib tcp32dll.lib
-#L_FLAGS_LINKER= /NOFREE /NOE tcpip32.lib
+L_FLAGS_LINKER= /NOFREE /NOE /Debug
 !else
 # - IBM C/Set2 -
 DBG=ipmd
