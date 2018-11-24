@@ -21,7 +21,6 @@
 *
 ****************************************************************************/
 
-
 #define INCL_DOS
 #define INCL_ERRORS
 #include <os2.h>
@@ -41,6 +40,8 @@
 #include <net/if_arp.h>
 #include <netinet/in.h>
 
+#define INCL_WTK
+#include <wtk.h>
 
 // include definitions from win/pmwsock.h
 
@@ -80,13 +81,15 @@ static PFN _loadFunc( PSZ pszLibName, PSZ pszFuncName)
          CHAR           szError[ 32];
          HMODULE        hmod = NULLHANDLE;
          ULONG          i;
+				 PSZ						pszName;
+				 char						buffer[_MAX_PATH] = "";
 
 static  MODULE          amod[ MODULE_COUNT] = {0};
 static  BOOL            fListInitialized = FALSE;
 
 do
    {
-   // setup the list of module names and handles 
+   // setup the list of module names and handles
    if (!fListInitialized)
       {
       amod[ 0].pszModuleName = pszNameSOCKLIB;
@@ -125,7 +128,9 @@ do
       }
 
    // determine procedure address
-   rc = DosQueryProcAddr( hmod, 0, strupr( pszFuncName), &pfnResult);
+	 _strncpy_s(buffer, pszFuncName, _MAX_PATH - 1);
+	 pszName = strupr( buffer);
+   rc = DosQueryProcAddr( hmod, 0, pszName, &pfnResult);
    if (rc != NO_ERROR)
       break;
 
@@ -239,7 +244,7 @@ if (!pfnBIND)
    pfnBIND = (PFNBIND) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnBIND)
-   return pfnBIND( socket, name, namelen); 
+   return pfnBIND( socket, name, namelen);
 else
    return -1;
 }
@@ -257,7 +262,7 @@ if (!pfnSEND)
    pfnSEND = (PFNSEND) _loadFunc( pszNameSOCKLIB, __FUNCTION__);
 
 if (pfnSEND)
-   return pfnSEND( socket, msg, len, flags);  
+   return pfnSEND( socket, msg, len, flags);
 else
    return -1;
 }
