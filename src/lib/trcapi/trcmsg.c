@@ -249,8 +249,7 @@ do
    *pszBuffer = 0;
 
    DosEnterCritSec();
-//   if ((pszStem) && (pszStem))                        // 20180401 AB what's that?
-   if ((pszStem) && (*pszStem))                         // 20180401 AB ToDo: changed
+   if ((pszStem) && (*pszStem))
       {
       if (strlen(pszStem) > 10) *(pszStem + 10) = '\0';    // 20180401 AB safety against buffer overflow in sprintf below
       sprintf( pszBuffer, "%s:", pszStem);
