@@ -34,3 +34,6 @@ dhclient
 - ToDos in wpacli.c
 
 DONE (no translations) - add history in help files (all languages except eng)
+
+DONE - dynamic loading for so32dll and tcp32dll.dll -> was already there but
+  disabled with icc365 in rules.in. String exception in dltcp _loadFunc fixed.

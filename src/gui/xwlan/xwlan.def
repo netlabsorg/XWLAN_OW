@@ -24,7 +24,7 @@
 ;***************************************************************************
 ;
 LIBRARY XWLAN INITINSTANCE TERMINSTANCE
-DESCRIPTION '@#NETLABS:3.14.beta6#@##1## 2018-10-11 18:14         BANZAI::::007::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2018'
+DESCRIPTION '@#NETLABS:3.14.beta8#@##1## 2018-11-27 21:27         BANZAI::::007::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2018'
 CODE LOADONCALL
 EXPORTS
     WgtInitModule      @1
