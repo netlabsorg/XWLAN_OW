@@ -187,7 +187,7 @@ do
           (aulParms[0] != OID_802_11_BSSID) &&
           (aulParms[3] != 0xc0010011))
          {
-         DPRINTF("XWLAN: OIDGET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x", rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]);
+         DPRINTF_WPA("XWLAN: OIDGET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x", rc, aulParms[0], aulParms[1], aulParms[2], aulParms[3]);
          }
 
    } while (FALSE);
@@ -236,7 +236,7 @@ do
 
    if (rc != NO_ERROR)
       {
-      DPRINTF("XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x", rc, aulParms[ 0], aulParms[ 1], aulParms[ 2], aulParms[ 3], ulValue);
+      DPRINTF_WPA("XWLAN: OIDSET rc %u - OID: 0x%08x - len 0x%08x - parm2 0x%08x - OID rc 0x%08x, returned data 0x%08x", rc, aulParms[ 0], aulParms[ 1], aulParms[ 2], aulParms[ 3], ulValue);
       }
 
    } while (FALSE);
@@ -416,7 +416,7 @@ do
    // inn debug mode print status change
    if (ulLastStatus != psd->usStatus)
       {
-      DPRINTF(( "%s: %s -> %s (encrypt %s)\n", __FUNCNAME__, DimHlpGetStatusLit( ulLastStatus), DimHlpGetStatusLit( psd->usStatus), DimHlpGetNdisEnctryptStatusLit( ulEncryptionStatus)));
+      DPRINTF_WPA(( "%s: %s -> %s (encrypt %s)\n", __FUNCNAME__, DimHlpGetStatusLit( ulLastStatus), DimHlpGetStatusLit( psd->usStatus), DimHlpGetNdisEnctryptStatusLit( ulEncryptionStatus)));
       ulLastStatus = psd->usStatus;
       }
 #endif
@@ -1287,7 +1287,7 @@ do
       {
       // initiate scan  (parm fDummy used to keep the macro satisfied)
       rc = OIDSET( hfileDriver, OID_802_11_BSSID_LIST_SCAN, fDummy);
-      // DPRINTF(( "XWLAN: initiating scan, rc=%u\n", rc));
+      // DPRINTF_WPA(( "XWLAN: initiating scan, rc=%u\n", rc));
       if (rc != NO_ERROR)
          break;
 
@@ -1303,7 +1303,7 @@ do
    // rc = OIDGET( hfileDriver, OID_802_11_BSSID_LIST, bListData); // 2012-09-04 SHL
    rc = _oidGet(hfileDriver, OID_802_11_BSSID_LIST, pbListData, BLISTDATABYTES);
 
-   // DPRINTF(( "XWLAN: reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
+   // DPRINTF_WPA(( "XWLAN: reading scanlist, rc=%u returning %u items\n", rc, pble->NumberOfItems));
    if (rc != NO_ERROR)
       break;
 
