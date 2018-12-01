@@ -504,11 +504,10 @@ static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
          PPROPERTIESDLGDATA  psdd = pvData;
          ULONG             ulWindowId =  WINDOWID(hwnd);
 
+//TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: mp1=0x%0X", __FILE__, __LINE__, __FUNCTION__,  SHORT1FROMMP(mp1) );
+	
 switch( SHORT1FROMMP( mp1))
    {
-	 xPmPrintf("%s, mp1=%lu\n", __FUNCTION__, mp1);
-   TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: mp1=%lu", __FILE__, __LINE__, __FUNCTION__,  mp1);
-	
    case IDCHB_RADIOSTOP:
       psdd->pd.fDisableRadioOnDisconnect = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSTOP);
       ENABLEWINDOW( hwnd, IDTXT_RADIOSTOPWAIT, psdd->pd.fDisableRadioOnDisconnect);
@@ -856,13 +855,10 @@ switch (ulWindowId)
       psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
 
       // 20141024 AB override interface for dhclient if enabled
-      TRC_FUNC;
-			TrcMsgLine( TRC_MSGTYPE, "ulIpInterface=%lu", psdd->pd.ulIpInterface);
-
 			if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)
         {
         psdd->pd.ulIpInterface = psdd->pd.ulDhIfOverrideNr;
-        TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
+        TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
         }
       else psdd->pd.ulIpInterface = ulInterfaceNumber;
 
