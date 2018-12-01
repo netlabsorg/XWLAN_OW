@@ -96,6 +96,8 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_DHCPCFG_NUMLOGFILES          "DHCPNumLogfiles"
 #define INI_KEYNAME_DHCPCFG_LOGFILESIZEKB        "DHCPLogfileSizeKb"
 #define INI_KEYNAME_DHCPCFG_RESETLOG             "DHCPResetLog"
+#define INI_KEYNAME_WPAWINCOLUMNS                "WpaWinColumns"
+#define INI_KEYNAME_WPAWINROWS                   "WpaWinRows"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -129,6 +131,8 @@ typedef struct _PROPERTIESDATA_1002 {
          ULONG          ulIpInterface;
          CHAR           szDriverName[ 16];
          CHAR           szProfileName[ PROFILE_NAME_MAXLEN + 1];
+ 				 ULONG					ulWpaWinColumns;
+				 ULONG					ulWpaWinRows;
 } PROPERTIESDATA_1002, *PPROPERTIESDATA_1002;
 
 
@@ -373,10 +377,18 @@ do
    if (!READINITVALUE( INI_KEYNAME_DHCPCFG_RESETLOG, ppd->fResetLog))
       ppd->fResetLog = DEFAULT_DHCPCFG_RESETLOG;
 
+		if (!READINITVALUE( INI_KEYNAME_WPAWINCOLUMNS, ppd->ulWpaWinColumns))		
+			 ppd->ulWpaWinColumns = DEFAULT_WPAWINCOLUMNS;
+		
+		if (!READINITVALUE( INI_KEYNAME_WPAWINROWS, ppd->ulWpaWinRows))		
+			 ppd->ulWpaWinRows = DEFAULT_WPAWINROWS;
+
    // ------------------------------------------------------------------------------
 
    // correct invalid values
    if (!ppd->ulScanIntervalSeconds) ppd->ulScanIntervalSeconds = 1;
+   if (ppd->ulWpaWinColumns < MIN_WPAWINCOLUMNS || ppd->ulWpaWinColumns > MAX_WPAWINCOLUMNS) ppd->ulWpaWinColumns = DEFAULT_WPAWINCOLUMNS;
+   if (ppd->ulWpaWinRows < MIN_WPAWINROWS || ppd->ulWpaWinRows > MAX_WPAWINROWS) ppd->ulWpaWinRows = DEFAULT_WPAWINROWS;
 
    // done
    fResult = TRUE;
@@ -425,6 +437,9 @@ do
    WRITEINITSTRING( INI_KEYNAME_DRIVERNAME,                     ppd->szDriverName);
    WRITEINITSTRING( INI_KEYNAME_PROFILENAME,                    ppd->szProfileName);
    WRITEINITSTRING( INI_KEYNAME_PROFILEPATH,                    ppd->szProfilePath);
+
+	 WRITEINITVALUE( INI_KEYNAME_WPAWINCOLUMNS,                   ppd->ulWpaWinColumns);
+   WRITEINITVALUE( INI_KEYNAME_WPAWINROWS,                     	ppd->ulWpaWinRows);
 
 #ifndef DEBUG
    WRITEINITSTRING( INI_KEYNAME_SCRIPTPATH,                     ppd->szScriptPath);

@@ -156,6 +156,9 @@
 #define IDT_IDTXT_WPAVERSION                "wpa_supplicant Version dieses Systems"
 #define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe wurde nicht gefunden!"
 #define IDT_IDTXT_WPAPATH                   ""
+#define IDT_IDTXT_WPAWINDOW                 "Fenstergr”áe"
+#define IDT_IDTXT_WPAWINCOL                 "Spalten"
+#define IDT_IDTXT_WPAWINROW                 "Zeilen"
 
 #define IDT_IDTXT_NOTTESTED                 " (Nicht getestet)"
 

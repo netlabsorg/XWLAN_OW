@@ -155,6 +155,9 @@
 #define IDT_IDTXT_WPAVERSION                "Versi¢n de wpa_supplicant en el sistema"
 #define IDT_IDTXT_WPAVERSION2               "­No se encuentra wpa_supplicant.exe!"
 #define IDT_IDTXT_WPAPATH                   ""
+#define IDT_IDTXT_WPAWINDOW                 "Window size"
+#define IDT_IDTXT_WPAWINCOL                 "Columns"
+#define IDT_IDTXT_WPAWINROW                 "Rows"
 
 #define IDT_IDTXT_NOTTESTED                 " (Versi¢n no probada)"
 

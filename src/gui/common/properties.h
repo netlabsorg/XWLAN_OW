@@ -73,6 +73,9 @@ typedef struct _PROPERTIESDATA {
          ULONG          ulNumLogfiles;
          ULONG          ulLogfileSizeKb;
          BOOL           fResetLog;
+				 /* wpa_supplicant window size */
+				 ULONG					ulWpaWinColumns;
+				 ULONG					ulWpaWinRows;
          STATUSBITMAPFILELIST sbfl;
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
@@ -120,6 +123,14 @@ typedef struct _PROPERTIESDATA {
 #define MIN_SCANRETRIES   1
 #define MAX_SCANRETRIES   3600
 
+// range for PROPERTIESDATA.ulWpaWinColumns
+#define MIN_WPAWINCOLUMNS 20
+#define MAX_WPAWINCOLUMNS 180
+
+// range for PROPERTIESDATA.ulWpaWinRows
+#define MIN_WPAWINROWS   	5
+#define MAX_WPAWINROWS   	150
+
 // range for PROPERTIESDATA.ulDisableRadioOnDisconnectWait
 #define MIN_DISABLERADIOONDISCONNECTWAIT   1
 #define MAX_DISABLERADIOONDISCONNECTWAIT  60
@@ -164,6 +175,8 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_TCPIPSETLLAADDRESS               TRUE
 #define DEFAULT_WPASUPPLICANTVISIBLE             FALSE
 #define DEFAULT_WPASUPPLICANTDEBUGLEVEL          SUPPLICANTDEBUGLEVEL_INFO
+#define DEFAULT_WPAWINCOLUMNS          					 80
+#define DEFAULT_WPAWINROWS          						 25	
 // defaults or DHCP Config values see tcpdhcp.h
 
 // prototypes

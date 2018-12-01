@@ -44,6 +44,7 @@
 
 // headers of drvapi lib
 #include <drvapi.h>
+#include "abtrace.h"
 
 #define __MODULE__ __APPNAME__ " Properties Dialog Notebook"    // macros
 #include "macros.h"
@@ -418,6 +419,9 @@ switch (ulWindowId)
       _setupListbox( hwnd, IDCBX_WPADEBLEVEL,
                      psdd->hmodResource, IDSTR_WPA_DEBUGLEVEL_MSGDUMP,
                      IDSTR_WPA_DEBUGLEVEL_ERROR - IDSTR_WPA_DEBUGLEVEL_MSGDUMP + 1);
+
+			DLGINITSPIN( hwnd, IDSPB_WPAWINCOL,  MAX_WPAWINCOLUMNS, MIN_WPAWINCOLUMNS);
+			DLGINITSPIN( hwnd, IDSPB_WPAWINROW,  MAX_WPAWINROWS, MIN_WPAWINROWS);
       break;
       }
 
@@ -500,10 +504,11 @@ static VOID _controlGuiValues( HWND hwnd, PVOID pvData, MPARAM mp1, MPARAM mp2)
          PPROPERTIESDLGDATA  psdd = pvData;
          ULONG             ulWindowId =  WINDOWID(hwnd);
 
-
 switch( SHORT1FROMMP( mp1))
    {
-
+	 xPmPrintf("%s, mp1=%lu\n", __FUNCTION__, mp1);
+   TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: mp1=%lu", __FILE__, __LINE__, __FUNCTION__,  mp1);
+	
    case IDCHB_RADIOSTOP:
       psdd->pd.fDisableRadioOnDisconnect = QUERYCHECKVALUE( hwnd, IDCHB_RADIOSTOP);
       ENABLEWINDOW( hwnd, IDTXT_RADIOSTOPWAIT, psdd->pd.fDisableRadioOnDisconnect);
@@ -758,19 +763,38 @@ switch( SHORT1FROMMP( mp1))
       ENABLEWINDOW( hwnd, IDCBX_DHIFOVERRIDENR,    fConfigEnable && fDhIfOverride);
       }
       break; // case IDCHB_DHIFOVERRIDE:
+			
+	case IDSPB_WPAWINCOL:
+			{
+			if (SHORT2FROMMP( mp1) == SPBN_ENDSPIN )
+				{
+				DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINCOL, &psdd->pd.ulWpaWinColumns);
+				// check if window size is bigger than possible with VIO
+				while (psdd->pd.ulWpaWinColumns * psdd->pd.ulWpaWinRows > 8160)
+					{
+					psdd->pd.ulWpaWinRows--;
+					}
+				DLGSETSPIN( hwnd, IDSPB_WPAWINROW, psdd->pd.ulWpaWinRows);
+				}
+			}
+      break; // IDSPB_WPAWINCOL
+	
+	case IDSPB_WPAWINROW:
+			{
+			if (SHORT2FROMMP( mp1) == SPBN_ENDSPIN )
+				{
+				DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINROW, &psdd->pd.ulWpaWinRows);
+				// check if window size is bigger than possible with VIO
+				while (psdd->pd.ulWpaWinColumns * psdd->pd.ulWpaWinRows > 8160)
+					{
+					psdd->pd.ulWpaWinColumns--;
+					}
+				DLGSETSPIN( hwnd, IDSPB_WPAWINCOL, psdd->pd.ulWpaWinColumns);
+				}
+			}
+      break; // IDSPB_WPAWINROW
 
-/*   case IDCBX_DHIFOVERRIDENR:
-      {
-      ULONG          ulDhIfOverrideNr;
-
-      ulDhIfOverrideNr = QUERYSELECTION( hwnd, IDCBX_DHIFOVERRIDENR, LIT_FIRST);
-
-      psdd->pd.ulDhIfOverrideNr = ulDhIfOverrideNr;
-      TrcMsgLine( TRC_MSGTYPE, "%s(%d) %s: ulDhIfOverrideNr=%lu", __FILE__, __LINE__, __FUNCTION__, psdd->pd.ulDhIfOverrideNr);
-      }
-      break; // case IDCBX_DHIFOVERRIDENR:
-*/
-   } // switch( SHORT1FROMMP( mp1))
+	 } // switch( SHORT1FROMMP( mp1))
 return;
 }
 
@@ -832,8 +856,10 @@ switch (ulWindowId)
       psdd->pd.fResetLog        = QUERYCHECKVALUE( hwnd, IDCHB_DHCPRESETLOG);
 
       // 20141024 AB override interface for dhclient if enabled
-      TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
-      if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)
+      TRC_FUNC;
+			TrcMsgLine( TRC_MSGTYPE, "ulIpInterface=%lu", psdd->pd.ulIpInterface);
+
+			if (psdd->pd.fEnableConfigure && psdd->pd.fDhIfOverride)
         {
         psdd->pd.ulIpInterface = psdd->pd.ulDhIfOverrideNr;
         TrcMsgLine( TRC_MSGTYPE, "%s:%u interface number override to=%lu\n", __FUNCTION__, __LINE__, psdd->pd.ulIpInterface);
@@ -845,6 +871,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       psdd->pd.fWpaSupplicantVisible = QUERYCHECKVALUE( hwnd, IDCHB_WPASHOW);
       psdd->pd.ulWpaSupplicantDebuglevel = QUERYSELECTION( hwnd, IDCBX_WPADEBLEVEL, LIT_FIRST);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINCOL, &psdd->pd.ulWpaWinColumns);
+      DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINROW, &psdd->pd.ulWpaWinRows);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -936,6 +964,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       SETCHECKVALUE( hwnd, IDCHB_WPASHOW, DEFAULT_WPASUPPLICANTVISIBLE);
       SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, DEFAULT_WPASUPPLICANTDEBUGLEVEL);
+      DLGSETSPIN( hwnd, IDSPB_WPAWINCOL,  DEFAULT_WPAWINCOLUMNS);
+      DLGSETSPIN( hwnd, IDSPB_WPAWINROW,  DEFAULT_WPAWINROWS);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -1044,6 +1074,8 @@ switch (ulWindowId)
    case IDDLG_PROPERTIES_PAGEWPASUPP:
       SETCHECKVALUE( hwnd, IDCHB_WPASHOW, psdd->pd.fWpaSupplicantVisible);
       SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, psdd->pd.ulWpaSupplicantDebuglevel);
+      DLGSETSPIN( hwnd, IDSPB_WPAWINCOL, psdd->pd.ulWpaWinColumns);
+      DLGSETSPIN( hwnd, IDSPB_WPAWINROW, psdd->pd.ulWpaWinRows);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -1125,7 +1157,8 @@ do
       {
       _deleteUlongFromList( IDDLG_PROPERTIES_PAGEWPASUPP, aulPageId, NOTEBOOK_PAGECOUNT);
       _deleteUlongFromList( IDPNL_PROPERTIES_PAGEWPASUPP, aulHelpId, NOTEBOOK_PAGECOUNT);
-      }
+      ulNotebookPageCount--; // 20181124 AB TEST
+			}
 
 
    // load page status string mask

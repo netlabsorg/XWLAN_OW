@@ -44,6 +44,10 @@
 #include <tracedefs.h>
 #define  TRC_MSGTYPE TRCMSG_DRIVERACCESS
 #include <trcapi.h>
+
+#include <profile.h>
+#include <properties.h>
+
 #define AB_LOG  0
 #include "ab_log.h"
 #include "abtrace.h"
@@ -70,7 +74,6 @@ typedef struct _WPACLIDATA {
 } WPACLIDATA, *PWPACLIDATA;
 
 static   PID            pidWpaSuplicant = 0;
-//static   CHAR           szReply[256] = "\0";  // 20171227 AB test
 
 #if 1
 #define DPRINTF_TCPTIP  xPmPrintf
@@ -177,7 +180,7 @@ do
    lResult = send( pwcd->usSocket, pszCommand, strlen( pszCommand), 0);
    if (lResult < 0)
       {
-			DPRINTF_TCPTIP("XWLAN.WPACLI: send failed (%u)", __LINE__);
+			DPRINTF_TCPTIP("XWLAN.WPACLI: send failed (%u)\n", __LINE__);
       rc = ERROR_WRITE_FAULT;
       break;
       }
@@ -196,7 +199,7 @@ do
            // exit on error
            if (lResult < 0)
               {
-							DPRINTF_TCPTIP("XWLAN.WPACLI: recv failed (%u)", __LINE__);
+							DPRINTF_TCPTIP("XWLAN.WPACLI: recv failed (%u)\n", __LINE__);
               rc = ERROR_READ_FAULT;
               break;
               }
@@ -284,7 +287,7 @@ do
    local.sin_addr.s_addr = htonl( IPADDR_LOCALHOST);
    if (bind( pwcd->usSocket, (struct sockaddr *) &local, sizeof( local)) < 0)
       {
-			DPRINTF_TCPTIP("XWLAN.WPACLI: bind failed (%u)", __LINE__);
+			DPRINTF_TCPTIP("XWLAN.WPACLI: bind failed (%u)\n", __LINE__);
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -296,7 +299,7 @@ do
    dest.sin_port        = htons( WPA_CTRL_IFACE_PORT);
    if (connect( pwcd->usSocket, (struct sockaddr *) &dest, sizeof( dest)) < 0)
       {
-			DPRINTF_TCPTIP("XWLAN.WPACLI: connect failed (%u)", __LINE__);
+			DPRINTF_TCPTIP("XWLAN.WPACLI: connect failed (%u)\n", __LINE__);
       rc = ERROR_GEN_FAILURE;
       break;
       }
@@ -317,7 +320,7 @@ do
    rc = _executeCommand( *phwpa, "ATTACH", szReply, sizeof( szReply), FALSE);
    if (rc != NO_ERROR)
       {
-			DPRINTF_TCPTIP("XWLAN.WPACLI: ATTACH failed (%u)", __LINE__);
+			DPRINTF_TCPTIP("XWLAN.WPACLI: ATTACH failed (%u)\n", __LINE__);
       break;
       }
 
@@ -393,18 +396,42 @@ static APIRET _launchSupplicant( PSZ pszTitle, PSZ pszParms, PPID ppid)
          CHAR           buffer[ _MAX_PATH * 2];
          CHAR           szError[ 32];
 
+				 ULONG ulWpaWinColumns = 40;
+				 ULONG ulWpaWinRows = 15;
+         PROPERTIESDATA pd;
+
 do
    {
-   // determine DIM executable path - we load supplicant from that
+   // read current properties
+   if (!ReadProperties( &pd))
+     {
+		 xPmPrintf("  no valid properties ");
+		 ulWpaWinColumns =  40;
+		 ulWpaWinRows =  15;
+     }
+	 else
+		{
+		ulWpaWinColumns =  pd.ulWpaWinColumns;
+		ulWpaWinRows =  pd.ulWpaWinRows;
+		}
+
+	
+	 // determine DIM executable path - we load supplicant from that
    rc = WtkGetModulePath( (PFN)__FUNCTION__, szExecutable, sizeof( szExecutable));
    if (rc != NO_ERROR)
       break;
    strcat( szExecutable, "\\" EXENAME_WPASUPPLICANT);	 		// wpa_supplicant.exe
+
+	 sprintf( buffer, "/C SET WPA_SUPPLICANT_RESIZE=%lu,%lu & ", ulWpaWinColumns, ulWpaWinRows);
+	 xPmPrintf("SET WPA_SUPPLICANT_RESIZE=%lu,%lu & \n", ulWpaWinColumns, ulWpaWinRows);
+	
+/*	20181124 wpa_supplicant honors
 #ifdef DEBUG
    strcpy( buffer, "/C mode 100,75 & ");        // 20150222 AB ToDo: let user define initial size
 #else																						// 20181015 as wpa_supplicant now logs to pmprintf it maybe not necessary
    strcpy( buffer, "/C mode 100,25 & ");				//	to increase the window size anymore
 #endif
+*/
    strcat( buffer, szExecutable);
    strcat( buffer, pszParms);
    strcat( buffer, " ");
@@ -444,8 +471,8 @@ do
 	cy = WinQuerySysValue( HWND_DESKTOP, SV_CYSCREEN);
 	cyt = WinQuerySysValue( HWND_DESKTOP, SV_CYTITLEBAR);
 	cyb = WinQuerySysValue( HWND_DESKTOP, SV_CYBORDER);
-	DPRINTF_TCPTIP("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d", cx, cy, cyt, cyb );
-	DPRINTF_TCPTIP("%s(%d) DosStartSession rc=%d, ppid=0x%04X", __FILE__, __LINE__, rc, ppid);
+	DPRINTF_TCPTIP("SV_CXSCREEN=%d, SV_CYSCREEN=%d, SV_CYTITLEBAR=%d, SV_CYBORDER=%d\n", cx, cy, cyt, cyb );
+	DPRINTF_TCPTIP("%s(%d) DosStartSession rc=%d, ppid=0x%04X\n", __FILE__, __LINE__, rc, ppid);
 	}
 
    // session may be started in background with no problems
@@ -477,7 +504,8 @@ do
       break;
       }
 
-   // start WPA supplicant if not already active
+
+	 // start WPA supplicant if not already active
    pidWpaSuplicant = _isSupplicantActive( pidWpaSuplicant);
    if (pidWpaSuplicant)
       break;
