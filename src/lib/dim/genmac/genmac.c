@@ -862,7 +862,7 @@ do
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
-xPmPrintf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)",
+xPmPrintf( "XWLAN.GENMAC current SSID: level %ld dBm +%d=%u (%u%%)\n",
         lSignalLevel,
         -GENMAC_MINLEVEL,
         (ULONG) psd->usQuality,
@@ -1345,7 +1345,7 @@ do
 
 #if COMPILE_LOGLEVELDETAILS && defined( DEBUG)
 {
-xPmPrintf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)",
+xPmPrintf( "XWLAN.GENMAC SSID: %s, level %ld dBm +%d=%u (%u%%)\n",
         psi->szSSID,
         pbe->Rssi,
         -GENMAC_MINLEVEL,

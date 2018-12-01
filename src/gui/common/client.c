@@ -2526,7 +2526,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-// xPmPrintf( "ClientGetExclusiveProfilesAccess %s, 0x%08x, rc=%u", pszDriverName, hev, rc);
+// xPmPrintf( "ClientGetExclusiveProfilesAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -2554,7 +2554,7 @@ do
    if (rc != NO_ERROR)
       hev = NULLHANDLE;
 
-   // xPmPrintf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u", pszDriverName, hev, rc);
+   // xPmPrintf( "ClientGetExclusiveDriverAccess %s, 0x%08x, rc=%u\n", pszDriverName, hev, rc);
 
    } while (FALSE);
 
@@ -4394,7 +4394,7 @@ do
 
    } while (FALSE);
 
-xPmPrintf( "%s <-", __FUNCTION__);
+xPmPrintf( "%s <-\n", __FUNCTION__);
 return fResult;
 }
 

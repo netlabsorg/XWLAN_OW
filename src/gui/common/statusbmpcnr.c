@@ -439,7 +439,7 @@ do
    pcdii = (PCNRDRAWITEMINFO)poi->hItem;
    pbrec = (PBMPRECORDCORE) pcdii->pRecord;
 
-// xPmPrintf( "0x%08x: %s", pbrec->rec.flRecordAttr, pbrec->pszDescription);
+// xPmPrintf( "0x%08x: %s\n", pbrec->rec.flRecordAttr, pbrec->pszDescription);
 
    // check attributes for entries belonging to a non-empty record
    if ((fDrawSelection) &&
@@ -560,7 +560,7 @@ switch (msg)
       // load accel table (why the hell does the FCF_ACCELTABLE in the
       // dialog template not do this ???)
       psbd->haccel = WinLoadAccelTable( CURRENTHAB, psbd->hmodResource, IDDLG_STATUSBMP);
-      xPmPrintf("acceltable %u", psbd->haccel);
+      xPmPrintf("acceltable %u\n", psbd->haccel);
       if (psbd->haccel)
          WinSetAccelTable( CURRENTHAB, psbd->haccel, hwnd);
 
