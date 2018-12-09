@@ -494,6 +494,20 @@ best„mmer egenskaperna f”r WPA Supplicant.
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
+- [=IDT_IDCHB_WPACONF]
+= ATTENTION: Experimental Option. Only for participants of [=TITLE] future concept studie. WPA supplicant uses a config file instead options
+from connection profiles.
+
+Use this option only when you exactly know how WPA supplicant works together with [=TITLE].
+
+Settings needed from config file are mainly used in large company networks. They overwrite settings from the connection profile so
+use with care. Create a new profile with WPA or WPA security enabled to use this setting.
+
+Using a  config file is another way to set parameters for connection profiles. If and how this method is implemented in future [=TITLE]
+versions is not defined yet.
+
+You can activate this option by setting the environment variable XWLAN__TECHNOLOGIE__PREVIEW.
+
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -2099,6 +2113,8 @@ _*New:*_
 - Added Spanish translation, thanks Alfredo
 - Safer strcpy in many places
 - New wpa__supplicant included with fix for KRACK
+- Setting for wpa__supplicant window size
+- Experimental feature - using wpa__supplicant.conf file
 
 _*Changed:*_
 .ul

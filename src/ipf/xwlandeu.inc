@@ -471,6 +471,21 @@ legt die Eigenschaften fÅr den WPA Supplicant fest.
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
+- [=IDT_IDCHB_WPACONF]
+= ACHTUNG: Experimentelle Funktion nur fÅr Benutzer welche am zukÅnftigen [=TITLE] Erweiterungskonzept teilnehmen wollen. Der WPA Supplicant
+nutzt die Einstellungen der Konfigurationsdatei anstatt das Verbindungsprofil.
+
+WÑhlen Sie diese Option nur, wenn sie genau Bescheid wissen Åber die Funktionsweise des WPA Supplicants und dessen Zusammenspiel
+mit dem [=TITLE].
+
+Die speziellen Einstellungen in der Konfigurationsdatei werden Åblicherweise nur in gro·en Unternehmensnetzwerken benîtigt. Sie
+Åberschreiben viele Einstellungen welche Åblicherweise im Verbindungsprofil festgelegt sind. Sie sollten deshalb ein neues
+Verbindungsprofil mit WPA bzw. WPA2 VerschlÅsselung anlegen.
+
+Die Nutzung einer WPA Supplicant Konfigurationsdatei ist eine andere Art die Parameter eines Verbindungsprofils einzustellen. Ob und wie
+diese Funktion zukÅnftig im [=TITLE] verwendet wird, ist noch nicht entschieden.
+
+Diese Einstellung kann nur aktiviert werden, wenn die Umgebungsvariable XWLAN__TECHNOLOGIE__PREVIEW gesetzt ist.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -2103,6 +2118,8 @@ _*New:*_
 - Spanisch öbersetzung dank Alfredo
 - Sicheres strcpy an vielen Stellen
 - Neuer wpa__supplicant mit Fix fÅr KRACK und pmprintf UnterstÅtzung
+- Fenstergrî·e wpa__supplicant einstellbar
+- Experimentelle Funktion - wpa__supplicant.conf Datei
 
 _*GeÑndert:*_
 .ul

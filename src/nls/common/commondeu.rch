@@ -152,6 +152,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "WPA Supplicant"
 #define IDT_IDGRP_WPASUPP                   "Einstellungen fÅr WPA Supplicant"
 #define IDT_IDCHB_WPASHOW                   "~WPA Supplicant anzeigen"
+#define IDT_IDCHB_WPACONF                   "Verwende Konfigurationsdatei (EXPERIMENTEL)"
 #define IDT_IDTXT_WPADEBLEVEL               "Debuglevel"
 #define IDT_IDTXT_WPAVERSION                "wpa_supplicant Version dieses Systems"
 #define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe wurde nicht gefunden!"

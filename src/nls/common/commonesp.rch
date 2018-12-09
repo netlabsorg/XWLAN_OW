@@ -151,6 +151,7 @@
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "Agente WPA"
 #define IDT_IDGRP_WPASUPP                   "Propiedades del agente WPA"
 #define IDT_IDCHB_WPASHOW                   "~Mostrar agente WPA"
+#define IDT_IDCHB_WPACONF                   "Use config file (EXPERIMENTAL)"
 #define IDT_IDTXT_WPADEBLEVEL               "Nivel de depuraci¢n"
 #define IDT_IDTXT_WPAVERSION                "Versi¢n de wpa_supplicant en el sistema"
 #define IDT_IDTXT_WPAVERSION2               "­No se encuentra wpa_supplicant.exe!"
