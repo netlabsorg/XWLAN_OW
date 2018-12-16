@@ -72,7 +72,7 @@ which is part of the [=TITLE] package:
   wpa__supplicant.exe must reside in the directory where the xwlan **.dim files are installed, usually
   \xworkplace\plugins\xcenter\xwlan\ relative to the directory where wlanstat.exe is installed.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
-- Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
+- LibC Runtime Library [=__WPA_REQUIRED_LIBC_VERSION__]
 .
   This library is automatically installed with eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] or better.
@@ -464,7 +464,7 @@ determines the properties for the WPA Supplicant.
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
 - [=IDT_IDCHB_WPACONF]
-= ATTENTION: Experimental Option. Only for participants of [=TITLE] future concept studie. WPA supplicant uses a config file instead options
+= ATTENTION: Experimental Option. Only for participants of [=TITLE] future concept study. WPA supplicant uses a config file instead options
 from connection profiles.
 
 Use this option only when you exactly know how WPA supplicant works together with [=TITLE].
@@ -472,7 +472,7 @@ Use this option only when you exactly know how WPA supplicant works together wit
 Settings needed from config file are mainly used in large company networks. They overwrite settings from the connection profile so
 use with care. Create a new profile with WPA or WPA security enabled to use this setting.
 
-Using a  config file is another way to set parameters for connection profiles. If and how this method is implemented in future [=TITLE]
+Using a config file is another way to set parameters for connection profiles. If and how this method will be implemented in future [=TITLE]
 versions is not defined yet.
 
 You can activate this option by setting the environment variable XWLAN__TECHNOLOGIE__PREVIEW.
@@ -1115,7 +1115,7 @@ The list of networks provide the following data in columns:
 .an IDPNL_HOSTPOT_SELPROFILE
 .res 153
 .
-This dialog allows you to select among the conection profiles, which exist
+This dialog allows you to select among the conection profiles which exist
 for the wireless network being selected in the [.IDPNL_HOTSPOT_SCAN scan dialog].
 
 .. ----------------------------------------
@@ -1627,8 +1627,6 @@ the Wireless LAN device is currently configured to.
 CMD script variable: WLAN__DRIVERNAME
 .
 REXX script variable: WLan.__DRIVERNAME
-.
-Script variable: DRIVERNAME
 
 This variable specifies the name of your Wireless LAN device
 driver, like e.g.: *PRISMC$*
@@ -2023,7 +2021,7 @@ attribute. Then a backup copy is stored under the name of
 _*New:*_
 .ul
 - Added Exceptq support
-- Added Spanish translation, thanks Alfredo
+- Added Spanish translation, thanks Alfredo Fern ndez D¡az
 - Safer strcpy in many places
 - New wpa__supplicant included with fix for KRACK
 - Setting for wpa__supplicant window size

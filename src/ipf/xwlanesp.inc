@@ -24,11 +24,11 @@
 .an IDPNL_MAIN
 .res 1
 .
-êsta es la ayuda en l°nea para el [=TITLE]. Este programa incorpora las siguientes
-funciones:
+êsta es la ayuda en l°nea para el [=TITLE]. Este programa proporciona las
+siguientes funcionalidades:
 .ul compact
-- vigila el estado de su conexi¢n de red inal†mbrica
-- soporta el uso de diferentes perfiles de conexi¢n, que se pueden exportar e importar
+- vigilar el estado de su conexi¢n de red inal†mbrica
+- permitir el uso de diferentes perfiles de conexi¢n, que se pueden exportar e importar
 - configurar opcionalmente la interfaz TCP/IP del dispositivo de red inal†mbrica
 - [.IDPNL_CONFIGURE_PROFILESCAN b£squeda de conexiones] autom†tica al inicio
 - soporte de [.IDPNL_CONFIGURE_SECURITY cifrado] WEP
@@ -39,17 +39,17 @@ funciones:
 - [.IDPNL_HOTSPOT detecci¢n] de redes inal†mbricas p£blicas
 - ejecuci¢n de [.IDPNL_CONFIGURE_SCRIPT archivos por lotes] al (des)conectar
 
-El [=TITLE] est† disponible tanto como herramienta del XCenter como programa
+El [=TITLE] est† disponible como m¢dulo del XCenter y como programa
 independiente. Si *XWorkplace* o su versi¢n OEM *EWorkplace* (contenida en
-*eComStation v1.1* o mejor) se encuentran instalados, se recomienda utilizarlo como
-herramienta del XCenter ya que proporciona mejor integraci¢n con la interfaz de
+*eComStation v1.1* o mejor) se encuentran instalados, se recomienda utilizarlo
+como m¢dulo del XCenter ya que proporciona mejor integraci¢n con la interfaz de
 usuario.
 
 [=TOPICS]
 .su 1
 
 .. ################
-.include copyright.eng
+.include copyright.esp
 .. ################
 
 .. ----------------------------------------
@@ -73,7 +73,7 @@ se necesita:
   wpa__supplicant.exe debe residir en el directorio donde estÇn instalados los archivos **.dim de xwlan, normalmente
   \xworkplace\plugins\xcenter\xwlan\ relativo al directorio donde est† instalado wlanstat.exe.
 - GenMac [=__WPA_GENMAC_MINVERSION_LIT__]
-- Biblioteca de ejecuci¢n [=__WPA_REQUIRED_LIBC_VERSION__]
+- Biblioteca de ejecuci¢n LibC [=__WPA_REQUIRED_LIBC_VERSION__]
 .
   Esta biblioteca est† instalada autom†ticamente en eComStation
   [=__WPA_REQUIRED_LIBC_ECSINST__] o mejor.
@@ -98,9 +98,9 @@ se necesita:
 El paquete incluye los siguientes archivos
 .pl compact break=none tsize=15 bold
 - instwgt.cmd
-= programa de instalaci¢n como herramienta del XCenter
+= programa de instalaci¢n como m¢dulo del XCenter
 - instexe.cmd
-= instalaci¢n del programa de forma independiente
+= instalaci¢n del programa independiente
 - setlang.cmd
 = programa para [.IDPNL_INSTALL_NLS determinar quÇ idioma usar]
 - readme.cmd
@@ -112,20 +112,20 @@ El paquete incluye los siguientes archivos
 
 Descomprima este paquete en un directorio vac°o y ejecute bien
 *instwgt.cmd*, bien *instexe.cmd* para instalar el [=TITLE]
-como herramienta del XCenter as° como programa independiente.
+como m¢dulo del XCenter y/o como programa independiente.
 
 Si *XWorkplace* o su versi¢n OEM *EWorkplace* (contenida en *eComStation
 v1.1* o mejor) se encuentran instalados, se recomienda utilizarlo como
-herramienta del XCenter ya que proporciona mejor integraci¢n con la
-interfaz de usuario.
+m¢dulo del XCenter ya que Çste se integra mejor con la interfaz
+de usuario.
 
 .at fc=red
 [=NOTE]
 .ul compact
 - Se recomienda encarecidamente no establecer valores para la interfaz TCP/IP
   de los dispositivos de red inal†mbrica desde el *programa de configuraci¢n
-  TCP/IP*, sino utilizar aqu° s¢lo el
-  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP cuaderno de propiedades de un perfil de conexi¢n].
+  TCP/IP*, sino utilizar para ello s¢lo el
+  [.IDPNL_PROFILEPROPERTIES_PAGETCPIP cuaderno de propiedades de los perfiles de conexi¢n].
 .at
 
 .. ----------------------------------------
@@ -142,7 +142,7 @@ por el [=TITLE], se utilizar† el inglÇs como idioma por omisi¢n.
 
 Si el idioma del sistema operativo a£n no est† soportado por el
 [=TITLE] o no le resulta conveniente, puede establecer el idioma que
-se utilizar† mediante el idioma *setlang.cmd*. Ejec£telo con los
+se utilizar† mediante el programa *setlang.cmd*. Ejec£telo con los
 siguientes par†metros:
 .pl bold tsize=3
 - <sin par†metros>
@@ -152,7 +152,7 @@ siguientes par†metros:
 - #xxx#
 = especifica el identificador del idioma que se usar†.
 .
- Los identificadores v†lidos son: esp eng deu ita nld sve
+ Los identificadores v†lidos son: deu eng esp ita nld sve
 
 .. ----------------------------------------
 .2 Uso
@@ -163,19 +163,19 @@ siguientes par†metros:
 .su V30 u 1
 
 .. ----------------------------------------
-.3 S°mbolos de estado del monitor
+.3 Iconos de estado del monitor
 .. ----------------------------------------
 .an IDPNL_STATUS
 .
-Estos son los s°mbolos de estado que muestra el
+Estos son los iconos de estado que muestra el
 [=TITLE] (dependiendo de la resoluci¢n de pantalla
 los s°mbolos mostrados pueden diferir de los
-ilustrados aqu°). Estos s°mbolos se pueden
-[.IDPNL_CHANGEBITMAPS sustituir] por otros personalizados.
+ilustrados aqu°). Estas im†genes se pueden
+[.IDPNL_CHANGEBITMAPS sustituir] por otras personalizadas.
 .pl break=none tsize=5
 -
 .bi wlan-nocard.bmp
-= no se detecta un adaptador inal†mbrico
+= no se detecta el adaptador inal†mbrico
 -
 .bi wlan-nodriver.bmp
 = no hay instalado un controlador inal†mbrico
@@ -194,8 +194,7 @@ ilustrados aqu°). Estos s°mbolos se pueden
 -
 .bi wlan-scanning.bmp
 = buscando conexi¢n con el perfil actual, cambiando al siguiente perfil
-  de conexi¢n (incluido en la b£squeda) despuÇs de un per°odo de tiempo
-  especificado por el usuario
+  de conexi¢n (incluido en la b£squeda) despuÇs del intervalo establecido
 -
 .bi wlan-configuring.bmp
 = configurando la interfaz IP
@@ -230,15 +229,15 @@ ilustrados aqu°). Estos s°mbolos se pueden
 .
 El [=TITLE] soporta las siguientes acciones del rat¢n:
 .ul
-- pulsar con el segundo bot¢n del rat¢n en la herramienta
+- pulsar sobre Çl con el segundo bot¢n del rat¢n
   desplegar† su men£ de contexto
-- una doble pulsaci¢n del primer bot¢n del rat¢n sobre la
-  herramienta ejecutar† la acci¢n definida en la p†gina
+- una doble pulsaci¢n del primer bot¢n del rat¢n sobre
+  Çl ejecutar† la acci¢n definida en la p†gina
   [.IDPNL_PROPERTIES_PAGEMOUSE] del
   [.IDPNL_PROPERTIES cuaderno de propiedades].
-- mover el cursor del rat¢n sobre la herramienta mostrar†
-  un texto de ayuda emergente, incluyendo el estado actual
-  de la herramienta y el dispositivo inal†mbrico seleccionado.
+- mover el cursor del rat¢n sobre Çl mostrar† un texto emergente
+  de ayuda, que incluyendo el estado actual y el dispositivo
+  inal†mbrico seleccionado.
   El dispositivo inal†mbrico se puede seleccionar en la
   p†gina [.IDPNL_PROPERTIES_PAGEDEVSELECT] del
   [.IDPNL_PROPERTIES cuaderno de propiedades]
@@ -419,15 +418,15 @@ cliente DHCP:
 = seleccione esta opci¢n para reiniciar la base de datos del cliente
   DHCP antes de una solicitud de cesi¢n. En algunos casos esto ayuda
   a prevenir problemas cuando no se puede renovar una cesi¢n DHCP y
-  s¢lo funciona una nueva solicitud
+  s¢lo una nueva solicitud funciona
 - [=IDT_IDCHB_DHCPLOG]
 = seleccione esta opci¢n para que el cliente DHCP cree un archivo de
   registro. Normalmente deber°a elegir esta opci¢n para que se ejecute
-  el cliente DHCP de fondo (desconectado de entrada y salida). Si prefiere
-  ver mensajes del cliente DHCP en una ventana separada en vez de crear
-  un archivo de registro, deje sin marcar esta opci¢n.
+  el cliente DHCP en segundo plano (desconectado de entrada y salida).
+  Si prefiere ver mensajes del cliente DHCP en una ventana separada en
+  vez de crear un archivo de registro, deje sin marcar esta opci¢n.
 - [=IDT_IDTXT_DHCPLOGFILE]
-= seleccione esta opci¢n para establecer el archivo de registro
+= seleccione esta opci¢n para especificar el archivo de registro
 - [=IDT_IDCHB_DHCPRESETLOG]
 = seleccione esta opci¢n para reiniciar el archivo de registro antes
   de emitir una nueva solicitud de cesi¢n DHCP
@@ -476,20 +475,26 @@ agente WPA.
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_WARNING]
   - [=IDT_IDSTR_WPA_DEBUGLEVEL_ERROR]
 .el
+
 - [=IDT_IDCHB_WPACONF]
-= ATTENTION: Experimental Option. Only for participants of [=TITLE] future concept studie. WPA supplicant uses a config file instead options
-from connection profiles.
+= ATENCI‡N: opci¢n experimental. S¢lo para participantes en el estudio de
+futuros conceptos para el [=TITLE]. El agente WPA utiliza un archivo de
+configuraci¢n en vez de las opciones de los perfiles de conexi¢n.
 
-Use this option only when you exactly know how WPA supplicant works together with [=TITLE].
+Utilice esta opci¢n s¢lo cuando sepa ex†ctamente como funciona el agente WPA en
+conjunci¢n con el [=TITLE].
 
-Settings needed from config file are mainly used in large company networks. They overwrite settings from the connection profile so
-use with care. Create a new profile with WPA or WPA security enabled to use this setting.
+Las opciones necesarias en el archivo de configuraci¢n se utilizan
+principalmente en redes corportativas grandes. Se imponen a opciones del
+perfil as° que util°celas con cuidado. Cree un nuevo perfil con seguridad
+WPA o WPA2 asctivadas para utilizar esta opci¢n.
 
-Using a  config file is another way to set parameters for connection profiles. If and how this method is implemented in future [=TITLE]
-versions is not defined yet.
+Utilizar un archivo de configuraci¢n es otra forma de establecer los par†metros
+para los perfiles de conexi¢n. A£n est† por decidir si este mÇtodo se implanta
+en versiones futuras del [=TITLE] y c¢mo.
 
-You can activate this option by setting the environment variable XWLAN__TECHNOLOGIE__PREVIEW.
-
+Puede activar esta opci¢n estableciendo la variable de entorno
+XWLAN__TECHNOLOGIE__PREVIEW.
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGESCRIPT]
@@ -499,7 +504,7 @@ You can activate this option by setting the environment variable XWLAN__TECHNOLO
 .
 Esta p†gina del cuaderno de propiedades del [=TITLE]
 gobierna la automatizaci¢n de tareas desde la
-la ventana o herramienta del XCenter del [=TITLE]
+la ventana o m¢dulo del XCenter del [=TITLE]
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDCHB_ENABLESCRIPTS]
 = seleccione esta opci¢n para que el [=TITLE] ejecute
@@ -548,7 +553,7 @@ Se pueden seleccionar las siguientes acciones:
 .. -----------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MB1DBL_NEXTPRFSCAN]
-= esto permite a la herramienta
+= esto permite:
 .ul compact
   - cambiar al siguiente perfil de conexi¢n si hay una conexi¢n activa, o bien
   - activar la [.IDPNL_CONFIGURE_PROFILESCAN b£squeda de conexiones], si a£n no
@@ -597,7 +602,7 @@ determina c¢mo se notifican errores al usuario:
   TPC/IP para el perfil de conexi¢n actual y esta configuraci¢n no
   ha tenido Çxito
 - [=IDT_IDCHB_BEEPRANGE]
-= = seleccione esta opci¢n para que el [=TITLE]
+= seleccione esta opci¢n para que el [=TITLE]
   produzca un pitido de error cuando se sale o entra en el alcance
   de la se§al
 
@@ -608,7 +613,7 @@ determina c¢mo se notifican errores al usuario:
 .res 108
 .
 Esta p†gina del cuaderno de propiedades del [=TITLE]
-determina los s°mbolos que la herramienta muestra:
+determina los iconos que muestra:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDTXT_BITMAPSIZE]
 = determina el tama§o de los iconos de estado
@@ -647,7 +652,7 @@ determina los s°mbolos que la herramienta muestra:
 .res 109
 .
 Esta p†gina del cuaderno de propiedades del [=TITLE]
-determina los iconos de estado que mostrar† la herramienta.
+determina los iconos de estado que mostrar†.
 
 En este di†logo
 .ul
@@ -662,7 +667,7 @@ En este di†logo
 .ul compact
 - tambiÇn se puede cargar un juego de archivos de imagen de estado
   [.IDPNL_CHANGEBITMAPS arrastrando] la carpeta que las contiene hasta
-  la ventana del [=TITLE]
+  el [=TITLE]
 
 .. ----------------------------------------
 .4 [=IDT_IDDLG_PROPERTIES_PAGEINFO]
@@ -758,7 +763,7 @@ determina las siguientes propiedades de la conexi¢n:
   de red inal†mbrica de este sistema la establezca, una vez que se active
   el perfil de conexi¢n.
 .
-  Esta opc¢n se ignora para los dispositivos soportados por el controlador
+  Esta opci¢n se ignora para los dispositivos soportados por el controlador
   GenMac, puesto que los controladores para Windows siempre crean una red
   entre iguales si no existe una.
 - [=IDT_IDCHB_INCLUDEINSCAN]
@@ -959,7 +964,7 @@ TPC/IP:
   inal†mbrica si se configura manualmente.
   Si no se especifica un valor, se utiliza la m†scara de red est†ndar para
   la direcci¢n TCP/IP especificada.
-≠- [=IDT_IDPBS_CONFIGMORETCPIP]
+- [=IDT_IDPBS_CONFIGMORETCPIP]
 = permite la [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP]
 .el
 .. ---------------
@@ -1001,7 +1006,7 @@ para un perfil de conexi¢n:
 - [=IDT_IDTXT_DNS]
 = especifica la direcci¢n TCP/IP del servidor de nombres de dominio
 - [=IDT_IDTXT_MTU]
-= determina el tama§o de es Unidad M†xima de Transmisi¢n (MTU)
+= determina el tama§o de la Unidad M†xima de Transmisi¢n (MTU)
 .. ------------
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDSTR_MTUTYPE_ETHERNETMAX]
@@ -1031,7 +1036,7 @@ o las dos siguientes entradas:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDMEN_HOTSPOT_SCAN]
 = el controlador GenMac soporta la b£squeda de todos los puntos de acceso
-  que se encuentren al alacance de la antena. El [=TITLE] abre un
+  que se encuentren al alcance de la antena. El [=TITLE] abre un
   [.IDPNL_HOTSPOT_SCAN di†logo] que muestra todas las redes inal†mbricas
   p£blicas (y opcionalmente las privadas) que se detecten y permite conectarse
   a cualquier punto de acceso p£blico que se encuentre al alcance. Esta entrada
@@ -1042,12 +1047,12 @@ o las dos siguientes entradas:
   red inal†mbrica p£blica dentro del alcance.
 .
   Si hay m†s de un punto de acceso disponible, no podr† influir en con cu†l se
-  establece la conexi¢n. El punto utilizado depedende del dispositivo de red
+  establece la conexi¢n. El punto utilizado depende del dispositivo de red
   inal†mbrica (bien por intensidad de se§al, o por el canal de radio).
   Esta entrada est† disponible para ambos tipos de controlador.
 
 Para averiguar a quÇ red inal†mbrica est† conectado actualmente con un perfil,
-mueva el puntero del rat¢nsobre el [=TITLE]. Se muestra el *SSID* de la red
+mueva el puntero del rat¢n sobre el [=TITLE]. Se muestra el *SSID* de la red
 inal†mbrica conectada en la tercera l°nea del texto emergente.
 
 Si el [=TITLE] estableciera una conexi¢n con un punto de acceso p£blico, se
@@ -1079,11 +1084,11 @@ El nuevo perfil se activar† una vez creado con Çxito.
 .
 Este di†logo muestra todos los puntos de acceso de redes inal†mbricas p£blicas
 y/o privadas dentro del alcance de la antena y permite conectar a todos los
-puntos de acceso p£blicos (tambiÇn llamados calientes o ÆhotspotsØ) o puntos de
-acceso privado conocidos. Puede existir m†s de un punto de acceso para una red.
+puntos de acceso p£blicos (tambiÇn llamados calientes o ÆhotspotsØ) o de acceso
+privado conocidos. Puede existir m†s de un punto de acceso para una red dada.
 
 Para conectarse, seleccione una red/punto de acceso de la lista y pulse
-*[=IDT_IDPBS_CONNECT]* o haga doble click con el rat¢n sobre una red
+*[=IDT_IDPBS_CONNECT]* o haga una pulsaci¢n doble con el rat¢n sobre una red
 .ul compact
 - p£blica y por tanto de acceso no restringido
 - privada y por tanto de acceso restringido para la que ya exista al menos un
@@ -1129,7 +1134,7 @@ La lista de redes muestra la siguiente informaci¢n en columnas:
   el punto de acceso al que est† conectado el sistema.
 - *[=IDT_IDSTR_ITEM_HIDDEN]*
 = Esta red est† oculta (el SSID no se transmite).
-  Puesto que el sistema nunca se ha conecgtado a este punto de acceso,
+  Puesto que el sistema nunca se ha conectado a este punto de acceso,
   el [=TITLE] no puede mostrar el nombre de red.
 - *(MiRed)*
 = Esta red est† oculta (el SSID no se transmite).
@@ -1155,7 +1160,7 @@ La lista de redes muestra la siguiente informaci¢n en columnas:
 .an IDPNL_HOSTPOT_SELPROFILE
 .res 153
 .
-Este di†logo le permite seleccionar de entre los perfiles de conexi¢n que
+Este di†logo le permite seleccionar entre los perfiles de conexi¢n que
 existan para la red inal†mbrica que se seleccione en el
 [.IDPNL_HOTSPOT_SCAN di†logo de b£squeda].
 
@@ -1172,10 +1177,10 @@ en una carpeta.
 
 Para cargar los archivos de imagen de esta carpeta
 .ul
-- arrastre la carpeta a la ventana del [=TITLE]
+- arrastre la carpeta al [=TITLE]
 ..
 - cargue la carpeta mediante la
-[.IDPNL_PROPERTIES_PAGEDISPLAY2 segunda p†gina ÆS°mbolosØ de propiedades]
+[.IDPNL_PROPERTIES_PAGEDISPLAY2 segunda p†gina ÆEstadoØ de las propiedades]
 
 Ambas acciones abren el [.IDPNL_CHANGEBITMAPS_DIALOG].
 
@@ -1206,14 +1211,14 @@ Se pueden llevar a cabo las siguientes acciones:
 .an IDPNL_EXEOPTIONS
 .in __standalone
 .
-El [=TITLE] est† disponible tanto como herramienta del XCenter como programa
-independiente. Para el programa independiente est†n disponibles a travÇs del
-men£ de contexto *[=IDT_IDMEN_WINDOWCFG]* las siguientes opciones, que no son
-necesarias para la herramienta del XCenter:
+El [=TITLE] est† disponible tanto como m¢dulo del XCenter como en forma de
+programa independiente. El programa independiente tiene en su men£ de contexto
+la entrada *[=IDT_IDMEN_WINDOWCFG]*, a travÇs de la cual est†n disponibles las
+siguientes opciones, que no son necesarias como m¢dulo del XCenter:
 .pl [=PARMLIST_PARMS]
 - [=IDT_IDMEN_STAYONTOP]
 = seleccione esta opci¢n si la ventana del [=TITLE] debe flotar sobre todas las
-  dem†s, de forma que no quede oculta por ninguna otra ventana
+  dem†s, de forma que no quede oculta por ninguna
 - [=IDT_IDMEN_HIDETLENTRY]
 = seleccione esta opci¢n si la entrada del [=TITLE] debe ocultarse de la lista
   de ventanas del sistema
@@ -1254,12 +1259,12 @@ punto de acceso.
 
 Hay que establecer otra distinci¢n entre
 .ul compact
-- redes [.IDPNL_HOTSPOT p£blicas] (y por tanto no aseguradas), cuyos puntos de
+- redes [.IDPNL_HOTSPOT p£blicas] (y por tanto no seguras), cuyos puntos de
   acceso tambiÇn se denominan [.IDPNL_HOTSPOT puntos calientes o ÆhotspotsØ]
 - redes privadas (con [.IDPNL_CONFIGURE_SECURITY seguridad])
 
 Dentro de este programa se utilizan [.IDPNL_PROFILEPROPERTIES perfiles de conexi¢n]
-para establecer conexiones de red inal†mbrica. Pulse en la ventana/herramienta
+para establecer conexiones de red inal†mbrica. Pulse sobre la ventana/el m¢dulo
 [=TITLE] con el segundo bot¢n del rat¢n y seleccione una de las siguientes
 acciones
 .ul compact
@@ -1272,7 +1277,7 @@ acciones
 .ul compact
   - crear o modificar un perfil de conexi¢n seleccionando
     *[=IDT_IDMEN_EDITPROFILE]*
-  - activar un perfil de conexi¢n con el submen£ *[=IDT_IDMEN_SELECTPROFILE]*
+  - activar un perfil de conexi¢n desde el submen£ *[=IDT_IDMEN_SELECTPROFILE]*
   - incluir (opcionalmente) perfiles de conexi¢n ya definidos en la
     [.IDPNL_CONFIGURE_PROFILESCAN]
 .el
@@ -1324,7 +1329,7 @@ sistema.
 Esto es especialmente importante si a§ade un punto de acceso inal†mbrico a su
 propia red y Çsta est† conectada a Internet.
 .at fc=red
-Es un error ampliamente extendido pensafr que un sistema que no contiene datos
+Es un error ampliamente extendido pensar que un sistema que no contiene datos
 importantes no necesita ser protegido. Cualquier sistema que tenga una conexi¢n
 a internet puede ser utilizado para actividades criminales en ella, dejando
 su direcci¢n TCP/IP particular como £nico rastro visible y con Çl a vd. bajo
@@ -1333,7 +1338,7 @@ una tarifa plana de acceso a internet, ello puede acarrearle costes extra si
 alguien utiliza su conexi¢n a internet.
 .at
 
-Adem†s, los clientes (port†tiles) conectados a una res inal†mbrica necesitan
+Adem†s, los clientes (port†tiles) conectados a una red inal†mbrica necesitan
 protecci¢n extra. Dependiendo de si la red es p£blica o no, se recomiendan
 las siguientes acciones:
 
@@ -1360,7 +1365,7 @@ respectivos para eliminar posibles objetivos de ataque.
 _*Conectarse a redes inal†mbricas privadas*_
 
 Al establecer una red inal†mbrica privada, no importa si se utiliza un punto de
-acceso o se trata de una denominda red ad hoc sin punto de acceso, se recomienda
+acceso o se trata de una denominada red ad hoc sin punto de acceso, se recomienda
 encarecidamente utilizar el mejor est†ndar de cifrado que estÇ disponible para
 todas las estaciones que se conecten. Esto es importante, pues
 .ul compact
@@ -1398,8 +1403,8 @@ Un caso de uso com£n para la b£squeda de perfiles de conexi¢n es crear al menos
 dos de ellos, por ejemplo uno para la red inal†mbrica del trabajo y la de casa.
 Cuando el [=TITLE] se configura para buscar los perfiles de conexi¢n al
 iniciarse, siempre establecer† autom†ticamente, posiblemente tras unos segundos,
-con una de las redes privadas en cuesti¢n, una vez que el sistema se inicia
-dentro del alcance de una de Çstas.
+conexi¢n con una de las redes privadas en cuesti¢n, toda vez que el sistema se
+inicie dentro del alcance de una de Çstas.
 
 .. ----------------------------------------
 .3 Archivos por lotes en eventos de (des)conexi¢n
@@ -1407,8 +1412,8 @@ dentro del alcance de una de Çstas.
 .an IDPNL_CONFIGURE_SCRIPT
 .
 El [=TITLE] puede ejecutar archivos de proceso por lotes (archivos CMD
-sencillos o en REXX) al (des)conectarse a/de la red inal†mbrica para
-procesar los programas o mandatos que el usuario quiera o necesite.
+simples o en REXX) al (des)conectarse para procesar los mandatos de
+usuario que defina para su red inal†mbrica.
 
 Este archivo por lotes se ejecuta
 .ul compact
@@ -1419,7 +1424,7 @@ Este archivo por lotes se ejecuta
 .su H50
 
 .. ----------------------------------------
-.4 Nombres para el archivo por lotes y de registro
+.4 Nombres de los archivos por lotes y de registro
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_FILES
 .
@@ -1430,8 +1435,8 @@ El [=TITLE] utiliza los siguientes archivos cuando existen en la
 = un archivo [.IDPNL_CONFIGURE_SCRIPT_CMD CMD] o
   [.IDPNL_CONFIGURE_SCRIPT_REXX REXX]
 - xwlan.in
-= archivo de texto conteniendo datos para
-  [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT redirecci¢n de entrada por teclado]
+= archivo de texto con datos para
+  [.IDPNL_CONFIGURE_SCRIPT_REDIRINPUT emular la entrada por teclado mediante redirecci¢n]
 
 El [=TITLE] escribe los siguientes archivos en la
 [.IDPNL_PROPERTIES_PAGESCRIPT v°a de acceso del archivo por lotes]:
@@ -1486,7 +1491,7 @@ puedan emprender las acciones apropiadas dentro del programa:
 - [.FN_VAR_SCRIPTDIR WLan.__SCRIPTDIR]
 
 .. ----------------------------------------
-.4 ejecutar el archivo por lotes as°ncronamente
+.4 Ejecutar el archivo por lotes as°ncronamente
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_ASYNC
 .
@@ -1499,12 +1504,12 @@ tanto bloquea el [=TITLE] demasiado tiempo, se puede deseleccionar la opci¢n
 *[=IDT_IDCHB_WAITFORSCRIPTS]* en la p†gina de propiedades
 [.IDPNL_PROPERTIES_PAGESCRIPT].
 
-En estos casos el procesamiento de un evento ya no bloquea el [=TITLE].
-S¢lo puede ejecutarse un archivo por lotes cada vez en todos los casos. Para
-ello, cada invocaci¢n del archivo, iniciada en un hilo separado, espera a que
-termine el archivo por lotes que estÇ en ejecuci¢n actualmente.
+En estos casos procesar un evento ya no bloquea el [=TITLE]. S¢lo puede
+ejecutarse un archivo por lotes cada vez en todos los casos. Para ello, cada
+invocaci¢n del archivo, iniciada en un hilo separado, espera a que termine el
+archivo por lotes que estÇ en ejecuci¢n actualmente.
 
-Puede presentarse un problema si a base de repetida interacci¢n con el usuario
+Puede presentarse un problema si a base de interacci¢n repetida con el usuario
 el archivo por lotes es llamdo m†s de una vez y estas instancias esperan juntas
 a que termine la ejecuci¢n actual del archivo por lotes. En tal caso, no se
 puede garantizar el orden de las llamadas.
@@ -1513,11 +1518,11 @@ Para evitar este problema:
 .ul compact
 - haga que el [=TITLE] vuelva a llamar al archivo por lotes s°ncronamente
 - coloque los mandatos m†s largos en un archivo por lotes separado que se
-  llame que se inicie mediante el mandato [inf:cmdref START] desde el archivo
-  por lotes del [=TITLE].
+  inicie mediante el mandato [inf:cmdref START] desde el archivo por lotes del
+  [=TITLE].
 
 .. ----------------------------------------
-.4 Utilizar redirecci¢n de entrada por teclado
+.4 Emular entrada de teclado mediante redirecci¢n
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SCRIPT_REDIRINPUT
 .
@@ -1525,14 +1530,13 @@ En caso de que cualquier mandato ejecutado desde el archivo por lotes necesite
 entrada por teclado, puede utilizar el contenido del archivo
 [.IDPNL_CONFIGURE_SCRIPT_FILES xwlan.in] en el
 [.IDPNL_PROPERTIES_PAGESCRIPT directorio del archivo por lotes]
-en vez de la entrada por teclado. De otro modo, el archivo por lotes
-puede bloquearse y no terminar si ejecuta mandatos que esperan
-entrada por el teclado.
+en su lugar. De otro modo, el archivo por lotes puede bloquearse y no terminar
+si ejecuta mandatos que quedan a la espera de entrada por el teclado.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- esto s¢lo funcionar† para mandatos *que no vac°en el b£fer de teclado*
+- Esto s¢lo funcionar† para mandatos *que no vac°en el b£fer de teclado*
   antes de aceptar entrada por el teclado. No se pueden utilizar mandatos
   que vac°en el b£fer de teclado en el archivo por lotes xwlan.cmd.
 .at
@@ -1543,28 +1547,28 @@ entrada por el teclado.
 .an IDPNL_CONFIGURE_SCRIPT_WORKINGDIR
 .
 Cuando el [=TITLE] ejecuta un archivo por lotes,
-el directorio actual es el directorio ra°z de la unidad de arranque del
+su directorio actual es el directorio ra°z de la unidad de arranque del
 sistema operativo.
 
 .at fc=red
 [=NOTE]
 .ul compact
-- el archivo por lotes no puede cambiar el directorio actual o al menos
-  restablecerlo al directorio anterior antes de que finalice el archivo por
+- El archivo por lotes no puede cambiar el directorio actual o al menos
+  restablecerlo al directorio anterior antes de que finalice su archivo por
   lotes; de lo contrario se cambia el directorio de trabajo para el
-  Escfritorio (el *Workplace Shell*) al completo, lo que puede derivar en
+  Escritorio (el *Workplace Shell*) al completo, lo que puede llevar a
   resultados impredecibles.
-- para restablecer el directorio actual se pueden utilizar los siguientes
-  mÇtodos
+- Para restablecer el directorio actual se pueden utilizar los siguientes
+  mÇtodos:
 .ul
-  - en un [.IDPNL_APPENDIXSCRIPT_CMD archivo por lotes CMD]
+  - En un [.IDPNL_APPENDIXSCRIPT_CMD archivo por lotes CMD]
 .ul compact
     - al principio, ejecute el mandato [inf:cmdref SETLOCAL] y
-    - al final, ejecute el mandato  [inf:cmdref ENDLOCAL]
+    - al final, ejecute el mandato [inf:cmdref ENDLOCAL]
 .el
 .
-    Tenga en cuenta, sin embargo, que estos mandatos no pueden anidarse.
-  - en un [.IDPNL_APPENDIXSCRIPT_REXX programa REXX]
+    Tenga en cuenta, sin embargo, que no se puede anidar estos mandatos.
+  - En un [.IDPNL_APPENDIXSCRIPT_REXX programa REXX]
 .ul compact
     - al principio, invoque la funci¢n [inf:rexx SETLOCAL] y
     - al final, invoque la funci¢n [inf:rex ENDLOCAL]
@@ -1595,7 +1599,7 @@ variable de archivo por lotes CMD: WLAN__PROFILENAME
 .
 variable para programas REXX: WLan.__PROFILENAME
 
-Esta variable espefica el nombre del perfil
+Esta variable especifica el nombre del perfil
 tal como se ha introducido en la p†gina
 [.IDPNL_PROFILEPROPERTIES_PAGECONNECTION] de las
 propiedades del perfil.
@@ -1672,8 +1676,6 @@ para la interfaz del dispositivo de red inal†mbrica.
 variable de archivo por lotes CMD: WLAN__DRIVERNAME
 .
 variable para programas REXX: WLan.__DRIVERNAME
-.
-variable de archivo por lotes: DRIVERNAME
 
 Esta variable especifica el nombre del controlador de su
 dispositivo de red inal†mbrica, como p.e.: *PRISMC$*
@@ -1723,34 +1725,34 @@ autom†ticamente la m†s r†pida.
 .su 1 H50
 
 .. ----------------------------------------
-.4 sample network scenario
+.4 Ejemplo de conexi¢n a red
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_SCENARIO
 .
 Tomemos una configuraci¢n de red muy frecuente, consistente en
 .ul compact
-- un enrutador (A)DSL, que tambiÇn sirve como punto de acceso de red inal†mbrica
+- Un enrutador (A)DSL, que tambiÇn sirve como punto de acceso de red inal†mbrica
   y servidor DHCP
-- un port†til con un dispositivo de red inal†mbrica instalado y funcional
+- Un ordenador port†til con un dispositivo de red inal†mbrica instalado y funcional
 
 Notas:
 .ul compact
 - El ejemplo tambiÇn servir°a sin servidor DHCP si se utilizaran direcciones
-  TCP/IP est†ticas en su lugar.
+  TCP/IP est†ticas.
 - En vez de un enrutador DSL, o adem†s de Çste, puede haber uno o m†s PCs de
-  escritorio en el escenario.  TambiÇn, en tal caso, al problema ser† que
+  sobremesa en el escenario. TambiÇn, en tal caso, el problema ser† que
   _cualquiera_ de los otros componentes de la red (sea un enrutador o cualquier
   otro PC) deber°a estar accesible por cable o conexi¢n inal†mbrica en
   todo momento.
 
 En nuestro escenario de ejemplo la configuraci¢n TCP/IP ser°a:
 
-_*enrutador/punto de acceso/servidor DHCP*_
+_*Enrutador/punto de acceso/servidor DHCP*_
 .fo off
 lan0 192.168.1.1/255.255.255.0
 .fo on
 
-_*port†til*_
+_*Port†til*_
 .fo off
 cable lan0 192.168.1.2/255.255.255.0
 radio lan1 192.168.1.3/255.255.255.0
@@ -1759,16 +1761,16 @@ ruta por omisi¢n a 192.168.1.1/255.255.255.0
 
 [=NOTE]
 .ul
-- en el port†til las interfaces TCP/IP inal†mbrica y por cable est†n
+- En el port†til las interfaces TCP/IP inal†mbrica y por cable est†n
   configuradas para la misma subred TCP/IP (192.168.1.1), pues establecen su
   configuraci¢n desde el mismo servidor DHCP. êste tendr°a que ser tambiÇn el
   caso si estas interfaces se configurasen con direcciones TCP/IP, puesto
   que se pretende que ambas puedan acceder a todos los dem†s componentes de
   la subred TCP/IP (en este caso: el enrutador).
-- aunque el cliente DHCP de OS/2 y eComStation se restringe a una sola
-  interfaz LAN configurada, a£n es posible configrar una segunda interfaz por
-  DHCP. Esto puede hacerse deteniedo primero dhcpcd.exe (dhcpmon /t o matar el
-  proceso) antes de ejecutar *dhcpstrt* para soliciar otra cesi¢n DHCP.
+- Aunque el cliente DHCP de OS/2 y eComStation se restringe a una sola
+  interfaz LAN configurada, a£n es posible configurar una segunda interfaz por
+  DHCP. Esto puede hacerse deteniendo primero dhcpcd.exe (dhcpmon /t o matar el
+  proceso) antes de ejecutar *dhcpstrt* para solicitar otra cesi¢n DHCP.
 .
   êsta es exactamente la acci¢n que lleva a cabo el [=TITLE].
 
@@ -1819,7 +1821,7 @@ TambiÇn se hace esto al [.IDPNL_CONFIGURE_HYBRID_SOLUTION] a petici¢n del
 usuario.
 
 .. ----------------------------------------
-.4 alternar entre interfaces TCP/IP
+.4 Alternar entre interfaces TCP/IP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_HYBRID_SOLUTION
 .
@@ -1848,27 +1850,27 @@ instrucciones en:
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_SWITCH
 .
-Para poder alternar entre conexi¢n inal†mbrica y por clable a una misma red,
+Para poder alternar entre conexi¢n inal†mbrica y por cable a una misma red,
 siga los siguientes pasos de configuraci¢n:
 .ul
-- dentro del *programa de configuraci¢n TCP/IP*
+- Dentro del *programa de configuraci¢n TCP/IP*
 .ul compact
-  - configure la interfaz TCP/IP de la tarjeta de red con la interfaz por cable
-  - _no_ configure la interfaz TCP/IP para el dispositivo de red inal†mbrica
+  - Configure la interfaz TCP/IP de la tarjeta de red con la interfaz por cable.
+  - _No_ configure la interfaz TCP/IP para el dispositivo de red inal†mbrica.
 ..
-- cree un perfil de conexi¢n para la red inal†mbrica
-  (vea [.IDPNL_CONFIG_CONFIGURE] para m†s detalles)
+- Cree un perfil de conexi¢n para la red inal†mbrica
+  (consulte [.IDPNL_CONFIG_CONFIGURE] para m†s detalles)
 .ul compact
-  - en el cuaderno de propiedades [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
+  - En el cuaderno de propiedades [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]
     seleccione para este perfil de conexi¢n bien:
     - *[=IDT_IDSTR_CONFIGTYPE_DHCP]* o
     - *[=IDT_IDSTR_CONFIGTYPE_MANUALLY]*
     para la interfaz TCP/IP del dispositivo de red inal†mbrica. Si elige
     configurarlo manualmente, no olvide configurar la direcci¢n TPC/IP del
     componente enrutador de su red que proporcione acceso a internet como
-    direcci¢n de la puerta de enlace por omisi¢n
+    direcci¢n de puerta de enlace por omisi¢n.
 ..
-- en la p†gina [.IDPNL_PROPERTIES_PAGETCPIP] del cuaderno de propiedades,
+- En la p†gina [.IDPNL_PROPERTIES_PAGETCPIP] del cuaderno de propiedades,
   seleccione la opci¢n *[=IDT_IDCHB_EXECSETUP]*, que ejecuta parte de la
   *configuraci¢n TCP/IP de la red local* (setup.cmd) cuando se desconecta
   el sistema de una red inal†mbrica. Esto restablecer† la configuraci¢n de sus
@@ -1894,34 +1896,35 @@ cambio a la interfaz inal†mbrica.
 
 [=NOTE]
 .ul
-- para asegurarse de que el [=TITLE] no configura la interfaz de red
+- Para asegurarse de que el [=TITLE] no configura la interfaz de red
   inal†mbrica accidentalmente, y con ello posiblemente interrumpir
   transferencias de datos que estÇn en marcha (p.e. descargas por FTP, etc.),
   puede querer desactivar la antena de radio desmarcando
-  *[=IDT_IDMEN_ENABLERADIO]* en el men£ de contexto de la herramienta del
+  *[=IDT_IDMEN_ENABLERADIO]* en el men£ de contexto del m¢dulo del
   XCenter o ventana del [=TITLE].
 .
   TambiÇn puede configurar el programa para que apague la antena de radio al
   iniciarse: en la p†gina [.IDPNL_PROPERTIES_PAGERADIO] del cuaderno de
   propiedades, seleccione la opci¢n *[=IDT_IDRBT_RADIOOFF]*.
 ..
-- para evitar que el [=TITLE] le pregunte cada vez si cambiar al dispositivo
+- Para evitar que el [=TITLE] le pregunte cada vez si cambiar al dispositivo
   de red inal†mbrica, en la p†gina [.IDPNL_PROPERTIES_PAGETCPIP] del cuaderno
-  de propiedades establezca la opci¢n *[=IDT_IDTXT_CONFLRESOLVE]* en
-  *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
+  de propiedades establezca en *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* la opci¢n
+  *[=IDT_IDTXT_CONFLRESOLVE]*.
 
 _*Cambiar a conexi¢n por cable*_
 
-Para volver a cambiar a conexi¢n por cable, desde el men£ de contexto de la
-herramienta del XCenter o la ventana del [=TITLE], bien:
+Para volver a cambiar a conexi¢n por cable, desde el men£ de contexto del
+[=TITLE], bien:
 .ul compact
 - seleccione *[=IDT_IDMEN_ENABLERADIO]* para activar la antena de radio, o
 - seleccione *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_UNCONFIG]*
 
-Si despuÇs quiere volver a cambiar a la conexi¢n inal†mbrica, seleccione:
+Si despuÇs quiere volver a cambiar a la conexi¢n inal†mbrica, en el mismo
+men£:
 .ul compact
 - desmarque *[=IDT_IDMEN_ENABLERADIO]* para desactivar la antena, y
-- *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
+- seleccione *[=IDT_IDMEN_IPCFG]* - *[=IDT_IDMEN_IPCFG_CONFIG]*
 
 Para facilitar este paso, en la p†gina [.IDPNL_PROPERTIES_PAGEMOUSE] del
 cuaderno de propiedades establezca la opci¢n *[=IDT_IDTXT_MB1DBLCLICK]*
@@ -1930,8 +1933,8 @@ a uno de los siguientes valores:
 - *[=IDT_IDSTR_MB1DBL_ENABLERADIO]*
 - *[=IDT_IDSTR_MB1DBL_DISABLETCPIP]*
 
-DespuÇs de esto un simple doble clic sobre el [=TITLE] alternar† entre la
-conexi¢n por cable y la inal†mbrica.
+DespuÇs de esto podr† alternar entre la conexi¢n por cable y la inal†mbrica
+con una simple pulsaci¢n doble del rat¢n sobre el [=TITLE].
 
 [=NOTE]
 .ul compact
@@ -1946,7 +1949,7 @@ conexi¢n por cable y la inal†mbrica.
 .
 El [=TITLE] configura el cliente DHCP cuando
 .ol compact
-- se activa configuraar el cliente DHCP en las
+- se activa configurar el cliente DHCP en las
   [.IDPNL_PROPERTIES_PAGETCPIP2 propiedades] del programa y
 - se han seleccionado las opciones correspondientes en el
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP perfil de conexi¢n]
@@ -1996,12 +1999,12 @@ devuelta al cliente, bien es solicitada o no aparece en absoluto en
 el archivo de configuraci¢n.
 
 .. ----------------------------------------
-.4 escribir el archivo de configuraci¢n del cliente DHCP
+.4 Escribir el archivo de configuraci¢n del cliente DHCP
 .. ----------------------------------------
 .an IDPNL_CONFIGURE_DHCP_WRITE
 .
 Antes de cada solicitud de una cesi¢n DHCP, el [=TITLE] reinicia
-dhcpd, o ÆDHCP Client DeamonØ.
+dhcpd, o ÆDHCP Client DaemonØ (cliente de DHCP en segundo plano).
 
 Antes de eso, y si la configuraci¢n del cliente DHCP est† activada
 en las propiedades del [=TITLE], se comprueba el archivo de configuraci¢n
@@ -2020,9 +2023,9 @@ extendido. Entonces se archiva una copia de respaldo con el nombre
 .at fc=red
 [=NOTE]
 .ul compact
-- si no se activa configurar el cliente DHCP,
+- Si no se activa configurar el cliente DHCP,
   se utiliza con el archivo de configuraci¢n que ya exista.
-- la copia de seguridad no se restaura autom†ticamente si
+- La copia de seguridad no se restaura autom†ticamente si
   configurar el cliente estaba activo en el [=TITLE] y se
   desactiva.
 .at
@@ -2036,7 +2039,7 @@ extendido. Entonces se archiva una copia de respaldo con el nombre
 ...ul
 
 .. ################
-.include history.eng
+.include history.esp
 .. ################
 
 .. ################
@@ -2048,24 +2051,26 @@ extendido. Entonces se archiva una copia de respaldo con el nombre
 .. ################
 
 .. ----------------------------------------
-.3 Version 3.14
+.3 Versi¢n 3.14
 .. ----------------------------------------
 .an IDPNL_REVISION_314
 .
-_*New:*_
+_*Nuevo:*_
 .ul
-- Added Exceptq support
-- Added Spanish translation, thanks Alfredo
-- Safer strcpy in many places
-- New wpa__supplicant included with fix for KRACK
-- Setting for wpa__supplicant window size
-- Experimental feature - using wpa__supplicant.conf file
+- A§adido doporte para Exceptq
+- A§adida traducci¢n al espa§ol, gracias a Alfredo Fdez. D°az
+- Copia de cadenas ÆstrcpyØ m†s segura en muchos sitios
+- Incluido nuevo agente WPA con soluci¢n para KRACK
+- Opciones para el tama§o de la ventana del agente WPA
+- Funci¢n experimental - usar archivo wpa__supplicant.conf
 
-_*Changed:*_
+_*Cambios:*_
 .ul
-- PmPrintf logging via standard pmprintf.dll instead own printf.c code. Check for dll at runtime and load functions dynamically if available.
+- Registro de PmPrintf a travÇs de pmprintf.dll est†ndar en vez de c¢digo
+  printf.c propio. Busca la dll al ejecutarse y carga las funciones
+  din†micamente si est† disponible.
 
-_*Fixed:*_
+_*Solucionado:*_
 .ul
 - Ticket ##47, ##49, ##50
 - Ticket ##
@@ -2080,7 +2085,7 @@ _*Nuevo:*_
 
 _*Solucionado:*_
 .ul
-- Ticket ##46, ##37, ##34
+- Tickets ##46, ##37, ##34
 - Ticket ##31
 
 .. ----------------------------------------
@@ -2091,26 +2096,26 @@ _*Solucionado:*_
 _*Nuevo:*_
 .ul
 - Ahora se utiliza el cliente dhcp 'Internet Systems Consortium DHCP Distribution Version 3.1-ESV-R3'
-  en vez del proceso de fondo de DHCP de OS/2 (yum install dhclient)
+  en vez del proceso de DHCP en segundo plano de OS/2 (yum install dhclient)
 - Probado con el agente WPA v2.0 y v2.2 (wpa__supplicant v2.2 (eCS-v1) incluido)
 - Comprobaci¢n de la versi¢n instalada de dhclient.exe y wpa__supplicant.exe. TambiÇn
   se muestran en las p†ginas correspondientes del di†logo de opciones
 - Se puede suprimir el pitido al establecer conexi¢n o problemas de DHCP ([.IDT_IDCHB_DHCLIENTBEEP Alertas audibles de DHCLIENT])
-- puede seleccionarse que dhclient.exe pueda escribir a un archivo de registro
+- Puede seleccionarse que dhclient.exe pueda escribir a un archivo de registro
   en vez de s¢lo a su ventana VIO ([.IDPNL_PROPERTIES_PAGETCPIP2])
 - Desbloqueo de archivos durante la instalaci¢n (se incluye un unlock.exe corregido)
 - A§adidos readme.txt y archivo por lotes ifc2.cmd
 - La v°a de acceso a wpa__supplicant ahora se muestra en el cuaderno de propiedades (##23)
 - Opci¢n para establecer manualmente el n£mero de interfaz lan para dhclient
   (fallo de Genmac cuando est†n instalados fxwrap.sys y switch.os2)
-- 'reasociar wpa__supplicant' tras desconexi¢n (funci¢n experimental)
+- 'Reasociar wpa__supplicant' tras desconexi¢n (funci¢n experimental)
 
 _*Solucionado:*_
 .ul
 - Lista de conexiones vac°a por haber demasiadas disponibles
 - Suprimir rutas y a§adir otras despuÇs al alternar entre conexiones WLAN y LAN
   funciona de forma fiable y es independiente de sincronizaci¢n con el proceso
-  dhcp de fondo
+  dhcp en segundo plano
 - Bloqueo espor†dico al suprimir rutas
 - Bloqueo con datos de perfil ilegibles (al nombre del perfil da§ado se a§adir† Æda§adoØ)
 - DHCP ahora funciona con m†s de un servidor DHCP (gracias a dhclient de ISC)
@@ -2128,25 +2133,25 @@ _*Solucionado:*_
 .
 _*Nuevo:*_
 .ul
-- modificado el c¢digo para no comprobar conflictos de rangos de direcciones
+- Modificado el c¢digo para no comprobar conflictos de rangos de direcciones
   TCP/IP mientras la interfaz del dispositivo inal†mbrico tiene una direcci¢n
   de enlace local (LLA, 169.254/16)
-- a§adido [.IDPNL_MOUSEACTIONS acciones del rat¢n] para abrir el cuaderno de
-  propiedades, lo b£squeda o el di†logo de perfiles.
-- a§adido [.IDPNL_PROPERTIES_PAGEMOUSE propiedades del rat¢n], que determina
-  las acciones del rat¢n para los clics dobles con las teclas modificadoras
-  May£sculas, Control o Alt pulsadas
-- a§adidas nuevas propiedades [.IDPNL_PROPERTIES_PAGETCPIP2 global] y
+- A§adido [.IDPNL_MOUSEACTIONS acciones del rat¢n] para abrir el cuaderno de
+  propiedades, la b£squeda o el di†logo de perfiles.
+- A§adido [.IDPNL_PROPERTIES_PAGEMOUSE propiedades del rat¢n], que determina
+  las acciones del rat¢n para la doble pulsaci¢n con las teclas modificadoras
+  May£sculas, Control o Alt pulsadas tambiÇn
+- A§adidas nuevas propiedades [.IDPNL_PROPERTIES_PAGETCPIP2 global] y
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP perfil] para la configuraci¢n del
   [.IDPNL_CONFIGURE_DHCP cliente DHCP]
-- solucionado error en el m¢dulo GenMac que imped°a utilizar cifrado WPA con
+- Solucionado error en el m¢dulo GenMac que imped°a utilizar cifrado WPA con
   algunos controladores
-- a§adida nueva p†gina [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] para el perfil
+- A§adida nueva p†gina [.IDPNL_PROFILEPROPERTIES_PAGEAUTOSTART] para el perfil
   de conexi¢n
-- solucionado fallo que hac°a tardar mucho al a§adir el nombre del enrutador
-  a achivos hosts largos
+- Solucionado fallo que hac°a tardar mucho al a§adir el nombre del enrutador
+  a archivos ÆhostsØ largos
 
-_*Ayuda en L°nea:*_
+_*Ayuda en l°nea:*_
 .ul compact
 - [.IDPNL_PROPERTIES_PAGEMOUSE]: a§adida informaci¢n sobre nuevas propiedades
   y acciones del rat¢n
@@ -2164,67 +2169,67 @@ _*Ayuda en L°nea:*_
 .. ----------------------------------------
 .an IDPNL_REVISION_310
 .
-_*New:*_
+_*Nuevo:*_
 .ul
-- a§adido c¢digo para establecer una direcci¢n de conexi¢n local (169.254/16)
-  para la interfaz TCP/IP del dispositivo de red inal†mbrica al desconectarse
-  de una conexi¢n inal†mbrica. Esto evita problemas cuando se utiliza el
-  protocolo *NetBIOS sobre TCP/IP*. Esta caracter°stica puede desactivarse en
-  la p†gina de propiedades [.IDPNL_PROPERTIES_PAGETCPIP].
-- a§adido nuevas [.IDPNL_MOUSEACTIONS], pulsar una o m†s teclas modificadoras
-  mientras se hace doble clic con el primer bot¢n del rat¢n abre ciertos
+- A§adido c¢digo para establecer una direcci¢n de conexi¢n local (169.254/16)
+  para la interfaz TCP/IP del dispositivo de red inal†mbrica al desconectarse.
+  Esto evita problemas cuando se utiliza el protocolo *NetBIOS sobre TCP/IP*.
+  Esta caracter°stica puede desactivarse en la p†gina de propiedades
+  [.IDPNL_PROPERTIES_PAGETCPIP].
+- A§adidas nuevas [.IDPNL_MOUSEACTIONS]; pulsar una o m†s teclas modificadoras
+  mientras se hace una doble pulsaci¢n con el primer bot¢n del rat¢n abre ciertos
   di†logos o lleva a cabo determinadas acciones.
-- a§adida nueva p†gina de propiedades [.IDPNL_PROPERTIES_PAGEWPASUPP] y el
+- A§adida nueva p†gina de propiedades [.IDPNL_PROPERTIES_PAGEWPASUPP] y el
   correspondiente submen£ *[=IDT_IDMEN_WPASUPP]*, permitiendo hacer
   visible el agente WPA y determinar su nivel de salida para depuraci¢n.
-- Se aumenta la prioridad del Agente WPA hasta "Servidor de Primer Plano" para
-  que el intercambio de claves WPA funcione en la mayor°a de los casos incluso
+- Se aumenta la prioridad del Agente WPA a ÆServidor de Primer PlanoØ para que
+  el intercambio de claves WPA funcione en la mayor°a de los casos incluso
   cuando hay activas aplicaciones intensivas de CPU.
   El elemento *[=IDT_IDMEN_WPASUPP_RECFG]* del men£ *[=IDT_IDMEN_WPASUPP]*
-  permite al agente WPA reconecta en caso de que el intercambio de claves siga
+  permite al agente WPA reconectar en caso de que el intercambio de claves siga
   fallando.
-- a§adida entrada *[=IDT_IDMEN_IPCFG_PING]* al men£ *[=IDT_IDMEN_IPCFG]*
-- a§adidas [.IDPNL_PROPERTIES_PAGETCPIP Propiedades de TCP/IP]
+- A§adida entrada *[=IDT_IDMEN_IPCFG_PING]* al men£ *[=IDT_IDMEN_IPCFG]*.
+- A§adidas [.IDPNL_PROPERTIES_PAGETCPIP Propiedades de TCP/IP]
   *[=IDT_IDCHB_GATEWAYNAME]* y *[=IDT_IDTXT_GATEWAYNAME]* para permitir la
   adici¢n del enturador LAN inal†mbrico al archivo %ETC%\hosts de forma que
   siempre se pueda acceder a Çl con el mismo nombre.
-- di†logo [.IDPNL_PROFILE] renombrado y rehecho, ahora se puede seleccionar
+- Di†logo [.IDPNL_PROFILE] renombrado y rehecho, ahora se puede seleccionar
   un perfil de conexi¢n desde Çl.
-- [.IDPNL_HOTSPOT_SCAN di†logo de b£squeda] extendido para poder cerrarlo
-  pulsando la tecla Escape
+- [.IDPNL_HOTSPOT_SCAN Di†logo de b£squeda] extendido para poder cerrarlo
+  pulsando la tecla Escape.
 
 _*Solucionado:*_
 .ul
-- error del M¢dulo de Interfaz con el Controlador GenMac, a veces devolv°a un
-  inidicador de intensidad de se§asl mayor del 100%
-- error del agente WPA que podr°a retrasar la conexi¢n con un punto de acceso
-  al utilizar determinados controladores GenMac
-- error que imped°a conectarse a un punto de acceso con el controlador GenPrism
-  al no utilizar cifrado
-- ahora se detiene el proceso de fondo del cliente DHCP cuando se desconecta la
-  antena de radio si se configuraba mediante DHCP la interfaz TCP/IP del
-  dispositivo inal†mbrico. Esto permite [.IDPNL_CONFIGURE_SWITCH]
+- Error del M¢dulo de Interfaz con el Controlador GenMac, a veces devolv°a un
+  indicador de intensidad de se§al mayor del 100%.
+- Error del agente WPA que podr°a retrasar la conexi¢n con un punto de acceso
+  al utilizar determinados controladores GenMac.
+- Error que imped°a conectarse a un punto de acceso con el controlador GenPrism
+  al no utilizar cifrado.
+- Ahora se detiene el proceso en segundo plano del cliente DHCP cuando se
+  desconecta la antena de radio si se configuraba mediante DHCP la interfaz
+  TCP/IP del dispositivo inal†mbrico. Esto permite [.IDPNL_CONFIGURE_SWITCH]
   adecuadamente.
-- las [.IDPNL_PROFILEPROPERTIES_PAGESECURITY claves WEP] introducidas en
-  formato hexadecimal ahora tambiÇn pueden empezar con *0X* (x may£scula)
-- el [=TITLE] ya no abortar† si la propiedad [=IDT_IDTXT_WPAPSK] especificada
+- Las [.IDPNL_PROFILEPROPERTIES_PAGESECURITY claves WEP] introducidas en
+  formato hexadecimal ahora tambiÇn pueden empezar con *0X* (x may£scula).
+- El [=TITLE] ya no abortar† si la propiedad [=IDT_IDTXT_WPAPSK] especificada
   para *[=IDT_IDSTR_WEPMODE_WPA_PSK]* o *[=IDT_IDSTR_WEPMODE_WPA2_PSK]* en la
   p†gina [.IDPNL_PROFILEPROPERTIES_PAGESECURITY] tiene m†s de 43 caracteres
-  (el m†ximo permitido es de 63)
-- manejo de DHCP rehecho, impidiendo que se realicen las solicitudes DHCP dos
-  veces
-- error que imped°a conectarse a un punto de acceso con el controlador GenPrism
-  al no utilizar cifrado bajo determinadas circunstancias
+  (el m†ximo permitido es de 63).
+- Manejo de DHCP rehecho, impidiendo que se realicen las solicitudes DHCP dos
+  veces.
+- Error que imped°a conectarse a un punto de acceso con el controlador GenPrism
+  al no utilizar cifrado bajo determinadas circunstancias.
 
-_*Ayuda en L°nea:*_
+_*Ayuda en l°nea:*_
 .ul compact
 - [.IDPNL_MOUSEACTIONS]: a§adida informaci¢n sobre las nuevas acciones del
-  rat¢n
+  rat¢n.
 - [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre las nuevas
-  propiedades *[=IDT_IDCHB_GATEWAYNAME]* y *[=IDT_IDTXT_GATEWAYNAME]*
-- [.IDPNL_PROPERTIES_PAGEWPASUPP]: a§adida nueva p†gina de propiedades
+  propiedades *[=IDT_IDCHB_GATEWAYNAME]* y *[=IDT_IDTXT_GATEWAYNAME]*.
+- [.IDPNL_PROPERTIES_PAGEWPASUPP]: a§adida nueva p†gina de propiedades.
 - [.IDPNL_PROFILE]: panel rehecho, y a§adida informaci¢n sobre el nuevo
-  bot¢n *[=IDT_IDPBS_SELECTPROFILE]*
+  bot¢n *[=IDT_IDPBS_SELECTPROFILE]*.
 
 .. ----------------------------------------
 .3 Versi¢n 3.00
@@ -2233,58 +2238,57 @@ _*Ayuda en L°nea:*_
 .
 _*Nuevo:*_
 .ul
-- ahora se soporta cifrado WPA y WPA2 con los dispositivos inal†mbricos
-  compatibles con [.IDPNL_PREREQUISITES GenMac]
-- ahora se desconfigura la interfaz TCP/IP del dispositivo inal†mbrico al
-  inicio si al inicio se desactiva la antena de radio y se congura la interfaz
-  TCP/IP en ese momento
-- cuando la interfaz TCP/IP del dispositivo de red inal†mbrico se determina
+- Ahora se soporta cifrado WPA y WPA2 con los dispositivos inal†mbricos
+  compatibles con [.IDPNL_PREREQUISITES GenMac].
+- Ahora se desconfigura la interfaz TCP/IP del dispositivo inal†mbrico al
+  inicio si se desactiva la antena de radio al inicio y se configura la interfaz
+  TCP/IP en ese momento.
+- Cuando la interfaz TCP/IP del dispositivo de red inal†mbrico se determina
   [.IDPNL_PROFILEPROPERTIES_PAGETCPIP manualmente], desde el di†logo de
   [.IDPNL_PROFILEPROPERTIES_CONFIGMORETCPIP m†s opciones TCP/IP] se puede
-  configurar el tama§o MTU, especialmente para conexiones DSL
-- a§adida nueva [.IDPNL_PROPERTIES_PAGETCPIP propiedad TCP/IP]
-  *[=IDT_IDCHB_TRIGGERWAN]*
-- a§adido nuevo valor *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* a la
+  configurar el tama§o MTU, especialmente para conexiones DSL.
+- A§adida nueva [.IDPNL_PROPERTIES_PAGETCPIP propiedad TCP/IP]
+  *[=IDT_IDCHB_TRIGGERWAN]*.
+- A§adido nuevo valor *[=IDT_IDSTR_CONFLRESOLVE_AUTO]* a la
   [.IDPNL_PROPERTIES_PAGETCPIP propiedad TCP/IP] *[=IDT_IDTXT_CONFLRESOLVE]*.
-  Necesario para [.IDPNL_CONFIGURE_SWITCH]
+  Necesario para [.IDPNL_CONFIGURE_SWITCH].
 
 _*Solucionado:*_
 .ul
-- ahora se restablece correctamente la interfaz TCP/IP del dispositivo de red
-  inal†mbrica para configuraciones est†ticas al reactivar la antena de radio
-- [.IDPNL_CONFIGURE_SCRIPT Ejecutar archivo de proceso] ahora se realiza
-  cuando la interfaz TCP/IP queda disponible
-- se ha corregido el esquema original de c†lculo de la intensidad de se§al
+- Ahora se restablece correctamente la interfaz TCP/IP del dispositivo de red
+  inal†mbrica para configuraciones est†ticas al reactivar la antena de radio.
+- [.IDPNL_CONFIGURE_SCRIPT Ejecutar archivo de proceso por lotes al
+  conectar] ahora se realiza cuando la interfaz TCP/IP queda disponible.
+- Se ha corregido el esquema original de c†lculo de la intensidad de se§al
   en porcentaje en el M¢dulo de Interfaz con el Controlador GenMac (Driver
-  Interface Module, DIM)
-- cuando ocurre un conflicto de rangos de direcci¢n TCP/IP durante un
+  Interface Module, DIM).
+- Cuando ocurre un conflicto de rangos de direcci¢n TCP/IP durante un
   [.IDPNL_CONFIGURE_HYBRID cambio de conexi¢n por cable a inal†mbrica a
   la misma red o viceversa], las rutas existentes para la interfaz TCP/IP
   que se vayan a desconfigurar ahora se suprimen y se redefinen despuÇs para
   la interfaz TCP/IP que quede.
 
-_*Ayuda en L°nea:*_
+_*Ayuda en l°nea:*_
 .ul compact
-
-- [.IDPNL_MAIN]: a§adida nota sobre el agente WPA
+- [.IDPNL_MAIN]: a§adida nota sobre el agente WPA.
 - [.IDPNL_PREREQUISITES]: a§adida informaci¢n sobre los requisitos para el
-  cifrado WPA
+  cifrado WPA.
 - [.IDPNL_PROFILEPROPERTIES_PAGESECURITY]: a§adida informaci¢n sobre el
-  cifrado WPA
+  cifrado WPA.
 - [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la nueva propiedad
-  *[=IDT_IDCHB_TRIGGERWAN]*
+  *[=IDT_IDCHB_TRIGGERWAN]*.
 - [.IDPNL_PROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la nueva propiedad
-  *[=IDT_IDTXT_CONFLRESOLVE]*
+  *[=IDT_IDTXT_CONFLRESOLVE]*.
 - [.IDPNL_CONFIGURE_SECURITY]: a§adida informaci¢n sobre el cifrado WPA
 - [.IDPNL_PROFILEPROPERTIES_PAGETCPIP]: a§adida informaci¢n sobre la
-  configuraci¢n de la MTU
+  configuraci¢n de la MTU.
 - [.IDPNL_CONFIGURE_SCRIPT]: corregida la informaci¢n sobre la ejecuci¢n de los
-  archivos de proceso por lotes
+  archivos de proceso por lotes.
 - [.IDPNL_CONFIGURE_SWITCH]: cambiada la recomendaci¢n de establecer la
   propiedad *[=IDT_IDTXT_CONFLRESOLVE]* de
-  *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* a *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*
-- [.IDPNL_LIMITATIONS]: rehecho
-- [.IDPNL_CREDITS_GENERAL]: a§adidos varios reconocimientos m†s
+  *[=IDT_IDSTR_CONFLRESOLVE_KEEPOTHER]* a *[=IDT_IDSTR_CONFLRESOLVE_AUTO]*.
+- [.IDPNL_LIMITATIONS]: rehecho.
+- [.IDPNL_CREDITS_GENERAL]: a§adidos varios agradecimientos m†s.
 
 .. ----------------------------------------
 .3 Versiones anteriores
@@ -2295,11 +2299,11 @@ La informaci¢n referente a los cambios entre versiones anteriores a la 3.00
 s¢lo se encuentra disponible en las versiones alemana o inglesa de esta ayuda.
 
 .. ################
-.include trademarks.eng
+.include trademarks.esp
 .. ################
 
 .. =============================================================================
-.2 Reconocimientos
+.2 Agradecimientos
 .. =============================================================================
 .an IDPNL_CREDITS
 .
@@ -2315,15 +2319,15 @@ Nuestro agradecimiento a:
 .ul
 - Jouni Malinen [mailto:jkmaline@cc.hut.fi] por crear el
 .sl
-  - [http://hostap.epitest.fi agente WPA]
+  - [http://hostap.epitest.fi agente WPA].
 .el
-- Jonas Buys por probar el funcionamiento del [=TITLE]
+- Jonas Buys por probar el funcionamiento del [=TITLE].
 - Robert Lalla por su ayuda con el esquema de c†lculo de intensidad de se§al en
   porcentaje en el m¢dulo de interfaz del controlador (Driver Interface Module,
-  DIM) de GenMac
+  DIM) de GenMac.
 - Hermann Ulrichskîtter por probar el DIM de GenMac y solucionar un fallo en Çl,
-  as° como sus sugerencias para extender la ayuda en l°nea
-- Thorolf Godawa por probar el DIM y sus informes de errores
+  as° como sus sugerencias para extender la ayuda en l°nea.
+- Thorolf Godawa por probar el DIM y sus informes de errores.
 
 .. ----------------------------------------
 .3 Traducci¢n
@@ -2350,7 +2354,7 @@ traduciendo sus fuentes a los idiomas respectivos:
 = Bjîrn Sîderstrîm [mailto:bjorso@bjorso.com]
 
 .. =============================================================================
-.2 ApÇndice: archivos por lotes de muestra
+.2 ApÇndice: ejemplos de archivo por lotes
 .. =============================================================================
 .an IDPNL_APPENDIXSCRIPT
 .
@@ -2358,7 +2362,7 @@ traduciendo sus fuentes a los idiomas respectivos:
 .su V30
 
 .. ----------------------------------------
-.3 Muestra de archivo por lotes CMD
+.3 Ejemplo de archivo por lotes CMD
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_CMD
 .fo off
@@ -2366,7 +2370,7 @@ traduciendo sus fuentes a los idiomas respectivos:
 .fo on
 
 .. ----------------------------------------
-.3 Muestra de programa REXX
+.3 Ejemplo de programa REXX
 .. ----------------------------------------
 .an IDPNL_APPENDIXSCRIPT_REXX
 .fo off
@@ -2388,16 +2392,15 @@ No es absolutamente necesario proporcionar un archivo de imagen para todos los
 iconos de estado en este directorio. En este caso los iconos correspondientes a
 los archivos que falten no se modificar†n.
 
-Los archivos de la carpeta deben incluir mapas de bits de 16x16 y/o 20x20
+Los archivos de la carpeta deben incluir mapas de bits de 16û16 y/o 20û20
 p°xeles, donde la imagen utilizada para mostrar cada s°mbolo se determina por
-bitmap being used for diplay of a symbol is determined by
 .ul compact
 - la(s) im†gen(es) que contenga el archivo y
-- el [.IDPNL_PROPERTIES_PAGEDISPLAY tama§o configurado] (16x16 o 20x20 p°xeles)
+- el [.IDPNL_PROPERTIES_PAGEDISPLAY tama§o configurado] (16û16 o 20û20 p°xeles)
 
 Cuando un archivo personalizado para uno de los iconos de estado no contenga
 una imagen del tama§o configurado, se reescalar† otra imagen existente hasta el
-tama§o configurado. Ya que para ello se utiliza la funci¢n interna del
+tama§o configurado. Ya que para ello se utiliza una funci¢n interna del
 Presentation Manager, el resultado puede no ser muy estÇtico, de modo que
 probablemente sea mejor opci¢n proporcionar una imagen del tama§o deseado.
 

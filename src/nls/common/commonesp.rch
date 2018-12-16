@@ -151,14 +151,14 @@
 #define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "Agente WPA"
 #define IDT_IDGRP_WPASUPP                   "Propiedades del agente WPA"
 #define IDT_IDCHB_WPASHOW                   "~Mostrar agente WPA"
-#define IDT_IDCHB_WPACONF                   "Use config file (EXPERIMENTAL)"
+#define IDT_IDCHB_WPACONF                   "Usar archivo de configuraci¢n (EXPERIMENTAL)"
 #define IDT_IDTXT_WPADEBLEVEL               "Nivel de depuraci¢n"
 #define IDT_IDTXT_WPAVERSION                "Versi¢n de wpa_supplicant en el sistema"
 #define IDT_IDTXT_WPAVERSION2               "­No se encuentra wpa_supplicant.exe!"
 #define IDT_IDTXT_WPAPATH                   ""
-#define IDT_IDTXT_WPAWINDOW                 "Window size"
-#define IDT_IDTXT_WPAWINCOL                 "Columns"
-#define IDT_IDTXT_WPAWINROW                 "Rows"
+#define IDT_IDTXT_WPAWINDOW                 "Tama¤o de la ventana"
+#define IDT_IDTXT_WPAWINCOL                 "Columnas"
+#define IDT_IDTXT_WPAWINROW                 "Filas"
 
 #define IDT_IDTXT_NOTTESTED                 " (Versi¢n no probada)"
 
@@ -170,10 +170,10 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Rat¢n"
 #define IDT_IDGRP_MASELECT                  "Acciones del rat¢n"
-#define IDT_IDTXT_MB1DBLCLICK               "Acci¢n de doble clic del rat¢n (bot¢n 1)"
-#define IDT_IDTXT_SMB1DBLCLICK              "Acci¢n de May£s.+doble clic del rat¢n"
-#define IDT_IDTXT_CMB1DBLCLICK              "Acci¢n de Control+doble clic del rat¢n"
-#define IDT_IDTXT_AMB1DBLCLICK              "Acci¢n de Alt+doble clic del rat¢n"
+#define IDT_IDTXT_MB1DBLCLICK               "Doble pulsaci¢n del rat¢n (bot¢n 1)"
+#define IDT_IDTXT_SMB1DBLCLICK              "May£s.+doble pulsaci¢n del rat¢n"
+#define IDT_IDTXT_CMB1DBLCLICK              "Control+doble pulsaci¢n del rat¢n"
+#define IDT_IDTXT_AMB1DBLCLICK              "Alt+doble pulsaci¢n del rat¢n"
 
 #define IDT_IDDLG_PROPERTIES_PAGEERROR      "Errores"
 #define IDT_IDGRP_NOTIFYSETUP               "Notificaci¢n de errores"
@@ -181,14 +181,14 @@
 #define IDT_IDCHB_BEEPCONFIGERR             "Pitido de error si falla la configuraci¢n TCP/IP"
 #define IDT_IDCHB_BEEPRANGE                 "Pitido de error al salir del alcance"
 
-#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "S¡mbolos"
-#define IDT_IDGRP_DISPLAYSETUP              "S¡mbolos en pantalla 1/2"
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Estado"
+#define IDT_IDGRP_DISPLAYSETUP              "Iconos en pantalla 1/2"
 #define IDT_IDTXT_BITMAPSIZE                "Tama¤o de los iconos de estado"
 #define IDT_IDTXT_BITMAPROTATION            "Rotaci¢n de los iconos de estado"
 
-#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "S¡mbolos"
-#define IDT_IDGRP_DISPLAYSETUP2             "S¡mbolos en pantalla 2/2"
-#define IDT_IDTXT_BITMAPSET                 "Iconos de estado actuales:"
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Estado"
+#define IDT_IDGRP_DISPLAYSETUP2             "Iconos en pantalla 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Leyenda de iconos actuales:"
 
 #define IDT_IDDLG_PROPERTIES_PAGEINFO       "Informaci¢n"
 #define IDT_IDGRP_PRODINFO                  "Acerca del producto"

@@ -37,6 +37,6 @@
 .an IDPNL_REVISION_FILEID
 .
 .fo off
-.textinclude file_id.diz
+.textinclude file_id.esp
 .fo on
 
