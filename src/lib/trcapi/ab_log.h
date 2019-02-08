@@ -91,7 +91,7 @@ DESCRIPTION :   Low level debugging via serial port (COM1) and file. Useful when
     DosExitCritSec();
     }
 
-#else
+#else		// AB_LOG
   static void TraceAB(const char *Format, ...) {
     }
   #ifndef __WATCOMC__

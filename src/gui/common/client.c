@@ -1479,7 +1479,7 @@ do
 
    // load the profile
    rc = LoadProfile( pszNewProfileName, &pdTmp);
-   DPRINTF_ACTIVATION(( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pszNewProfileName,  rc));
+   DPRINTF_ACTIVATION( "%s LoadProfile \"%s\" rc=%u\n", __FUNCTION__, pszNewProfileName,  rc);
    if (rc != NO_ERROR)
       break;
 
@@ -1571,7 +1571,7 @@ do
                              ((pdTmp.ed.usEncType != WLAN_ENC_DISABLED) &&
                              (pcd->fWepSupported) || (pcd->fWpaSupported))
                                 ? &pdTmp.ed : NULL);
-   DPRINTF_ACTIVATION(( "%s WLanSetupConnection rc=%u\n", __FUNCTION__, rc));
+   DPRINTF_ACTIVATION( "%s WLanSetupConnection rc=%u", __FUNCTION__, rc);
    if (rc != NO_ERROR)
       break;
 
@@ -2042,7 +2042,7 @@ do
    WLanGetSSIDInfo( pcd->hfileDriver, &sid );
    _strncpy_s( pcd->szSSID, sid.szSSID, sizeof(pcd->szSSID) - 1 );
 
-   DPRINTF_STATUSCHECK(( "SSID: %s, BSSID %s status 0x%02x sig quality %u\n", sid.szSSID, sid.achCurrentBSSID, sid.usStatus, sd.usQuality));
+   DPRINTF_STATUSCHECK( "SSID: %s, BSSID %s status 0x%02x sig quality %u", sid.szSSID, sid.achCurrentBSSID, sid.usStatus, sd.usQuality);
 
 #if COMPILE_DRIVERFIXES
    // correct signal and status for drivers with no WEP enctyption
@@ -2097,7 +2097,7 @@ do
    if (pcd->ulStatus != (ULONG) sid.usStatus)
       {
 
-      DPRINTF_STATUSCHECK(( "-- old status %u new status from card: %u\n", pcd->ulStatus, (ULONG) sid.usStatus));
+      DPRINTF_STATUSCHECK( "-- old status %u new status from card: %u", pcd->ulStatus, (ULONG) sid.usStatus);
       // reset counter
       pcd->iCount = 0;
 
@@ -2869,7 +2869,7 @@ VOID ClientPaint( HWND hwnd, PCLIENTDATA pcd)
 if (hps)
    {
 
-   DPRINTF_STATUSCHECK(( "-- status: %u, signal %u\n", pcd->ulStatus, pcd->ulSignal));
+   DPRINTF_STATUSCHECK( "-- status: %u, signal %u", pcd->ulStatus, pcd->ulSignal);
 
    if (!pcd)
       ulBgColor = CLR_BLUE; // visual error code for "no private data available"
