@@ -381,8 +381,21 @@ switch (ulWindowId)
       char buf2[2 * _MAX_PATH];
       APIRET rc;
       ULONG color;
+			char *XwlanTechPreview;
 
-      SETTEXTLIMIT (hwnd, IDTXT_WPAVERSION2, _MAX_PATH + 32);
+      CLICKEDBUTTON( hwnd, IDCHB_WPACONF);
+      SETTEXTLIMIT( hwnd, IDENT_DHCPLOGFILE, _MAX_PATH);
+      // 20181209 AB ToDo: enable when processing is implemented (and env var XWLAN_TECHNOLOGIE_PREVIEW is set)
+			XwlanTechPreview=getenv("XWLAN_TECHNOLOGIE_PREVIEW");
+			if (XwlanTechPreview != NULL) {
+				ENABLEWINDOW( hwnd, IDCHB_WPACONF, TRUE);
+				ENABLEWINDOW( hwnd, IDENT_WPACONFFILE, FALSE);		// 20181209 ToDo: allow conf file name change
+				}
+			else {
+				ENABLEWINDOW( hwnd, IDCHB_WPACONF, FALSE);
+				ENABLEWINDOW( hwnd, IDENT_WPACONFFILE, FALSE);
+				}
+			SETTEXTLIMIT (hwnd, IDTXT_WPAVERSION2, _MAX_PATH + 32);
       SETTEXTLIMIT (hwnd, IDTXT_WPAPATH, _MAX_PATH + 32);
       color = CLR_RED;
       rc = WpaCheckSupplicant(buffer, sizeof(buffer), pszPath, sizeof(pszPath) );
@@ -793,6 +806,14 @@ switch( SHORT1FROMMP( mp1))
 			}
       break; // IDSPB_WPAWINROW
 
+	case IDCHB_WPACONF:
+			{	// 20181216 AB ToDo:
+      BOOL           fWpaConfigFile;
+			
+      fWpaConfigFile = QUERYCHECKVALUE( hwnd, IDCHB_WPACONF);
+			}
+      break; // IDCHB_WPACONF
+	
 	 } // switch( SHORT1FROMMP( mp1))
 return;
 }
@@ -869,7 +890,10 @@ switch (ulWindowId)
       psdd->pd.ulWpaSupplicantDebuglevel = QUERYSELECTION( hwnd, IDCBX_WPADEBLEVEL, LIT_FIRST);
       DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINCOL, &psdd->pd.ulWpaWinColumns);
       DLGQUERYSPINNUMVALUE( hwnd, IDSPB_WPAWINROW, &psdd->pd.ulWpaWinRows);
-      break;
+      // 20181209 AB ToDo: settings for wpa_supplicant.conf
+      psdd->pd.fWpaConfigFile        = QUERYCHECKVALUE( hwnd, IDCHB_WPACONF);
+      QUERYTEXTVALUE( hwnd, IDENT_WPACONFFILE, psdd->pd.szWpaConfigFile);
+			break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
       psdd->pd.fEnableScripts   = QUERYCHECKVALUE( hwnd, IDCHB_ENABLESCRIPTS);
@@ -962,6 +986,8 @@ switch (ulWindowId)
       SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, DEFAULT_WPASUPPLICANTDEBUGLEVEL);
       DLGSETSPIN( hwnd, IDSPB_WPAWINCOL,  DEFAULT_WPAWINCOLUMNS);
       DLGSETSPIN( hwnd, IDSPB_WPAWINROW,  DEFAULT_WPAWINROWS);
+      SETCHECKVALUE( hwnd, IDCHB_WPACONF, DEFAULT_WPAWPACONF);
+      SETTEXTVALUE( hwnd, IDENT_WPACONFFILE, DEFAULT_WPAWPACONFFILE);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -1072,6 +1098,9 @@ switch (ulWindowId)
       SETSELECTION( hwnd, IDCBX_WPADEBLEVEL, psdd->pd.ulWpaSupplicantDebuglevel);
       DLGSETSPIN( hwnd, IDSPB_WPAWINCOL, psdd->pd.ulWpaWinColumns);
       DLGSETSPIN( hwnd, IDSPB_WPAWINROW, psdd->pd.ulWpaWinRows);
+      SETCHECKVALUE( hwnd, IDCHB_WPACONF, psdd->pd.fWpaConfigFile);
+      SETTEXTVALUE( hwnd, IDENT_WPACONFFILE, psdd->pd.szWpaConfigFile);
+      CLICKEDBUTTON( hwnd, IDCHB_WPACONF);
       break;
 
    case IDDLG_PROPERTIES_PAGESCRIPT:
@@ -1147,13 +1176,11 @@ do
       break;
 
    // remove WPA page if WPA not supported
-   // 20131024 AB this will leads to 2 Information pages, maybe ulNotebookPageCount should be decremented too?
-   // commenting out the following if block would cure the problem but it's a minor issue leave it as it is for now
    if (!psdd->fWpaSupported)
       {
       _deleteUlongFromList( IDDLG_PROPERTIES_PAGEWPASUPP, aulPageId, NOTEBOOK_PAGECOUNT);
       _deleteUlongFromList( IDPNL_PROPERTIES_PAGEWPASUPP, aulHelpId, NOTEBOOK_PAGECOUNT);
-      ulNotebookPageCount--; // 20181124 AB TEST
+      ulNotebookPageCount--;
 			}
 
 

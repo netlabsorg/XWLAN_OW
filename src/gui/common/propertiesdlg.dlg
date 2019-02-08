@@ -171,17 +171,20 @@ BEGIN
          WS_VISIBLE | NOT FS_DLGBORDER, FCF_TITLEBAR
   PRESPARAMS PP_FONTNAMESIZE __APPFONT__
   BEGIN
-    GROUPBOX            IDT_IDGRP_WPASUPP,            IDGRP_WPASUPP,           5,   3, 205 + EXTRAWIDTH_PROPNOTEBOOK, 105
+    GROUPBOX            IDT_IDGRP_WPASUPP,            IDGRP_WPASUPP,           5,   3, 205 + EXTRAWIDTH_PROPNOTEBOOK, 115
 
-    AUTOCHECKBOX        IDT_IDCHB_WPASHOW,            IDCHB_WPASHOW,          10,  90, 195 + EXTRAWIDTH_PROPNOTEBOOK,  10
-    LTEXT               IDT_IDTXT_WPADEBLEVEL,        IDTXT_WPADEBLEVEL,      10,  80, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    COMBOBOX            "",                           IDCBX_WPADEBLEVEL,      10,  31, 195 + EXTRAWIDTH_PROPNOTEBOOK,  47, CBS_DROPDOWNLIST
+    AUTOCHECKBOX        IDT_IDCHB_WPASHOW,            IDCHB_WPASHOW,          10, 100, 195 + EXTRAWIDTH_PROPNOTEBOOK,  10
+    LTEXT               IDT_IDTXT_WPADEBLEVEL,        IDTXT_WPADEBLEVEL,      10,  90, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8
+    COMBOBOX            "",                           IDCBX_WPADEBLEVEL,      10,  42, 195 + EXTRAWIDTH_PROPNOTEBOOK,  47, CBS_DROPDOWNLIST
 
-    LTEXT               IDT_IDTXT_WPAWINDOW,      	  IDTXT_WPAWINDOW,    	10,  55, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8
-    LTEXT               IDT_IDTXT_WPAWINCOL,      	  IDTXT_WPAWINCOL,    	35,  45,  60 ,   						  8
-    LTEXT               IDT_IDTXT_WPAWINROW,      	  IDTXT_WPAWINROW,    	125, 45,  60 ,  	 					  8
-    SPINBUTTON                                        IDSPB_WPAWINCOL,    	10,  45,  22,                             12, SPBS_MASTER | SPBS_NUMERICONLY | WS_GROUP
-    SPINBUTTON                                        IDSPB_WPAWINROW,    	100, 45,  22,                             12, SPBS_MASTER | SPBS_NUMERICONLY | WS_GROUP
+    LTEXT               IDT_IDTXT_WPAWINDOW,      	  IDTXT_WPAWINDOW,    	10,  68, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8
+    LTEXT               IDT_IDTXT_WPAWINCOL,      	  IDTXT_WPAWINCOL,    	35,  60,  60 ,   						  8
+    LTEXT               IDT_IDTXT_WPAWINROW,      	  IDTXT_WPAWINROW,    	125, 60,  60 ,  	 					  8
+    SPINBUTTON                                        IDSPB_WPAWINCOL,    	10,  60,  22,                             12, SPBS_MASTER | SPBS_NUMERICONLY | WS_GROUP
+    SPINBUTTON                                        IDSPB_WPAWINROW,    	100, 60,  22,                             12, SPBS_MASTER | SPBS_NUMERICONLY | WS_GROUP
+
+    AUTOCHECKBOX        IDT_IDCHB_WPACONF,        	  IDCHB_WPACONF,          10,  45, 195 + EXTRAWIDTH_PROPNOTEBOOK,  10
+    ENTRYFIELD          "wpa_supplicant.conf",        IDENT_WPACONFFILE,      15,  35, 170 + EXTRAWIDTH_PROPNOTEBOOK,   8, ES_MARGIN
 
 	LTEXT               IDT_IDTXT_WPAVERSION,         IDTXT_WPAVERSION,       10,  20, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8
     LTEXT               IDT_IDTXT_WPAVERSION2,        IDTXT_WPAVERSION2,      10,  12, 195 + EXTRAWIDTH_PROPNOTEBOOK,   8

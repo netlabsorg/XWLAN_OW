@@ -58,6 +58,7 @@ APIRET WpaCliDisconnect( VOID);
 APIRET WpaCliReassociate( VOID);
 APIRET WpaCliTerminate( VOID);
 APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen);
-
+APIRET WpaSupplicantVersion(void);
+;
 #endif // WPACLI_H
 

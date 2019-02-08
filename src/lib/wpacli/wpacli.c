@@ -75,6 +75,10 @@ typedef struct _WPACLIDATA {
 
 static   PID            pidWpaSuplicant = 0;
 
+static int	WpaSupVerMajor = 0;
+static int	WpaSupVerMinor = 0;
+static int	WpaSupVerRC = 0;
+
 #if 0
 #define DPRINTF_TCPTIP  xPmPrintf
 #else
@@ -442,13 +446,15 @@ do
    memset( szError, 0, sizeof( szError));
    memset( &stdata, 0, sizeof( stdata));
    stdata.Length        = sizeof( stdata);
-   stdata.PgmTitle      = pszTitle;
-   stdata.PgmName       = 0; //szExecutable;      // 20150919 PgmName = 0 to start new session
+//   stdata.PgmTitle      = pszTitle;
+//   stdata.PgmName       = 0; //szExecutable;      // 20150919 PgmName = 0 to start new session
    stdata.PgmInputs     = buffer;
-   stdata.Related       = SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
+//   stdata.Related       = SSF_RELATED_INDEPENDENT;// 20150912 AB was not set before beta3 (no .Related)
+   stdata.Related       = SSF_RELATED_CHILD;				// 20190204 AB test for .conf
                                                   // 20140216 AB SSF_RELATED_CHILD for dhclient leads to unkillable dhclient window sometimes
-//   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;
-   stdata.FgBg          = SSF_FGBG_BACK;
+   stdata.InheritOpt    = SSF_INHERTOPT_PARENT;		// 20181201 AB reenable instead .Related, still not sure what is better
+																									// 20181208 AB switching back to SSF_RELATED_INDEPENDENT - related to hang when wpa_supplicant is fired up? #51
+	 stdata.FgBg          = SSF_FGBG_BACK;
    stdata.PgmControl    = SSF_CONTROL_INVISIBLE | SSF_CONTROL_SETPOS;
    stdata.InitXPos      = (USHORT) 8;             // 20150222 AB ToDo: let user define initial position
    stdata.InitYPos      = (USHORT) 48;
@@ -493,6 +499,10 @@ APIRET WpaCliStartSupplicant( ULONG ulIpInterface, PWPASUPCTL pwsc)
          CHAR           szParms[ 2 * _MAX_PATH];
          CHAR           szTitle[ 2 * _MAX_PATH];
          PSZ            pszDetailLevel;
+				 APIRET					WpaSupVersion;
+				 CHAR						szConfFile[_MAX_PATH];
+				 char 					*XwlanTechPreview;
+				 BOOL						fWpaConfigFile;
 
 TRC_FUNCENTER;
 do
@@ -541,7 +551,31 @@ do
       }
 
    // assemble parameters
-   sprintf( szParms, " -i lan%u -C dummy %s", ulIpInterface, pszDetailLevel);
+   // 20181216 AB check if .conf file should be used
+   PropertiesGetWpaConfigFile(&fWpaConfigFile, szConfFile, sizeof(szConfFile) );
+	 XwlanTechPreview=getenv("XWLAN_TECHNOLOGIE_PREVIEW");
+	 if (XwlanTechPreview != NULL && fWpaConfigFile) {
+			_strncpy_s(szConfFile,	"-c wpa_supplicant.conf", sizeof(szConfFile) - 1);
+			}
+		else {
+			_strncpy_s(szConfFile,	"-C dummy", sizeof(szConfFile) - 1);
+			}
+		
+	 sprintf( szParms, " -i lan%u %s %s", ulIpInterface, szConfFile, pszDetailLevel);
+	
+	// check if -r option is supported and use it with newer wpa_supplicant builds
+	WpaSupVersion = WpaSupplicantVersion();									// CHAR1FROMMP(APIRET) = 0
+	if (CHAR4FROMMP(WpaSupVersion) >= 2)                    // CHAR2FROMMP(APIRET) = WpaSupVerRC
+		{                                                    	// CHAR3FROMMP(APIRET) = WpaSupVerMinor
+		if (CHAR3FROMMP(WpaSupVersion) >= 7)                  // CHAR4FROMMP(APIRET) = WpaSupVerMajor
+			{
+			if (CHAR3FROMMP(WpaSupVersion) > 7 || CHAR2FROMMP(WpaSupVersion) == 0)	// only 2.7 GA and up, not 2.7RCs
+				{	// -r option is supported by wpa_supplicant
+				strcat(szParms, " -r");
+				}
+			}
+		}                                                  	
+
    if (pwsc->ulOutputOptions & WPACLI_SUPPLICANT_STYLE_TIMESTAMPS)
       strcat( szParms, " -t");
    if (pwsc->ulOutputOptions & WPACLI_SUPPLICANT_STYLE_KEYS)
@@ -624,8 +658,22 @@ APIRET WpaCliConnect( PCONNECTIONDATA pcd, PENCRYPTIONDATA ped)
          PSZ            pszGroup;
          PSZ            pszKeyManagement;
 
+				 CHAR						szConfFile[_MAX_PATH];
+				 char 					*XwlanTechPreview;
+				 BOOL						fWpaConfigFile;
+
 TraceAB("WpaCliConnect\n");
 TRC_FUNCENTER;
+	
+	// 20190103 AB ToDo: quick hack for using .conf file
+	// 	return immediately with .conf (do not communicate with wpa_supplicant at all)
+	PropertiesGetWpaConfigFile(&fWpaConfigFile, szConfFile, sizeof(szConfFile) );
+	XwlanTechPreview=getenv("XWLAN_TECHNOLOGIE_PREVIEW");
+	if (XwlanTechPreview != NULL && fWpaConfigFile) {
+		// .conf file is used, prevent any socket communication
+		return 0;
+	}
+
 do
    {
    // check parms
@@ -645,6 +693,7 @@ do
    strncpy( szSSID, pcd->auchNetworkName, pcd->usNameLength);
    szSSID[ pcd->usNameLength] = 0;
 
+   xPmPrintf("WpaCliConnect to %s", szSSID);
    // determine configuration
    switch (ped->usEncType)
       {
@@ -664,14 +713,17 @@ do
       }
 
    // open connection
+   xPmPrintf(" open connection");
    rc = _openConnection( &hwpa);
    if (rc != NO_ERROR)
       break;
 
+   xPmPrintf(" setup scan");
    // setup scan parameter, let wpa supplicant also scan for hidden stations
    EXECUTECOMMAND( "AP_SCAN %u", 2);
    CHECKREPLY( "OK");
 
+   xPmPrintf(" now check if already connected");
    // now check if already connected
    do
       {
@@ -976,9 +1028,51 @@ APIRET WpaCheckSupplicant(PSZ pszBuffer, int iBufLen, PSZ pszPath, int iPathLen)
          } while ( ulRead );
       }
 
-   TRC_FUNCEXITRC;
+   if (p1 = strstr(pszBuffer, "supplicant v"))
+			{	// read major.minor version
+			if (sscanf (p1+12, "%d.%d", &WpaSupVerMajor, &WpaSupVerMinor) != 0)
+				{	// check for RC
+				if (p1 = strstr(pszBuffer, "OS/2-RC")) sscanf (p1+7, "%d", &WpaSupVerRC);
+				}
+			TrcMsgLine( TRC_MSGTYPE, "wpa_supplicant version is %d %d %d", WpaSupVerMajor, WpaSupVerMinor, WpaSupVerRC);
+			}
+	
+	 TRC_FUNCEXITRC;
    return rc;
    }
 
-
+/*
+Return wpa_supplicant version
+CHAR1FROMMP(APIRET)	= 0
+CHAR2FROMMP(APIRET)	= WpaSupVerRC
+CHAR3FROMMP(APIRET)	= WpaSupVerMinor	
+CHAR4FROMMP(APIRET)	= WpaSupVerMajor
+wpa_supplicant v2.7-devel (OS/2-RC4, Oct 20 2018 14:35:37)-RC3+
+*/
+APIRET WpaSupplicantVersion()
+	{
+	APIRET rc = 0;
+	
+	// was wpa_supplicant checked before?
+	if (!WpaSupVerMajor)
+		{	// check wpa_supplicant now
+		char szBuffer[_MAX_PATH] = "";
+		char szPath[_MAX_PATH] = "";
+		
+		WpaCheckSupplicant(szBuffer, sizeof(szBuffer), szPath, sizeof(szPath));
+		}
+	
+	if (WpaSupVerMajor)
+		{
+		rc = WpaSupVerMajor;
+		rc <<= 8;
+		rc |= WpaSupVerMinor;
+		rc <<= 8;
+		rc |= WpaSupVerRC;
+		rc <<= 8;
+		rc |= 0;
+		}
+	
+	return rc;
+	}
 

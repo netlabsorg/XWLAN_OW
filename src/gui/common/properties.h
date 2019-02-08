@@ -73,9 +73,11 @@ typedef struct _PROPERTIESDATA {
          ULONG          ulNumLogfiles;
          ULONG          ulLogfileSizeKb;
          BOOL           fResetLog;
-				 /* wpa_supplicant window size */
+				 /* wpa_supplicant window size and .conf file */
 				 ULONG					ulWpaWinColumns;
 				 ULONG					ulWpaWinRows;
+         BOOL           fWpaConfigFile;
+         CHAR           szWpaConfigFile[ _MAX_PATH];
          STATUSBITMAPFILELIST sbfl;
 
 } PROPERTIESDATA, *PPROPERTIESDATA;
@@ -177,6 +179,8 @@ typedef struct _PROPERTIESDATA {
 #define DEFAULT_WPASUPPLICANTDEBUGLEVEL          SUPPLICANTDEBUGLEVEL_INFO
 #define DEFAULT_WPAWINCOLUMNS          					 80
 #define DEFAULT_WPAWINROWS          						 25	
+#define DEFAULT_WPAWPACONF											 FALSE
+#define DEFAULT_WPAWPACONFFILE									 "wpa_supplicant.conf"
 // defaults or DHCP Config values see tcpdhcp.h
 
 // prototypes
@@ -185,6 +189,7 @@ BOOL WriteProperties( PPROPERTIESDATA ppd);
 
 APIRET PropertiesGetScriptPath( PSZ pszBuffer, ULONG ulBuflen);
 APIRET PropertiesGetBitmapPath( PSZ pszBuffer, ULONG ulBuflen);
-
+APIRET PropertiesGetWpaConfigFile(BOOL *fWpaConfigFile, PSZ pszBuffer, ULONG ulBuflen);
+;
 #endif // PROPERTIES_H
 

@@ -98,6 +98,8 @@ APIRET APIENTRY DosQueryModFromEIP( HMODULE *phMod, ULONG *pObjNum, ULONG BuffLe
 #define INI_KEYNAME_DHCPCFG_RESETLOG             "DHCPResetLog"
 #define INI_KEYNAME_WPAWINCOLUMNS                "WpaWinColumns"
 #define INI_KEYNAME_WPAWINROWS                   "WpaWinRows"
+#define INI_KEYNAME_WPA_CONFIGFILE               "WpaConfFile"
+#define INI_KEYNAME_WPA_CONFIGFILENAME           "WpaConfFIleName"
 
 #define INI_KEYNAME_BMP_CONNNONE              NAME_STATUSBITMAPID_CONNNONE
 #define INI_KEYNAME_BMP_CONN20                NAME_STATUSBITMAPID_CONN20
@@ -346,6 +348,18 @@ do
    else
       ppd->ulWpaSupplicantDebuglevel = DEFAULT_WPASUPPLICANTDEBUGLEVEL;
 
+		if (!READINITVALUE( INI_KEYNAME_WPAWINCOLUMNS, ppd->ulWpaWinColumns))		
+			 ppd->ulWpaWinColumns = DEFAULT_WPAWINCOLUMNS;
+		
+		if (!READINITVALUE( INI_KEYNAME_WPAWINROWS, ppd->ulWpaWinRows))		
+			 ppd->ulWpaWinRows = DEFAULT_WPAWINROWS;
+																																									
+		if (!READINITVALUE( INI_KEYNAME_WPA_CONFIGFILE, ppd->fWpaConfigFile))		
+			 ppd->fWpaConfigFile = DEFAULT_WPAWPACONF;
+		
+   if (!READINITSTRING( INI_KEYNAME_WPA_CONFIGFILENAME, ppd->szWpaConfigFile))
+      _strncpy_s( ppd->szWpaConfigFile, DEFAULT_WPAWPACONFFILE, sizeof(ppd->szWpaConfigFile) - 1 );
+
    // ------ DHCP properties
    if (!READINITVALUE( INI_KEYNAME_DHCPCFG_ENABLECONFIGURE, ppd->fEnableConfigure))
       ppd->fEnableConfigure = DEFAULT_DHCPCFG_ENABLECONFIGURE;
@@ -376,12 +390,6 @@ do
 
    if (!READINITVALUE( INI_KEYNAME_DHCPCFG_RESETLOG, ppd->fResetLog))
       ppd->fResetLog = DEFAULT_DHCPCFG_RESETLOG;
-
-		if (!READINITVALUE( INI_KEYNAME_WPAWINCOLUMNS, ppd->ulWpaWinColumns))		
-			 ppd->ulWpaWinColumns = DEFAULT_WPAWINCOLUMNS;
-		
-		if (!READINITVALUE( INI_KEYNAME_WPAWINROWS, ppd->ulWpaWinRows))		
-			 ppd->ulWpaWinRows = DEFAULT_WPAWINROWS;
 
    // ------------------------------------------------------------------------------
 
@@ -481,6 +489,8 @@ do
 
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTVISIBLE,        ppd->fWpaSupplicantVisible);
    WRITEINITVALUE( INI_KEYNAME_WPASUPPLICANTDEBUGLEVEL,     ppd->ulWpaSupplicantDebuglevel);
+   WRITEINITVALUE( INI_KEYNAME_WPA_CONFIGFILE,        			ppd->fWpaConfigFile);
+   WRITEINITSTRING(INI_KEYNAME_WPA_CONFIGFILENAME,          ppd->szWpaConfigFile);
 
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_ENABLECONFIGURE,     ppd->fEnableConfigure);
    WRITEINITVALUE( INI_KEYNAME_DHCPCFG_RESETCLIENTDB,       ppd->fResetClientDb);
@@ -549,3 +559,12 @@ APIRET PropertiesGetBitmapPath( PSZ pszBuffer, ULONG ulBuflen)
 return _getSubPath( pszBuffer, ulBuflen, "\\xwlan\\bitmap");
 }
 
+APIRET PropertiesGetWpaConfigFile(BOOL *fWpaConfigFile, PSZ pszBuffer, ULONG ulBuflen)
+	{
+	APIRET rc;
+	
+	rc = READINITVALUEP(INI_KEYNAME_WPA_CONFIGFILE, fWpaConfigFile, sizeof(fWpaConfigFile) );
+  rc &= READINITSTRING( INI_KEYNAME_DRIVERNAME, pszBuffer);
+	
+	return rc;
+	}

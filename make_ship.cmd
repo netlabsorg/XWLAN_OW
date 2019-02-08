@@ -56,6 +56,8 @@
 @copy /U .\src\ship\*                                   ..\xwlan_ship\.
 
 @copy /U .\src\ship\wpa_supplicant\wp*                  ..\xwlan_ship\xcenter\xwlan\.
+@REM ToDo: .conf file is needed in next dir too for wlanstat
+@copy /U .\src\ship\wpa_supplicant\wp*conf              ..\xwlan_ship\xcenter\.
 
 @copy /U .\bin\deb.cmd                                  ..\xwlan_ship\xcenter\.
 

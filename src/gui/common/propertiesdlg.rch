@@ -95,6 +95,8 @@
 #define IDTXT_WPAWINROW                0x3410
 #define IDSPB_WPAWINCOL                0x3411
 #define IDSPB_WPAWINROW                0x3412
+#define IDCHB_WPACONF                  0x3413
+#define IDENT_WPACONFFILE              0x3414
 
 #define IDTXT_NOTTESTED                0x3450
 
