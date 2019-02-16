@@ -37,3 +37,16 @@ DONE (no translations) - add history in help files (all languages except eng)
 
 DONE - dynamic loading for so32dll and tcp32dll.dll -> was already there but
   disabled with icc365 in rules.in. String exception in dltcp _loadFunc fixed.
+
+DONE - check for wpa_supplicant version 2.7 and RCx which supports -r option
+DONE(cls)  or make wpa_supplicant work in 4os2 even when resizing window
+
+DONE - _launchsupplicant STARTDATA, checking again, (20181201 some changes again)
+
+DONE(with XWLAN_TECHNOLOGIE_PREVIEW=1) - enable option for .conf file usage with wpa_supplicant 
+
+- no interface in wpa_supplicant hang (ticket), currently not reproducable
+
+DONE - Help update for wpa_supplicant resize and .conf file usage
+
+- when .conf is enabled disable communication from WLANSTAT and XWLAN widget

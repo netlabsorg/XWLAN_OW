@@ -1,6 +1,6 @@
 readme.txt for XWLAN
 --------------------
-20180722 last update by Andreas Buchinger for v3.14 release
+20190216 last update by Andreas Buchinger for v3.14 release
 
 ###############################################################################
 readme.cmd should start the proper .inf file for your language
@@ -39,18 +39,20 @@ Troubleshooting after installation. Walk through STEP BY STEP
   like 'WRND32x$ V2.xx'. A list of 'Driver capabilities' is shown too. If the
   list does not include 'WPA encryption' you can not use it with this device.
 2 When using WPA secured networks wpa_supplicant.exe is needed. For your
-  convience it is included with this package. This version was build from trunk
-  on official site http://w1.fi/ at beginning of March 2018. This should contain
-  all patches for KRACK and identifies itself as 'wpa_supplicant v2.7 (OS/2-v2)'
-  Though most tests were made with version v2.2 (eCS-v1). v2.0 was tested too.
-  XWLAN should work with all versions above v2.0. Check wpa_supplicant version
-  by looking at xwlan properties 'WPA Supplicant' page (page between 'TCP/IP'
-  and 'Script') and check the entry at the bottom. Should be something like
-  'wpa_supplicant v2.7 (OS/2-v2)'. Hint, if your device does not support WPA
-  encryption (or genmac does not support WPA with your device) this page is not
-  visible. Sorry, you will not be able to connect to WPA secured networks. If
-  wpa_supplicant is not found by xwlan check from command line
-  'wpa_supplicant -v' in the directory where the .dim file resides.
+  convience it is included with this package. This version was build from
+  official 2.7 release from site http://w1.fi/ as of December 2018. This should
+  contain all patches for KRACK and identifies itself as 'wpa_supplicant v2.7GA2
+  (OS/2, Date, Time)'. Though most tests were made with version v2.2 (eCS-v1).
+  v2.0 was tested too. XWLAN should work with all versions above v2.0. Check
+  wpa_supplicant version by looking at xwlan properties 'WPA Supplicant' page
+  (page between 'TCP/IP' and 'Script') and check the entry at the bottom. Should
+  be something like 'wpa_supplicant v2.x (OS/2...)'. Hint, if your device does
+  not support WPA encryption (or genmac does not support WPA with your device)
+  this page is not visible. Sorry, you will not be able to connect to WPA
+  secured networks. If wpa_supplicant is not found by xwlan (warning in red
+  text) check from command line 'wpa_supplicant -v' in the directory where the
+  *.dim file resides. Maybe you've not installed on of the dependencies
+  (libc066, libcx - yum install ... see above).
 3 Proper dhclient installed?
   Go to poperties TCP/IP 2 page. At the bottom must be displayed in blue color
   the version of dhclient found on your system. Something like
@@ -106,7 +108,7 @@ Troubleshooting after installation. Walk through STEP BY STEP
   if you configured 'Activate logging' in XWLAN properties TCP/IP page 2
   dhclient output will be redirected to the defined log file instead. Check it
   out. No dhclient window will be created in this case.
-10 Additional logging can be catched with the PMPrintf253 package. You need
+10 Additional logging can be catched with the PMPrintf2xx package. You need
   pmprintf.dll on your system. With pmprintf.exe you can see logging from
   XWLAN if enabled via ini keys. 'deb.cmd' which is included can set proper
   keys. 'deb on' activates full logging. 'deb' shows current settings.
