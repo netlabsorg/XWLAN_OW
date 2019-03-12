@@ -43,10 +43,16 @@ DONE(cls)  or make wpa_supplicant work in 4os2 even when resizing window
 
 DONE - _launchsupplicant STARTDATA, checking again, (20181201 some changes again)
 
-DONE(with XWLAN_TECHNOLOGIE_PREVIEW=1) - enable option for .conf file usage with wpa_supplicant 
+DONE(with XWLAN_TECHNOLOGIE_PREVIEW=1) - enable option for .conf file usage with wpa_supplicant
 
 - no interface in wpa_supplicant hang (ticket), currently not reproducable
+  maybe this was without priority setting
 
 DONE - Help update for wpa_supplicant resize and .conf file usage
 
 - when .conf is enabled disable communication from WLANSTAT and XWLAN widget
+  More tests needed for .conf file usage scenario
+
+- Resize wpa_supplicant to 'Maximize'
+
+- setlang.cmd not in zip!
