@@ -759,8 +759,11 @@ do
    pChar += 1 + sprintf(pChar, "ETC=%s", EnvValue);
    pChar += 1 + sprintf (pChar, "DHCLIENT_BEEP=%s", pdhcpcfg->fDhclientBeepEnable == TRUE ? "on" : "off");
 
+   DosScanEnv("UNIXROOT",&EnvValue);        // Get contents of environment variable
+   pChar += 1 + sprintf(pChar, "UNIXROOT=%s", EnvValue);
+
    // 20140215 AB, if logging is enabled (prefered) dhclient is started detached, otherwise dhclient runs in VIO window
-   if (pdhcpcfg->fEnableLog)
+	 if (pdhcpcfg->fEnableLog)
       {
       sprintf (pChar, "DHCLIENT_LOGFILE=%s", pdhcpcfg->szLogfile);
       _executeCommandSession( EXECUTE_PMTYPE_PM, cEnvBuf, "%s lan%u 2>&1 %c>%s", "dhclient.exe", ulInterface, pdhcpcfg->fResetLog == FALSE ? '>' : ' ', pdhcpcfg->szLogfile);
