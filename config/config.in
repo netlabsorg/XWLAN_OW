@@ -26,8 +26,8 @@ VERSION_MAJOR=3
 VERSION_MINOR=14
 VERSIONLIT=v3.14
 #REVISION=beta3 <-- used with beta versions, leave blank for GA releases
-REVISION=beta10
-BUILD=010
+REVISION=beta11
+BUILD=011
 PATCH=0
 YEARS=2003-2019
 

@@ -429,13 +429,6 @@ do
 	 sprintf( buffer, "/C SET WPA_SUPPLICANT_RESIZE=%lu,%lu & ", ulWpaWinColumns, ulWpaWinRows);
 	 //xPmPrintf("SET WPA_SUPPLICANT_RESIZE=%lu,%lu & ", ulWpaWinColumns, ulWpaWinRows);
 	
-/*	20181124 wpa_supplicant honors
-#ifdef DEBUG
-   strcpy( buffer, "/C mode 100,75 & ");        // 20150222 AB ToDo: let user define initial size
-#else																						// 20181015 as wpa_supplicant now logs to pmprintf it maybe not necessary
-   strcpy( buffer, "/C mode 100,25 & ");				//	to increase the window size anymore
-#endif
-*/
    strcat( buffer, szExecutable);
    strcat( buffer, pszParms);
    strcat( buffer, " ");
@@ -563,10 +556,14 @@ do
 		
 	 sprintf( szParms, " -i lan%u %s %s", ulIpInterface, szConfFile, pszDetailLevel);
 	
-	// check if -r option is supported and use it with newer wpa_supplicant builds
+	// check if -r and -V option is supported and use it with newer wpa_supplicant builds
 	WpaSupVersion = WpaSupplicantVersion();									// CHAR1FROMMP(APIRET) = 0
 	if (CHAR4FROMMP(WpaSupVersion) >= 2)                    // CHAR2FROMMP(APIRET) = WpaSupVerRC
 		{                                                    	// CHAR3FROMMP(APIRET) = WpaSupVerMinor
+		if (CHAR3FROMMP(WpaSupVersion) >= 10)              		// 20200329 AB starting with 2.10.devel -V is supported
+			{
+			strcat(szParms, " -V");
+			}
 		if (CHAR3FROMMP(WpaSupVersion) >= 7)                  // CHAR4FROMMP(APIRET) = WpaSupVerMajor
 			{
 			if (CHAR3FROMMP(WpaSupVersion) > 7 || CHAR2FROMMP(WpaSupVersion) == 0)	// only 2.7 GA and up, not 2.7RCs
