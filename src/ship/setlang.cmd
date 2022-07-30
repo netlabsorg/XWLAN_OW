@@ -75,7 +75,7 @@
  IniKeyName      = 'ForceLanguage';
  fLanguageSet    = FALSE;
 
- LanguageList    = 'eng deu sve ita nld esp';
+ LanguageList    = 'eng deu sve ita nld esp rus';
 
  /* eventually show help */
  ARG Parm .

@@ -26,10 +26,10 @@ VERSION_MAJOR=3
 VERSION_MINOR=14
 VERSIONLIT=v3.14
 #REVISION=beta3 <-- used with beta versions, leave blank for GA releases
-REVISION=beta11
-BUILD=011
+REVISION=beta12
+BUILD=012
 PATCH=0
-YEARS=2003-2019
+YEARS=2003-2022
 
 # --- other program related definitions
 FILESTEM=xwlan
@@ -40,7 +40,7 @@ PROJECT=Netlabs WLan Project
 HOMEPAGE=http://wlan.netlabs.org
 
 # --- define supported languages other than english
-NLSSUPPORTED=deu sve ita nld esp
+NLSSUPPORTED=deu sve ita nld esp rus
 
 # --- definitions for GenMac Driver Interface Module
 

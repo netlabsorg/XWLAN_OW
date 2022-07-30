@@ -1,0 +1,482 @@
+/****************************** Module Header *******************************
+*
+* Module Name: commoneng.rch
+*
+* Wireless LAN Monitor National Language Support Header
+*
+* Copyright (c) WLan Project 2003
+*
+* $Id: commoneng.rch,v 1.80 2009-08-13 21:14:57 cla Exp $
+*
+* ===========================================================================
+*
+* This file is part of the WLan Project and is free software.  You can
+* redistribute it and/or modify it under the terms of the GNU General
+* Public License as published by the Free Software Foundation, in version 2
+* as it comes in the "COPYING" file of the WLan Project CVS tree.
+* This program is distributed in the hope that it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+* for more details.
+*
+*****************************************************************************/
+
+#ifndef COMMONENG_RCH
+#define COMMONENG_RCH
+
+// define how to make controls larger
+
+#define EXTRAWIDTH_PROPNOTEBOOK        0
+#define EXTRAWIDTH_SELECTPRF           0
+#define EXTRAWIDTH_PRFNOTEBOOK         0
+#define EXTRAWIDTH_PBSCONFIGMORETCPIP  0
+#define EXTRAWIDTH_PBSLOADSET          0
+#define EXTRAWIDTH_PBSEDITSCRIPT       0
+#define EXTRAWIDTH_PBSVIEWLOG          0
+
+// define line count for text boxes in welcome dialog (wlanstat.dlg)
+
+#define LINES_WELCOMETEXT1             4
+#define LINES_WELCOMETEXT2             3
+#define LINES_WELCOMETEXT3             3
+
+// define button width in subdialogs
+
+#define TCPDLG_BUTTONWIDTH 32
+
+// define dialog modifications
+
+#define MODIFY_IDDLG_CONFIGMORETCPIP 0
+
+// ---------------- dialog resource strings for buttons used by all dialogs
+
+#define IDT_IDPBS_OK                        "~Ок"
+#define IDT_IDPBS_CANCEL                    "О~тменить"
+#define IDT_IDPBS_UNDO                      "От~катить"
+#define IDT_IDPBS_DEFAULT                   "По ~умолчанию"
+#define IDT_IDPBS_HELP                      "~Справка"
+#define IDT_IDPBS_SELECTPROFILE             "~Выбрать"
+#define IDT_IDPBS_CLOSE                     "~Закрыть"
+#define IDT_IDPBS_CREATEPROFILE             "~Новый..."
+#define IDT_IDPBS_COPYPROFILE               "~Копировать..."
+#define IDT_IDPBS_EDITPROFILE               "~Редактировать..."
+#define IDT_IDPBS_DELETEPROFILE             "~Удалить..."
+#define IDT_IDPBS_IMPORTPROFILE             "~Импорт..."
+#define IDT_IDPBS_EXPORTPROFILE             "~Экспорт..."
+#define IDT_IDPBS_GENERATE                  "~Генерировать..."
+#define IDT_IDPBS_MOREINFO                  "~Подробно..."
+#define IDT_IDPBS_BROWSE                    "П~росмотр"
+#define IDT_IDPBS_CONFIGMORETCPIP           "~Больше опций TCP/IP..."
+#define IDT_IDPBS_LOADSET                   "За~грузить..."
+#define IDT_IDPBS_APPLY                     "Пр~именить"
+#define IDT_IDPBS_REFRESH                   "~Обновить"
+#define IDT_IDPBS_CONNECT                   "По~дключить"
+#define IDT_IDPBS_EDITSCRIPT                "~Редактировать сценарий"
+#define IDT_IDPBS_OPEN                      "Откр~ыть"
+#define IDT_IDPBS_VIEWLOG                   "Показать ~журнал"
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_WELCOME                   __PROGNAME__ " - Добро пожаловать!"
+#define IDT_IDTXT_WELCOME1                  "Добро пожаловать в новую самостоятельную версию " __PROGNAME__ ","   \
+                                            "которая, в отличие от версии виджета XCenter, используется "   \
+                                            "вне XCenter."
+#define IDT_IDTXT_WELCOME2                  "Чтобы облегчить обнаружение окна программы, оно будет мигать "  \
+                                            "до тех пор, пока на нём не будет нажата любая кнопка мыши, "            \
+                                            "после закрытия этого диалогового окна."
+#define IDT_IDTXT_WELCOME3                  "Нажмите кнопку 'Подробно', чтобы получить дополнительную "   \
+                                            "информацию об самостоятельной версии " __PROGNAME__ "."
+
+// ---------------- dialog resource strings for standalone executable welcome dialog
+
+#define IDT_IDDLG_ERROR_ENCNOTSUPPORTED     __PROGNAME__
+#define IDT_IDTXT_ENCNOTSUPP                "Ошибка: не удалось загрузить выбранный профиль подключения, " \
+                                            "так как конфигурация шифрования не поддерживается для этого " \
+                                            "устройства:"
+#define IDT_IDTXT_CONPROFILE                "Профиль подключения:"
+#define IDT_IDTXT_ENCTYPE                   "Шифрование:"
+#define IDT_IDTXT_DEVNAME                   "Устройство:"
+
+// ---------------- dialog resource strings for selection dialog
+
+#define IDT_IDDLG_SELECTPRF                 "Профили подключения"
+#define IDT_IDGRP_SELECTPRF                 "Выбор профиля"
+
+// ---------------- dialog resource strings for properties notebook
+
+#define IDT_IDDLG_PROPERTIES                 __PROGNAME__ " - Свойства"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDEVSELECT  "Устройство"
+#define IDT_IDGRP_DEVSELECT                 "Выбор устройства"
+#define IDT_IDTXT_DRVSELECT                 "Драйвер беспроводного устройства"
+#define IDT_IDTXT_DEVVERSION                "Версия драйвера"
+#define IDT_IDTXT_DEVCAP                    "Возможности драйвера"
+
+#define IDT_IDDLG_PROPERTIES_PAGERADIO      "Радио"
+#define IDT_IDGRP_RADIOSELECT               "Свойства радио"
+#define IDT_IDTXT_RADIOSTARTUP              "Активировать при запуске программы"
+#define IDT_IDCHB_RADIOSHUTDOWN             "Деактивировать при ~выходе из программы"
+#define IDT_IDCHB_RADIOSTOP                 "Деактивировать при отсутствии ~подключения"
+#define IDT_IDTXT_RADIOSTOPWAIT             "Время ожидания перед деактивацией в мин."
+
+#define IDT_IDDLG_PROPERTIES_PAGESCAN       "Сканер подключения"
+#define IDT_IDGRP_CONNECTIONSCAN            "Свойства сканера подключения"
+#define IDT_IDCHB_SCANONSTARTUP             "сканировать подключения при запуске"
+#define IDT_IDCHB_SCANONREINSERT            "сканировать подключения при переустановке карты"
+#define IDT_IDTXT_SCANINTERVAL              "Интервал при смене профиля в сек."
+#define IDT_IDTXT_SCANRETRIES               "Количество повторов"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP      "TCP/IP"
+#define IDT_IDGRP_TCPIP                     "Свойства конфигурации TCP/IP"
+#define IDT_IDCHB_TRIGGERWAN                "Активировать WAN-соединение при подключении"
+#define IDT_IDCHB_EXECSETUP                 "Выполнить настройку LAN при отключении"
+#define IDT_IDTXT_CONFLRESOLVE              "Разрешение конфликтов диапазона адресов"
+#define IDT_IDCHB_GATEWAYNAME               "Добавить имя роутера в DNS"
+#define IDT_IDTXT_GATEWAYNAME               "Имя роутера"
+#define IDT_IDCHB_SETLLAADDRESS             "Установить адреса LLA при отключении"
+
+#define IDT_IDDLG_PROPERTIES_PAGETCPIP2     "TCP/IP"
+#define IDT_IDGRP_DHCP                      "Свойства конфигурации клиента DHCP"
+#define IDT_IDCHB_DHCPCONFIGURE             "Настройка клиента DHCP"
+#define IDT_IDCHB_DHCPRESETCLIENTDB         "Сбросить базу данных перед запросом"
+#define IDT_IDCHB_DHCPLOG                   "Активировать журналирование"
+#define IDT_IDTXT_DHCPLOGFILE               "Журнал"
+#define IDT_IDCHB_DHCPRESETLOG              "Сбросить журнал перед запросом"
+#define IDT_IDCHB_DHCLIENTBEEP              "Звуковые оповещения от DHCLIENT"
+#define IDT_IDTXT_DHIFOVERRIDENR            "сеть0"
+#define IDT_IDCHB_DHIFOVERRIDE              "Использовать другой интерфейс вместо сетьX"
+#define IDT_IDTXT_DHCLIENTVERSION           "версия dhclient в системе"
+#define IDT_IDTXT_DHCLIENTVERSION2          "dhclient.exe не найден!"
+
+#define IDT_IDDLG_PROPERTIES_PAGEWPASUPP    "Клиент WPA Запросчика"
+#define IDT_IDGRP_WPASUPP                   "Свойства WPA Запросчика"
+#define IDT_IDCHB_WPASHOW                   "~Показать WPA Запросчик"
+#define IDT_IDCHB_WPACONF                   "Использовать файл конфигурации (ТЕСТОВЫЙ)"
+#define IDT_IDTXT_WPADEBLEVEL               "Уровень отладки"
+#define IDT_IDTXT_WPAVERSION                "версия wpa_supplicant в системе"
+#define IDT_IDTXT_WPAVERSION2               "wpa_supplicant.exe не найден!"
+#define IDT_IDTXT_WPAPATH                   ""
+#define IDT_IDTXT_WPAWINDOW                 "Размер окна"
+#define IDT_IDTXT_WPAWINCOL                 "Столбцы"
+#define IDT_IDTXT_WPAWINROW                 "Строки"
+
+#define IDT_IDTXT_NOTTESTED                 " (Не проверено)"
+
+#define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Сценарий"
+#define IDT_IDGRP_SCRIPT                    "Свойства сценария"
+#define IDT_IDCHB_ENABLESCRIPTS             "активировать скрипт"
+#define IDT_IDTXT_SCRIPTPATH                "Путь к сценариям"
+#define IDT_IDCHB_WAITFORSCRIPTS            "дождаться завершения скрипта"
+
+#define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Действия мыши"
+#define IDT_IDGRP_MASELECT                  "Свойства действий мыши"
+#define IDT_IDTXT_MB1DBLCLICK               "Действие при двойном нажатии кнопки 1"
+#define IDT_IDTXT_SMB1DBLCLICK              "Действие по Shift+двойное нажатие кнопки 1"
+#define IDT_IDTXT_CMB1DBLCLICK              "Действие по Ctrl+двойное нажатие кнопки 1"
+#define IDT_IDTXT_AMB1DBLCLICK              "Действие по Alt+двойное нажатие кнопки 1"
+
+#define IDT_IDDLG_PROPERTIES_PAGEERROR      "Обработка ошибок"
+#define IDT_IDGRP_NOTIFYSETUP               "Уведомление об ошибке"
+#define IDT_IDCHB_BEEPPROFILEERR            "звуковой сигнал если профиль не активирован"
+#define IDT_IDCHB_BEEPCONFIGERR             "звуковой сигнал при неправильной конфигурации TCP/IP"
+#define IDT_IDCHB_BEEPRANGE                 "звуковой сигнал при выходе за пределы диапазона"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY    "Экран"
+#define IDT_IDGRP_DISPLAYSETUP              "Свойства экрана 1/2"
+#define IDT_IDTXT_BITMAPSIZE                "Размер индикатора состояния"
+#define IDT_IDTXT_BITMAPROTATION            "Поворот индикатора состояния"
+
+#define IDT_IDDLG_PROPERTIES_PAGEDISPLAY2   "Экран"
+#define IDT_IDGRP_DISPLAYSETUP2             "Свойства экрана 2/2"
+#define IDT_IDTXT_BITMAPSET                 "Текущий индикатор состояния:"
+
+#define IDT_IDDLG_PROPERTIES_PAGEINFO       "Информация"
+#define IDT_IDGRP_PRODINFO                  "Информация о продукте"
+#define IDT_IDTXT_WPSTKVER                  "создано с помощью Workplace Shell Toolkit"
+#define IDT_IDTXT_DUMMY                     "макет текста"
+#define IDT_IDTXT_DUMMY2                    "макет текста 2"
+
+#define IDT_IDTXT_PROGNAME                  __PROGNAME__
+#define IDT_IDTXT_PROGSTEM                  __PROGSTEM__
+#define IDT_IDTXT_VERSION                   __VERSION__
+#define IDT_IDTXT_AUTHORS                   "от " __AUTHORS__
+#define IDT_IDTXT_COPYRIGHT                 "Copyright " __YEARS__ " "  __PROJECT__
+
+// ---------------- dialog resource strings for profile notebook
+
+#define IDT_IDDLG_PROFILE                   "Свойства профиля '%s'"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION    "Подключение"
+#define IDT_IDGRP_PROFILECONNECTION         "Свойства подключения 1/2"
+#define IDT_IDTXT_NAMECAPTION               "Имя профиля"
+#define IDT_IDTXT_MODECAPTION               "Подключено к"
+#define IDT_IDCBX_MODE                      "STA_MODE"
+#define IDT_IDTXT_SSIDCAPTION               "Имя сети / System Service ID (SSID)"
+#define IDT_IDCHB_CREATEIBSS                "Создать сеть, если ничего не найдено"
+#define IDT_IDCHB_INCLUDEINSCAN             "Включить в сканирование подключений"
+
+#define IDT_IDDLG_PROFILE_PAGECONNECTION2   "Подключение"
+#define IDT_IDGRP_PROFILECONNECTION2        "Свойства подключения 2/2"
+#define IDT_IDTXT_SELNETWORK                "Определить тип сети"
+
+#define IDT_IDDLG_PROFILE_PAGESECURITY      "Безопасность"
+#define IDT_IDGRP_PROFILESECURITY           "Свойства безопасности"
+#define IDT_IDTXT_WEPCAPTION                "Шифрование"
+#define IDT_IDTXT_TXKEYCAPTION              "Ключ используемый для передачи"
+#define IDT_IDTXT_WPAPSK                    "Предварительный ключ"
+
+#define IDT_IDDLG_PROFILE_PAGETCPIP         "TCP/IP"
+#define IDT_IDGRP_PROFILETCPIP              "Свойства TCP/IP"
+#define IDT_IDTXT_CONFIGTYPE                "Тип конфигурации"
+#define IDT_IDCHB_OPTIONDNS                 "запросить параметры DNS"
+#define IDT_IDCHB_OPTIONSTATICROUTES        "запросить статические маршруты"
+#define IDT_IDCHB_OPTIONHOSTNAME            "указать имя хоста"
+#define IDT_IDTXT_DHCPNOTACTIVE             "Конфигурация клиента DHCP не активна." \
+                                            "\015\015" \
+                                            "Активируйте её на страницах TCP/IP в свойствах " __PROGNAME__ \
+                                            ", чтобы настроить здесь дополнительные значения."
+#define IDT_IDTXT_TCPIPADDRESS              "Адрес TCP/IP"
+#define IDT_IDTXT_NETMASK                   "Маска сети (для маски по умолчанию оставить пустым)"
+
+#define IDT_IDDLG_PROFILE_PAGEAUTOSTART     "Автозапуск"
+#define IDT_IDGRP_PROFILEAUTOSTART          "Свойства Автозапуска"
+#define IDT_IDCHB_LAUNCHBROWSER             "Запустить веб-браузер при подключении"
+
+#define IDT_IDDLG_CONFIGMORETCPIP           "Параметры TCP/IP для профиля '%s'"
+#define IDT_IDTXT_GATEWAY                   "Шлюз по умолчанию"
+#define IDT_IDCHB_CONFIGDNS                 "Настройка службы доменных имён (DNS)"
+#define IDT_IDTXT_DOMAIN                    "Имя домена TCP/IP"
+#define IDT_IDTXT_DNS                       "Сервер доменных имён"
+#define IDT_IDTXT_MTU                       "Максимальная единица передачи (MTU)"
+#define IDT_IDTXT_MTUMANUAL                 "Определяемое пользователем значение"
+
+#define IDT_IDDLG_KEYGEN                    "Генерировать ключи WEP"
+#define IDT_IDTXT_KEYGENTYPE                "Используемый Генератор ключей"
+#define IDT_IDTXT_PASSPHRASE                "Введите пароль"
+
+#define IDT_IDDLG_NEWPROFILE                "Создать новый профиль из подключения"
+#define IDT_IDTXT_NEWPRFNAME                "Введите имя нового профиля подключения"
+
+#define IDT_IDDLG_SCANHOTSPOT               "Сканировать точки доступа"
+#define IDT_IDTXT_NETSELECT                 "Выбрать тип доступа к сети:"
+
+#define IDT_IDDLG_SELECTHOTSPOTPROFILE      "Выбор профиля"
+#define IDT_IDTXT_SELPROFILE                "Выбрать профиль для сети:"
+
+// ---------------- dialog resource strings for status bitmap dialog
+
+#define IDT_IDDLG_STATUSBMP                 "Индикаторы состояния"
+#define IDT_IDTXT_CURRENTSET                IDT_IDTXT_BITMAPSET
+#define IDT_IDTXT_NEWSET                    "Новый индикатор состояния:"
+
+// ---------------- menu strings
+
+#define IDT_IDMEN_PROPERTIES                "~Свойства"
+#define IDT_IDMEN_ENABLERADIO               "Включить ~Радио"
+#define IDT_IDMEN_SCANCONNECTION            "С~канировать подключения"
+
+#define IDT_IDMEN_HOTSPOT                   "~Общественная точка доступа"
+#define IDT_IDMEN_HOTSPOT_CONNECT           "~Подключится к точке доступа"
+#define IDT_IDMEN_HOTSPOT_BROWSER           "Запустить стандартный ~веб-браузер"
+#define IDT_IDMEN_HOTSPOT_COPYPRF           "~Создать профиль подключения..."
+#define IDT_IDMEN_HOTSPOT_SCAN              "С~канировать точки доступа..."
+#define IDT_IDMEN_HOTSPOT_LAUNCHBROWSER     "Запустить веб-браузер"
+
+#define IDT_IDMEN_EDITPROFILE               "Добавить/~Редактировать профиль..."
+#define IDT_IDMEN_SELECTPROFILE             "~Выбрать профиль"
+
+#define IDT_IDMEN_IPCFG                     "интерфейс ~TCP/IP"
+#define IDT_IDMEN_IPCFG_CONFIG              "(пере)~настроить"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~отключить"
+#define IDT_IDMEN_IPCFG_PING                "~пинг роутера"
+
+#define IDT_IDMEN_WPASUPP                   "WPA ~Запросчик"
+#define IDT_IDMEN_WPASUPP_SHOW              "~Видимый"
+#define IDT_IDMEN_WPASUPP_RECFG             "~Переподключиться"
+#define IDT_IDMEN_WPASUPP_DLEVEL            "~Уровень отладки"
+// keep following values identical to IDT_IDSTR_WPA_DEBUGLEVEL_*
+#define IDT_IDMEN_WPASUPP_DLEVEL_MSGDUMP    "Дамп сообщения (очень подробно)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_DEBUG      "Отладка (подробно)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_INFO       "Информация (обычно)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_WARNING    "Предупреждения (кратко)"
+#define IDT_IDMEN_WPASUPP_DLEVEL_ERROR      "Ошибки (бегло)"
+//
+#define IDT_IDMEN_WPASUPP_DISMISS           "~Закрыть это меню"
+
+#define IDT_IDMEN_SELECTDEVICE              "Устройство ~WLAN"
+
+#define IDT_IDMEN_HELP                      "~Справка"
+
+#define IDT_IDMEN_WINDOWCFG                 "~Окно"
+#define IDT_IDMEN_STAYONTOP                 "~Всегда сверху"
+#define IDT_IDMEN_HIDETLENTRY               "~Скрыть запись в списке задач"
+#define IDT_IDMEN_LARGESIZE                 "~Большой размер окна"
+
+#define IDT_IDMEN_DISPLAYCFG                "~Экран"
+#define IDT_IDMEN_SIZEDEF                   "~По умолчанию"
+#define IDT_IDMEN_SIZE16                    "~16 Пикселей"
+#define IDT_IDMEN_SIZE20                    "~20 Пикселей"
+#define IDT_IDMEN_ROTATE0                   "~0°"
+#define IDT_IDMEN_ROTATE90                  "~90°"
+#define IDT_IDMEN_ROTATE180                 "1~80°"
+#define IDT_IDMEN_ROTATE270                 "2~70°"
+
+#define IDT_IDMEN_EXIT                      "В~ыход"
+
+// ---------------- other strings
+
+#define IDT_IDSTR_PROMPTDELETE              "Удалить профиль '%s' ?"
+#define IDT_IDSTR_PROMPTOVERWRITE           "Файл '%s' уже существует. Можно перезаписать?"
+#define IDT_IDSTR_PROMPTERROREXPORT         "Ошибка при экспорте профиля '%s' в файл '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTERRORIMPORT         "Ошибка при импорте профиля из файла '%s' (rc=%u/0x%04x)"
+#define IDT_IDSTR_PROMPTNOSTATUSBITMAPS     "Каталог '%s' не содержит файлов индикаторов состояния!"
+#define IDT_IDSTR_UNNAMEDPROFILE            "Неименованный профиль"
+
+#define IDT_IDSTR_HELPTITLE                 "Справка"
+#define IDT_IDSTR_PAGEOFPAGES               "Страница %u из %u"
+
+#define IDT_IDSTR_IPCONFLICT                "Адрес TCP/IP, назначенный интерфейсу беспроводного устройства, " \
+                                            "конфликтует с адресом, назначенным интерфейсу сеть%u." \
+                                            "\015\015"
+#define IDT_IDSTR_IPCONFLICT2               "Нажмите 'Да', чтобы отключить интерфейс сеть%u, 'Нет', чтобы " \
+                                            "аннулировать настройку беспроводного интерфейса устройства."
+#define IDT_IDSTR_ENCNOTSUPPORTED           "Ошибка:\015" \
+                                            "%s настроенный для профиля подключения '%s' " \
+                                            "не поддерживается устройством '%s'"
+
+#define IDT_IDSTR_STATIONMODE_BSS           "Базовый/Расширенный набор служб (BSS/ESS)"
+#define IDT_IDSTR_STATIONMODE_ADHOC         "Режим прямого подключения (ADHOC)"
+
+#define IDT_IDSTR_NETWORK_ANY               "<все сети>"
+#define IDT_IDSTR_NETWORK_80211B_11MBIT     "IEEE 802.11b - 11 Мбит 2.4 ГГц"
+#define IDT_IDSTR_NETWORK_80211G_54MBIT     "IEEE 802.11g - 54 Мбит 2.4 ГГц"
+#define IDT_IDSTR_NETWORK_80211A_54MBIT     "IEEE 802.11a - 54 Мбит 5 ГГц"
+
+#define IDT_IDSTR_WEPMODE_DISABLED          "Без шифрования"
+#define IDT_IDSTR_WEPMODE_WEP64             "Wired Equivalent Privacy 64 бит (WEP64)"
+#define IDT_IDSTR_WEPMODE_WEP128            "Wired Equivalent Privacy 128 бит (WEP128)"
+#define IDT_IDSTR_WEPMODE_WPA_PSK           "Защищённый Wi-Fi (WPA-PSK)"
+#define IDT_IDSTR_WEPMODE_WPA2_PSK          "Защищённый Wi-Fi (WPA2-PSK)"
+
+#define IDT_IDSTR_MTUTYPE_ETHERNETMAX       "По умолчанию для Ethernet"
+#define IDT_IDSTR_MTUTYPE_DSL               "Оптимизировано для DSL"
+#define IDT_IDSTR_MTUTYPE_USERDEFINED       "Определено пользователем"
+
+#define IDT_IDSTR_CONFIGTYPE_NONE           "Не настраивать"
+#define IDT_IDSTR_CONFIGTYPE_DHCP           "Настроить автоматически с DHCP"
+#define IDT_IDSTR_CONFIGTYPE_MANUALLY       "Настроить вручную"
+
+#define IDT_IDSTR_RADIOPROFILE              "Сохранить настройку от крайнего выключения"
+#define IDT_IDSTR_RADIOON                   "Активировать радио при запуске"
+#define IDT_IDSTR_RADIOOFF                  "Деактивировать радио при запуске"
+
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Перейти на следующий профиль или начать сканирование подключений"
+#define IDT_IDSTR_MB1DBL_NEXTPRF            "Перейти к следующему профилю"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Включить/отключить радио"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Отключить/включить интерфейс TCP/IP"
+#define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Свойства"
+#define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Сканировать точки доступа"
+#define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "Добавить/Редактировать профиль"
+
+#define IDT_IDSTR_HOTSPOT_PRFNAME           "<Общественная точка доступа>"
+
+#define IDT_IDSTR_DISPLAY_DEFAULT_16        "Использовать системное значение (текущее 16 пикселей)"
+#define IDT_IDSTR_DISPLAY_DEFAULT_20        "Использовать системное значение (текущее 20 пикселей)"
+#define IDT_IDSTR_DISPLAY_FORCE_16          "Всегда 16 пикселей"
+#define IDT_IDSTR_DISPLAY_FORCE_20          "Всегда 20 пикселей"
+
+#define IDT_IDSTR_ROTATION_0                "0°"
+#define IDT_IDSTR_ROTATION_90               "90°"
+#define IDT_IDSTR_ROTATION_180              "180°"
+#define IDT_IDSTR_ROTATION_270              "270°"
+
+#define IDT_IDSTR_CONFLRESOLVE_PROMPT       "Рекомендация пользователя"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPWLAN     "Сохранить конфигурацию беспроводного интерфейса"
+#define IDT_IDSTR_CONFLRESOLVE_KEEPOTHER    "Сохранить конфигурацию другого интерфейса"
+#define IDT_IDSTR_CONFLRESOLVE_AUTO         "Автоматически"
+
+#define IDT_IDSTR_DHIFOVERRIDENR_0          "сеть0"
+#define IDT_IDSTR_DHIFOVERRIDENR_1          "сеть1"
+#define IDT_IDSTR_DHIFOVERRIDENR_2          "сеть2"
+#define IDT_IDSTR_DHIFOVERRIDENR_3          "сеть3"
+#define IDT_IDSTR_DHIFOVERRIDENR_4          "сеть4"
+#define IDT_IDSTR_DHIFOVERRIDENR_5          "сеть5"
+#define IDT_IDSTR_DHIFOVERRIDENR_6          "сеть6"
+#define IDT_IDSTR_DHIFOVERRIDENR_7          "сеть7"
+#define IDT_IDSTR_DHIFOVERRIDENR_8          "сеть8"
+#define IDT_IDSTR_DHIFOVERRIDENR_9          "сеть9"
+
+#define IDT_IDSTR_TITLE_LOADBITMAPSET       "Загрузить набор состояний из каталога"
+#define IDT_IDSTR_TITLE_SETSCRIPTDIR        "Установить каталог сценария"
+
+// keep following values identical to IDT_IDMEN_WPASUPP_DLEVEL_*
+#define IDT_IDSTR_WPA_DEBUGLEVEL_MSGDUMP    "Дамп сообщения (очень подробно)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_DEBUG      "Отладка (подробно)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_INFO       "Информация (обычно)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_WARNING    "Предупреждения (кратко)"
+#define IDT_IDSTR_WPA_DEBUGLEVEL_ERROR      "Ошибки (бегло)"
+
+#define IDT_IDSTR_DAMAGED_PROFILE           "<-- повреждён"
+
+// ---------------- status strings
+
+#define IDT_IDSTR_STATUS_NOCARDDETECTED     "Не обнаружена карта WLAN:"
+#define IDT_IDSTR_STATUS_DISABLED           "Отключено"
+#define IDT_IDSTR_STATUS_SEARCHING          "Поиск..."
+#define IDT_IDSTR_STATUS_CONNECTEDIBBS      "Подключение IBSS"
+#define IDT_IDSTR_STATUS_CONNECTEDESS       "Подключение ESS"
+#define IDT_IDSTR_STATUS_OUTOFRANGE         "Вне зоны приёма!"
+#define IDT_IDSTR_STATUS_CONNECTEDWDS       "Подключение WDS"
+#define IDT_IDSTR_STATUS_INTERNALERROR      "Внутренняя ошибка!"
+#define IDT_IDSTR_STATUS_NOTINSTALLED       "Драйвер WLan не установлен!"
+#define IDT_IDSTR_STATUS_CONFIGURING        "IP-интерфейс настраивается"
+#define IDT_IDSTR_STATUS_NODATAACCESS       "Wireless LAN Monitor уже активен!"
+#define IDT_IDSTR_STATUS_IPDISABLED         "IP-интерфейс отключён"
+#define IDT_IDSTR_STATUS_SCRIPT             "Сценарий выполняется..."
+
+// ---------------- status bitmap descriptions
+
+#define IDT_IDSTR_STATUSBITMAP_CONNNONE     "Вне зоны приёма"
+#define IDT_IDSTR_STATUSBITMAP_CONN20       "Уровень сигнала 20%"
+#define IDT_IDSTR_STATUSBITMAP_CONN40       "Уровень сигнала 40%"
+#define IDT_IDSTR_STATUSBITMAP_CONN60       "Уровень сигнала 60%"
+#define IDT_IDSTR_STATUSBITMAP_CONN80       "Уровень сигнала 80%"
+#define IDT_IDSTR_STATUSBITMAP_CONN100      "Уровень сигнала 100%"
+#define IDT_IDSTR_STATUSBITMAP_NOCARD       "Нет карты WLAN"
+#define IDT_IDSTR_STATUSBITMAP_NODRIVER     "Нет драйвера WLAN"
+#define IDT_IDSTR_STATUSBITMAP_DISABLED     "Радио отключено"
+#define IDT_IDSTR_STATUSBITMAP_SEARCHING    "Поиск подключения для текущего профиля"
+#define IDT_IDSTR_STATUSBITMAP_SCANNING     "Поиск подключения по профилям"
+#define IDT_IDSTR_STATUSBITMAP_CONFIGURING  "Настройка интерфейса TCP/IP"
+#define IDT_IDSTR_STATUSBITMAP_NODATAACCESS "Wireless LAN Monitor уже активен"
+#define IDT_IDSTR_STATUSBITMAP_IPDISABLED   "Интерфейс TCP/IP деактивирован"
+#define IDT_IDSTR_STATUSBITMAP_SCRIPT       "Выполнение сценария"
+
+// ---------------- status bitmap container titles and predefined values
+
+#define IDT_IDSTR_TITLE_16PIXEL             "16 пикселей"
+#define IDT_IDSTR_TITLE_20PIXEL             "20 пикселей"
+#define IDT_IDSTR_TITLE_DESCRIPTION         "Назначение"
+#define IDT_IDSTR_TITLE_RESOURCE            "Источник"
+#define IDT_IDSTR_DEFAULTSOURCE             "-внутренний-"
+
+// ---------------- scan dialog container titles
+
+#define IDT_IDSTR_TITLE_TYPE                "Тип"
+#define IDT_IDSTR_TITLE_SSID                "Имя сети (SSID)"
+#define IDT_IDSTR_TITLE_PROFILES            "Соответствующие профили"
+#define IDT_IDSTR_TITLE_ACCESSTYPE          "Тип доступа"
+#define IDT_IDSTR_TITLE_SIGNAL              "Сигнал"
+#define IDT_IDSTR_TITLE_CHANNEL             "Канал"
+#define IDT_IDSTR_TITLE_MACADDRESS          "MAC-адрес"
+
+#define IDT_IDSTR_ITEM_HIDDEN               "<скрытая>"
+#define IDT_IDSTR_ITEM_PUBLIC               "общая"
+#define IDT_IDSTR_ITEM_PRIVATE              "частная"
+
+#define IDT_IDSTR_FILTER_NETTYPE_ALL        "Все сети"
+#define IDT_IDSTR_FILTER_NETTYPE_PUBLIC     "Общие сети"
+#define IDT_IDSTR_FILTER_NETTYPE_PRIVATE    "Частные сети"
+
+#endif // COMMONENG_RCH
+
