@@ -31,12 +31,16 @@ vac3.08 respectively.
 - make_ship.cmd creates ..\xwlan_ship directory, copies all files needed for 
   distribution and zips together the whole package. Clear DEBUG environment
   variable (set DEBUG=) and run nc.cmd and n.cmd before. 'make_ship CLEAN' 
-  deletes old files in the ship directory before.
+  deletes old files in the ship directory before. Make a RELEASE build before! 
+  (set DEBUG=)
 
 - For new releases adopt in config.in -
   VERSION_MAJOR, VERSION_MINOR, VERSIONLIT, REVISION, BUILD
   make_buildlevel.cmd is used to set proper bldlevel information.
   Run 'nmake clean' (nc.cmd) before 'nmake all' (n.cmd)
+  
+- Put %unixroot%\usr\libexec\bin\find.exe out of the way (xwlan needs 
+  \os2\find.exe)
 
 - Debugging WPS start (second pmshell instance)
   To boot to command line set in config.sys 'PROTSHELL=L:\OS2\cmd.EXE'. From

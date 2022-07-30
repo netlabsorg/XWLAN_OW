@@ -10,6 +10,6 @@
 ;
 ;****************************************************************************
 NAME XWLPRF WINDOWCOMPAT
-DESCRIPTION '@#NETLABS:3.13#@##1## 2017-12-08 19:07         BANZAI::::007::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2017'
+DESCRIPTION '@#NETLABS:3.14.beta12#@##1## 2022-07-30 14:00         MUFASA::::012::@@  XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project 2003-2022'
 PROTMODE
-STACKSIZE  65535
+STACKSIZE  0xFFFF

@@ -56,3 +56,6 @@ else
 /* set up Workplace Shell Toolkit */
 'call p:\wpstk170\bin\wtkenv.cmd vac3.65'
 
+/* put %unixroot%\usr\libexec\bin\find.exe out of the way */
+'call set path=m:\os2;%path%'
+

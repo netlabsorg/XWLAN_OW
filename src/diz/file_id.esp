@@ -1,0 +1,10 @@
+(vx.xx) XWLAN - Monitor inal mbrico del XCenter
+Este m¢dulo del XCenter le permite vigilar
+el estado de sus dispositivos de red inal mbricos,
+con soporte para perfiles de conexi¢n, b£squeda
+autom tica de conexiones, generaci¢n de claves
+y cifrado WEP y WPA/WPA2. Disponible tambi‚n
+como programa independiente; requiere adaptador
+inal mbrico y controlador.
+Idiomas: DE EN ES IT NL SV
+P gina principal: http://wlan.netlabs.org
