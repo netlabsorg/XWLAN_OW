@@ -71,7 +71,7 @@
 #define IDT_IDPBS_APPLY                     "Пр~именить"
 #define IDT_IDPBS_REFRESH                   "~Обновить"
 #define IDT_IDPBS_CONNECT                   "По~дключить"
-#define IDT_IDPBS_EDITSCRIPT                "~Редактировать сценарий"
+#define IDT_IDPBS_EDITSCRIPT                "~Редактор сценария"
 #define IDT_IDPBS_OPEN                      "Откр~ыть"
 #define IDT_IDPBS_VIEWLOG                   "Показать ~журнал"
 
@@ -164,9 +164,9 @@
 
 #define IDT_IDDLG_PROPERTIES_PAGESCRIPT     "Сценарий"
 #define IDT_IDGRP_SCRIPT                    "Свойства сценария"
-#define IDT_IDCHB_ENABLESCRIPTS             "активировать скрипт"
+#define IDT_IDCHB_ENABLESCRIPTS             "Активировать скрипт"
 #define IDT_IDTXT_SCRIPTPATH                "Путь к сценариям"
-#define IDT_IDCHB_WAITFORSCRIPTS            "дождаться завершения скрипта"
+#define IDT_IDCHB_WAITFORSCRIPTS            "Дождаться завершения скрипта"
 
 #define IDT_IDDLG_PROPERTIES_PAGEMOUSE      "Действия мыши"
 #define IDT_IDGRP_MASELECT                  "Свойства действий мыши"
@@ -285,10 +285,10 @@
 #define IDT_IDMEN_EDITPROFILE               "Добавить/~Редактировать профиль..."
 #define IDT_IDMEN_SELECTPROFILE             "~Выбрать профиль"
 
-#define IDT_IDMEN_IPCFG                     "интерфейс ~TCP/IP"
-#define IDT_IDMEN_IPCFG_CONFIG              "(пере)~настроить"
-#define IDT_IDMEN_IPCFG_UNCONFIG            "~отключить"
-#define IDT_IDMEN_IPCFG_PING                "~пинг роутера"
+#define IDT_IDMEN_IPCFG                     "Интерфейс ~TCP/IP"
+#define IDT_IDMEN_IPCFG_CONFIG              "(Пере)~Настроить"
+#define IDT_IDMEN_IPCFG_UNCONFIG            "~Отключить"
+#define IDT_IDMEN_IPCFG_PING                "~Пинг роутера"
 
 #define IDT_IDMEN_WPASUPP                   "WPA ~Запросчик"
 #define IDT_IDMEN_WPASUPP_SHOW              "~Видимый"
@@ -370,10 +370,10 @@
 #define IDT_IDSTR_RADIOON                   "Активировать радио при запуске"
 #define IDT_IDSTR_RADIOOFF                  "Деактивировать радио при запуске"
 
-#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Перейти на следующий профиль или начать сканирование подключений"
+#define IDT_IDSTR_MB1DBL_NEXTPRFSCAN        "Перейти к следующему профилю или Сканировать подключения"
 #define IDT_IDSTR_MB1DBL_NEXTPRF            "Перейти к следующему профилю"
-#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Включить/отключить радио"
-#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Отключить/включить интерфейс TCP/IP"
+#define IDT_IDSTR_MB1DBL_ENABLERADIO        "Включить/Отключить радио"
+#define IDT_IDSTR_MB1DBL_DISABLETCPIP       "Отключить/Включить интерфейс TCP/IP"
 #define IDT_IDSTR_MB1DBL_DLGPROPERTIES      "Свойства"
 #define IDT_IDSTR_MB1DBL_DLGHOTSPOTSCAN     "Сканировать точки доступа"
 #define IDT_IDSTR_MB1DBL_DLGEDITPROFILE     "Добавить/Редактировать профиль"
