@@ -200,6 +200,7 @@ BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, US
 BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd);
 VOID ClientProcessUpdate( HWND hwnd, PCLIENTDATA pcd, ULONG ulFlags);
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen);
+VOID ClientSetDefaultFont( HWND hwnd);
 APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName, HFILE hfileDriver,
                                      PBOOL pfFromDriver);

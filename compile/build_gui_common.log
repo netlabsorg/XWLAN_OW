@@ -1,5 +1,3 @@
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\common.err -fo=..\..\..\release\common.obj common.c
-common.c(34): Warning! W202: Symbol '_dummy' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\bindings.err -fo=..\..\..\release\bindings.obj bindings.c
 bindings.c(63): Warning! W111: Meaningless use of an expression
 bindings.c(72): Warning! W111: Meaningless use of an expression
@@ -76,13 +74,13 @@ client.c(4195): Warning! W111: Meaningless use of an expression
 client.c(4207): Warning! W111: Meaningless use of an expression
 client.c(4262): Warning! W202: Symbol 'pszNetworkInUse' has been defined, but not referenced
 client.c(4261): Warning! W202: Symbol 'ulNetworkInUse' has been defined, but not referenced
-client.c(4563): Warning! W202: Symbol 'rc' has been defined, but not referenced
-client.c(4564): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
-client.c(4565): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
-client.c(4595): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4677): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
-client.c(4675): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4941): Warning! W111: Meaningless use of an expression
+client.c(4589): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(4590): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(4591): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(4621): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4703): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
+client.c(4701): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4967): Warning! W111: Meaningless use of an expression
 client.c(100): Warning! W202: Symbol 'szHelpFile' has been defined, but not referenced
 client.c(433): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\init.err -fo=..\..\..\release\init.obj init.c
@@ -163,7 +161,6 @@ wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_com
 keygen.c(80): Warning! W202: Symbol 'rc' has been defined, but not referenced
 keygen.c(79): Warning! W202: Symbol 'fResult' has been defined, but not referenced
 keygen.c(182): Warning! W202: Symbol 'pbData' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\nwepgen.err -fo=..\..\..\release\nwepgen.obj nwepgen.c
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\script.err -fo=..\..\..\release\script.obj script.c
 script.c(379): Warning! W202: Symbol 'pszFile' has been defined, but not referenced
 script.c(378): Warning! W202: Symbol 'ulRedirCount' has been defined, but not referenced
@@ -191,6 +188,6 @@ scandlg.c(1201): Warning! W202: Symbol 'i' has been defined, but not referenced
 scandlg.c(840): Warning! W202: Symbol 'psrec' has been defined, but not referenced
 scandlg.c(105): Warning! W202: Symbol 'apszNetworkTypes' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\browser.err -fo=..\..\..\release\browser.obj browser.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\abtrace.err -fo=..\..\..\release\abtrace.obj abtrace.c
+del ..\..\..\release\common.lib
 wlib -q -b -n ..\..\..\release\common.lib ..\..\..\release\common.obj ..\..\..\release\bindings.obj ..\..\..\release\client.obj ..\..\..\release\init.obj ..\..\..\release\pmhelper.obj ..\..\..\release\profile.obj ..\..\..\release\profile1000.obj ..\..\..\release\defaults.obj ..\..\..\release\status.obj ..\..\..\release\statusbmpcnr.obj ..\..\..\release\profiledlg.obj ..\..\..\release\properties.obj ..\..\..\release\propertiesdlg.obj ..\..\..\release\selectdlg.obj ..\..\..\release\keygen.obj ..\..\..\release\nwepgen.obj ..\..\..\release\script.obj ..\..\..\release\scandlg.obj ..\..\..\release\browser.obj ..\..\..\release\abtrace.obj
 common : done

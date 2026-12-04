@@ -3,38 +3,17 @@ wlanstat.c(62): Warning! W202: Symbol 'szMessage' has been defined, but not refe
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wlclient.err -fo=..\..\..\release\wlclient.obj wlclient.c
 wlclient.c(164): Warning! W202: Symbol 'i' has been defined, but not referenced
 wlclient.c(165): Warning! W202: Symbol 'pulResId' has been defined, but not referenced
-wlclient.c(398): Warning! W202: Symbol 'swp' has been defined, but not referenced
+wlclient.c(399): Warning! W202: Symbol 'swp' has been defined, but not referenced
 wlclient.c(149): Warning! W202: Symbol 'rc' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wlframe.err -fo=..\..\..\release\wlframe.obj wlframe.c
 wlframe.c(106): Warning! W202: Symbol 'drd' has been defined, but not referenced
 wlframe.c(104): Warning! W202: Symbol 'sc' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlanstat.res wlanstat.rc
 wlink @..\..\..\compile\wlanstat.lnk
 wrc -bt=os2 -q ..\..\..\compile\wlanstat.res ..\..\..\release\wlanstat.exe
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\resource.err -fo=..\..\..\release\resource.obj resource.c
-resource.c(24): Warning! W202: Symbol 'dummy' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstdeu.res wlanstat.rc
-wlink @..\..\..\compile\wlstdeu.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstdeu.res ..\..\..\release\nls\wlstdeu.nls
 wlstdeu.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstsve.res wlanstat.rc
-wlink @..\..\..\compile\wlstsve.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstsve.res ..\..\..\release\nls\wlstsve.nls
 wlstsve.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstita.res wlanstat.rc
-wlink @..\..\..\compile\wlstita.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstita.res ..\..\..\release\nls\wlstita.nls
 wlstita.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstnld.res wlanstat.rc
-wlink @..\..\..\compile\wlstnld.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstnld.res ..\..\..\release\nls\wlstnld.nls
 wlstnld.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstesp.res wlanstat.rc
-wlink @..\..\..\compile\wlstesp.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstesp.res ..\..\..\release\nls\wlstesp.nls
 wlstesp.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstrus.res wlanstat.rc
-wlink @..\..\..\compile\wlstrus.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstrus.res ..\..\..\release\nls\wlstrus.nls
 wlstrus.nls : done
 wlanstat : done

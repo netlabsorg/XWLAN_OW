@@ -175,6 +175,7 @@ switch (msg)
 
       // initialize bubble help
       WtkInitializeBubbleHelp( hwnd, NULL, &pcd->hwndBubbleHelp);
+      ClientSetDefaultFont( pcd->hwndBubbleHelp);
       _updateTooltipText( pcd);
 
       // set defaults before loading settings

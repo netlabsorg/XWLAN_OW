@@ -7,32 +7,23 @@ xwlan.c(111): Warning! W202: Symbol '_activateTooltipText' has been defined, but
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlproperties.err -fo=..\..\..\release\xwlproperties.obj xwlproperties.c
 xwlproperties.c(47): Warning! W202: Symbol 'rc' has been defined, but not referenced
 xwlproperties.c(46): Warning! W202: Symbol 'ulResult' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlan.res xwlan.rc
 wlink @..\..\..\compile\xwlan.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlan.res ..\..\..\release\xwlan.dll
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\resource.err -fo=..\..\..\release\resource.obj resource.c
-resource.c(24): Warning! W202: Symbol 'dummy' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlandeu.res xwlan.rc
 wlink @..\..\..\compile\xwlandeu.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlandeu.res ..\..\..\release\nls\xwlandeu.nls
 xwlandeu.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlansve.res xwlan.rc
 wlink @..\..\..\compile\xwlansve.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlansve.res ..\..\..\release\nls\xwlansve.nls
 xwlansve.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanita.res xwlan.rc
 wlink @..\..\..\compile\xwlanita.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanita.res ..\..\..\release\nls\xwlanita.nls
 xwlanita.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlannld.res xwlan.rc
 wlink @..\..\..\compile\xwlannld.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlannld.res ..\..\..\release\nls\xwlannld.nls
 xwlannld.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanesp.res xwlan.rc
 wlink @..\..\..\compile\xwlanesp.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanesp.res ..\..\..\release\nls\xwlanesp.nls
 xwlanesp.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanrus.res xwlan.rc
 wlink @..\..\..\compile\xwlanrus.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanrus.res ..\..\..\release\nls\xwlanrus.nls
 xwlanrus.nls : done

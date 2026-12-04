@@ -1,108 +1,6 @@
-XWLAN OpenWatcom build  4 Dec 2026 11:46:01   flags:
-
-===== lib\trcapi =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\trcapi.err -fo=..\..\..\release\trcapi.obj trcapi.c
-trcapi.c(38): Warning! W202: Symbol '_dummy' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\trcmsg.err -fo=..\..\..\release\trcmsg.obj trcmsg.c
-trcmsg.c(273): Warning! W202: Symbol 'pP' has been defined, but not referenced
-trcmsg.c(209): Warning! W202: Symbol 'i' has been defined, but not referenced
-trcmsg.c(61): Warning! W202: Symbol '__initEntry' has been defined, but not referenced
-wlib -q -b -n ..\..\..\release\trcapi.lib ..\..\..\release\trcapi.obj ..\..\..\release\trcmsg.obj
-trcapi : done
-
-===== lib\cprofile =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\cprofile.err -fo=..\..\..\release\cprofile.obj cprofile.c
-wlib -q -b -n ..\..\..\release\cprofile.lib ..\..\..\release\cprofile.obj
-cprofile : done
-
-===== lib\dltcp =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\dltcp.err -fo=..\..\..\release\dltcp.obj dltcp.c
-wlib -q -b -n ..\..\..\release\dltcp.lib ..\..\..\release\dltcp.obj
-dltcp : done
-
-===== lib\wpacli =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wpacli.err -fo=..\..\..\release\wpacli.obj wpacli.c
-wpacli.c(149): Warning! W304: Return type 'int' assumed for function '_executeCommand'
-wpacli.c(189): Warning! W111: Meaningless use of an expression
-wpacli.c(189): Warning! W111: Meaningless use of an expression
-wpacli.c(216): Warning! W111: Meaningless use of an expression
-wpacli.c(216): Warning! W111: Meaningless use of an expression
-wpacli.c(239): Warning! W111: Meaningless use of an expression
-wpacli.c(239): Warning! W111: Meaningless use of an expression
-wpacli.c(156): Warning! W202: Symbol 'ulReplyLen' has been defined, but not referenced
-wpacli.c(303): Warning! W124: Comparison result always 0
-wpacli.c(312): Warning! W111: Meaningless use of an expression
-wpacli.c(312): Warning! W111: Meaningless use of an expression
-wpacli.c(324): Warning! W111: Meaningless use of an expression
-wpacli.c(324): Warning! W111: Meaningless use of an expression
-wpacli.c(345): Warning! W111: Meaningless use of an expression
-wpacli.c(345): Warning! W111: Meaningless use of an expression
-wpacli.c(491): Warning! W111: Meaningless use of an expression
-wpacli.c(492): Warning! W111: Meaningless use of an expression
-wpacli.c(492): Warning! W111: Meaningless use of an expression
-wpacli.c(492): Warning! W111: Meaningless use of an expression
-wpacli.c(485): Warning! W202: Symbol 'pbuf' has been defined, but not referenced
-wpacli.c(669): Warning! W202: Symbol 'szConfigFile' has been defined, but not referenced
-wpacli.c(797): Warning! W202: Symbol 'i' has been defined, but not referenced
-wpacli.c(868): Warning! W202: Symbol 'i' has been defined, but not referenced
-wpacli.c(919): Warning! W202: Symbol 'uchEnvString' has been defined, but not referenced
-wpacli.c(917): Warning! W202: Symbol 'ulWritten' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wpactrl.err -fo=..\..\..\release\wpactrl.obj wpactrl.c
-wpactrl.c(66): Warning! W202: Symbol 'uchNewVisibility' has been defined, but not referenced
-wlib -q -b -n ..\..\..\release\wpacli.lib ..\..\..\release\wpacli.obj ..\..\..\release\wpactrl.obj
-wpacli : done
-
-===== lib\drvapi =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvapi.err -fo=..\..\..\release\drvapi.obj drvapi.c
-D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
-drvapi.c(47): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvaccess.err -fo=..\..\..\release\drvaccess.obj drvaccess.c
-drvaccess.c(339): Warning! W202: Symbol 'hmod' has been defined, but not referenced
-drvaccess.c(370): Warning! W202: Symbol 'szError' has been defined, but not referenced
-drvaccess.c(863): Warning! W202: Symbol 'i' has been defined, but not referenced
-drvaccess.c(865): Warning! W202: Symbol 'pdc' has been defined, but not referenced
-drvaccess.c(1136): Warning! W202: Symbol 'pdc' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvwepkey.err -fo=..\..\..\release\drvwepkey.obj drvwepkey.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvtcp.err -fo=..\..\..\release\drvtcp.obj drvtcp.c
-drvtcp.c(301): Warning! W202: Symbol 'dhcpcfg' has been defined, but not referenced
-drvtcp.c(591): Warning! W202: Symbol 'ulHostPart' has been defined, but not referenced
-drvtcp.c(673): Warning! W202: Symbol 'usFlags' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvbindings.err -fo=..\..\..\release\drvbindings.obj drvbindings.c
-drvbindings.c(122): Warning! W202: Symbol 'pib' has been defined, but not referenced
-drvbindings.c(186): Warning! W202: Symbol 'ulInterfacesCopied' has been defined, but not referenced
-wlib -q -b -n ..\..\..\release\drvapi.lib ..\..\..\release\drvapi.obj ..\..\..\release\drvaccess.obj ..\..\..\release\drvwepkey.obj ..\..\..\release\drvtcp.obj ..\..\..\release\drvbindings.obj
-drvapi : done
-
-===== lib\tcpcfg =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpcfg.err -fo=..\..\..\release\tcpcfg.obj tcpcfg.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcparp.err -fo=..\..\..\release\tcparp.obj tcparp.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdebug.err -fo=..\..\..\release\tcpdebug.obj tcpdebug.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdhcp.err -fo=..\..\..\release\tcpdhcp.obj tcpdhcp.c
-tcpdhcp.c(328): Warning! W202: Symbol 'ulSpaceLen' has been defined, but not referenced
-tcpdhcp.c(875): Warning! W202: Symbol 'uchEnvString' has been defined, but not referenced
-tcpdhcp.c(873): Warning! W202: Symbol 'ulWritten' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdns.err -fo=..\..\..\release\tcpdns.obj tcpdns.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcphosts.err -fo=..\..\..\release\tcphosts.obj tcphosts.c
-tcphosts.c(62): Warning! W202: Symbol 'pszNextLine' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpif.err -fo=..\..\..\release\tcpif.obj tcpif.c
-tcpif.c(112): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
-tcpif.c(201): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
-tcpif.c(286): Warning! W202: Symbol 'ulDestination' has been defined, but not referenced
-tcpif.c(453): Warning! W202: Symbol 'fDebugShowCommands' has been defined, but not referenced
-tcpif.c(540): Warning! W202: Symbol 'rc' has been defined, but not referenced
-tcpif.c(580): Warning! W202: Symbol 'rc' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcplabel.err -fo=..\..\..\release\tcplabel.obj tcplabel.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcproute.err -fo=..\..\..\release\tcproute.obj tcproute.c
-tcproute.c(160): Warning! W202: Symbol 'pszInterface' has been defined, but not referenced
-tcproute.c(261): Warning! W202: Symbol 'ulRemainingSize' has been defined, but not referenced
-tcproute.c(63): Warning! W202: Symbol '_dumpNetstat' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpsetup.err -fo=..\..\..\release\tcpsetup.obj tcpsetup.c
-wlib -q -b -n ..\..\..\release\tcpcfg.lib ..\..\..\release\tcpcfg.obj ..\..\..\release\tcparp.obj ..\..\..\release\tcpdebug.obj ..\..\..\release\tcpdhcp.obj ..\..\..\release\tcpdns.obj ..\..\..\release\tcphosts.obj ..\..\..\release\tcpif.obj ..\..\..\release\tcplabel.obj ..\..\..\release\tcproute.obj ..\..\..\release\tcpsetup.obj
-tcpcfg : done
+XWLAN OpenWatcom build  4 Dec 2026 12:37:17   flags:
 
 ===== gui\common =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\common.err -fo=..\..\..\release\common.obj common.c
-common.c(34): Warning! W202: Symbol '_dummy' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\bindings.err -fo=..\..\..\release\bindings.obj bindings.c
 bindings.c(63): Warning! W111: Meaningless use of an expression
 bindings.c(72): Warning! W111: Meaningless use of an expression
@@ -179,13 +77,13 @@ client.c(4195): Warning! W111: Meaningless use of an expression
 client.c(4207): Warning! W111: Meaningless use of an expression
 client.c(4262): Warning! W202: Symbol 'pszNetworkInUse' has been defined, but not referenced
 client.c(4261): Warning! W202: Symbol 'ulNetworkInUse' has been defined, but not referenced
-client.c(4563): Warning! W202: Symbol 'rc' has been defined, but not referenced
-client.c(4564): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
-client.c(4565): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
-client.c(4595): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4677): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
-client.c(4675): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4941): Warning! W111: Meaningless use of an expression
+client.c(4589): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(4590): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(4591): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(4621): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4703): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
+client.c(4701): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4967): Warning! W111: Meaningless use of an expression
 client.c(100): Warning! W202: Symbol 'szHelpFile' has been defined, but not referenced
 client.c(433): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\init.err -fo=..\..\..\release\init.obj init.c
@@ -266,7 +164,6 @@ wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_com
 keygen.c(80): Warning! W202: Symbol 'rc' has been defined, but not referenced
 keygen.c(79): Warning! W202: Symbol 'fResult' has been defined, but not referenced
 keygen.c(182): Warning! W202: Symbol 'pbData' has been defined, but not referenced
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\nwepgen.err -fo=..\..\..\release\nwepgen.obj nwepgen.c
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\script.err -fo=..\..\..\release\script.obj script.c
 script.c(379): Warning! W202: Symbol 'pszFile' has been defined, but not referenced
 script.c(378): Warning! W202: Symbol 'ulRedirCount' has been defined, but not referenced
@@ -294,55 +191,9 @@ scandlg.c(1201): Warning! W202: Symbol 'i' has been defined, but not referenced
 scandlg.c(840): Warning! W202: Symbol 'psrec' has been defined, but not referenced
 scandlg.c(105): Warning! W202: Symbol 'apszNetworkTypes' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\browser.err -fo=..\..\..\release\browser.obj browser.c
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\abtrace.err -fo=..\..\..\release\abtrace.obj abtrace.c
+del ..\..\..\release\common.lib
 wlib -q -b -n ..\..\..\release\common.lib ..\..\..\release\common.obj ..\..\..\release\bindings.obj ..\..\..\release\client.obj ..\..\..\release\init.obj ..\..\..\release\pmhelper.obj ..\..\..\release\profile.obj ..\..\..\release\profile1000.obj ..\..\..\release\defaults.obj ..\..\..\release\status.obj ..\..\..\release\statusbmpcnr.obj ..\..\..\release\profiledlg.obj ..\..\..\release\properties.obj ..\..\..\release\propertiesdlg.obj ..\..\..\release\selectdlg.obj ..\..\..\release\keygen.obj ..\..\..\release\nwepgen.obj ..\..\..\release\script.obj ..\..\..\release\scandlg.obj ..\..\..\release\browser.obj ..\..\..\release\abtrace.obj
 common : done
-
-===== lib\dim =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h   -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\dim.err -fo=..\..\..\release\dim.obj dim.c
-wlib -q -b -n ..\..\..\release\dim.lib ..\..\..\release\dim.obj
-dim : done
-
-===== lib\dim\genprism =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\..\compile\genprism.err -fo=..\..\..\..\release\genprism.obj genprism.c
-genprism.c(84): Warning! W202: Symbol 'ulDatalen' has been defined, but not referenced
-genprism.c(179): Warning! W202: Symbol 'p' has been defined, but not referenced
-genprism.c(363): Warning! W202: Symbol 'i' has been defined, but not referenced
-D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
-wlink @..\..\..\..\compile\genprism.lnk
-genprism : done
-
-===== lib\dim\genmac =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG -i=wrapper -i=ndis -d_PMPRINTF_ -fr=..\..\..\..\compile\genmac.err -fo=..\..\..\..\release\genmac.obj genmac.c
-genmac.c(194): Warning! W111: Meaningless use of an expression
-genmac.c(194): Warning! W111: Meaningless use of an expression
-genmac.c(194): Warning! W111: Meaningless use of an expression
-genmac.c(194): Warning! W111: Meaningless use of an expression
-genmac.c(194): Warning! W111: Meaningless use of an expression
-genmac.c(243): Warning! W111: Meaningless use of an expression
-genmac.c(243): Warning! W111: Meaningless use of an expression
-genmac.c(243): Warning! W111: Meaningless use of an expression
-genmac.c(243): Warning! W111: Meaningless use of an expression
-genmac.c(243): Warning! W111: Meaningless use of an expression
-genmac.c(342): Warning! W202: Symbol 'ulLastStatus' has been defined, but not referenced
-genmac.c(504): Warning! W202: Symbol 'szDriverName' has been defined, but not referenced
-genmac.c(533): Warning! W202: Symbol 'p' has been defined, but not referenced
-genmac.c(696): Warning! W202: Symbol 'i' has been defined, but not referenced
-genmac.c(750): Warning! W202: Symbol 'pntl' has been defined, but not referenced
-genmac.c(749): Warning! W202: Symbol 'aulNetworkTypeData' has been defined, but not referenced
-genmac.c(1030): Warning! W111: Meaningless use of an expression
-genmac.c(1041): Warning! W111: Meaningless use of an expression
-genmac.c(1049): Warning! W111: Meaningless use of an expression
-genmac.c(1109): Warning! W111: Meaningless use of an expression
-genmac.c(927): Warning! W202: Symbol 'fIsTransmitKey' has been defined, but not referenced
-genmac.c(917): Warning! W202: Symbol 'i' has been defined, but not referenced
-genmac.c(1174): Warning! W202: Symbol 'ulMode' has been defined, but not referenced
-genmac.c(1240): Warning! W111: Meaningless use of an expression
-genmac.c(1278): Warning! W202: Symbol 'cd' has been defined, but not referenced
-genmac.c(1465): Warning! W202: Symbol 'fDummy' has been defined, but not referenced
-D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
-wlink @..\..\..\..\compile\genmac.lnk
-genmac : done
 
 ===== gui\xwlan =====
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlan.err -fo=..\..\..\release\xwlan.obj xwlan.c
@@ -354,32 +205,23 @@ xwlan.c(111): Warning! W202: Symbol '_activateTooltipText' has been defined, but
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlproperties.err -fo=..\..\..\release\xwlproperties.obj xwlproperties.c
 xwlproperties.c(47): Warning! W202: Symbol 'rc' has been defined, but not referenced
 xwlproperties.c(46): Warning! W202: Symbol 'ulResult' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlan.res xwlan.rc
 wlink @..\..\..\compile\xwlan.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlan.res ..\..\..\release\xwlan.dll
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\resource.err -fo=..\..\..\release\resource.obj resource.c
-resource.c(24): Warning! W202: Symbol 'dummy' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlandeu.res xwlan.rc
 wlink @..\..\..\compile\xwlandeu.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlandeu.res ..\..\..\release\nls\xwlandeu.nls
 xwlandeu.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlansve.res xwlan.rc
 wlink @..\..\..\compile\xwlansve.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlansve.res ..\..\..\release\nls\xwlansve.nls
 xwlansve.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanita.res xwlan.rc
 wlink @..\..\..\compile\xwlanita.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanita.res ..\..\..\release\nls\xwlanita.nls
 xwlanita.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlannld.res xwlan.rc
 wlink @..\..\..\compile\xwlannld.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlannld.res ..\..\..\release\nls\xwlannld.nls
 xwlannld.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanesp.res xwlan.rc
 wlink @..\..\..\compile\xwlanesp.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanesp.res ..\..\..\release\nls\xwlanesp.nls
 xwlanesp.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\xwlanrus.res xwlan.rc
 wlink @..\..\..\compile\xwlanrus.lnk
 wrc -bt=os2 -q ..\..\..\compile\xwlanrus.res ..\..\..\release\nls\xwlanrus.nls
 xwlanrus.nls : done
@@ -391,57 +233,19 @@ wlanstat.c(62): Warning! W202: Symbol 'szMessage' has been defined, but not refe
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wlclient.err -fo=..\..\..\release\wlclient.obj wlclient.c
 wlclient.c(164): Warning! W202: Symbol 'i' has been defined, but not referenced
 wlclient.c(165): Warning! W202: Symbol 'pulResId' has been defined, but not referenced
-wlclient.c(398): Warning! W202: Symbol 'swp' has been defined, but not referenced
+wlclient.c(399): Warning! W202: Symbol 'swp' has been defined, but not referenced
 wlclient.c(149): Warning! W202: Symbol 'rc' has been defined, but not referenced
 wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wlframe.err -fo=..\..\..\release\wlframe.obj wlframe.c
 wlframe.c(106): Warning! W202: Symbol 'drd' has been defined, but not referenced
 wlframe.c(104): Warning! W202: Symbol 'sc' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlanstat.res wlanstat.rc
 wlink @..\..\..\compile\wlanstat.lnk
 wrc -bt=os2 -q ..\..\..\compile\wlanstat.res ..\..\..\release\wlanstat.exe
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\resource.err -fo=..\..\..\release\resource.obj resource.c
-resource.c(24): Warning! W202: Symbol 'dummy' has been defined, but not referenced
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstdeu.res wlanstat.rc
-wlink @..\..\..\compile\wlstdeu.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstdeu.res ..\..\..\release\nls\wlstdeu.nls
 wlstdeu.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstsve.res wlanstat.rc
-wlink @..\..\..\compile\wlstsve.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstsve.res ..\..\..\release\nls\wlstsve.nls
 wlstsve.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstita.res wlanstat.rc
-wlink @..\..\..\compile\wlstita.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstita.res ..\..\..\release\nls\wlstita.nls
 wlstita.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstnld.res wlanstat.rc
-wlink @..\..\..\compile\wlstnld.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstnld.res ..\..\..\release\nls\wlstnld.nls
 wlstnld.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstesp.res wlanstat.rc
-wlink @..\..\..\compile\wlstesp.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstesp.res ..\..\..\release\nls\wlstesp.nls
 wlstesp.nls : done
-wrc -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG -i=..\common -i=..\..\..\compile -fo=..\..\..\compile\wlstrus.res wlanstat.rc
-wlink @..\..\..\compile\wlstrus.lnk
-wrc -bt=os2 -q ..\..\..\compile\wlstrus.res ..\..\..\release\nls\wlstrus.nls
 wlstrus.nls : done
 wlanstat : done
-
-===== gui\xwlbind =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h -bd -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlbind.err -fo=..\..\..\release\xwlbind.obj xwlbind.c
-wlink @..\..\..\compile\xwlbind.lnk
-xwlbind : done
-
-===== vio\dimtest =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h   -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\dimtest.err -fo=..\..\..\release\dimtest.obj dimtest.c
-wlink @..\..\..\compile\dimtest.lnk
-dimtest : done
-
-===== vio\xwlprf =====
-wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlprf.err -fo=..\..\..\release\xwlprf.obj xwlprf.c
-xwlprf.c(266): Warning! W202: Symbol 'i' has been defined, but not referenced
-xwlprf.c(562): Warning! W202: Symbol 'pszErrorMsg' has been defined, but not referenced
-wlink @..\..\..\compile\xwlprf.lnk
-xwlprf : done
 
 BUILD OK

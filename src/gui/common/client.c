@@ -4483,6 +4483,32 @@ return;
 
 // --------------------------------------------------------------------------
 
+// 2026: give a tooltip / bubble help window the system default font.  The text
+// is built by XWLAN, but the window that shows it is not ours (XCenter's tooltip,
+// the toolkit bubble help of wlanstat), and nothing set its font.  The default font
+// is stored by PM in OS2.INI (application PM_SystemFonts, key DefaultFont).
+
+#define SYSFONT_APPNAME   "PM_SystemFonts"
+#define SYSFONT_KEYNAME   "DefaultFont"
+#define SYSFONT_FALLBACK  "9.WarpSans"
+
+VOID ClientSetDefaultFont( HWND hwnd)
+{
+         CHAR           szFont[ 80];
+
+if (!hwnd)
+   return;
+memset( szFont, 0, sizeof( szFont));
+if (!PrfQueryProfileString( HINI_USER, SYSFONT_APPNAME, SYSFONT_KEYNAME, NULL, szFont, sizeof( szFont) - 1))
+   strcpy( szFont, SYSFONT_FALLBACK);
+if (!szFont[ 0])
+   strcpy( szFont, SYSFONT_FALLBACK);
+WinSetPresParam( hwnd, PP_FONTNAMESIZE, strlen( szFont) + 1, szFont);
+return;
+}
+
+// --------------------------------------------------------------------------
+
 // PM thread: copy of the text last built by the worker thread
 
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen)

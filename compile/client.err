@@ -65,12 +65,12 @@ client.c(4195): Warning! W111: Meaningless use of an expression
 client.c(4207): Warning! W111: Meaningless use of an expression
 client.c(4262): Warning! W202: Symbol 'pszNetworkInUse' has been defined, but not referenced
 client.c(4261): Warning! W202: Symbol 'ulNetworkInUse' has been defined, but not referenced
-client.c(4563): Warning! W202: Symbol 'rc' has been defined, but not referenced
-client.c(4564): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
-client.c(4565): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
-client.c(4595): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4677): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
-client.c(4675): Warning! W202: Symbol 'i' has been defined, but not referenced
-client.c(4941): Warning! W111: Meaningless use of an expression
+client.c(4589): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(4590): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(4591): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(4621): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4703): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
+client.c(4701): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4967): Warning! W111: Meaningless use of an expression
 client.c(100): Warning! W202: Symbol 'szHelpFile' has been defined, but not referenced
 client.c(433): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced

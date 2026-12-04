@@ -224,6 +224,9 @@ switch (msg)
                   break; // case TTN_NEEDTEXT:
 
             case TTN_SHOW:
+                  // 2026: show the connection information in the system default font
+                  if ((pWidget) && (pWidget->pGlobals))
+                     ClientSetDefaultFont( pWidget->pGlobals->hwndTooltip);
                   pPrivate->fTooltipShowing = TRUE;
                   break;
 
