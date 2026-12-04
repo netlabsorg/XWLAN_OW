@@ -1,0 +1,2 @@
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
+drvapi.c(47): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced

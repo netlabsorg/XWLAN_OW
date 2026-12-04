@@ -1,0 +1,3 @@
+tcpdhcp.c(328): Warning! W202: Symbol 'ulSpaceLen' has been defined, but not referenced
+tcpdhcp.c(875): Warning! W202: Symbol 'uchEnvString' has been defined, but not referenced
+tcpdhcp.c(873): Warning! W202: Symbol 'ulWritten' has been defined, but not referenced

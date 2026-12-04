@@ -1,0 +1,5 @@
+system os2v2_dll
+option quiet, map=..\..\..\release\xwlandeu.map
+@..\..\..\compile\bldlevel.lnk
+name ..\..\..\release\nls\xwlandeu.nls
+file ..\..\..\release\resource.obj

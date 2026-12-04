@@ -1,0 +1,119 @@
+# ***************************** Module Header *******************************
+#
+# XWLAN Top-level OpenWatcom Makefile
+# Replaces the nmake makefile for wmake builds
+#
+# Usage:
+#   wmake -f wmakefile              # Build all (release)
+#   wmake -f wmakefile DEBUG=1      # Build all (debug)
+#   wmake -f wmakefile clean        # Clean all
+#   wmake -f wmakefile MODULE=gui\xwlan  # Build single module
+#
+# ===========================================================================
+
+# --- Configuration
+BASEDIR = .
+!include config\watcom.in
+
+# Module lists (same as original makefile)
+DIMMODULELIST      = lib\dim
+LIBMODULELIST      = lib\trcapi lib\tcpcfg lib\drvapi lib\wpacli lib\dltcp lib\cprofile gui\common
+GUIMODULELIST      = gui\xwlan gui\wlanstat gui\xwlbind
+VIOMODULELIST      = vio\dimtest vio\xwlprf
+DOCMODULELIST      = ipf
+INSTALLMODULELIST  = $(GUIMODULELIST) $(DOCMODULELIST)
+
+# Default target
+all: doc gui vio
+	@echo XWLAN build complete
+
+# Help
+help:
+	@type bin\help.txt
+
+# --- Main targets
+
+doc:
+	@for %%m in ($(DOCMODULELIST)) do @wmake -f src\%%m\makefile_watcom $(DEBUG) $(NDEBUG)
+
+dim: lib
+	@for %%m in ($(DIMMODULELIST)) do @wmake -f src\%%m\makefile_watcom $(DEBUG) $(NDEBUG)
+
+lib: doc
+	@for %%m in ($(LIBMODULELIST)) do @wmake -f src\%%m\makefile_watcom $(DEBUG) $(NDEBUG)
+
+gui: doc dim
+	@for %%m in ($(GUIMODULELIST)) do @wmake -f src\%%m\makefile_watcom $(DEBUG) $(NDEBUG)
+
+vio: dim
+	@for %%m in ($(VIOMODULELIST)) do @wmake -f src\%%m\makefile_watcom $(DEBUG) $(NDEBUG)
+
+# Release builds (NDEBUG=1)
+rel: doc relgui relvio
+relgui: doc reldim
+	@for %%m in ($(GUIMODULELIST)) do @wmake -f src\%%m\makefile_watcom NDEBUG=1
+relvio: reldim
+	@for %%m in ($(VIOMODULELIST)) do @wmake -f src\%%m\makefile_watcom NDEBUG=1
+reldim: rellib
+	@for %%m in ($(DIMMODULELIST)) do @wmake -f src\%%m\makefile_watcom NDEBUG=1
+rellib: doc
+	@for %%m in ($(LIBMODULELIST)) do @wmake -f src\%%m\makefile_watcom NDEBUG=1
+
+# Debug builds (DEBUG=1)
+debug: doc debug_gui debug_vio
+debug_gui: doc debug_dim
+	@for %%m in ($(GUIMODULELIST)) do @wmake -f src\%%m\makefile_watcom DEBUG=1
+debug_vio: debug_dim
+	@for %%m in ($(VIOMODULELIST)) do @wmake -f src\%%m\makefile_watcom DEBUG=1
+debug_dim: debug_lib
+	@for %%m in ($(DIMMODULELIST)) do @wmake -f src\%%m\makefile_watcom DEBUG=1
+debug_lib: doc
+	@for %%m in ($(LIBMODULELIST)) do @wmake -f src\%%m\makefile_watcom DEBUG=1
+
+# Single module build
+!ifdef MODULE
+module:
+	@wmake -f src\$(MODULE)\makefile_watcom $(DEBUG) $(NDEBUG)
+!endif
+
+# Install widget and help
+!ifdef XWP_PLUGINPATH
+install: gui doc
+	@for %%m in ($(INSTALLMODULELIST)) do @wmake -f src\%%m\makefile_watcom install XWP_PLUGINPATH=$(XWP_PLUGINPATH) $(DEBUG) $(NDEBUG)
+!else
+install:
+	@echo ERROR: XWP_PLUGINPATH not set
+!endif
+
+# Clean
+clean:
+	@echo Cleaning...
+	@for %%m in (doc gui vio dim lib) do @wmake -f wmakefile clean_%%m
+	@echo Done.
+
+clean_doc:
+	@for %%m in ($(DOCMODULELIST)) do @wmake -f src\%%m\makefile_watcom clean
+
+clean_gui:
+	@for %%m in ($(GUIMODULELIST)) do @wmake -f src\%%m\makefile_watcom clean
+
+clean_vio:
+	@for %%m in ($(VIOMODULELIST)) do @wmake -f src\%%m\makefile_watcom clean
+
+clean_dim:
+	@for %%m in ($(DIMMODULELIST)) do @wmake -f src\%%m\makefile_watcom clean
+
+clean_lib:
+	@for %%m in ($(LIBMODULELIST)) do @wmake -f src\%%m\makefile_watcom clean
+
+# Level (show bldlevel)
+level:
+	@for %%m in ($(GUIMODULELIST) $(VIOMODULELIST)) do @bldlevel $(BINDIR)\%%m.dll 2>NUL || bldlevel $(BINDIR)\%%m.exe 2>NUL
+
+# Dependencies
+deps:
+	@for %%m in ($(DIMMODULELIST) $(LIBMODULELIST) $(GUIMODULELIST) $(VIOMODULELIST) $(DOCMODULELIST)) do @wmake -f src\%%m\makefile_watcom deps
+
+# NLS builds
+nls:
+	@for %%m in ($(GUIMODULELIST)) do @wmake -f src\%%m\makefile_watcom nls $(DEBUG) $(NDEBUG)

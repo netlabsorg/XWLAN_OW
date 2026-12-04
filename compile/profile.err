@@ -1,0 +1,7 @@
+profile.c(429): Warning! W202: Symbol 'pvExit' has been defined, but not referenced
+profile.c(1072): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profile.c(1099): Warning! W202: Symbol 'pszNextItem' has been defined, but not referenced
+profile.c(1267): Warning! W202: Symbol 'ulVersionNumber' has been defined, but not referenced
+profile.c(1333): Warning! W202: Symbol 'f' has been defined, but not referenced
+profile.c(1372): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profile.c(1371): Warning! W202: Symbol 'fResult' has been defined, but not referenced

@@ -1,0 +1,2 @@
+drvbindings.c(122): Warning! W202: Symbol 'pib' has been defined, but not referenced
+drvbindings.c(186): Warning! W202: Symbol 'ulInterfacesCopied' has been defined, but not referenced

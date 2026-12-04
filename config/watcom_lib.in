@@ -1,0 +1,32 @@
+# ***************************** Module Header *******************************
+#
+# watcom_lib.in - rules shared by every static-library module (OpenWatcom)
+#
+# A library module makefile looks like (see src\lib\drvapi\makefile.wat):
+#
+#       BASEDIR = ..\..\..
+#       MT      = 1                       # optional, see watcom.in
+#       !include $(BASEDIR)\config\watcom.in
+#
+#       STEM = drvapi
+#       OBJS = $(BINDIR)\$(STEM).obj $(BINDIR)\drvaccess.obj
+#       !include $(BASEDIR)\config\watcom_lib.in
+#
+# It must come AFTER watcom.in and defines the module's first real target
+# (all), so wmake with no target arguments builds the library.
+#
+# ===========================================================================
+
+LIB = $(BINDIR)\$(STEM).lib
+
+all: $(LIB) .SYMBOLIC
+	@echo $(STEM) : done
+
+$(LIB): $(OBJS)
+	@if exist $@ del $@
+	$(LIBR) $(LIBR_FLAGS) $@ $(OBJS)
+
+# OS/2 DEL takes several files and ignores missing ones
+clean: .SYMBOLIC
+	@echo $(STEM) : cleaning
+	-@del $(OBJS) $(LIB) >NUL 2>&1

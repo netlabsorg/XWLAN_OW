@@ -1,0 +1,5 @@
+drvaccess.c(339): Warning! W202: Symbol 'hmod' has been defined, but not referenced
+drvaccess.c(370): Warning! W202: Symbol 'szError' has been defined, but not referenced
+drvaccess.c(863): Warning! W202: Symbol 'i' has been defined, but not referenced
+drvaccess.c(865): Warning! W202: Symbol 'pdc' has been defined, but not referenced
+drvaccess.c(1136): Warning! W202: Symbol 'pdc' has been defined, but not referenced

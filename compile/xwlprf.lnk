@@ -1,0 +1,14 @@
+system os2v2
+
+option quiet, map=..\..\..\release\xwlprf.map, stack=0xFFFF
+@..\..\..\compile\bldlevel.lnk
+name ..\..\..\release\xwlprf.exe
+file ..\..\..\release\xwlprf.obj
+library ..\..\..\release\common.lib
+library ..\..\..\release\drvapi.lib
+library ..\..\..\release\tcpcfg.lib
+library ..\..\..\release\wpacli.lib
+library ..\..\..\release\dltcp.lib
+library ..\..\..\release\trcapi.lib
+library ..\..\..\release\cprofile.lib
+library wpstk

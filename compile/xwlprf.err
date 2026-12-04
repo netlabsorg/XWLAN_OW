@@ -1,0 +1,2 @@
+xwlprf.c(266): Warning! W202: Symbol 'i' has been defined, but not referenced
+xwlprf.c(562): Warning! W202: Symbol 'pszErrorMsg' has been defined, but not referenced

@@ -1,0 +1,4 @@
+script.c(379): Warning! W202: Symbol 'pszFile' has been defined, but not referenced
+script.c(378): Warning! W202: Symbol 'ulRedirCount' has been defined, but not referenced
+script.c(507): Warning! W202: Symbol 'rc' has been defined, but not referenced
+script.c(508): Warning! W202: Symbol 'usQueryFlag' has been defined, but not referenced

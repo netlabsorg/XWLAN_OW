@@ -172,6 +172,33 @@ do
       {
 
       case EXECUTE_SESSION_SAME:
+         // PM programs (dhcpmon): 'start' asks the Workplace Shell to launch the
+         // program.  Called from a DLL inside the shell's own process (XCenter
+         // widget), system() waited for cmd.exe while the shell waited for the
+         // widget thread: deadlock, desktop frozen.  Start such a program in a
+         // separate session and do not wait for it.
+         if (ulProgType == EXECUTE_PMTYPE_PM)
+            {
+                     STARTDATA      sdPm;
+                     ULONG          ulSessionPm;
+                     PID            pidPm;
+
+            sprintf( szCommand, "/C start %s", szOrgCommand);
+            memset( &sdPm, 0, sizeof( sdPm));
+            sdPm.Length      = sizeof( sdPm);
+            sdPm.Related     = SSF_RELATED_INDEPENDENT;
+            sdPm.FgBg        = SSF_FGBG_BACK;
+            sdPm.PgmControl  = SSF_CONTROL_INVISIBLE;
+            sdPm.PgmTitle    = "XWLAN";
+            sdPm.PgmName     = "cmd.exe";
+            sdPm.PgmInputs   = szCommand;
+            sdPm.SessionType = SSF_TYPE_WINDOWABLEVIO;
+            rc = DosStartSession( &sdPm, &ulSessionPm, &pidPm);
+            if (rc == ERROR_SMG_START_IN_BACKGROUND)
+               rc = NO_ERROR;
+            break;
+            }
+
          // execute command
          // enclose in brackets so that we can use output redirection
          _strncpy_s( szCommand, "(", sizeof( szCommand) - 1 );
@@ -181,7 +208,9 @@ do
                break;
 
             case EXECUTE_PMTYPE_PM:
-               _strncpy_s( szCommand, " start ", sizeof( szCommand) - 1 );
+               // append (not copy): keep the opening bracket, otherwise the
+               // command ends up as ' start x >NUL 2>&1)' with a stray bracket
+               strcat( szCommand, " start ");
                break;
             }
          strcat( szCommand, szOrgCommand);

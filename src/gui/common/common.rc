@@ -51,6 +51,49 @@ BEGIN
 END
 
 
+// ----------------------------------------------------------------------------
+// OpenWatcom's wrc (selected by -dXWLAN_WRC, see config\watcom.in) compiles OS/2
+// ACCELTABLEs, but takes the flags as bare, comma-separated KEYWORDS
+// (VIRTUALKEY, CONTROL, ...) instead of IBM rc's numeric AF_* macros from the
+// Toolkit headers; a number there is a syntax error.  Map the macros used by the
+// accelerator tables below (scandlg.rc, statusbmpcnr.rc) onto those keywords.
+//
+// Verified encoding (wrc output inspected):  VIRTUALKEY -> 0x0002, identical to
+// AF_VIRTUALKEY.  For a quoted character, wrc additionally sets AF_CHAR (0x0001),
+// so "A",id,AF_CONTROL becomes 0x0011 instead of IBM's literal 0x0010 - the
+// canonical way to say "character key + Ctrl".  Not active for the IBM rc build.
+#ifdef XWLAN_WRC
+   #undef  AF_CHAR
+   #undef  AF_VIRTUALKEY
+   #undef  AF_SCANCODE
+   #undef  AF_SHIFT
+   #undef  AF_CONTROL
+   #undef  AF_ALT
+   #undef  AF_LONEKEY
+   #undef  AF_SYSCOMMAND
+   #undef  AF_HELP
+   #define AF_CHAR         CHAR
+   #define AF_VIRTUALKEY   VIRTUALKEY
+   #define AF_SCANCODE     SCANCODE
+   #define AF_SHIFT        SHIFT
+   #define AF_CONTROL      CONTROL
+   #define AF_ALT          ALT
+   #define AF_LONEKEY      LONEKEY
+   #define AF_SYSCOMMAND   SYSCOMMAND
+   #define AF_HELP         HELP
+
+   // wrc ALSO ORs a Windows-RC default style into every control, and for a
+   // COMBOBOX that default is CBS_SIMPLE (0x0001).  "COMBOBOX ..., CBS_DROPDOWNLIST"
+   // therefore came out as 0x...0005 = CBS_SIMPLE | CBS_DROPDOWNLIST, an invalid
+   // combination in PM: the combo box cannot be created, and with it the WHOLE
+   // dialog fails to load (WinLoadDlg -> NULLHANDLE).  That left 16 of 27
+   // dialogs unloadable - every notebook page with a drop-down list showed up
+   // blank.  IBM rc adds no such default.  "NOT" clears the stray bit, giving
+   // 0x...0004 exactly as IBM rc.  (CBS_DROPDOWNLIST is the only CBS_ value used.)
+   #undef  CBS_DROPDOWNLIST
+   #define CBS_DROPDOWNLIST   (0x0004L | NOT 0x0001L)
+#endif
+
 rcinclude common.men
 rcinclude common.dlg
 

@@ -1,0 +1,2 @@
+profile1000.c(83): Warning! W111: Meaningless use of an expression
+profile1000.c(168): Warning! W202: Symbol 'fResult' has been defined, but not referenced

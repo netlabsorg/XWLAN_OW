@@ -218,7 +218,7 @@ BOOL PmhSizeWindowToString( HWND hwnd, PSZ pszString)
          PPOINTL        paptl = NULL;
          PPOINTL        pptlLast;
 
-         ULONG          ulHorzMargin;
+         ULONG          ulHorzMargin = 0;   // was uninitialised: its only assignment is commented out below
          ULONG          ulVertMargin = 1;
          ULONG          ulCharHeight = 3;
 

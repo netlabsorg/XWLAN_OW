@@ -45,10 +45,12 @@
 #include <drvbindings.h>
 
 
+#ifndef __WATCOMC__
 // define CRT start and stop functions, since these
 // prototypes not provided by headers of compiler
 int _CRT_init(void);
 void _CRT_term(void);
+#endif
 
 // --------------------------------------------------------------------------
 
@@ -232,6 +234,36 @@ return;
 #define DLLINIT 0
 #define DLLEXIT 1
 
+#ifdef __WATCOMC__
+
+// OpenWatcom version of the DLL entry point.
+//
+// IBM's runtime has the application define _DLL_InitTerm() and bring the C
+// runtime up by hand with _CRT_init() / _CRT_term().  OpenWatcom's DLL startup
+// (__DLLstart_) does it the other way round: it initialises the C runtime FIRST
+// and then calls the user hook LibMain( hmodule, termination), so no _CRT_init
+// is needed (nor available).  The contract is otherwise the same: termination
+// is 0 on attach, and returning 0 makes the loader reject - and unload - the DLL,
+// which is exactly what this module wants (it does its work on the first load
+// and must NOT stay in memory).  See samples\os2\dll\dllsamp.c in OpenWatcom.
+unsigned APIENTRY LibMain( unsigned hmodule, unsigned ulFlag)
+{
+// act on initialization only; on detach there is nothing to undo
+if (ulFlag != DLLINIT)
+   return 1;
+
+// determine and store TCP/IP bindings
+DetermineBindings();
+
+// register our DLL to PM startup
+_registerSysDll( hmodule);
+
+// always return an error, since we don't want to keep DLL in memory !
+return 0;
+}
+
+#else
+
 BOOL _System _DLL_InitTerm( HMODULE hmodule, ULONG ulFlag)
 {
          BOOL           fCrtInitialized = FALSE;
@@ -260,4 +292,6 @@ do
 if (fCrtInitialized) _CRT_term();
 return FALSE;
 }
+
+#endif // __WATCOMC__
 

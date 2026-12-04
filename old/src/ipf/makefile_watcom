@@ -1,0 +1,31 @@
+# ***************************** Module Header *******************************
+#
+# IPF help compiler makefile (OpenWatcom wipfc)
+#
+# ===========================================================================
+
+BASEDIR = ..\..\..
+!include $(BASEDIR)\config\watcom.in
+
+STEM = xwlan
+DESCRIPTION = Wireless LAN Monitor Help Files
+
+LANGS = eng deu sve ita nld esp rus
+
+IPFSRC = $(STEM).ipf
+
+$(foreach lang,$(LANGS),$(BINDIR)\$(STEM)$(lang).inf) $(foreach lang,$(LANGS),$(BINDIR)\$(STEM)$(lang).hlp):
+	@echo Compiling help files...
+	$(IPFC) -o$(BINDIR) $<
+	@echo Help files built in $(BINDIR)
+
+IPFHDR = $(CMPDIR)\xwlanipf.rch
+
+$(IPFHDR): $(BASEDIR)\config\config.in
+	@$(BASEDIR)\bin\makeconf.cmd $(BASEDIR)\config\config.in $(IPFHDR)
+
+clean:
+	@for %%l in ($(LANGS)) do @if exist $(BINDIR)\$(STEM)%%l.inf del $(BINDIR)\$(STEM)%%l.inf
+	@for %%l in ($(LANGS)) do @if exist $(BINDIR)\$(STEM)%%l.hlp del $(BINDIR)\$(STEM)%%l.hlp
+	@if exist $(IPFHDR) del $(IPFHDR)
+	@echo Clean done

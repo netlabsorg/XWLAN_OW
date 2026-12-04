@@ -1,0 +1,3 @@
+keygen.c(80): Warning! W202: Symbol 'rc' has been defined, but not referenced
+keygen.c(79): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+keygen.c(182): Warning! W202: Symbol 'pbData' has been defined, but not referenced

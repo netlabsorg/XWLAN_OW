@@ -1,0 +1,5 @@
+system os2v2_dll
+option quiet, map=..\..\..\release\xwlanrus.map
+@..\..\..\compile\bldlevel.lnk
+name ..\..\..\release\nls\xwlanrus.nls
+file ..\..\..\release\resource.obj

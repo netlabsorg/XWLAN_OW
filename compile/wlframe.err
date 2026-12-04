@@ -1,0 +1,2 @@
+wlframe.c(106): Warning! W202: Symbol 'drd' has been defined, but not referenced
+wlframe.c(104): Warning! W202: Symbol 'sc' has been defined, but not referenced

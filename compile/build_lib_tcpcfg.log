@@ -1,0 +1,25 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpcfg.err -fo=..\..\..\release\tcpcfg.obj tcpcfg.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcparp.err -fo=..\..\..\release\tcparp.obj tcparp.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdebug.err -fo=..\..\..\release\tcpdebug.obj tcpdebug.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdhcp.err -fo=..\..\..\release\tcpdhcp.obj tcpdhcp.c
+tcpdhcp.c(328): Warning! W202: Symbol 'ulSpaceLen' has been defined, but not referenced
+tcpdhcp.c(875): Warning! W202: Symbol 'uchEnvString' has been defined, but not referenced
+tcpdhcp.c(873): Warning! W202: Symbol 'ulWritten' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpdns.err -fo=..\..\..\release\tcpdns.obj tcpdns.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcphosts.err -fo=..\..\..\release\tcphosts.obj tcphosts.c
+tcphosts.c(62): Warning! W202: Symbol 'pszNextLine' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpif.err -fo=..\..\..\release\tcpif.obj tcpif.c
+tcpif.c(112): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
+tcpif.c(201): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
+tcpif.c(286): Warning! W202: Symbol 'ulDestination' has been defined, but not referenced
+tcpif.c(453): Warning! W202: Symbol 'fDebugShowCommands' has been defined, but not referenced
+tcpif.c(540): Warning! W202: Symbol 'rc' has been defined, but not referenced
+tcpif.c(580): Warning! W202: Symbol 'rc' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcplabel.err -fo=..\..\..\release\tcplabel.obj tcplabel.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcproute.err -fo=..\..\..\release\tcproute.obj tcproute.c
+tcproute.c(160): Warning! W202: Symbol 'pszInterface' has been defined, but not referenced
+tcproute.c(261): Warning! W202: Symbol 'ulRemainingSize' has been defined, but not referenced
+tcproute.c(63): Warning! W202: Symbol '_dumpNetstat' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\tcpsetup.err -fo=..\..\..\release\tcpsetup.obj tcpsetup.c
+wlib -q -b -n ..\..\..\release\tcpcfg.lib ..\..\..\release\tcpcfg.obj ..\..\..\release\tcparp.obj ..\..\..\release\tcpdebug.obj ..\..\..\release\tcpdhcp.obj ..\..\..\release\tcpdns.obj ..\..\..\release\tcphosts.obj ..\..\..\release\tcpif.obj ..\..\..\release\tcplabel.obj ..\..\..\release\tcproute.obj ..\..\..\release\tcpsetup.obj
+tcpcfg : done

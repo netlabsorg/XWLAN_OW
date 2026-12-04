@@ -1,0 +1,4 @@
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(226): Warning! W202: Symbol 'rc' has been defined, but not referenced

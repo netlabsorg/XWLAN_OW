@@ -1,0 +1,5 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\xwlprf.err -fo=..\..\..\release\xwlprf.obj xwlprf.c
+xwlprf.c(266): Warning! W202: Symbol 'i' has been defined, but not referenced
+xwlprf.c(562): Warning! W202: Symbol 'pszErrorMsg' has been defined, but not referenced
+wlink @..\..\..\compile\xwlprf.lnk
+xwlprf : done

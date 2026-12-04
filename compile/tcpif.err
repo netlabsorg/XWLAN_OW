@@ -1,0 +1,6 @@
+tcpif.c(112): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
+tcpif.c(201): Warning! W202: Symbol 'ulAddrSize' has been defined, but not referenced
+tcpif.c(286): Warning! W202: Symbol 'ulDestination' has been defined, but not referenced
+tcpif.c(453): Warning! W202: Symbol 'fDebugShowCommands' has been defined, but not referenced
+tcpif.c(540): Warning! W202: Symbol 'rc' has been defined, but not referenced
+tcpif.c(580): Warning! W202: Symbol 'rc' has been defined, but not referenced

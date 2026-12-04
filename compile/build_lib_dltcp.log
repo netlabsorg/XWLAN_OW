@@ -1,0 +1,3 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\dltcp.err -fo=..\..\..\release\dltcp.obj dltcp.c
+wlib -q -b -n ..\..\..\release\dltcp.lib ..\..\..\release\dltcp.obj
+dltcp : done

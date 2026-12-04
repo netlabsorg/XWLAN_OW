@@ -1,0 +1,27 @@
+genmac.c(194): Warning! W111: Meaningless use of an expression
+genmac.c(194): Warning! W111: Meaningless use of an expression
+genmac.c(194): Warning! W111: Meaningless use of an expression
+genmac.c(194): Warning! W111: Meaningless use of an expression
+genmac.c(194): Warning! W111: Meaningless use of an expression
+genmac.c(243): Warning! W111: Meaningless use of an expression
+genmac.c(243): Warning! W111: Meaningless use of an expression
+genmac.c(243): Warning! W111: Meaningless use of an expression
+genmac.c(243): Warning! W111: Meaningless use of an expression
+genmac.c(243): Warning! W111: Meaningless use of an expression
+genmac.c(342): Warning! W202: Symbol 'ulLastStatus' has been defined, but not referenced
+genmac.c(504): Warning! W202: Symbol 'szDriverName' has been defined, but not referenced
+genmac.c(533): Warning! W202: Symbol 'p' has been defined, but not referenced
+genmac.c(696): Warning! W202: Symbol 'i' has been defined, but not referenced
+genmac.c(750): Warning! W202: Symbol 'pntl' has been defined, but not referenced
+genmac.c(749): Warning! W202: Symbol 'aulNetworkTypeData' has been defined, but not referenced
+genmac.c(1030): Warning! W111: Meaningless use of an expression
+genmac.c(1041): Warning! W111: Meaningless use of an expression
+genmac.c(1049): Warning! W111: Meaningless use of an expression
+genmac.c(1109): Warning! W111: Meaningless use of an expression
+genmac.c(927): Warning! W202: Symbol 'fIsTransmitKey' has been defined, but not referenced
+genmac.c(917): Warning! W202: Symbol 'i' has been defined, but not referenced
+genmac.c(1174): Warning! W202: Symbol 'ulMode' has been defined, but not referenced
+genmac.c(1240): Warning! W111: Meaningless use of an expression
+genmac.c(1278): Warning! W202: Symbol 'cd' has been defined, but not referenced
+genmac.c(1465): Warning! W202: Symbol 'fDummy' has been defined, but not referenced
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced

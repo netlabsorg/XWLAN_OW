@@ -1,0 +1,16 @@
+system os2v2_pm
+
+option quiet, map=..\..\..\release\wlanstat.map, stack=0xFFFF
+@..\..\..\compile\bldlevel.lnk
+name ..\..\..\release\wlanstat.exe
+file ..\..\..\release\wlanstat.obj
+file ..\..\..\release\wlclient.obj
+file ..\..\..\release\wlframe.obj
+library ..\..\..\release\common.lib
+library ..\..\..\release\drvapi.lib
+library ..\..\..\release\tcpcfg.lib
+library ..\..\..\release\trcapi.lib
+library ..\..\..\release\wpacli.lib
+library ..\..\..\release\dltcp.lib
+library ..\..\..\release\cprofile.lib
+library wpstk

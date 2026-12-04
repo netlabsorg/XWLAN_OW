@@ -1,0 +1,194 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\common.err -fo=..\..\..\release\common.obj common.c
+common.c(34): Warning! W202: Symbol '_dummy' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\bindings.err -fo=..\..\..\release\bindings.obj bindings.c
+bindings.c(63): Warning! W111: Meaningless use of an expression
+bindings.c(72): Warning! W111: Meaningless use of an expression
+bindings.c(96): Warning! W111: Meaningless use of an expression
+bindings.c(106): Warning! W111: Meaningless use of an expression
+bindings.c(106): Warning! W111: Meaningless use of an expression
+bindings.c(106): Warning! W111: Meaningless use of an expression
+bindings.c(106): Warning! W111: Meaningless use of an expression
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\client.err -fo=..\..\..\release\client.obj client.c
+client.c(301): Warning! W111: Meaningless use of an expression
+client.c(301): Warning! W111: Meaningless use of an expression
+client.c(317): Warning! W111: Meaningless use of an expression
+client.c(462): Warning! W202: Symbol 'pszTarget' has been defined, but not referenced
+client.c(461): Warning! W202: Symbol 'pszSource' has been defined, but not referenced
+client.c(460): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(720): Warning! W111: Meaningless use of an expression
+client.c(720): Warning! W111: Meaningless use of an expression
+client.c(820): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(883): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(886): Warning! W202: Symbol 'ulListSize' has been defined, but not referenced
+client.c(944): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(1233): Warning! W111: Meaningless use of an expression
+client.c(1245): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1423): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(1494): Warning! W111: Meaningless use of an expression
+client.c(1494): Warning! W111: Meaningless use of an expression
+client.c(1586): Warning! W111: Meaningless use of an expression
+client.c(1586): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1630): Warning! W111: Meaningless use of an expression
+client.c(1470): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(1857): Warning! W111: Meaningless use of an expression
+client.c(1894): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2094): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2263): Warning! W202: Symbol 'szInfMask' has been defined, but not referenced
+client.c(2252): Warning! W202: Symbol 'pszDriverName' has been defined, but not referenced
+client.c(2683): Warning! W202: Symbol 'ppdd' has been defined, but not referenced
+client.c(2680): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(2688): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(2689): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2875): Warning! W202: Symbol 'ulSignal' has been defined, but not referenced
+client.c(2956): Warning! W202: Symbol 'szProfileName' has been defined, but not referenced
+client.c(2953): Warning! W202: Symbol 'ulMenuItem' has been defined, but not referenced
+client.c(2955): Warning! W202: Symbol 'fSetItemCheckmark' has been defined, but not referenced
+client.c(2954): Warning! W202: Symbol 'fEnableItem' has been defined, but not referenced
+client.c(2952): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(2950): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+client.c(3170): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(3271): Warning! W202: Symbol 'pdTmp' has been defined, but not referenced
+client.c(3560): Warning! W111: Meaningless use of an expression
+client.c(3635): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(3634): Warning! W202: Symbol 'pdTmp' has been defined, but not referenced
+client.c(3825): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(3827): Warning! W202: Symbol 'fIsSupplicantVisible' has been defined, but not referenced
+client.c(3986): Warning! W202: Symbol 'pszNetworkInUse' has been defined, but not referenced
+client.c(3985): Warning! W202: Symbol 'ulNetworkInUse' has been defined, but not referenced
+client.c(4235): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(4236): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(4237): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(4267): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4349): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
+client.c(4347): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(98): Warning! W202: Symbol 'szHelpFile' has been defined, but not referenced
+client.c(399): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\init.err -fo=..\..\..\release\init.obj init.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\pmhelper.err -fo=..\..\..\release\pmhelper.obj pmhelper.c
+pmhelper.c(129): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+pmhelper.c(321): Warning! W202: Symbol 'ulInfoLen' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\profile.err -fo=..\..\..\release\profile.obj profile.c
+profile.c(429): Warning! W202: Symbol 'pvExit' has been defined, but not referenced
+profile.c(1072): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profile.c(1099): Warning! W202: Symbol 'pszNextItem' has been defined, but not referenced
+profile.c(1267): Warning! W202: Symbol 'ulVersionNumber' has been defined, but not referenced
+profile.c(1333): Warning! W202: Symbol 'f' has been defined, but not referenced
+profile.c(1372): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profile.c(1371): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\profile1000.err -fo=..\..\..\release\profile1000.obj profile1000.c
+profile1000.c(83): Warning! W111: Meaningless use of an expression
+profile1000.c(168): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\defaults.err -fo=..\..\..\release\defaults.obj defaults.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\status.err -fo=..\..\..\release\status.obj status.c
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(205): Warning! W111: Meaningless use of an expression
+status.c(226): Warning! W202: Symbol 'rc' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\statusbmpcnr.err -fo=..\..\..\release\statusbmpcnr.obj statusbmpcnr.c
+statusbmpcnr.c(421): Warning! W202: Symbol 'ptl' has been defined, but not referenced
+statusbmpcnr.c(547): Warning! W202: Symbol 'ulDefaultButton' has been defined, but not referenced
+statusbmpcnr.c(719): Warning! W202: Symbol 'i' has been defined, but not referenced
+statusbmpcnr.c(764): Warning! W202: Symbol 'pszSource' has been defined, but not referenced
+statusbmpcnr.c(537): Warning! W202: Symbol 'rc' has been defined, but not referenced
+statusbmpcnr.c(538): Warning! W202: Symbol 'szTmp' has been defined, but not referenced
+statusbmpcnr.c(536): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\profiledlg.err -fo=..\..\..\release\profiledlg.obj profiledlg.c
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(139): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profiledlg.c(221): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(211): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(210): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profiledlg.c(535): Warning! W202: Symbol 'hwndControl' has been defined, but not referenced
+profiledlg.c(548): Warning! W202: Symbol 'hwndControl' has been defined, but not referenced
+profiledlg.c(854): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(856): Warning! W202: Symbol 'fError' has been defined, but not referenced
+profiledlg.c(855): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(880): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(882): Warning! W202: Symbol 'fError' has been defined, but not referenced
+profiledlg.c(1030): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(1031): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(1058): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(1141): Warning! W202: Symbol 'pszStatusText' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\properties.err -fo=..\..\..\release\properties.obj properties.c
+properties.c(187): Warning! W202: Symbol 'szFile' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\propertiesdlg.err -fo=..\..\..\release\propertiesdlg.obj propertiesdlg.c
+propertiesdlg.c(111): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(149): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(198): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(479): Warning! W202: Symbol 'p' has been defined, but not referenced
+propertiesdlg.c(481): Warning! W202: Symbol 'i' has been defined, but not referenced
+propertiesdlg.c(600): Warning! W202: Symbol 'hevDriverAccess' has been defined, but not referenced
+propertiesdlg.c(602): Warning! W202: Symbol 'fQueriedFromDriver' has been defined, but not referenced
+propertiesdlg.c(601): Warning! W202: Symbol 'ulIpInterface' has been defined, but not referenced
+propertiesdlg.c(599): Warning! W202: Symbol 'hfileDriver' has been defined, but not referenced
+propertiesdlg.c(728): Warning! W202: Symbol 'ulDhIfOverrideNr' has been defined, but not referenced
+propertiesdlg.c(518): Warning! W202: Symbol 'ulWindowId' has been defined, but not referenced
+propertiesdlg.c(1169): Warning! W202: Symbol 'pulScanId' has been defined, but not referenced
+propertiesdlg.c(1168): Warning! W202: Symbol 'fInterfacePageRequired' has been defined, but not referenced
+propertiesdlg.c(1170): Warning! W202: Symbol 'pdc' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\selectdlg.err -fo=..\..\..\release\selectdlg.obj selectdlg.c
+selectdlg.c(52): Warning! W202: Symbol 'rc' has been defined, but not referenced
+selectdlg.c(120): Warning! W202: Symbol 'szProfileName' has been defined, but not referenced
+selectdlg.c(121): Warning! W202: Symbol 'pszName' has been defined, but not referenced
+selectdlg.c(492): Warning! W202: Symbol 'pd' has been defined, but not referenced
+selectdlg.c(109): Warning! W202: Symbol 'rc' has been defined, but not referenced
+selectdlg.c(112): Warning! W202: Symbol 'ProfileLength' has been defined, but not referenced
+selectdlg.c(113): Warning! W202: Symbol 'i' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\keygen.err -fo=..\..\..\release\keygen.obj keygen.c
+keygen.c(80): Warning! W202: Symbol 'rc' has been defined, but not referenced
+keygen.c(79): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+keygen.c(182): Warning! W202: Symbol 'pbData' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\nwepgen.err -fo=..\..\..\release\nwepgen.obj nwepgen.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\script.err -fo=..\..\..\release\script.obj script.c
+script.c(379): Warning! W202: Symbol 'pszFile' has been defined, but not referenced
+script.c(378): Warning! W202: Symbol 'ulRedirCount' has been defined, but not referenced
+script.c(507): Warning! W202: Symbol 'rc' has been defined, but not referenced
+script.c(508): Warning! W202: Symbol 'usQueryFlag' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\scandlg.err -fo=..\..\..\release\scandlg.obj scandlg.c
+scandlg.c(125): Warning! W202: Symbol 'rc' has been defined, but not referenced
+scandlg.c(319): Warning! W202: Symbol 'fShowItem' has been defined, but not referenced
+scandlg.c(322): Warning! W202: Symbol 'ulAction' has been defined, but not referenced
+scandlg.c(333): Warning! W202: Symbol 'pszNetworkType' has been defined, but not referenced
+scandlg.c(548): Warning! W202: Symbol 'rc' has been defined, but not referenced
+scandlg.c(555): Warning! W202: Symbol 'pszBitmapFileSource' has been defined, but not referenced
+scandlg.c(558): Warning! W202: Symbol 'psrec' has been defined, but not referenced
+scandlg.c(554): Warning! W202: Symbol 'pszBitmapFile' has been defined, but not referenced
+scandlg.c(557): Warning! W202: Symbol 'prec' has been defined, but not referenced
+scandlg.c(560): Warning! W202: Symbol 'recinsert' has been defined, but not referenced
+scandlg.c(752): Warning! W202: Symbol 'pszName' has been defined, but not referenced
+scandlg.c(743): Warning! W202: Symbol 'rc' has been defined, but not referenced
+scandlg.c(742): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+scandlg.c(866): Warning! W202: Symbol 'pszName' has been defined, but not referenced
+scandlg.c(864): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+scandlg.c(1099): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+scandlg.c(1204): Warning! W202: Symbol 'pspi' has been defined, but not referenced
+scandlg.c(1201): Warning! W202: Symbol 'i' has been defined, but not referenced
+scandlg.c(840): Warning! W202: Symbol 'psrec' has been defined, but not referenced
+scandlg.c(105): Warning! W202: Symbol 'apszNetworkTypes' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\browser.err -fo=..\..\..\release\browser.obj browser.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\abtrace.err -fo=..\..\..\release\abtrace.obj abtrace.c
+wlib -q -b -n ..\..\..\release\common.lib ..\..\..\release\common.obj ..\..\..\release\bindings.obj ..\..\..\release\client.obj ..\..\..\release\init.obj ..\..\..\release\pmhelper.obj ..\..\..\release\profile.obj ..\..\..\release\profile1000.obj ..\..\..\release\defaults.obj ..\..\..\release\status.obj ..\..\..\release\statusbmpcnr.obj ..\..\..\release\profiledlg.obj ..\..\..\release\properties.obj ..\..\..\release\propertiesdlg.obj ..\..\..\release\selectdlg.obj ..\..\..\release\keygen.obj ..\..\..\release\nwepgen.obj ..\..\..\release\script.obj ..\..\..\release\scandlg.obj ..\..\..\release\browser.obj ..\..\..\release\abtrace.obj
+common : done

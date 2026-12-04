@@ -46,6 +46,37 @@
 
 // --------------------------------
 
+#ifdef __WATCOMC__
+
+// IBM's C runtime (VisualAge) provides _threadstore(): the address of one
+// void * of storage that is private to the calling thread.  OpenWatcom's runtime
+// has no such function, but OS/2 itself does: thread-local memory is allocated
+// once per process, and the SAME address then refers to a DIFFERENT copy in every
+// thread.  (It is used here only to hold the per-script-thread THREADDATA.)
+static void **_threadstore( void)
+{
+static PULONG pulSlot = NULL;
+static PVOID  pvFallback = NULL;
+
+if (!pulSlot)
+   {
+   // the first caller may be one of several script threads started at the
+   // same time: allocate exactly once
+   DosEnterCritSec();
+   if (!pulSlot)
+      DosAllocThreadLocalMemory( 1, &pulSlot);
+   DosExitCritSec();
+   }
+
+// only 8 thread-local DWORDs exist per process; if they are all taken, fall
+// back to a single shared slot rather than dereferencing NULL
+return (pulSlot) ? (void **) pulSlot : &pvFallback;
+}
+
+#endif
+
+// --------------------------------
+
 #define REXX_QUEUENAMEBASE "\\QUEUES\\WTKREXX\\TERMINATE\\"
 
 #define REXX_INITHANDLERNAME "RWLINIT"

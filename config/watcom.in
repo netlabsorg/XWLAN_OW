@@ -1,0 +1,208 @@
+# ***************************** Module Header *******************************
+#
+# watcom.in - OpenWatcom (wmake) build rules for XWLAN
+#
+# Replaces config\rules.in (IBM VisualAge / nmake / ilink / rc) for the
+# OpenWatcom toolchain: wcc386, wlib, wlink, wrc, wipfc.
+#
+# A module makefile does:
+#
+#       BASEDIR = ..\..\..
+#       !include $(BASEDIR)\config\watcom.in
+#
+# and must be run after wenv.cmd has set up the environment (PATH, INCLUDE,
+# LIB, WATCOM, WIPFC).  build_watcom.cmd does that for you.
+#
+#   wmake -f makefile.wat              release build   (-> ..\release)
+#   wmake -f makefile.wat DEBUG=1      debug build     (-> ..\debug)
+#   wmake -f makefile.wat clean
+#
+# Module makefiles may set before the include:
+#   DLL=1       compile with -bd (building a DLL)
+#   MT=1        compile with -bm (multithreaded C runtime)   - see note below
+#   OPTIMIZE=1  optimise (default is none, exactly like the original -O-)
+#
+# ===========================================================================
+
+!ifndef BASEDIR
+!error BASEDIR must be set before including watcom.in
+!endif
+
+# --- release or debug ------------------------------------------------------
+
+!ifdef NDEBUG
+!undef DEBUG
+!endif
+
+!ifdef DEBUG
+BINDIR_NAME = debug
+!else
+BINDIR_NAME = release
+!endif
+
+BINDIR = $(BASEDIR)\$(BINDIR_NAME)
+CMPDIR = $(BASEDIR)\compile
+
+# create the output directories (the exit code is irrelevant if they exist)
+!if [@mkdir $(BINDIR) 2>NUL]
+!endif
+!if [@mkdir $(CMPDIR) 2>NUL]
+!endif
+
+# --- version / NLS settings shared with the original build -----------------
+# (VERSION_*, NLSSUPPORTED, ... ; plain NAME=VALUE lines).  config.in itself is
+# NOT includable by wmake (nmake-style continued file lists), so wenv.cmd
+# writes the simple settings to compile\config.wmk and that is what we include.
+
+!include $(CMPDIR)\config.wmk
+
+# --- _PMPRINTF_ -------------------------------------------------------------
+# The original environment (setenv.cmd) ALWAYS sets _PMPRINTF_=1, for release
+# builds too.  It is not optional: both the prototype and the definition of
+# xPmPrintf() are inside "#ifdef _PMPRINTF_" in abtrace.[ch], yet trcmsg.c,
+# client.c, statusbmpcnr.c, wpacli.c and genmac.c call it unconditionally.
+# Without the define the function does not exist and linking fails.  (At run
+# time xPmPrintf loads PMPRINTF.DLL dynamically and does nothing if absent.)
+# Pass NO_PMPRINTF=1 to opt out, e.g. when building with calls removed.
+!ifndef NO_PMPRINTF
+_PMPRINTF_ = 1
+!endif
+
+# --- tools (found via PATH, which wenv.cmd sets up) ------------------------
+
+CC     = wcc386
+WRC    = wrc
+LINK   = wlink
+LIBR   = wlib
+IPFC   = wipfc
+
+# --- C compiler flags ------------------------------------------------------
+#
+# -bt=os2   target OS/2                  -mf  flat memory model
+# -5r       Pentium, REGISTER-based calling convention (Watcom's default).
+#           This is FORCED by WPSTK: the Workplace Shell Toolkit library we must
+#           link (C:\WPSTK\lib\watcom\wpstk.lib) is a STATIC Watcom library that
+#           was itself compiled with the register convention, so its internal
+#           C-runtime references are strlen_, free_, memset_ ... which only the
+#           register-convention runtime (clib3r) provides.  Compiling XWLAN with
+#           -5s (stack convention, clib3s) leaves all of those unresolved, and
+#           the two runtimes cannot be mixed in one image.  WPSTK is a hard
+#           dependency we cannot rebuild, so everything else follows it.
+#           All EXTERNAL boundaries are explicitly _System/APIENTRY (OS/2, WPSTK
+#           exports, XCenter, the DIM module exports), so this affects only
+#           internal calls and callbacks into the C runtime.
+#           CONSEQUENCE: a call to a function with NO PROTOTYPE is compiled with
+#           the register convention and will not match a variadic definition
+#           (which is always stack based).  Treat W131 as an error, not a hint.
+# -zp1      byte-pack structures by default.  The ORIGINAL build used icc
+#           "-Sp1" for every compile, so the project's own structures (the
+#           widget settings stored in OS2.INI, the DIM driver IOCTL blocks)
+#           are byte-packed.  Changing this would silently change those binary
+#           layouts.  (Do NOT "fix" it to -zp4.)
+# -zq       quiet                          -w3  warning level 3 (was icc -W3)
+# -e25      stop after 25 errors
+# -wcd=138  silence "no newline at end of file" - the IBM Toolkit headers all
+#           trigger it and it is pure noise
+# -fi=      force-include the VAC compatibility header into every compile
+#
+# NOT used, on purpose:
+#   -zc     puts string literals in the CODE segment.  On OS/2 that makes PM
+#           APIs that thunk to 16-bit reject PSZ arguments (PMERR_INVALID_
+#           PARAMETER).  Found the hard way porting Win95Key.
+#   -bm     only where a module asks for it (MT=1).  See note below.
+
+C_FLAGS_BASE = -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=$(BASEDIR)\config\watcom_compat.h
+
+!ifdef DLL
+C_FLAGS_TYPE = -bd
+!else
+C_FLAGS_TYPE =
+!endif
+
+# MT: the original used icc -Gm+ for gui\common and the widget (they create
+# threads).  OpenWatcom's _beginthread only exists in the multithreaded
+# runtime, which is selected with -bm.  Earlier OpenWatcom/OS2 work on this
+# machine found that -bm made a PM EXE exit before main(), so this is opt-in
+# per module and each use must be tested on the VM.
+!ifdef MT
+C_FLAGS_MT = -bm
+!else
+C_FLAGS_MT =
+!endif
+
+# the original built with -O- (no optimisation) unless OPTIMIZE was set
+!ifdef OPTIMIZE
+C_FLAGS_OPT = -ox
+!else
+C_FLAGS_OPT = -od
+!endif
+
+!ifdef DEBUG
+C_FLAGS_CFG = -d2 -dDEBUG
+!else
+C_FLAGS_CFG = -d1 -dNDEBUG
+!endif
+
+C_FLAGS = $(C_FLAGS_BASE) $(C_FLAGS_TYPE) $(C_FLAGS_MT) $(C_FLAGS_OPT) $(C_FLAGS_CFG) $(C_FLAGS_USER)
+
+!ifdef _PMPRINTF_
+C_FLAGS = $(C_FLAGS) -d_PMPRINTF_
+!endif
+!ifdef DHCP_OS2
+C_FLAGS = $(C_FLAGS) -dDHCP_OS2
+!endif
+
+# --- resource compiler flags -----------------------------------------------
+
+# -dXWLAN_WRC marks "compiled by wrc" for the few places where IBM rc and wrc
+# differ (see the accelerator block in src\gui\common\common.rc).
+!ifdef DEBUG
+RC_FLAGS = -bt=os2 -r -q -dXWLAN_WRC -dDEBUG $(RC_FLAGS_USER)
+!else
+RC_FLAGS = -bt=os2 -r -q -dXWLAN_WRC -dNDEBUG $(RC_FLAGS_USER)
+!endif
+
+# binding a compiled .res into an exe/dll:   $(WRC) $(RC_BIND_FLAGS) x.res x.dll
+RC_BIND_FLAGS = -bt=os2 -q
+
+# --- librarian / linker flag sets ------------------------------------------
+
+LIBR_FLAGS = -q -b -n
+
+# wlink "system" selects the OS/2 target, startup code and default libs
+# (os2386.lib, clib3s.lib ...).  The window type of an EXE is part of it.
+LNK_DLL = system os2v2_dll initinstance terminstance
+LNK_PM  = system os2v2_pm
+LNK_VIO = system os2v2
+
+!ifdef DEBUG
+LNK_DEBUG = debug all
+!else
+LNK_DEBUG =
+!endif
+
+# --- the module libraries (same names as in the original project.in) -------
+
+DRVLIB    = $(BINDIR)\drvapi.lib
+COMMONLIB = $(BINDIR)\common.lib
+DIMLIB    = $(BINDIR)\dim.lib
+WPACLILIB = $(BINDIR)\wpacli.lib
+DLTCPLIB  = $(BINDIR)\dltcp.lib
+TCPCFGLIB = $(BINDIR)\tcpcfg.lib
+TRCAPILIB = $(BINDIR)\trcapi.lib
+CPRFLIB   = $(BINDIR)\cprofile.lib
+
+# --- inference rules --------------------------------------------------------
+#
+# Objects land in $(BINDIR), sources are in the module directory.  wmake finds
+# the source by stripping the target's path.  The compiler error file goes to
+# $(CMPDIR) so the source tree stays clean.
+
+.SUFFIXES:
+.SUFFIXES: .res .rc .obj .c
+
+.c.obj: .AUTODEPEND
+	$(CC) $(C_FLAGS) -fr=$(CMPDIR)\$[&.err -fo=$^@ $[@
+
+.rc.res:
+	$(WRC) $(RC_FLAGS) -fo=$^@ $[@

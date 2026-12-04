@@ -1,0 +1,74 @@
+client.c(301): Warning! W111: Meaningless use of an expression
+client.c(301): Warning! W111: Meaningless use of an expression
+client.c(317): Warning! W111: Meaningless use of an expression
+client.c(462): Warning! W202: Symbol 'pszTarget' has been defined, but not referenced
+client.c(461): Warning! W202: Symbol 'pszSource' has been defined, but not referenced
+client.c(460): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(720): Warning! W111: Meaningless use of an expression
+client.c(720): Warning! W111: Meaningless use of an expression
+client.c(820): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(883): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(886): Warning! W202: Symbol 'ulListSize' has been defined, but not referenced
+client.c(944): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(1233): Warning! W111: Meaningless use of an expression
+client.c(1245): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1250): Warning! W111: Meaningless use of an expression
+client.c(1423): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(1494): Warning! W111: Meaningless use of an expression
+client.c(1494): Warning! W111: Meaningless use of an expression
+client.c(1586): Warning! W111: Meaningless use of an expression
+client.c(1586): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1613): Warning! W111: Meaningless use of an expression
+client.c(1630): Warning! W111: Meaningless use of an expression
+client.c(1470): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(1857): Warning! W111: Meaningless use of an expression
+client.c(1894): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2057): Warning! W111: Meaningless use of an expression
+client.c(2094): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2112): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2234): Warning! W111: Meaningless use of an expression
+client.c(2263): Warning! W202: Symbol 'szInfMask' has been defined, but not referenced
+client.c(2252): Warning! W202: Symbol 'pszDriverName' has been defined, but not referenced
+client.c(2683): Warning! W202: Symbol 'ppdd' has been defined, but not referenced
+client.c(2680): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(2688): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(2689): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2884): Warning! W111: Meaningless use of an expression
+client.c(2875): Warning! W202: Symbol 'ulSignal' has been defined, but not referenced
+client.c(2956): Warning! W202: Symbol 'szProfileName' has been defined, but not referenced
+client.c(2953): Warning! W202: Symbol 'ulMenuItem' has been defined, but not referenced
+client.c(2955): Warning! W202: Symbol 'fSetItemCheckmark' has been defined, but not referenced
+client.c(2954): Warning! W202: Symbol 'fEnableItem' has been defined, but not referenced
+client.c(2952): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(2950): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+client.c(3170): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(3271): Warning! W202: Symbol 'pdTmp' has been defined, but not referenced
+client.c(3560): Warning! W111: Meaningless use of an expression
+client.c(3635): Warning! W202: Symbol 'fIpInterfaceModified' has been defined, but not referenced
+client.c(3634): Warning! W202: Symbol 'pdTmp' has been defined, but not referenced
+client.c(3825): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(3827): Warning! W202: Symbol 'fIsSupplicantVisible' has been defined, but not referenced
+client.c(3986): Warning! W202: Symbol 'pszNetworkInUse' has been defined, but not referenced
+client.c(3985): Warning! W202: Symbol 'ulNetworkInUse' has been defined, but not referenced
+client.c(4235): Warning! W202: Symbol 'rc' has been defined, but not referenced
+client.c(4236): Warning! W202: Symbol 'szIniKey' has been defined, but not referenced
+client.c(4237): Warning! W202: Symbol 'szIniValue' has been defined, but not referenced
+client.c(4267): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(4349): Warning! W202: Symbol 'ppszFile' has been defined, but not referenced
+client.c(4347): Warning! W202: Symbol 'i' has been defined, but not referenced
+client.c(98): Warning! W202: Symbol 'szHelpFile' has been defined, but not referenced
+client.c(399): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced

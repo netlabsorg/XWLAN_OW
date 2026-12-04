@@ -1,0 +1,2 @@
+pmhelper.c(129): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+pmhelper.c(321): Warning! W202: Symbol 'ulInfoLen' has been defined, but not referenced

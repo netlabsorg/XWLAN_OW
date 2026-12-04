@@ -1,0 +1,16 @@
+system os2v2_dll initinstance terminstance
+
+option quiet, map=..\..\..\release\xwlan.map
+@..\..\..\compile\bldlevel.lnk
+export WgtInitModule.1, WgtUnInitModule.2, WgtQueryVersion.3
+name ..\..\..\release\xwlan.dll
+file ..\..\..\release\xwlan.obj
+file ..\..\..\release\xwlproperties.obj
+library ..\..\..\release\common.lib
+library ..\..\..\release\drvapi.lib
+library ..\..\..\release\tcpcfg.lib
+library ..\..\..\release\trcapi.lib
+library ..\..\..\release\dltcp.lib
+library ..\..\..\release\wpacli.lib
+library ..\..\..\release\cprofile.lib
+library wpstk

@@ -369,7 +369,7 @@ return pszTitle;
 
 // --------------------------------------------------------------------------
 
-#define DRIVERID_CWL350$_00_91   0x1000
+#define DRIVERID_CWL350_00_91   0x1000
 
 static ULONG _getDriverId( PSZ pszDriverName, USHORT usMajorRev, USHORT usMinorRev)
 {
@@ -387,7 +387,7 @@ do
    // build string
    sprintf( szDriverNameRev, "%s_%02u_%02u", pszDriverName, usMajorRev, usMinorRev);
 
-   if (!strcmp( szDriverNameRev, "CWL350$_00_91")) ulDriverId = DRIVERID_CWL350$_00_91;
+   if (!strcmp( szDriverNameRev, "CWL350$_00_91")) ulDriverId = DRIVERID_CWL350_00_91;
 
    } while (FALSE);
 
@@ -1005,7 +1005,17 @@ static APIRET _patchNlsFileMask( ULONG ulResType, ULONG ulProgType, PSZ pszForce
          CHAR           szTmp[ 3 * _MAX_PATH];
 
          PSZ            apszParm[ 32];
+         va_list        vaParm;
 #define MAX_LANGCODEPARMS (sizeof( apszParm) / sizeof( PSZ))
+
+// VAC's va_list is a plain char *, so an array of arguments could simply be cast
+// to it.  OpenWatcom's va_list is "char *[1]" - an array type that cannot be the
+// target of a cast - so store the address of the argument area in element 0.
+#ifdef __WATCOMC__
+#define VA_FROM_ARRAY( va, arr)  ((va)[ 0] = (char *)(arr))
+#else
+#define VA_FROM_ARRAY( va, arr)  ((va) = (va_list)(arr))
+#endif
 
 do
    {
@@ -1056,7 +1066,8 @@ do
 #else
    pszFilePathMask = WLAN_FILEPATHMASK;
 #endif
-   vsprintf( szTmp, pszFilePathMask, (va_list)apszParm);
+   VA_FROM_ARRAY( vaParm, apszParm);
+   vsprintf( szTmp, pszFilePathMask, vaParm);
 
    // select language code
    // - force to use default language (%d) if specific language is set
@@ -1066,7 +1077,8 @@ do
    // slide in the language code - several times for safety
    // add file entry several times for safety
    for (i = 0; i < MAX_LANGCODEPARMS;i++) { apszParm[ i] = pszLanguageCode;}
-   vsprintf( pszBuffer, szTmp, (va_list)apszParm);
+   VA_FROM_ARRAY( vaParm, apszParm);
+   vsprintf( pszBuffer, szTmp, vaParm);
 
    } while (FALSE);
 
@@ -2046,7 +2058,7 @@ do
 
 #if COMPILE_DRIVERFIXES
    // correct signal and status for drivers with no WEP enctyption
-   if (pcd->ulDriverId == DRIVERID_CWL350$_00_91)
+   if (pcd->ulDriverId == DRIVERID_CWL350_00_91)
       {
       // CISCO350 reports "Out of range" even if an AP
       // is not reachable (wrong SSID) or WEP secured

@@ -129,7 +129,11 @@ static PSZ _stripQuotesAndBlanks( PSZ pszString)
          PSZ            p;
 
 
-if (p)
+// was "if (p)": p has not been assigned yet at this point, so this tested stack
+// garbage.  Depending on it, the function either did nothing (quotes never
+// stripped) or ran on a NULL pszString and crashed.  The NULL guard is meant
+// for the PARAMETER.
+if (pszString)
    {
    p = pszString;
    while (*p) { if (*p == '"') *p = ' '; p++;}

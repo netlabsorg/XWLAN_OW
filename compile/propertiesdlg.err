@@ -1,0 +1,14 @@
+propertiesdlg.c(111): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(149): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(198): Warning! W202: Symbol 'rc' has been defined, but not referenced
+propertiesdlg.c(479): Warning! W202: Symbol 'p' has been defined, but not referenced
+propertiesdlg.c(481): Warning! W202: Symbol 'i' has been defined, but not referenced
+propertiesdlg.c(600): Warning! W202: Symbol 'hevDriverAccess' has been defined, but not referenced
+propertiesdlg.c(602): Warning! W202: Symbol 'fQueriedFromDriver' has been defined, but not referenced
+propertiesdlg.c(601): Warning! W202: Symbol 'ulIpInterface' has been defined, but not referenced
+propertiesdlg.c(599): Warning! W202: Symbol 'hfileDriver' has been defined, but not referenced
+propertiesdlg.c(728): Warning! W202: Symbol 'ulDhIfOverrideNr' has been defined, but not referenced
+propertiesdlg.c(518): Warning! W202: Symbol 'ulWindowId' has been defined, but not referenced
+propertiesdlg.c(1169): Warning! W202: Symbol 'pulScanId' has been defined, but not referenced
+propertiesdlg.c(1168): Warning! W202: Symbol 'fInterfacePageRequired' has been defined, but not referenced
+propertiesdlg.c(1170): Warning! W202: Symbol 'pdc' has been defined, but not referenced

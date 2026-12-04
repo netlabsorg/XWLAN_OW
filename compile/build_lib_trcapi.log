@@ -1,0 +1,8 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\trcapi.err -fo=..\..\..\release\trcapi.obj trcapi.c
+trcapi.c(38): Warning! W202: Symbol '_dummy' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\trcmsg.err -fo=..\..\..\release\trcmsg.obj trcmsg.c
+trcmsg.c(273): Warning! W202: Symbol 'pP' has been defined, but not referenced
+trcmsg.c(209): Warning! W202: Symbol 'i' has been defined, but not referenced
+trcmsg.c(61): Warning! W202: Symbol '__initEntry' has been defined, but not referenced
+wlib -q -b -n ..\..\..\release\trcapi.lib ..\..\..\release\trcapi.obj ..\..\..\release\trcmsg.obj
+trcapi : done

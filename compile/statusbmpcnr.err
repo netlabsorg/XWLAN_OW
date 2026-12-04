@@ -1,0 +1,8 @@
+statusbmpcnr.c(421): Warning! W202: Symbol 'ptl' has been defined, but not referenced
+statusbmpcnr.c(547): Warning! W202: Symbol 'ulDefaultButton' has been defined, but not referenced
+statusbmpcnr.c(719): Warning! W202: Symbol 'i' has been defined, but not referenced
+statusbmpcnr.c(764): Warning! W202: Symbol 'pszSource' has been defined, but not referenced
+statusbmpcnr.c(537): Warning! W202: Symbol 'rc' has been defined, but not referenced
+statusbmpcnr.c(538): Warning! W202: Symbol 'szTmp' has been defined, but not referenced
+statusbmpcnr.c(536): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced

@@ -1,0 +1,18 @@
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(164): Warning! W111: Meaningless use of an expression
+profiledlg.c(139): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profiledlg.c(221): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(211): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(210): Warning! W202: Symbol 'fResult' has been defined, but not referenced
+profiledlg.c(535): Warning! W202: Symbol 'hwndControl' has been defined, but not referenced
+profiledlg.c(548): Warning! W202: Symbol 'hwndControl' has been defined, but not referenced
+profiledlg.c(854): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(856): Warning! W202: Symbol 'fError' has been defined, but not referenced
+profiledlg.c(855): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(880): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(882): Warning! W202: Symbol 'fError' has been defined, but not referenced
+profiledlg.c(1030): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(1031): Warning! W202: Symbol 'i' has been defined, but not referenced
+profiledlg.c(1058): Warning! W202: Symbol 'rc' has been defined, but not referenced
+profiledlg.c(1141): Warning! W202: Symbol 'pszStatusText' has been defined, but not referenced

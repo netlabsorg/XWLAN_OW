@@ -22,7 +22,7 @@
 ****************************************************************************/
 
 #define COMPILE_ENABLEVERBOSEOUTPUT 0
-#define COMPILE_IFCONFIGWITHEXE     1
+#define COMPILE_IFCONFIGWITHEXE     0   // 1 = 'ifconfig' through system(): one cmd.exe window per call, slow inside XCenter
 
 #define INCL_DOS
 #define INCL_ERRORS

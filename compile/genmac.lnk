@@ -1,0 +1,13 @@
+system os2v2_dll initinstance terminstance
+
+option quiet, map=..\..\..\..\release\genmac.map, stack=0xFFFF
+@..\..\..\..\compile\bldlevel.lnk
+name ..\..\..\..\release\genmac.dim
+file ..\..\..\..\release\genmac.obj
+library ..\..\..\..\release\dim.lib
+library ..\..\..\..\release\drvapi.lib
+library ..\..\..\..\release\trcapi.lib
+library ..\..\..\..\release\wpacli.lib
+library ..\..\..\..\release\dltcp.lib
+library ..\..\..\..\release\common.lib
+library wpstk

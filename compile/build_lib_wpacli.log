@@ -1,0 +1,28 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wpacli.err -fo=..\..\..\release\wpacli.obj wpacli.c
+wpacli.c(148): Warning! W304: Return type 'int' assumed for function '_executeCommand'
+wpacli.c(187): Warning! W111: Meaningless use of an expression
+wpacli.c(187): Warning! W111: Meaningless use of an expression
+wpacli.c(206): Warning! W111: Meaningless use of an expression
+wpacli.c(206): Warning! W111: Meaningless use of an expression
+wpacli.c(155): Warning! W202: Symbol 'ulReplyLen' has been defined, but not referenced
+wpacli.c(285): Warning! W124: Comparison result always 0
+wpacli.c(294): Warning! W111: Meaningless use of an expression
+wpacli.c(294): Warning! W111: Meaningless use of an expression
+wpacli.c(306): Warning! W111: Meaningless use of an expression
+wpacli.c(306): Warning! W111: Meaningless use of an expression
+wpacli.c(327): Warning! W111: Meaningless use of an expression
+wpacli.c(327): Warning! W111: Meaningless use of an expression
+wpacli.c(473): Warning! W111: Meaningless use of an expression
+wpacli.c(474): Warning! W111: Meaningless use of an expression
+wpacli.c(474): Warning! W111: Meaningless use of an expression
+wpacli.c(474): Warning! W111: Meaningless use of an expression
+wpacli.c(467): Warning! W202: Symbol 'pbuf' has been defined, but not referenced
+wpacli.c(651): Warning! W202: Symbol 'szConfigFile' has been defined, but not referenced
+wpacli.c(779): Warning! W202: Symbol 'i' has been defined, but not referenced
+wpacli.c(850): Warning! W202: Symbol 'i' has been defined, but not referenced
+wpacli.c(901): Warning! W202: Symbol 'uchEnvString' has been defined, but not referenced
+wpacli.c(899): Warning! W202: Symbol 'ulWritten' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\wpactrl.err -fo=..\..\..\release\wpactrl.obj wpactrl.c
+wpactrl.c(66): Warning! W202: Symbol 'uchNewVisibility' has been defined, but not referenced
+wlib -q -b -n ..\..\..\release\wpacli.lib ..\..\..\release\wpacli.obj ..\..\..\release\wpactrl.obj
+wpacli : done

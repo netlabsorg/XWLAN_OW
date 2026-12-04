@@ -1,0 +1,11 @@
+system os2v2
+
+option quiet, map=..\..\..\release\dimtest.map, stack=0xFFFF
+@..\..\..\compile\bldlevel.lnk
+name ..\..\..\release\dimtest.exe
+file ..\..\..\release\dimtest.obj
+library ..\..\..\release\drvapi.lib
+library ..\..\..\release\common.lib
+library ..\..\..\release\trcapi.lib
+library ..\..\..\release\cprofile.lib
+library wpstk

@@ -1,0 +1,7 @@
+selectdlg.c(52): Warning! W202: Symbol 'rc' has been defined, but not referenced
+selectdlg.c(120): Warning! W202: Symbol 'szProfileName' has been defined, but not referenced
+selectdlg.c(121): Warning! W202: Symbol 'pszName' has been defined, but not referenced
+selectdlg.c(492): Warning! W202: Symbol 'pd' has been defined, but not referenced
+selectdlg.c(109): Warning! W202: Symbol 'rc' has been defined, but not referenced
+selectdlg.c(112): Warning! W202: Symbol 'ProfileLength' has been defined, but not referenced
+selectdlg.c(113): Warning! W202: Symbol 'i' has been defined, but not referenced

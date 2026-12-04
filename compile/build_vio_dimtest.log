@@ -1,0 +1,3 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h   -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\dimtest.err -fo=..\..\..\release\dimtest.obj dimtest.c
+wlink @..\..\..\compile\dimtest.lnk
+dimtest : done

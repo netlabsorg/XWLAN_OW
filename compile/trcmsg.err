@@ -1,0 +1,3 @@
+trcmsg.c(273): Warning! W202: Symbol 'pP' has been defined, but not referenced
+trcmsg.c(209): Warning! W202: Symbol 'i' has been defined, but not referenced
+trcmsg.c(61): Warning! W202: Symbol '__initEntry' has been defined, but not referenced

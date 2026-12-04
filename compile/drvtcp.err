@@ -1,0 +1,3 @@
+drvtcp.c(301): Warning! W202: Symbol 'dhcpcfg' has been defined, but not referenced
+drvtcp.c(591): Warning! W202: Symbol 'ulHostPart' has been defined, but not referenced
+drvtcp.c(673): Warning! W202: Symbol 'usFlags' has been defined, but not referenced

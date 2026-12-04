@@ -1,0 +1,3 @@
+tcproute.c(160): Warning! W202: Symbol 'pszInterface' has been defined, but not referenced
+tcproute.c(261): Warning! W202: Symbol 'ulRemainingSize' has been defined, but not referenced
+tcproute.c(63): Warning! W202: Symbol '_dumpNetstat' has been defined, but not referenced

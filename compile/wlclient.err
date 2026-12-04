@@ -1,0 +1,4 @@
+wlclient.c(164): Warning! W202: Symbol 'i' has been defined, but not referenced
+wlclient.c(165): Warning! W202: Symbol 'pulResId' has been defined, but not referenced
+wlclient.c(390): Warning! W202: Symbol 'swp' has been defined, but not referenced
+wlclient.c(149): Warning! W202: Symbol 'rc' has been defined, but not referenced

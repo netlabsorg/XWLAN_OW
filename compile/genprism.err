@@ -1,0 +1,4 @@
+genprism.c(84): Warning! W202: Symbol 'ulDatalen' has been defined, but not referenced
+genprism.c(179): Warning! W202: Symbol 'p' has been defined, but not referenced
+genprism.c(363): Warning! W202: Symbol 'i' has been defined, but not referenced
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced

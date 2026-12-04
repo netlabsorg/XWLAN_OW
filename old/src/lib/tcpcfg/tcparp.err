@@ -1,0 +1,5 @@
+tcparp.c(91): Error! E1113: Expression has incomplete type
+tcparp.c(91): Note! I2003: source conversion type is 'struct arptab '
+tcparp.c(109): Error! E1066: Cannot perform operation with pointer to void
+tcparp.c(112): Error! E1031: Name 'at_iaddr' not found in struct/union arptab
+tcparp.c(60): Warning! W200: 'ulAddress' has been referenced but never assigned a value

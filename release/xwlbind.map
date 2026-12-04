@@ -1,0 +1,668 @@
+** EXPERIMENTAL (HLL) ** Open Watcom Linker Version 2.0.1
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/12/04 10:15:27
+Executable Image: ..\..\..\release\xwlbind.dll
+creating an OS/2 32-bit dynamic link library
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0003:00000000        00001a50
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+_TEXT16                CODE           AUTO           0001:00000000   00000068
+BEGTEXT                CODE           AUTO           0002:00000000   00000007
+_TEXT                  CODE           AUTO           0002:00000010   0000b61b
+_NULL                  BEGDATA        DGROUP         0003:00000000   00000004
+_AFTERNULL             BEGDATA        DGROUP         0003:00000004   00000000
+CONST                  DATA           DGROUP         0003:00000004   00000b18
+CONST2                 DATA           DGROUP         0003:00000b1c   00000000
+_DATA                  DATA           DGROUP         0003:00000b1c   00000564
+XIB                    DATA           DGROUP         0003:00001080   00000000
+XI                     DATA           DGROUP         0003:00001080   00000030
+XIE                    DATA           DGROUP         0003:000010b0   00000000
+YIB                    DATA           DGROUP         0003:000010b0   00000000
+YI                     DATA           DGROUP         0003:000010b0   00000018
+YIE                    DATA           DGROUP         0003:000010c8   00000000
+TIB                    DATA           DGROUP         0003:000010c8   00000000
+TI                     DATA           DGROUP         0003:000010c8   00000000
+TIE                    DATA           DGROUP         0003:000010c8   00000000
+DATA                   DATA           DGROUP         0003:000010c8   00000000
+_BSS                   BSS            DGROUP         0003:000010c8   00000988
+STACK                  STACK          DGROUP         0003:00001a50   00000000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: ..\..\..\release\xwlbind.obj(D:\Projects\Network\XWLAN\src\gui\xwlbind\xwlbind.c)
+0002:00000335  LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(stk)
+0002:00000389  __STK
+0002:00000379  __CHK
+0002:000003b8* __GRO
+0002:000003a8* __STKOVERFLOW_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memset.c)
+0002:000003e0  memset_
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkufil6.c)
+0002:000003f8* WtkFileModified
+0002:00000480  WtkQueryFullname
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkufil.c)
+0002:00000560  WtkFileExists
+0002:00000568  WtkDirExists
+0002:00000573* WtkIsFile
+0002:0000057e* WtkIsDirectory
+0002:0000058c* WtkQueryCurrentDir
+0002:00000670* WtkSetCurrentDir
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strlen.c)
+0002:000006e0  strlen_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strcpy.c)
+0002:00000700  strcpy_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strrchr.c)
+0002:00000730  strrchr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strcat.c)
+0002:00000750  strcat_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strchr.c)
+0002:00000780  strchr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strupr.c)
+0002:000007a0  strupr_
+Module: ..\..\..\release\common.lib(D:\Projects\Network\XWLAN\src\gui\common\init.c)
+0002:000007c0+ ReadInitData_
+0002:00000812* ReadInitDataV_
+0002:00000864  ReadInitValue_
+0002:000008b4  ReadInitString_
+0002:00000906* ReadIndexedInitData_
+0002:00000973+ WriteInitData_
+0002:000009b6  WriteInitValue_
+0002:000009f9  WriteInitString_
+0002:00000a38* DeleteInitData_
+0002:00000a81  DeleteInitApp_
+0002:00000ab9  QueryInitDataSize_
+0002:00000af4* WriteIndexedInitData_
+0002:00000b61* DeleteIndexedInitData_
+0002:00000bc9+ ReadExtInitData_
+0002:00000c74+ ReadExtInitValue_
+0002:00000d94* WriteExtInitData_
+0002:00000dda+ WriteExtInitValue_
+0002:00000e6f+ QueryExtInitDataSize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmalloc.c)
+0002:00000ec0+ _use_os2_high_mem_
+0002:00000ef0* _os2lmalloc_
+0002:00000f20* _os2hmalloc_
+0002:00000f60  _nmalloc_
+0002:00000f60  malloc_
+0003:00000b40  ___nheapbeg
+0003:00000b44  ___MiniHeapRover
+0003:00000b48  ___LargestSizeB4MiniHeapRover
+0003:000010c8  __os2_use_obj_any
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strstr.c)
+0002:000010a0  strstr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memcmp.c)
+0002:00001150  memcmp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nfree.c)
+0002:00001170  _nfree_
+0002:00001170  free_
+0003:000010cc  ___MiniHeapFreeRover
+Module: ..\..\..\release\common.lib(D:\Projects\Network\XWLAN\src\gui\common\bindings.c)
+0002:00001278* QueryBinding_
+0002:00001302  DetermineBindings_
+0002:00001393* InstallBindingsModule_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dstrt386)
+0002:000013ea  __DLLstart_
+0002:000013ea* __DLLstartw_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(xmsgo32.c)
+0002:00001450+ __exit_with_msg_
+0002:000014a0  __fatal_runtime_error_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maino32.c)
+0003:00000b4c  ___FirstThreadData
+0003:00000b50  ___GetThreadPtr
+0003:00000b54  __AccessFileH
+0003:00000b58  __ReleaseFileH
+0003:00000b5c  __AccessIOB
+0003:00000b60  __ReleaseIOB
+0003:00000b64  __AccessNHeap
+0003:00000b68  __AccessFHeap
+0003:00000b6c  __ReleaseNHeap
+0003:00000b70  __ReleaseFHeap
+0002:000014c6  __threadstack_
+0002:000014cd  __threadid_
+0002:000014d4* __OS2MainInit_
+0002:00001543  __OS2Init_
+0002:00001581  __OS2Fini_
+0002:00001589  __shutdown_stack_checking_
+0002:0000159e  __exit_
+0003:00000b74  __AccessTDList
+0003:00000b78  __ReleaseTDList
+0003:00000b7c  ___sig_init_rtn
+0003:00000b80  ___sig_fini_rtn
+0003:00000b84  __threadstksize
+0003:00000b88+ ___process_fini
+0003:000010d0  ___Is_DLL
+0003:000010d4+ ___saved_CS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(__stos)
+0002:000015f0  __STOSB
+0002:00001627* __STOSD
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wpstk.c)
+0002:00001693* WtkQueryVersion
+0002:000016e7  __PatchBootDrive_
+0002:00001725+ __strip_
+0002:0000176f  __stripblanks_
+0002:0000177c  __skipblanks_
+0002:0000179a* __getPMClassName_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memcpy.c)
+0002:000019c0  memcpy_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(sprintf.c)
+0002:000019e0  sprintf_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(toupper.c)
+0002:00001a10  toupper_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(istable.c)
+0002:00001a20  __IsTable
+Module: C:\WATCOM/lib386/os2\clib3r.lib(atol.c)
+0002:00001b30  atol_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_iltoa__.asm)
+0002:00001b7c  _ltoa_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(grownear.c)
+0002:00001d70  __ExpandDGROUP_
+0003:00000b90  __os2_obj_any_supported
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmemneed.c)
+0002:00001d90  __nmemneed_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mem.c)
+0002:00001da0  __MemAllocator
+0002:00001e50  __MemFree
+Module: ..\..\..\release\drvapi.lib(D:\Projects\Network\XWLAN\src\lib\drvapi\drvaccess.c)
+0002:0000269a* WLanDriverAccessInitialize_
+0002:00002edb* WLanDriverAccessTerminate_
+0002:0000302b* WLanQueryGlobalCapabilities_
+0002:000030ef* WLanQueryAvailableDrivers
+0002:0000322b* WLanQueryDriverTitle
+0002:00003314* WLanOpenDriver
+0002:00003422* WLanGetDriverInfo
+0002:000034f1* WLanGetSSIDInfo
+0002:0000354a* WLanGetSNRInfo
+0002:000035a3* WLanSetupConnection
+0002:00003697* WLanEnableRadio
+0002:00003766  WLanQueryIpInterface
+0002:00003835+ WLanCloseDriver
+0002:00003925* WLanScan
+0002:000039f7* WLanGetDriverMode
+0002:00003a53* WLanSetDriverMode
+Module: ..\..\..\release\drvapi.lib(D:\Projects\Network\XWLAN\src\lib\drvapi\drvbindings.c)
+0002:00003d7e  WLanGetLanIpBindings_
+0002:00004131+ WLanGetMPTSPathName_
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkumod.c)
+0002:00004266* WtkGetModuleHandle
+0002:00004289+ WtkGetModuleInfo
+0002:00004358* WtkGetModulePath
+0002:000043e0+ WtkGetPackageFilename
+0002:00004511* WtkAssemblePackageFilename
+0002:00004615  WtkLoadModules
+0002:000047aa  WtkFreeModules
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dmaino32.c)
+0002:000047e5  __LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(segdefns)
+0002:00000003  ___begtext
+0003:00000000* __nullarea
+0003:00001080  __Start_XI
+0003:000010b0  __End_XI
+0003:000010b0  __Start_YI
+0003:000010c8  __End_YI
+Module: C:\WATCOM/lib386/os2\clib3r.lib(enterdb.c)
+0002:00004a00  __EnterWVIDEO_
+0003:00000bbc+ ___WD_Present
+Module: C:\WATCOM/lib386/os2\clib3r.lib(crwdata)
+0003:00000c02  __osmajor
+0003:00000c03  __osminor
+0003:00000bd0  __LpDllName
+0003:00000bd4  __LpwCmdLine
+0003:00000bd8  __LpwPgmName
+0003:00000bdc  __LpwDllName
+0003:00000bc8  __LpCmdLine
+0003:00000bcc  __LpPgmName
+0003:00000bc0* __dynend
+0003:00000bc4  __curbrk
+0003:00000be0* __STACKLOW
+0003:00000be4* __STACKTOP
+0003:00000be8  __ASTACKSIZ
+0003:00000bec  __ASTACKPTR
+0003:00000bf0  __cbyte
+0003:00000bf4  __cbyte2
+0003:00000bf8* __child
+0003:00000bfe  __Envptr
+0003:00000bfc  __no87
+0003:00000c04* ___FPE_handler
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cinit.c)
+0002:00004a30  __CommonInit_
+0003:00001508  ___hmodule
+Module: C:\WATCOM/lib386/os2\clib3r.lib(initrtns.c)
+0002:00004a50  __InitRtns
+0002:00004aa0  __FiniRtns
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_strcmp)
+0002:00004b00  strcmp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strncmp.c)
+0002:00004c40  strncmp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(vsprintf.c)
+0002:00004c90  vsprintf_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ltoa.c)
+0002:00004cb0  ultoa_
+0002:00004d00  ltoa_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(amblksiz.c)
+0003:00000c08  __amblksiz
+Module: C:\WATCOM/lib386/os2\clib3r.lib(heapen.c)
+0002:00004d30* _heapenable_
+0003:00000c0c  ___heap_enabled
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nheapmin.c)
+0002:00004d60  _nheapshrink_
+0002:00004d60* _nheapmin_
+0002:00004d60* _heapmin_
+0002:00004d60  _heapshrink_
+Module: ..\..\..\release\drvapi.lib(D:\Projects\Network\XWLAN\src\lib\drvapi\drvwepkey.c)
+0002:00004e42* WLanEncodeWepKey_
+0002:00004fe1  WLanDecodeWepKey_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strncpy.c)
+0002:000051c0  strncpy_
+Module: ..\..\..\release\trcapi.lib(D:\Projects\Network\XWLAN\src\lib\trcapi\trcmsg.c)
+0002:000052d0* TrcSetOutputFlags_
+0002:00005306+ TrcGetOutputFlags_
+0002:00005342  TrcSetOutputStem_
+0002:00005378* TrcInitialize_
+0002:000053bc  TrcModifyIndent_
+0002:00005423  TrcMsgLine_
+0002:00005479  TrcMsg_
+0002:000054d2+ TrcMsgV_
+0002:000057b8  TrcIsMsgTraceActive_
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkufil5.c)
+0002:00005807  WtkFilespec
+0002:0000589e* WtkCreateTmpFile
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strlwr.c)
+0002:00005aa0  strlwr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(stricmp.c)
+0002:00005ac0  stricmp_
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkfinit.c)
+0002:000061d2  WtkOpenInitProfile
+0002:000067a6  WtkCloseInitProfile
+0002:00006827* WtkCloseInitProfileBackup
+0002:0000690f* WtkInitProfileModified
+0002:00006920  WtkQueryInitProfileString
+0002:000069c8* WtkQueryInitProfileSize
+0002:00006a29* WtkWriteInitProfileString
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strtok.c)
+0002:00006b50  strtok_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nrealloc.c)
+0002:00006c10* _nrealloc_
+0002:00006c10  realloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_icstrdu.asm)
+0002:00006cc8  strdup_
+Module: C:\WPSTK\lib\watcom\wpstk.lib(E:\SRC\WPSTK\WORK\source\lib\wtkufil3.c)
+0002:00006ccd* WtkFileMaskExists
+0002:00006d2e  WtkGetNextFile
+0002:00006e5d* WtkGetNextDirectory
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthread.c)
+0002:00007030+ __CloseSemaphore_
+0002:000070a0+ __AccessIOB_
+0002:000070b0+ __ReleaseIOB_
+0002:000070c0+ __AccessFileH_
+0002:000070d0+ __ReleaseFileH_
+0002:000070e0+ __AccessNHeap_
+0002:000070f0+ __ReleaseNHeap_
+0002:00007100+ __AccessFHeap_
+0002:00007110+ __ReleaseFHeap_
+0002:00007120+ __AccessTDList_
+0002:00007130+ __AccessSemaphore_
+0002:00007190+ __ReleaseTDList_
+0002:000071a0+ __ReleaseSemaphore_
+0002:000071d0+ __MultipleThread_
+0002:00007210  __AllocInitThreadData_
+0002:00007260  __FreeInitThreadData_
+0002:00007270  __OS2AddThread_
+0002:000072e0  __OS2RemoveThread_
+0002:00007330  __InitMultipleThread_
+0003:00000c30+ ___AccessSema4
+0003:00000c34+ ___ReleaseSema4
+0003:00000c38+ ___CloseSema4
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ddgrpo32.c)
+0002:00007590  __disallow_single_dgroup_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(atouni.c)
+0002:000077e0  _atouni_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdalloc.c)
+0002:00007820  __InitThreadProcessing_
+0002:00007840  __FiniThreadProcessing_
+0003:00001918  ___ThreadData
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maxthrds.c)
+0003:00000c3c  ___MaxThreads
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dosseg)
+0000:00001234  __DOSseg__
+Module: C:\WATCOM/lib386/os2\clib3r.lib(prtf.c)
+0002:000078a0  __prtf_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(alphabet.c)
+0003:00000ab4  ___Alphabet
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strnicmp.c)
+0002:00008570  strnicmp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strtol.c)
+0002:000087e0  strtoul_
+0002:000087f0* strtol_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(calloc.c)
+0002:00008800  calloc_
+Module: ..\..\..\release\common.lib(D:\Projects\Network\XWLAN\src\gui\common\abtrace.c)
+0002:0000891a+ xPmPrintfVa_
+0002:00008967* x_I_PmpfSetMacroHeader_
+0002:000089b4  xPmPrintf_
+0002:00008a09+ xPmPrintfCheckAvail_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(getenv.c)
+0002:00008b30  getenv_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fclose.c)
+0002:00008bd0  __doclose_
+0002:00008c70  __shutdown_stream_
+0002:00008c90  fclose_
+0003:00001928+ ___RmTmpFileFn
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fprintf.c)
+0002:00008ce0  fprintf_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fopen.c)
+0002:00008d10+ __open_flags_
+0002:00008f20+ _fsopen_
+0002:00008f70  fopen_
+0002:00009000* freopen_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fgets.c)
+0002:00009070  fgets_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(rewind.c)
+0002:000090e0  rewind_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(setbits.c)
+0002:00009100  __setbits_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(bits.c)
+0002:00009140  __Bits
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmsize.c)
+0002:00009150  _nmsize_
+0002:00009150* _msize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nexpand.c)
+0002:00009160  _nexpand_
+0002:00009160* _expand_
+0002:000091a0+ __HeapManager_expand_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strdup.c)
+0002:00009370  __clib_strdup_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdlist.c)
+0002:00009400  __GetThreadData_
+0002:00009510  __ReallocThreadData_
+0002:00009680  __AddThreadData_
+0002:00009700  __RemoveThreadData_
+0002:00009760* __ResizeThreadDataList_
+0002:000097b0  __FreeThreadDataList_
+0002:000097e0* __ActiveThreads_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthrdini.c)
+0002:00009800  __InitThreadData_
+0003:00000cd4  ___ThreadDataSize
+Module: C:\WATCOM/lib386/os2\clib3r.lib(register.c)
+0002:00009830  __initthread_
+0002:00009840* _beginthread_
+0002:00009850  _endthread_
+0002:00009860* __RegisterThreadData_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thrdmax.c)
+0002:000098b0  __GETMAXTHREADS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(wctomb.c)
+0002:000098c0  wctomb_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(itoa.c)
+0002:000098f0+ utoa_
+0002:00009940  itoa_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(noefgfmt.c)
+0003:00000ce4  ___EFG_printf
+0003:00000ce8* ___EFG_scanf
+Module: C:\WATCOM/lib386/os2\clib3r.lib(lltoa.c)
+0002:000099c0  ulltoa_
+0002:00009a30* lltoa_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbisdbcs.c)
+0003:00000cec  ___IsDBCS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbislead.c)
+0002:00009a60* _ismbblead_
+0003:00001930  ___MBCSIsTable
+Module: C:\WATCOM/lib386/os2\clib3r.lib(tolower.c)
+0002:00009a80  tolower_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(seterrno.c)
+0002:00009a8e  __set_errno_
+0002:00009a9c* __set_EDOM_
+0002:00009aaa* __set_ERANGE_
+0002:00009ab8* __set_EINVAL_
+0002:00009acb  __set_doserrno_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(environ.c)
+0003:00001a34  ___env_mask
+0003:00001a38  _environ
+0003:00001a3c* __wenviron
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbterm.c)
+0002:00009ae0  _mbterm_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbsnextc.c)
+0002:00009b20  _mbsnextc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbcupper.c)
+0002:00009b60  _mbctoupper_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbsinc.c)
+0002:00009b80  _mbsinc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(__lseek.c)
+0002:00009bb0  __lseek_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_clseos2.c)
+0002:00009be0  __close_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(flush.c)
+0002:00009c20  __flush_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(freefp.c)
+0002:00009d20  __freefp_
+0002:00009d70  __purgefp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(iob.c)
+0003:00000cf0  ___iob
+0003:00001a40  ___ClosedStreams
+0003:00001a44  ___OpenStreams
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fprtf.c)
+0002:00009dc0  __fprtf_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(comtflag.c)
+0002:00009e80* __set_commode_
+0003:00000ef8  __commode
+Module: C:\WATCOM/lib386/os2\clib3r.lib(txtmode.c)
+0003:00000efc  __fmode
+Module: C:\WATCOM/lib386/os2\clib3r.lib(openos2.c)
+0002:0000a050* open_
+0002:0000a070  sopen_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fseek.c)
+0002:0000a0f0  fseek_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(chktty.c)
+0002:0000a200  __chktty_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(allocfp.c)
+0002:0000a240  __allocfp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fgetc.c)
+0002:0000a310+ __fill_buffer_
+0002:0000a410  fgetc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thredo32.c)
+0002:0000a570  __CBeginThread_
+0002:0000a610  __CEndThread_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbinit.c)
+0002:0000a666  __mbinit_
+0003:00000f00  ___MBCodePage
+Module: C:\WATCOM/lib386/os2\clib3r.lib(setenvp.c)
+0002:0000a760  __setenvp_
+0002:0000a820  __freeenvp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mbdtoupp.c)
+0002:0000a870  _mbdtoupper_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dosret.c)
+0002:0000a890* _dosretax_
+0002:0000a8a0* _dosret0_
+0002:0000a8b0  __set_errno_dos_
+0002:0000a8e0* __set_errno_dos_reterr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(iomode.c)
+0002:0000a8f0  __GetIOMode_
+0002:0000a910  __SetIOMode_nogrow_
+0003:00001008  ___NFiles
+0003:0000100c  ___init_mode
+0003:0000105c  ___io_mode
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fsync.c)
+0002:0000a930  fsync_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(qwrit.c)
+0002:0000a960  __qwrite_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(initfile.c)
+0002:0000aa30  __InitFiles_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ioexit.c)
+0002:0000ab30* fcloseall_
+0002:0000ab40  __full_io_exit_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(fputc.c)
+0002:0000ab50  fputc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ioalloc.c)
+0002:0000ac30  __ioalloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(umaskval.c)
+0003:00001060  ___umaskval
+Module: C:\WATCOM/lib386/os2\clib3r.lib(os2fil64.c)
+0003:00001064  ___os2_DosOpenL
+0003:00001068+ ___os2_DosSetFilePtrL
+0003:0000106c+ ___os2_DosSetFileSizeL
+0003:00001070+ ___os2_DosSetFileLocksL
+Module: C:\WATCOM/lib386/os2\clib3r.lib(isattos2.c)
+0002:0000adc0  isatty_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(stiomode.c)
+0002:0000adf0  __grow_iomode_
+0002:0000aec0+ __shrink_iomode_
+0002:0000af40  __SetIOMode_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(lseek.c)
+0002:0000afb0  lseek_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(tell.c)
+0002:0000afe0  tell_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(flushall.c)
+0002:0000b000  __flushall_
+0002:0000b040* flushall_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(gtcheos2.c)
+0002:0000b050  getche_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(qread.c)
+0002:0000b080  __qread_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(chk8087.c)
+0002:0000b0b0  _fpreset_
+0002:0000b0d0* __init_8087_
+0002:0000b0e0  __chk8087_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(clearenv.c)
+0002:0000b130  clearenv_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(hdlman.c)
+0002:0000b1c0* __set_handles_
+0002:0000b1d0* _grow_handles_
+0003:00001074  ___NHandles
+Module: C:\WATCOM/lib386/os2\clib3r.lib(iomodtty.c)
+0002:0000b230  __ChkTTYIOMode_
+0002:0000b270* __IOMode_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(getchos2.c)
+0002:0000b290  getch_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(putchos2.c)
+0002:0000b350  putch_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_8087)
+0003:00001078  __8087
+0003:00001079  __real87
+Module: C:\WATCOM/lib386/os2\clib3r.lib(8087cw.c)
+0003:0000107c  __8087cw
+Module: C:\WATCOM/lib386/os2\clib3r.lib(init8087)
+0002:0000b3a0  __x87id
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thunk)
+0002:0000b3e8  __TNK
+0002:0000b3d4* __TNC
+Module: C:\WATCOM/lib386/os2\clib3r.lib(far16fun)
+0002:0000b438  __Far16Func2
+0002:0000b481* __Far16Func
+0002:0000b4cf* __Far16Pascal2
+0002:0000b516* __Far16Pascal
+0002:0000b562* __Far16Cdecl2
+0002:0000b5b0* __Far16Cdecl
+0002:0000b603  __FlatToFar16
+0002:0000b60c* __Far16ToFlat
+Module: C:\WATCOM/lib386/os2\clib3r.lib(itsto32.c)
+0002:0000b620  __init_threadstksize_
+
+
+                        +----------------------+
+                        |   Imported Symbols   |
+                        +----------------------+
+
+Symbol                              Module
+======                              ======
+
+DosQueryModuleName                  DOSCALLS
+DosQueryPathInfo                    DOSCALLS
+DosCopy                             DOSCALLS
+DosQueryCurrentDisk                 DOSCALLS
+DosQueryCurrentDir                  DOSCALLS
+DosSetDefaultDisk                   DOSCALLS
+DosSetCurrentDir                    DOSCALLS
+PrfQueryProfileString               PMSHAPI
+PrfWriteProfileData                 PMSHAPI
+PrfWriteProfileString               PMSHAPI
+PrfQueryProfileData                 PMSHAPI
+PrfQueryProfileSize                 PMSHAPI
+DosWrite                            DOSCALLS
+DosQuerySysInfo                     DOSCALLS
+DosExit                             DOSCALLS
+DosAllocMem                         DOSCALLS
+DosEnterCritSec                     DOSCALLS
+DosExitCritSec                      DOSCALLS
+DosQueryProcAddr                    DOSCALLS
+DosFreeModule                       DOSCALLS
+DosSearchPath                       DOSCALLS
+DosQueryModFromEIP                  DOSCALLS
+DosGetInfoBlocks                    DOSCALLS
+DosLoadModule                       DOSCALLS
+DosFindClose                        DOSCALLS
+DosFreeMem                          DOSCALLS
+DosGetDateTime                      DOSCALLS
+DosQueryMem                         DOSCALLS
+DosOpen                             DOSCALLS
+DosClose                            DOSCALLS
+DosSetFileSize                      DOSCALLS
+DosFindFirst                        DOSCALLS
+DosFindNext                         DOSCALLS
+DosCloseMutexSem                    DOSCALLS
+DosReleaseMutexSem                  DOSCALLS
+DosCreateMutexSem                   DOSCALLS
+DosRequestMutexSem                  DOSCALLS
+DosQueryModuleHandle                DOSCALLS
+DosSetFilePtr                       DOSCALLS
+DosPostEventSem                     DOSCALLS
+DosCreateEventSem                   DOSCALLS
+DosCreateThread                     DOSCALLS
+DosCloseEventSem                    DOSCALLS
+DosWaitEventSem                     DOSCALLS
+DosQueryDBCSEnv                     NLS
+DosQueryCp                          DOSCALLS
+DosResetBuffer                      DOSCALLS
+DosQueryHType                       DOSCALLS
+DosSetRelMaxFH                      DOSCALLS
+DosRead                             DOSCALLS
+DosDevConfig                        DOSCALLS
+KBD16CHARIN                         KBDCALLS
+VIO16WRTTTY                         VIOCALLS
+DosFlatToSel                        DOSCALLS
+DosSelToFlat                        DOSCALLS
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+..\..\..\release\drvapi.lib
+..\..\..\release\trcapi.lib
+..\..\..\release\common.lib
+C:\WPSTK\lib\watcom\wpstk.lib
+C:\WATCOM/lib386/os2\clib3r.lib
+C:\WATCOM/lib386/os2\os2386.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  0000 (0.)
+Memory size:  d0e3 (53475.)
+Link time: 00:00.86

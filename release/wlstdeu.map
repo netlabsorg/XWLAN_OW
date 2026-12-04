@@ -1,0 +1,298 @@
+** EXPERIMENTAL (HLL) ** Open Watcom Linker Version 2.0.1
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/12/04 10:15:24
+Executable Image: ..\..\..\release\nls\wlstdeu.nls
+creating an OS/2 32-bit dynamic link library
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0002:00000000        00000920
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+BEGTEXT                CODE           AUTO           0001:00000000   00000007
+_TEXT                  CODE           AUTO           0001:00000010   00002113
+_NULL                  BEGDATA        DGROUP         0002:00000000   00000004
+_AFTERNULL             BEGDATA        DGROUP         0002:00000004   00000000
+CONST                  DATA           DGROUP         0002:00000004   00000000
+CONST2                 DATA           DGROUP         0002:00000004   00000000
+_DATA                  DATA           DGROUP         0002:00000004   000000d0
+TIB                    DATA           DGROUP         0002:000000d4   00000000
+TI                     DATA           DGROUP         0002:000000d4   00000000
+TIE                    DATA           DGROUP         0002:000000d4   00000000
+XIB                    DATA           DGROUP         0002:000000d4   00000000
+XI                     DATA           DGROUP         0002:000000d4   00000006
+XIE                    DATA           DGROUP         0002:000000da   00000000
+YIB                    DATA           DGROUP         0002:000000da   00000000
+YI                     DATA           DGROUP         0002:000000da   00000006
+YIE                    DATA           DGROUP         0002:000000e0   00000000
+DATA                   DATA           DGROUP         0002:000000e0   00000000
+_BSS                   BSS            DGROUP         0002:000000e0   00000838
+STACK                  STACK          DGROUP         0002:00000920   00000000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dstrt386)
+0001:00000010  __DLLstart_
+0001:00000010* __DLLstartw_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dmaino32.c)
+0001:0000006c  __LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(segdefns)
+0001:00000003  ___begtext
+0002:00000000* __nullarea
+0002:000000d4  __Start_XI
+0002:000000da  __End_XI
+0002:000000da  __Start_YI
+0002:000000e0  __End_YI
+Module: C:\WATCOM/lib386/os2\clib3r.lib(lmaino32.c)
+0001:00000290  LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(crwdata)
+0002:00000046  __osmajor
+0002:00000047  __osminor
+0002:00000014  __LpDllName
+0002:00000018  __LpwCmdLine
+0002:0000001c  __LpwPgmName
+0002:00000020  __LpwDllName
+0002:0000000c  __LpCmdLine
+0002:00000010  __LpPgmName
+0002:00000004* __dynend
+0002:00000008  __curbrk
+0002:00000024* __STACKLOW
+0002:00000028* __STACKTOP
+0002:0000002c  __ASTACKSIZ
+0002:00000030  __ASTACKPTR
+0002:00000034* __cbyte
+0002:00000038* __cbyte2
+0002:0000003c* __child
+0002:00000042  __Envptr
+0002:00000040  __no87
+0002:00000048* ___FPE_handler
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nfree.c)
+0001:000002b0  _nfree_
+0001:000002b0  free_
+0002:000003f0  ___MiniHeapFreeRover
+Module: C:\WATCOM/lib386/os2\clib3r.lib(initrtns.c)
+0001:000003d0  __InitRtns
+0001:00000420  __FiniRtns
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maino32.c)
+0002:0000004c  ___FirstThreadData
+0002:00000050  ___GetThreadPtr
+0002:00000054  __AccessFileH
+0002:00000058  __ReleaseFileH
+0002:0000005c  __AccessIOB
+0002:00000060  __ReleaseIOB
+0002:00000064  __AccessNHeap
+0002:00000068  __AccessFHeap
+0002:0000006c  __ReleaseNHeap
+0002:00000070  __ReleaseFHeap
+0001:00000479  __threadstack_
+0001:00000480  __threadid_
+0001:00000487* __OS2MainInit_
+0001:000004f6  __OS2Init_
+0001:00000534  __OS2Fini_
+0001:0000053c  __shutdown_stack_checking_
+0001:00000551  __exit_
+0002:00000074  __AccessTDList
+0002:00000078  __ReleaseTDList
+0002:0000007c  ___sig_init_rtn
+0002:00000080  ___sig_fini_rtn
+0002:00000084  __threadstksize
+0002:00000088+ ___process_fini
+0002:000003f4  ___Is_DLL
+0002:000003f8+ ___saved_CS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthread.c)
+0001:000005e0+ __CloseSemaphore_
+0001:00000650+ __AccessIOB_
+0001:00000660+ __ReleaseIOB_
+0001:00000670+ __AccessFileH_
+0001:00000680+ __ReleaseFileH_
+0001:00000690+ __AccessNHeap_
+0001:000006a0+ __ReleaseNHeap_
+0001:000006b0+ __AccessFHeap_
+0001:000006c0+ __ReleaseFHeap_
+0001:000006d0+ __AccessTDList_
+0001:000006e0+ __AccessSemaphore_
+0001:00000740+ __ReleaseTDList_
+0001:00000750+ __ReleaseSemaphore_
+0001:00000780+ __MultipleThread_
+0001:000007c0  __AllocInitThreadData_
+0001:00000810  __FreeInitThreadData_
+0001:00000820  __OS2AddThread_
+0001:00000890  __OS2RemoveThread_
+0001:000008e0  __InitMultipleThread_
+0002:0000008c+ ___AccessSema4
+0002:00000090+ ___ReleaseSema4
+0002:00000094+ ___CloseSema4
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ddgrpo32.c)
+0001:00000b40  __disallow_single_dgroup_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cinit.c)
+0001:00000d90  __CommonInit_
+0002:00000908  ___hmodule
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmalloc.c)
+0001:00000da0+ _use_os2_high_mem_
+0001:00000dd0* _os2lmalloc_
+0001:00000e00* _os2hmalloc_
+0001:00000e40  _nmalloc_
+0001:00000e40  malloc_
+0002:00000098  ___nheapbeg
+0002:0000009c  ___MiniHeapRover
+0002:000000a0  ___LargestSizeB4MiniHeapRover
+0002:0000090c  __os2_use_obj_any
+Module: C:\WATCOM/lib386/os2\clib3r.lib(atouni.c)
+0001:00000f80  _atouni_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdalloc.c)
+0001:00000fc0  __InitThreadProcessing_
+0001:00000fe0  __FiniThreadProcessing_
+0002:00000910  ___ThreadData
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maxthrds.c)
+0002:000000a4  ___MaxThreads
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dosseg)
+0000:00001234  __DOSseg__
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dllmno32.c)
+0001:00001040  DllMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mem.c)
+0001:00001050  __MemAllocator
+0001:00001100  __MemFree
+Module: C:\WATCOM/lib386/os2\clib3r.lib(xmsgo32.c)
+0001:00001240+ __exit_with_msg_
+0001:00001290  __fatal_runtime_error_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdlist.c)
+0001:00001300  __GetThreadData_
+0001:00001410  __ReallocThreadData_
+0001:00001580  __AddThreadData_
+0001:00001600  __RemoveThreadData_
+0001:00001660* __ResizeThreadDataList_
+0001:000016b0  __FreeThreadDataList_
+0001:000016e0* __ActiveThreads_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthrdini.c)
+0001:00001700  __InitThreadData_
+0002:000000ac  ___ThreadDataSize
+Module: C:\WATCOM/lib386/os2\clib3r.lib(calloc.c)
+0001:00001720  calloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(register.c)
+0001:00001750  __initthread_
+0001:00001760* _beginthread_
+0001:00001770  _endthread_
+0001:00001780* __RegisterThreadData_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nheapmin.c)
+0001:000017d0  _nheapshrink_
+0001:000017d0* _nheapmin_
+0001:000017d0* _heapmin_
+0001:000017d0  _heapshrink_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(amblksiz.c)
+0002:000000bc  __amblksiz
+Module: C:\WATCOM/lib386/os2\clib3r.lib(grownear.c)
+0001:00001aa0  __ExpandDGROUP_
+0002:000000c0  __os2_obj_any_supported
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmemneed.c)
+0001:00001ac0  __nmemneed_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thrdmax.c)
+0001:00001ad0  __GETMAXTHREADS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(libmno32.c)
+0001:00001ae0  __dll_initialize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(libterm.c)
+0001:00001af0  __dll_terminate_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(enterdb.c)
+0001:00001b00  __EnterWVIDEO_
+0002:000000c4+ ___WD_Present
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nrealloc.c)
+0001:00001b30* _nrealloc_
+0001:00001b30  realloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memset.c)
+0001:00001bf0  memset_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thredo32.c)
+0001:00001cb0  __CBeginThread_
+0001:00001d50  __CEndThread_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(heapen.c)
+0001:00001d70* _heapenable_
+0002:000000c8  ___heap_enabled
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmsize.c)
+0001:00001da0  _nmsize_
+0001:00001da0* _msize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nexpand.c)
+0001:00001db0  _nexpand_
+0001:00001db0* _expand_
+0001:00001df0+ __HeapManager_expand_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(__stos)
+0001:00001fc0  __STOSB
+0001:00001ff7* __STOSD
+Module: C:\WATCOM/lib386/os2\clib3r.lib(chk8087.c)
+0001:00002070  _fpreset_
+0001:00002090* __init_8087_
+0001:000020a0  __chk8087_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_8087)
+0002:000000cc  __8087
+0002:000000cd  __real87
+Module: C:\WATCOM/lib386/os2\clib3r.lib(8087cw.c)
+0002:000000d0  __8087cw
+Module: C:\WATCOM/lib386/os2\clib3r.lib(init8087)
+0001:000020f0  __x87id
+
+
+                        +----------------------+
+                        |   Imported Symbols   |
+                        +----------------------+
+
+Symbol                              Module
+======                              ======
+
+DosGetInfoBlocks                    DOSCALLS
+DosQueryModuleName                  DOSCALLS
+DosQuerySysInfo                     DOSCALLS
+DosExit                             DOSCALLS
+DosCloseMutexSem                    DOSCALLS
+DosReleaseMutexSem                  DOSCALLS
+DosCreateMutexSem                   DOSCALLS
+DosRequestMutexSem                  DOSCALLS
+DosLoadModule                       DOSCALLS
+DosQueryProcAddr                    DOSCALLS
+DosOpen                             DOSCALLS
+DosWrite                            DOSCALLS
+DosClose                            DOSCALLS
+DosFreeMem                          DOSCALLS
+DosAllocMem                         DOSCALLS
+DosPostEventSem                     DOSCALLS
+DosCreateEventSem                   DOSCALLS
+DosCreateThread                     DOSCALLS
+DosCloseEventSem                    DOSCALLS
+DosWaitEventSem                     DOSCALLS
+DosDevConfig                        DOSCALLS
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+C:\WATCOM/lib386/os2\clib3r.lib
+C:\WATCOM/lib386/os2\os2386.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  0000 (0.)
+Memory size:  2a43 (10819.)
+Link time: 00:00.52

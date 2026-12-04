@@ -1,0 +1,19 @@
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvapi.err -fo=..\..\..\release\drvapi.obj drvapi.c
+D:\Projects\Network\XWLAN\src\lib\trcapi\ab_log.h(95): Warning! W202: Symbol 'TraceAB' has been defined, but not referenced
+drvapi.c(47): Warning! W202: Symbol '_printfTimestamp' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvaccess.err -fo=..\..\..\release\drvaccess.obj drvaccess.c
+drvaccess.c(339): Warning! W202: Symbol 'hmod' has been defined, but not referenced
+drvaccess.c(370): Warning! W202: Symbol 'szError' has been defined, but not referenced
+drvaccess.c(863): Warning! W202: Symbol 'i' has been defined, but not referenced
+drvaccess.c(865): Warning! W202: Symbol 'pdc' has been defined, but not referenced
+drvaccess.c(1136): Warning! W202: Symbol 'pdc' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvwepkey.err -fo=..\..\..\release\drvwepkey.obj drvwepkey.c
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvtcp.err -fo=..\..\..\release\drvtcp.obj drvtcp.c
+drvtcp.c(301): Warning! W202: Symbol 'dhcpcfg' has been defined, but not referenced
+drvtcp.c(591): Warning! W202: Symbol 'ulHostPart' has been defined, but not referenced
+drvtcp.c(673): Warning! W202: Symbol 'usFlags' has been defined, but not referenced
+wcc386 -bt=os2 -mf -5r -zp1 -zq -w3 -e25 -wcd=138 -fi=..\..\..\config\watcom_compat.h  -bm -od -d1 -dNDEBUG  -d_PMPRINTF_ -fr=..\..\..\compile\drvbindings.err -fo=..\..\..\release\drvbindings.obj drvbindings.c
+drvbindings.c(122): Warning! W202: Symbol 'pib' has been defined, but not referenced
+drvbindings.c(186): Warning! W202: Symbol 'ulInterfacesCopied' has been defined, but not referenced
+wlib -q -b -n ..\..\..\release\drvapi.lib ..\..\..\release\drvapi.obj ..\..\..\release\drvaccess.obj ..\..\..\release\drvwepkey.obj ..\..\..\release\drvtcp.obj ..\..\..\release\drvbindings.obj
+drvapi : done

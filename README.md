@@ -42,7 +42,7 @@ you are using.
 ## Building
 
 XWLAN is built on OS/2 with **IBM VisualAge C++** and **nmake**. This is the
-toolchain described by the original authors and in `build.txt`. The tree does
+toolchain described by the original authors and in `doc/build.txt`. The tree does
 not contain an Open Watcom or GCC build, so building with those would be a
 port of `config/rules.in` and the makefiles. This README has not been
 re-verified with a build since the conversion to git.
@@ -113,7 +113,7 @@ Run `nmake clean` before `nmake all` when you change versions. A single
 module can be built with `nmake MODULE=gui\xwlan ARG=ALL`. The full list of
 targets is in `bin\help.txt`.
 
-### Gotchas (from `build.txt`)
+### Gotchas (from `doc/build.txt`)
 
 - `rc.exe` v5.xx does not work, use v4.00.011.
 - nmake does not always keep `COMPILER365=1` from the VAC 3.65 `setenv.cmd`.
@@ -139,7 +139,7 @@ targets is in `bin\help.txt`.
 
 If an XCenter DLL blocks the WPS at startup, boot to a command line with
 `PROTSHELL=L:\OS2\CMD.EXE` in `CONFIG.SYS` and start `pmshell` from there. Or
-rename the widget DLL in `<xworkplace>\plugins\xcenter` first. `build.txt`
+rename the widget DLL in `<xworkplace>\plugins\xcenter` first. `doc/build.txt`
 also describes starting `pmshell` under `idebug`.
 
 ## History
@@ -149,6 +149,6 @@ The project began as the "WLan Project" and was imported from CVS to SVN in
 followed by `andib` (about 90), with a few from `warped`, `stevenhl` and
 `ktk`. The tags `cla_V102` ... `cla_V310` and `ab_V312beta` ...
 `ab_v3.14beta12` appear to be the releases of those two main developers. The
-3.12 to 3.14 releases are described in `build.txt` and `src/ship/readme.txt`
+3.12 to 3.14 releases are described in `doc/build.txt` and `src/ship/readme.txt`
 as the work of Andreas Buchinger. Author information in the converted history
 is only the SVN user name.

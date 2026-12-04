@@ -1,0 +1,5 @@
+trcmsg.c(276): Warning! W202: Symbol 'pP' has been defined, but not referenced
+trcmsg.c(278): Warning! W131: No prototype found for function '__asm__'
+trcmsg.c(306): Warning! W131: No prototype found for function 'xPmPrintf'
+trcmsg.c(212): Warning! W202: Symbol 'i' has been defined, but not referenced
+trcmsg.c(64): Warning! W202: Symbol '__initEntry' has been defined, but not referenced

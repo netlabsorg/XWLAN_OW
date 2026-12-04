@@ -65,6 +65,20 @@ return;
 
 // --------------------------------------------------------------------------
 
+// The TCP/IP stack can hold the interface configuration calls made by
+// WLanIpApiInitialize() for about 10 seconds EACH (seen on ArcaOS with the
+// widget loaded in XCenter), and sometimes blocks for minutes.  The widget
+// DLL initialises in XCenter's own PM thread, so a slow call froze XCenter and
+// the desktop.  The loop only tidies unused interface slots and nothing in the
+// start-up depends on its result, so run it in a background thread.
+static VOID _ipApiInitThread( PVOID pvArg)
+{
+         APIRET         rc;
+
+rc = WLanIpApiInitialize();
+return;
+}
+
 APIRET WLanDriverInitialize( VOID)
 
 {
@@ -76,9 +90,14 @@ _printfTimestamp( __FUNCTION__ " >>>" );
 
 do
    {
-   rc = WLanIpApiInitialize();
-   if (rc != NO_ERROR)
-      break;
+   // do not wait for it, see above
+   if (_beginthread( _ipApiInitThread, NULL, 65536, NULL) == -1)
+      {
+      // no thread available: fall back to the synchronous call
+      rc = WLanIpApiInitialize();
+      if (rc != NO_ERROR)
+         break;
+      }
 
    rc = WLanDriverAccessInitialize();
    if (rc != NO_ERROR)
