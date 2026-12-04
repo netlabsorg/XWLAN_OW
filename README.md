@@ -16,6 +16,64 @@ the original revision.
 For installation, prerequisites and troubleshooting see
 `src/ship/readme.txt` and the help files built from `src/ipf`.
 
+## Version 3.15a2 (OpenWatcom port)
+
+This version moves the build from IBM VisualAge C++ / nmake to **OpenWatcom 2.0**
+(`wcc386`, `wlib`, `wlink`, `wrc`, `wmake`), and carries the fixes found while
+running the result on real ArcaOS hardware. Version numbers: the Information
+page of the Properties notebook shows `v3.15a2`, and BLDLEVEL shows
+`@#NETLABS:3.15a2#@...` on every binary. The details are in
+[`doc/BUILD_WATCOM.md`](doc/BUILD_WATCOM.md).
+
+### What changed
+
+* **Build system.** One `makefile.wat` per module plus `config\watcom.in`,
+  `config\watcom_lib.in` and `config\watcom_compat.h`; `build_watcom.cmd` builds
+  everything and `wenv.cmd` sets up the environment. The VisualAge files
+  (nmake makefiles, `setenv*.cmd`, `rules.in` helpers, `xwlan.vpj`) are kept under
+  `old\`. The OpenWatcom port needed only a few source changes, all guarded or
+  plain bug fixes (listed in `doc/BUILD_WATCOM.md`).
+* **Worker thread.** All driver, TCP/IP, DHCP and `wpa_supplicant` work, and the
+  dialogs that do such work, now run on a second thread with its own message
+  queue. The window thread (the XCenter thread, for the widget) only paints and
+  handles the menu, tooltip and drag and drop, so a slow or blocking call can no
+  longer stop XCenter or the desktop. This is the `mt.diff` patch contributed by
+  Andy.
+* **No more desktop freeze with the widget.** The DHCP client monitor
+  (`dhcpmon`) was started with `system("start ...")`; inside the Workplace Shell
+  process that deadlocked the desktop. PM programs are now started in their own
+  session.
+* **No more flashing `cmd.exe` windows.** Commands run by the TCP/IP code
+  (DHCP stop/start, routes, ARP, setup) go through the new `TcpCfgSystem()`,
+  which runs them in an invisible session. Unused interface slots are set up
+  through socket `ioctl` calls instead of eight `ifconfig` processes, in a
+  background thread.
+* **Default OS/2 font.** The dialogs no longer force `9.WarpSans`; they use the
+  system default font and size.
+* **Bug fixes found on the way:** a stray bracket in the DHCP monitor command,
+  an uninitialised margin in `pmhelper.c`, an unassigned pointer test in
+  `genmac.c`, and the `wrc` default style that made 16 of the 27 dialogs fail to
+  load (blank Properties pages).
+
+### Tested on
+
+ArcaOS 5.1, QCA9377 card with the `QCA6174.OS2` driver, WPA2-PSK network,
+`wpa_supplicant` 2.10-devel and ISC `dhclient`: scan, connect, DHCP, default
+route, radio off/on, the Properties/Scan/Profile dialogs, in both the XCenter
+widget and `wlanstat.exe`. Newer `wpa_supplicant` builds (2.12) have not been
+verified yet.
+
+### Known gaps
+
+* **Online help** is not built: the sources are HyperText/2 (`src\ipf\*.txt`,
+  `*.inc`) and the `htext` tool is not available. `compile\xwlanipf.rch` is
+  generated from `src\ipf\xwlaneng.inc` so that the code still compiles.
+* **Packaging:** `make_ship.cmd` (a 4OS2 script) still expects `.xqs` files and
+  the compiled help.
+* **Debug build** (`build_watcom debug`) has not been exercised.
+* Only one client can own the driver at a time: while the XCenter widget runs,
+  `wlanstat.exe` shows a red icon. Close XCenter to use `wlanstat.exe`.
+
 ## Licence
 
 Per-file headers refer to the GNU General Public License v2 (`COPYING`) for
@@ -32,108 +90,61 @@ you are using.
 | `src/gui/xwlan` | XCenter widget DLL ("Wireless LAN Monitor") |
 | `src/gui/wlanstat` | Standalone monitor executable |
 | `src/gui/xwlbind` | Module for determining TCP/IP bindings |
-| `src/vio/xwlprf`, `src/vio/dimtest`, `src/vio/llaecs` | Text-mode tools (profile tool, DIM test, `llaecs` variant) |
+| `src/vio/xwlprf`, `src/vio/dimtest` | Text-mode tools (profile tool, DIM test) |
+| `src/vio/llaecs` | `llaecs` variant; its VisualAge makefile is in `old\`, it is not part of `build_watcom` |
 | `src/ipf` | IPF help sources (several languages) |
 | `src/nls` | Translations |
 | `src/ship` | Installation scripts and files for the distribution package |
-| `config/` | nmake include files (`rules.in`, `project.in`, `config.in`, ...) |
-| `bin/` | Helper `.cmd` scripts used by the build |
+| `config/` | `watcom.in`, `watcom_lib.in`, `watcom_compat.h` (build rules), `config.in` (version and settings) |
+| `bin/` | Helper scripts used by the build (`wbldlevel.cmd`, `wmkrch.cmd`) |
+| `doc/` | Build notes (`BUILD_WATCOM.md`, `build.txt`), `ToDo.txt` |
+| `old/` | Archive: the VisualAge/nmake build files, an earlier unverified OpenWatcom attempt, the original 2019 `xwlan.dll`, and diagnostic tools |
 
 ## Building
 
-XWLAN is built on OS/2 with **IBM VisualAge C++** and **nmake**. This is the
-toolchain described by the original authors and in `doc/build.txt`. The tree does
-not contain an Open Watcom or GCC build, so building with those would be a
-port of `config/rules.in` and the makefiles. This README has not been
-re-verified with a build since the conversion to git.
+XWLAN is built on ArcaOS with **OpenWatcom 2.0**. The full description, with
+the decisions that must not be changed and how a build is verified, is in
+[`doc/BUILD_WATCOM.md`](doc/BUILD_WATCOM.md).
 
 ### Required tools
 
-| Tool | Notes |
-|------|-------|
-| IBM VisualAge C++ for OS/2 (`icc`, `ilink`) | VAC 3.65 is used by the current maintainer. The releases were originally built with VAC 3.08. |
-| `nmake` | IBM nmake 4.00.001 |
-| Resource compiler `rc.exe` | **v4.00.011** (from Toolkit 4). Does not build with `rc` v5.xx. |
-| OS/2 Toolkit 4.5 | Headers, libraries, `DLGEDIT.EXE`, `MASM2ALP`, the TCP/IP headers (`sys/socket.h`, `net/if.h`, `tcpdhcp.h`, ...) |
-| IPF compiler (`IPFC.EXE`) | Help files |
-| `HTEXT.CMD` | Hypertext/2 IPF preprocessor, used for the help sources |
-| `FASTDEP.EXE` | Dependency scanner (`bin/makedep.cmd`) |
-| `LXLITE.EXE` | Executable packer, used for release builds |
-| `ZIP.EXE`, `UNZIP.EXE` | Info-ZIP, used by `make_ship.cmd` |
-| `UNLOCK.EXE` | Unlocks DLLs held by the WPS when installing the widget |
-| Workplace Shell Toolkit (wpstk) | **v1.7.1 or newer**. Provides the XWorkplace headers the widget includes (`xwp\include\...`) and the `wpstk` library. When using VAC 3.65, build wpstk with VAC 3.65 as well. |
-| PMPRINTF (optional) | Debug output (`pmprintf.h`), only for debug builds |
+| Tool | Default location | Notes |
+|------|------------------|-------|
+| OpenWatcom 2.0 | `C:\WATCOM` | `binp\`: `wcc386`, `wlink`, `wlib`, `wrc`, `wmake` (and `wipfc` for the help, not used yet) |
+| OS/2 Toolkit 4.5 | `C:\OS2TK45` | headers, including the TCP/IP, WPS and `INCL_*` ones |
+| Workplace Shell Toolkit (wpstk) | `C:\WPSTK` | needs `lib\watcom\wpstk.lib` and `include\wtk.h`; linked statically |
 
-`bin\required.cmd` is run from `config\project.in` and checks that
-`ICC.EXE`, `DLGEDIT.EXE`, `IPFC.EXE`, `ZIP.EXE`, `UNZIP.EXE`, `FASTDEP.EXE`,
-`LXLITE.EXE`, `HTEXT.CMD` and `UNLOCK.EXE` are on the `PATH`, and that
-`WTK.H` is on the `INCLUDE` path.
-
-### Environment
-
-`setenv.cmd` (VAC 3.65) and `setenv308.cmd` (VAC 3.08) are the maintainer's
-own environment scripts and contain paths from his machine (`p:\wpstk170`,
-`m:\xworkplace\plugins\xcenter`, `p:\util\pmprintf`, `envtk45.cmd`,
-`envicc365.cmd`). Copy and adapt one of them. The settings that matter are:
-
-```
-set CFG_COMPILER=vac3
-set CFG_WARPTK=V4
-set CFG_TREE=DEV
-set CFG_MT=1
-set watcom=
-set include=
-set XWP_PLUGINPATH=<directory where the widget DLL is copied by "nmake install">
-```
-
-Then set up the VAC and Toolkit environments and run Workplace Shell
-Toolkit's `wtkenv.cmd vac3.65` (or `vac3.08`).
-
-Other settings:
-
-- `DEBUG=1` builds into `debug\`. `NDEBUG=1` (or unsetting `DEBUG`) builds
-  into `release\`. Objects go to `compile\`.
-- `PMPRINTF=1` links an own printf. `_PMPRINTF_=1` uses `pmprintf.dll`
-  (directory in `PMPRINTFDIR`). Do not combine `DEBUG=1` with `PMPRINTF=1`.
-- `XWP_PLUGINPATH` must be set for `nmake install`. The makefile stops
-  with an error if it is not.
+Other locations: set `XWLAN_WATCOM`, `XWLAN_OS2TK` or `XWLAN_WPSTK`.
+`wenv.cmd` checks everything and says what is missing. The binaries import only
+standard OS/2 system DLLs, so there is no run-time dependency on wpstk or on a
+Watcom run-time DLL.
 
 ### Build steps
 
 ```
-nmake            (short help)
-nmake clean      (nc.cmd)
-nmake all        (n.cmd: docs, libraries, GUI and text-mode programs)
-nmake rel        (release build, same as nmake all NDEBUG=1)
-nmake install    (build and copy the widget and help files to XWP_PLUGINPATH)
-nmake level      (show BLDLEVEL of the release modules)
+build_watcom                    everything, release  -> release\
+build_watcom clean              clean first, then everything
+build_watcom debug              debug build          -> debug\
+build_watcom lib\drvapi         one module
+build_watcom list               show the module build order
 ```
 
-Run `nmake clean` before `nmake all` when you change versions. A single
-module can be built with `nmake MODULE=gui\xwlan ARG=ALL`. The full list of
-targets is in `bin\help.txt`.
+The screen shows one line per module; the complete output is in
+`build_watcom.log`. Language DLLs go to `release\nls\`.
 
-### Gotchas (from `doc/build.txt`)
+### Changing the version
 
-- `rc.exe` v5.xx does not work, use v4.00.011.
-- nmake does not always keep `COMPILER365=1` from the VAC 3.65 `setenv.cmd`.
-  Because of this, `config\rules.in` sets it again at the top. Edit that
-  hack (`COMPILER365` / `CPPLOCAL`) to match your compiler.
-- Move `%unixroot%\usr\libexec\bin\find.exe` out of the `PATH`. The build
-  needs `\os2\find.exe`.
-- wpstk 1.7.1 or newer is needed, otherwise `_strncpy_s` is not found at
-  link time.
-- `DEBUG=1` together with `PMPRINTF=1` may not build.
+Edit `VERSION_MAJOR`, `VERSION_MINOR`, `VERSIONLIT`, `REVISION` (and `BUILD`) in
+`config\config.in`, then run `build_watcom clean`. `bin\wbldlevel.cmd` writes the
+BLDLEVEL signature from the same values.
 
-### Making a release package
+### Installing the widget
 
-1. Set the version in `config\config.in` (`VERSION_MAJOR`, `VERSION_MINOR`,
-   `VERSIONLIT`, `REVISION`, `BUILD`). `bin\make_buildlevel.cmd` uses these
-   for the BLDLEVEL information.
-2. Clear `DEBUG`, then run `nc.cmd` and `n.cmd`.
-3. Run `make_ship.cmd` (`make_ship CLEAN` first removes old files). It
-   creates `..\xwlan_ship`, copies the distribution files there and zips
-   the package.
+Close XCenter, run `C:\OS2\UNLOCK.EXE xwlan.dll` in the XCenter plugins folder
+and copy the new `xwlan.dll` over the old one (no restart needed). Keep a copy
+of the old DLL and check that the copy exists before overwriting. The widget
+needs `genmac.dim`, `genprism.dim`, `xwlbind.dll` and `wpa_supplicant.exe` in
+the `xwlan\` sub-folder of the plugins folder.
 
 ## Debugging the WPS widget
 
