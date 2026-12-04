@@ -146,12 +146,16 @@ switch (msg)
       // store window data pointer of the widget
       WinSetWindowPtr(hwnd, QWL_USER, mp1);
       pWidget = (PXCENTERWIDGET)mp1;
-      if ((!pWidget) && (!pWidget->pfnwpDefWidgetProc))
+      // 2026: was '&&', which dereferenced a NULL pWidget
+      if ((!pWidget) || (!pWidget->pfnwpDefWidgetProc))
          // stop window creation!!
          return (MPARAM)TRUE;
 
       // allocate memory for private data
       pPrivate = malloc( sizeof( WLANPRIVATE));
+      // 2026: no memory: stop window creation instead of writing to NULL
+      if (!pPrivate)
+         return (MPARAM)TRUE;
       memset( pPrivate, 0, sizeof( WLANPRIVATE));
       pcd = (pPrivate) ? &pPrivate->cd : NULL;
 
@@ -319,6 +323,9 @@ switch (msg)
 
   } // end switch(msg)
 
+// 2026: messages that arrive before WM_CREATE have no widget data yet
+if (!pWidget)
+   return WinDefWindowProc( hwnd, msg, mp1, mp2);
 return pWidget->pfnwpDefWidgetProc(hwnd, msg, mp1, mp2);
 }
 

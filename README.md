@@ -48,6 +48,10 @@ page of the Properties notebook shows `v3.15a2`, and BLDLEVEL shows
   which runs them in an invisible session. Unused interface slots are set up
   through socket `ioctl` calls instead of eight `ifconfig` processes, in a
   background thread.
+* **`wpa_supplicant` 2.12 support.** XWLAN did not read the supplicant's replies
+  correctly when an event message arrived before the reply (2.12 sends such events);
+  the connect stopped after `ADD_NETWORK`. The reply buffer is now cleared for every
+  message, and XWLAN no longer waits forever when the supplicant does not answer.
 * **Default OS/2 font.** The dialogs no longer force `9.WarpSans`; they use the
   system default font and size.
 * **Bug fixes found on the way:** a stray bracket in the DHCP monitor command,
@@ -60,8 +64,9 @@ page of the Properties notebook shows `v3.15a2`, and BLDLEVEL shows
 ArcaOS 5.1, QCA9377 card with the `QCA6174.OS2` driver, WPA2-PSK network,
 `wpa_supplicant` 2.10-devel and ISC `dhclient`: scan, connect, DHCP, default
 route, radio off/on, the Properties/Scan/Profile dialogs, in both the XCenter
-widget and `wlanstat.exe`. Newer `wpa_supplicant` builds (2.12) have not been
-verified yet.
+widget and `wlanstat.exe`. `wpa_supplicant` 2.12 (OS/2 build of 2026-11-25) connects
+and holds the association with both the XCenter widget and `wlanstat.exe`; Properties
+and the radio off/on work with it too.
 
 ### Known gaps
 
@@ -71,6 +76,8 @@ verified yet.
 * **Packaging:** `make_ship.cmd` (a 4OS2 script) still expects `.xqs` files and
   the compiled help.
 * **Debug build** (`build_watcom debug`) has not been exercised.
+* After answering **Yes** to "disable the Ethernet interface" the default route can
+  be missing (WiFi reaches only the local network).
 * Only one client can own the driver at a time: while the XCenter widget runs,
   `wlanstat.exe` shows a red icon. Close XCenter to use `wlanstat.exe`.
 

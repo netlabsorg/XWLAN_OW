@@ -145,6 +145,8 @@ VAC build is unaffected. The compatibility layer is `config\watcom_compat.h`
 | `common.rc` | `AF_*` accelerator flags mapped to wrc's bare keywords (`-dXWLAN_WRC`); wrc also sets the explicit `AF_CHAR` bit on character accelerators (`0x0011` instead of IBM's literal `0x0010`) |
 | `*.dlg` (`gui\common`, `wlanstat`) | Removed every `PRESPARAMS PP_FONTNAMESIZE` that forced `9.WarpSans` / `9.WarpSans Bold`, so dialogs use the system default font and size. Only the monospaced WEP-key entry fields (`__KEYFONT__`, `10.System VIO`) are kept. The `__APPFONT__` macros in `common.ih` are now unused |
 | `tcpdhcp.c` | PM programs (`dhcpmon`) are started in their own session (`DosStartSession`), never through `system("start ...")`: inside the Workplace Shell (XCenter widget) that deadlocked the desktop. The old PM branch also lost its opening bracket (two `_strncpy_s` calls, the second overwrote the first); the non-PM branch keeps the fixed command |
+| `wpacli.c` (`_executeCommand`) | **Needed for `wpa_supplicant` 2.12.** The reply buffer was not cleared between datagrams. 2.12 sends an event (`<3>CTRL-EVENT-NETWORK-ADDED 0`) just before the reply to `ADD_NETWORK`; XWLAN skips the event but read the next, shorter reply (`0` + newline) over the same buffer, giving `0` + newline + the rest of the event, which never matched `"0"`. The connect stopped after `ADD_NETWORK` (network `0  any  [DISABLED]`, icon stays on the magnifier, error beep). The buffer is now cleared before every `recv()`, and the loop gives up after 15 x 2 s without a reply (it used to wait forever) |
+| `xwlan.c`, `xwlproperties.c` | Robustness: the `WM_CREATE` check used `&&` where `||` was meant (NULL dereference), the private data `malloc` was not checked, messages before `WM_CREATE` dereferenced a NULL widget, and `ShowPropertiesDlg` used `pData` before its NULL check |
 | `tcpcfg.c` + callers | New `TcpCfgSystem()`: runs a command through `cmd.exe` in an **invisible** child session and waits for it (termination queue, 60 s limit) instead of `system()`, which opened a visible `cmd.exe` window per call (radio off/on flashed a dozen). Used by `tcpdhcp.c`, `tcproute.c`, `tcpsetup.c`, `drvtcp.c` |
 | `tcpif.c` | `COMPILE_IFCONFIGWITHEXE 0`: interfaces are set with the socket `ioctl` path, not eight `ifconfig` processes |
 | `drvapi.c` | `WLanIpApiInitialize()` (tidying unused interface slots) runs in a background thread, so a slow TCP/IP call cannot hold up XCenter |
@@ -186,6 +188,20 @@ radio off/on all work. Things learned:
     blocking for ~10 s) in XCenter's own thread. `tcpif.c` now uses the socket
     `ioctl` path (`COMPILE_IFCONFIGWITHEXE 0`), and `drvapi.c` runs the loop in a
     background thread so it can never hold XCenter up.
+* **`wpa_supplicant` 2.12** (OS/2 build of 2026-11-25, `wpa_supplicant_2.12_os2_20261125.zip`)
+  works with this version: it connects to a WPA2-PSK network and holds the
+  association (`wpa_state=COMPLETED`). The 2.10-devel build of 2021 also works.
+  How the 2.12 problem was found: `wpa_cli` against the running supplicant showed a
+  network `0  any  [DISABLED]` (XWLAN had stopped after `ADD_NETWORK`), and a trace of
+  XWLAN's own commands and replies showed the corrupted `ADD_NETWORK` reply (see the
+  `wpacli.c` row above). Use the same `wpa_supplicant.exe`/`wpa_cli.exe` pair from one
+  release, in the `xwlan\` folder next to the `.dim` modules (the program looks there
+  first).
+* When the Ethernet and the WiFi interface are both on the same subnet and you
+  answer **Yes** (disable the Ethernet interface), the default route can be gone
+  afterwards: the WiFi keeps its address but only the local network is reachable.
+  This happens with both supplicant versions; it is not fixed yet (the code that
+  restores routes after that question is in `client.c`).
 * Only one client can own the driver at a time (`ClientGetExclusiveDriverAccess`):
   with the widget running, `wlanstat.exe` shows a red icon; close XCenter first to
   use `wlanstat`.

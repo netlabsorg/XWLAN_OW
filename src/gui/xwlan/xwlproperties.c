@@ -45,7 +45,7 @@ VOID APIENTRY ShowPropertiesDlg( PWIDGETSETTINGSDLGDATA pData)
 {
          ULONG          ulResult;
          APIRET         rc = NO_ERROR;
-         PXCENTERWIDGET pWidget = pData->pView;
+         PXCENTERWIDGET pWidget = (pData) ? pData->pView : NULL;   // 2026: pData may be NULL
          PWLANPRIVATE   pPrivate = (pWidget) ? (PWLANPRIVATE)pWidget->pUser : NULL;
 
 do

@@ -62,6 +62,7 @@
 #define CFGFIL_BASENAME        "xwlprot.tmp"
 
 #define WPA_CTRL_IFACE_PORT   9877
+#define WPA_REPLY_MAXTIMEOUTS 15     // x 2 seconds
 #define IPADDR_LOCALHOST      ((127 << 24) | 1)
 
 /* define handle type and structure */
@@ -155,6 +156,7 @@ static APIENTRY _executeCommand( HWPA hwpa, PSZ pszCommand,
          ULONG          ulReplyLen;
          struct         timeval tv = {2,0}; // timeout after 2 secs
          fd_set         rfds;
+         ULONG          ulTimeouts = 0;     // 2026: give up after WPA_REPLY_MAXTIMEOUTS
 
 do
    {
@@ -194,11 +196,19 @@ do
         {
         FD_ZERO( &rfds);
         FD_SET( pwcd->usSocket, &rfds);
+        // 2026: select() may change tv, so set it every time
+        tv.tv_sec  = 2;
+        tv.tv_usec = 0;
         lResult = select( pwcd->usSocket + 1, &rfds, NULL, NULL, &tv);
         if (FD_ISSET( pwcd->usSocket, &rfds))
            {
            // receive reply
-           lResult = recv( pwcd->usSocket, pszBuffer, ulBuflen, 0);
+           // 2026: clear the buffer first.  An event message (starting with '<') that was
+           // skipped below must not stay in it: wpa_supplicant 2.12 sends events such as
+           // <3>CTRL-EVENT-NETWORK-ADDED before the reply, and a short reply (0 + newline) would
+           // only overwrite its first characters, so the reply never matched "0".
+           memset( pszBuffer, 0, ulBuflen);
+           lResult = recv( pwcd->usSocket, pszBuffer, ulBuflen - 1, 0);
 
            // exit on error
            if (lResult < 0)
@@ -220,6 +230,14 @@ do
               p--;
               }
 
+           break;
+           }
+
+        // 2026: no reply at all: this loop used to wait forever
+        if (++ulTimeouts >= WPA_REPLY_MAXTIMEOUTS)
+           {
+           DPRINTF_TCPTIP("XWLAN.WPACLI: no reply from wpa_supplicant (%u)", __LINE__);
+           rc = ERROR_TIMEOUT;
            break;
            }
 
