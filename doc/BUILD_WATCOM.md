@@ -6,10 +6,26 @@ VisualAge-era files (the nmake `makefile`s, `config\rules.in`, `setenv*.cmd` and
 related scripts) are archived under `old\`; the build is now the `makefile.wat`
 file in each module directory plus `config\watcom*.in`.
 
-**Status:** all 15 code modules build from a clean tree, and the binaries have
-been checked (see *Verifying a build*). `wlanstat.exe` was launched on ArcaOS
-and shows its welcome dialog with the `wrc`-bound resources. **The online help
+**Status (version 3.15a2):** all 15 code modules build from a clean tree, and the
+binaries have been checked (see *Verifying a build*). Both `wlanstat.exe` and the
+XCenter widget `xwlan.dll` have been run on real ArcaOS hardware (see *Testing on
+real hardware*). **The online help
 (`wipfc`) is not built yet** - see *Known gaps*.
+
+## Version
+
+This build is **3.15a2** (`config\config.in`: `VERSION_MAJOR=3`, `VERSION_MINOR=15`,
+`VERSIONLIT=v3.15`, `REVISION=a2`). It appears in two places:
+
+* the **Information** page of the Properties notebook: `v3.15a2 (<date> <time>)`
+  (the page appends `REVISION` and the build date to `VERSIONLIT`);
+* the **BLDLEVEL** signature of every binary: `@#NETLABS:3.15a2#@##1## <date> <host>::::012::@@ ...`
+  (`bin\wbldlevel.cmd` writes alpha/beta tags `a<n>`/`b<n>` without a dot, other
+  revisions such as `beta12` as `3.14.beta12`). BLDLEVEL.EXE itself lists the
+  numeric part as `Revision: 3.15`.
+
+To change it, edit those three lines in `config\config.in` and rebuild
+(`build_watcom clean`).
 
 ## What you need on the ArcaOS machine
 
@@ -128,7 +144,11 @@ VAC build is unaffected. The compatibility layer is `config\watcom_compat.h`
 | `xwlbind.c` | `_DLL_InitTerm`+`_CRT_init` replaced by Watcom's `LibMain` |
 | `common.rc` | `AF_*` accelerator flags mapped to wrc's bare keywords (`-dXWLAN_WRC`); wrc also sets the explicit `AF_CHAR` bit on character accelerators (`0x0011` instead of IBM's literal `0x0010`) |
 | `*.dlg` (`gui\common`, `wlanstat`) | Removed every `PRESPARAMS PP_FONTNAMESIZE` that forced `9.WarpSans` / `9.WarpSans Bold`, so dialogs use the system default font and size. Only the monospaced WEP-key entry fields (`__KEYFONT__`, `10.System VIO`) are kept. The `__APPFONT__` macros in `common.ih` are now unused |
-| `tcpdhcp.c` | The PM branch of `_execute` built its command with two `_strncpy_s` calls; the second overwrote the opening bracket, so `system()` got ` start dhcpmon /t >NUL 2>&1)` (stray bracket). Now appended with `strcat`. Verified on real hardware: radio off/on and reconnect work |
+| `tcpdhcp.c` | PM programs (`dhcpmon`) are started in their own session (`DosStartSession`), never through `system("start ...")`: inside the Workplace Shell (XCenter widget) that deadlocked the desktop. The old PM branch also lost its opening bracket (two `_strncpy_s` calls, the second overwrote the first); the non-PM branch keeps the fixed command |
+| `tcpcfg.c` + callers | New `TcpCfgSystem()`: runs a command through `cmd.exe` in an **invisible** child session and waits for it (termination queue, 60 s limit) instead of `system()`, which opened a visible `cmd.exe` window per call (radio off/on flashed a dozen). Used by `tcpdhcp.c`, `tcproute.c`, `tcpsetup.c`, `drvtcp.c` |
+| `tcpif.c` | `COMPILE_IFCONFIGWITHEXE 0`: interfaces are set with the socket `ioctl` path, not eight `ifconfig` processes |
+| `drvapi.c` | `WLanIpApiInitialize()` (tidying unused interface slots) runs in a background thread, so a slow TCP/IP call cannot hold up XCenter |
+| `client.c`, `client.h`, `wlclient.c`, `xwlan.c` | **Andy's worker-thread patch** (`mt.diff`, against revision 1192): driver, TCP/IP, DHCP and supplicant work and the dialogs that do such work run on a second thread with its own message queue; the window thread only paints, handles the menu, tooltip and drag and drop. The thread function uses `_Optlink`, which `watcom_compat.h` defines away (default convention matches `_beginthread`). Verified on real hardware together with the points above: XCenter loads fast, connects, Properties/Scan/Profile dialogs work, radio off/on repeatedly with no freeze and no flashing windows |
 | `wpacli.c` | Supplicant session started `SSF_RELATED_INDEPENDENT` instead of `SSF_RELATED_CHILD` (the upstream source flips between the two because of a hang, issue #51); this is the variant tested on ArcaOS |
 | `genmac.c` | `_stripQuotesAndBlanks` tested an **unassigned** pointer (`if (p)` instead of `if (pszString)`) |
 | `pmhelper.c` | `ulHorzMargin` was used **uninitialised**; now 0 |

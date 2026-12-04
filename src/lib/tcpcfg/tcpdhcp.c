@@ -216,7 +216,7 @@ do
          strcat( szCommand, szOrgCommand);
          strcat( szCommand, " >NUL 2>&1)");
 
-         if (system( szCommand) == -1)
+         if (TcpCfgSystem( szCommand) == -1)
             rc = _doserrno;
 
          break; // case EXECUTE_SESSION_SAME:

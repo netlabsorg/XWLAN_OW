@@ -121,6 +121,20 @@ typedef struct _CLIENTDATA {
          // executable only control part
          HWND           hwndBubbleHelp;
 
+         // worker thread (see client.c, "worker thread"): all driver,
+         // TCP/IP, DHCP and WPA supplicant work and the dialogs that do
+         // such work run there, never on the PM thread of hwnd
+         HAB            habWorker;
+         HMQ            hmqWorker;
+         HWND           hwndWorker;        // object window of the worker
+         TID            tidWorker;
+         HEV            hevWorkerReady;    // object window created (or failed)
+         HEV            hevWorkerDone;     // worker thread has ended
+         BOOL           fWorkerShutdown;   // set when shutdown was requested
+         ULONG          ulWorkerDialogs;   // modal dialogs open on the worker
+         HMTX           hmtxTooltip;       // protects szTooltip
+         CHAR           szTooltip[ 512];   // built by the worker
+
 } CLIENTDATA, *PCLIENTDATA;
 
 
@@ -141,6 +155,19 @@ typedef struct _WIDGETDIMENSIONS {
 //     mp1: PSZ Drag Source
 //     mp2: NULL
 #define WM_USER_PERFORMDOPACTION  (WM_USER + 0x1111)
+
+// window message posted by the worker thread to the client window (pcd->hwnd)
+// on message call ClientProcessUpdate with hwnd, pcd and the flags in mp1,
+// then refresh the tooltip/bubble help text (ClientDetermineTooltipText)
+//
+// Message: WM_USER_CLIENT_UPDATE
+//     mp1: ULONG CLIENT_UPDATE_* flags
+//     mp2: NULL
+#define WM_USER_CLIENT_UPDATE     (WM_USER + 0x1112)
+#define CLIENT_UPDATE_REDRAW      0x0001   // invalidate the window
+#define CLIENT_UPDATE_TOOLTIP     0x0002   // new tooltip text available
+#define CLIENT_UPDATE_SIZE        0x0004   // bitmap size/rotation changed
+#define CLIENT_UPDATE_BITMAPS     0x0008   // bitmap set changed
 
 // prototypes
 
@@ -168,7 +195,10 @@ BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId);
 BOOL ClientExecuteTimer( HWND hwnd, PCLIENTDATA pcd, ULONG ulTimerId);
 BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags);
 
+// returns FALSE if the worker thread did not end in time; the caller must
+// then not free the CLIENTDATA memory, as the worker may still use it
 BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd);
+VOID ClientProcessUpdate( HWND hwnd, PCLIENTDATA pcd, ULONG ulFlags);
 APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen);
 APIRET ClientLoadInfFile( PSZ pszInfFile, PSZ pszTopic);
 ULONG ClientGetIpInferfaceForDriver( PSZ pszDriverName, HFILE hfileDriver,

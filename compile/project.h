@@ -1,7 +1,7 @@
 #define VERSION_MAJOR 3
-#define VERSION_MINOR 14
-#define VERSIONLIT "v3.14"
-#define REVISION "beta12"
+#define VERSION_MINOR 15
+#define VERSIONLIT "v3.15"
+#define REVISION "a2"
 #define BUILD 012
 #define PATCH 0
 #define YEARS "2003-2022"
@@ -20,7 +20,7 @@
 #define __WPA_GENMAC_MINVERSION_LIT__ "V2.00"
 #define __PROGNAME__ "Wireless LAN Monitor"
 #define __PROGSTEM__ "XWLan"
-#define __VERSION__ "v3.14"
+#define __VERSION__ "v3.15"
 #define __AUTHORS__ "Christian Langanke, Andreas Buchinger, Steven Levine"
 #define __PROJECT__ "Netlabs WLan Project"
 #define __YEARS__ "2003-2022"

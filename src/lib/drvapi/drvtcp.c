@@ -70,7 +70,7 @@ do
    if (fDeleteDefaultRoute)
       {
 #if COMILE_RESETROUTEWITHEXE
-       rc = system( "route -fh");
+       rc = TcpCfgSystem( "route -fh");
       TcpDebugMsg( "%3u: delete routes (EXE)", rc);
 #else
       rc = TcpCfgDeleteInterfaceRoutes( ulInterface);

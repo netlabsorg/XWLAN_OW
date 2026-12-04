@@ -54,7 +54,9 @@
 #include <trcapi.h>
 #include "abtrace.h"
 
-#define REDRAW  WinInvalidateRect( pcd->hwnd, NULL, TRUE);
+// 2026 worker thread: the worker must not paint or invalidate the client
+// window itself; it posts the request to the PM thread of pcd->hwnd
+#define REDRAW  WinPostMsg( pcd->hwnd, WM_USER_CLIENT_UPDATE, MPFROMLONG( CLIENT_UPDATE_REDRAW), 0);
 
 #define EXENAME_HELPEREXEC "xwlprf.exe"
 
@@ -120,6 +122,38 @@ static   CHAR           szHotspotPrfName[ 32];
 
 // WEP mode
 static   PSZ            apszEncryptionMode[] = WLAN_ENC_TYPELIST;
+
+// --------------------------------------------------------------------------
+
+// 2026: worker thread.
+//
+// Up to here XWLAN did all of its work on the PM thread of the client window
+// (the XCenter thread for the widget): status polling every 500 ms, the
+// periodic scan, association (profile activation), DHCP client start/stop,
+// wpa_supplicant control and the dialogs that scan or reconfigure.  A driver
+// or TCP/IP call that blocks for seconds then stops the desktop.  All of that
+// now runs on a second thread with its own message queue and an object
+// window, which owns the timers.  The PM thread keeps painting, the context
+// menu, tooltip/bubble help, drag and drop and the bitmap/size changes; it
+// reads the status fields of CLIENTDATA that the worker writes (single
+// ULONG/BOOL fields; the tooltip text is copied under hmtxTooltip).
+//
+// PM thread -> worker: WinPostMsg() to pcd->hwndWorker only (never send)
+// worker -> PM thread: WM_USER_CLIENT_UPDATE posted to pcd->hwnd; modal
+//                      dialogs on the worker keep pcd->hwnd as their owner
+
+#define WORKER_CLASS              "XWLanWorker"
+#define WORKER_STACKSIZE          (256 * 1024)
+#define WORKER_START_TIMEOUT      10000
+
+#define WM_USER_WORKER_INIT       (WM_USER + 0x1200)   // mp1: driver count
+#define WM_USER_WORKER_MOUSE      (WM_USER + 0x1201)   // mp1: msg, mp2: kbd flags
+#define WM_USER_WORKER_PROPERTIES (WM_USER + 0x1202)
+#define WM_USER_WORKER_SHUTDOWN   (WM_USER + 0x1203)
+//      WM_COMMAND                mp1: command id, mp2: malloc'ed PSZ or NULL
+
+static APIRET _startWorker( PCLIENTDATA pcd);
+static BOOL   _postWorker( PCLIENTDATA pcd, ULONG msg, MPARAM mp1, MPARAM mp2);
 
 // --------------------------------------------------------------------------
 
@@ -472,7 +506,10 @@ do
 
    // transfer bitmaps
    if (psbfl)
-      memcpy( &pcd->pd.sbfl, (PSZ)psbfl, sizeof( STATUSBITMAPFILELIST));
+      {
+      if (psbfl != &pcd->pd.sbfl)
+         memcpy( &pcd->pd.sbfl, (PSZ)psbfl, sizeof( STATUSBITMAPFILELIST));
+      }
    // reset all bitmaps to default
    else
       memset( &pcd->pd.sbfl, 0, sizeof( STATUSBITMAPFILELIST));
@@ -2079,7 +2116,7 @@ do
        (!pcd->fDisableTimerActive))
       {
       // start timer to disable radio (timout is stored in minutes)
-      if (WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_DISABLERADIO,
+      if (WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_DISABLERADIO,
                          pcd->pd.ulDisableRadioOnDisconnectWait * 60 * 1000))
          pcd->fDisableTimerActive = TRUE;
       }
@@ -2100,7 +2137,7 @@ do
    else if ((sid.usStatus != WLAN_STATUS_SEARCHING) &&
             (pcd->fDisableTimerActive))
       {
-      WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_DISABLERADIO);
+      WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_DISABLERADIO);
       pcd->fDisableTimerActive = FALSE;
       }
 
@@ -2219,7 +2256,7 @@ do
          _forceInterfaceConfiguration( pcd);
 
          // restart timer for periodic scan
-         WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN, TIMEOUT_SCAN);
+         WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_SCAN, TIMEOUT_SCAN);
          }
       }
 
@@ -2243,103 +2280,18 @@ return fUpdateRequired;
 
 // --------------------------------------------------------------------------
 
-VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType)
+// 2026: second half of the former ClientInitialize(), on the worker thread
+
+static VOID _workerInitialize( PCLIENTDATA pcd, ULONG ulDriverCount)
 {
          APIRET         rc = NO_ERROR;
          ULONG          i;
-         PSZ            pszTmpDir = getenv( "TMP");
-
-         PSZ            pszDriverName;
-         ULONG          ulDriverCount;
          ULONG          ulItems;
-
          PDRIVERCONFIG  pdc;
-
-         HMODULE        hmodNls = NULLHANDLE;
-
-         CHAR           szForcedLanguage[ 4];
-         CHAR           szResMask[ _MAX_PATH];
-         CHAR           szHlpMask[ _MAX_PATH];
-         CHAR           szInfMask[ _MAX_PATH];
-         WIDGETDIMENSIONS wd;
-
          BOOL           fRadioOnStartup;
 
-// _printfTimestamp( __FUNCTION__ " >>>");
 do
    {
-   // check parms
-   if (!pcd)
-      break;
-
-   // store some basic data
-   pcd->hwnd         = hwnd;
-
-   // read forced language
-   memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
-   if (PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage)))
-      pszDefaultLanguage = szForcedLanguage;
-
-   // check for help file
-   _patchNlsFileMask( _NLS_PATH_FILETYPE_HLP, ulProgType, szForcedLanguage, szHlpMask);
-   memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
-   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
-                                  szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
-
-   // check for inf file
-   _patchNlsFileMask( _NLS_PATH_FILETYPE_INF, ulProgType, szForcedLanguage, szHlpMask);
-   memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
-   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
-                                  szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
-
-   // check for other language resource dll
-   _patchNlsFileMask( _NLS_PATH_FILETYPE_RESDLL, ulProgType, szForcedLanguage, szResMask);
-   rc = WtkLoadNlsResourceModule( (PFN)__FUNCTION__, &hmodNls,
-                                  pszDefaultLanguage, NULL, szResMask);
-   if (rc == NO_ERROR)
-      {
-      if (pcd->hmodResource == hmodNls)
-         {
-         // decrease load count, if it is the DLL we are already running
-         DosFreeModule(  hmodNls);
-         }
-      else
-         {
-         // keep other DLL loaded
-         pcd->hmodResource          = hmodNls;
-         pcd->fSeparateResourceFile = TRUE;
-         }
-      }
-
-   // load icon
-   pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
-
-   // load some NLS strings
-   _loadStrings( pcd->hmodResource);
-
-   // determine script path
-   if (pszTmpDir)
-      _strncpy_s( pcd->pd.szScriptPath, pszTmpDir, sizeof(pcd->pd.szScriptPath) - 1 );
-
-   // retrieve current settings
-   ReadProperties( &pcd->pd);
-
-   // load bitmaps and strings
-   ClientDetermineWidgetDimensions( pcd, &wd);
-   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, FALSE);
-   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
-
-   // query available drivers
-   // this will use the XWLBIND module for
-   // determining IP Bindings when at least one
-   // driver coes not provide the binding information
-   ulDriverCount = _queryAvailableDrivers( pcd);
-
-   // query capability bits of all available drivers
-   // so that we know if at least one driver supports
-   // WEP or WPA encryption
-   WLanQueryGlobalCapabilities( &pcd->ulGlobalCapabilities);
-
    // get exclusive access to profiles
    // do that before exiting on "no driver" error
    // so that also here the user is aware of having
@@ -2447,14 +2399,14 @@ do
    WLanScan( pcd->hfileDriver, NULL, &ulItems);
 
    // update for the first time
-   WinPostMsg( hwnd, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
+   WinPostMsg( pcd->hwndWorker, WM_TIMER, MPFROMLONG( TIMERID_CHECKWLANSTRENGTH), 0);
 
 
    // initially start timer to update periodically
-   WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
+   WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
 
    // initially start timer to scan periodically
-   WinStartTimer( CURRENTHAB, hwnd, TIMERID_SCAN,  TIMEOUT_SCAN);
+   WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_SCAN,  TIMEOUT_SCAN);
 
    // start scan for profiles, which can establish a connection
    if (pcd->pd.fScanProfilesOnStartup)
@@ -2517,6 +2469,115 @@ do
 // always check signal status at least once
 // to obtain correct bitmap
 _checkWLanStatus( pcd);
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+VOID ClientInitialize( HWND hwnd, PCLIENTDATA pcd, ULONG ulProgType)
+{
+         APIRET         rc = NO_ERROR;
+         PSZ            pszTmpDir = getenv( "TMP");
+
+         ULONG          ulDriverCount;
+
+         HMODULE        hmodNls = NULLHANDLE;
+
+         CHAR           szForcedLanguage[ 4];
+         CHAR           szResMask[ _MAX_PATH];
+         CHAR           szHlpMask[ _MAX_PATH];
+         CHAR           szInfMask[ _MAX_PATH];
+         WIDGETDIMENSIONS wd;
+
+// _printfTimestamp( __FUNCTION__ " >>>");
+do
+   {
+   // check parms
+   if (!pcd)
+      break;
+
+   // store some basic data
+   pcd->hwnd         = hwnd;
+
+   // read forced language
+   memset( szForcedLanguage, 0, sizeof( szForcedLanguage));
+   if (PrfQueryProfileString( HINI_USER, INI_APPNAME, "ForceLanguage", NULL, szForcedLanguage, sizeof( szForcedLanguage)))
+      pszDefaultLanguage = szForcedLanguage;
+
+   // check for help file
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_HLP, ulProgType, szForcedLanguage, szHlpMask);
+   memset( pcd->szHelpLibrary, 0, sizeof( pcd->szHelpLibrary));
+   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                  szHlpMask, pcd->szHelpLibrary, sizeof( pcd->szHelpLibrary));
+
+   // check for inf file
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_INF, ulProgType, szForcedLanguage, szHlpMask);
+   memset( pcd->szInfLibrary, 0, sizeof( pcd->szInfLibrary));
+   rc = WtkGetNlsPackageFilename( (PFN)__FUNCTION__, pszDefaultLanguage, NULL,
+                                  szHlpMask, pcd->szInfLibrary, sizeof( pcd->szInfLibrary));
+
+   // check for other language resource dll
+   _patchNlsFileMask( _NLS_PATH_FILETYPE_RESDLL, ulProgType, szForcedLanguage, szResMask);
+   rc = WtkLoadNlsResourceModule( (PFN)__FUNCTION__, &hmodNls,
+                                  pszDefaultLanguage, NULL, szResMask);
+   if (rc == NO_ERROR)
+      {
+      if (pcd->hmodResource == hmodNls)
+         {
+         // decrease load count, if it is the DLL we are already running
+         DosFreeModule(  hmodNls);
+         }
+      else
+         {
+         // keep other DLL loaded
+         pcd->hmodResource          = hmodNls;
+         pcd->fSeparateResourceFile = TRUE;
+         }
+      }
+
+   // load icon
+   pcd->hptrSysIcon  = WinLoadPointer( HWND_DESKTOP, pcd->hmodResource, IDICO_XWLAN);
+
+   // load some NLS strings
+   _loadStrings( pcd->hmodResource);
+
+   // determine script path
+   if (pszTmpDir)
+      _strncpy_s( pcd->pd.szScriptPath, pszTmpDir, sizeof(pcd->pd.szScriptPath) - 1 );
+
+   // retrieve current settings
+   ReadProperties( &pcd->pd);
+
+   // load bitmaps and strings
+   ClientDetermineWidgetDimensions( pcd, &wd);
+   LoadSignalBitmaps( pcd->hmodResource, &pcd->pd.sbfl, wd.ulBitmapSize, pcd->pd.ulBitmapRotation, FALSE);
+   LoadStatusStrings( pcd->hmodResource, IDSTR_STATUS_NOCARDDETECTED);
+
+   // query available drivers
+   // this will use the XWLBIND module for
+   // determining IP Bindings when at least one
+   // driver coes not provide the binding information
+   ulDriverCount = _queryAvailableDrivers( pcd);
+
+   // query capability bits of all available drivers
+   // so that we know if at least one driver supports
+   // WEP or WPA encryption
+   WLanQueryGlobalCapabilities( &pcd->ulGlobalCapabilities);
+
+   // 2026: everything from here on (exclusive access, opening the driver,
+   // first scan, radio state, profile activation including association,
+   // first status check) runs on the worker thread, see _workerInitialize()
+   if (_startWorker( pcd) != NO_ERROR)
+      {
+      pcd->fDriverInstalled = FALSE;
+      pcd->ulStatus = WLAN_STATUS_INTERNALERROR;
+      pcd->ulSignal = WLAN_SIGNAL_NODRIVER;
+      break;
+      }
+   WinPostMsg( pcd->hwndWorker, WM_USER_WORKER_INIT, MPFROMLONG( ulDriverCount), 0);
+
+   } while (FALSE);
 
 // _printfTimestamp( __FUNCTION__ " <<<");
 return;
@@ -2675,8 +2736,12 @@ return;
 
 // --------------------------------------------------------------------------
 
-VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
+// 2026: runs on the worker thread (the notebook can switch drivers, and its
+// results reconfigure TCP/IP); ClientLaunchPropertiesNotebook() posts here
+
+static VOID _launchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
 {
+         ULONG          ulUpdate = 0;
          APIRET         rc = NO_ERROR;
          ULONG          ulResult;
          PROPERTIESDLGDATA pdd;
@@ -2710,7 +2775,17 @@ do
    pdd.pdl               = pcd->pdl;
    pdd.pcd               = pcd;
 
+   // one modal dialog at a time on the worker thread
+   if (pcd->ulWorkerDialogs)
+      {
+      WinAlarm( HWND_DESKTOP, WA_WARNING);
+      break;
+      }
+   pcd->ulWorkerDialogs++;
    ulResult = LaunchPropertiesNotebook( hwnd, &pdd);
+   pcd->ulWorkerDialogs--;
+   if (pcd->fWorkerShutdown)
+      break;
 
    // copy back result
    memcpy( &pcd->pd, &pdd.pd, sizeof( PROPERTIESDATA));
@@ -2734,13 +2809,18 @@ do
       ClientStartProfilesScan( pcd, CLIENT_PROFILESCAN_STARTATONCE);
 
    // if bitmap size setting has changed, reload bitmaps
+   // 2026: bitmaps and window size belong to the PM thread; pcd->pd
+   //       already holds the new values (copied back above)
    if ((ulBitmapStyleTmp    != pcd->pd.ulBitmapStyle) ||
        (ulBitmapRotationTmp != pcd->pd.ulBitmapRotation))
-      _changeDisplaySize( hwnd, pcd, pcd->pd.ulBitmapStyle);
+      ulUpdate |= CLIENT_UPDATE_SIZE;
 
    // if bitmaps have changed, update !
    if (pdd.fBitmapsChanged)
-      _changeDisplayBitmaps( hwnd, pcd, &pdd.pd.sbfl);
+      ulUpdate |= CLIENT_UPDATE_BITMAPS;
+
+   if (ulUpdate)
+      WinPostMsg( pcd->hwnd, WM_USER_CLIENT_UPDATE, MPFROMLONG( ulUpdate), 0);
 
    // make WPA supplicant visible
    _setWpaSuplicantVisible( pcd, FALSE, TRUE, FALSE);
@@ -2750,6 +2830,21 @@ do
 
    } while (FALSE);
 
+return;
+}
+
+// --------------------------------------------------------------------------
+
+// called on the PM thread (menu, XCenter widget settings): the notebook is
+// opened by the worker thread, this returns at once
+
+VOID ClientLaunchPropertiesNotebook( HWND hwnd, PCLIENTDATA pcd)
+{
+if ((hwnd) && (pcd))
+   {
+   if (!_postWorker( pcd, WM_USER_WORKER_PROPERTIES, 0, 0))
+      WinAlarm( HWND_DESKTOP, WA_ERROR);
+   }
 return;
 }
 
@@ -2824,14 +2919,14 @@ do
 
       // first scan at once
       if (ulOptions & CLIENT_PROFILESCAN_STARTATONCE)
-         WinPostMsg( pcd->hwnd, WM_TIMER, MPFROMP( TIMERID_CHECKPROFILE), 0);
+         WinPostMsg( pcd->hwndWorker, WM_TIMER, MPFROMP( TIMERID_CHECKPROFILE), 0);
 
       // make sure we have no zero interval
       if (!pcd->pd.ulScanIntervalSeconds)
          pcd->pd.ulScanIntervalSeconds = 1;
 
       // start delayed scan
-      WinStartTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE, pcd->pd.ulScanIntervalSeconds * 1000);
+      WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKPROFILE, pcd->pd.ulScanIntervalSeconds * 1000);
 
       pcd->fProfileScanActive = TRUE;
       REDRAW;
@@ -2852,7 +2947,7 @@ do
    if (!pcd)
       break;
 
-   WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_CHECKPROFILE);
+   WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKPROFILE);
    pcd->fProfileScanActive = FALSE;
    REDRAW;
 
@@ -3089,31 +3184,23 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
+// 2026: menu command on the worker thread.  The PM-thread part is
+// ClientExecuteCommands(), which reads anything it needs from the menu
+// (the menu may be gone by the time this runs) and passes it in pszParm:
+// the profile name or the driver name for the two menu ranges.
+
+static BOOL _workerCommand( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, PSZ pszParm)
 {
 
 // check range for menu items related to profiles
 if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
     (ulCommandId <  IDMEN_RANGE_PROFILE_END))
    {
-
-            CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
-            MENUITEM       mi;
-
-   // query menu item attributes
-   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
-
-   // do not reload the same profile here
-   if (mi.afAttribute & MIA_CHECKED)
+   if (!pszParm)
       return TRUE;
-// if (!strcmp( szNewProfileName, pcd->pd.szProfileName))
-//    return TRUE;
-
-   // read name of new profile from menu
-   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
 
    // load the selected profile and write it to the card
-   _activateProfile( pcd, szNewProfileName, NULL);
+   _activateProfile( pcd, pszParm, NULL);
 
    // set flag that the user selected a profile
    pcd->fProfileSelectedByUser = TRUE;
@@ -3125,21 +3212,11 @@ if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
 if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
     (ulCommandId <  IDMEN_RANGE_DEVICE_END))
    {
-            MENUITEM       mi;
-            PSZ            pszDriverName;
-
-   // query menu item attributes
-   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
-
-   // do not activate current devixe again
-   if (mi.afAttribute & MIA_CHECKED)
+   if (!pszParm)
       return TRUE;
 
-   // read the driver name from the misused handle field
-   pszDriverName = (PSZ) mi.hItem;
-
    // load the selected profile and write it to the card
-   _accessDriver( pszDriverName, pcd);
+   _accessDriver( pszParm, pcd);
 
    return TRUE;
    }
@@ -3238,7 +3315,18 @@ switch (ulCommandId)
       sdd.ulGlobalCapabilities = pcd->ulGlobalCapabilities;
       _strncpy_s( sdd.szProfilePath, pcd->pd.szProfilePath, sizeof(sdd.szProfilePath) - 1 );
       sdd.fDHCPClientCfgActive = pcd->pd.fEnableConfigure;
+
+      // one modal dialog at a time on the worker thread
+      if (pcd->ulWorkerDialogs)
+         {
+         WinAlarm( HWND_DESKTOP, WA_WARNING);
+         break;
+         }
+      pcd->ulWorkerDialogs++;
       LaunchSelectDialog( hwnd, &sdd);
+      pcd->ulWorkerDialogs--;
+      if (pcd->fWorkerShutdown)
+         break;
 
       _strncpy_s( pcd->pd.szProfilePath, sdd.szProfilePath, sizeof(pcd->pd.szProfilePath) - 1 );
 
@@ -3277,9 +3365,21 @@ switch (ulCommandId)
       sdd.hptrSysIcon        = pcd->hptrSysIcon;
       sdd.hfileDriver        = pcd->hfileDriver;
       sdd.ppd                = &pcd->pd;
+
+      // one modal dialog at a time on the worker thread
+      // (checked before the profile list is allocated)
+      if (pcd->ulWorkerDialogs)
+         {
+         WinAlarm( HWND_DESKTOP, WA_WARNING);
+         break;
+         }
       sdd.ulProfileItemCount = _getProfileItemList( &sdd.paspi);
 
+      pcd->ulWorkerDialogs++;
       LaunchScanDialog( hwnd, &sdd);
+      pcd->ulWorkerDialogs--;
+      if (pcd->fWorkerShutdown)
+         break;
 
       // if requested, connect to selected hotspot
       switch (sdd.ulAction)
@@ -3310,8 +3410,22 @@ switch (ulCommandId)
                PROFILEDATA    pdTmp;
                CHAR           szNewProfileName[  PROFILE_NAME_MAXLEN + 1];
 
-      if (CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource, pcd->szHelpLibrary,
-                             pcd->hptrSysIcon, szNewProfileName, sizeof( szNewProfileName)) == DID_OK)
+               ULONG          ulDlgResult;
+
+      // one modal dialog at a time on the worker thread
+      if (pcd->ulWorkerDialogs)
+         {
+         WinAlarm( HWND_DESKTOP, WA_WARNING);
+         break;
+         }
+      pcd->ulWorkerDialogs++;
+      ulDlgResult = CopyProfileDialog( HWND_DESKTOP, hwnd, pcd->hmodResource, pcd->szHelpLibrary,
+                                       pcd->hptrSysIcon, szNewProfileName, sizeof( szNewProfileName));
+      pcd->ulWorkerDialogs--;
+      if (pcd->fWorkerShutdown)
+         break;
+
+      if (ulDlgResult == DID_OK)
          {
          // create copy of hotspot profile
          rc = LoadProfile( "", &pdTmp);
@@ -3378,18 +3492,8 @@ switch (ulCommandId)
    case IDMEN_WPASUPP_DLEVEL_WARNING:
    case IDMEN_WPASUPP_DLEVEL_ERROR:
 
-      // uncheck the current selected menuid
-      SETMENUCHECKVALUE( pcd->hwndMenu,
-                         IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
-                         FALSE);
-
-      // determine new debug level
-      pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
-
-      // check the new menu item
-      SETMENUCHECKVALUE( pcd->hwndMenu,
-                         IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
-                         TRUE);
+      // menu check marks and the new level were set by
+      // ClientExecuteCommands() on the PM thread
 
       // set drivermode regarding the WPA debug level
       _setWpaSuplicantDebugControlData( pcd, TRUE);
@@ -3424,38 +3528,130 @@ switch (ulCommandId)
 
    // ------------------------------------------------
 
-   case IDMEN_SIZEDEF:
-      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_SYSTEM);
-      break;
+   // IDMEN_SIZE* and IDMEN_ROTATE* are handled by ClientExecuteCommands()
+   // on the PM thread
 
-   case IDMEN_SIZE16:
-      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_16);
-      break;
+   }
 
-   case IDMEN_SIZE20:
-      _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_20);
-      break;
+return TRUE;
+}
 
-   case IDMEN_ROTATE0:
-      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_0;
-      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
-      break;
+// --------------------------------------------------------------------------
 
-   case IDMEN_ROTATE90:
-      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_90;
-      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
-      break;
+// PM thread: WM_COMMAND of the client window.  Window-only commands are
+// done here, everything else is posted to the worker thread.
 
-   case IDMEN_ROTATE180:
-      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_180;
-      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
-      break;
+BOOL ClientExecuteCommands( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId)
+{
+         MENUITEM       mi;
+         CHAR           szNewProfileName[ PROFILE_NAME_MAXLEN + 1];
+         PSZ            pszParm = NULL;
 
-   case IDMEN_ROTATE270:
-      pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_270;
-      _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
-      break;
+if (!pcd)
+   return FALSE;
 
+// check range for menu items related to profiles
+if ((ulCommandId >= IDMEN_RANGE_PROFILE_START) &&
+    (ulCommandId <  IDMEN_RANGE_PROFILE_END))
+   {
+   // query menu item attributes
+   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
+
+   // do not reload the same profile here
+   if (mi.afAttribute & MIA_CHECKED)
+      return TRUE;
+
+   // read name of new profile from menu
+   QUERYMENUITEMTEXT( pcd->hwndMenu, ulCommandId, szNewProfileName);
+   pszParm = strdup( szNewProfileName);
+   if (!pszParm)
+      return TRUE;
+   }
+
+// check range for menu items related to devices
+else if ((ulCommandId >= IDMEN_RANGE_DEVICE_START) &&
+         (ulCommandId <  IDMEN_RANGE_DEVICE_END))
+   {
+   // query menu item attributes
+   WinSendMsg( pcd->hwndMenu, MM_QUERYITEM, MPFROM2SHORT( ulCommandId, TRUE), MPFROMP( &mi));
+
+   // do not activate current device again
+   if (mi.afAttribute & MIA_CHECKED)
+      return TRUE;
+
+   // read the driver name from the misused handle field
+   if (!mi.hItem)
+      return TRUE;
+   pszParm = strdup( (PSZ) mi.hItem);
+   if (!pszParm)
+      return TRUE;
+   }
+
+else
+   {
+   switch (ulCommandId)
+      {
+      // window-only commands: done here
+      case IDMEN_SIZEDEF:
+         _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_SYSTEM);
+         return TRUE;
+
+      case IDMEN_SIZE16:
+         _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_16);
+         return TRUE;
+
+      case IDMEN_SIZE20:
+         _changeDisplaySize( hwnd, pcd, BITMAPSTYLE_WIDTH_20);
+         return TRUE;
+
+      case IDMEN_ROTATE0:
+         pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_0;
+         _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+         return TRUE;
+
+      case IDMEN_ROTATE90:
+         pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_90;
+         _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+         return TRUE;
+
+      case IDMEN_ROTATE180:
+         pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_180;
+         _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+         return TRUE;
+
+      case IDMEN_ROTATE270:
+         pcd->pd.ulBitmapRotation = BITMAPSTYLE_ROTATION_270;
+         _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+         return TRUE;
+
+      // menu part here, driver part on the worker
+      case IDMEN_WPASUPP_DLEVEL_MSGDUMP:
+      case IDMEN_WPASUPP_DLEVEL_DEBUG:
+      case IDMEN_WPASUPP_DLEVEL_INFO:
+      case IDMEN_WPASUPP_DLEVEL_WARNING:
+      case IDMEN_WPASUPP_DLEVEL_ERROR:
+
+         // uncheck the current selected menuid
+         SETMENUCHECKVALUE( pcd->hwndMenu,
+                            IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
+                            FALSE);
+
+         // determine new debug level
+         pcd->pd.ulWpaSupplicantDebuglevel = ulCommandId - IDMEN_WPASUPP_DLEVEL_MSGDUMP;
+
+         // check the new menu item
+         SETMENUCHECKVALUE( pcd->hwndMenu,
+                            IDMEN_WPASUPP_DLEVEL_MSGDUMP + pcd->pd.ulWpaSupplicantDebuglevel,
+                            TRUE);
+         break;
+      }
+   }
+
+// everything else (including unknown ids, which the worker ignores)
+if (!_postWorker( pcd, WM_COMMAND, MPFROMLONG( ulCommandId), MPFROMP( pszParm)))
+   {
+   if (pszParm)
+      free( pszParm);
    }
 
 return TRUE;
@@ -3644,7 +3840,7 @@ switch (ulTimerId)
                   PBYTE          pbRouteData    = NULL;
 
          // stop timer for now
-         WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH);
+         WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKWLANSTRENGTH);
 
          // reset value before launching dialog
          pcd->ulConflictingInterface = -1;
@@ -3758,7 +3954,7 @@ switch (ulTimerId)
          }
 
       // start timer again
-      WinStartTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
+      WinStartTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKWLANSTRENGTH,  TIMEOUT_CHECKWLANSTRENGTH);
 
       }
       break; // case TIMERID_CHECKWLANSTRENGTH:
@@ -3775,7 +3971,7 @@ switch (ulTimerId)
 
       // select next profile
       if (!_activateNextProfile( pcd, TRUE))
-         WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKPROFILE);
+         WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKPROFILE);
 
       break; // case TIMERID_CHECKPROFILE:
 
@@ -3784,7 +3980,7 @@ switch (ulTimerId)
    case TIMERID_DISABLERADIO:
 
       // stop timer
-      WinStopTimer( CURRENTHAB, hwnd, TIMERID_DISABLERADIO);
+      WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_DISABLERADIO);
       pcd->fDisableTimerActive = FALSE;
 
       // disable radio
@@ -3802,7 +3998,7 @@ switch (ulTimerId)
       if (((CLIENT_RADIOISACTIVE( pcd))) &&
            (_isConnected( pcd->ulSignal)))
          // connected, no periodic scan required
-         WinStopTimer( CURRENTHAB, pcd->hwnd, TIMERID_SCAN);
+         WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_SCAN);
       else
          {
          // do a scan
@@ -3819,7 +4015,11 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags)
+// 2026: on the worker thread; ClientExecuteMouseAction() posts here.  The
+// WM_COMMAND messages this used to send/post to the client window are
+// worker commands now and are called directly.
+
+static BOOL _workerMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags)
 {
          BOOL           fExit = FALSE;
          APIRET         rc = NO_ERROR;
@@ -3881,7 +4081,7 @@ do
       case MOUSE_MB1DBL_NEXTPRFSCAN:
          // emulate "scan now menu item"
          if (CLIENT_SEARCHING(pcd))
-            WinSendMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_SCANCONNECTION), 0);
+            _workerCommand( hwnd, pcd, IDMEN_SCANCONNECTION, NULL);
          else
             _activateNextProfile( pcd, FALSE);
          break;
@@ -3893,7 +4093,7 @@ do
          break;
 
       case MOUSE_MB1DBL_ENABLERADIO:
-         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_ENABLERADIO), 0);
+         _workerCommand( hwnd, pcd, IDMEN_ENABLERADIO, NULL);
          break;
 
       case MOUSE_MB1DBL_DISABLETCPIP:
@@ -3906,20 +4106,20 @@ do
             ulPostMsg = IDMEN_IPCFG_UNCONFIG;
          else
             ulPostMsg = IDMEN_IPCFG_CONFIG;
-         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( ulPostMsg), 0);
+         _workerCommand( hwnd, pcd, ulPostMsg, NULL);
          break;
 
       case MOUSE_MB1DBL_DLGPROPERTIES:
-         ClientLaunchPropertiesNotebook( hwnd, pcd);
+         _launchPropertiesNotebook( hwnd, pcd);
          break;
 
       case MOUSE_MB1DBL_DLGHOTSPOTSCAN:
          if (pcd->fScanSupported)
-            WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_HOTSPOT_SCAN), 0);
+            _workerCommand( hwnd, pcd, IDMEN_HOTSPOT_SCAN, NULL);
          break;
 
       case MOUSE_MB1DBL_DLGEDITPROFILE:
-         WinPostMsg( hwnd, WM_COMMAND, MPFROMLONG( IDMEN_EDITPROFILE), 0);
+         _workerCommand( hwnd, pcd, IDMEN_EDITPROFILE, NULL);
          break;
 
       } // switch (ulAction)
@@ -3931,18 +4131,93 @@ return TRUE;
 
 // --------------------------------------------------------------------------
 
-BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd)
+// PM thread: mouse action of the client window, done by the worker thread
+
+BOOL ClientExecuteMouseAction( HWND hwnd, PCLIENTDATA pcd, ULONG ulCommandId, USHORT usKbdFlags)
+{
+if ((pcd) && (ulCommandId == WM_BUTTON1DBLCLK))
+   _postWorker( pcd, WM_USER_WORKER_MOUSE, MPFROMLONG( ulCommandId),
+                MPFROMSHORT( usKbdFlags));
+return TRUE;
+}
+
+// --------------------------------------------------------------------------
+
+// 2026: worker part of the former ClientDestroyResources()
+
+static VOID _workerShutdown( PCLIENTDATA pcd)
 {
          APIRET       rc = NO_ERROR;
 
+// write settings
+WriteProperties( &pcd->pd);
+
+// stop timers
+WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKPROFILE);
+WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_CHECKWLANSTRENGTH);
+WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_DISABLERADIO);
+WinStopTimer( pcd->habWorker, pcd->hwndWorker, TIMERID_SCAN);
+
+// disable radio
+if (pcd->pd.fDisableRadioOnShutdown)
+   WLanEnableRadio( pcd->hfileDriver, FALSE);
+
+// close driver
+rc = WLanCloseDriver( pcd->hfileDriver);
+pcd->hfileDriver = WLAN_NODRIVER;
+
+// release exclusive access
+ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
+ClientReleaseExclusiveAccess( pcd->hevProfilesAccess);
+pcd->hevDriverAccess   = NULLHANDLE;
+pcd->hevProfilesAccess = NULLHANDLE;
+
+return;
+}
+
+// --------------------------------------------------------------------------
+
+#define WORKER_SHUTDOWN_TIMEOUT 20000   // ms; an association can take seconds
+
+BOOL ClientDestroyResources( HWND hwnd, PCLIENTDATA pcd)
+{
+         BOOL         fResult = TRUE;
+         APIRET       rc;
+         TID          tid;
+
 if (pcd)
    {
-   // write settings
-   WriteProperties( &pcd->pd);
+   // let the worker do its part and end
+   if (pcd->hwndWorker)
+      {
+      if (!_postWorker( pcd, WM_USER_WORKER_SHUTDOWN, 0, 0))
+         {
+         DPRINTF( "XWLAN: cannot post shutdown to the worker thread");
+         return FALSE;
+         }
+      pcd->fWorkerShutdown = TRUE;
 
-   // stop timer
-   WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKPROFILE);
-   WinStopTimer( CURRENTHAB, hwnd, TIMERID_CHECKWLANSTRENGTH);
+      // WinWaitEventSem: the worker may still send messages to windows of
+      // this thread (dialog owner, menu), which are processed while waiting
+      rc = WinWaitEventSem( pcd->hevWorkerDone, WORKER_SHUTDOWN_TIMEOUT);
+      if (rc != NO_ERROR)
+         {
+         // the worker is still busy (in a driver call or a dialog):
+         // nothing it may still touch can be released
+         DPRINTF( "XWLAN: worker thread did not end, rc=%u", rc);
+         return FALSE;
+         }
+
+      // it has posted its last action; let it return before the caller
+      // frees memory or the widget DLL is unloaded
+      tid = pcd->tidWorker;
+      DosWaitThread( &tid, DCWW_WAIT);
+      }
+   else
+      {
+      // worker never started: no driver was opened, so nothing to close
+      WriteProperties( &pcd->pd);
+      }
 
    // release resoure DLL
    if (pcd->fSeparateResourceFile)
@@ -3951,24 +4226,25 @@ if (pcd)
    // destroy bitmap resources
    ReleaseStatusResources();
 
-   // disable radio
-   if (pcd->pd.fDisableRadioOnShutdown)
-      WLanEnableRadio( pcd->hfileDriver, FALSE);
-
-   // close driver
-   rc = WLanCloseDriver( pcd->hfileDriver);
-
-   // release exclusive access
-   ClientReleaseExclusiveAccess( pcd->hevDriverAccess);
-   ClientReleaseExclusiveAccess( pcd->hevProfilesAccess);
+   // worker semaphores
+   if (pcd->hevWorkerReady) DosCloseEventSem( pcd->hevWorkerReady);
+   if (pcd->hevWorkerDone)  DosCloseEventSem( pcd->hevWorkerDone);
+   if (pcd->hmtxTooltip)    DosCloseMutexSem( pcd->hmtxTooltip);
+   pcd->hevWorkerReady = NULLHANDLE;
+   pcd->hevWorkerDone  = NULLHANDLE;
+   pcd->hmtxTooltip    = NULLHANDLE;
    }
 
-return TRUE;
+return fResult;
 }
 
 // --------------------------------------------------------------------------
 
-APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen)
+// 2026: built by the worker thread after each status check (it queries
+// TCP/IP and, in DEBUG builds, the driver); ClientDetermineTooltipText()
+// on the PM thread returns the last result
+
+static APIRET _buildTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen)
 {
          APIRET         rc = NO_ERROR;
          PSZ            p;
@@ -4181,6 +4457,58 @@ do
 
    // hand over result
    _strncpy_s( pszBuffer, szText, ulBuflen - 1 );
+
+   } while (FALSE);
+
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+// worker thread: rebuild the cached tooltip text
+
+static VOID _updateTooltipCache( PCLIENTDATA pcd)
+{
+         CHAR           szText[ sizeof( pcd->szTooltip)];
+
+if (_buildTooltipText( pcd, szText, sizeof( szText)) != NO_ERROR)
+   return;
+if (DosRequestMutexSem( pcd->hmtxTooltip, SEM_INDEFINITE_WAIT) == NO_ERROR)
+   {
+   _strncpy_s( pcd->szTooltip, szText, sizeof( pcd->szTooltip) - 1);
+   DosReleaseMutexSem( pcd->hmtxTooltip);
+   }
+return;
+}
+
+// --------------------------------------------------------------------------
+
+// PM thread: copy of the text last built by the worker thread
+
+APIRET ClientDetermineTooltipText( PCLIENTDATA pcd, PSZ pszBuffer, ULONG ulBuflen)
+{
+         APIRET         rc = NO_ERROR;
+
+do
+   {
+   if ((!pcd) || (!pszBuffer) || (!ulBuflen))
+      {
+      rc = ERROR_INVALID_PARAMETER;
+      break;
+      }
+   *pszBuffer = 0;
+   if (!pcd->hmtxTooltip)
+      break;
+
+   // never blocks for long: the worker holds it only for a copy
+   rc = DosRequestMutexSem( pcd->hmtxTooltip, 1000);
+   if (rc != NO_ERROR)
+      break;
+   if (strlen( pcd->szTooltip) + 1 > ulBuflen)
+      rc = ERROR_BUFFER_OVERFLOW;
+   else
+      _strncpy_s( pszBuffer, pcd->szTooltip, ulBuflen - 1);
+   DosReleaseMutexSem( pcd->hmtxTooltip);
 
    } while (FALSE);
 
@@ -4437,3 +4765,198 @@ do
 return;
 }
 
+// --------------------------------------------------------------------------
+
+// 2026: worker thread implementation (see the comment at the top)
+
+static BOOL _postWorker( PCLIENTDATA pcd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+if ((!pcd) || (!pcd->hwndWorker) || (pcd->fWorkerShutdown))
+   return FALSE;
+return WinPostMsg( pcd->hwndWorker, msg, mp1, mp2);
+}
+
+// --------------------------------------------------------------------------
+
+static MRESULT EXPENTRY _workerWndProc( HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
+{
+         PCLIENTDATA    pcd = (PCLIENTDATA) WinQueryWindowPtr( hwnd, QWL_USER);
+
+if (msg == WM_CREATE)
+   {
+   WinSetWindowPtr( hwnd, QWL_USER, PVOIDFROMMP( mp1));
+   return (MRESULT) FALSE;
+   }
+if (!pcd)
+   return WinDefWindowProc( hwnd, msg, mp1, mp2);
+
+switch (msg)
+   {
+
+   case WM_USER_WORKER_INIT:
+      if (!pcd->fWorkerShutdown)
+         _workerInitialize( pcd, LONGFROMMP( mp1));
+      break;
+
+   case WM_TIMER:
+      switch (LONGFROMMP( mp1))
+         {
+         case TIMERID_CHECKWLANSTRENGTH:
+         case TIMERID_CHECKPROFILE:
+         case TIMERID_DISABLERADIO:
+         case TIMERID_SCAN:
+            if (pcd->fWorkerShutdown)
+               return (MRESULT) 0;
+            ClientExecuteTimer( pcd->hwnd, pcd, LONGFROMMP( mp1));
+            break;
+
+         default:
+            return WinDefWindowProc( hwnd, msg, mp1, mp2);
+         }
+      break;
+
+   case WM_COMMAND:
+      if (!pcd->fWorkerShutdown)
+         _workerCommand( pcd->hwnd, pcd, LONGFROMMP( mp1), (PSZ) PVOIDFROMMP( mp2));
+      if (mp2)
+         free( PVOIDFROMMP( mp2));
+      break;
+
+   case WM_USER_WORKER_MOUSE:
+      if (!pcd->fWorkerShutdown)
+         _workerMouseAction( pcd->hwnd, pcd, LONGFROMMP( mp1), SHORT1FROMMP( mp2));
+      break;
+
+   case WM_USER_WORKER_PROPERTIES:
+      if (!pcd->fWorkerShutdown)
+         _launchPropertiesNotebook( pcd->hwnd, pcd);
+      break;
+
+   case WM_USER_WORKER_SHUTDOWN:
+      pcd->fWorkerShutdown = TRUE;
+      _workerShutdown( pcd);
+      // ends the message loop of _workerThread(); inside a modal dialog
+      // loop it first ends that dialog
+      WinPostMsg( hwnd, WM_QUIT, 0, 0);
+      return (MRESULT) 0;
+
+   default:
+      return WinDefWindowProc( hwnd, msg, mp1, mp2);
+   }
+
+// whatever was done may have changed what the tooltip shows
+if (!pcd->fWorkerShutdown)
+   {
+   _updateTooltipCache( pcd);
+   WinPostMsg( pcd->hwnd, WM_USER_CLIENT_UPDATE, MPFROMLONG( CLIENT_UPDATE_TOOLTIP), 0);
+   }
+return (MRESULT) 0;
+}
+
+// --------------------------------------------------------------------------
+
+static VOID _Optlink _workerThread( PVOID pvParm)
+{
+         PCLIENTDATA    pcd = (PCLIENTDATA) pvParm;
+         HAB            hab;
+         HMQ            hmq = NULLHANDLE;
+         HWND           hwnd = NULLHANDLE;
+         QMSG           qmsg;
+
+hab = WinInitialize( 0);
+if (hab)
+   hmq = WinCreateMsgQueue( hab, 0);
+if (hmq)
+   {
+   // no WM_QUIT on system shutdown: the client window ends this thread
+   WinCancelShutdown( hmq, TRUE);
+   if (WinRegisterClass( hab, WORKER_CLASS, _workerWndProc, 0, sizeof( PVOID)))
+      hwnd = WinCreateWindow( HWND_OBJECT, WORKER_CLASS, NULL, 0,
+                              0, 0, 0, 0, NULLHANDLE, HWND_TOP, 0, pcd, NULL);
+   }
+
+pcd->habWorker  = hab;
+pcd->hmqWorker  = hmq;
+pcd->hwndWorker = hwnd;
+DosPostEventSem( pcd->hevWorkerReady);
+
+if (hwnd)
+   {
+   while (WinGetMsg( hab, &qmsg, NULLHANDLE, 0, 0))
+      WinDispatchMsg( hab, &qmsg);
+   pcd->hwndWorker = NULLHANDLE;
+   WinDestroyWindow( hwnd);
+   }
+
+if (hmq)
+   WinDestroyMsgQueue( hmq);
+if (hab)
+   WinTerminate( hab);
+pcd->hmqWorker = NULLHANDLE;
+pcd->habWorker = NULLHANDLE;
+
+DosPostEventSem( pcd->hevWorkerDone);
+return;
+}
+
+// --------------------------------------------------------------------------
+
+static APIRET _startWorker( PCLIENTDATA pcd)
+{
+         APIRET         rc = NO_ERROR;
+         int            tid;
+
+do
+   {
+   rc = DosCreateEventSem( NULL, &pcd->hevWorkerReady, 0, FALSE);
+   if (rc != NO_ERROR)
+      break;
+   rc = DosCreateEventSem( NULL, &pcd->hevWorkerDone, 0, FALSE);
+   if (rc != NO_ERROR)
+      break;
+   rc = DosCreateMutexSem( NULL, &pcd->hmtxTooltip, 0, FALSE);
+   if (rc != NO_ERROR)
+      break;
+
+   // _beginthread, not DosCreateThread: the thread uses the C runtime
+   // (see printf.c)
+   tid = _beginthread( &_workerThread, NULL, WORKER_STACKSIZE, pcd);
+   if (tid == -1)
+      {
+      rc = ERROR_MAX_THRDS_REACHED;
+      break;
+      }
+   pcd->tidWorker = (TID) tid;
+
+   // the worker only creates its queue and object window before posting
+   rc = DosWaitEventSem( pcd->hevWorkerReady, WORKER_START_TIMEOUT);
+   if (rc != NO_ERROR)
+      break;
+   if (!pcd->hwndWorker)
+      rc = ERROR_INVALID_HANDLE;
+
+   } while (FALSE);
+
+if (rc != NO_ERROR)
+   DPRINTF( "XWLAN: worker thread not started, rc=%u", rc);
+return rc;
+}
+
+// --------------------------------------------------------------------------
+
+// PM thread: WM_USER_CLIENT_UPDATE of the client window
+
+VOID ClientProcessUpdate( HWND hwnd, PCLIENTDATA pcd, ULONG ulFlags)
+{
+if (!pcd)
+   return;
+
+// order as in the former ClientLaunchPropertiesNotebook(): size, then set
+if (ulFlags & CLIENT_UPDATE_SIZE)
+   _changeDisplaySize( hwnd, pcd, pcd->pd.ulBitmapStyle);
+if (ulFlags & CLIENT_UPDATE_BITMAPS)
+   _changeDisplayBitmaps( hwnd, pcd, &pcd->pd.sbfl);
+if (ulFlags & CLIENT_UPDATE_REDRAW)
+   WinInvalidateRect( hwnd, NULL, TRUE);
+return;
+}

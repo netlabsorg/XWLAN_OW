@@ -81,7 +81,7 @@ do
 
    // call netstat
    sprintf( szCommand, "cmd.exe /c netstat -r > %s", szOutputFile);
-   system( szCommand);
+   TcpCfgSystem( szCommand);
 
    // read contents
    rc = WtkReadFile( szOutputFile, &pszData, &ulDataLen);
@@ -215,7 +215,7 @@ do
             szDest,
             szGateway);
    // PmPrintf( " -->> %s\n", szCommand);
-   rc = system( szCommand);
+   rc = TcpCfgSystem( szCommand);
    TcpDebugMsg( "%3u: execute command: %s", rc, szCommand);
 
    } while (FALSE);

@@ -250,11 +250,13 @@ switch (msg)
 
    // ------------------------
 
-    case WM_TIMER:
-      ClientExecuteTimer( hwnd, pcd, LONGFROMMP( mp1));
+    case WM_USER_CLIENT_UPDATE:
+      // 2026: the status timers run on the XWLAN worker thread, which posts
+      // this after each change (redraw, new tooltip text, bitmap changes)
+      ClientProcessUpdate( hwnd, pcd, LONGFROMMP( mp1));
 
       // update tooltip text
-      if (pPrivate->fTooltipShowing)
+      if ((pPrivate) && (pPrivate->fTooltipShowing))
          _updateTooltipText( hwnd, pWidget, pcd);
       return (MRESULT)TRUE;
       break;
@@ -296,8 +298,11 @@ switch (msg)
    case WM_DESTROY:
       if (pPrivate)
          {
-         ClientDestroyResources( hwnd, pcd);
-         free( pPrivate);
+         // 2026: if the worker thread is still busy, it may still use
+         // pPrivate->cd, so the memory is left allocated
+         if (ClientDestroyResources( hwnd, pcd))
+            free( pPrivate);
+         pWidget->pUser = NULL;
          }
        break;
 

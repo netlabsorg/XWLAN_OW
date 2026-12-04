@@ -39,5 +39,8 @@
 
 #include <macros.h>
 
+// system() replacement without the flashing cmd.exe window
+int TcpCfgSystem( PSZ pszCommand);
+
 #endif // TCPCFG_H
 

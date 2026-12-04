@@ -4,7 +4,7 @@
  *
  * Writes <root>\compile\bldlevel.lnk containing one line
  *
- *     option description '@#NETLABS:3.14.beta12#@##1## 2026-12-03 18:14   HOST::::012::@@  XWLAN - ...'
+ *     option description '@#NETLABS:3.15a2#@##1## 2026-12-03 18:14   HOST::::012::@@  XWLAN - ...'
  *
  * which every module's link script includes ("@compile\bldlevel.lnk"), so
  * BLDLEVEL.EXE shows version, build date and build machine for each binary.
@@ -53,7 +53,11 @@ desc    = 'XWLAN - Wireless LAN Monitor XCenter Widget - Copyright WLan Project'
 if length( desc) > 79 then desc = left( desc, 79)   /* BLDLEVEL shows no more */
 
 ver = maj'.'min
-if rev \= '' then ver = ver'.'rev
+if rev \= '' then do
+   /* alpha/beta tags like a2 or b3 are written 3.15a2, anything else 3.14.beta12 */
+   if datatype( substr( rev, 2), 'W') & pos( left( rev, 1), 'abAB') > 0 then ver = ver||rev
+   else ver = ver'.'rev
+end
 if length( bld) > 7 then bld = left( bld, 7)
 
 /* date/time as yyyy-mm-dd hh:mm, padded to the 24 characters BLDLEVEL expects */

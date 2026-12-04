@@ -23,10 +23,10 @@
 
 # --- version information
 VERSION_MAJOR=3
-VERSION_MINOR=14
-VERSIONLIT=v3.14
+VERSION_MINOR=15
+VERSIONLIT=v3.15
 #REVISION=beta3 <-- used with beta versions, leave blank for GA releases
-REVISION=beta12
+REVISION=a2
 BUILD=012
 PATCH=0
 YEARS=2003-2022

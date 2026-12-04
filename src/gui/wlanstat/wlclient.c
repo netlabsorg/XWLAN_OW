@@ -301,14 +301,22 @@ switch (msg)
 
 
    case WM_TIMER:
-      ClientExecuteTimer( hwnd, pcd, LONGFROMMP( mp1));
-      _updateTooltipText( pcd);
+      // 2026: the status timers run on the XWLAN worker thread; only the
+      // blink timer is left on this window
 
       // let widget blink
       if (LONGFROMMP( mp1) == TIMERID_BLINK)
          _executeBlink( hwnd);
 
       break; // case WM_TIMER:
+
+   // ------------------------
+
+   case WM_USER_CLIENT_UPDATE:
+      // posted by the worker thread after each change
+      ClientProcessUpdate( hwnd, pcd, LONGFROMMP( mp1));
+      _updateTooltipText( pcd);
+      break; // case WM_USER_CLIENT_UPDATE:
 
    // ---------------------------------
 

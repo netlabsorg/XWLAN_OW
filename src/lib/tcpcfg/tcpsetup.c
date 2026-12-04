@@ -70,7 +70,7 @@ do
 
    // execute it in background
    sprintf( szCommand, "detach %s", szSetupFile);
-   if (system( szCommand) == -1)
+   if (TcpCfgSystem( szCommand) == -1)
       rc = _doserrno;
    DosSleep( 100);
 
